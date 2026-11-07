@@ -66,3 +66,9 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# meson subprojects
+subprojects/*
+!subprojects/generic-register-operation-optimizer.wrap
+.meson-subproject-wrap-hash.txt
+
