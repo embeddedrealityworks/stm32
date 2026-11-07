@@ -22,7 +22,7 @@ if asciidoc.found()
       '@INPUT@',
       '-D',
       '@OUTPUT@',
-      ]
+      ],
     input: adoc_files,
     output: 'manual',
     build_always_stale: true,
