@@ -1,0 +1,2 @@
+option('ioc', type: 'string', description: 'Path to the IOC file', yield: true)
+option('build-tests', type: 'boolean', description: 'Build tests', value: true)

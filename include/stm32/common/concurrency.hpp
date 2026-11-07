@@ -1,0 +1,44 @@
+#pragma once
+
+#include <conc/concurrency.hpp>
+
+#include <concepts>
+#include <cstdint>
+#include <utility>
+
+namespace erworks::stm32 {
+
+// Saves PRIMASK and restores it on exit, so nested critical sections are safe.
+struct [[nodiscard]] critical_section {
+  critical_section() {
+    asm volatile("mrs %0, primask\n cpsid i" : "=r"(primask) : : "memory");
+  }
+  ~critical_section() {
+    asm volatile("msr primask, %0" : : "r"(primask) : "memory");
+  }
+  critical_section(critical_section const &) = delete;
+  auto operator=(critical_section const &) -> critical_section & = delete;
+
+private:
+  std::uint32_t primask;
+};
+
+struct concurrency_policy {
+  // Single core, global interrupt switch: the tag (first template arg) is ignored.
+  template <typename = void, std::invocable F, std::predicate... Pred>
+    requires(sizeof...(Pred) < 2)
+  static auto call_in_critical_section(F &&f, Pred &&...pred)
+    -> decltype(std::forward<F>(f)()) {
+    while (true) {
+      [[maybe_unused]] critical_section cs{};
+      if ((... and pred())) {
+        return std::forward<F>(f)();
+      }
+    }
+  }
+};
+
+} // namespace erworks::stm32
+
+template <>
+inline auto conc::injected_policy<> = erworks::stm32::concurrency_policy{};
