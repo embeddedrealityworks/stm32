@@ -27,7 +27,7 @@ endif
 
 python3 = import('python').find_installation('python3')
 
-ioc_parse = files('scripts/ioc_parse.py')
+ioc_parse = files('scripts/ioc-parse.py')
 fs.read(ioc_file)
 
 ioc = {}
@@ -37,7 +37,7 @@ foreach line : ioc_kv.stdout().split('\n')
     continue
   endif
   kv = line.split('=')
-  ioc += {kv[0]: '='.joint(kv.slice(1, kv.length()))}
+  ioc += {kv[0]: '='.join(kv.slice(1, kv.length()))}
 endforeach
 
 ioc_conf = configuration_data(ioc)
