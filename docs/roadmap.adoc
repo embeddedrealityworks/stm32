@@ -14,9 +14,9 @@ registers behave correctly on hardware.
 * A field write never changes bits the user did not name, including
   write-1-to-clear flags.
 
-Numbers below were measured on commit `cbdf150`, using host `g++` 14 with
-`-fsyntax-only` and the current Groov `HEAD`. The project's real target
-(LLVM 23, libc++, `arm-none-eabi`) has not been tried yet.
+The baseline table and SVD audit were measured on commit `cbdf150`, using host
+`g++` 14 with `-fsyntax-only`. Target results use LLVM 23.1, libc++ and
+`arm-none-eabi` with Meson's flags on commit `133aceb`, for a sample of parts only.
 
 ==== How svd2groov.py works today
 
@@ -51,6 +51,21 @@ Numbers below were measured on commit `cbdf150`, using host `g++` 14 with
 The 41 unverified MCUs were not compiled because the 8 GB test machine ran out
 of memory, with 5 compilers killed at 2.6 to 3.1 GB. They cover all of L5, N6,
 U0, U3 and U5, plus H5E/H5F, H7R/H7S, L4P/Q/R/S, and some WB and WBA parts.
+
+.Target compile sample (LLVM 23, `-fsyntax-only`, one at a time)
+[cols="2,1,1,3"]
+|===
+|Aggregate |Time |Peak memory |Result
+
+|`stm32g0b1` |3.0 s |0.6 GB |Compiles
+|`stm32f103` |3.8 s |0.6 GB |Compiles
+|`stm32l552` |9.6 s |1.2 GB |Compiles
+|`stm32h5f5` |134 s |3.4 GB |Compiles
+|`stm32h7r`, `stm32u5a9`, `stm32n657` |- |- |Fail: GFXMMU exceeds the fold-expression limit
+|`stm32wl33` |- |- |Fails: `namespace static`
+|===
+
+The other 179 SVDs have not been compiled on the target toolchain.
 
 The SVDs contain no clusters, `dim` arrays, or register- or field-level
 `derivedFrom`, so the generator does not need to handle them. All 3,145 cases
@@ -87,6 +102,19 @@ FPU (WL5x_CM4, WLE5_CM4).
 |`fpuPresent=false` in those SVDs
 
 |Blocks use
+|Dotted paths such as `"cr.hseon"_f`, the form used throughout Groov's docs, do
+not compile on libc++. `stdx::split` passes `string_view` iterators to a
+`ct_string` constructor that takes `char const *`. Undotted paths work.
+|`no matching constructor` from `groov/path.hpp:85`; the same code compiles on
+`g++` with libstdc++
+
+|Blocks use
+|16 SVDs do not compile on clang because GFXMMU has over 2,048 registers: H7R/S,
+L4R/S, N6, U599, U5A9, U5F and U5G.
+|`fold expression with 2057 arguments exceeded expression nesting limit of 2048`;
+with `-fbracket-depth=4096`, U5A9 had not finished after 170 s
+
+|Blocks use
 |Partial writes to write-only registers do not compile (DMA `IFCR`; GPIO `BSRR`
 is declared the same way).
 |`Write to register ifcr would incur RMW on write-only bits`
@@ -120,9 +148,10 @@ status flags `PE` and `FE` are `bit_enable`.
 |SVD audit
 
 |Scaling
-|Including `mcu.hpp` instantiates every group on the part, so a single build
-can need over 2.5 GB.
-|Baseline table
+|Including `mcu.hpp` instantiates every group on the part, so a single source
+file can need 134 s and 3.4 GB on LLVM (`stm32h5f5`). Large LUT-style groups are
+only part of this: removing DMA2D's 556 registers still leaves 91 s and 2.9 GB.
+|Target compile sample
 |===
 
 The SVDs have no `modifiedWriteValues` at all, so write-1-to-clear behaviour
@@ -133,41 +162,53 @@ all F2 and N6 parts say `false`.
 
 Nothing can currently consume the generator, so this comes first.
 
-* Fix `meson.build`: `scripts/ioc_parse.py` should be `ioc-parse.py`, and
-  `'='.joint` should be `'='.join`.
+Already done: the `meson.build` typos, `linker/stm32.ld.in`, the Groov and `ut`
+wraps, `tests/meson.build`, and cross files for every core.
+
+An F103 firmware image already links on LLVM 23 in a scratch copy, using pregenerated
+headers, undotted paths, and the first three fixes below applied by hand.
+
+* Fix `tests/meson.build`: the `ut` subproject exports `boostut_dep`, not `ut_dep`.
 * Fix `docs/meson.build`: the comma before `input:` is missing.
-* Add what the build references but git does not contain:
-  `linker/stm32.ld.in`, `tests/meson.build`,
-  `subprojects/generic-register-operation-optimizer.wrap`, and a Cortex-M0 cross
-  file. Commit the untracked `tests/data` cross files.
+* Define `__heap_start` and `__heap_end` in `linker/stm32.ld.in`. The link fails
+  on both without them. `ioc-parse.py` already reports `heap_size` and `stack_size`,
+  but `linker/meson.build` does not pass them on.
+* Make dotted paths compile on libc++, in the `cpp-std-extensions` dependency.
 * Run the generator from Meson for the selected SVD only (see <<roadmap-decisions>>).
   Today `ioc-parse.py` exits with `no header under include/stm32/f1/` because it
   searches for generated headers that do not exist; make it search `svd/` instead.
 * Let the generator read `core/` from the source tree. `emit_mcu_files` currently
   fails unless the output directory contains `core/`. Remove the duplicate
   `core_instances` check and the old `common/registers` cleanup at the same time.
-* Link the vector table: compile `irq_vector.cpp`, place `.isr_vector.device`
-  after `.isr_vector` in the linker script, and make sure the object is not
+* Link the device vector table. The linker script already keeps
+  `.isr_vector.device`, but `.isr_vector` in the linked ELF is only `0x40` bytes,
+  the 16 core entries. Compile `irq_vector.cpp` and make sure the object is not
   dropped. Nothing references it, so a static library will not pull it in, and
   it lacks the `used` attribute that `startup.cpp` has.
 * Complete `FAMILY_CORES` and `FAMILY_FPU` in `ioc-parse.py`. C0, H5, N6, U0, U3
   and WBA currently fall back to `cortex-m3`, and WB0 and WL3 inherit `cortex-m4`.
+* Derive RAM size per part. `FAMILY_RAM` is per family, so `STM32F103RC` (48 KB)
+  gets 20 KB and `_estack` at `0x2000'5000`. A family value above a part's real
+  RAM would put the stack outside memory.
 * Correct `usage.adoc`: the `.ioc` path must be absolute, and listings need `----`.
 
 *Exit:* `tests/data/stm32F103RCtx.ioc` configures, builds and links on LLVM 23
-with a correct vector table in the ELF.
+from a clean checkout, using dotted paths, with a device vector table in the ELF.
 
 ==== Milestone 1: all 187 SVDs compile
 
 * Escape C++ keywords in generated identifiers (`static` becomes `static_`).
 * Add a per-line CPU correction table in the generator for the 16 mislabelled
   SVDs, used ahead of `<cpu><name>`.
-* Add a CI job that compiles every aggregate with one memory-limited job per
-  family. Compile `irq_vector.cpp` for every MCU in the same job.
+* Make GFXMMU compile on clang by splitting its LUT out of the main group, or by
+  generating it as smaller groups. Raising `-fbracket-depth` is not enough on its
+  own, given the compile time seen with it.
+* Add a CI job that compiles every aggregate on LLVM 23 with one memory-limited
+  job per family. Compile `irq_vector.cpp` for every MCU in the same job.
 * Reduce compile cost. Measure per-peripheral includes (`<stm32/f1/stm32f103/rcc.hpp>`
   plus one instance) against the aggregate on the target toolchain, then choose a
   public form, such as instances in the per-type headers with `mcu.hpp` as a
-  convenience include.
+  convenience include. Start with `stm32h5f5`, the slowest part measured.
 * Make `derivedFrom` resolution independent of document order. 12 instances in 6
   SVDs derive from a derived peripheral. None end up empty today, but only because
   of the order they appear in.
