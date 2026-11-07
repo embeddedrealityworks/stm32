@@ -6,4 +6,5 @@
 
 include::intro.adoc[]
 include::usage.adoc[]
+include::roadmap.adoc[]
 include::links.adoc[]
