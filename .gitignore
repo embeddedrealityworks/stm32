@@ -71,5 +71,6 @@ __pycache__
 # meson subprojects
 subprojects/*
 !subprojects/generic-register-operation-optimizer.wrap
+!subprojects/ut.wrap
 .meson-subproject-wrap-hash.txt
 
