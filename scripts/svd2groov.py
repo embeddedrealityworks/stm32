@@ -250,7 +250,51 @@ def parse_svd(filename: str) -> list[Peripheral]:
             p = parse_peripheral(elem, peripherals)
             peripherals[p.name] = p
 
+    for p in list(peripherals.values()):
+        lut = split_lut(p)
+        if lut:
+            peripherals[lut.name] = lut
+
+    # Names become namespaces and instances; escape after derivedFrom lookups.
+    for p in peripherals.values():
+        p.name = escape_keyword(p.name)
+        p.group_name = escape_keyword(p.group_name)
+
     return list(peripherals.values())
+
+
+CPP_KEYWORDS = set('''
+    alignas alignof and and_eq asm auto bitand bitor bool break case catch char
+    char8_t char16_t char32_t class compl concept const consteval constexpr
+    constinit const_cast continue co_await co_return co_yield decltype default
+    delete do double dynamic_cast else enum explicit export extern false float for
+    friend goto if inline int long mutable namespace new noexcept not not_eq
+    nullptr operator or or_eq private protected public register reinterpret_cast
+    requires return short signed sizeof static static_assert static_cast struct
+    switch template this thread_local throw true try typedef typeid typename union
+    unsigned using virtual void volatile wchar_t while xor xor_eq'''.split())
+
+
+GROUP_REG_LIMIT = 2048  # clang's default fold-expression depth (-fbracket-depth)
+_LUT_RE = re.compile(r'LUT\d+[LH]$')
+
+
+def split_lut(p: Peripheral) -> Peripheral | None:
+    """Move LUT registers of an over-limit peripheral (GFXMMU) to `<name>_LUT`."""
+    if len(p.registers) <= GROUP_REG_LIMIT:
+        return None
+    lut = [r for r in p.registers if _LUT_RE.search(r.name)]
+    rest = [r for r in p.registers if not _LUT_RE.search(r.name)]
+    if not lut or max(len(lut), len(rest)) > GROUP_REG_LIMIT:
+        raise SystemExit(f'{p.name}: {len(p.registers)} registers exceed {GROUP_REG_LIMIT}')
+    p.registers = rest
+    return Peripheral(name=f'{p.name}_LUT', base_address=p.base_address,
+                      group_name=f'{p.group_name or p.name}_LUT', registers=lut,
+                      derived_from=p.derived_from and f'{p.derived_from}_LUT')
+
+
+def escape_keyword(name: str) -> str:
+    return f'{name}_' if name.lower() in CPP_KEYWORDS else name
 
 
 def mcu_name_from_svd(svd_path: str) -> str:
