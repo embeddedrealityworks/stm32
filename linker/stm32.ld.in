@@ -81,6 +81,9 @@ __data_size = SIZEOF(.data);
   _ebss = .;
 } >ram
 
+__heap_start = _ebss;
+__heap_end = _estack - @stack_size@;
+
 /DISCARD/ :
 {
   libc.a:* ( * )
@@ -92,3 +95,4 @@ __data_size = SIZEOF(.data);
 
 /* LTO can silently drop the table: the image would link but never boot */
 ASSERT(SIZEOF(.isr_vector) > 0, "vector table missing from .isr_vector")
+ASSERT(__heap_end >= __heap_start, "RAM too small for .data, .bss and the stack")
