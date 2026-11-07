@@ -162,17 +162,13 @@ all F2 and N6 parts say `false`.
 
 Nothing can currently consume the generator, so this comes first.
 
-Already done: the `meson.build` typos, `linker/stm32.ld.in`, the Groov and `ut`
-wraps, `tests/meson.build`, and cross files for every core.
+Already done: the `meson.build` and `docs/meson.build` typos, `linker/stm32.ld.in`
+including `__heap_start` and `__heap_end`, the Groov and `ut` wraps,
+`tests/meson.build` including the `boostut_dep` fix, and cross files for every core.
 
-An F103 firmware image already links on LLVM 23 in a scratch copy, using pregenerated
-headers, undotted paths, and the first three fixes below applied by hand.
+An F103 firmware image links on LLVM 23 in a scratch copy with pregenerated headers
+and undotted paths.
 
-* Fix `tests/meson.build`: the `ut` subproject exports `boostut_dep`, not `ut_dep`.
-* Fix `docs/meson.build`: the comma before `input:` is missing.
-* Define `__heap_start` and `__heap_end` in `linker/stm32.ld.in`. The link fails
-  on both without them. `ioc-parse.py` already reports `heap_size` and `stack_size`,
-  but `linker/meson.build` does not pass them on.
 * Make dotted paths compile on libc++, in the `cpp-std-extensions` dependency.
 * Run the generator from Meson for the selected SVD only (see <<roadmap-decisions>>).
   Today `ioc-parse.py` exits with `no header under include/stm32/f1/` because it
