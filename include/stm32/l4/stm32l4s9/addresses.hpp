@@ -25,6 +25,7 @@ namespace firewall { inline constexpr std::uint32_t FIREWALL_BASE = 0x4001'1c00;
 namespace flash { inline constexpr std::uint32_t FLASH_BASE = 0x4002'2000; } // namespace flash
 namespace fmc { inline constexpr std::uint32_t FMC_BASE = 0xa000'0000; } // namespace fmc
 namespace gfxmmu { inline constexpr std::uint32_t GFXMMU_BASE = 0x4002'c000; } // namespace gfxmmu
+namespace gfxmmu_lut { inline constexpr std::uint32_t GFXMMU_LUT_BASE = 0x4002'c000; } // namespace gfxmmu_lut
 namespace gpioa { inline constexpr std::uint32_t GPIOA_BASE = 0x4800'0000; } // namespace gpioa
 namespace gpiob { inline constexpr std::uint32_t GPIOB_BASE = 0x4800'0400; } // namespace gpiob
 namespace gpioc { inline constexpr std::uint32_t GPIOC_BASE = 0x4800'0800; } // namespace gpioc

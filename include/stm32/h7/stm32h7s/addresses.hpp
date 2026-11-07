@@ -26,6 +26,7 @@ namespace fdcan2 { inline constexpr std::uint32_t FDCAN2_BASE = 0x4000'a400; } /
 namespace flash { inline constexpr std::uint32_t FLASH_BASE = 0x5200'2000; } // namespace flash
 namespace fmc { inline constexpr std::uint32_t FMC_BASE = 0x5200'4000; } // namespace fmc
 namespace gfxmmu { inline constexpr std::uint32_t GFXMMU_BASE = 0x5201'0000; } // namespace gfxmmu
+namespace gfxmmu_lut { inline constexpr std::uint32_t GFXMMU_LUT_BASE = 0x5201'0000; } // namespace gfxmmu_lut
 namespace gfxtim { inline constexpr std::uint32_t GFXTIM_BASE = 0x5000'4000; } // namespace gfxtim
 namespace gpdma { inline constexpr std::uint32_t GPDMA_BASE = 0x4002'1000; } // namespace gpdma
 namespace gpioa { inline constexpr std::uint32_t GPIOA_BASE = 0x5802'0000; } // namespace gpioa

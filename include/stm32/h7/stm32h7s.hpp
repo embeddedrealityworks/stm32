@@ -19,6 +19,7 @@
 #include "stm32h7s/flash.hpp"
 #include "stm32h7s/fmc.hpp"
 #include "stm32h7s/gfxmmu.hpp"
+#include "stm32h7s/gfxmmu_lut.hpp"
 #include "stm32h7s/gfxtim.hpp"
 #include "stm32h7s/gpdma.hpp"
 #include "stm32h7s/gpio.hpp"
@@ -106,6 +107,8 @@ inline constexpr auto flash = stm32h7s::flash::flash_t<stm32h7s::flash::FLASH_BA
 inline constexpr auto fmc = stm32h7s::fmc::fmc_t<stm32h7s::fmc::FMC_BASE>{};
 
 inline constexpr auto gfxmmu = stm32h7s::gfxmmu::gfxmmu_t<stm32h7s::gfxmmu::GFXMMU_BASE>{};
+
+inline constexpr auto gfxmmu_lut = stm32h7s::gfxmmu_lut::gfxmmu_lut_t<stm32h7s::gfxmmu_lut::GFXMMU_LUT_BASE>{};
 
 inline constexpr auto gfxtim = stm32h7s::gfxtim::gfxtim_t<stm32h7s::gfxtim::GFXTIM_BASE>{};
 

@@ -29,7 +29,7 @@
 #include "stm32wl33/rtc.hpp"
 #include "stm32wl33/spi.hpp"
 #include "stm32wl33/spi3.hpp"
-#include "stm32wl33/static.hpp"
+#include "stm32wl33/static_.hpp"
 #include "stm32wl33/status.hpp"
 #include "stm32wl33/switchable.hpp"
 #include "stm32wl33/system_ctrl.hpp"
@@ -98,7 +98,7 @@ inline constexpr auto spi = stm32wl33::spi::spi_t<stm32wl33::spi::SPI_BASE>{};
 
 inline constexpr auto spi3 = stm32wl33::spi3::spi3_t<stm32wl33::spi3::SPI3_BASE>{};
 
-inline constexpr auto static = stm32wl33::static::static_t<stm32wl33::static::STATIC_BASE>{};
+inline constexpr auto static_ = stm32wl33::static_::static__t<stm32wl33::static_::STATIC__BASE>{};
 
 inline constexpr auto status = stm32wl33::status::status_t<stm32wl33::status::STATUS_BASE>{};
 

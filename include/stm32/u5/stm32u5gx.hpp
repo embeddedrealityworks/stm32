@@ -22,6 +22,7 @@
 #include "stm32u5gx/fmac.hpp"
 #include "stm32u5gx/fmc.hpp"
 #include "stm32u5gx/gfxmmu.hpp"
+#include "stm32u5gx/gfxmmu_lut.hpp"
 #include "stm32u5gx/gfxtim.hpp"
 #include "stm32u5gx/gpdma.hpp"
 #include "stm32u5gx/gpio.hpp"
@@ -122,6 +123,8 @@ inline constexpr auto fmac = stm32u5gx::fmacx::fmacx_t<"fmac",stm32u5gx::fmac::F
 inline constexpr auto fmc = stm32u5gx::fmcx::fmcx_t<"fmc",stm32u5gx::fmc::FMC_BASE>{};
 
 inline constexpr auto gfxmmu = stm32u5gx::gfxmmux::gfxmmux_t<"gfxmmu",stm32u5gx::gfxmmu::GFXMMU_BASE>{};
+
+inline constexpr auto gfxmmu_lut = stm32u5gx::gfxmmu_lutx::gfxmmu_lutx_t<"gfxmmu_lut",stm32u5gx::gfxmmu_lut::GFXMMU_LUT_BASE>{};
 
 inline constexpr auto gfxtim = stm32u5gx::gfxtimx::gfxtimx_t<"gfxtim",stm32u5gx::gfxtim::GFXTIM_BASE>{};
 
@@ -298,6 +301,8 @@ inline constexpr auto sec_fmac = stm32u5gx::fmacx::fmacx_t<"sec_fmac",stm32u5gx:
 inline constexpr auto sec_fmc = stm32u5gx::fmcx::fmcx_t<"sec_fmc",stm32u5gx::sec_fmc::SEC_FMC_BASE>{};
 
 inline constexpr auto sec_gfxmmu = stm32u5gx::gfxmmux::gfxmmux_t<"sec_gfxmmu",stm32u5gx::sec_gfxmmu::SEC_GFXMMU_BASE>{};
+
+inline constexpr auto sec_gfxmmu_lut = stm32u5gx::gfxmmu_lutx::gfxmmu_lutx_t<"sec_gfxmmu_lut",stm32u5gx::sec_gfxmmu_lut::SEC_GFXMMU_LUT_BASE>{};
 
 inline constexpr auto sec_gfxtim = stm32u5gx::gfxtimx::gfxtimx_t<"sec_gfxtim",stm32u5gx::sec_gfxtim::SEC_GFXTIM_BASE>{};
 

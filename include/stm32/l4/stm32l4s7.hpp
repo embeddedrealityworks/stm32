@@ -19,6 +19,7 @@
 #include "stm32l4s7/flash.hpp"
 #include "stm32l4s7/fmc.hpp"
 #include "stm32l4s7/gfxmmu.hpp"
+#include "stm32l4s7/gfxmmu_lut.hpp"
 #include "stm32l4s7/gpio.hpp"
 #include "stm32l4s7/hash.hpp"
 #include "stm32l4s7/i2c.hpp"
@@ -88,6 +89,8 @@ inline constexpr auto flash = stm32l4s7::flash::flash_t<stm32l4s7::flash::FLASH_
 inline constexpr auto fmc = stm32l4s7::fmc::fmc_t<stm32l4s7::fmc::FMC_BASE>{};
 
 inline constexpr auto gfxmmu = stm32l4s7::gfxmmu::gfxmmu_t<stm32l4s7::gfxmmu::GFXMMU_BASE>{};
+
+inline constexpr auto gfxmmu_lut = stm32l4s7::gfxmmu_lut::gfxmmu_lut_t<stm32l4s7::gfxmmu_lut::GFXMMU_LUT_BASE>{};
 
 inline constexpr auto gpioa = stm32l4s7::gpioa::gpioa_t<stm32l4s7::gpioa::GPIOA_BASE>{};
 

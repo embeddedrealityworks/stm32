@@ -6,11 +6,11 @@
 namespace erworks::stm32::stm32wl33 {
 namespace regs {
 
-// static_as_qi_ctrl_v1: AS_QI_CTRL
+// static__as_qi_ctrl_v1: AS_QI_CTRL
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using static_as_qi_ctrl_v1_tt =
+using static__as_qi_ctrl_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -25,22 +25,22 @@ using static_as_qi_ctrl_v1_tt =
                groov::field<"pqi_thr", std::uint8_t, 12, 9>,
                groov::field<"rssi_thr", std::uint16_t, 8, 0>>;
 
-// static_crc_init_v1: CRC_INIT
+// static__crc_init_v1: CRC_INIT
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using static_crc_init_v1_tt =
+using static__crc_init_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
              common::access::rw,
                groov::field<"crc_init_val", std::uint32_t, 31, 0>>;
 
-// static_databuffer0_ptr_v1: DATABUFFER0_PTR
+// static__databuffer0_ptr_v1: DATABUFFER0_PTR
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using static_databuffer0_ptr_v1_tt =
+using static__databuffer0_ptr_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -48,11 +48,11 @@ using static_databuffer0_ptr_v1_tt =
                groov::field<"databuffer0_ptr", std::uint32_t, 31, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
-// static_databuffer1_ptr_v1: DATABUFFER1_PTR
+// static__databuffer1_ptr_v1: DATABUFFER1_PTR
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using static_databuffer1_ptr_v1_tt =
+using static__databuffer1_ptr_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -60,11 +60,11 @@ using static_databuffer1_ptr_v1_tt =
                groov::field<"databuffer1_ptr", std::uint32_t, 31, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
-// static_databuffer_size_v1: DATABUFFER_SIZE
+// static__databuffer_size_v1: DATABUFFER_SIZE
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using static_databuffer_size_v1_tt =
+using static__databuffer_size_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -72,11 +72,11 @@ using static_databuffer_size_v1_tt =
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"databuffer_size", std::uint16_t, 15, 0>>;
 
-// static_dsss_ctrl_v1: DSSS_CTRL
+// static__dsss_ctrl_v1: DSSS_CTRL
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using static_dsss_ctrl_v1_tt =
+using static__dsss_ctrl_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -88,11 +88,11 @@ using static_dsss_ctrl_v1_tt =
                groov::field<"spreading_exp", std::uint8_t, 6, 4>,
                groov::field<"acq_window", std::uint8_t, 3, 0>>;
 
-// static_if_ctrl_v1: IF_CTRL
+// static__if_ctrl_v1: IF_CTRL
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using static_if_ctrl_v1_tt =
+using static__if_ctrl_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -103,11 +103,11 @@ using static_if_ctrl_v1_tt =
                groov::field<"reserved0", std::uint8_t, 15, 13, common::access::ro>,
                groov::field<"if_offset_dig", std::uint16_t, 12, 0>>;
 
-// static_iqc_config_v1: IQC_CONFIG
+// static__iqc_config_v1: IQC_CONFIG
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using static_iqc_config_v1_tt =
+using static__iqc_config_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -118,11 +118,11 @@ using static_iqc_config_v1_tt =
                groov::field<"reserved0", std::uint8_t, 28, 24, common::access::ro>,
                groov::field<"iqc_correct_in", std::uint32_t, 23, 0>>;
 
-// static_pa_config_v1: PA_CONFIG
+// static__pa_config_v1: PA_CONFIG
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using static_pa_config_v1_tt =
+using static__pa_config_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -139,11 +139,11 @@ using static_pa_config_v1_tt =
                groov::field<"pa_level_max_index", std::uint8_t, 4, 2>,
                groov::field<"pa_ramp_step_width", std::uint8_t, 1, 0>>;
 
-// static_pa_level_3_0_v1: PA_LEVEL_3_0
+// static__pa_level_3_0_v1: PA_LEVEL_3_0
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using static_pa_level_3_0_v1_tt =
+using static__pa_level_3_0_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -153,11 +153,11 @@ using static_pa_level_3_0_v1_tt =
                groov::field<"pa_level1", std::uint8_t, 15, 8>,
                groov::field<"pa_level0", std::uint8_t, 7, 0>>;
 
-// static_pa_level_7_4_v1: PA_LEVEL_7_4
+// static__pa_level_7_4_v1: PA_LEVEL_7_4
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using static_pa_level_7_4_v1_tt =
+using static__pa_level_7_4_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -167,11 +167,11 @@ using static_pa_level_7_4_v1_tt =
                groov::field<"pa_level5", std::uint8_t, 15, 8>,
                groov::field<"pa_level4", std::uint8_t, 7, 0>>;
 
-// static_pckt_config_v1: PCKT_CONFIG
+// static__pckt_config_v1: PCKT_CONFIG
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using static_pckt_config_v1_tt =
+using static__pckt_config_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -187,11 +187,11 @@ using static_pckt_config_v1_tt =
                groov::field<"secondary_sync_sel", bool, 3, 3>,
                groov::field<"crc_mode", std::uint8_t, 2, 0>>;
 
-// static_pckt_ctrl_v1: PCKT_CTRL
+// static__pckt_ctrl_v1: PCKT_CTRL
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using static_pckt_ctrl_v1_tt =
+using static__pckt_ctrl_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -217,22 +217,22 @@ using static_pckt_ctrl_v1_tt =
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
                groov::field<"pckt_format", bool, 0, 0>>;
 
-// static_sec_sync_v1: SEC_SYNC
+// static__sec_sync_v1: SEC_SYNC
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using static_sec_sync_v1_tt =
+using static__sec_sync_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
              common::access::rw,
                groov::field<"sec_sync", std::uint32_t, 31, 0>>;
 
-// static_sync_v1: SYNC
+// static__sync_v1: SYNC
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using static_sync_v1_tt =
+using static__sync_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -241,71 +241,71 @@ using static_sync_v1_tt =
 
 } // namespace regs
 
-namespace static {
+namespace static_ {
   template <stdx::ct_string name,
             std::uint32_t   baseaddress,
             std::uint32_t   offset>
-  using pckt_config_tt = regs::static_pckt_config_v1_tt<name, baseaddress, offset>;
+  using pckt_config_tt = regs::static__pckt_config_v1_tt<name, baseaddress, offset>;
   template <stdx::ct_string name,
             std::uint32_t   baseaddress,
             std::uint32_t   offset>
-  using sync_tt = regs::static_sync_v1_tt<name, baseaddress, offset>;
+  using sync_tt = regs::static__sync_v1_tt<name, baseaddress, offset>;
   template <stdx::ct_string name,
             std::uint32_t   baseaddress,
             std::uint32_t   offset>
-  using sec_sync_tt = regs::static_sec_sync_v1_tt<name, baseaddress, offset>;
+  using sec_sync_tt = regs::static__sec_sync_v1_tt<name, baseaddress, offset>;
   template <stdx::ct_string name,
             std::uint32_t   baseaddress,
             std::uint32_t   offset>
-  using crc_init_tt = regs::static_crc_init_v1_tt<name, baseaddress, offset>;
+  using crc_init_tt = regs::static__crc_init_v1_tt<name, baseaddress, offset>;
   template <stdx::ct_string name,
             std::uint32_t   baseaddress,
             std::uint32_t   offset>
-  using pckt_ctrl_tt = regs::static_pckt_ctrl_v1_tt<name, baseaddress, offset>;
+  using pckt_ctrl_tt = regs::static__pckt_ctrl_v1_tt<name, baseaddress, offset>;
   template <stdx::ct_string name,
             std::uint32_t   baseaddress,
             std::uint32_t   offset>
-  using databuffer0_ptr_tt = regs::static_databuffer0_ptr_v1_tt<name, baseaddress, offset>;
+  using databuffer0_ptr_tt = regs::static__databuffer0_ptr_v1_tt<name, baseaddress, offset>;
   template <stdx::ct_string name,
             std::uint32_t   baseaddress,
             std::uint32_t   offset>
-  using databuffer1_ptr_tt = regs::static_databuffer1_ptr_v1_tt<name, baseaddress, offset>;
+  using databuffer1_ptr_tt = regs::static__databuffer1_ptr_v1_tt<name, baseaddress, offset>;
   template <stdx::ct_string name,
             std::uint32_t   baseaddress,
             std::uint32_t   offset>
-  using databuffer_size_tt = regs::static_databuffer_size_v1_tt<name, baseaddress, offset>;
+  using databuffer_size_tt = regs::static__databuffer_size_v1_tt<name, baseaddress, offset>;
   template <stdx::ct_string name,
             std::uint32_t   baseaddress,
             std::uint32_t   offset>
-  using pa_level_3_0_tt = regs::static_pa_level_3_0_v1_tt<name, baseaddress, offset>;
+  using pa_level_3_0_tt = regs::static__pa_level_3_0_v1_tt<name, baseaddress, offset>;
   template <stdx::ct_string name,
             std::uint32_t   baseaddress,
             std::uint32_t   offset>
-  using pa_level_7_4_tt = regs::static_pa_level_7_4_v1_tt<name, baseaddress, offset>;
+  using pa_level_7_4_tt = regs::static__pa_level_7_4_v1_tt<name, baseaddress, offset>;
   template <stdx::ct_string name,
             std::uint32_t   baseaddress,
             std::uint32_t   offset>
-  using pa_config_tt = regs::static_pa_config_v1_tt<name, baseaddress, offset>;
+  using pa_config_tt = regs::static__pa_config_v1_tt<name, baseaddress, offset>;
   template <stdx::ct_string name,
             std::uint32_t   baseaddress,
             std::uint32_t   offset>
-  using if_ctrl_tt = regs::static_if_ctrl_v1_tt<name, baseaddress, offset>;
+  using if_ctrl_tt = regs::static__if_ctrl_v1_tt<name, baseaddress, offset>;
   template <stdx::ct_string name,
             std::uint32_t   baseaddress,
             std::uint32_t   offset>
-  using as_qi_ctrl_tt = regs::static_as_qi_ctrl_v1_tt<name, baseaddress, offset>;
+  using as_qi_ctrl_tt = regs::static__as_qi_ctrl_v1_tt<name, baseaddress, offset>;
   template <stdx::ct_string name,
             std::uint32_t   baseaddress,
             std::uint32_t   offset>
-  using iqc_config_tt = regs::static_iqc_config_v1_tt<name, baseaddress, offset>;
+  using iqc_config_tt = regs::static__iqc_config_v1_tt<name, baseaddress, offset>;
   template <stdx::ct_string name,
             std::uint32_t   baseaddress,
             std::uint32_t   offset>
-  using dsss_ctrl_tt = regs::static_dsss_ctrl_v1_tt<name, baseaddress, offset>;
+  using dsss_ctrl_tt = regs::static__dsss_ctrl_v1_tt<name, baseaddress, offset>;
 
   template <std::uint32_t baseaddress>
-  using static_t =
-    groov::group<"static",
+  using static__t =
+    groov::group<"static_",
                  groov::mmio_bus<>,
                  pckt_config_tt<"pckt_config", baseaddress, 0x0>,
                  sync_tt<"sync", baseaddress, 0x4>,
@@ -323,5 +323,5 @@ namespace static {
                  iqc_config_tt<"iqc_config", baseaddress, 0x34>,
                  dsss_ctrl_tt<"dsss_ctrl", baseaddress, 0x38>>;
 
-} // namespace static
+} // namespace static_
 } // namespace erworks::stm32::stm32wl33

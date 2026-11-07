@@ -19,6 +19,7 @@
 #include "stm32n645/fdcan.hpp"
 #include "stm32n645/fmc.hpp"
 #include "stm32n645/gfxmmu.hpp"
+#include "stm32n645/gfxmmu_lut.hpp"
 #include "stm32n645/gfxtim.hpp"
 #include "stm32n645/gpdma.hpp"
 #include "stm32n645/gpio.hpp"
@@ -180,7 +181,11 @@ inline constexpr auto fmc1_s = stm32n645::fmcx::fmcx_t<"fmc1_s",stm32n645::fmc1_
 
 inline constexpr auto gfxmmu = stm32n645::gfxmmux::gfxmmux_t<"gfxmmu",stm32n645::gfxmmu::GFXMMU_BASE>{};
 
+inline constexpr auto gfxmmu_lut = stm32n645::gfxmmu_lutx::gfxmmu_lutx_t<"gfxmmu_lut",stm32n645::gfxmmu_lut::GFXMMU_LUT_BASE>{};
+
 inline constexpr auto gfxmmu_s = stm32n645::gfxmmux::gfxmmux_t<"gfxmmu_s",stm32n645::gfxmmu_s::GFXMMU_S_BASE>{};
+
+inline constexpr auto gfxmmu_s_lut = stm32n645::gfxmmu_lutx::gfxmmu_lutx_t<"gfxmmu_s_lut",stm32n645::gfxmmu_s_lut::GFXMMU_S_LUT_BASE>{};
 
 inline constexpr auto gfxtim = stm32n645::gfxtimx::gfxtimx_t<"gfxtim",stm32n645::gfxtim::GFXTIM_BASE>{};
 
