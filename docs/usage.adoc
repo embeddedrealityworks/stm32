@@ -3,21 +3,31 @@
 Use as meson subproject.
 
 subprojects/stm32.wrap:
-[source, meson]
----
+[source, ini]
+----
 [wrap-git]
 url = https://github.com/embeddedrealityworks/stm32.git
----
+----
 
-meson.build:
+meson.build (the `.ioc` path must be absolute):
 [source, meson]
----
-stm32_sub = subproject('stm32', default_options: ['ioc=project.ioc'])
+----
+stm32_sub = subproject('stm32',
+  default_options: ['ioc=' + meson.current_source_dir() / 'project.ioc'])
 stm32_dep = stm32_sub.get_variable('stm32_dep')
----
+----
+
+Configure with `tests/data/toolchain.txt`. It holds only the toolchain;
+`-mcpu`, `-mfpu` and `-mfloat-abi` come from the part in the `.ioc`, through
+`stm32_dep`:
+
+[source, sh]
+----
+meson setup build --cross-file toolchain.txt
+----
 
 Then in your C++ code, include the header file:
 [source,cpp]
----
+----
 #include <stm32/mcu.hpp>
----
+----
