@@ -1,3 +1,4 @@
+#include <__verbose_abort>
 #include <algorithm>
 #include <cstdint>
 
@@ -31,6 +32,7 @@ extern "C" void _svcall() __attribute__((weak, alias("_default")));
 extern "C" void _debugmon() __attribute__((weak, alias("_default")));
 extern "C" void _pendsv() __attribute__((weak, alias("_default")));
 extern "C" void _systick() __attribute__((weak, alias("_default")));
+extern "C" void _exit(int e) __attribute__((weak, alias("_default")));
 
 // Weak aliases for peripheral interrupt handlers
 
@@ -70,6 +72,14 @@ extern "C" void _reset() {
 
 extern "C" void _default() {
   while (true) {}
+}
+
+// No semihosting: abort() and libc++ assertions trap into the HardFault handler.
+// Weak, so the HAL can replace them with real debug output later.
+
+[[noreturn, gnu::weak]] void
+std::__libcpp_verbose_abort(char const *, ...) noexcept {
+  __builtin_trap();
 }
 
 // NOLINTEND:(*-identifier-naming)
