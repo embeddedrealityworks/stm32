@@ -9,43 +9,22 @@ Usage: ioc-parse.py [--format ini|kv|hpp] <input.ioc> [output]
 """
 
 import argparse
+import csv
 import re
 import sys
 from pathlib import Path
 
 
-FAMILY_CORES = {
-    "F0": "cortex-m0",    "F1": "cortex-m3",    "F2": "cortex-m3",
-    "F3": "cortex-m4",    "F4": "cortex-m4",    "F7": "cortex-m7",
-    "G0": "cortex-m0plus","G4": "cortex-m4",    "H7": "cortex-m7",
-    "L0": "cortex-m0plus","L1": "cortex-m3",    "L4": "cortex-m4",
-    "L5": "cortex-m33",   "U5": "cortex-m33",   "WB": "cortex-m4",
-    "WL": "cortex-m4",
-}
+ROOT = Path(__file__).resolve().parent.parent
+HEADER_ROOT = ROOT / "include" / "stm32"
+SVD_ROOT = ROOT / "svd"
+# Per-part core, flash and RAM; regenerate with scripts/stm32-parts.py
+PARTS_CSV = ROOT / "scripts" / "stm32-parts.csv"
 
-FAMILY_FPU = {
-    "F0": "none",         "F1": "none",         "F2": "none",
-    "F3": "fpv4-sp-d16",  "F4": "fpv4-sp-d16",  "F7": "fpv5-sp-d16",
-    "G0": "none",         "G4": "fpv4-sp-d16",  "H7": "fpv5-d16",
-    "L0": "none",         "L1": "none",         "L4": "fpv4-sp-d16",
-    "L5": "fpv5-sp-d16",  "U5": "fpv5-sp-d16",  "WB": "fpv4-sp-d16",
-    "WL": "none",
-}
-
-# Flash size code (4th char of part number) → KB
-FLASH_SIZES = {
-    "4": 16,  "6": 32,  "8": 64,  "B": 128, "C": 256,
-    "D": 384, "E": 512, "F": 768, "G": 1024,"H": 1536,"I": 2048,
-}
-
-# Default RAM by family (KB)
-FAMILY_RAM = {
-    "F0": 8,   "F1": 20,  "F2": 128, "F3": 40,  "F4": 128,
-    "F7": 256, "G0": 8,   "G4": 32,  "H7": 512, "L0": 8,
-    "L1": 32,  "L4": 96,  "L5": 256, "U5": 256, "WB": 64, "WL": 64,
-}
-
-HEADER_ROOT = Path(__file__).resolve().parent.parent / "include" / "stm32"
+# Core header used by the generated MCU header -> -mcpu
+HEADER_CORES = {"cm0": "cortex-m0", "cm0p": "cortex-m0plus", "cm3": "cortex-m3",
+                "cm4": "cortex-m4", "cm7": "cortex-m7", "cm33": "cortex-m33",
+                "cm55": "cortex-m55"}
 
 # IOC RCC key → output property name
 # CubeMX quirks: oscillator inputs use _VALUE (all-caps), derived freqs
@@ -150,47 +129,72 @@ def find_mcu_header(family: str, part: str) -> str | None:
     return best[2] if best else None
 
 
+def find_part(name: str) -> dict[str, str] | None:
+    """Row of stm32-parts.csv whose part number is the longest prefix of `name`."""
+    name = name.upper()
+    with PARTS_CSV.open() as f:
+        rows = [r for r in csv.DictReader(f) if name.startswith(r["part"])]
+    return max(rows, key=lambda r: len(r["part"]), default=None)
+
+
+def fpu_for(core: str, line: str, stem: str) -> str:
+    """-mfpu for the part, 'none', or 'auto' where -mcpu implies it (cortex-m55)."""
+    if core in ("cortex-m0", "cortex-m0plus", "cortex-m3"):
+        return "none"
+    svd = next(p for p in SVD_ROOT.glob("*.svd") if p.stem.lower() == stem)
+    m = re.search(r"<fpuPresent>\s*(\w+)", svd.read_text())
+    if m and m.group(1).lower() in ("false", "0"):
+        return "none"  # WL5x, WLE5
+    if core == "cortex-m7":  # the SVDs have no fpuDP
+        return "fpv5-d16" if line.startswith(("h7", "f76", "f77")) else "fpv5-sp-d16"
+    return {"cortex-m4": "fpv4-sp-d16", "cortex-m33": "fpv5-sp-d16"}.get(core, "auto")
+
+
 def extract_mcu_info(raw: dict[str, str]) -> dict[str, str]:
     name = raw.get("Mcu.UserName", raw.get("Mcu.Name", ""))
     info: dict[str, str] = {"mcu_name": name}
 
     # e.g. STM32F103C8Tx, STM32G0B1RETx, STM32WLE5JCIx, STM32WBA55CGUx
     m = re.match(r"STM32(WBA|WB|WL|GB|[A-Z]\d)([0-9A-Z]{2})([A-Z])([A-Z0-9])([A-Z])", name)
-    if m:
-        family     = m.group(1)
-        flash_code = m.group(4)
-        info["mcu_family"]  = family.lower()
-        info["mcu_line"]    = f"{family.lower()}{m.group(2)}"
-        info["mcu_core"]    = FAMILY_CORES.get(family, "cortex-m3")
-        info["mcu_fpu"]     = FAMILY_FPU.get(family, "none")
-        info["flash_kb"]    = str(FLASH_SIZES.get(flash_code, 64))
-        info["ram_kb"]      = str(FAMILY_RAM.get(family, 20))
+    if not m:
+        sys.exit(f"Error: cannot parse STM32 part number {name!r} (Mcu.UserName)")
+    family = m.group(1).lower()
+    info["mcu_family"] = family
+    info["mcu_line"] = f"{family}{m.group(2).lower()}"
 
     if "Mcu.Package" in raw:
         info["mcu_package"] = raw["Mcu.Package"]
 
     # Header for this part: include/stm32/<mcu_family>/<stm32_mcu>.hpp
-    if "mcu_line" in info:
-        stem = find_mcu_header(info["mcu_family"], name)
-        if stem is None:
-            sys.exit(f"Error: no header under include/stm32/{info['mcu_family']}/ for {name}")
-        info["stm32_mcu"] = stem
+    stem = find_mcu_header(family, name)
+    if stem is None:
+        sys.exit(f"Error: no header under include/stm32/{family}/ for {name}")
+    info["stm32_mcu"] = stem
 
+    part = find_part(name)
+    if part is None:
+        sys.exit(f"Error: {name} is not in {PARTS_CSV.name}")
+    if part["flash_kb"] == "0" or part["ram_kb"] == "0":
+        sys.exit(f"Error: {name} has no internal flash or RAM to link into")
+
+    header = (HEADER_ROOT / family / f"{stem}.hpp").read_text()
+    m = re.search(r"core/(cm\w+)\.hpp", header)
+    header_core = HEADER_CORES[m.group(1)] if m else part["core"]
+    # 16 SVDs say CM0 for M0+ parts; any other mismatch means the wrong header.
+    if header_core != part["core"] and (header_core, part["core"]) != ("cortex-m0", "cortex-m0plus"):
+        sys.exit(f"Error: {name} is a {part['core']}, but {stem}.hpp is for {header_core}")
+
+    info["mcu_core"] = part["core"]
+    info["mcu_fpu"] = fpu_for(part["core"], info["mcu_line"], stem)
+    for k in ("flash_origin", "flash_kb", "ram_origin", "ram_kb"):
+        info[k] = part[k]
     return info
 
 
 def extract_memory(info: dict[str, str], raw: dict[str, str]) -> dict[str, str]:
-    family   = info.get("mcu_family", "f1").upper()
-    flash_kb = int(info.get("flash_kb", 64))
-    ram_kb   = int(info.get("ram_kb", 20))
-
-    ram_origin = "0x24000000" if family == "H7" else "0x20000000"
-
+    mem = {k: info[k] for k in ("flash_origin", "flash_kb", "ram_origin", "ram_kb") if k in info}
     return {
-        "flash_origin": "0x08000000",
-        "flash_kb":     str(flash_kb),
-        "ram_origin":   ram_origin,
-        "ram_kb":       str(ram_kb),
+        **mem,
         "heap_size":    raw.get("ProjectManager.HeapSize",  "0x200"),
         "stack_size":   raw.get("ProjectManager.StackSize", "0x400"),
     }
