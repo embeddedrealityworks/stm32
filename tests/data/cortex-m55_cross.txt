@@ -4,7 +4,7 @@ common_args = [
     '-mcpu=cortex-m55',
     '-mfloat-abi=hard',
     '--sysroot='+sys_root,
-]
+  ]
 link_args = ['-rtlib=compiler-rt', '-stdlib=libc++', '-nostartfiles', '-lsemihost']
 
 [built-in options]
