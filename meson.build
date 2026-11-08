@@ -3,6 +3,14 @@ project('stm32',
   version: '0.1.0',
   default_options: [
     'cpp_std=c++23',
+    'warning_level=3',
+    'cpp_eh=none',
+    'cpp_rtti=false',
+    'strip=true',
+    'optimization=s',
+    'b_lto=true',
+    'werror=true',
+    'default_library=static',
     ],
   meson_version: '>=1.10')
 
@@ -42,13 +50,26 @@ endforeach
 
 ioc_conf = configuration_data(ioc)
 
+# CPU flags come from the part. They also go on stm32_dep, because a subproject
+# may not use add_global_arguments.
+mcu_args = ['-mcpu=' + ioc['mcu_core']]
+if ioc['mcu_fpu'] == 'none'
+  mcu_args += '-mfloat-abi=soft'
+elif ioc['mcu_fpu'] == 'auto'
+  mcu_args += '-mfloat-abi=hard' # the FPU -mcpu implies
+else
+  mcu_args += ['-mfpu=' + ioc['mcu_fpu'], '-mfloat-abi=hard']
+endif
+add_project_arguments(mcu_args, language: 'cpp')
+add_project_link_arguments(mcu_args, language: 'cpp')
+
 subdir('include/stm32')
 subdir('linker')
 subdir('src')
 
 inc = include_directories('include')
 
-stm32_lib = static_library(
+stm32_lib = library(
   'stm32_lib',
   stm32_src,
   )
@@ -57,7 +78,11 @@ stm32_dep = declare_dependency(
   include_directories: inc,
   dependencies: [groov_dep],
   link_with: stm32_lib,
-  link_args: ['-T', ld_script.full_path()],
+  compile_args: mcu_args,
+  link_args: ['-T', ld_script.full_path()] + mcu_args
+    # meson applies these only when compiling; clang picks the runtime variant from them at link.
+    + (get_option('cpp_eh') == 'none' ? ['-fno-exceptions'] : [])
+    + (get_option('cpp_rtti') ? [] : ['-fno-rtti']),
   )
 
 if get_option('build-tests')

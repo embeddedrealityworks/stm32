@@ -1,6 +1,23 @@
 [constants]
 toolchain = '/opt/toolchain/llvm-23'
 sys_root = toolchain / 'lib/clang-runtimes'
+# -mcpu/-mfpu/-mfloat-abi are added by meson.build from the .ioc part.
+common_args = ['--target=arm-none-eabi', '--sysroot=' + sys_root]
+link_args = ['-rtlib=compiler-rt', '-stdlib=libc++', '-nostartfiles']
+
+[built-in options]
+c_args = common_args
+cpp_args = common_args
+c_link_args = common_args + link_args
+cpp_link_args = common_args + link_args
+
+[host_machine]
+cpu = 'cortex-m'
+cpu_family = 'arm'
+endian = 'little'
+system = 'baremetal'
+subsystem = 'none'
+kernel = 'none'
 
 [binaries]
 c = [toolchain / 'bin/clang']
