@@ -724,15 +724,6 @@ def generate_addresses_header(mcu: str, peripherals: list[Peripheral]) -> str:
 # ---------------------------------------------------------------------------
 
 
-# Instances the hand-written core header already declares in the same namespace;
-# emitting them again from the SVD (e.g. STM32F1's SCB and MPU) is a redefinition.
-def core_instances(cpu_variant: str) -> set[str]:
-    if not cpu_variant:
-        return set()
-    core_hpp = Path(__file__).parent.parent / 'include/stm32/core' / f'{cpu_variant}.hpp'
-    return set(re.findall(r'constexpr auto (\w+)', core_hpp.read_text()))
-
-
 def generate_aggregate(
     mcu: str, cpu_variant: str, peripherals: list[Peripheral],
     type_peripherals: dict[str, list[Peripheral]], shared_ns: dict[str, str | None],
@@ -749,14 +740,12 @@ def generate_aggregate(
     lines.append('')
     lines.append('namespace erworks::stm32 {')
 
-    in_core = core_instances(cpu_variant)
     for p in sorted(peripherals, key=lambda p: p.name.lower()):
         p_lower, p_upper = p.name.lower(), p.name.upper()
-        if p_lower in in_core:
-            continue
         ns = shared_ns.get(p.name)
 
-        # Already defined in erworks::stm32 by the core header (scb, mpu, ...).
+        # Already defined in erworks::stm32 by the core header (scb, mpu, ...);
+        # emitting it again from the SVD would be a redefinition.
         if p_lower in core_names:
             continue
 
@@ -818,7 +807,7 @@ def generate_irq_vector_file(mcu: str, irqs: list[Interrupt]) -> str:
 
     lines.append('')
     lines.append('extern "C" const volatile std::uintptr_t device_vector_table[]')
-    lines.append('  __attribute__((section(".isr_vector.device"))) = {')
+    lines.append('  __attribute__((section(".isr_vector.device"), used)) = {')
 
     for v in range(max_value + 1):
         comma = '' if v == max_value else ','
@@ -834,7 +823,8 @@ def generate_irq_vector_file(mcu: str, irqs: list[Interrupt]) -> str:
     return '\n'.join(lines)
 
 
-def emit_mcu_files(mcu_data: MCUData, output_base: Path, verbose: bool = False) -> None:
+def emit_mcu_files(mcu_data: MCUData, output_base: Path, src_base: Path,
+                   verbose: bool = False) -> None:
     mcu = mcu_data.mcu
     family_dir = output_base / family_from_mcu(mcu)
     mcu_dir = family_dir / mcu
@@ -854,9 +844,13 @@ def emit_mcu_files(mcu_data: MCUData, output_base: Path, verbose: bool = False) 
     (mcu_dir / 'addresses.hpp').write_text(
         generate_addresses_header(mcu, mcu_data.peripherals))
 
+    irq_path = src_base / family_from_mcu(mcu) / mcu / 'irq_vector.cpp'
     irq_vector = generate_irq_vector_file(mcu, collect_interrupts(mcu_data.peripherals))
     if irq_vector:
-        (mcu_dir / 'irq_vector.cpp').write_text(irq_vector)
+        irq_path.parent.mkdir(parents=True, exist_ok=True)
+        irq_path.write_text(irq_vector)
+    else:
+        irq_path.unlink(missing_ok=True)
 
     core_names: set[str] = set()
     if mcu_data.cpu_variant:
@@ -891,6 +885,7 @@ def main() -> int:
         description='Generate GROOV C++ headers from STM32 SVD files')
     parser.add_argument('svd_files', nargs='+', help='Input SVD file(s)')
     parser.add_argument('-o', '--output', help='Output base directory (e.g. include/stm32/)')
+    parser.add_argument('--src-output', help='Output base directory for .cpp files (e.g. src/)')
     parser.add_argument('--verbose', action='store_true', help='Print per-file progress')
     parser.add_argument('--stats', action='store_true',
                          help='Print deduplication statistics at end')
@@ -911,20 +906,15 @@ def main() -> int:
             list_interrupts(svd_path)
         return 0
 
-    if not args.output:
-        parser.error("the following arguments are required: -o/--output")
+    if not args.output or not args.src_output:
+        parser.error("the following arguments are required: -o/--output, --src-output")
     output_base = Path(args.output)
-
-    # Drop the old cross-MCU shared trees (registers now inlined per-MCU).
-    for sub in ('registers', 'peripherals'):
-        stale = output_base / 'common' / sub
-        if stale.exists():
-            shutil.rmtree(stale)
+    src_base = Path(args.src_output)
 
     all_mcu_data = [collect_mcu(svd_path, verbose=args.verbose)
                      for svd_path in args.svd_files]
     for mcu_data in all_mcu_data:
-        emit_mcu_files(mcu_data, output_base, verbose=args.verbose)
+        emit_mcu_files(mcu_data, output_base, src_base, verbose=args.verbose)
 
     if args.stats:
         total_regs = sum(d.total_regs for d in all_mcu_data)
