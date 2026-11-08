@@ -21,6 +21,9 @@ extern "C" void _default();
 extern void (*__init_array_start[])();
 extern void (*__init_array_end[])();
 
+// forward declaration of the exit function
+extern "C" [[noreturn]] void _exit(int);
+
 // Weak aliases for core exception handlers
 extern "C" void _nmi() __attribute__((weak, alias("_default")));
 extern "C" void _hardfault() __attribute__((weak, alias("_default")));
@@ -32,7 +35,6 @@ extern "C" void _svcall() __attribute__((weak, alias("_default")));
 extern "C" void _debugmon() __attribute__((weak, alias("_default")));
 extern "C" void _pendsv() __attribute__((weak, alias("_default")));
 extern "C" void _systick() __attribute__((weak, alias("_default")));
-extern "C" void _exit(int e) __attribute__((weak, alias("_default")));
 
 // Weak aliases for peripheral interrupt handlers
 
@@ -66,7 +68,10 @@ extern "C" void _reset() {
   std::fill(&_sbss, &_ebss, 0u);
   std::for_each(__init_array_start, __init_array_end,
                 [](auto init_func) { init_func(); });
-  main();
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wmain"
+  _exit(main());
+#pragma clang diagnostic pop
   while (true) {}
 }
 
@@ -74,10 +79,19 @@ extern "C" void _default() {
   while (true) {}
 }
 
+
+// No semihosting: exit() halts.
+
+extern "C" void _exit(int) {
+  asm volatile("cpsid i" ::: "memory");
+  while (true) {
+    asm volatile("wfi");
+  }
+}
+
 // No semihosting: abort() and libc++ assertions trap into the HardFault handler.
 // Weak, so the HAL can replace them with real debug output later.
-
-[[noreturn, gnu::weak]] void
+[[noreturn]] void
 std::__libcpp_verbose_abort(char const *, ...) noexcept {
   __builtin_trap();
 }
