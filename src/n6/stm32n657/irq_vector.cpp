@@ -192,7 +192,7 @@ extern "C" __attribute__((weak)) void LTDC_UP_IRQHandler() { _default(); }
 extern "C" __attribute__((weak)) void LTDC_UP_ERR_IRQHandler() { _default(); }
 
 extern "C" const volatile std::uintptr_t device_vector_table[]
-  __attribute__((section(".isr_vector.device"))) = {
+  __attribute__((section(".isr_vector.device"), used)) = {
     reinterpret_cast<std::uintptr_t>(&PVD_PVM_IRQHandler), // 0: PVD_PVM
     0, // 1: Reserved
     reinterpret_cast<std::uintptr_t>(&DTS_IRQHandler), // 2: DTS

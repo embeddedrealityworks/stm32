@@ -142,7 +142,7 @@ extern "C" __attribute__((weak)) void GFXTIM_IRQHandler() { _default(); }
 extern "C" __attribute__((weak)) void JPEG_IRQHandler() { _default(); }
 
 extern "C" const volatile std::uintptr_t device_vector_table[]
-  __attribute__((section(".isr_vector.device"))) = {
+  __attribute__((section(".isr_vector.device"), used)) = {
     reinterpret_cast<std::uintptr_t>(&WWDG_IRQHandler), // 0: WWDG
     reinterpret_cast<std::uintptr_t>(&PVD_PVM_IRQHandler), // 1: PVD_PVM
     reinterpret_cast<std::uintptr_t>(&RTC_IRQHandler), // 2: RTC

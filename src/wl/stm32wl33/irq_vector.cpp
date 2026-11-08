@@ -34,7 +34,7 @@ extern "C" __attribute__((weak)) void LCSC_IRQHandler() { _default(); }
 extern "C" __attribute__((weak)) void LC_ACTIVITY_IRQHandler() { _default(); }
 
 extern "C" const volatile std::uintptr_t device_vector_table[]
-  __attribute__((section(".isr_vector.device"))) = {
+  __attribute__((section(".isr_vector.device"), used)) = {
     reinterpret_cast<std::uintptr_t>(&Flash_IRQHandler), // 0: Flash
     reinterpret_cast<std::uintptr_t>(&RCC_IRQHandler), // 1: RCC
     reinterpret_cast<std::uintptr_t>(&PVD_IRQHandler), // 2: PVD

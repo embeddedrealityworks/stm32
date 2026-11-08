@@ -35,7 +35,7 @@ extern "C" __attribute__((weak)) void LPUART1_IRQHandler() { _default(); }
 extern "C" __attribute__((weak)) void SAI1_IRQHandler() { _default(); }
 
 extern "C" const volatile std::uintptr_t device_vector_table[]
-  __attribute__((section(".isr_vector.device"))) = {
+  __attribute__((section(".isr_vector.device"), used)) = {
     0, // 0: Reserved
     reinterpret_cast<std::uintptr_t>(&PVD_IRQHandler), // 1: PVD
     reinterpret_cast<std::uintptr_t>(&RTC_WKUP_IRQHandler), // 2: RTC_WKUP

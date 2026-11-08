@@ -29,7 +29,7 @@ extern "C" __attribute__((weak)) void RADIO_TXRX_SEQ_IRQHandler() { _default(); 
 extern "C" __attribute__((weak)) void TIM17_IRQHandler() { _default(); }
 
 extern "C" const volatile std::uintptr_t device_vector_table[]
-  __attribute__((section(".isr_vector.device"))) = {
+  __attribute__((section(".isr_vector.device"), used)) = {
     reinterpret_cast<std::uintptr_t>(&FLASH_IRQHandler), // 0: FLASH
     reinterpret_cast<std::uintptr_t>(&RCC_IRQHandler), // 1: RCC
     reinterpret_cast<std::uintptr_t>(&BATTERY_IRQHandler), // 2: BATTERY

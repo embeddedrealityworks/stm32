@@ -68,7 +68,7 @@ extern "C" __attribute__((weak)) void DMA2_CH7_IRQHandler() { _default(); }
 extern "C" __attribute__((weak)) void DMAMUX1_OVR_IRQHandler() { _default(); }
 
 extern "C" const volatile std::uintptr_t device_vector_table[]
-  __attribute__((section(".isr_vector.device"))) = {
+  __attribute__((section(".isr_vector.device"), used)) = {
     reinterpret_cast<std::uintptr_t>(&WWDG_IRQHandler), // 0: WWDG
     reinterpret_cast<std::uintptr_t>(&PVD_PVM_3_IRQHandler), // 1: PVD_PVM_3
     reinterpret_cast<std::uintptr_t>(&TAMP_RTCSTAMP_LSECSS_RTCSSRU_IRQHandler), // 2: TAMP_RTCSTAMP_LSECSS_RTCSSRU

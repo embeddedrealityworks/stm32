@@ -60,7 +60,7 @@ extern "C" __attribute__((weak)) void I2C3_ER_IRQHandler() { _default(); }
 extern "C" __attribute__((weak)) void SPI4_IRQHandler() { _default(); }
 
 extern "C" const volatile std::uintptr_t device_vector_table[]
-  __attribute__((section(".isr_vector.device"))) = {
+  __attribute__((section(".isr_vector.device"), used)) = {
     0, // 0: Reserved
     reinterpret_cast<std::uintptr_t>(&EXTI16_PVD_IRQHandler), // 1: EXTI16_PVD
     reinterpret_cast<std::uintptr_t>(&TAMP_STAMP_IRQHandler), // 2: TAMP_STAMP

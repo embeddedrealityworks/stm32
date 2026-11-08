@@ -76,7 +76,7 @@ extern "C" __attribute__((weak)) void TIM20_TRG_COM_IRQHandler() { _default(); }
 extern "C" __attribute__((weak)) void TIM20_CC_IRQHandler() { _default(); }
 
 extern "C" const volatile std::uintptr_t device_vector_table[]
-  __attribute__((section(".isr_vector.device"))) = {
+  __attribute__((section(".isr_vector.device"), used)) = {
     reinterpret_cast<std::uintptr_t>(&WWDG_IRQ_IRQHandler), // 0: WWDG_IRQ
     reinterpret_cast<std::uintptr_t>(&PVD_IRQ_IRQHandler), // 1: PVD_IRQ
     reinterpret_cast<std::uintptr_t>(&TAMP_STAMP_IRQHandler), // 2: TAMP_STAMP

@@ -38,7 +38,7 @@ extern "C" __attribute__((weak)) void SUBGHZSPI_IRQHandler() { _default(); }
 extern "C" __attribute__((weak)) void Radio_IRQ_Busy_IRQHandler() { _default(); }
 
 extern "C" const volatile std::uintptr_t device_vector_table[]
-  __attribute__((section(".isr_vector.device"))) = {
+  __attribute__((section(".isr_vector.device"), used)) = {
     reinterpret_cast<std::uintptr_t>(&TZIC_ILA_IRQHandler), // 0: TZIC_ILA
     reinterpret_cast<std::uintptr_t>(&PVD_PVM_3_IRQHandler), // 1: PVD_PVM_3
     reinterpret_cast<std::uintptr_t>(&TAMP_RTCSTAMP_LSECSS_RTCALARM_RTCSSRU_RTCWKUP_IRQHandler), // 2: TAMP_RTCSTAMP_LSECSS_RTCALARM_RTCSSRU_RTCWKUP
