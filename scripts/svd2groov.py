@@ -100,6 +100,17 @@ _SVD_CPU_MAP: dict[str, str] = {
     'CM85': 'cm55',
 }
 
+# SVDs whose <cpu><name> is wrong (CM0 on M0+ parts), by MCU-name prefix.
+# Checked against stm32-data-generated; used ahead of <cpu><name>.
+_CPU_FIX: dict[str, str] = {
+    'stm32c0': 'cm0p', 'stm32g0': 'cm0p',
+    'stm32wb55_cm0p': 'cm0p', 'stm32wl5x_cm0p': 'cm0p',
+}
+
+
+def cpu_fix(mcu: str) -> str:
+    return next((cpu for prefix, cpu in _CPU_FIX.items() if mcu.startswith(prefix)), '')
+
 
 @dataclass
 class MCUData:
@@ -475,7 +486,8 @@ def collect_mcu(svd_path: str, verbose: bool = False) -> MCUData:
 
     root = ET.parse(svd_path).getroot()
     cpu_el = root.find('./cpu/name')
-    cpu_variant = _SVD_CPU_MAP.get(cpu_el.text.strip() if cpu_el is not None and cpu_el.text else '', '')
+    cpu_variant = cpu_fix(mcu) or _SVD_CPU_MAP.get(
+        cpu_el.text.strip() if cpu_el is not None and cpu_el.text else '', '')
 
     peripherals = parse_svd(svd_path)
 

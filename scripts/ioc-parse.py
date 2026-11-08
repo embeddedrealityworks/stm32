@@ -180,8 +180,7 @@ def extract_mcu_info(raw: dict[str, str]) -> dict[str, str]:
     header = (HEADER_ROOT / family / f"{stem}.hpp").read_text()
     m = re.search(r"core/(cm\w+)\.hpp", header)
     header_core = HEADER_CORES[m.group(1)] if m else part["core"]
-    # 16 SVDs say CM0 for M0+ parts; any other mismatch means the wrong header.
-    if header_core != part["core"] and (header_core, part["core"]) != ("cortex-m0", "cortex-m0plus"):
+    if header_core != part["core"]:
         sys.exit(f"Error: {name} is a {part['core']}, but {stem}.hpp is for {header_core}")
 
     info["mcu_core"] = part["core"]

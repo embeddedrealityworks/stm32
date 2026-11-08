@@ -32,7 +32,7 @@
 #include "stm32wl5x_cm0p/wwdg.hpp"
 
 #include "stm32wl5x_cm0p/addresses.hpp"
-#include "../core/cm0.hpp"
+#include "../core/cm0p.hpp"
 
 namespace erworks::stm32 {
 
