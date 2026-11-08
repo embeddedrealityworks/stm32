@@ -26,7 +26,7 @@
 #include "stm32g041/wwdg.hpp"
 
 #include "stm32g041/addresses.hpp"
-#include "../core/cm0.hpp"
+#include "../core/cm0p.hpp"
 
 namespace erworks::stm32 {
 

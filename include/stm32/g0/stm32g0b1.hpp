@@ -31,7 +31,7 @@
 #include "stm32g0b1/wwdg.hpp"
 
 #include "stm32g0b1/addresses.hpp"
-#include "../core/cm0.hpp"
+#include "../core/cm0p.hpp"
 
 namespace erworks::stm32 {
 

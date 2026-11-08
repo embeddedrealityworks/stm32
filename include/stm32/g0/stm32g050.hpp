@@ -22,7 +22,7 @@
 #include "stm32g050/wwdg.hpp"
 
 #include "stm32g050/addresses.hpp"
-#include "../core/cm0.hpp"
+#include "../core/cm0p.hpp"
 
 namespace erworks::stm32 {
 
