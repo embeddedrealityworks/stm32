@@ -61,6 +61,11 @@ else
   mcu_args += ['-mfpu=' + ioc['mcu_fpu'], '-mfloat-abi=hard']
 endif
 add_project_arguments(mcu_args, language: 'cpp')
+
+# conc/atomic.hpp includes this header at its end, so the Armv6-M atomic policy
+# reaches every TU using atomics. Also on stm32_dep, for code outside this project.
+atomic_cfg = ['-DATOMIC_CFG="stm32/common/atomic.hpp"']
+add_project_arguments(atomic_cfg, language: 'cpp')
 add_project_link_arguments(mcu_args, language: 'cpp')
 
 subdir('include/stm32')
@@ -78,7 +83,7 @@ stm32_dep = declare_dependency(
   include_directories: inc,
   dependencies: [groov_dep],
   link_with: stm32_lib,
-  compile_args: mcu_args,
+  compile_args: mcu_args + atomic_cfg,
   link_args: ['-T', ld_script.full_path()] + mcu_args
     # meson applies these only when compiling; clang picks the runtime variant from them at link.
     + (get_option('cpp_eh') == 'none' ? ['-fno-exceptions'] : [])

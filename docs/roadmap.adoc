@@ -172,8 +172,9 @@ headers for all 187 SVDs under `include/stm32` (see <<roadmap-decisions>>). Also
   table is `used`, `EXTERN(device_vector_table)` pulls it from the archive, and
   the linker fails if `.isr_vector` holds only the 16 core entries.
 * Atomics link on Armv6-M. Clang emits `__atomic_*` libcalls that nothing
-  provides, so `common/concurrency.hpp` injects an `atomic::injected_policy` that
-  masks interrupts on M0 and M0+.
+  provides, so `common/atomic.hpp` injects an `atomic::injected_policy` that
+  masks interrupts on M0 and M0+. Meson passes it as `ATOMIC_CFG` (also on
+  `stm32_dep`), so it applies in every file that includes `conc/atomic.hpp`.
 * `tests/smoke.cpp` builds a firmware image with a dotted-path write.
 * The duplicate `core_instances` check and the stale `common/registers` cleanup are
   gone from the generator, and `usage.adoc` is corrected.
