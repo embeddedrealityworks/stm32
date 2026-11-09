@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f768 {
 namespace regs {
 
@@ -178,3 +179,9 @@ namespace spdifrx {
 
 } // namespace spdifrx
 } // namespace erworks::stm32::stm32f768
+
+namespace erworks::stm32 {
+
+inline constexpr auto spdifrx = stm32f768::spdifrx::spdifrx_t<stm32f768::spdifrx::SPDIFRX_BASE>{};
+
+} // namespace erworks::stm32

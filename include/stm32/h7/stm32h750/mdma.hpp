@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h750 {
 namespace regs {
 
@@ -1795,3 +1796,9 @@ namespace mdma {
 
 } // namespace mdma
 } // namespace erworks::stm32::stm32h750
+
+namespace erworks::stm32 {
+
+inline constexpr auto mdma = stm32h750::mdma::mdma_t<stm32h750::mdma::MDMA_BASE>{};
+
+} // namespace erworks::stm32

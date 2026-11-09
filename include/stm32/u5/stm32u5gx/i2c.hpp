@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32u5gx {
 namespace regs {
 
@@ -441,3 +442,31 @@ namespace sec_i2c6 {
 
 } // namespace sec_i2c6
 } // namespace erworks::stm32::stm32u5gx
+
+namespace erworks::stm32 {
+
+inline constexpr auto i2c1 = stm32u5gx::i2cx::i2cx_t<"i2c1",stm32u5gx::i2c1::I2C1_BASE>{};
+
+inline constexpr auto i2c2 = stm32u5gx::i2cx::i2cx_t<"i2c2",stm32u5gx::i2c2::I2C2_BASE>{};
+
+inline constexpr auto i2c3 = stm32u5gx::i2cx::i2cx_t<"i2c3",stm32u5gx::i2c3::I2C3_BASE>{};
+
+inline constexpr auto i2c4 = stm32u5gx::i2cx::i2cx_t<"i2c4",stm32u5gx::i2c4::I2C4_BASE>{};
+
+inline constexpr auto i2c5 = stm32u5gx::i2cx::i2cx_t<"i2c5",stm32u5gx::i2c5::I2C5_BASE>{};
+
+inline constexpr auto i2c6 = stm32u5gx::i2cx::i2cx_t<"i2c6",stm32u5gx::i2c6::I2C6_BASE>{};
+
+inline constexpr auto sec_i2c1 = stm32u5gx::i2cx::i2cx_t<"sec_i2c1",stm32u5gx::sec_i2c1::SEC_I2C1_BASE>{};
+
+inline constexpr auto sec_i2c2 = stm32u5gx::i2cx::i2cx_t<"sec_i2c2",stm32u5gx::sec_i2c2::SEC_I2C2_BASE>{};
+
+inline constexpr auto sec_i2c3 = stm32u5gx::i2cx::i2cx_t<"sec_i2c3",stm32u5gx::sec_i2c3::SEC_I2C3_BASE>{};
+
+inline constexpr auto sec_i2c4 = stm32u5gx::i2cx::i2cx_t<"sec_i2c4",stm32u5gx::sec_i2c4::SEC_I2C4_BASE>{};
+
+inline constexpr auto sec_i2c5 = stm32u5gx::sec_i2c5::sec_i2c5_t<stm32u5gx::sec_i2c5::SEC_I2C5_BASE>{};
+
+inline constexpr auto sec_i2c6 = stm32u5gx::sec_i2c6::sec_i2c6_t<stm32u5gx::sec_i2c6::SEC_I2C6_BASE>{};
+
+} // namespace erworks::stm32

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32u545 {
 namespace regs {
 
@@ -453,3 +454,11 @@ namespace lpdmax {
 
 } // namespace lpdmax
 } // namespace erworks::stm32::stm32u545
+
+namespace erworks::stm32 {
+
+inline constexpr auto lpdma1 = stm32u545::lpdmax::lpdmax_t<"lpdma1",stm32u545::lpdma1::LPDMA1_BASE>{};
+
+inline constexpr auto sec_lpdma1 = stm32u545::lpdmax::lpdmax_t<"sec_lpdma1",stm32u545::sec_lpdma1::SEC_LPDMA1_BASE>{};
+
+} // namespace erworks::stm32

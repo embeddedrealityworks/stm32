@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32l152 {
 namespace regs {
 
@@ -189,3 +190,9 @@ namespace lcd {
 
 } // namespace lcd
 } // namespace erworks::stm32::stm32l152
+
+namespace erworks::stm32 {
+
+inline constexpr auto lcd = stm32l152::lcd::lcd_t<stm32l152::lcd::LCD_BASE>{};
+
+} // namespace erworks::stm32

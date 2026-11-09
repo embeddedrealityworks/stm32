@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h747_cm7 {
 namespace regs {
 
@@ -1583,3 +1584,13 @@ namespace can_ccu {
 
 } // namespace can_ccu
 } // namespace erworks::stm32::stm32h747_cm7
+
+namespace erworks::stm32 {
+
+inline constexpr auto can_ccu = stm32h747_cm7::can_ccu::can_ccu_t<stm32h747_cm7::can_ccu::CAN_CCU_BASE>{};
+
+inline constexpr auto fdcan1 = stm32h747_cm7::fdcanx::fdcanx_t<"fdcan1",stm32h747_cm7::fdcan1::FDCAN1_BASE>{};
+
+inline constexpr auto fdcan2 = stm32h747_cm7::fdcanx::fdcanx_t<"fdcan2",stm32h747_cm7::fdcan2::FDCAN2_BASE>{};
+
+} // namespace erworks::stm32

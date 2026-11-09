@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f100 {
 namespace regs {
 
@@ -791,3 +792,9 @@ namespace bkp {
 
 } // namespace bkp
 } // namespace erworks::stm32::stm32f100
+
+namespace erworks::stm32 {
+
+inline constexpr auto bkp = stm32f100::bkp::bkp_t<stm32f100::bkp::BKP_BASE>{};
+
+} // namespace erworks::stm32

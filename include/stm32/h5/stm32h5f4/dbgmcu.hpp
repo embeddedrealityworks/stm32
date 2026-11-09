@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h5f4 {
 namespace regs {
 
@@ -411,3 +412,11 @@ namespace dbgmcux {
 
 } // namespace dbgmcux
 } // namespace erworks::stm32::stm32h5f4
+
+namespace erworks::stm32 {
+
+inline constexpr auto dbgmcu = stm32h5f4::dbgmcux::dbgmcux_t<"dbgmcu",stm32h5f4::dbgmcu::DBGMCU_BASE>{};
+
+inline constexpr auto dbgmcu_s = stm32h5f4::dbgmcux::dbgmcux_t<"dbgmcu_s",stm32h5f4::dbgmcu_s::DBGMCU_S_BASE>{};
+
+} // namespace erworks::stm32

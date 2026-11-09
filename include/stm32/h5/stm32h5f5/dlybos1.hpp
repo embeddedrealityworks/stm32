@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h5f5 {
 namespace regs {
 
@@ -57,3 +58,23 @@ namespace dlybos1x {
 
 } // namespace dlybos1x
 } // namespace erworks::stm32::stm32h5f5
+
+namespace erworks::stm32 {
+
+inline constexpr auto dlybos1 = stm32h5f5::dlybos1x::dlybos1x_t<"dlybos1",stm32h5f5::dlybos1::DLYBOS1_BASE>{};
+
+inline constexpr auto dlybos1_s = stm32h5f5::dlybos1x::dlybos1x_t<"dlybos1_s",stm32h5f5::dlybos1_s::DLYBOS1_S_BASE>{};
+
+inline constexpr auto dlybos2 = stm32h5f5::dlybos1x::dlybos1x_t<"dlybos2",stm32h5f5::dlybos2::DLYBOS2_BASE>{};
+
+inline constexpr auto dlybos2_s = stm32h5f5::dlybos1x::dlybos1x_t<"dlybos2_s",stm32h5f5::dlybos2_s::DLYBOS2_S_BASE>{};
+
+inline constexpr auto dlybsd1 = stm32h5f5::dlybos1x::dlybos1x_t<"dlybsd1",stm32h5f5::dlybsd1::DLYBSD1_BASE>{};
+
+inline constexpr auto dlybsd1_s = stm32h5f5::dlybos1x::dlybos1x_t<"dlybsd1_s",stm32h5f5::dlybsd1_s::DLYBSD1_S_BASE>{};
+
+inline constexpr auto dlybsd2 = stm32h5f5::dlybos1x::dlybos1x_t<"dlybsd2",stm32h5f5::dlybsd2::DLYBSD2_BASE>{};
+
+inline constexpr auto dlybsd2_s = stm32h5f5::dlybos1x::dlybos1x_t<"dlybsd2_s",stm32h5f5::dlybsd2_s::DLYBSD2_S_BASE>{};
+
+} // namespace erworks::stm32

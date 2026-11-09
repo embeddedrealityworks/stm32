@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f217 {
 namespace regs {
 
@@ -292,3 +293,11 @@ namespace nvic {
 
 } // namespace nvic
 } // namespace erworks::stm32::stm32f217
+
+namespace erworks::stm32 {
+
+inline constexpr auto nvic = stm32f217::nvic::nvic_t<stm32f217::nvic::NVIC_BASE>{};
+
+inline constexpr auto nvic_stir = stm32f217::nvic_stir::nvic_stir_t<stm32f217::nvic_stir::NVIC_STIR_BASE>{};
+
+} // namespace erworks::stm32

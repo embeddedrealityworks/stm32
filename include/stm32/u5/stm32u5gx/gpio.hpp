@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32u5gx {
 namespace regs {
 
@@ -798,3 +799,47 @@ namespace gpiox_v6 {
 
 } // namespace gpiox_v6
 } // namespace erworks::stm32::stm32u5gx
+
+namespace erworks::stm32 {
+
+inline constexpr auto gpioa = stm32u5gx::gpiox::gpiox_t<"gpioa",stm32u5gx::gpioa::GPIOA_BASE>{};
+
+inline constexpr auto gpiob = stm32u5gx::gpiox_v2::gpiox_v2_t<"gpiob",stm32u5gx::gpiob::GPIOB_BASE>{};
+
+inline constexpr auto gpioc = stm32u5gx::gpiox_v3::gpiox_v3_t<"gpioc",stm32u5gx::gpioc::GPIOC_BASE>{};
+
+inline constexpr auto gpiod = stm32u5gx::gpiox_v3::gpiox_v3_t<"gpiod",stm32u5gx::gpiod::GPIOD_BASE>{};
+
+inline constexpr auto gpioe = stm32u5gx::gpiox_v3::gpiox_v3_t<"gpioe",stm32u5gx::gpioe::GPIOE_BASE>{};
+
+inline constexpr auto gpiof = stm32u5gx::gpiox_v3::gpiox_v3_t<"gpiof",stm32u5gx::gpiof::GPIOF_BASE>{};
+
+inline constexpr auto gpiog = stm32u5gx::gpiox_v3::gpiox_v3_t<"gpiog",stm32u5gx::gpiog::GPIOG_BASE>{};
+
+inline constexpr auto gpioh = stm32u5gx::gpiox_v4::gpiox_v4_t<"gpioh",stm32u5gx::gpioh::GPIOH_BASE>{};
+
+inline constexpr auto gpioi = stm32u5gx::gpiox_v5::gpiox_v5_t<"gpioi",stm32u5gx::gpioi::GPIOI_BASE>{};
+
+inline constexpr auto gpioj = stm32u5gx::gpiox_v6::gpiox_v6_t<"gpioj",stm32u5gx::gpioj::GPIOJ_BASE>{};
+
+inline constexpr auto sec_gpioa = stm32u5gx::gpiox::gpiox_t<"sec_gpioa",stm32u5gx::sec_gpioa::SEC_GPIOA_BASE>{};
+
+inline constexpr auto sec_gpiob = stm32u5gx::gpiox_v2::gpiox_v2_t<"sec_gpiob",stm32u5gx::sec_gpiob::SEC_GPIOB_BASE>{};
+
+inline constexpr auto sec_gpioc = stm32u5gx::gpiox_v3::gpiox_v3_t<"sec_gpioc",stm32u5gx::sec_gpioc::SEC_GPIOC_BASE>{};
+
+inline constexpr auto sec_gpiod = stm32u5gx::gpiox_v3::gpiox_v3_t<"sec_gpiod",stm32u5gx::sec_gpiod::SEC_GPIOD_BASE>{};
+
+inline constexpr auto sec_gpioe = stm32u5gx::gpiox_v3::gpiox_v3_t<"sec_gpioe",stm32u5gx::sec_gpioe::SEC_GPIOE_BASE>{};
+
+inline constexpr auto sec_gpiof = stm32u5gx::gpiox_v3::gpiox_v3_t<"sec_gpiof",stm32u5gx::sec_gpiof::SEC_GPIOF_BASE>{};
+
+inline constexpr auto sec_gpiog = stm32u5gx::gpiox_v3::gpiox_v3_t<"sec_gpiog",stm32u5gx::sec_gpiog::SEC_GPIOG_BASE>{};
+
+inline constexpr auto sec_gpioh = stm32u5gx::gpiox_v4::gpiox_v4_t<"sec_gpioh",stm32u5gx::sec_gpioh::SEC_GPIOH_BASE>{};
+
+inline constexpr auto sec_gpioi = stm32u5gx::gpiox_v5::gpiox_v5_t<"sec_gpioi",stm32u5gx::sec_gpioi::SEC_GPIOI_BASE>{};
+
+inline constexpr auto sec_gpioj = stm32u5gx::gpiox_v6::gpiox_v6_t<"sec_gpioj",stm32u5gx::sec_gpioj::SEC_GPIOJ_BASE>{};
+
+} // namespace erworks::stm32

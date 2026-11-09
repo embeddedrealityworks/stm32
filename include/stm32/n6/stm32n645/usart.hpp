@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32n645 {
 namespace regs {
 
@@ -415,3 +416,47 @@ namespace usartx {
 
 } // namespace usartx
 } // namespace erworks::stm32::stm32n645
+
+namespace erworks::stm32 {
+
+inline constexpr auto uart4 = stm32n645::usartx::usartx_t<"uart4",stm32n645::uart4::UART4_BASE>{};
+
+inline constexpr auto uart4_s = stm32n645::usartx::usartx_t<"uart4_s",stm32n645::uart4_s::UART4_S_BASE>{};
+
+inline constexpr auto uart5 = stm32n645::usartx::usartx_t<"uart5",stm32n645::uart5::UART5_BASE>{};
+
+inline constexpr auto uart5_s = stm32n645::usartx::usartx_t<"uart5_s",stm32n645::uart5_s::UART5_S_BASE>{};
+
+inline constexpr auto uart7 = stm32n645::usartx::usartx_t<"uart7",stm32n645::uart7::UART7_BASE>{};
+
+inline constexpr auto uart7_s = stm32n645::usartx::usartx_t<"uart7_s",stm32n645::uart7_s::UART7_S_BASE>{};
+
+inline constexpr auto uart8 = stm32n645::usartx::usartx_t<"uart8",stm32n645::uart8::UART8_BASE>{};
+
+inline constexpr auto uart8_s = stm32n645::usartx::usartx_t<"uart8_s",stm32n645::uart8_s::UART8_S_BASE>{};
+
+inline constexpr auto uart9 = stm32n645::usartx::usartx_t<"uart9",stm32n645::uart9::UART9_BASE>{};
+
+inline constexpr auto uart9_s = stm32n645::usartx::usartx_t<"uart9_s",stm32n645::uart9_s::UART9_S_BASE>{};
+
+inline constexpr auto usart1 = stm32n645::usartx::usartx_t<"usart1",stm32n645::usart1::USART1_BASE>{};
+
+inline constexpr auto usart10 = stm32n645::usartx::usartx_t<"usart10",stm32n645::usart10::USART10_BASE>{};
+
+inline constexpr auto usart10_s = stm32n645::usartx::usartx_t<"usart10_s",stm32n645::usart10_s::USART10_S_BASE>{};
+
+inline constexpr auto usart1_s = stm32n645::usartx::usartx_t<"usart1_s",stm32n645::usart1_s::USART1_S_BASE>{};
+
+inline constexpr auto usart2 = stm32n645::usartx::usartx_t<"usart2",stm32n645::usart2::USART2_BASE>{};
+
+inline constexpr auto usart2_s = stm32n645::usartx::usartx_t<"usart2_s",stm32n645::usart2_s::USART2_S_BASE>{};
+
+inline constexpr auto usart3 = stm32n645::usartx::usartx_t<"usart3",stm32n645::usart3::USART3_BASE>{};
+
+inline constexpr auto usart3_s = stm32n645::usartx::usartx_t<"usart3_s",stm32n645::usart3_s::USART3_S_BASE>{};
+
+inline constexpr auto usart6 = stm32n645::usartx::usartx_t<"usart6",stm32n645::usart6::USART6_BASE>{};
+
+inline constexpr auto usart6_s = stm32n645::usartx::usartx_t<"usart6_s",stm32n645::usart6_s::USART6_S_BASE>{};
+
+} // namespace erworks::stm32

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32n657 {
 namespace regs {
 
@@ -1090,3 +1091,23 @@ namespace mcex {
 
 } // namespace mcex
 } // namespace erworks::stm32::stm32n657
+
+namespace erworks::stm32 {
+
+inline constexpr auto mce1 = stm32n657::mcex::mcex_t<"mce1",stm32n657::mce1::MCE1_BASE>{};
+
+inline constexpr auto mce1_s = stm32n657::mcex::mcex_t<"mce1_s",stm32n657::mce1_s::MCE1_S_BASE>{};
+
+inline constexpr auto mce2 = stm32n657::mcex::mcex_t<"mce2",stm32n657::mce2::MCE2_BASE>{};
+
+inline constexpr auto mce2_s = stm32n657::mcex::mcex_t<"mce2_s",stm32n657::mce2_s::MCE2_S_BASE>{};
+
+inline constexpr auto mce3 = stm32n657::mcex::mcex_t<"mce3",stm32n657::mce3::MCE3_BASE>{};
+
+inline constexpr auto mce3_s = stm32n657::mcex::mcex_t<"mce3_s",stm32n657::mce3_s::MCE3_S_BASE>{};
+
+inline constexpr auto mce4 = stm32n657::mcex::mcex_t<"mce4",stm32n657::mce4::MCE4_BASE>{};
+
+inline constexpr auto mce4_s = stm32n657::mcex::mcex_t<"mce4_s",stm32n657::mce4_s::MCE4_S_BASE>{};
+
+} // namespace erworks::stm32

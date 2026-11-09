@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h73x {
 namespace regs {
 
@@ -316,3 +317,11 @@ namespace otfdecx {
 
 } // namespace otfdecx
 } // namespace erworks::stm32::stm32h73x
+
+namespace erworks::stm32 {
+
+inline constexpr auto otfdec1 = stm32h73x::otfdecx::otfdecx_t<"otfdec1",stm32h73x::otfdec1::OTFDEC1_BASE>{};
+
+inline constexpr auto otfdec2 = stm32h73x::otfdecx::otfdecx_t<"otfdec2",stm32h73x::otfdec2::OTFDEC2_BASE>{};
+
+} // namespace erworks::stm32

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h5e4 {
 namespace regs {
 
@@ -1002,3 +1003,15 @@ namespace gpdmax {
 
 } // namespace gpdmax
 } // namespace erworks::stm32::stm32h5e4
+
+namespace erworks::stm32 {
+
+inline constexpr auto gpdma = stm32h5e4::gpdmax::gpdmax_t<"gpdma",stm32h5e4::gpdma::GPDMA_BASE>{};
+
+inline constexpr auto gpdma2 = stm32h5e4::gpdmax::gpdmax_t<"gpdma2",stm32h5e4::gpdma2::GPDMA2_BASE>{};
+
+inline constexpr auto gpdma2_s = stm32h5e4::gpdmax::gpdmax_t<"gpdma2_s",stm32h5e4::gpdma2_s::GPDMA2_S_BASE>{};
+
+inline constexpr auto gpdma_s = stm32h5e4::gpdmax::gpdmax_t<"gpdma_s",stm32h5e4::gpdma_s::GPDMA_S_BASE>{};
+
+} // namespace erworks::stm32

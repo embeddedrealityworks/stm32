@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32u599 {
 namespace regs {
 
@@ -157,3 +158,11 @@ namespace gfxmmux {
 
 } // namespace gfxmmux
 } // namespace erworks::stm32::stm32u599
+
+namespace erworks::stm32 {
+
+inline constexpr auto gfxmmu = stm32u599::gfxmmux::gfxmmux_t<"gfxmmu",stm32u599::gfxmmu::GFXMMU_BASE>{};
+
+inline constexpr auto sec_gfxmmu = stm32u599::gfxmmux::gfxmmux_t<"sec_gfxmmu",stm32u599::sec_gfxmmu::SEC_GFXMMU_BASE>{};
+
+} // namespace erworks::stm32

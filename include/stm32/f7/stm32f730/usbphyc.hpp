@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f730 {
 namespace regs {
 
@@ -88,3 +89,9 @@ namespace usbphyc {
 
 } // namespace usbphyc
 } // namespace erworks::stm32::stm32f730
+
+namespace erworks::stm32 {
+
+inline constexpr auto usbphyc = stm32f730::usbphyc::usbphyc_t<stm32f730::usbphyc::USBPHYC_BASE>{};
+
+} // namespace erworks::stm32

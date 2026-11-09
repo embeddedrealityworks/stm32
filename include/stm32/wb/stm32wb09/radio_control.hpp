@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wb09 {
 namespace regs {
 
@@ -126,3 +127,9 @@ namespace radio_control {
 
 } // namespace radio_control
 } // namespace erworks::stm32::stm32wb09
+
+namespace erworks::stm32 {
+
+inline constexpr auto radio_control = stm32wb09::radio_control::radio_control_t<stm32wb09::radio_control::RADIO_CONTROL_BASE>{};
+
+} // namespace erworks::stm32

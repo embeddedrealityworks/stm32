@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wle5_cm4 {
 namespace regs {
 
@@ -416,3 +417,11 @@ namespace syscfg_continue {
 
 } // namespace syscfg_continue
 } // namespace erworks::stm32::stm32wle5_cm4
+
+namespace erworks::stm32 {
+
+inline constexpr auto syscfg = stm32wle5_cm4::syscfg::syscfg_t<stm32wle5_cm4::syscfg::SYSCFG_BASE>{};
+
+inline constexpr auto syscfg_continue = stm32wle5_cm4::syscfg_continue::syscfg_continue_t<stm32wle5_cm4::syscfg_continue::SYSCFG_CONTINUE_BASE>{};
+
+} // namespace erworks::stm32

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wb10_cm4 {
 namespace regs {
 
@@ -119,3 +120,7 @@ namespace mpu {
 
 } // namespace mpu
 } // namespace erworks::stm32::stm32wb10_cm4
+
+namespace erworks::stm32 {
+
+} // namespace erworks::stm32

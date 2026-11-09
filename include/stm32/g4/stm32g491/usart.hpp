@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32g491 {
 namespace regs {
 
@@ -657,3 +658,19 @@ namespace lpuart1 {
 
 } // namespace lpuart1
 } // namespace erworks::stm32::stm32g491
+
+namespace erworks::stm32 {
+
+inline constexpr auto lpuart1 = stm32g491::lpuart1::lpuart1_t<stm32g491::lpuart1::LPUART1_BASE>{};
+
+inline constexpr auto uart4 = stm32g491::usartx::usartx_t<"uart4",stm32g491::uart4::UART4_BASE>{};
+
+inline constexpr auto uart5 = stm32g491::usartx::usartx_t<"uart5",stm32g491::uart5::UART5_BASE>{};
+
+inline constexpr auto usart1 = stm32g491::usartx_v2::usartx_v2_t<"usart1",stm32g491::usart1::USART1_BASE>{};
+
+inline constexpr auto usart2 = stm32g491::usartx_v2::usartx_v2_t<"usart2",stm32g491::usart2::USART2_BASE>{};
+
+inline constexpr auto usart3 = stm32g491::usartx_v2::usartx_v2_t<"usart3",stm32g491::usart3::USART3_BASE>{};
+
+} // namespace erworks::stm32

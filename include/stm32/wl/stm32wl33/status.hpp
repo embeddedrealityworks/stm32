@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wl33 {
 namespace regs {
 
@@ -301,3 +302,9 @@ namespace status {
 
 } // namespace status
 } // namespace erworks::stm32::stm32wl33
+
+namespace erworks::stm32 {
+
+inline constexpr auto status = stm32wl33::status::status_t<stm32wl33::status::STATUS_BASE>{};
+
+} // namespace erworks::stm32

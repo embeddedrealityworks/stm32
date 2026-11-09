@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f303 {
 namespace regs {
 
@@ -687,3 +688,19 @@ namespace adcx_v2 {
 
 } // namespace adcx_v2
 } // namespace erworks::stm32::stm32f303
+
+namespace erworks::stm32 {
+
+inline constexpr auto adc1 = stm32f303::adcx::adcx_t<"adc1",stm32f303::adc1::ADC1_BASE>{};
+
+inline constexpr auto adc1_2 = stm32f303::adcx_v2::adcx_v2_t<"adc1_2",stm32f303::adc1_2::ADC1_2_BASE>{};
+
+inline constexpr auto adc2 = stm32f303::adcx::adcx_t<"adc2",stm32f303::adc2::ADC2_BASE>{};
+
+inline constexpr auto adc3 = stm32f303::adcx::adcx_t<"adc3",stm32f303::adc3::ADC3_BASE>{};
+
+inline constexpr auto adc3_4 = stm32f303::adcx_v2::adcx_v2_t<"adc3_4",stm32f303::adc3_4::ADC3_4_BASE>{};
+
+inline constexpr auto adc4 = stm32f303::adcx::adcx_t<"adc4",stm32f303::adc4::ADC4_BASE>{};
+
+} // namespace erworks::stm32

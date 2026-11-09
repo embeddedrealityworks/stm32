@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f3x4 {
 namespace regs {
 
@@ -2548,3 +2549,21 @@ namespace hrtim_common {
 
 } // namespace hrtim_common
 } // namespace erworks::stm32::stm32f3x4
+
+namespace erworks::stm32 {
+
+inline constexpr auto hrtim_common = stm32f3x4::hrtim_common::hrtim_common_t<stm32f3x4::hrtim_common::HRTIM_COMMON_BASE>{};
+
+inline constexpr auto hrtim_master = stm32f3x4::hrtim_master::hrtim_master_t<stm32f3x4::hrtim_master::HRTIM_MASTER_BASE>{};
+
+inline constexpr auto hrtim_tima = stm32f3x4::hrtim_tima::hrtim_tima_t<stm32f3x4::hrtim_tima::HRTIM_TIMA_BASE>{};
+
+inline constexpr auto hrtim_timb = stm32f3x4::hrtim_timb::hrtim_timb_t<stm32f3x4::hrtim_timb::HRTIM_TIMB_BASE>{};
+
+inline constexpr auto hrtim_timc = stm32f3x4::hrtim_timc::hrtim_timc_t<stm32f3x4::hrtim_timc::HRTIM_TIMC_BASE>{};
+
+inline constexpr auto hrtim_timd = stm32f3x4::hrtim_timd::hrtim_timd_t<stm32f3x4::hrtim_timd::HRTIM_TIMD_BASE>{};
+
+inline constexpr auto hrtim_time = stm32f3x4::hrtim_time::hrtim_time_t<stm32f3x4::hrtim_time::HRTIM_TIME_BASE>{};
+
+} // namespace erworks::stm32

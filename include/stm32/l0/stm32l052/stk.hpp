@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32l052 {
 namespace regs {
 
@@ -91,3 +92,9 @@ namespace stk {
 
 } // namespace stk
 } // namespace erworks::stm32::stm32l052
+
+namespace erworks::stm32 {
+
+inline constexpr auto stk = stm32l052::stk::stk_t<stm32l052::stk::STK_BASE>{};
+
+} // namespace erworks::stm32

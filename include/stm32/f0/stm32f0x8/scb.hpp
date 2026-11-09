@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f0x8 {
 namespace regs {
 
@@ -161,3 +162,7 @@ namespace scb {
 
 } // namespace scb
 } // namespace erworks::stm32::stm32f0x8
+
+namespace erworks::stm32 {
+
+} // namespace erworks::stm32

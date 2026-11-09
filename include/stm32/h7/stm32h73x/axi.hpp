@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h73x {
 namespace regs {
 
@@ -411,3 +412,9 @@ namespace axi {
 
 } // namespace axi
 } // namespace erworks::stm32::stm32h73x
+
+namespace erworks::stm32 {
+
+inline constexpr auto axi = stm32h73x::axi::axi_t<stm32h73x::axi::AXI_BASE>{};
+
+} // namespace erworks::stm32

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32u5a9 {
 namespace regs {
 
@@ -947,3 +948,11 @@ namespace flashx {
 
 } // namespace flashx
 } // namespace erworks::stm32::stm32u5a9
+
+namespace erworks::stm32 {
+
+inline constexpr auto flash = stm32u5a9::flashx::flashx_t<"flash",stm32u5a9::flash::FLASH_BASE>{};
+
+inline constexpr auto sec_flash = stm32u5a9::flashx::flashx_t<"sec_flash",stm32u5a9::sec_flash::SEC_FLASH_BASE>{};
+
+} // namespace erworks::stm32

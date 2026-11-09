@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f767 {
 namespace regs {
 
@@ -343,3 +344,11 @@ namespace saix {
 
 } // namespace saix
 } // namespace erworks::stm32::stm32f767
+
+namespace erworks::stm32 {
+
+inline constexpr auto sai1 = stm32f767::saix::saix_t<"sai1",stm32f767::sai1::SAI1_BASE>{};
+
+inline constexpr auto sai2 = stm32f767::saix::saix_t<"sai2",stm32f767::sai2::SAI2_BASE>{};
+
+} // namespace erworks::stm32

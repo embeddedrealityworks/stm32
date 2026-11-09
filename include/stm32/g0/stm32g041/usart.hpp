@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32g041 {
 namespace regs {
 
@@ -555,3 +556,13 @@ namespace lpuart {
 
 } // namespace lpuart
 } // namespace erworks::stm32::stm32g041
+
+namespace erworks::stm32 {
+
+inline constexpr auto lpuart = stm32g041::lpuart::lpuart_t<stm32g041::lpuart::LPUART_BASE>{};
+
+inline constexpr auto usart1 = stm32g041::usartx::usartx_t<"usart1",stm32g041::usart1::USART1_BASE>{};
+
+inline constexpr auto usart2 = stm32g041::usartx::usartx_t<"usart2",stm32g041::usart2::USART2_BASE>{};
+
+} // namespace erworks::stm32

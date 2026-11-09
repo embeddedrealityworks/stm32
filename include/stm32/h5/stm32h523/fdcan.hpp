@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h523 {
 namespace regs {
 
@@ -792,3 +793,15 @@ namespace fdcanx {
 
 } // namespace fdcanx
 } // namespace erworks::stm32::stm32h523
+
+namespace erworks::stm32 {
+
+inline constexpr auto fdcan = stm32h523::fdcanx::fdcanx_t<"fdcan",stm32h523::fdcan::FDCAN_BASE>{};
+
+inline constexpr auto fdcan2 = stm32h523::fdcanx::fdcanx_t<"fdcan2",stm32h523::fdcan2::FDCAN2_BASE>{};
+
+inline constexpr auto fdcan2_s = stm32h523::fdcanx::fdcanx_t<"fdcan2_s",stm32h523::fdcan2_s::FDCAN2_S_BASE>{};
+
+inline constexpr auto fdcan_s = stm32h523::fdcanx::fdcanx_t<"fdcan_s",stm32h523::fdcan_s::FDCAN_S_BASE>{};
+
+} // namespace erworks::stm32

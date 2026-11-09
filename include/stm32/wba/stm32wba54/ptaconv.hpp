@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wba54 {
 namespace regs {
 
@@ -76,3 +77,11 @@ namespace ptaconvx {
 
 } // namespace ptaconvx
 } // namespace erworks::stm32::stm32wba54
+
+namespace erworks::stm32 {
+
+inline constexpr auto ptaconv = stm32wba54::ptaconvx::ptaconvx_t<"ptaconv",stm32wba54::ptaconv::PTACONV_BASE>{};
+
+inline constexpr auto sec_ptaconv = stm32wba54::ptaconvx::ptaconvx_t<"sec_ptaconv",stm32wba54::sec_ptaconv::SEC_PTACONV_BASE>{};
+
+} // namespace erworks::stm32

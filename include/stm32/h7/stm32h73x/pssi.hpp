@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h73x {
 namespace regs {
 
@@ -156,3 +157,9 @@ namespace pssi {
 
 } // namespace pssi
 } // namespace erworks::stm32::stm32h73x
+
+namespace erworks::stm32 {
+
+inline constexpr auto pssi = stm32h73x::pssi::pssi_t<stm32h73x::pssi::PSSI_BASE>{};
+
+} // namespace erworks::stm32

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h73x {
 namespace regs {
 
@@ -102,3 +103,9 @@ namespace crc {
 
 } // namespace crc
 } // namespace erworks::stm32::stm32h73x
+
+namespace erworks::stm32 {
+
+inline constexpr auto crc = stm32h73x::crc::crc_t<stm32h73x::crc::CRC_BASE>{};
+
+} // namespace erworks::stm32

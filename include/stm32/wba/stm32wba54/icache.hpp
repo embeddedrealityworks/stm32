@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wba54 {
 namespace regs {
 
@@ -171,3 +172,11 @@ namespace icachex {
 
 } // namespace icachex
 } // namespace erworks::stm32::stm32wba54
+
+namespace erworks::stm32 {
+
+inline constexpr auto icache = stm32wba54::icachex::icachex_t<"icache",stm32wba54::icache::ICACHE_BASE>{};
+
+inline constexpr auto sec_icache = stm32wba54::icachex::icachex_t<"sec_icache",stm32wba54::sec_icache::SEC_ICACHE_BASE>{};
+
+} // namespace erworks::stm32

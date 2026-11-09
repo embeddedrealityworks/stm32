@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f107 {
 namespace regs {
 
@@ -176,3 +177,9 @@ namespace afio {
 
 } // namespace afio
 } // namespace erworks::stm32::stm32f107
+
+namespace erworks::stm32 {
+
+inline constexpr auto afio = stm32f107::afio::afio_t<stm32f107::afio::AFIO_BASE>{};
+
+} // namespace erworks::stm32

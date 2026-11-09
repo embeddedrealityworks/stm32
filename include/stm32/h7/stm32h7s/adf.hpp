@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h7s {
 namespace regs {
 
@@ -349,3 +350,9 @@ namespace adf {
 
 } // namespace adf
 } // namespace erworks::stm32::stm32h7s
+
+namespace erworks::stm32 {
+
+inline constexpr auto adf = stm32h7s::adf::adf_t<stm32h7s::adf::ADF_BASE>{};
+
+} // namespace erworks::stm32

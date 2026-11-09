@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32n657 {
 namespace regs {
 
@@ -5123,3 +5124,11 @@ namespace bsecx {
 
 } // namespace bsecx
 } // namespace erworks::stm32::stm32n657
+
+namespace erworks::stm32 {
+
+inline constexpr auto bsec = stm32n657::bsecx::bsecx_t<"bsec",stm32n657::bsec::BSEC_BASE>{};
+
+inline constexpr auto bsec_s = stm32n657::bsecx::bsecx_t<"bsec_s",stm32n657::bsec_s::BSEC_S_BASE>{};
+
+} // namespace erworks::stm32

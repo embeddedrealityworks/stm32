@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h5e4 {
 namespace regs {
 
@@ -214,3 +215,11 @@ namespace lptim4x {
 
 } // namespace lptim4x
 } // namespace erworks::stm32::stm32h5e4
+
+namespace erworks::stm32 {
+
+inline constexpr auto lptim4 = stm32h5e4::lptim4x::lptim4x_t<"lptim4",stm32h5e4::lptim4::LPTIM4_BASE>{};
+
+inline constexpr auto lptim4_s = stm32h5e4::lptim4x::lptim4x_t<"lptim4_s",stm32h5e4::lptim4_s::LPTIM4_S_BASE>{};
+
+} // namespace erworks::stm32

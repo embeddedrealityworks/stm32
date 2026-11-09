@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f769 {
 namespace regs {
 
@@ -1230,3 +1231,9 @@ namespace mdios {
 
 } // namespace mdios
 } // namespace erworks::stm32::stm32f769
+
+namespace erworks::stm32 {
+
+inline constexpr auto mdios = stm32f769::mdios::mdios_t<stm32f769::mdios::MDIOS_BASE>{};
+
+} // namespace erworks::stm32

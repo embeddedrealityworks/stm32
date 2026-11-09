@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wb09 {
 namespace regs {
 
@@ -359,3 +360,9 @@ namespace trng {
 
 } // namespace trng
 } // namespace erworks::stm32::stm32wb09
+
+namespace erworks::stm32 {
+
+inline constexpr auto trng = stm32wb09::trng::trng_t<stm32wb09::trng::TRNG_BASE>{};
+
+} // namespace erworks::stm32

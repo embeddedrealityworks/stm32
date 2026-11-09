@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f301 {
 namespace regs {
 
@@ -1582,3 +1583,19 @@ namespace tim1 {
 
 } // namespace tim1
 } // namespace erworks::stm32::stm32f301
+
+namespace erworks::stm32 {
+
+inline constexpr auto tim1 = stm32f301::tim1::tim1_t<stm32f301::tim1::TIM1_BASE>{};
+
+inline constexpr auto tim15 = stm32f301::tim15::tim15_t<stm32f301::tim15::TIM15_BASE>{};
+
+inline constexpr auto tim16 = stm32f301::timx::timx_t<"tim16",stm32f301::tim16::TIM16_BASE>{};
+
+inline constexpr auto tim17 = stm32f301::timx::timx_t<"tim17",stm32f301::tim17::TIM17_BASE>{};
+
+inline constexpr auto tim2 = stm32f301::tim2::tim2_t<stm32f301::tim2::TIM2_BASE>{};
+
+inline constexpr auto tim6 = stm32f301::tim6::tim6_t<stm32f301::tim6::TIM6_BASE>{};
+
+} // namespace erworks::stm32

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f0x8 {
 namespace regs {
 
@@ -151,3 +152,9 @@ namespace cec {
 
 } // namespace cec
 } // namespace erworks::stm32::stm32f0x8
+
+namespace erworks::stm32 {
+
+inline constexpr auto cec = stm32f0x8::cec::cec_t<stm32f0x8::cec::CEC_BASE>{};
+
+} // namespace erworks::stm32

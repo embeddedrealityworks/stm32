@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32n645 {
 namespace regs {
 
@@ -500,3 +501,11 @@ namespace rtcx {
 
 } // namespace rtcx
 } // namespace erworks::stm32::stm32n645
+
+namespace erworks::stm32 {
+
+inline constexpr auto rtc = stm32n645::rtcx::rtcx_t<"rtc",stm32n645::rtc::RTC_BASE>{};
+
+inline constexpr auto rtc_s = stm32n645::rtcx::rtcx_t<"rtc_s",stm32n645::rtc_s::RTC_S_BASE>{};
+
+} // namespace erworks::stm32

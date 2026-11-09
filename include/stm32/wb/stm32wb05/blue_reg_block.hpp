@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wb05 {
 namespace regs {
 
@@ -525,3 +526,9 @@ namespace blue_reg {
 
 } // namespace blue_reg
 } // namespace erworks::stm32::stm32wb05
+
+namespace erworks::stm32 {
+
+inline constexpr auto blue_reg = stm32wb05::blue_reg::blue_reg_t<stm32wb05::blue_reg::BLUE_REG_BASE>{};
+
+} // namespace erworks::stm32

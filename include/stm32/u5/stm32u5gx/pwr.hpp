@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32u5gx {
 namespace regs {
 
@@ -831,3 +832,11 @@ namespace pwrx {
 
 } // namespace pwrx
 } // namespace erworks::stm32::stm32u5gx
+
+namespace erworks::stm32 {
+
+inline constexpr auto pwr = stm32u5gx::pwrx::pwrx_t<"pwr",stm32u5gx::pwr::PWR_BASE>{};
+
+inline constexpr auto sec_pwr = stm32u5gx::pwrx::pwrx_t<"sec_pwr",stm32u5gx::sec_pwr::SEC_PWR_BASE>{};
+
+} // namespace erworks::stm32

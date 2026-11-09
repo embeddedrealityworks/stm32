@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32u5gx {
 namespace regs {
 
@@ -286,3 +287,11 @@ namespace saesx {
 
 } // namespace saesx
 } // namespace erworks::stm32::stm32u5gx
+
+namespace erworks::stm32 {
+
+inline constexpr auto saes = stm32u5gx::saesx::saesx_t<"saes",stm32u5gx::saes::SAES_BASE>{};
+
+inline constexpr auto sec_saes = stm32u5gx::saesx::saesx_t<"sec_saes",stm32u5gx::sec_saes::SEC_SAES_BASE>{};
+
+} // namespace erworks::stm32

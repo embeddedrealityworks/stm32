@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h5f4 {
 namespace regs {
 
@@ -280,3 +281,23 @@ namespace i2c1x {
 
 } // namespace i2c1x
 } // namespace erworks::stm32::stm32h5f4
+
+namespace erworks::stm32 {
+
+inline constexpr auto i2c1 = stm32h5f4::i2c1x::i2c1x_t<"i2c1",stm32h5f4::i2c1::I2C1_BASE>{};
+
+inline constexpr auto i2c1_s = stm32h5f4::i2c1x::i2c1x_t<"i2c1_s",stm32h5f4::i2c1_s::I2C1_S_BASE>{};
+
+inline constexpr auto i2c2 = stm32h5f4::i2c1x::i2c1x_t<"i2c2",stm32h5f4::i2c2::I2C2_BASE>{};
+
+inline constexpr auto i2c2_s = stm32h5f4::i2c1x::i2c1x_t<"i2c2_s",stm32h5f4::i2c2_s::I2C2_S_BASE>{};
+
+inline constexpr auto i2c3 = stm32h5f4::i2c1x::i2c1x_t<"i2c3",stm32h5f4::i2c3::I2C3_BASE>{};
+
+inline constexpr auto i2c3_s = stm32h5f4::i2c1x::i2c1x_t<"i2c3_s",stm32h5f4::i2c3_s::I2C3_S_BASE>{};
+
+inline constexpr auto i2c4 = stm32h5f4::i2c1x::i2c1x_t<"i2c4",stm32h5f4::i2c4::I2C4_BASE>{};
+
+inline constexpr auto i2c4_s = stm32h5f4::i2c1x::i2c1x_t<"i2c4_s",stm32h5f4::i2c4_s::I2C4_S_BASE>{};
+
+} // namespace erworks::stm32

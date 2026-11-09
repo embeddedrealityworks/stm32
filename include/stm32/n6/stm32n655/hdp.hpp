@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32n655 {
 namespace regs {
 
@@ -125,3 +126,11 @@ namespace hdpx {
 
 } // namespace hdpx
 } // namespace erworks::stm32::stm32n655
+
+namespace erworks::stm32 {
+
+inline constexpr auto hdp = stm32n655::hdpx::hdpx_t<"hdp",stm32n655::hdp::HDP_BASE>{};
+
+inline constexpr auto hdp_s = stm32n655::hdpx::hdpx_t<"hdp_s",stm32n655::hdp_s::HDP_S_BASE>{};
+
+} // namespace erworks::stm32

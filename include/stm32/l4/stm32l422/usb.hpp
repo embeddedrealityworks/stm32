@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32l422 {
 namespace regs {
 
@@ -769,3 +770,11 @@ namespace usbx {
 
 } // namespace usbx
 } // namespace erworks::stm32::stm32l422
+
+namespace erworks::stm32 {
+
+inline constexpr auto usb_fs = stm32l422::usbx::usbx_t<"usb_fs",stm32l422::usb_fs::USB_FS_BASE>{};
+
+inline constexpr auto usb_sram = stm32l422::usbx::usbx_t<"usb_sram",stm32l422::usb_sram::USB_SRAM_BASE>{};
+
+} // namespace erworks::stm32

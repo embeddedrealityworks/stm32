@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32u585 {
 namespace regs {
 
@@ -177,3 +178,11 @@ namespace lpgpiox {
 
 } // namespace lpgpiox
 } // namespace erworks::stm32::stm32u585
+
+namespace erworks::stm32 {
+
+inline constexpr auto lpgpio1 = stm32u585::lpgpiox::lpgpiox_t<"lpgpio1",stm32u585::lpgpio1::LPGPIO1_BASE>{};
+
+inline constexpr auto sec_lpgpio1 = stm32u585::lpgpiox::lpgpiox_t<"sec_lpgpio1",stm32u585::sec_lpgpio1::SEC_LPGPIO1_BASE>{};
+
+} // namespace erworks::stm32

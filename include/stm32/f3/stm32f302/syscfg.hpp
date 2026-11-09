@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f302 {
 namespace regs {
 
@@ -327,3 +328,9 @@ namespace syscfg_comp_opamp {
 
 } // namespace syscfg_comp_opamp
 } // namespace erworks::stm32::stm32f302
+
+namespace erworks::stm32 {
+
+inline constexpr auto syscfg_comp_opamp = stm32f302::syscfg_comp_opamp::syscfg_comp_opamp_t<stm32f302::syscfg_comp_opamp::SYSCFG_COMP_OPAMP_BASE>{};
+
+} // namespace erworks::stm32

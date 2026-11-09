@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h523 {
 namespace regs {
 
@@ -332,3 +333,23 @@ namespace spix {
 
 } // namespace spix
 } // namespace erworks::stm32::stm32h523
+
+namespace erworks::stm32 {
+
+inline constexpr auto spi = stm32h523::spix::spix_t<"spi",stm32h523::spi::SPI_BASE>{};
+
+inline constexpr auto spi2 = stm32h523::spix::spix_t<"spi2",stm32h523::spi2::SPI2_BASE>{};
+
+inline constexpr auto spi2_s = stm32h523::spix::spix_t<"spi2_s",stm32h523::spi2_s::SPI2_S_BASE>{};
+
+inline constexpr auto spi3 = stm32h523::spix::spix_t<"spi3",stm32h523::spi3::SPI3_BASE>{};
+
+inline constexpr auto spi3_s = stm32h523::spix::spix_t<"spi3_s",stm32h523::spi3_s::SPI3_S_BASE>{};
+
+inline constexpr auto spi4 = stm32h523::spix::spix_t<"spi4",stm32h523::spi4::SPI4_BASE>{};
+
+inline constexpr auto spi4_s = stm32h523::spix::spix_t<"spi4_s",stm32h523::spi4_s::SPI4_S_BASE>{};
+
+inline constexpr auto spi_s = stm32h523::spix::spix_t<"spi_s",stm32h523::spi_s::SPI_S_BASE>{};
+
+} // namespace erworks::stm32

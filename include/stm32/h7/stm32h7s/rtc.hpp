@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h7s {
 namespace regs {
 
@@ -471,3 +472,9 @@ namespace rtc {
 
 } // namespace rtc
 } // namespace erworks::stm32::stm32h7s
+
+namespace erworks::stm32 {
+
+inline constexpr auto rtc = stm32h7s::rtc::rtc_t<stm32h7s::rtc::RTC_BASE>{};
+
+} // namespace erworks::stm32

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f733 {
 namespace regs {
 
@@ -408,3 +409,23 @@ namespace usart1 {
 
 } // namespace usart1
 } // namespace erworks::stm32::stm32f733
+
+namespace erworks::stm32 {
+
+inline constexpr auto uart4 = stm32f733::usartx::usartx_t<"uart4",stm32f733::uart4::UART4_BASE>{};
+
+inline constexpr auto uart5 = stm32f733::usartx::usartx_t<"uart5",stm32f733::uart5::UART5_BASE>{};
+
+inline constexpr auto uart7 = stm32f733::usartx::usartx_t<"uart7",stm32f733::uart7::UART7_BASE>{};
+
+inline constexpr auto uart8 = stm32f733::usartx::usartx_t<"uart8",stm32f733::uart8::UART8_BASE>{};
+
+inline constexpr auto usart1 = stm32f733::usart1::usart1_t<stm32f733::usart1::USART1_BASE>{};
+
+inline constexpr auto usart2 = stm32f733::usartx::usartx_t<"usart2",stm32f733::usart2::USART2_BASE>{};
+
+inline constexpr auto usart3 = stm32f733::usartx::usartx_t<"usart3",stm32f733::usart3::USART3_BASE>{};
+
+inline constexpr auto usart6 = stm32f733::usartx::usartx_t<"usart6",stm32f733::usart6::USART6_BASE>{};
+
+} // namespace erworks::stm32

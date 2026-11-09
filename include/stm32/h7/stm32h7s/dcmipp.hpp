@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h7s {
 namespace regs {
 
@@ -739,3 +740,9 @@ namespace dcmipp {
 
 } // namespace dcmipp
 } // namespace erworks::stm32::stm32h7s
+
+namespace erworks::stm32 {
+
+inline constexpr auto dcmipp = stm32h7s::dcmipp::dcmipp_t<stm32h7s::dcmipp::DCMIPP_BASE>{};
+
+} // namespace erworks::stm32

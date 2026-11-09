@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32l552 {
 namespace regs {
 
@@ -2357,3 +2358,51 @@ namespace timx_v10 {
 
 } // namespace timx_v10
 } // namespace erworks::stm32::stm32l552
+
+namespace erworks::stm32 {
+
+inline constexpr auto sec_tim1 = stm32l552::timx::timx_t<"sec_tim1",stm32l552::sec_tim1::SEC_TIM1_BASE>{};
+
+inline constexpr auto sec_tim15 = stm32l552::timx_v8::timx_v8_t<"sec_tim15",stm32l552::sec_tim15::SEC_TIM15_BASE>{};
+
+inline constexpr auto sec_tim16 = stm32l552::timx_v9::timx_v9_t<"sec_tim16",stm32l552::sec_tim16::SEC_TIM16_BASE>{};
+
+inline constexpr auto sec_tim17 = stm32l552::timx_v10::timx_v10_t<"sec_tim17",stm32l552::sec_tim17::SEC_TIM17_BASE>{};
+
+inline constexpr auto sec_tim2 = stm32l552::timx_v2::timx_v2_t<"sec_tim2",stm32l552::sec_tim2::SEC_TIM2_BASE>{};
+
+inline constexpr auto sec_tim3 = stm32l552::timx_v3::timx_v3_t<"sec_tim3",stm32l552::sec_tim3::SEC_TIM3_BASE>{};
+
+inline constexpr auto sec_tim4 = stm32l552::timx_v4::timx_v4_t<"sec_tim4",stm32l552::sec_tim4::SEC_TIM4_BASE>{};
+
+inline constexpr auto sec_tim5 = stm32l552::timx_v4::timx_v4_t<"sec_tim5",stm32l552::sec_tim5::SEC_TIM5_BASE>{};
+
+inline constexpr auto sec_tim6 = stm32l552::timx_v5::timx_v5_t<"sec_tim6",stm32l552::sec_tim6::SEC_TIM6_BASE>{};
+
+inline constexpr auto sec_tim7 = stm32l552::timx_v6::timx_v6_t<"sec_tim7",stm32l552::sec_tim7::SEC_TIM7_BASE>{};
+
+inline constexpr auto sec_tim8 = stm32l552::timx_v7::timx_v7_t<"sec_tim8",stm32l552::sec_tim8::SEC_TIM8_BASE>{};
+
+inline constexpr auto tim1 = stm32l552::timx::timx_t<"tim1",stm32l552::tim1::TIM1_BASE>{};
+
+inline constexpr auto tim15 = stm32l552::timx_v8::timx_v8_t<"tim15",stm32l552::tim15::TIM15_BASE>{};
+
+inline constexpr auto tim16 = stm32l552::timx_v9::timx_v9_t<"tim16",stm32l552::tim16::TIM16_BASE>{};
+
+inline constexpr auto tim17 = stm32l552::timx_v10::timx_v10_t<"tim17",stm32l552::tim17::TIM17_BASE>{};
+
+inline constexpr auto tim2 = stm32l552::timx_v2::timx_v2_t<"tim2",stm32l552::tim2::TIM2_BASE>{};
+
+inline constexpr auto tim3 = stm32l552::timx_v3::timx_v3_t<"tim3",stm32l552::tim3::TIM3_BASE>{};
+
+inline constexpr auto tim4 = stm32l552::timx_v4::timx_v4_t<"tim4",stm32l552::tim4::TIM4_BASE>{};
+
+inline constexpr auto tim5 = stm32l552::timx_v4::timx_v4_t<"tim5",stm32l552::tim5::TIM5_BASE>{};
+
+inline constexpr auto tim6 = stm32l552::timx_v5::timx_v5_t<"tim6",stm32l552::tim6::TIM6_BASE>{};
+
+inline constexpr auto tim7 = stm32l552::timx_v6::timx_v6_t<"tim7",stm32l552::tim7::TIM7_BASE>{};
+
+inline constexpr auto tim8 = stm32l552::timx_v7::timx_v7_t<"tim8",stm32l552::tim8::TIM8_BASE>{};
+
+} // namespace erworks::stm32

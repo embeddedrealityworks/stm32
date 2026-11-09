@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h563 {
 namespace regs {
 
@@ -386,3 +387,31 @@ namespace lptimx {
 
 } // namespace lptimx
 } // namespace erworks::stm32::stm32h563
+
+namespace erworks::stm32 {
+
+inline constexpr auto lptim1 = stm32h563::lptimx::lptimx_t<"lptim1",stm32h563::lptim1::LPTIM1_BASE>{};
+
+inline constexpr auto lptim2 = stm32h563::lptimx::lptimx_t<"lptim2",stm32h563::lptim2::LPTIM2_BASE>{};
+
+inline constexpr auto lptim3 = stm32h563::lptimx::lptimx_t<"lptim3",stm32h563::lptim3::LPTIM3_BASE>{};
+
+inline constexpr auto lptim4 = stm32h563::lptimx::lptimx_t<"lptim4",stm32h563::lptim4::LPTIM4_BASE>{};
+
+inline constexpr auto lptim5 = stm32h563::lptimx::lptimx_t<"lptim5",stm32h563::lptim5::LPTIM5_BASE>{};
+
+inline constexpr auto lptim6 = stm32h563::lptimx::lptimx_t<"lptim6",stm32h563::lptim6::LPTIM6_BASE>{};
+
+inline constexpr auto sec_lptim1 = stm32h563::lptimx::lptimx_t<"sec_lptim1",stm32h563::sec_lptim1::SEC_LPTIM1_BASE>{};
+
+inline constexpr auto sec_lptim2 = stm32h563::lptimx::lptimx_t<"sec_lptim2",stm32h563::sec_lptim2::SEC_LPTIM2_BASE>{};
+
+inline constexpr auto sec_lptim3 = stm32h563::lptimx::lptimx_t<"sec_lptim3",stm32h563::sec_lptim3::SEC_LPTIM3_BASE>{};
+
+inline constexpr auto sec_lptim4 = stm32h563::lptimx::lptimx_t<"sec_lptim4",stm32h563::sec_lptim4::SEC_LPTIM4_BASE>{};
+
+inline constexpr auto sec_lptim5 = stm32h563::lptimx::lptimx_t<"sec_lptim5",stm32h563::sec_lptim5::SEC_LPTIM5_BASE>{};
+
+inline constexpr auto sec_lptim6 = stm32h563::lptimx::lptimx_t<"sec_lptim6",stm32h563::sec_lptim6::SEC_LPTIM6_BASE>{};
+
+} // namespace erworks::stm32

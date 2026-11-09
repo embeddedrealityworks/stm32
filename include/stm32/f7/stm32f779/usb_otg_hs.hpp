@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f779 {
 namespace regs {
 
@@ -2089,3 +2090,15 @@ namespace otg_hs_pwrclk {
 
 } // namespace otg_hs_pwrclk
 } // namespace erworks::stm32::stm32f779
+
+namespace erworks::stm32 {
+
+inline constexpr auto otg_hs_device = stm32f779::otg_hs_device::otg_hs_device_t<stm32f779::otg_hs_device::OTG_HS_DEVICE_BASE>{};
+
+inline constexpr auto otg_hs_global = stm32f779::otg_hs_global::otg_hs_global_t<stm32f779::otg_hs_global::OTG_HS_GLOBAL_BASE>{};
+
+inline constexpr auto otg_hs_host = stm32f779::otg_hs_host::otg_hs_host_t<stm32f779::otg_hs_host::OTG_HS_HOST_BASE>{};
+
+inline constexpr auto otg_hs_pwrclk = stm32f779::otg_hs_pwrclk::otg_hs_pwrclk_t<stm32f779::otg_hs_pwrclk::OTG_HS_PWRCLK_BASE>{};
+
+} // namespace erworks::stm32

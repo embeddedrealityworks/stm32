@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32l552 {
 namespace regs {
 
@@ -3482,3 +3483,11 @@ namespace sec_gtzc_mpcbb2 {
 
 } // namespace sec_gtzc_mpcbb2
 } // namespace erworks::stm32::stm32l552
+
+namespace erworks::stm32 {
+
+inline constexpr auto sec_gtzc_mpcbb1 = stm32l552::sec_gtzc_mpcbb1::sec_gtzc_mpcbb1_t<stm32l552::sec_gtzc_mpcbb1::SEC_GTZC_MPCBB1_BASE>{};
+
+inline constexpr auto sec_gtzc_mpcbb2 = stm32l552::sec_gtzc_mpcbb2::sec_gtzc_mpcbb2_t<stm32l552::sec_gtzc_mpcbb2::SEC_GTZC_MPCBB2_BASE>{};
+
+} // namespace erworks::stm32

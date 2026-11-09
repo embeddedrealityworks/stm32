@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32u5a9 {
 namespace regs {
 
@@ -1510,3 +1511,11 @@ namespace dsix {
 
 } // namespace dsix
 } // namespace erworks::stm32::stm32u5a9
+
+namespace erworks::stm32 {
+
+inline constexpr auto dsi = stm32u5a9::dsix::dsix_t<"dsi",stm32u5a9::dsi::DSI_BASE>{};
+
+inline constexpr auto sec_dsi = stm32u5a9::dsix::dsix_t<"sec_dsi",stm32u5a9::sec_dsi::SEC_DSI_BASE>{};
+
+} // namespace erworks::stm32

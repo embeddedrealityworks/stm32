@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wl5x_cm0p {
 namespace regs {
 
@@ -372,3 +373,9 @@ namespace adc {
 
 } // namespace adc
 } // namespace erworks::stm32::stm32wl5x_cm0p
+
+namespace erworks::stm32 {
+
+inline constexpr auto adc = stm32wl5x_cm0p::adc::adc_t<stm32wl5x_cm0p::adc::ADC_BASE>{};
+
+} // namespace erworks::stm32

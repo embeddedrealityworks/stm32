@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32u5a5 {
 namespace regs {
 
@@ -433,3 +434,31 @@ namespace usartx {
 
 } // namespace usartx
 } // namespace erworks::stm32::stm32u5a5
+
+namespace erworks::stm32 {
+
+inline constexpr auto sec_uart4 = stm32u5a5::usartx::usartx_t<"sec_uart4",stm32u5a5::sec_uart4::SEC_UART4_BASE>{};
+
+inline constexpr auto sec_uart5 = stm32u5a5::usartx::usartx_t<"sec_uart5",stm32u5a5::sec_uart5::SEC_UART5_BASE>{};
+
+inline constexpr auto sec_usart1 = stm32u5a5::usartx::usartx_t<"sec_usart1",stm32u5a5::sec_usart1::SEC_USART1_BASE>{};
+
+inline constexpr auto sec_usart2 = stm32u5a5::usartx::usartx_t<"sec_usart2",stm32u5a5::sec_usart2::SEC_USART2_BASE>{};
+
+inline constexpr auto sec_usart3 = stm32u5a5::usartx::usartx_t<"sec_usart3",stm32u5a5::sec_usart3::SEC_USART3_BASE>{};
+
+inline constexpr auto sec_usart6 = stm32u5a5::usartx::usartx_t<"sec_usart6",stm32u5a5::sec_usart6::SEC_USART6_BASE>{};
+
+inline constexpr auto uart4 = stm32u5a5::usartx::usartx_t<"uart4",stm32u5a5::uart4::UART4_BASE>{};
+
+inline constexpr auto uart5 = stm32u5a5::usartx::usartx_t<"uart5",stm32u5a5::uart5::UART5_BASE>{};
+
+inline constexpr auto usart1 = stm32u5a5::usartx::usartx_t<"usart1",stm32u5a5::usart1::USART1_BASE>{};
+
+inline constexpr auto usart2 = stm32u5a5::usartx::usartx_t<"usart2",stm32u5a5::usart2::USART2_BASE>{};
+
+inline constexpr auto usart3 = stm32u5a5::usartx::usartx_t<"usart3",stm32u5a5::usart3::USART3_BASE>{};
+
+inline constexpr auto usart6 = stm32u5a5::usartx::usartx_t<"usart6",stm32u5a5::usart6::USART6_BASE>{};
+
+} // namespace erworks::stm32

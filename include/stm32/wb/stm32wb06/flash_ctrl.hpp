@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wb06 {
 namespace regs {
 
@@ -271,3 +272,9 @@ namespace flash_ctrl {
 
 } // namespace flash_ctrl
 } // namespace erworks::stm32::stm32wb06
+
+namespace erworks::stm32 {
+
+inline constexpr auto flash_ctrl = stm32wb06::flash_ctrl::flash_ctrl_t<stm32wb06::flash_ctrl::FLASH_CTRL_BASE>{};
+
+} // namespace erworks::stm32

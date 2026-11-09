@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h5e5 {
 namespace regs {
 
@@ -211,3 +212,11 @@ namespace dcachex {
 
 } // namespace dcachex
 } // namespace erworks::stm32::stm32h5e5
+
+namespace erworks::stm32 {
+
+inline constexpr auto dcache = stm32h5e5::dcachex::dcachex_t<"dcache",stm32h5e5::dcache::DCACHE_BASE>{};
+
+inline constexpr auto dcache_s = stm32h5e5::dcachex::dcachex_t<"dcache_s",stm32h5e5::dcache_s::DCACHE_S_BASE>{};
+
+} // namespace erworks::stm32

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32u5fx {
 namespace regs {
 
@@ -526,3 +527,11 @@ namespace hspix {
 
 } // namespace hspix
 } // namespace erworks::stm32::stm32u5fx
+
+namespace erworks::stm32 {
+
+inline constexpr auto hspi1 = stm32u5fx::hspix::hspix_t<"hspi1",stm32u5fx::hspi1::HSPI1_BASE>{};
+
+inline constexpr auto sec_hspi1 = stm32u5fx::hspix::hspix_t<"sec_hspi1",stm32u5fx::sec_hspi1::SEC_HSPI1_BASE>{};
+
+} // namespace erworks::stm32

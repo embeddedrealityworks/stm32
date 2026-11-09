@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wba55 {
 namespace regs {
 
@@ -556,3 +557,15 @@ namespace tim2x {
 
 } // namespace tim2x
 } // namespace erworks::stm32::stm32wba55
+
+namespace erworks::stm32 {
+
+inline constexpr auto sec_tim2 = stm32wba55::tim2x::tim2x_t<"sec_tim2",stm32wba55::sec_tim2::SEC_TIM2_BASE>{};
+
+inline constexpr auto sec_tim3 = stm32wba55::tim2x::tim2x_t<"sec_tim3",stm32wba55::sec_tim3::SEC_TIM3_BASE>{};
+
+inline constexpr auto tim2 = stm32wba55::tim2x::tim2x_t<"tim2",stm32wba55::tim2::TIM2_BASE>{};
+
+inline constexpr auto tim3 = stm32wba55::tim2x::tim2x_t<"tim3",stm32wba55::tim3::TIM3_BASE>{};
+
+} // namespace erworks::stm32

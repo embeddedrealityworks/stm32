@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32c031 {
 namespace regs {
 
@@ -277,3 +278,9 @@ namespace i2c {
 
 } // namespace i2c
 } // namespace erworks::stm32::stm32c031
+
+namespace erworks::stm32 {
+
+inline constexpr auto i2c = stm32c031::i2c::i2c_t<stm32c031::i2c::I2C_BASE>{};
+
+} // namespace erworks::stm32

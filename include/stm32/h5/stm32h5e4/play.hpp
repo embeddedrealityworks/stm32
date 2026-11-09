@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h5e4 {
 namespace regs {
 
@@ -867,3 +868,11 @@ namespace playx {
 
 } // namespace playx
 } // namespace erworks::stm32::stm32h5e4
+
+namespace erworks::stm32 {
+
+inline constexpr auto play = stm32h5e4::playx::playx_t<"play",stm32h5e4::play::PLAY_BASE>{};
+
+inline constexpr auto play_s = stm32h5e4::playx::playx_t<"play_s",stm32h5e4::play_s::PLAY_S_BASE>{};
+
+} // namespace erworks::stm32

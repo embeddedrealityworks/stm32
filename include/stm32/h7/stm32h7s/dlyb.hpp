@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h7s {
 namespace regs {
 
@@ -57,3 +58,11 @@ namespace dlybx {
 
 } // namespace dlybx
 } // namespace erworks::stm32::stm32h7s
+
+namespace erworks::stm32 {
+
+inline constexpr auto dlyb1 = stm32h7s::dlybx::dlybx_t<"dlyb1",stm32h7s::dlyb1::DLYB1_BASE>{};
+
+inline constexpr auto dlyb2 = stm32h7s::dlybx::dlybx_t<"dlyb2",stm32h7s::dlyb2::DLYB2_BASE>{};
+
+} // namespace erworks::stm32

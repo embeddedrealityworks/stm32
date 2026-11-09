@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32u595 {
 namespace regs {
 
@@ -35,3 +36,7 @@ namespace dcb {
 
 } // namespace dcb
 } // namespace erworks::stm32::stm32u595
+
+namespace erworks::stm32 {
+
+} // namespace erworks::stm32

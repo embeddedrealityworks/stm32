@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32l562 {
 namespace regs {
 
@@ -279,3 +280,11 @@ namespace dmamuxx {
 
 } // namespace dmamuxx
 } // namespace erworks::stm32::stm32l562
+
+namespace erworks::stm32 {
+
+inline constexpr auto dmamux1 = stm32l562::dmamuxx::dmamuxx_t<"dmamux1",stm32l562::dmamux1::DMAMUX1_BASE>{};
+
+inline constexpr auto sec_dmamux1 = stm32l562::dmamuxx::dmamuxx_t<"sec_dmamux1",stm32l562::sec_dmamux1::SEC_DMAMUX1_BASE>{};
+
+} // namespace erworks::stm32

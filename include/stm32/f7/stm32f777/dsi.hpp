@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f777 {
 namespace regs {
 
@@ -1488,3 +1489,9 @@ namespace dsi {
 
 } // namespace dsi
 } // namespace erworks::stm32::stm32f777
+
+namespace erworks::stm32 {
+
+inline constexpr auto dsi = stm32f777::dsi::dsi_t<stm32f777::dsi::DSI_BASE>{};
+
+} // namespace erworks::stm32

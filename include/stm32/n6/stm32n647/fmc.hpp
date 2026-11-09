@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32n647 {
 namespace regs {
 
@@ -892,3 +893,11 @@ namespace fmcx {
 
 } // namespace fmcx
 } // namespace erworks::stm32::stm32n647
+
+namespace erworks::stm32 {
+
+inline constexpr auto fmc1 = stm32n647::fmcx::fmcx_t<"fmc1",stm32n647::fmc1::FMC1_BASE>{};
+
+inline constexpr auto fmc1_s = stm32n647::fmcx::fmcx_t<"fmc1_s",stm32n647::fmc1_s::FMC1_S_BASE>{};
+
+} // namespace erworks::stm32

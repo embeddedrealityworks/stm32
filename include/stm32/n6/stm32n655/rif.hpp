@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32n655 {
 namespace regs {
 
@@ -1103,3 +1104,11 @@ namespace rifx {
 
 } // namespace rifx
 } // namespace erworks::stm32::stm32n655
+
+namespace erworks::stm32 {
+
+inline constexpr auto iac = stm32n655::rifx::rifx_t<"iac",stm32n655::iac::IAC_BASE>{};
+
+inline constexpr auto iac_s = stm32n655::rifx::rifx_t<"iac_s",stm32n655::iac_s::IAC_S_BASE>{};
+
+} // namespace erworks::stm32

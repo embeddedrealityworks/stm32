@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wl33 {
 namespace regs {
 
@@ -512,3 +513,9 @@ namespace system_ctrl {
 
 } // namespace system_ctrl
 } // namespace erworks::stm32::stm32wl33
+
+namespace erworks::stm32 {
+
+inline constexpr auto system_ctrl = stm32wl33::system_ctrl::system_ctrl_t<stm32wl33::system_ctrl::SYSTEM_CTRL_BASE>{};
+
+} // namespace erworks::stm32

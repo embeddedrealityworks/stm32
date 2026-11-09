@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32l4s9 {
 namespace regs {
 
@@ -1394,3 +1395,15 @@ namespace otg_fs_pwrclk {
 
 } // namespace otg_fs_pwrclk
 } // namespace erworks::stm32::stm32l4s9
+
+namespace erworks::stm32 {
+
+inline constexpr auto otg_fs_device = stm32l4s9::otg_fs_device::otg_fs_device_t<stm32l4s9::otg_fs_device::OTG_FS_DEVICE_BASE>{};
+
+inline constexpr auto otg_fs_global = stm32l4s9::otg_fs_global::otg_fs_global_t<stm32l4s9::otg_fs_global::OTG_FS_GLOBAL_BASE>{};
+
+inline constexpr auto otg_fs_host = stm32l4s9::otg_fs_host::otg_fs_host_t<stm32l4s9::otg_fs_host::OTG_FS_HOST_BASE>{};
+
+inline constexpr auto otg_fs_pwrclk = stm32l4s9::otg_fs_pwrclk::otg_fs_pwrclk_t<stm32l4s9::otg_fs_pwrclk::OTG_FS_PWRCLK_BASE>{};
+
+} // namespace erworks::stm32

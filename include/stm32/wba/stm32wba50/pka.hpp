@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wba50 {
 namespace regs {
 
@@ -90,3 +91,9 @@ namespace pka {
 
 } // namespace pka
 } // namespace erworks::stm32::stm32wba50
+
+namespace erworks::stm32 {
+
+inline constexpr auto pka = stm32wba50::pka::pka_t<stm32wba50::pka::PKA_BASE>{};
+
+} // namespace erworks::stm32

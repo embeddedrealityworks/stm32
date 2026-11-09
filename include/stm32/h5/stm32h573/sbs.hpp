@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h573 {
 namespace regs {
 
@@ -358,3 +359,11 @@ namespace sbsx {
 
 } // namespace sbsx
 } // namespace erworks::stm32::stm32h573
+
+namespace erworks::stm32 {
+
+inline constexpr auto sbs = stm32h573::sbsx::sbsx_t<"sbs",stm32h573::sbs::SBS_BASE>{};
+
+inline constexpr auto sec_sbs = stm32h573::sbsx::sbsx_t<"sec_sbs",stm32h573::sec_sbs::SEC_SBS_BASE>{};
+
+} // namespace erworks::stm32

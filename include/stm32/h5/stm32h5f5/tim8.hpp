@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h5f5 {
 namespace regs {
 
@@ -751,3 +752,11 @@ namespace tim8x {
 
 } // namespace tim8x
 } // namespace erworks::stm32::stm32h5f5
+
+namespace erworks::stm32 {
+
+inline constexpr auto tim8 = stm32h5f5::tim8x::tim8x_t<"tim8",stm32h5f5::tim8::TIM8_BASE>{};
+
+inline constexpr auto tim8_s = stm32h5f5::tim8x::tim8x_t<"tim8_s",stm32h5f5::tim8_s::TIM8_S_BASE>{};
+
+} // namespace erworks::stm32

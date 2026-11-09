@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h7s {
 namespace regs {
 
@@ -1202,3 +1203,9 @@ namespace hpdma {
 
 } // namespace hpdma
 } // namespace erworks::stm32::stm32h7s
+
+namespace erworks::stm32 {
+
+inline constexpr auto hpdma = stm32h7s::hpdma::hpdma_t<stm32h7s::hpdma::HPDMA_BASE>{};
+
+} // namespace erworks::stm32

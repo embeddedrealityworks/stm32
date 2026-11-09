@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wl33 {
 namespace regs {
 
@@ -104,3 +105,9 @@ namespace retained {
 
 } // namespace retained
 } // namespace erworks::stm32::stm32wl33
+
+namespace erworks::stm32 {
+
+inline constexpr auto retained = stm32wl33::retained::retained_t<stm32wl33::retained::RETAINED_BASE>{};
+
+} // namespace erworks::stm32

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32u595 {
 namespace regs {
 
@@ -2116,3 +2117,11 @@ namespace otg_hsx {
 
 } // namespace otg_hsx
 } // namespace erworks::stm32::stm32u595
+
+namespace erworks::stm32 {
+
+inline constexpr auto otg_hs = stm32u595::otg_hsx::otg_hsx_t<"otg_hs",stm32u595::otg_hs::OTG_HS_BASE>{};
+
+inline constexpr auto sec_otg_hs = stm32u595::otg_hsx::otg_hsx_t<"sec_otg_hs",stm32u595::sec_otg_hs::SEC_OTG_HS_BASE>{};
+
+} // namespace erworks::stm32

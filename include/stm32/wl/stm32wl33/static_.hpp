@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wl33 {
 namespace regs {
 
@@ -325,3 +326,9 @@ namespace static_ {
 
 } // namespace static_
 } // namespace erworks::stm32::stm32wl33
+
+namespace erworks::stm32 {
+
+inline constexpr auto static_ = stm32wl33::static_::static__t<stm32wl33::static_::STATIC__BASE>{};
+
+} // namespace erworks::stm32

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h73x {
 namespace regs {
 
@@ -2097,3 +2098,21 @@ namespace otg1_hs_global {
 
 } // namespace otg1_hs_global
 } // namespace erworks::stm32::stm32h73x
+
+namespace erworks::stm32 {
+
+inline constexpr auto otg1_hs_device = stm32h73x::usb_otg_hsx::usb_otg_hsx_t<"otg1_hs_device",stm32h73x::otg1_hs_device::OTG1_HS_DEVICE_BASE>{};
+
+inline constexpr auto otg1_hs_global = stm32h73x::otg1_hs_global::otg1_hs_global_t<stm32h73x::otg1_hs_global::OTG1_HS_GLOBAL_BASE>{};
+
+inline constexpr auto otg1_hs_host = stm32h73x::usb_otg_hsx_v2::usb_otg_hsx_v2_t<"otg1_hs_host",stm32h73x::otg1_hs_host::OTG1_HS_HOST_BASE>{};
+
+inline constexpr auto otg1_hs_pwrclk = stm32h73x::usb_otg_hsx_v3::usb_otg_hsx_v3_t<"otg1_hs_pwrclk",stm32h73x::otg1_hs_pwrclk::OTG1_HS_PWRCLK_BASE>{};
+
+inline constexpr auto otg2_hs_device = stm32h73x::usb_otg_hsx::usb_otg_hsx_t<"otg2_hs_device",stm32h73x::otg2_hs_device::OTG2_HS_DEVICE_BASE>{};
+
+inline constexpr auto otg2_hs_host = stm32h73x::usb_otg_hsx_v2::usb_otg_hsx_v2_t<"otg2_hs_host",stm32h73x::otg2_hs_host::OTG2_HS_HOST_BASE>{};
+
+inline constexpr auto otg2_hs_pwrclk = stm32h73x::usb_otg_hsx_v3::usb_otg_hsx_v3_t<"otg2_hs_pwrclk",stm32h73x::otg2_hs_pwrclk::OTG2_HS_PWRCLK_BASE>{};
+
+} // namespace erworks::stm32

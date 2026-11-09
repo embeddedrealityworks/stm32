@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32n657 {
 namespace regs {
 
@@ -801,3 +802,9 @@ namespace gpioc_s {
 
 } // namespace gpioc_s
 } // namespace erworks::stm32::stm32n657
+
+namespace erworks::stm32 {
+
+inline constexpr auto gpioc_s = stm32n657::gpioc_s::gpioc_s_t<stm32n657::gpioc_s::GPIOC_S_BASE>{};
+
+} // namespace erworks::stm32

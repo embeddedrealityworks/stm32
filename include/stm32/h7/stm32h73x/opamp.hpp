@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h73x {
 namespace regs {
 
@@ -126,3 +127,9 @@ namespace opamp {
 
 } // namespace opamp
 } // namespace erworks::stm32::stm32h73x
+
+namespace erworks::stm32 {
+
+inline constexpr auto opamp = stm32h73x::opamp::opamp_t<stm32h73x::opamp::OPAMP_BASE>{};
+
+} // namespace erworks::stm32

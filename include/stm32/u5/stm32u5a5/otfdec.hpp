@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32u5a5 {
 namespace regs {
 
@@ -533,3 +534,15 @@ namespace otfdecx {
 
 } // namespace otfdecx
 } // namespace erworks::stm32::stm32u5a5
+
+namespace erworks::stm32 {
+
+inline constexpr auto otfdec1 = stm32u5a5::otfdecx::otfdecx_t<"otfdec1",stm32u5a5::otfdec1::OTFDEC1_BASE>{};
+
+inline constexpr auto otfdec2 = stm32u5a5::otfdecx::otfdecx_t<"otfdec2",stm32u5a5::otfdec2::OTFDEC2_BASE>{};
+
+inline constexpr auto sec_otfdec1 = stm32u5a5::otfdecx::otfdecx_t<"sec_otfdec1",stm32u5a5::sec_otfdec1::SEC_OTFDEC1_BASE>{};
+
+inline constexpr auto sec_otfdec2 = stm32u5a5::otfdecx::otfdecx_t<"sec_otfdec2",stm32u5a5::sec_otfdec2::SEC_OTFDEC2_BASE>{};
+
+} // namespace erworks::stm32

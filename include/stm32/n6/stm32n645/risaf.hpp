@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32n645 {
 namespace regs {
 
@@ -1137,3 +1138,11 @@ namespace risafx {
 
 } // namespace risafx
 } // namespace erworks::stm32::stm32n645
+
+namespace erworks::stm32 {
+
+inline constexpr auto risaf = stm32n645::risafx::risafx_t<"risaf",stm32n645::risaf::RISAF_BASE>{};
+
+inline constexpr auto risaf_s = stm32n645::risafx::risafx_t<"risaf_s",stm32n645::risaf_s::RISAF_S_BASE>{};
+
+} // namespace erworks::stm32

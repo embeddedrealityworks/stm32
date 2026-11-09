@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32l4r5 {
 namespace regs {
 
@@ -556,3 +557,25 @@ namespace gpioi {
 
 } // namespace gpioi
 } // namespace erworks::stm32::stm32l4r5
+
+namespace erworks::stm32 {
+
+inline constexpr auto gpioa = stm32l4r5::gpioa::gpioa_t<stm32l4r5::gpioa::GPIOA_BASE>{};
+
+inline constexpr auto gpiob = stm32l4r5::gpiob::gpiob_t<stm32l4r5::gpiob::GPIOB_BASE>{};
+
+inline constexpr auto gpioc = stm32l4r5::gpiox::gpiox_t<"gpioc",stm32l4r5::gpioc::GPIOC_BASE>{};
+
+inline constexpr auto gpiod = stm32l4r5::gpiox::gpiox_t<"gpiod",stm32l4r5::gpiod::GPIOD_BASE>{};
+
+inline constexpr auto gpioe = stm32l4r5::gpiox::gpiox_t<"gpioe",stm32l4r5::gpioe::GPIOE_BASE>{};
+
+inline constexpr auto gpiof = stm32l4r5::gpiox::gpiox_t<"gpiof",stm32l4r5::gpiof::GPIOF_BASE>{};
+
+inline constexpr auto gpiog = stm32l4r5::gpiox::gpiox_t<"gpiog",stm32l4r5::gpiog::GPIOG_BASE>{};
+
+inline constexpr auto gpioh = stm32l4r5::gpiox::gpiox_t<"gpioh",stm32l4r5::gpioh::GPIOH_BASE>{};
+
+inline constexpr auto gpioi = stm32l4r5::gpioi::gpioi_t<stm32l4r5::gpioi::GPIOI_BASE>{};
+
+} // namespace erworks::stm32

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32g0b1 {
 namespace regs {
 
@@ -460,3 +461,9 @@ namespace exti {
 
 } // namespace exti
 } // namespace erworks::stm32::stm32g0b1
+
+namespace erworks::stm32 {
+
+inline constexpr auto exti = stm32g0b1::exti::exti_t<stm32g0b1::exti::EXTI_BASE>{};
+
+} // namespace erworks::stm32

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wba52 {
 namespace regs {
 
@@ -293,3 +294,11 @@ namespace aesx {
 
 } // namespace aesx
 } // namespace erworks::stm32::stm32wba52
+
+namespace erworks::stm32 {
+
+inline constexpr auto aes = stm32wba52::aesx::aesx_t<"aes",stm32wba52::aes::AES_BASE>{};
+
+inline constexpr auto sec_aes = stm32wba52::aesx::aesx_t<"sec_aes",stm32wba52::sec_aes::SEC_AES_BASE>{};
+
+} // namespace erworks::stm32

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f767 {
 namespace regs {
 
@@ -565,3 +566,9 @@ namespace ltcd {
 
 } // namespace ltcd
 } // namespace erworks::stm32::stm32f767
+
+namespace erworks::stm32 {
+
+inline constexpr auto ltcd = stm32f767::ltcd::ltcd_t<stm32f767::ltcd::LTCD_BASE>{};
+
+} // namespace erworks::stm32

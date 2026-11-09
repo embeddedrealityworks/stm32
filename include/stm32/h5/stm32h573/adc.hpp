@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h573 {
 namespace regs {
 
@@ -722,3 +723,19 @@ namespace adcx_v2 {
 
 } // namespace adcx_v2
 } // namespace erworks::stm32::stm32h573
+
+namespace erworks::stm32 {
+
+inline constexpr auto adc1 = stm32h573::adcx::adcx_t<"adc1",stm32h573::adc1::ADC1_BASE>{};
+
+inline constexpr auto adc2 = stm32h573::adcx::adcx_t<"adc2",stm32h573::adc2::ADC2_BASE>{};
+
+inline constexpr auto adcc = stm32h573::adcx_v2::adcx_v2_t<"adcc",stm32h573::adcc::ADCC_BASE>{};
+
+inline constexpr auto sec_adc1 = stm32h573::adcx::adcx_t<"sec_adc1",stm32h573::sec_adc1::SEC_ADC1_BASE>{};
+
+inline constexpr auto sec_adc2 = stm32h573::adcx::adcx_t<"sec_adc2",stm32h573::sec_adc2::SEC_ADC2_BASE>{};
+
+inline constexpr auto sec_adcc = stm32h573::adcx_v2::adcx_v2_t<"sec_adcc",stm32h573::sec_adcc::SEC_ADCC_BASE>{};
+
+} // namespace erworks::stm32

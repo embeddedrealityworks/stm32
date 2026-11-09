@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32l562 {
 namespace regs {
 
@@ -579,3 +580,31 @@ namespace usartx_v2 {
 
 } // namespace usartx_v2
 } // namespace erworks::stm32::stm32l562
+
+namespace erworks::stm32 {
+
+inline constexpr auto lpuart1 = stm32l562::usartx::usartx_t<"lpuart1",stm32l562::lpuart1::LPUART1_BASE>{};
+
+inline constexpr auto sec_lpuart1 = stm32l562::usartx::usartx_t<"sec_lpuart1",stm32l562::sec_lpuart1::SEC_LPUART1_BASE>{};
+
+inline constexpr auto sec_uart4 = stm32l562::usartx_v2::usartx_v2_t<"sec_uart4",stm32l562::sec_uart4::SEC_UART4_BASE>{};
+
+inline constexpr auto sec_uart5 = stm32l562::usartx_v2::usartx_v2_t<"sec_uart5",stm32l562::sec_uart5::SEC_UART5_BASE>{};
+
+inline constexpr auto sec_usart1 = stm32l562::usartx_v2::usartx_v2_t<"sec_usart1",stm32l562::sec_usart1::SEC_USART1_BASE>{};
+
+inline constexpr auto sec_usart2 = stm32l562::usartx_v2::usartx_v2_t<"sec_usart2",stm32l562::sec_usart2::SEC_USART2_BASE>{};
+
+inline constexpr auto sec_usart3 = stm32l562::usartx_v2::usartx_v2_t<"sec_usart3",stm32l562::sec_usart3::SEC_USART3_BASE>{};
+
+inline constexpr auto uart4 = stm32l562::usartx_v2::usartx_v2_t<"uart4",stm32l562::uart4::UART4_BASE>{};
+
+inline constexpr auto uart5 = stm32l562::usartx_v2::usartx_v2_t<"uart5",stm32l562::uart5::UART5_BASE>{};
+
+inline constexpr auto usart1 = stm32l562::usartx_v2::usartx_v2_t<"usart1",stm32l562::usart1::USART1_BASE>{};
+
+inline constexpr auto usart2 = stm32l562::usartx_v2::usartx_v2_t<"usart2",stm32l562::usart2::USART2_BASE>{};
+
+inline constexpr auto usart3 = stm32l562::usartx_v2::usartx_v2_t<"usart3",stm32l562::usart3::USART3_BASE>{};
+
+} // namespace erworks::stm32

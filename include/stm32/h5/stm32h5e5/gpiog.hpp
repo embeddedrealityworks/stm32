@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h5e5 {
 namespace regs {
 
@@ -428,3 +429,11 @@ namespace gpiogx {
 
 } // namespace gpiogx
 } // namespace erworks::stm32::stm32h5e5
+
+namespace erworks::stm32 {
+
+inline constexpr auto gpiog = stm32h5e5::gpiogx::gpiogx_t<"gpiog",stm32h5e5::gpiog::GPIOG_BASE>{};
+
+inline constexpr auto gpiog_s = stm32h5e5::gpiogx::gpiogx_t<"gpiog_s",stm32h5e5::gpiog_s::GPIOG_S_BASE>{};
+
+} // namespace erworks::stm32

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32l552 {
 namespace regs {
 
@@ -379,3 +380,15 @@ namespace dmax {
 
 } // namespace dmax
 } // namespace erworks::stm32::stm32l552
+
+namespace erworks::stm32 {
+
+inline constexpr auto dma1 = stm32l552::dmax::dmax_t<"dma1",stm32l552::dma1::DMA1_BASE>{};
+
+inline constexpr auto dma2 = stm32l552::dmax::dmax_t<"dma2",stm32l552::dma2::DMA2_BASE>{};
+
+inline constexpr auto sec_dma1 = stm32l552::dmax::dmax_t<"sec_dma1",stm32l552::sec_dma1::SEC_DMA1_BASE>{};
+
+inline constexpr auto sec_dma2 = stm32l552::dmax::dmax_t<"sec_dma2",stm32l552::sec_dma2::SEC_DMA2_BASE>{};
+
+} // namespace erworks::stm32

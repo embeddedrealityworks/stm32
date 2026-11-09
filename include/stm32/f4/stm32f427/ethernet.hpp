@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f427 {
 namespace regs {
 
@@ -1139,3 +1140,15 @@ namespace ethernet_dma {
 
 } // namespace ethernet_dma
 } // namespace erworks::stm32::stm32f427
+
+namespace erworks::stm32 {
+
+inline constexpr auto ethernet_dma = stm32f427::ethernet_dma::ethernet_dma_t<stm32f427::ethernet_dma::ETHERNET_DMA_BASE>{};
+
+inline constexpr auto ethernet_mac = stm32f427::ethernet_mac::ethernet_mac_t<stm32f427::ethernet_mac::ETHERNET_MAC_BASE>{};
+
+inline constexpr auto ethernet_mmc = stm32f427::ethernet_mmc::ethernet_mmc_t<stm32f427::ethernet_mmc::ETHERNET_MMC_BASE>{};
+
+inline constexpr auto ethernet_ptp = stm32f427::ethernet_ptp::ethernet_ptp_t<stm32f427::ethernet_ptp::ETHERNET_PTP_BASE>{};
+
+} // namespace erworks::stm32

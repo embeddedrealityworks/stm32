@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h755_cm4 {
 namespace regs {
 
@@ -318,3 +319,15 @@ namespace saix {
 
 } // namespace saix
 } // namespace erworks::stm32::stm32h755_cm4
+
+namespace erworks::stm32 {
+
+inline constexpr auto sai1 = stm32h755_cm4::saix::saix_t<"sai1",stm32h755_cm4::sai1::SAI1_BASE>{};
+
+inline constexpr auto sai2 = stm32h755_cm4::saix::saix_t<"sai2",stm32h755_cm4::sai2::SAI2_BASE>{};
+
+inline constexpr auto sai3 = stm32h755_cm4::saix::saix_t<"sai3",stm32h755_cm4::sai3::SAI3_BASE>{};
+
+inline constexpr auto sai4 = stm32h755_cm4::saix::saix_t<"sai4",stm32h755_cm4::sai4::SAI4_BASE>{};
+
+} // namespace erworks::stm32

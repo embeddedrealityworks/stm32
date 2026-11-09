@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wba55 {
 namespace regs {
 
@@ -303,3 +304,15 @@ namespace i2cx {
 
 } // namespace i2cx
 } // namespace erworks::stm32::stm32wba55
+
+namespace erworks::stm32 {
+
+inline constexpr auto i2c = stm32wba55::i2cx::i2cx_t<"i2c",stm32wba55::i2c::I2C_BASE>{};
+
+inline constexpr auto i2c3 = stm32wba55::i2cx::i2cx_t<"i2c3",stm32wba55::i2c3::I2C3_BASE>{};
+
+inline constexpr auto sec_i2c1 = stm32wba55::i2cx::i2cx_t<"sec_i2c1",stm32wba55::sec_i2c1::SEC_I2C1_BASE>{};
+
+inline constexpr auto sec_i2c3 = stm32wba55::i2cx::i2cx_t<"sec_i2c3",stm32wba55::sec_i2c3::SEC_I2C3_BASE>{};
+
+} // namespace erworks::stm32

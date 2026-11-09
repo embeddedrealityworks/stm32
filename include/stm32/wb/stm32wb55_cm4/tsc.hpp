@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wb55_cm4 {
 namespace regs {
 
@@ -236,3 +237,9 @@ namespace tsc {
 
 } // namespace tsc
 } // namespace erworks::stm32::stm32wb55_cm4
+
+namespace erworks::stm32 {
+
+inline constexpr auto tsc = stm32wb55_cm4::tsc::tsc_t<stm32wb55_cm4::tsc::TSC_BASE>{};
+
+} // namespace erworks::stm32

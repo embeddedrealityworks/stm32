@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wba52 {
 namespace regs {
 
@@ -417,3 +418,11 @@ namespace hsemx {
 
 } // namespace hsemx
 } // namespace erworks::stm32::stm32wba52
+
+namespace erworks::stm32 {
+
+inline constexpr auto hsem = stm32wba52::hsemx::hsemx_t<"hsem",stm32wba52::hsem::HSEM_BASE>{};
+
+inline constexpr auto sec_hsem = stm32wba52::hsemx::hsemx_t<"sec_hsem",stm32wba52::sec_hsem::SEC_HSEM_BASE>{};
+
+} // namespace erworks::stm32

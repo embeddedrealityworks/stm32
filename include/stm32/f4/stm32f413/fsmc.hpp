@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f413 {
 namespace regs {
 
@@ -141,3 +142,9 @@ namespace fsmc {
 
 } // namespace fsmc
 } // namespace erworks::stm32::stm32f413
+
+namespace erworks::stm32 {
+
+inline constexpr auto fsmc = stm32f413::fsmc::fsmc_t<stm32f413::fsmc::FSMC_BASE>{};
+
+} // namespace erworks::stm32

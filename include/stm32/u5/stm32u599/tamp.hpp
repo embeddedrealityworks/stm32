@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32u599 {
 namespace regs {
 
@@ -640,3 +641,11 @@ namespace tampx {
 
 } // namespace tampx
 } // namespace erworks::stm32::stm32u599
+
+namespace erworks::stm32 {
+
+inline constexpr auto sec_tamp = stm32u599::tampx::tampx_t<"sec_tamp",stm32u599::sec_tamp::SEC_TAMP_BASE>{};
+
+inline constexpr auto tamp = stm32u599::tampx::tampx_t<"tamp",stm32u599::tamp::TAMP_BASE>{};
+
+} // namespace erworks::stm32

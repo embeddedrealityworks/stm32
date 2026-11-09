@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32gbk1cbt6 {
 namespace regs {
 
@@ -195,3 +196,9 @@ namespace usb_fs_device {
 
 } // namespace usb_fs_device
 } // namespace erworks::stm32::stm32gbk1cbt6
+
+namespace erworks::stm32 {
+
+inline constexpr auto usb_fs_device = stm32gbk1cbt6::usb_fs_device::usb_fs_device_t<stm32gbk1cbt6::usb_fs_device::USB_FS_DEVICE_BASE>{};
+
+} // namespace erworks::stm32

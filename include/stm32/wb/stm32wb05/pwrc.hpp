@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32wb05 {
 namespace regs {
 
@@ -362,3 +363,9 @@ namespace pwrc {
 
 } // namespace pwrc
 } // namespace erworks::stm32::stm32wb05
+
+namespace erworks::stm32 {
+
+inline constexpr auto pwrc = stm32wb05::pwrc::pwrc_t<stm32wb05::pwrc::PWRC_BASE>{};
+
+} // namespace erworks::stm32

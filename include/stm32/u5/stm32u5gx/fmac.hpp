@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32u5gx {
 namespace regs {
 
@@ -178,3 +179,11 @@ namespace fmacx {
 
 } // namespace fmacx
 } // namespace erworks::stm32::stm32u5gx
+
+namespace erworks::stm32 {
+
+inline constexpr auto fmac = stm32u5gx::fmacx::fmacx_t<"fmac",stm32u5gx::fmac::FMAC_BASE>{};
+
+inline constexpr auto sec_fmac = stm32u5gx::fmacx::fmacx_t<"sec_fmac",stm32u5gx::sec_fmac::SEC_FMAC_BASE>{};
+
+} // namespace erworks::stm32

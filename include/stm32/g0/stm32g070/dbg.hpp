@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32g070 {
 namespace regs {
 
@@ -105,3 +106,9 @@ namespace dbg {
 
 } // namespace dbg
 } // namespace erworks::stm32::stm32g070
+
+namespace erworks::stm32 {
+
+inline constexpr auto dbg = stm32g070::dbg::dbg_t<stm32g070::dbg::DBG_BASE>{};
+
+} // namespace erworks::stm32

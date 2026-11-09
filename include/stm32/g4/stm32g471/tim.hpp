@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32g471 {
 namespace regs {
 
@@ -1823,3 +1824,31 @@ namespace tim15 {
 
 } // namespace tim15
 } // namespace erworks::stm32::stm32g471
+
+namespace erworks::stm32 {
+
+inline constexpr auto tim1 = stm32g471::timx::timx_t<"tim1",stm32g471::tim1::TIM1_BASE>{};
+
+inline constexpr auto tim15 = stm32g471::tim15::tim15_t<stm32g471::tim15::TIM15_BASE>{};
+
+inline constexpr auto tim16 = stm32g471::timx_v5::timx_v5_t<"tim16",stm32g471::tim16::TIM16_BASE>{};
+
+inline constexpr auto tim17 = stm32g471::timx_v5::timx_v5_t<"tim17",stm32g471::tim17::TIM17_BASE>{};
+
+inline constexpr auto tim2 = stm32g471::timx_v2::timx_v2_t<"tim2",stm32g471::tim2::TIM2_BASE>{};
+
+inline constexpr auto tim20 = stm32g471::timx::timx_t<"tim20",stm32g471::tim20::TIM20_BASE>{};
+
+inline constexpr auto tim3 = stm32g471::timx_v3::timx_v3_t<"tim3",stm32g471::tim3::TIM3_BASE>{};
+
+inline constexpr auto tim4 = stm32g471::timx_v3::timx_v3_t<"tim4",stm32g471::tim4::TIM4_BASE>{};
+
+inline constexpr auto tim5 = stm32g471::timx_v2::timx_v2_t<"tim5",stm32g471::tim5::TIM5_BASE>{};
+
+inline constexpr auto tim6 = stm32g471::timx_v4::timx_v4_t<"tim6",stm32g471::tim6::TIM6_BASE>{};
+
+inline constexpr auto tim7 = stm32g471::timx_v4::timx_v4_t<"tim7",stm32g471::tim7::TIM7_BASE>{};
+
+inline constexpr auto tim8 = stm32g471::timx::timx_t<"tim8",stm32g471::tim8::TIM8_BASE>{};
+
+} // namespace erworks::stm32

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32f427 {
 namespace regs {
 
@@ -78,3 +79,9 @@ namespace pwr {
 
 } // namespace pwr
 } // namespace erworks::stm32::stm32f427
+
+namespace erworks::stm32 {
+
+inline constexpr auto pwr = stm32f427::pwr::pwr_t<stm32f427::pwr::PWR_BASE>{};
+
+} // namespace erworks::stm32

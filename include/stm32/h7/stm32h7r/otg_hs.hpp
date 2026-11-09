@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h7r {
 namespace regs {
 
@@ -2275,3 +2276,9 @@ namespace otg_hs {
 
 } // namespace otg_hs
 } // namespace erworks::stm32::stm32h7r
+
+namespace erworks::stm32 {
+
+inline constexpr auto otg_hs = stm32h7r::otg_hs::otg_hs_t<stm32h7r::otg_hs::OTG_HS_BASE>{};
+
+} // namespace erworks::stm32

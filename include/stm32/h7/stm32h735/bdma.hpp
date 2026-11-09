@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32h735 {
 namespace regs {
 
@@ -370,3 +371,9 @@ namespace bdma {
 
 } // namespace bdma
 } // namespace erworks::stm32::stm32h735
+
+namespace erworks::stm32 {
+
+inline constexpr auto bdma = stm32h735::bdma::bdma_t<stm32h735::bdma::BDMA_BASE>{};
+
+} // namespace erworks::stm32

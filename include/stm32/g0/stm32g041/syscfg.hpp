@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32g041 {
 namespace regs {
 
@@ -967,3 +968,11 @@ namespace syscfg_itline {
 
 } // namespace syscfg_itline
 } // namespace erworks::stm32::stm32g041
+
+namespace erworks::stm32 {
+
+inline constexpr auto syscfg = stm32g041::syscfg::syscfg_t<stm32g041::syscfg::SYSCFG_BASE>{};
+
+inline constexpr auto syscfg_itline = stm32g041::syscfg_itline::syscfg_itline_t<stm32g041::syscfg_itline::SYSCFG_ITLINE_BASE>{};
+
+} // namespace erworks::stm32

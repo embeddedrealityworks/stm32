@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "addresses.hpp"
 namespace erworks::stm32::stm32l552 {
 namespace regs {
 
@@ -400,3 +401,15 @@ namespace saix {
 
 } // namespace saix
 } // namespace erworks::stm32::stm32l552
+
+namespace erworks::stm32 {
+
+inline constexpr auto sai1 = stm32l552::saix::saix_t<"sai1",stm32l552::sai1::SAI1_BASE>{};
+
+inline constexpr auto sai2 = stm32l552::saix::saix_t<"sai2",stm32l552::sai2::SAI2_BASE>{};
+
+inline constexpr auto sec_sai1 = stm32l552::saix::saix_t<"sec_sai1",stm32l552::sec_sai1::SEC_SAI1_BASE>{};
+
+inline constexpr auto sec_sai2 = stm32l552::saix::saix_t<"sec_sai2",stm32l552::sec_sai2::SEC_SAI2_BASE>{};
+
+} // namespace erworks::stm32
