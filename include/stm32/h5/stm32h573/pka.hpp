@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h573 {
 namespace regs {
 
@@ -91,11 +90,3 @@ namespace pkax {
 
 } // namespace pkax
 } // namespace erworks::stm32::stm32h573
-
-namespace erworks::stm32 {
-
-inline constexpr auto pka = stm32h573::pkax::pkax_t<"pka",stm32h573::pka::PKA_BASE>{};
-
-inline constexpr auto sec_pka = stm32h573::pkax::pkax_t<"sec_pka",stm32h573::sec_pka::SEC_PKA_BASE>{};
-
-} // namespace erworks::stm32

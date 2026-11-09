@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32f102 {
 namespace regs {
 
@@ -398,9 +397,3 @@ namespace sdio {
 
 } // namespace sdio
 } // namespace erworks::stm32::stm32f102
-
-namespace erworks::stm32 {
-
-inline constexpr auto sdio = stm32f102::sdio::sdio_t<stm32f102::sdio::SDIO_BASE>{};
-
-} // namespace erworks::stm32

@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32n645 {
 namespace regs {
 
@@ -768,27 +767,3 @@ namespace lptimx_v5 {
 
 } // namespace lptimx_v5
 } // namespace erworks::stm32::stm32n645
-
-namespace erworks::stm32 {
-
-inline constexpr auto lptim1 = stm32n645::lptimx::lptimx_t<"lptim1",stm32n645::lptim1::LPTIM1_BASE>{};
-
-inline constexpr auto lptim1_s = stm32n645::lptimx::lptimx_t<"lptim1_s",stm32n645::lptim1_s::LPTIM1_S_BASE>{};
-
-inline constexpr auto lptim2 = stm32n645::lptimx_v2::lptimx_v2_t<"lptim2",stm32n645::lptim2::LPTIM2_BASE>{};
-
-inline constexpr auto lptim2_s = stm32n645::lptimx_v2::lptimx_v2_t<"lptim2_s",stm32n645::lptim2_s::LPTIM2_S_BASE>{};
-
-inline constexpr auto lptim3 = stm32n645::lptimx_v3::lptimx_v3_t<"lptim3",stm32n645::lptim3::LPTIM3_BASE>{};
-
-inline constexpr auto lptim3_s = stm32n645::lptimx_v3::lptimx_v3_t<"lptim3_s",stm32n645::lptim3_s::LPTIM3_S_BASE>{};
-
-inline constexpr auto lptim4 = stm32n645::lptimx_v4::lptimx_v4_t<"lptim4",stm32n645::lptim4::LPTIM4_BASE>{};
-
-inline constexpr auto lptim4_s = stm32n645::lptimx_v4::lptimx_v4_t<"lptim4_s",stm32n645::lptim4_s::LPTIM4_S_BASE>{};
-
-inline constexpr auto lptim5 = stm32n645::lptimx_v5::lptimx_v5_t<"lptim5",stm32n645::lptim5::LPTIM5_BASE>{};
-
-inline constexpr auto lptim5_s = stm32n645::lptimx_v5::lptimx_v5_t<"lptim5_s",stm32n645::lptim5_s::LPTIM5_S_BASE>{};
-
-} // namespace erworks::stm32

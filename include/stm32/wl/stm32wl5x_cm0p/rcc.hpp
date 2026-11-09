@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32wl5x_cm0p {
 namespace regs {
 
@@ -918,9 +917,3 @@ namespace rcc {
 
 } // namespace rcc
 } // namespace erworks::stm32::stm32wl5x_cm0p
-
-namespace erworks::stm32 {
-
-inline constexpr auto rcc = stm32wl5x_cm0p::rcc::rcc_t<stm32wl5x_cm0p::rcc::RCC_BASE>{};
-
-} // namespace erworks::stm32

@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32n647 {
 namespace regs {
 
@@ -334,11 +333,3 @@ namespace ucpdx {
 
 } // namespace ucpdx
 } // namespace erworks::stm32::stm32n647
-
-namespace erworks::stm32 {
-
-inline constexpr auto ucpd = stm32n647::ucpdx::ucpdx_t<"ucpd",stm32n647::ucpd::UCPD_BASE>{};
-
-inline constexpr auto ucpd_s = stm32n647::ucpdx::ucpdx_t<"ucpd_s",stm32n647::ucpd_s::UCPD_S_BASE>{};
-
-} // namespace erworks::stm32

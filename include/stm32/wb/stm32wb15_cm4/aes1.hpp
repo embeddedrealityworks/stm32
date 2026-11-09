@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32wb15_cm4 {
 namespace regs {
 
@@ -313,9 +312,3 @@ namespace aes2 {
 
 } // namespace aes2
 } // namespace erworks::stm32::stm32wb15_cm4
-
-namespace erworks::stm32 {
-
-inline constexpr auto aes2 = stm32wb15_cm4::aes2::aes2_t<stm32wb15_cm4::aes2::AES2_BASE>{};
-
-} // namespace erworks::stm32

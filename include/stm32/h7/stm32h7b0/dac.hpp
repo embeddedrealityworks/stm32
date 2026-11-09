@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h7b0 {
 namespace regs {
 
@@ -398,11 +397,3 @@ namespace dacx {
 
 } // namespace dacx
 } // namespace erworks::stm32::stm32h7b0
-
-namespace erworks::stm32 {
-
-inline constexpr auto dac1 = stm32h7b0::dacx::dacx_t<"dac1",stm32h7b0::dac1::DAC1_BASE>{};
-
-inline constexpr auto dac2 = stm32h7b0::dacx::dacx_t<"dac2",stm32h7b0::dac2::DAC2_BASE>{};
-
-} // namespace erworks::stm32

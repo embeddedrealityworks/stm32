@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u5gx {
 namespace regs {
 
@@ -126,11 +125,3 @@ namespace opampx {
 
 } // namespace opampx
 } // namespace erworks::stm32::stm32u5gx
-
-namespace erworks::stm32 {
-
-inline constexpr auto opamp = stm32u5gx::opampx::opampx_t<"opamp",stm32u5gx::opamp::OPAMP_BASE>{};
-
-inline constexpr auto sec_opamp = stm32u5gx::opampx::opampx_t<"sec_opamp",stm32u5gx::sec_opamp::SEC_OPAMP_BASE>{};
-
-} // namespace erworks::stm32

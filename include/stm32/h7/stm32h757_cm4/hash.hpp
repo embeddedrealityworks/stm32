@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h757_cm4 {
 namespace regs {
 
@@ -1137,9 +1136,3 @@ namespace hash {
 
 } // namespace hash
 } // namespace erworks::stm32::stm32h757_cm4
-
-namespace erworks::stm32 {
-
-inline constexpr auto hash = stm32h757_cm4::hash::hash_t<stm32h757_cm4::hash::HASH_BASE>{};
-
-} // namespace erworks::stm32

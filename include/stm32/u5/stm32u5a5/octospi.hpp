@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u5a5 {
 namespace regs {
 
@@ -541,19 +540,3 @@ namespace octospix_v2 {
 
 } // namespace octospix_v2
 } // namespace erworks::stm32::stm32u5a5
-
-namespace erworks::stm32 {
-
-inline constexpr auto octospi1 = stm32u5a5::octospix::octospix_t<"octospi1",stm32u5a5::octospi1::OCTOSPI1_BASE>{};
-
-inline constexpr auto octospi2 = stm32u5a5::octospix::octospix_t<"octospi2",stm32u5a5::octospi2::OCTOSPI2_BASE>{};
-
-inline constexpr auto octospim = stm32u5a5::octospix_v2::octospix_v2_t<"octospim",stm32u5a5::octospim::OCTOSPIM_BASE>{};
-
-inline constexpr auto sec_octospi1 = stm32u5a5::octospix::octospix_t<"sec_octospi1",stm32u5a5::sec_octospi1::SEC_OCTOSPI1_BASE>{};
-
-inline constexpr auto sec_octospi2 = stm32u5a5::octospix::octospix_t<"sec_octospi2",stm32u5a5::sec_octospi2::SEC_OCTOSPI2_BASE>{};
-
-inline constexpr auto sec_octospim = stm32u5a5::octospix_v2::octospix_v2_t<"sec_octospim",stm32u5a5::sec_octospim::SEC_OCTOSPIM_BASE>{};
-
-} // namespace erworks::stm32

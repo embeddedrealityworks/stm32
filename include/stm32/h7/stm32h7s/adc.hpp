@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h7s {
 namespace regs {
 
@@ -726,13 +725,3 @@ namespace adc12_common {
 
 } // namespace adc12_common
 } // namespace erworks::stm32::stm32h7s
-
-namespace erworks::stm32 {
-
-inline constexpr auto adc1 = stm32h7s::adcx::adcx_t<"adc1",stm32h7s::adc1::ADC1_BASE>{};
-
-inline constexpr auto adc12_common = stm32h7s::adc12_common::adc12_common_t<stm32h7s::adc12_common::ADC12_COMMON_BASE>{};
-
-inline constexpr auto adc2 = stm32h7s::adcx::adcx_t<"adc2",stm32h7s::adc2::ADC2_BASE>{};
-
-} // namespace erworks::stm32

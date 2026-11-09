@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u5gx {
 namespace regs {
 
@@ -1231,23 +1230,3 @@ namespace adcx_v3 {
 
 } // namespace adcx_v3
 } // namespace erworks::stm32::stm32u5gx
-
-namespace erworks::stm32 {
-
-inline constexpr auto adc1 = stm32u5gx::adcx::adcx_t<"adc1",stm32u5gx::adc1::ADC1_BASE>{};
-
-inline constexpr auto adc12_common = stm32u5gx::adcx_v2::adcx_v2_t<"adc12_common",stm32u5gx::adc12_common::ADC12_COMMON_BASE>{};
-
-inline constexpr auto adc2 = stm32u5gx::adcx::adcx_t<"adc2",stm32u5gx::adc2::ADC2_BASE>{};
-
-inline constexpr auto adc4 = stm32u5gx::adcx_v3::adcx_v3_t<"adc4",stm32u5gx::adc4::ADC4_BASE>{};
-
-inline constexpr auto sec_adc1 = stm32u5gx::adcx::adcx_t<"sec_adc1",stm32u5gx::sec_adc1::SEC_ADC1_BASE>{};
-
-inline constexpr auto sec_adc12_common = stm32u5gx::adcx_v2::adcx_v2_t<"sec_adc12_common",stm32u5gx::sec_adc12_common::SEC_ADC12_COMMON_BASE>{};
-
-inline constexpr auto sec_adc2 = stm32u5gx::adcx::adcx_t<"sec_adc2",stm32u5gx::sec_adc2::SEC_ADC2_BASE>{};
-
-inline constexpr auto sec_adc4 = stm32u5gx::adcx_v3::adcx_v3_t<"sec_adc4",stm32u5gx::sec_adc4::SEC_ADC4_BASE>{};
-
-} // namespace erworks::stm32

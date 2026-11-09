@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h745_cm7 {
 namespace regs {
 
@@ -232,9 +231,3 @@ namespace jpeg {
 
 } // namespace jpeg
 } // namespace erworks::stm32::stm32h745_cm7
-
-namespace erworks::stm32 {
-
-inline constexpr auto jpeg = stm32h745_cm7::jpeg::jpeg_t<stm32h745_cm7::jpeg::JPEG_BASE>{};
-
-} // namespace erworks::stm32

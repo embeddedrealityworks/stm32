@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h742 {
 namespace regs {
 
@@ -554,9 +553,3 @@ namespace ltdc {
 
 } // namespace ltdc
 } // namespace erworks::stm32::stm32h742
-
-namespace erworks::stm32 {
-
-inline constexpr auto ltdc = stm32h742::ltdc::ltdc_t<stm32h742::ltdc::LTDC_BASE>{};
-
-} // namespace erworks::stm32

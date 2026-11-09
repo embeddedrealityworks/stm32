@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u535 {
 namespace regs {
 
@@ -587,11 +586,3 @@ namespace sdmmcx {
 
 } // namespace sdmmcx
 } // namespace erworks::stm32::stm32u535
-
-namespace erworks::stm32 {
-
-inline constexpr auto sdmmc = stm32u535::sdmmcx::sdmmcx_t<"sdmmc",stm32u535::sdmmc::SDMMC_BASE>{};
-
-inline constexpr auto sec_sdmmc = stm32u535::sdmmcx::sdmmcx_t<"sec_sdmmc",stm32u535::sec_sdmmc::SEC_SDMMC_BASE>{};
-
-} // namespace erworks::stm32

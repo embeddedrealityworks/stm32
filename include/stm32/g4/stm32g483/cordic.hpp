@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32g483 {
 namespace regs {
 
@@ -78,9 +77,3 @@ namespace cordic {
 
 } // namespace cordic
 } // namespace erworks::stm32::stm32g483
-
-namespace erworks::stm32 {
-
-inline constexpr auto cordic = stm32g483::cordic::cordic_t<stm32g483::cordic::CORDIC_BASE>{};
-
-} // namespace erworks::stm32

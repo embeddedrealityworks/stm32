@@ -4,7 +4,8 @@
 Usage: check-headers.py <meson build dir> [--family f1 ...] [-j N] [--budget-gb G]
 
 Flags come from the build's compile command for tests/smoke.cpp, so they match
-the project; only the core flags are replaced per MCU. Each TU mirrors
+the project; only the core flags are replaced per MCU, and STM32_ALL_PERIPHERALS
+enables every instance. Each TU mirrors
 <stm32/mcu.hpp>. Fails if any TU fails or peaks above the memory budget.
 """
 
@@ -86,7 +87,9 @@ def main() -> int:
             stem, flags = header.stem, core_flags(family, header.stem)
             tu = (f'#include <stm32/common/concurrency.hpp>\n'
                   f'#include <stm32/{family}/{stem}.hpp>\n')
-            jobs.append((f'{family}/{stem}.hpp', base + flags + ['-fsyntax-only', '-x', 'c++', '-'], tu))
+            # Every instance, not only those the build's .ioc enables.
+            jobs.append((f'{family}/{stem}.hpp',
+                         base + flags + ['-DSTM32_ALL_PERIPHERALS', '-fsyntax-only', '-x', 'c++', '-'], tu))
             irq = ROOT / 'src' / family / stem / 'irq_vector.cpp'
             jobs.append((f'{family}/{stem}/irq_vector.cpp', base + flags + ['-fsyntax-only', str(irq)], None))
 

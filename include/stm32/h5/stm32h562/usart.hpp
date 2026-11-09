@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h562 {
 namespace regs {
 
@@ -416,55 +415,3 @@ namespace usartx {
 
 } // namespace usartx
 } // namespace erworks::stm32::stm32h562
-
-namespace erworks::stm32 {
-
-inline constexpr auto sec_uart12 = stm32h562::usartx::usartx_t<"sec_uart12",stm32h562::sec_uart12::SEC_UART12_BASE>{};
-
-inline constexpr auto sec_uart4 = stm32h562::usartx::usartx_t<"sec_uart4",stm32h562::sec_uart4::SEC_UART4_BASE>{};
-
-inline constexpr auto sec_uart5 = stm32h562::usartx::usartx_t<"sec_uart5",stm32h562::sec_uart5::SEC_UART5_BASE>{};
-
-inline constexpr auto sec_uart7 = stm32h562::usartx::usartx_t<"sec_uart7",stm32h562::sec_uart7::SEC_UART7_BASE>{};
-
-inline constexpr auto sec_uart8 = stm32h562::usartx::usartx_t<"sec_uart8",stm32h562::sec_uart8::SEC_UART8_BASE>{};
-
-inline constexpr auto sec_uart9 = stm32h562::usartx::usartx_t<"sec_uart9",stm32h562::sec_uart9::SEC_UART9_BASE>{};
-
-inline constexpr auto sec_usart1 = stm32h562::usartx::usartx_t<"sec_usart1",stm32h562::sec_usart1::SEC_USART1_BASE>{};
-
-inline constexpr auto sec_usart10 = stm32h562::usartx::usartx_t<"sec_usart10",stm32h562::sec_usart10::SEC_USART10_BASE>{};
-
-inline constexpr auto sec_usart11 = stm32h562::usartx::usartx_t<"sec_usart11",stm32h562::sec_usart11::SEC_USART11_BASE>{};
-
-inline constexpr auto sec_usart2 = stm32h562::usartx::usartx_t<"sec_usart2",stm32h562::sec_usart2::SEC_USART2_BASE>{};
-
-inline constexpr auto sec_usart3 = stm32h562::usartx::usartx_t<"sec_usart3",stm32h562::sec_usart3::SEC_USART3_BASE>{};
-
-inline constexpr auto sec_usart6 = stm32h562::usartx::usartx_t<"sec_usart6",stm32h562::sec_usart6::SEC_USART6_BASE>{};
-
-inline constexpr auto uart12 = stm32h562::usartx::usartx_t<"uart12",stm32h562::uart12::UART12_BASE>{};
-
-inline constexpr auto uart4 = stm32h562::usartx::usartx_t<"uart4",stm32h562::uart4::UART4_BASE>{};
-
-inline constexpr auto uart5 = stm32h562::usartx::usartx_t<"uart5",stm32h562::uart5::UART5_BASE>{};
-
-inline constexpr auto uart7 = stm32h562::usartx::usartx_t<"uart7",stm32h562::uart7::UART7_BASE>{};
-
-inline constexpr auto uart8 = stm32h562::usartx::usartx_t<"uart8",stm32h562::uart8::UART8_BASE>{};
-
-inline constexpr auto uart9 = stm32h562::usartx::usartx_t<"uart9",stm32h562::uart9::UART9_BASE>{};
-
-inline constexpr auto usart1 = stm32h562::usartx::usartx_t<"usart1",stm32h562::usart1::USART1_BASE>{};
-
-inline constexpr auto usart10 = stm32h562::usartx::usartx_t<"usart10",stm32h562::usart10::USART10_BASE>{};
-
-inline constexpr auto usart11 = stm32h562::usartx::usartx_t<"usart11",stm32h562::usart11::USART11_BASE>{};
-
-inline constexpr auto usart2 = stm32h562::usartx::usartx_t<"usart2",stm32h562::usart2::USART2_BASE>{};
-
-inline constexpr auto usart3 = stm32h562::usartx::usartx_t<"usart3",stm32h562::usart3::USART3_BASE>{};
-
-inline constexpr auto usart6 = stm32h562::usartx::usartx_t<"usart6",stm32h562::usart6::USART6_BASE>{};
-
-} // namespace erworks::stm32

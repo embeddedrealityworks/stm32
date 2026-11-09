@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u545 {
 namespace regs {
 
@@ -74,11 +73,3 @@ namespace wwdgx {
 
 } // namespace wwdgx
 } // namespace erworks::stm32::stm32u545
-
-namespace erworks::stm32 {
-
-inline constexpr auto sec_wwdg = stm32u545::wwdgx::wwdgx_t<"sec_wwdg",stm32u545::sec_wwdg::SEC_WWDG_BASE>{};
-
-inline constexpr auto wwdg = stm32u545::wwdgx::wwdgx_t<"wwdg",stm32u545::wwdg::WWDG_BASE>{};
-
-} // namespace erworks::stm32

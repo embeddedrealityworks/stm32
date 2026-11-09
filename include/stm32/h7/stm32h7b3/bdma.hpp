@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h7b3 {
 namespace regs {
 
@@ -382,11 +381,3 @@ namespace bdmax {
 
 } // namespace bdmax
 } // namespace erworks::stm32::stm32h7b3
-
-namespace erworks::stm32 {
-
-inline constexpr auto bdma1 = stm32h7b3::bdmax::bdmax_t<"bdma1",stm32h7b3::bdma1::BDMA1_BASE>{};
-
-inline constexpr auto bdma2 = stm32h7b3::bdmax::bdmax_t<"bdma2",stm32h7b3::bdma2::BDMA2_BASE>{};
-
-} // namespace erworks::stm32

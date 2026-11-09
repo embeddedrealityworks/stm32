@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h7s {
 namespace regs {
 
@@ -498,11 +497,3 @@ namespace xspix {
 
 } // namespace xspix
 } // namespace erworks::stm32::stm32h7s
-
-namespace erworks::stm32 {
-
-inline constexpr auto xspi1 = stm32h7s::xspix::xspix_t<"xspi1",stm32h7s::xspi1::XSPI1_BASE>{};
-
-inline constexpr auto xspi2 = stm32h7s::xspix::xspix_t<"xspi2",stm32h7s::xspi2::XSPI2_BASE>{};
-
-} // namespace erworks::stm32

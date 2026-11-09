@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32l462 {
 namespace regs {
 
@@ -119,9 +118,3 @@ namespace firewall {
 
 } // namespace firewall
 } // namespace erworks::stm32::stm32l462
-
-namespace erworks::stm32 {
-
-inline constexpr auto firewall = stm32l462::firewall::firewall_t<stm32l462::firewall::FIREWALL_BASE>{};
-
-} // namespace erworks::stm32

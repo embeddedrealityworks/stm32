@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h523 {
 namespace regs {
 
@@ -455,31 +454,3 @@ namespace usartx {
 
 } // namespace usartx
 } // namespace erworks::stm32::stm32h523
-
-namespace erworks::stm32 {
-
-inline constexpr auto uart4 = stm32h523::usartx::usartx_t<"uart4",stm32h523::uart4::UART4_BASE>{};
-
-inline constexpr auto uart4_s = stm32h523::usartx::usartx_t<"uart4_s",stm32h523::uart4_s::UART4_S_BASE>{};
-
-inline constexpr auto uart5 = stm32h523::usartx::usartx_t<"uart5",stm32h523::uart5::UART5_BASE>{};
-
-inline constexpr auto uart5_s = stm32h523::usartx::usartx_t<"uart5_s",stm32h523::uart5_s::UART5_S_BASE>{};
-
-inline constexpr auto usart = stm32h523::usartx::usartx_t<"usart",stm32h523::usart::USART_BASE>{};
-
-inline constexpr auto usart2 = stm32h523::usartx::usartx_t<"usart2",stm32h523::usart2::USART2_BASE>{};
-
-inline constexpr auto usart2_s = stm32h523::usartx::usartx_t<"usart2_s",stm32h523::usart2_s::USART2_S_BASE>{};
-
-inline constexpr auto usart3 = stm32h523::usartx::usartx_t<"usart3",stm32h523::usart3::USART3_BASE>{};
-
-inline constexpr auto usart3_s = stm32h523::usartx::usartx_t<"usart3_s",stm32h523::usart3_s::USART3_S_BASE>{};
-
-inline constexpr auto usart6 = stm32h523::usartx::usartx_t<"usart6",stm32h523::usart6::USART6_BASE>{};
-
-inline constexpr auto usart6_s = stm32h523::usartx::usartx_t<"usart6_s",stm32h523::usart6_s::USART6_S_BASE>{};
-
-inline constexpr auto usart_s = stm32h523::usartx::usartx_t<"usart_s",stm32h523::usart_s::USART_S_BASE>{};
-
-} // namespace erworks::stm32

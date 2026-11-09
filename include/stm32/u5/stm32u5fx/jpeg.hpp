@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u5fx {
 namespace regs {
 
@@ -6301,11 +6300,3 @@ namespace jpegx {
 
 } // namespace jpegx
 } // namespace erworks::stm32::stm32u5fx
-
-namespace erworks::stm32 {
-
-inline constexpr auto jpeg = stm32u5fx::jpegx::jpegx_t<"jpeg",stm32u5fx::jpeg::JPEG_BASE>{};
-
-inline constexpr auto sec_jpeg = stm32u5fx::jpegx::jpegx_t<"sec_jpeg",stm32u5fx::sec_jpeg::SEC_JPEG_BASE>{};
-
-} // namespace erworks::stm32

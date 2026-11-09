@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h7r {
 namespace regs {
 
@@ -1202,9 +1201,3 @@ namespace gpdma {
 
 } // namespace gpdma
 } // namespace erworks::stm32::stm32h7r
-
-namespace erworks::stm32 {
-
-inline constexpr auto gpdma = stm32h7r::gpdma::gpdma_t<stm32h7r::gpdma::GPDMA_BASE>{};
-
-} // namespace erworks::stm32

@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h7s {
 namespace regs {
 
@@ -232,9 +231,3 @@ namespace dts {
 
 } // namespace dts
 } // namespace erworks::stm32::stm32h7s
-
-namespace erworks::stm32 {
-
-inline constexpr auto dts = stm32h7s::dts::dts_t<stm32h7s::dts::DTS_BASE>{};
-
-} // namespace erworks::stm32

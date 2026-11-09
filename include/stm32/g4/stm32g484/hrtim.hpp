@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32g484 {
 namespace regs {
 
@@ -3266,23 +3265,3 @@ namespace hrtim_timf {
 
 } // namespace hrtim_timf
 } // namespace erworks::stm32::stm32g484
-
-namespace erworks::stm32 {
-
-inline constexpr auto hrtim_common = stm32g484::hrtim_common::hrtim_common_t<stm32g484::hrtim_common::HRTIM_COMMON_BASE>{};
-
-inline constexpr auto hrtim_master = stm32g484::hrtim_master::hrtim_master_t<stm32g484::hrtim_master::HRTIM_MASTER_BASE>{};
-
-inline constexpr auto hrtim_tima = stm32g484::hrtim_tima::hrtim_tima_t<stm32g484::hrtim_tima::HRTIM_TIMA_BASE>{};
-
-inline constexpr auto hrtim_timb = stm32g484::hrtim_timb::hrtim_timb_t<stm32g484::hrtim_timb::HRTIM_TIMB_BASE>{};
-
-inline constexpr auto hrtim_timc = stm32g484::hrtim_timc::hrtim_timc_t<stm32g484::hrtim_timc::HRTIM_TIMC_BASE>{};
-
-inline constexpr auto hrtim_timd = stm32g484::hrtim_timd::hrtim_timd_t<stm32g484::hrtim_timd::HRTIM_TIMD_BASE>{};
-
-inline constexpr auto hrtim_time = stm32g484::hrtim_time::hrtim_time_t<stm32g484::hrtim_time::HRTIM_TIME_BASE>{};
-
-inline constexpr auto hrtim_timf = stm32g484::hrtim_timf::hrtim_timf_t<stm32g484::hrtim_timf::HRTIM_TIMF_BASE>{};
-
-} // namespace erworks::stm32

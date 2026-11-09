@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32n647 {
 namespace regs {
 
@@ -777,11 +776,3 @@ namespace csix {
 
 } // namespace csix
 } // namespace erworks::stm32::stm32n647
-
-namespace erworks::stm32 {
-
-inline constexpr auto csi = stm32n647::csix::csix_t<"csi",stm32n647::csi::CSI_BASE>{};
-
-inline constexpr auto csi_s = stm32n647::csix::csix_t<"csi_s",stm32n647::csi_s::CSI_S_BASE>{};
-
-} // namespace erworks::stm32

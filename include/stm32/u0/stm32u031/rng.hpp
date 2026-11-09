@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u031 {
 namespace regs {
 
@@ -102,9 +101,3 @@ namespace rng {
 
 } // namespace rng
 } // namespace erworks::stm32::stm32u031
-
-namespace erworks::stm32 {
-
-inline constexpr auto rng = stm32u031::rng::rng_t<stm32u031::rng::RNG_BASE>{};
-
-} // namespace erworks::stm32

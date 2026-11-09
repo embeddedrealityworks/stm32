@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32f0x0 {
 namespace regs {
 
@@ -429,17 +428,3 @@ namespace gpioa {
 
 } // namespace gpioa
 } // namespace erworks::stm32::stm32f0x0
-
-namespace erworks::stm32 {
-
-inline constexpr auto gpioa = stm32f0x0::gpioa::gpioa_t<stm32f0x0::gpioa::GPIOA_BASE>{};
-
-inline constexpr auto gpiob = stm32f0x0::gpiox::gpiox_t<"gpiob",stm32f0x0::gpiob::GPIOB_BASE>{};
-
-inline constexpr auto gpioc = stm32f0x0::gpiox::gpiox_t<"gpioc",stm32f0x0::gpioc::GPIOC_BASE>{};
-
-inline constexpr auto gpiod = stm32f0x0::gpiox::gpiox_t<"gpiod",stm32f0x0::gpiod::GPIOD_BASE>{};
-
-inline constexpr auto gpiof = stm32f0x0::gpiox::gpiox_t<"gpiof",stm32f0x0::gpiof::GPIOF_BASE>{};
-
-} // namespace erworks::stm32

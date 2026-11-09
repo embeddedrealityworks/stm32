@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h5e5 {
 namespace regs {
 
@@ -252,11 +251,3 @@ namespace ccbx {
 
 } // namespace ccbx
 } // namespace erworks::stm32::stm32h5e5
-
-namespace erworks::stm32 {
-
-inline constexpr auto ccb = stm32h5e5::ccbx::ccbx_t<"ccb",stm32h5e5::ccb::CCB_BASE>{};
-
-inline constexpr auto ccb_s = stm32h5e5::ccbx::ccbx_t<"ccb_s",stm32h5e5::ccb_s::CCB_S_BASE>{};
-
-} // namespace erworks::stm32

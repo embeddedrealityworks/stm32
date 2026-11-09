@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h750 {
 namespace regs {
 
@@ -56,9 +55,3 @@ namespace vrefbuf {
 
 } // namespace vrefbuf
 } // namespace erworks::stm32::stm32h750
-
-namespace erworks::stm32 {
-
-inline constexpr auto vrefbuf = stm32h750::vrefbuf::vrefbuf_t<stm32h750::vrefbuf::VREFBUF_BASE>{};
-
-} // namespace erworks::stm32

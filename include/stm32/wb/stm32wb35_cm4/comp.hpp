@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32wb35_cm4 {
 namespace regs {
 
@@ -84,9 +83,3 @@ namespace comp {
 
 } // namespace comp
 } // namespace erworks::stm32::stm32wb35_cm4
-
-namespace erworks::stm32 {
-
-inline constexpr auto comp = stm32wb35_cm4::comp::comp_t<stm32wb35_cm4::comp::COMP_BASE>{};
-
-} // namespace erworks::stm32

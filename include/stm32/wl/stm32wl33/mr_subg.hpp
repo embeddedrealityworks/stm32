@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32wl33 {
 namespace regs {
 
@@ -732,9 +731,3 @@ namespace mr_subg {
 
 } // namespace mr_subg
 } // namespace erworks::stm32::stm32wl33
-
-namespace erworks::stm32 {
-
-inline constexpr auto mr_subg = stm32wl33::mr_subg::mr_subg_t<stm32wl33::mr_subg::MR_SUBG_BASE>{};
-
-} // namespace erworks::stm32

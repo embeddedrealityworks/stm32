@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u073 {
 namespace regs {
 
@@ -416,15 +415,3 @@ namespace usartx {
 
 } // namespace usartx
 } // namespace erworks::stm32::stm32u073
-
-namespace erworks::stm32 {
-
-inline constexpr auto usart1 = stm32u073::usartx::usartx_t<"usart1",stm32u073::usart1::USART1_BASE>{};
-
-inline constexpr auto usart2 = stm32u073::usartx::usartx_t<"usart2",stm32u073::usart2::USART2_BASE>{};
-
-inline constexpr auto usart3 = stm32u073::usartx::usartx_t<"usart3",stm32u073::usart3::USART3_BASE>{};
-
-inline constexpr auto usart4 = stm32u073::usartx::usartx_t<"usart4",stm32u073::usart4::USART4_BASE>{};
-
-} // namespace erworks::stm32

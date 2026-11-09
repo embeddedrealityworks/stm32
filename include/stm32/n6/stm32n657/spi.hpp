@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32n657 {
 namespace regs {
 
@@ -333,31 +332,3 @@ namespace spix {
 
 } // namespace spix
 } // namespace erworks::stm32::stm32n657
-
-namespace erworks::stm32 {
-
-inline constexpr auto spi1 = stm32n657::spix::spix_t<"spi1",stm32n657::spi1::SPI1_BASE>{};
-
-inline constexpr auto spi1_s = stm32n657::spix::spix_t<"spi1_s",stm32n657::spi1_s::SPI1_S_BASE>{};
-
-inline constexpr auto spi2 = stm32n657::spix::spix_t<"spi2",stm32n657::spi2::SPI2_BASE>{};
-
-inline constexpr auto spi2_s = stm32n657::spix::spix_t<"spi2_s",stm32n657::spi2_s::SPI2_S_BASE>{};
-
-inline constexpr auto spi3 = stm32n657::spix::spix_t<"spi3",stm32n657::spi3::SPI3_BASE>{};
-
-inline constexpr auto spi3_s = stm32n657::spix::spix_t<"spi3_s",stm32n657::spi3_s::SPI3_S_BASE>{};
-
-inline constexpr auto spi4 = stm32n657::spix::spix_t<"spi4",stm32n657::spi4::SPI4_BASE>{};
-
-inline constexpr auto spi4_s = stm32n657::spix::spix_t<"spi4_s",stm32n657::spi4_s::SPI4_S_BASE>{};
-
-inline constexpr auto spi5 = stm32n657::spix::spix_t<"spi5",stm32n657::spi5::SPI5_BASE>{};
-
-inline constexpr auto spi5_s = stm32n657::spix::spix_t<"spi5_s",stm32n657::spi5_s::SPI5_S_BASE>{};
-
-inline constexpr auto spi6 = stm32n657::spix::spix_t<"spi6",stm32n657::spi6::SPI6_BASE>{};
-
-inline constexpr auto spi6_s = stm32n657::spix::spix_t<"spi6_s",stm32n657::spi6_s::SPI6_S_BASE>{};
-
-} // namespace erworks::stm32

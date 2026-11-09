@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h5f5 {
 namespace regs {
 
@@ -793,19 +792,3 @@ namespace fdcan1x {
 
 } // namespace fdcan1x
 } // namespace erworks::stm32::stm32h5f5
-
-namespace erworks::stm32 {
-
-inline constexpr auto fdcan1 = stm32h5f5::fdcan1x::fdcan1x_t<"fdcan1",stm32h5f5::fdcan1::FDCAN1_BASE>{};
-
-inline constexpr auto fdcan1_s = stm32h5f5::fdcan1x::fdcan1x_t<"fdcan1_s",stm32h5f5::fdcan1_s::FDCAN1_S_BASE>{};
-
-inline constexpr auto fdcan2 = stm32h5f5::fdcan1x::fdcan1x_t<"fdcan2",stm32h5f5::fdcan2::FDCAN2_BASE>{};
-
-inline constexpr auto fdcan2_s = stm32h5f5::fdcan1x::fdcan1x_t<"fdcan2_s",stm32h5f5::fdcan2_s::FDCAN2_S_BASE>{};
-
-inline constexpr auto fdcan3 = stm32h5f5::fdcan1x::fdcan1x_t<"fdcan3",stm32h5f5::fdcan3::FDCAN3_BASE>{};
-
-inline constexpr auto fdcan3_s = stm32h5f5::fdcan1x::fdcan1x_t<"fdcan3_s",stm32h5f5::fdcan3_s::FDCAN3_S_BASE>{};
-
-} // namespace erworks::stm32

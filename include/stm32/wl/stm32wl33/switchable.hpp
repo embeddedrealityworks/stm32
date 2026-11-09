@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32wl33 {
 namespace regs {
 
@@ -79,9 +78,3 @@ namespace switchable {
 
 } // namespace switchable
 } // namespace erworks::stm32::stm32wl33
-
-namespace erworks::stm32 {
-
-inline constexpr auto switchable = stm32wl33::switchable::switchable_t<stm32wl33::switchable::SWITCHABLE_BASE>{};
-
-} // namespace erworks::stm32

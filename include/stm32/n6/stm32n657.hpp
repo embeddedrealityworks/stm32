@@ -94,4 +94,510 @@
 #include "stm32n657/xspi.hpp"
 #include "stm32n657/xspim.hpp"
 
+#include "stm32n657/addresses.hpp"
+#include "../common/instances.hpp"
 #include "../core/cm55.hpp"
+
+namespace erworks::stm32 {
+
+inline constexpr auto adc1 = named_instance_t<config::enabled("adc1"), "adc1", stm32n657::adc1::ADC1_BASE, stm32n657::adcx::adcx_t>{};
+
+inline constexpr auto adc12 = named_instance_t<config::enabled("adc12"), "adc12", stm32n657::adc12::ADC12_BASE, stm32n657::adc12x::adc12x_t>{};
+
+inline constexpr auto adc12_s = named_instance_t<config::enabled("adc12_s"), "adc12_s", stm32n657::adc12_s::ADC12_S_BASE, stm32n657::adc12x::adc12x_t>{};
+
+inline constexpr auto adc1_s = named_instance_t<config::enabled("adc1_s"), "adc1_s", stm32n657::adc1_s::ADC1_S_BASE, stm32n657::adcx::adcx_t>{};
+
+inline constexpr auto adc2 = named_instance_t<config::enabled("adc2"), "adc2", stm32n657::adc2::ADC2_BASE, stm32n657::adcx::adcx_t>{};
+
+inline constexpr auto adc2_s = named_instance_t<config::enabled("adc2_s"), "adc2_s", stm32n657::adc2_s::ADC2_S_BASE, stm32n657::adcx::adcx_t>{};
+
+inline constexpr auto adf = named_instance_t<config::enabled("adf"), "adf", stm32n657::adf::ADF_BASE, stm32n657::adfx::adfx_t>{};
+
+inline constexpr auto adf_s = named_instance_t<config::enabled("adf_s"), "adf_s", stm32n657::adf_s::ADF_S_BASE, stm32n657::adfx::adfx_t>{};
+
+inline constexpr auto bsec = named_instance_t<config::enabled("bsec"), "bsec", stm32n657::bsec::BSEC_BASE, stm32n657::bsecx::bsecx_t>{};
+
+inline constexpr auto bsec_s = named_instance_t<config::enabled("bsec_s"), "bsec_s", stm32n657::bsec_s::BSEC_S_BASE, stm32n657::bsecx::bsecx_t>{};
+
+inline constexpr auto cacheaxi = named_instance_t<config::enabled("cacheaxi"), "cacheaxi", stm32n657::cacheaxi::CACHEAXI_BASE, stm32n657::cacheaxix::cacheaxix_t>{};
+
+inline constexpr auto cacheaxi_s = named_instance_t<config::enabled("cacheaxi_s"), "cacheaxi_s", stm32n657::cacheaxi_s::CACHEAXI_S_BASE, stm32n657::cacheaxix::cacheaxix_t>{};
+
+inline constexpr auto crc = named_instance_t<config::enabled("crc"), "crc", stm32n657::crc::CRC_BASE, stm32n657::crcx::crcx_t>{};
+
+inline constexpr auto crc_s = named_instance_t<config::enabled("crc_s"), "crc_s", stm32n657::crc_s::CRC_S_BASE, stm32n657::crcx::crcx_t>{};
+
+inline constexpr auto cryp = named_instance_t<config::enabled("cryp"), "cryp", stm32n657::cryp::CRYP_BASE, stm32n657::crypx::crypx_t>{};
+
+inline constexpr auto cryp_s = named_instance_t<config::enabled("cryp_s"), "cryp_s", stm32n657::cryp_s::CRYP_S_BASE, stm32n657::crypx::crypx_t>{};
+
+inline constexpr auto csi = named_instance_t<config::enabled("csi"), "csi", stm32n657::csi::CSI_BASE, stm32n657::csix::csix_t>{};
+
+inline constexpr auto csi_s = named_instance_t<config::enabled("csi_s"), "csi_s", stm32n657::csi_s::CSI_S_BASE, stm32n657::csix::csix_t>{};
+
+inline constexpr auto dbgmcu = named_instance_t<config::enabled("dbgmcu"), "dbgmcu", stm32n657::dbgmcu::DBGMCU_BASE, stm32n657::dbgmcux::dbgmcux_t>{};
+
+inline constexpr auto dbgmcu_s = named_instance_t<config::enabled("dbgmcu_s"), "dbgmcu_s", stm32n657::dbgmcu_s::DBGMCU_S_BASE, stm32n657::dbgmcux::dbgmcux_t>{};
+
+inline constexpr auto dcmi = named_instance_t<config::enabled("dcmi"), "dcmi", stm32n657::dcmi::DCMI_BASE, stm32n657::dcmix::dcmix_t>{};
+
+inline constexpr auto dcmi_s = named_instance_t<config::enabled("dcmi_s"), "dcmi_s", stm32n657::dcmi_s::DCMI_S_BASE, stm32n657::dcmix::dcmix_t>{};
+
+inline constexpr auto dcmipp = named_instance_t<config::enabled("dcmipp"), "dcmipp", stm32n657::dcmipp::DCMIPP_BASE, stm32n657::dcmippx::dcmippx_t>{};
+
+inline constexpr auto dcmipp_s = named_instance_t<config::enabled("dcmipp_s"), "dcmipp_s", stm32n657::dcmipp_s::DCMIPP_S_BASE, stm32n657::dcmippx::dcmippx_t>{};
+
+inline constexpr auto dlybsd = named_instance_t<config::enabled("dlybsd"), "dlybsd", stm32n657::dlybsd::DLYBSD_BASE, stm32n657::dlybsdx::dlybsdx_t>{};
+
+inline constexpr auto dlybsd2 = named_instance_t<config::enabled("dlybsd2"), "dlybsd2", stm32n657::dlybsd2::DLYBSD2_BASE, stm32n657::dlybsdx::dlybsdx_t>{};
+
+inline constexpr auto dlybsd2_s = named_instance_t<config::enabled("dlybsd2_s"), "dlybsd2_s", stm32n657::dlybsd2_s::DLYBSD2_S_BASE, stm32n657::dlybsdx::dlybsdx_t>{};
+
+inline constexpr auto dlybsd_s = named_instance_t<config::enabled("dlybsd_s"), "dlybsd_s", stm32n657::dlybsd_s::DLYBSD_S_BASE, stm32n657::dlybsdx::dlybsdx_t>{};
+
+inline constexpr auto dma2d = named_instance_t<config::enabled("dma2d"), "dma2d", stm32n657::dma2d::DMA2D_BASE, stm32n657::dma2dx::dma2dx_t>{};
+
+inline constexpr auto dma2d_s = named_instance_t<config::enabled("dma2d_s"), "dma2d_s", stm32n657::dma2d_s::DMA2D_S_BASE, stm32n657::dma2dx::dma2dx_t>{};
+
+inline constexpr auto dts = named_instance_t<config::enabled("dts"), "dts", stm32n657::dts::DTS_BASE, stm32n657::dtsx::dtsx_t>{};
+
+inline constexpr auto dts_s = named_instance_t<config::enabled("dts_s"), "dts_s", stm32n657::dts_s::DTS_S_BASE, stm32n657::dtsx::dtsx_t>{};
+
+inline constexpr auto eth = named_instance_t<config::enabled("eth"), "eth", stm32n657::eth::ETH_BASE, stm32n657::ethx::ethx_t>{};
+
+inline constexpr auto eth_s = named_instance_t<config::enabled("eth_s"), "eth_s", stm32n657::eth_s::ETH_S_BASE, stm32n657::ethx::ethx_t>{};
+
+inline constexpr auto exti = named_instance_t<config::enabled("exti"), "exti", stm32n657::exti::EXTI_BASE, stm32n657::extix::extix_t>{};
+
+inline constexpr auto exti_s = named_instance_t<config::enabled("exti_s"), "exti_s", stm32n657::exti_s::EXTI_S_BASE, stm32n657::extix::extix_t>{};
+
+inline constexpr auto fdcan1 = named_instance_t<config::enabled("fdcan1"), "fdcan1", stm32n657::fdcan1::FDCAN1_BASE, stm32n657::fdcanx::fdcanx_t>{};
+
+inline constexpr auto fdcan1_s = named_instance_t<config::enabled("fdcan1_s"), "fdcan1_s", stm32n657::fdcan1_s::FDCAN1_S_BASE, stm32n657::fdcanx::fdcanx_t>{};
+
+inline constexpr auto fdcan2 = named_instance_t<config::enabled("fdcan2"), "fdcan2", stm32n657::fdcan2::FDCAN2_BASE, stm32n657::fdcanx::fdcanx_t>{};
+
+inline constexpr auto fdcan2_s = named_instance_t<config::enabled("fdcan2_s"), "fdcan2_s", stm32n657::fdcan2_s::FDCAN2_S_BASE, stm32n657::fdcanx::fdcanx_t>{};
+
+inline constexpr auto fdcan3 = named_instance_t<config::enabled("fdcan3"), "fdcan3", stm32n657::fdcan3::FDCAN3_BASE, stm32n657::fdcanx::fdcanx_t>{};
+
+inline constexpr auto fdcan3_s = named_instance_t<config::enabled("fdcan3_s"), "fdcan3_s", stm32n657::fdcan3_s::FDCAN3_S_BASE, stm32n657::fdcanx::fdcanx_t>{};
+
+inline constexpr auto fmc1 = named_instance_t<config::enabled("fmc1"), "fmc1", stm32n657::fmc1::FMC1_BASE, stm32n657::fmcx::fmcx_t>{};
+
+inline constexpr auto fmc1_s = named_instance_t<config::enabled("fmc1_s"), "fmc1_s", stm32n657::fmc1_s::FMC1_S_BASE, stm32n657::fmcx::fmcx_t>{};
+
+inline constexpr auto gfxmmu = named_instance_t<config::enabled("gfxmmu"), "gfxmmu", stm32n657::gfxmmu::GFXMMU_BASE, stm32n657::gfxmmux::gfxmmux_t>{};
+
+inline constexpr auto gfxmmu_lut = named_instance_t<config::enabled("gfxmmu_lut"), "gfxmmu_lut", stm32n657::gfxmmu_lut::GFXMMU_LUT_BASE, stm32n657::gfxmmu_lutx::gfxmmu_lutx_t>{};
+
+inline constexpr auto gfxmmu_s = named_instance_t<config::enabled("gfxmmu_s"), "gfxmmu_s", stm32n657::gfxmmu_s::GFXMMU_S_BASE, stm32n657::gfxmmux::gfxmmux_t>{};
+
+inline constexpr auto gfxmmu_s_lut = named_instance_t<config::enabled("gfxmmu_s_lut"), "gfxmmu_s_lut", stm32n657::gfxmmu_s_lut::GFXMMU_S_LUT_BASE, stm32n657::gfxmmu_lutx::gfxmmu_lutx_t>{};
+
+inline constexpr auto gfxtim = named_instance_t<config::enabled("gfxtim"), "gfxtim", stm32n657::gfxtim::GFXTIM_BASE, stm32n657::gfxtimx::gfxtimx_t>{};
+
+inline constexpr auto gfxtim_s = named_instance_t<config::enabled("gfxtim_s"), "gfxtim_s", stm32n657::gfxtim_s::GFXTIM_S_BASE, stm32n657::gfxtimx::gfxtimx_t>{};
+
+inline constexpr auto gpdma = named_instance_t<config::enabled("gpdma"), "gpdma", stm32n657::gpdma::GPDMA_BASE, stm32n657::gpdmax::gpdmax_t>{};
+
+inline constexpr auto gpdma_s = named_instance_t<config::enabled("gpdma_s"), "gpdma_s", stm32n657::gpdma_s::GPDMA_S_BASE, stm32n657::gpdmax::gpdmax_t>{};
+
+inline constexpr auto gpioa = named_instance_t<config::enabled("gpioa"), "gpioa", stm32n657::gpioa::GPIOA_BASE, stm32n657::gpiox::gpiox_t>{};
+
+inline constexpr auto gpioa_s = named_instance_t<config::enabled("gpioa_s"), "gpioa_s", stm32n657::gpioa_s::GPIOA_S_BASE, stm32n657::gpiox::gpiox_t>{};
+
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32n657::gpiob::GPIOB_BASE, stm32n657::gpiob::gpiob_t>{};
+
+inline constexpr auto gpiob_s = instance_t<config::enabled("gpiob_s"), "gpiob_s", stm32n657::gpiob_s::GPIOB_S_BASE, stm32n657::gpiob_s::gpiob_s_t>{};
+
+inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32n657::gpioc::GPIOC_BASE, stm32n657::gpioc::gpioc_t>{};
+
+inline constexpr auto gpioc_s = instance_t<config::enabled("gpioc_s"), "gpioc_s", stm32n657::gpioc_s::GPIOC_S_BASE, stm32n657::gpioc_s::gpioc_s_t>{};
+
+inline constexpr auto gpiod = instance_t<config::enabled("gpiod"), "gpiod", stm32n657::gpiod::GPIOD_BASE, stm32n657::gpiod::gpiod_t>{};
+
+inline constexpr auto gpiod_s = instance_t<config::enabled("gpiod_s"), "gpiod_s", stm32n657::gpiod_s::GPIOD_S_BASE, stm32n657::gpiod_s::gpiod_s_t>{};
+
+inline constexpr auto gpioe = instance_t<config::enabled("gpioe"), "gpioe", stm32n657::gpioe::GPIOE_BASE, stm32n657::gpioe::gpioe_t>{};
+
+inline constexpr auto gpioe_s = instance_t<config::enabled("gpioe_s"), "gpioe_s", stm32n657::gpioe_s::GPIOE_S_BASE, stm32n657::gpioe_s::gpioe_s_t>{};
+
+inline constexpr auto gpiof = instance_t<config::enabled("gpiof"), "gpiof", stm32n657::gpiof::GPIOF_BASE, stm32n657::gpiof::gpiof_t>{};
+
+inline constexpr auto gpiof_s = instance_t<config::enabled("gpiof_s"), "gpiof_s", stm32n657::gpiof_s::GPIOF_S_BASE, stm32n657::gpiof_s::gpiof_s_t>{};
+
+inline constexpr auto gpiog = instance_t<config::enabled("gpiog"), "gpiog", stm32n657::gpiog::GPIOG_BASE, stm32n657::gpiog::gpiog_t>{};
+
+inline constexpr auto gpiog_s = instance_t<config::enabled("gpiog_s"), "gpiog_s", stm32n657::gpiog_s::GPIOG_S_BASE, stm32n657::gpiog_s::gpiog_s_t>{};
+
+inline constexpr auto gpioh = instance_t<config::enabled("gpioh"), "gpioh", stm32n657::gpioh::GPIOH_BASE, stm32n657::gpioh::gpioh_t>{};
+
+inline constexpr auto gpioh_s = instance_t<config::enabled("gpioh_s"), "gpioh_s", stm32n657::gpioh_s::GPIOH_S_BASE, stm32n657::gpioh_s::gpioh_s_t>{};
+
+inline constexpr auto gpion = instance_t<config::enabled("gpion"), "gpion", stm32n657::gpion::GPION_BASE, stm32n657::gpion::gpion_t>{};
+
+inline constexpr auto gpion_s = instance_t<config::enabled("gpion_s"), "gpion_s", stm32n657::gpion_s::GPION_S_BASE, stm32n657::gpion_s::gpion_s_t>{};
+
+inline constexpr auto gpioo = instance_t<config::enabled("gpioo"), "gpioo", stm32n657::gpioo::GPIOO_BASE, stm32n657::gpioo::gpioo_t>{};
+
+inline constexpr auto gpioo_s = instance_t<config::enabled("gpioo_s"), "gpioo_s", stm32n657::gpioo_s::GPIOO_S_BASE, stm32n657::gpioo_s::gpioo_s_t>{};
+
+inline constexpr auto gpiop = instance_t<config::enabled("gpiop"), "gpiop", stm32n657::gpiop::GPIOP_BASE, stm32n657::gpiop::gpiop_t>{};
+
+inline constexpr auto gpiop_s = instance_t<config::enabled("gpiop_s"), "gpiop_s", stm32n657::gpiop_s::GPIOP_S_BASE, stm32n657::gpiop_s::gpiop_s_t>{};
+
+inline constexpr auto gpioq = instance_t<config::enabled("gpioq"), "gpioq", stm32n657::gpioq::GPIOQ_BASE, stm32n657::gpioq::gpioq_t>{};
+
+inline constexpr auto gpioq_s = instance_t<config::enabled("gpioq_s"), "gpioq_s", stm32n657::gpioq_s::GPIOQ_S_BASE, stm32n657::gpioq_s::gpioq_s_t>{};
+
+inline constexpr auto hash = named_instance_t<config::enabled("hash"), "hash", stm32n657::hash::HASH_BASE, stm32n657::hashx::hashx_t>{};
+
+inline constexpr auto hash_s = named_instance_t<config::enabled("hash_s"), "hash_s", stm32n657::hash_s::HASH_S_BASE, stm32n657::hashx::hashx_t>{};
+
+inline constexpr auto hdp = named_instance_t<config::enabled("hdp"), "hdp", stm32n657::hdp::HDP_BASE, stm32n657::hdpx::hdpx_t>{};
+
+inline constexpr auto hdp_s = named_instance_t<config::enabled("hdp_s"), "hdp_s", stm32n657::hdp_s::HDP_S_BASE, stm32n657::hdpx::hdpx_t>{};
+
+inline constexpr auto hpdma = named_instance_t<config::enabled("hpdma"), "hpdma", stm32n657::hpdma::HPDMA_BASE, stm32n657::hpdmax::hpdmax_t>{};
+
+inline constexpr auto hpdma_s = named_instance_t<config::enabled("hpdma_s"), "hpdma_s", stm32n657::hpdma_s::HPDMA_S_BASE, stm32n657::hpdmax::hpdmax_t>{};
+
+inline constexpr auto i2c1 = named_instance_t<config::enabled("i2c1"), "i2c1", stm32n657::i2c1::I2C1_BASE, stm32n657::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c1_s = named_instance_t<config::enabled("i2c1_s"), "i2c1_s", stm32n657::i2c1_s::I2C1_S_BASE, stm32n657::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c2 = named_instance_t<config::enabled("i2c2"), "i2c2", stm32n657::i2c2::I2C2_BASE, stm32n657::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c2_s = named_instance_t<config::enabled("i2c2_s"), "i2c2_s", stm32n657::i2c2_s::I2C2_S_BASE, stm32n657::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c3 = named_instance_t<config::enabled("i2c3"), "i2c3", stm32n657::i2c3::I2C3_BASE, stm32n657::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c3_s = named_instance_t<config::enabled("i2c3_s"), "i2c3_s", stm32n657::i2c3_s::I2C3_S_BASE, stm32n657::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c4 = named_instance_t<config::enabled("i2c4"), "i2c4", stm32n657::i2c4::I2C4_BASE, stm32n657::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c4_s = named_instance_t<config::enabled("i2c4_s"), "i2c4_s", stm32n657::i2c4_s::I2C4_S_BASE, stm32n657::i2cx::i2cx_t>{};
+
+inline constexpr auto i3c1 = named_instance_t<config::enabled("i3c1"), "i3c1", stm32n657::i3c1::I3C1_BASE, stm32n657::i3cx::i3cx_t>{};
+
+inline constexpr auto i3c1_s = named_instance_t<config::enabled("i3c1_s"), "i3c1_s", stm32n657::i3c1_s::I3C1_S_BASE, stm32n657::i3cx::i3cx_t>{};
+
+inline constexpr auto i3c2 = named_instance_t<config::enabled("i3c2"), "i3c2", stm32n657::i3c2::I3C2_BASE, stm32n657::i3cx::i3cx_t>{};
+
+inline constexpr auto i3c2_s = named_instance_t<config::enabled("i3c2_s"), "i3c2_s", stm32n657::i3c2_s::I3C2_S_BASE, stm32n657::i3cx::i3cx_t>{};
+
+inline constexpr auto iac = named_instance_t<config::enabled("iac"), "iac", stm32n657::iac::IAC_BASE, stm32n657::rifx::rifx_t>{};
+
+inline constexpr auto iac_s = named_instance_t<config::enabled("iac_s"), "iac_s", stm32n657::iac_s::IAC_S_BASE, stm32n657::rifx::rifx_t>{};
+
+inline constexpr auto icache = named_instance_t<config::enabled("icache"), "icache", stm32n657::icache::ICACHE_BASE, stm32n657::icachex::icachex_t>{};
+
+inline constexpr auto icache_s = named_instance_t<config::enabled("icache_s"), "icache_s", stm32n657::icache_s::ICACHE_S_BASE, stm32n657::icachex::icachex_t>{};
+
+inline constexpr auto iwdg = named_instance_t<config::enabled("iwdg"), "iwdg", stm32n657::iwdg::IWDG_BASE, stm32n657::iwdgx::iwdgx_t>{};
+
+inline constexpr auto iwdg_s = named_instance_t<config::enabled("iwdg_s"), "iwdg_s", stm32n657::iwdg_s::IWDG_S_BASE, stm32n657::iwdgx::iwdgx_t>{};
+
+inline constexpr auto jpeg = named_instance_t<config::enabled("jpeg"), "jpeg", stm32n657::jpeg::JPEG_BASE, stm32n657::jpegx::jpegx_t>{};
+
+inline constexpr auto jpeg_s = named_instance_t<config::enabled("jpeg_s"), "jpeg_s", stm32n657::jpeg_s::JPEG_S_BASE, stm32n657::jpegx::jpegx_t>{};
+
+inline constexpr auto lptim1 = named_instance_t<config::enabled("lptim1"), "lptim1", stm32n657::lptim1::LPTIM1_BASE, stm32n657::lptimx::lptimx_t>{};
+
+inline constexpr auto lptim1_s = named_instance_t<config::enabled("lptim1_s"), "lptim1_s", stm32n657::lptim1_s::LPTIM1_S_BASE, stm32n657::lptimx::lptimx_t>{};
+
+inline constexpr auto lptim2 = named_instance_t<config::enabled("lptim2"), "lptim2", stm32n657::lptim2::LPTIM2_BASE, stm32n657::lptimx_v2::lptimx_v2_t>{};
+
+inline constexpr auto lptim2_s = named_instance_t<config::enabled("lptim2_s"), "lptim2_s", stm32n657::lptim2_s::LPTIM2_S_BASE, stm32n657::lptimx_v2::lptimx_v2_t>{};
+
+inline constexpr auto lptim3 = named_instance_t<config::enabled("lptim3"), "lptim3", stm32n657::lptim3::LPTIM3_BASE, stm32n657::lptimx_v3::lptimx_v3_t>{};
+
+inline constexpr auto lptim3_s = named_instance_t<config::enabled("lptim3_s"), "lptim3_s", stm32n657::lptim3_s::LPTIM3_S_BASE, stm32n657::lptimx_v3::lptimx_v3_t>{};
+
+inline constexpr auto lptim4 = named_instance_t<config::enabled("lptim4"), "lptim4", stm32n657::lptim4::LPTIM4_BASE, stm32n657::lptimx_v4::lptimx_v4_t>{};
+
+inline constexpr auto lptim4_s = named_instance_t<config::enabled("lptim4_s"), "lptim4_s", stm32n657::lptim4_s::LPTIM4_S_BASE, stm32n657::lptimx_v4::lptimx_v4_t>{};
+
+inline constexpr auto lptim5 = named_instance_t<config::enabled("lptim5"), "lptim5", stm32n657::lptim5::LPTIM5_BASE, stm32n657::lptimx_v5::lptimx_v5_t>{};
+
+inline constexpr auto lptim5_s = named_instance_t<config::enabled("lptim5_s"), "lptim5_s", stm32n657::lptim5_s::LPTIM5_S_BASE, stm32n657::lptimx_v5::lptimx_v5_t>{};
+
+inline constexpr auto lpuart1 = named_instance_t<config::enabled("lpuart1"), "lpuart1", stm32n657::lpuart1::LPUART1_BASE, stm32n657::lpuartx::lpuartx_t>{};
+
+inline constexpr auto lpuart1_s = named_instance_t<config::enabled("lpuart1_s"), "lpuart1_s", stm32n657::lpuart1_s::LPUART1_S_BASE, stm32n657::lpuartx::lpuartx_t>{};
+
+inline constexpr auto ltdc = named_instance_t<config::enabled("ltdc"), "ltdc", stm32n657::ltdc::LTDC_BASE, stm32n657::ltdcx::ltdcx_t>{};
+
+inline constexpr auto ltdc_s = named_instance_t<config::enabled("ltdc_s"), "ltdc_s", stm32n657::ltdc_s::LTDC_S_BASE, stm32n657::ltdcx::ltdcx_t>{};
+
+inline constexpr auto mce1 = named_instance_t<config::enabled("mce1"), "mce1", stm32n657::mce1::MCE1_BASE, stm32n657::mcex::mcex_t>{};
+
+inline constexpr auto mce1_s = named_instance_t<config::enabled("mce1_s"), "mce1_s", stm32n657::mce1_s::MCE1_S_BASE, stm32n657::mcex::mcex_t>{};
+
+inline constexpr auto mce2 = named_instance_t<config::enabled("mce2"), "mce2", stm32n657::mce2::MCE2_BASE, stm32n657::mcex::mcex_t>{};
+
+inline constexpr auto mce2_s = named_instance_t<config::enabled("mce2_s"), "mce2_s", stm32n657::mce2_s::MCE2_S_BASE, stm32n657::mcex::mcex_t>{};
+
+inline constexpr auto mce3 = named_instance_t<config::enabled("mce3"), "mce3", stm32n657::mce3::MCE3_BASE, stm32n657::mcex::mcex_t>{};
+
+inline constexpr auto mce3_s = named_instance_t<config::enabled("mce3_s"), "mce3_s", stm32n657::mce3_s::MCE3_S_BASE, stm32n657::mcex::mcex_t>{};
+
+inline constexpr auto mce4 = named_instance_t<config::enabled("mce4"), "mce4", stm32n657::mce4::MCE4_BASE, stm32n657::mcex::mcex_t>{};
+
+inline constexpr auto mce4_s = named_instance_t<config::enabled("mce4_s"), "mce4_s", stm32n657::mce4_s::MCE4_S_BASE, stm32n657::mcex::mcex_t>{};
+
+inline constexpr auto mdf1 = named_instance_t<config::enabled("mdf1"), "mdf1", stm32n657::mdf1::MDF1_BASE, stm32n657::mdfx::mdfx_t>{};
+
+inline constexpr auto mdf1_s = named_instance_t<config::enabled("mdf1_s"), "mdf1_s", stm32n657::mdf1_s::MDF1_S_BASE, stm32n657::mdfx::mdfx_t>{};
+
+inline constexpr auto mdios = named_instance_t<config::enabled("mdios"), "mdios", stm32n657::mdios::MDIOS_BASE, stm32n657::mdiosx::mdiosx_t>{};
+
+inline constexpr auto mdios_s = named_instance_t<config::enabled("mdios_s"), "mdios_s", stm32n657::mdios_s::MDIOS_S_BASE, stm32n657::mdiosx::mdiosx_t>{};
+
+inline constexpr auto otg1 = named_instance_t<config::enabled("otg1"), "otg1", stm32n657::otg1::OTG1_BASE, stm32n657::otgx::otgx_t>{};
+
+inline constexpr auto otg1_s = named_instance_t<config::enabled("otg1_s"), "otg1_s", stm32n657::otg1_s::OTG1_S_BASE, stm32n657::otgx::otgx_t>{};
+
+inline constexpr auto otg2 = named_instance_t<config::enabled("otg2"), "otg2", stm32n657::otg2::OTG2_BASE, stm32n657::otgx::otgx_t>{};
+
+inline constexpr auto otg2_s = named_instance_t<config::enabled("otg2_s"), "otg2_s", stm32n657::otg2_s::OTG2_S_BASE, stm32n657::otgx::otgx_t>{};
+
+inline constexpr auto pka = named_instance_t<config::enabled("pka"), "pka", stm32n657::pka::PKA_BASE, stm32n657::pkax::pkax_t>{};
+
+inline constexpr auto pka_s = named_instance_t<config::enabled("pka_s"), "pka_s", stm32n657::pka_s::PKA_S_BASE, stm32n657::pkax::pkax_t>{};
+
+inline constexpr auto pssi = named_instance_t<config::enabled("pssi"), "pssi", stm32n657::pssi::PSSI_BASE, stm32n657::pssix::pssix_t>{};
+
+inline constexpr auto pssi_s = named_instance_t<config::enabled("pssi_s"), "pssi_s", stm32n657::pssi_s::PSSI_S_BASE, stm32n657::pssix::pssix_t>{};
+
+inline constexpr auto pwr = named_instance_t<config::enabled("pwr"), "pwr", stm32n657::pwr::PWR_BASE, stm32n657::pwrx::pwrx_t>{};
+
+inline constexpr auto pwr_s = named_instance_t<config::enabled("pwr_s"), "pwr_s", stm32n657::pwr_s::PWR_S_BASE, stm32n657::pwrx::pwrx_t>{};
+
+inline constexpr auto ramcfg = named_instance_t<config::enabled("ramcfg"), "ramcfg", stm32n657::ramcfg::RAMCFG_BASE, stm32n657::ramcfgx::ramcfgx_t>{};
+
+inline constexpr auto ramcfg_s = named_instance_t<config::enabled("ramcfg_s"), "ramcfg_s", stm32n657::ramcfg_s::RAMCFG_S_BASE, stm32n657::ramcfgx::ramcfgx_t>{};
+
+inline constexpr auto rcc = named_instance_t<config::enabled("rcc"), "rcc", stm32n657::rcc::RCC_BASE, stm32n657::rccx::rccx_t>{};
+
+inline constexpr auto rcc_s = named_instance_t<config::enabled("rcc_s"), "rcc_s", stm32n657::rcc_s::RCC_S_BASE, stm32n657::rccx::rccx_t>{};
+
+inline constexpr auto rifsc = named_instance_t<config::enabled("rifsc"), "rifsc", stm32n657::rifsc::RIFSC_BASE, stm32n657::rifscx::rifscx_t>{};
+
+inline constexpr auto rifsc_s = named_instance_t<config::enabled("rifsc_s"), "rifsc_s", stm32n657::rifsc_s::RIFSC_S_BASE, stm32n657::rifscx::rifscx_t>{};
+
+inline constexpr auto risaf = named_instance_t<config::enabled("risaf"), "risaf", stm32n657::risaf::RISAF_BASE, stm32n657::risafx::risafx_t>{};
+
+inline constexpr auto risaf_s = named_instance_t<config::enabled("risaf_s"), "risaf_s", stm32n657::risaf_s::RISAF_S_BASE, stm32n657::risafx::risafx_t>{};
+
+inline constexpr auto rng = named_instance_t<config::enabled("rng"), "rng", stm32n657::rng::RNG_BASE, stm32n657::rngx::rngx_t>{};
+
+inline constexpr auto rng_s = named_instance_t<config::enabled("rng_s"), "rng_s", stm32n657::rng_s::RNG_S_BASE, stm32n657::rngx::rngx_t>{};
+
+inline constexpr auto rtc = named_instance_t<config::enabled("rtc"), "rtc", stm32n657::rtc::RTC_BASE, stm32n657::rtcx::rtcx_t>{};
+
+inline constexpr auto rtc_s = named_instance_t<config::enabled("rtc_s"), "rtc_s", stm32n657::rtc_s::RTC_S_BASE, stm32n657::rtcx::rtcx_t>{};
+
+inline constexpr auto saes = named_instance_t<config::enabled("saes"), "saes", stm32n657::saes::SAES_BASE, stm32n657::saesx::saesx_t>{};
+
+inline constexpr auto saes_s = named_instance_t<config::enabled("saes_s"), "saes_s", stm32n657::saes_s::SAES_S_BASE, stm32n657::saesx::saesx_t>{};
+
+inline constexpr auto sai1 = named_instance_t<config::enabled("sai1"), "sai1", stm32n657::sai1::SAI1_BASE, stm32n657::saix::saix_t>{};
+
+inline constexpr auto sai1_s = named_instance_t<config::enabled("sai1_s"), "sai1_s", stm32n657::sai1_s::SAI1_S_BASE, stm32n657::saix::saix_t>{};
+
+inline constexpr auto sai2 = named_instance_t<config::enabled("sai2"), "sai2", stm32n657::sai2::SAI2_BASE, stm32n657::saix::saix_t>{};
+
+inline constexpr auto sai2_s = named_instance_t<config::enabled("sai2_s"), "sai2_s", stm32n657::sai2_s::SAI2_S_BASE, stm32n657::saix::saix_t>{};
+
+inline constexpr auto sdmmc1 = named_instance_t<config::enabled("sdmmc1"), "sdmmc1", stm32n657::sdmmc1::SDMMC1_BASE, stm32n657::sdmmcx::sdmmcx_t>{};
+
+inline constexpr auto sdmmc1_s = named_instance_t<config::enabled("sdmmc1_s"), "sdmmc1_s", stm32n657::sdmmc1_s::SDMMC1_S_BASE, stm32n657::sdmmcx::sdmmcx_t>{};
+
+inline constexpr auto sdmmc2 = named_instance_t<config::enabled("sdmmc2"), "sdmmc2", stm32n657::sdmmc2::SDMMC2_BASE, stm32n657::sdmmcx::sdmmcx_t>{};
+
+inline constexpr auto sdmmc2_s = named_instance_t<config::enabled("sdmmc2_s"), "sdmmc2_s", stm32n657::sdmmc2_s::SDMMC2_S_BASE, stm32n657::sdmmcx::sdmmcx_t>{};
+
+inline constexpr auto spdifrx = named_instance_t<config::enabled("spdifrx"), "spdifrx", stm32n657::spdifrx::SPDIFRX_BASE, stm32n657::spdifrxx::spdifrxx_t>{};
+
+inline constexpr auto spdifrx_s = named_instance_t<config::enabled("spdifrx_s"), "spdifrx_s", stm32n657::spdifrx_s::SPDIFRX_S_BASE, stm32n657::spdifrxx::spdifrxx_t>{};
+
+inline constexpr auto spi1 = named_instance_t<config::enabled("spi1"), "spi1", stm32n657::spi1::SPI1_BASE, stm32n657::spix::spix_t>{};
+
+inline constexpr auto spi1_s = named_instance_t<config::enabled("spi1_s"), "spi1_s", stm32n657::spi1_s::SPI1_S_BASE, stm32n657::spix::spix_t>{};
+
+inline constexpr auto spi2 = named_instance_t<config::enabled("spi2"), "spi2", stm32n657::spi2::SPI2_BASE, stm32n657::spix::spix_t>{};
+
+inline constexpr auto spi2_s = named_instance_t<config::enabled("spi2_s"), "spi2_s", stm32n657::spi2_s::SPI2_S_BASE, stm32n657::spix::spix_t>{};
+
+inline constexpr auto spi3 = named_instance_t<config::enabled("spi3"), "spi3", stm32n657::spi3::SPI3_BASE, stm32n657::spix::spix_t>{};
+
+inline constexpr auto spi3_s = named_instance_t<config::enabled("spi3_s"), "spi3_s", stm32n657::spi3_s::SPI3_S_BASE, stm32n657::spix::spix_t>{};
+
+inline constexpr auto spi4 = named_instance_t<config::enabled("spi4"), "spi4", stm32n657::spi4::SPI4_BASE, stm32n657::spix::spix_t>{};
+
+inline constexpr auto spi4_s = named_instance_t<config::enabled("spi4_s"), "spi4_s", stm32n657::spi4_s::SPI4_S_BASE, stm32n657::spix::spix_t>{};
+
+inline constexpr auto spi5 = named_instance_t<config::enabled("spi5"), "spi5", stm32n657::spi5::SPI5_BASE, stm32n657::spix::spix_t>{};
+
+inline constexpr auto spi5_s = named_instance_t<config::enabled("spi5_s"), "spi5_s", stm32n657::spi5_s::SPI5_S_BASE, stm32n657::spix::spix_t>{};
+
+inline constexpr auto spi6 = named_instance_t<config::enabled("spi6"), "spi6", stm32n657::spi6::SPI6_BASE, stm32n657::spix::spix_t>{};
+
+inline constexpr auto spi6_s = named_instance_t<config::enabled("spi6_s"), "spi6_s", stm32n657::spi6_s::SPI6_S_BASE, stm32n657::spix::spix_t>{};
+
+inline constexpr auto syscfg = named_instance_t<config::enabled("syscfg"), "syscfg", stm32n657::syscfg::SYSCFG_BASE, stm32n657::syscfgx::syscfgx_t>{};
+
+inline constexpr auto syscfg_s = named_instance_t<config::enabled("syscfg_s"), "syscfg_s", stm32n657::syscfg_s::SYSCFG_S_BASE, stm32n657::syscfgx::syscfgx_t>{};
+
+inline constexpr auto tamp = named_instance_t<config::enabled("tamp"), "tamp", stm32n657::tamp::TAMP_BASE, stm32n657::tampx::tampx_t>{};
+
+inline constexpr auto tamp_s = named_instance_t<config::enabled("tamp_s"), "tamp_s", stm32n657::tamp_s::TAMP_S_BASE, stm32n657::tampx::tampx_t>{};
+
+inline constexpr auto tim1 = named_instance_t<config::enabled("tim1"), "tim1", stm32n657::tim1::TIM1_BASE, stm32n657::timxx::timxx_t>{};
+
+inline constexpr auto tim10 = instance_t<config::enabled("tim10"), "tim10", stm32n657::tim10::TIM10_BASE, stm32n657::tim10::tim10_t>{};
+
+inline constexpr auto tim10_s = instance_t<config::enabled("tim10_s"), "tim10_s", stm32n657::tim10_s::TIM10_S_BASE, stm32n657::tim10_s::tim10_s_t>{};
+
+inline constexpr auto tim11 = instance_t<config::enabled("tim11"), "tim11", stm32n657::tim11::TIM11_BASE, stm32n657::tim11::tim11_t>{};
+
+inline constexpr auto tim11_s = instance_t<config::enabled("tim11_s"), "tim11_s", stm32n657::tim11_s::TIM11_S_BASE, stm32n657::tim11_s::tim11_s_t>{};
+
+inline constexpr auto tim12 = instance_t<config::enabled("tim12"), "tim12", stm32n657::tim12::TIM12_BASE, stm32n657::tim12::tim12_t>{};
+
+inline constexpr auto tim12_s = instance_t<config::enabled("tim12_s"), "tim12_s", stm32n657::tim12_s::TIM12_S_BASE, stm32n657::tim12_s::tim12_s_t>{};
+
+inline constexpr auto tim13 = instance_t<config::enabled("tim13"), "tim13", stm32n657::tim13::TIM13_BASE, stm32n657::tim13::tim13_t>{};
+
+inline constexpr auto tim13_s = instance_t<config::enabled("tim13_s"), "tim13_s", stm32n657::tim13_s::TIM13_S_BASE, stm32n657::tim13_s::tim13_s_t>{};
+
+inline constexpr auto tim14 = instance_t<config::enabled("tim14"), "tim14", stm32n657::tim14::TIM14_BASE, stm32n657::tim14::tim14_t>{};
+
+inline constexpr auto tim14_s = instance_t<config::enabled("tim14_s"), "tim14_s", stm32n657::tim14_s::TIM14_S_BASE, stm32n657::tim14_s::tim14_s_t>{};
+
+inline constexpr auto tim15 = named_instance_t<config::enabled("tim15"), "tim15", stm32n657::tim15::TIM15_BASE, stm32n657::timx_v5::timx_v5_t>{};
+
+inline constexpr auto tim15_s = named_instance_t<config::enabled("tim15_s"), "tim15_s", stm32n657::tim15_s::TIM15_S_BASE, stm32n657::timx_v5::timx_v5_t>{};
+
+inline constexpr auto tim16 = named_instance_t<config::enabled("tim16"), "tim16", stm32n657::tim16::TIM16_BASE, stm32n657::timx_v6::timx_v6_t>{};
+
+inline constexpr auto tim16_s = named_instance_t<config::enabled("tim16_s"), "tim16_s", stm32n657::tim16_s::TIM16_S_BASE, stm32n657::timx_v6::timx_v6_t>{};
+
+inline constexpr auto tim17 = named_instance_t<config::enabled("tim17"), "tim17", stm32n657::tim17::TIM17_BASE, stm32n657::timx_v7::timx_v7_t>{};
+
+inline constexpr auto tim17_s = named_instance_t<config::enabled("tim17_s"), "tim17_s", stm32n657::tim17_s::TIM17_S_BASE, stm32n657::timx_v7::timx_v7_t>{};
+
+inline constexpr auto tim18 = named_instance_t<config::enabled("tim18"), "tim18", stm32n657::tim18::TIM18_BASE, stm32n657::timxx_v4::timxx_v4_t>{};
+
+inline constexpr auto tim18_s = named_instance_t<config::enabled("tim18_s"), "tim18_s", stm32n657::tim18_s::TIM18_S_BASE, stm32n657::timxx_v4::timxx_v4_t>{};
+
+inline constexpr auto tim1_s = named_instance_t<config::enabled("tim1_s"), "tim1_s", stm32n657::tim1_s::TIM1_S_BASE, stm32n657::timxx::timxx_t>{};
+
+inline constexpr auto tim2 = named_instance_t<config::enabled("tim2"), "tim2", stm32n657::tim2::TIM2_BASE, stm32n657::timx::timx_t>{};
+
+inline constexpr auto tim2_s = named_instance_t<config::enabled("tim2_s"), "tim2_s", stm32n657::tim2_s::TIM2_S_BASE, stm32n657::timx::timx_t>{};
+
+inline constexpr auto tim3 = named_instance_t<config::enabled("tim3"), "tim3", stm32n657::tim3::TIM3_BASE, stm32n657::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim3_s = named_instance_t<config::enabled("tim3_s"), "tim3_s", stm32n657::tim3_s::TIM3_S_BASE, stm32n657::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim4 = named_instance_t<config::enabled("tim4"), "tim4", stm32n657::tim4::TIM4_BASE, stm32n657::timx_v3::timx_v3_t>{};
+
+inline constexpr auto tim4_s = named_instance_t<config::enabled("tim4_s"), "tim4_s", stm32n657::tim4_s::TIM4_S_BASE, stm32n657::timx_v3::timx_v3_t>{};
+
+inline constexpr auto tim5 = named_instance_t<config::enabled("tim5"), "tim5", stm32n657::tim5::TIM5_BASE, stm32n657::timx_v4::timx_v4_t>{};
+
+inline constexpr auto tim5_s = named_instance_t<config::enabled("tim5_s"), "tim5_s", stm32n657::tim5_s::TIM5_S_BASE, stm32n657::timx_v4::timx_v4_t>{};
+
+inline constexpr auto tim6 = named_instance_t<config::enabled("tim6"), "tim6", stm32n657::tim6::TIM6_BASE, stm32n657::timxx_v2::timxx_v2_t>{};
+
+inline constexpr auto tim6_s = named_instance_t<config::enabled("tim6_s"), "tim6_s", stm32n657::tim6_s::TIM6_S_BASE, stm32n657::timxx_v2::timxx_v2_t>{};
+
+inline constexpr auto tim7 = instance_t<config::enabled("tim7"), "tim7", stm32n657::tim7::TIM7_BASE, stm32n657::tim7::tim7_t>{};
+
+inline constexpr auto tim7_s = named_instance_t<config::enabled("tim7_s"), "tim7_s", stm32n657::tim7_s::TIM7_S_BASE, stm32n657::timxx_v2::timxx_v2_t>{};
+
+inline constexpr auto tim8 = named_instance_t<config::enabled("tim8"), "tim8", stm32n657::tim8::TIM8_BASE, stm32n657::timxx_v3::timxx_v3_t>{};
+
+inline constexpr auto tim8_s = named_instance_t<config::enabled("tim8_s"), "tim8_s", stm32n657::tim8_s::TIM8_S_BASE, stm32n657::timxx_v3::timxx_v3_t>{};
+
+inline constexpr auto tim9 = instance_t<config::enabled("tim9"), "tim9", stm32n657::tim9::TIM9_BASE, stm32n657::tim9::tim9_t>{};
+
+inline constexpr auto tim9_s = instance_t<config::enabled("tim9_s"), "tim9_s", stm32n657::tim9_s::TIM9_S_BASE, stm32n657::tim9_s::tim9_s_t>{};
+
+inline constexpr auto uart4 = named_instance_t<config::enabled("uart4"), "uart4", stm32n657::uart4::UART4_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto uart4_s = named_instance_t<config::enabled("uart4_s"), "uart4_s", stm32n657::uart4_s::UART4_S_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto uart5 = named_instance_t<config::enabled("uart5"), "uart5", stm32n657::uart5::UART5_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto uart5_s = named_instance_t<config::enabled("uart5_s"), "uart5_s", stm32n657::uart5_s::UART5_S_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto uart7 = named_instance_t<config::enabled("uart7"), "uart7", stm32n657::uart7::UART7_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto uart7_s = named_instance_t<config::enabled("uart7_s"), "uart7_s", stm32n657::uart7_s::UART7_S_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto uart8 = named_instance_t<config::enabled("uart8"), "uart8", stm32n657::uart8::UART8_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto uart8_s = named_instance_t<config::enabled("uart8_s"), "uart8_s", stm32n657::uart8_s::UART8_S_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto uart9 = named_instance_t<config::enabled("uart9"), "uart9", stm32n657::uart9::UART9_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto uart9_s = named_instance_t<config::enabled("uart9_s"), "uart9_s", stm32n657::uart9_s::UART9_S_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto ucpd = named_instance_t<config::enabled("ucpd"), "ucpd", stm32n657::ucpd::UCPD_BASE, stm32n657::ucpdx::ucpdx_t>{};
+
+inline constexpr auto ucpd_s = named_instance_t<config::enabled("ucpd_s"), "ucpd_s", stm32n657::ucpd_s::UCPD_S_BASE, stm32n657::ucpdx::ucpdx_t>{};
+
+inline constexpr auto usart1 = named_instance_t<config::enabled("usart1"), "usart1", stm32n657::usart1::USART1_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto usart10 = named_instance_t<config::enabled("usart10"), "usart10", stm32n657::usart10::USART10_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto usart10_s = named_instance_t<config::enabled("usart10_s"), "usart10_s", stm32n657::usart10_s::USART10_S_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto usart1_s = named_instance_t<config::enabled("usart1_s"), "usart1_s", stm32n657::usart1_s::USART1_S_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto usart2 = named_instance_t<config::enabled("usart2"), "usart2", stm32n657::usart2::USART2_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto usart2_s = named_instance_t<config::enabled("usart2_s"), "usart2_s", stm32n657::usart2_s::USART2_S_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto usart3 = named_instance_t<config::enabled("usart3"), "usart3", stm32n657::usart3::USART3_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto usart3_s = named_instance_t<config::enabled("usart3_s"), "usart3_s", stm32n657::usart3_s::USART3_S_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto usart6 = named_instance_t<config::enabled("usart6"), "usart6", stm32n657::usart6::USART6_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto usart6_s = named_instance_t<config::enabled("usart6_s"), "usart6_s", stm32n657::usart6_s::USART6_S_BASE, stm32n657::usartx::usartx_t>{};
+
+inline constexpr auto venc = named_instance_t<config::enabled("venc"), "venc", stm32n657::venc::VENC_BASE, stm32n657::vencx::vencx_t>{};
+
+inline constexpr auto venc_s = named_instance_t<config::enabled("venc_s"), "venc_s", stm32n657::venc_s::VENC_S_BASE, stm32n657::vencx::vencx_t>{};
+
+inline constexpr auto vrefbuf = named_instance_t<config::enabled("vrefbuf"), "vrefbuf", stm32n657::vrefbuf::VREFBUF_BASE, stm32n657::vrefbufx::vrefbufx_t>{};
+
+inline constexpr auto vrefbuf_s = named_instance_t<config::enabled("vrefbuf_s"), "vrefbuf_s", stm32n657::vrefbuf_s::VREFBUF_S_BASE, stm32n657::vrefbufx::vrefbufx_t>{};
+
+inline constexpr auto wwdg = named_instance_t<config::enabled("wwdg"), "wwdg", stm32n657::wwdg::WWDG_BASE, stm32n657::wwdgx::wwdgx_t>{};
+
+inline constexpr auto wwdg_s = named_instance_t<config::enabled("wwdg_s"), "wwdg_s", stm32n657::wwdg_s::WWDG_S_BASE, stm32n657::wwdgx::wwdgx_t>{};
+
+inline constexpr auto xspi1 = named_instance_t<config::enabled("xspi1"), "xspi1", stm32n657::xspi1::XSPI1_BASE, stm32n657::xspix::xspix_t>{};
+
+inline constexpr auto xspi1_s = named_instance_t<config::enabled("xspi1_s"), "xspi1_s", stm32n657::xspi1_s::XSPI1_S_BASE, stm32n657::xspix::xspix_t>{};
+
+inline constexpr auto xspi2 = named_instance_t<config::enabled("xspi2"), "xspi2", stm32n657::xspi2::XSPI2_BASE, stm32n657::xspix::xspix_t>{};
+
+inline constexpr auto xspi2_s = named_instance_t<config::enabled("xspi2_s"), "xspi2_s", stm32n657::xspi2_s::XSPI2_S_BASE, stm32n657::xspix::xspix_t>{};
+
+inline constexpr auto xspi3 = named_instance_t<config::enabled("xspi3"), "xspi3", stm32n657::xspi3::XSPI3_BASE, stm32n657::xspix::xspix_t>{};
+
+inline constexpr auto xspi3_s = named_instance_t<config::enabled("xspi3_s"), "xspi3_s", stm32n657::xspi3_s::XSPI3_S_BASE, stm32n657::xspix::xspix_t>{};
+
+inline constexpr auto xspim = named_instance_t<config::enabled("xspim"), "xspim", stm32n657::xspim::XSPIM_BASE, stm32n657::xspimx::xspimx_t>{};
+
+inline constexpr auto xspim_s = named_instance_t<config::enabled("xspim_s"), "xspim_s", stm32n657::xspim_s::XSPIM_S_BASE, stm32n657::xspimx::xspimx_t>{};
+
+} // namespace erworks::stm32

@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32wb55_cm0p {
 namespace regs {
 
@@ -574,9 +573,3 @@ namespace hsem {
 
 } // namespace hsem
 } // namespace erworks::stm32::stm32wb55_cm0p
-
-namespace erworks::stm32 {
-
-inline constexpr auto hsem = stm32wb55_cm0p::hsem::hsem_t<stm32wb55_cm0p::hsem::HSEM_BASE>{};
-
-} // namespace erworks::stm32

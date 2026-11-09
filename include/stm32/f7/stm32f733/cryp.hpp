@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32f733 {
 namespace regs {
 
@@ -421,9 +420,3 @@ namespace cryp {
 
 } // namespace cryp
 } // namespace erworks::stm32::stm32f733
-
-namespace erworks::stm32 {
-
-inline constexpr auto cryp = stm32f733::cryp::cryp_t<stm32f733::cryp::CRYP_BASE>{};
-
-} // namespace erworks::stm32

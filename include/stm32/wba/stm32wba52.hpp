@@ -35,4 +35,188 @@
 #include "stm32wba52/usart.hpp"
 #include "stm32wba52/wwdg.hpp"
 
+#include "stm32wba52/addresses.hpp"
+#include "../common/instances.hpp"
 #include "../core/cm33.hpp"
+
+namespace erworks::stm32 {
+
+inline constexpr auto adc4 = named_instance_t<config::enabled("adc4"), "adc4", stm32wba52::adc4::ADC4_BASE, stm32wba52::adcx::adcx_t>{};
+
+inline constexpr auto aes = named_instance_t<config::enabled("aes"), "aes", stm32wba52::aes::AES_BASE, stm32wba52::aesx::aesx_t>{};
+
+inline constexpr auto crc = named_instance_t<config::enabled("crc"), "crc", stm32wba52::crc::CRC_BASE, stm32wba52::crcx::crcx_t>{};
+
+inline constexpr auto dbgmcu = instance_t<config::enabled("dbgmcu"), "dbgmcu", stm32wba52::dbgmcu::DBGMCU_BASE, stm32wba52::dbgmcu::dbgmcu_t>{};
+
+inline constexpr auto exti = named_instance_t<config::enabled("exti"), "exti", stm32wba52::exti::EXTI_BASE, stm32wba52::extix::extix_t>{};
+
+inline constexpr auto flash = named_instance_t<config::enabled("flash"), "flash", stm32wba52::flash::FLASH_BASE, stm32wba52::flashx::flashx_t>{};
+
+inline constexpr auto gpdma = named_instance_t<config::enabled("gpdma"), "gpdma", stm32wba52::gpdma::GPDMA_BASE, stm32wba52::gpdmax::gpdmax_t>{};
+
+inline constexpr auto gpioa = named_instance_t<config::enabled("gpioa"), "gpioa", stm32wba52::gpioa::GPIOA_BASE, stm32wba52::gpiox::gpiox_t>{};
+
+inline constexpr auto gpiob = named_instance_t<config::enabled("gpiob"), "gpiob", stm32wba52::gpiob::GPIOB_BASE, stm32wba52::gpiox_v2::gpiox_v2_t>{};
+
+inline constexpr auto gpioc = named_instance_t<config::enabled("gpioc"), "gpioc", stm32wba52::gpioc::GPIOC_BASE, stm32wba52::gpiox_v3::gpiox_v3_t>{};
+
+inline constexpr auto gpioh = named_instance_t<config::enabled("gpioh"), "gpioh", stm32wba52::gpioh::GPIOH_BASE, stm32wba52::gpiox_v4::gpiox_v4_t>{};
+
+inline constexpr auto gtzc1_mpcbb1 = named_instance_t<config::enabled("gtzc1_mpcbb1"), "gtzc1_mpcbb1", stm32wba52::gtzc1_mpcbb1::GTZC1_MPCBB1_BASE, stm32wba52::gtzcx_v3::gtzcx_v3_t>{};
+
+inline constexpr auto gtzc1_mpcbb2 = named_instance_t<config::enabled("gtzc1_mpcbb2"), "gtzc1_mpcbb2", stm32wba52::gtzc1_mpcbb2::GTZC1_MPCBB2_BASE, stm32wba52::gtzcx_v3::gtzcx_v3_t>{};
+
+inline constexpr auto gtzc1_mpcbb6 = named_instance_t<config::enabled("gtzc1_mpcbb6"), "gtzc1_mpcbb6", stm32wba52::gtzc1_mpcbb6::GTZC1_MPCBB6_BASE, stm32wba52::gtzcx_v4::gtzcx_v4_t>{};
+
+inline constexpr auto gtzc1_tzic = named_instance_t<config::enabled("gtzc1_tzic"), "gtzc1_tzic", stm32wba52::gtzc1_tzic::GTZC1_TZIC_BASE, stm32wba52::gtzcx_v2::gtzcx_v2_t>{};
+
+inline constexpr auto gtzc1_tzsc = named_instance_t<config::enabled("gtzc1_tzsc"), "gtzc1_tzsc", stm32wba52::gtzc1_tzsc::GTZC1_TZSC_BASE, stm32wba52::gtzcx::gtzcx_t>{};
+
+inline constexpr auto hash = named_instance_t<config::enabled("hash"), "hash", stm32wba52::hash::HASH_BASE, stm32wba52::hashx::hashx_t>{};
+
+inline constexpr auto hsem = named_instance_t<config::enabled("hsem"), "hsem", stm32wba52::hsem::HSEM_BASE, stm32wba52::hsemx::hsemx_t>{};
+
+inline constexpr auto i2c = named_instance_t<config::enabled("i2c"), "i2c", stm32wba52::i2c::I2C_BASE, stm32wba52::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c3 = named_instance_t<config::enabled("i2c3"), "i2c3", stm32wba52::i2c3::I2C3_BASE, stm32wba52::i2cx::i2cx_t>{};
+
+inline constexpr auto icache = named_instance_t<config::enabled("icache"), "icache", stm32wba52::icache::ICACHE_BASE, stm32wba52::icachex::icachex_t>{};
+
+inline constexpr auto iwdg = named_instance_t<config::enabled("iwdg"), "iwdg", stm32wba52::iwdg::IWDG_BASE, stm32wba52::iwdgx::iwdgx_t>{};
+
+inline constexpr auto lptim1 = named_instance_t<config::enabled("lptim1"), "lptim1", stm32wba52::lptim1::LPTIM1_BASE, stm32wba52::lptimx::lptimx_t>{};
+
+inline constexpr auto lptim2 = named_instance_t<config::enabled("lptim2"), "lptim2", stm32wba52::lptim2::LPTIM2_BASE, stm32wba52::lptimx::lptimx_t>{};
+
+inline constexpr auto lpuart1 = named_instance_t<config::enabled("lpuart1"), "lpuart1", stm32wba52::lpuart1::LPUART1_BASE, stm32wba52::lpuartx::lpuartx_t>{};
+
+inline constexpr auto pka = named_instance_t<config::enabled("pka"), "pka", stm32wba52::pka::PKA_BASE, stm32wba52::pkax::pkax_t>{};
+
+inline constexpr auto pwr = named_instance_t<config::enabled("pwr"), "pwr", stm32wba52::pwr::PWR_BASE, stm32wba52::pwrx::pwrx_t>{};
+
+inline constexpr auto ramcfg = named_instance_t<config::enabled("ramcfg"), "ramcfg", stm32wba52::ramcfg::RAMCFG_BASE, stm32wba52::ramcfgx::ramcfgx_t>{};
+
+inline constexpr auto rcc = named_instance_t<config::enabled("rcc"), "rcc", stm32wba52::rcc::RCC_BASE, stm32wba52::rccx::rccx_t>{};
+
+inline constexpr auto rng = named_instance_t<config::enabled("rng"), "rng", stm32wba52::rng::RNG_BASE, stm32wba52::rngx::rngx_t>{};
+
+inline constexpr auto rtc = named_instance_t<config::enabled("rtc"), "rtc", stm32wba52::rtc::RTC_BASE, stm32wba52::rtcx::rtcx_t>{};
+
+inline constexpr auto saes = named_instance_t<config::enabled("saes"), "saes", stm32wba52::saes::SAES_BASE, stm32wba52::saesx::saesx_t>{};
+
+inline constexpr auto sec_adc4 = named_instance_t<config::enabled("sec_adc4"), "sec_adc4", stm32wba52::sec_adc4::SEC_ADC4_BASE, stm32wba52::adcx::adcx_t>{};
+
+inline constexpr auto sec_aes = named_instance_t<config::enabled("sec_aes"), "sec_aes", stm32wba52::sec_aes::SEC_AES_BASE, stm32wba52::aesx::aesx_t>{};
+
+inline constexpr auto sec_crc = named_instance_t<config::enabled("sec_crc"), "sec_crc", stm32wba52::sec_crc::SEC_CRC_BASE, stm32wba52::crcx::crcx_t>{};
+
+inline constexpr auto sec_exti = named_instance_t<config::enabled("sec_exti"), "sec_exti", stm32wba52::sec_exti::SEC_EXTI_BASE, stm32wba52::extix::extix_t>{};
+
+inline constexpr auto sec_flash = named_instance_t<config::enabled("sec_flash"), "sec_flash", stm32wba52::sec_flash::SEC_FLASH_BASE, stm32wba52::flashx::flashx_t>{};
+
+inline constexpr auto sec_gpdma = named_instance_t<config::enabled("sec_gpdma"), "sec_gpdma", stm32wba52::sec_gpdma::SEC_GPDMA_BASE, stm32wba52::gpdmax::gpdmax_t>{};
+
+inline constexpr auto sec_gpioa = named_instance_t<config::enabled("sec_gpioa"), "sec_gpioa", stm32wba52::sec_gpioa::SEC_GPIOA_BASE, stm32wba52::gpiox::gpiox_t>{};
+
+inline constexpr auto sec_gpiob = named_instance_t<config::enabled("sec_gpiob"), "sec_gpiob", stm32wba52::sec_gpiob::SEC_GPIOB_BASE, stm32wba52::gpiox_v2::gpiox_v2_t>{};
+
+inline constexpr auto sec_gpioc = named_instance_t<config::enabled("sec_gpioc"), "sec_gpioc", stm32wba52::sec_gpioc::SEC_GPIOC_BASE, stm32wba52::gpiox_v3::gpiox_v3_t>{};
+
+inline constexpr auto sec_gpioh = named_instance_t<config::enabled("sec_gpioh"), "sec_gpioh", stm32wba52::sec_gpioh::SEC_GPIOH_BASE, stm32wba52::gpiox_v4::gpiox_v4_t>{};
+
+inline constexpr auto sec_gtzc1_mpcbb1 = named_instance_t<config::enabled("sec_gtzc1_mpcbb1"), "sec_gtzc1_mpcbb1", stm32wba52::sec_gtzc1_mpcbb1::SEC_GTZC1_MPCBB1_BASE, stm32wba52::gtzcx_v3::gtzcx_v3_t>{};
+
+inline constexpr auto sec_gtzc1_mpcbb2 = named_instance_t<config::enabled("sec_gtzc1_mpcbb2"), "sec_gtzc1_mpcbb2", stm32wba52::sec_gtzc1_mpcbb2::SEC_GTZC1_MPCBB2_BASE, stm32wba52::gtzcx_v3::gtzcx_v3_t>{};
+
+inline constexpr auto sec_gtzc1_mpcbb6 = named_instance_t<config::enabled("sec_gtzc1_mpcbb6"), "sec_gtzc1_mpcbb6", stm32wba52::sec_gtzc1_mpcbb6::SEC_GTZC1_MPCBB6_BASE, stm32wba52::gtzcx_v4::gtzcx_v4_t>{};
+
+inline constexpr auto sec_gtzc1_tzic = named_instance_t<config::enabled("sec_gtzc1_tzic"), "sec_gtzc1_tzic", stm32wba52::sec_gtzc1_tzic::SEC_GTZC1_TZIC_BASE, stm32wba52::gtzcx_v2::gtzcx_v2_t>{};
+
+inline constexpr auto sec_gtzc1_tzsc = named_instance_t<config::enabled("sec_gtzc1_tzsc"), "sec_gtzc1_tzsc", stm32wba52::sec_gtzc1_tzsc::SEC_GTZC1_TZSC_BASE, stm32wba52::gtzcx::gtzcx_t>{};
+
+inline constexpr auto sec_hash = named_instance_t<config::enabled("sec_hash"), "sec_hash", stm32wba52::sec_hash::SEC_HASH_BASE, stm32wba52::hashx::hashx_t>{};
+
+inline constexpr auto sec_hsem = named_instance_t<config::enabled("sec_hsem"), "sec_hsem", stm32wba52::sec_hsem::SEC_HSEM_BASE, stm32wba52::hsemx::hsemx_t>{};
+
+inline constexpr auto sec_i2c1 = named_instance_t<config::enabled("sec_i2c1"), "sec_i2c1", stm32wba52::sec_i2c1::SEC_I2C1_BASE, stm32wba52::i2cx::i2cx_t>{};
+
+inline constexpr auto sec_i2c3 = named_instance_t<config::enabled("sec_i2c3"), "sec_i2c3", stm32wba52::sec_i2c3::SEC_I2C3_BASE, stm32wba52::i2cx::i2cx_t>{};
+
+inline constexpr auto sec_icache = named_instance_t<config::enabled("sec_icache"), "sec_icache", stm32wba52::sec_icache::SEC_ICACHE_BASE, stm32wba52::icachex::icachex_t>{};
+
+inline constexpr auto sec_iwdg = named_instance_t<config::enabled("sec_iwdg"), "sec_iwdg", stm32wba52::sec_iwdg::SEC_IWDG_BASE, stm32wba52::iwdgx::iwdgx_t>{};
+
+inline constexpr auto sec_lptim1 = named_instance_t<config::enabled("sec_lptim1"), "sec_lptim1", stm32wba52::sec_lptim1::SEC_LPTIM1_BASE, stm32wba52::lptimx::lptimx_t>{};
+
+inline constexpr auto sec_lptim2 = named_instance_t<config::enabled("sec_lptim2"), "sec_lptim2", stm32wba52::sec_lptim2::SEC_LPTIM2_BASE, stm32wba52::lptimx::lptimx_t>{};
+
+inline constexpr auto sec_lpuart1 = named_instance_t<config::enabled("sec_lpuart1"), "sec_lpuart1", stm32wba52::sec_lpuart1::SEC_LPUART1_BASE, stm32wba52::lpuartx::lpuartx_t>{};
+
+inline constexpr auto sec_pka = named_instance_t<config::enabled("sec_pka"), "sec_pka", stm32wba52::sec_pka::SEC_PKA_BASE, stm32wba52::pkax::pkax_t>{};
+
+inline constexpr auto sec_pwr = named_instance_t<config::enabled("sec_pwr"), "sec_pwr", stm32wba52::sec_pwr::SEC_PWR_BASE, stm32wba52::pwrx::pwrx_t>{};
+
+inline constexpr auto sec_ramcfg = named_instance_t<config::enabled("sec_ramcfg"), "sec_ramcfg", stm32wba52::sec_ramcfg::SEC_RAMCFG_BASE, stm32wba52::ramcfgx::ramcfgx_t>{};
+
+inline constexpr auto sec_rcc = named_instance_t<config::enabled("sec_rcc"), "sec_rcc", stm32wba52::sec_rcc::SEC_RCC_BASE, stm32wba52::rccx::rccx_t>{};
+
+inline constexpr auto sec_rng = named_instance_t<config::enabled("sec_rng"), "sec_rng", stm32wba52::sec_rng::SEC_RNG_BASE, stm32wba52::rngx::rngx_t>{};
+
+inline constexpr auto sec_rtc = named_instance_t<config::enabled("sec_rtc"), "sec_rtc", stm32wba52::sec_rtc::SEC_RTC_BASE, stm32wba52::rtcx::rtcx_t>{};
+
+inline constexpr auto sec_saes = named_instance_t<config::enabled("sec_saes"), "sec_saes", stm32wba52::sec_saes::SEC_SAES_BASE, stm32wba52::saesx::saesx_t>{};
+
+inline constexpr auto sec_spi1 = named_instance_t<config::enabled("sec_spi1"), "sec_spi1", stm32wba52::sec_spi1::SEC_SPI1_BASE, stm32wba52::spix::spix_t>{};
+
+inline constexpr auto sec_spi3 = named_instance_t<config::enabled("sec_spi3"), "sec_spi3", stm32wba52::sec_spi3::SEC_SPI3_BASE, stm32wba52::spix::spix_t>{};
+
+inline constexpr auto sec_syscfg = named_instance_t<config::enabled("sec_syscfg"), "sec_syscfg", stm32wba52::sec_syscfg::SEC_SYSCFG_BASE, stm32wba52::syscfgx::syscfgx_t>{};
+
+inline constexpr auto sec_tamp = named_instance_t<config::enabled("sec_tamp"), "sec_tamp", stm32wba52::sec_tamp::SEC_TAMP_BASE, stm32wba52::tampx::tampx_t>{};
+
+inline constexpr auto sec_tim1 = named_instance_t<config::enabled("sec_tim1"), "sec_tim1", stm32wba52::sec_tim1::SEC_TIM1_BASE, stm32wba52::tim1x::tim1x_t>{};
+
+inline constexpr auto sec_tim16 = named_instance_t<config::enabled("sec_tim16"), "sec_tim16", stm32wba52::sec_tim16::SEC_TIM16_BASE, stm32wba52::tim16x::tim16x_t>{};
+
+inline constexpr auto sec_tim17 = named_instance_t<config::enabled("sec_tim17"), "sec_tim17", stm32wba52::sec_tim17::SEC_TIM17_BASE, stm32wba52::tim16x::tim16x_t>{};
+
+inline constexpr auto sec_tim2 = named_instance_t<config::enabled("sec_tim2"), "sec_tim2", stm32wba52::sec_tim2::SEC_TIM2_BASE, stm32wba52::tim2x::tim2x_t>{};
+
+inline constexpr auto sec_tim3 = named_instance_t<config::enabled("sec_tim3"), "sec_tim3", stm32wba52::sec_tim3::SEC_TIM3_BASE, stm32wba52::tim2x::tim2x_t>{};
+
+inline constexpr auto sec_tsc = named_instance_t<config::enabled("sec_tsc"), "sec_tsc", stm32wba52::sec_tsc::SEC_TSC_BASE, stm32wba52::tscx::tscx_t>{};
+
+inline constexpr auto sec_usart1 = named_instance_t<config::enabled("sec_usart1"), "sec_usart1", stm32wba52::sec_usart1::SEC_USART1_BASE, stm32wba52::usartx::usartx_t>{};
+
+inline constexpr auto sec_usart2 = named_instance_t<config::enabled("sec_usart2"), "sec_usart2", stm32wba52::sec_usart2::SEC_USART2_BASE, stm32wba52::usartx::usartx_t>{};
+
+inline constexpr auto sec_wwdg = named_instance_t<config::enabled("sec_wwdg"), "sec_wwdg", stm32wba52::sec_wwdg::SEC_WWDG_BASE, stm32wba52::wwdgx::wwdgx_t>{};
+
+inline constexpr auto spi1 = named_instance_t<config::enabled("spi1"), "spi1", stm32wba52::spi1::SPI1_BASE, stm32wba52::spix::spix_t>{};
+
+inline constexpr auto spi3 = named_instance_t<config::enabled("spi3"), "spi3", stm32wba52::spi3::SPI3_BASE, stm32wba52::spix::spix_t>{};
+
+inline constexpr auto syscfg = named_instance_t<config::enabled("syscfg"), "syscfg", stm32wba52::syscfg::SYSCFG_BASE, stm32wba52::syscfgx::syscfgx_t>{};
+
+inline constexpr auto tamp = named_instance_t<config::enabled("tamp"), "tamp", stm32wba52::tamp::TAMP_BASE, stm32wba52::tampx::tampx_t>{};
+
+inline constexpr auto tim1 = named_instance_t<config::enabled("tim1"), "tim1", stm32wba52::tim1::TIM1_BASE, stm32wba52::tim1x::tim1x_t>{};
+
+inline constexpr auto tim16 = named_instance_t<config::enabled("tim16"), "tim16", stm32wba52::tim16::TIM16_BASE, stm32wba52::tim16x::tim16x_t>{};
+
+inline constexpr auto tim17 = named_instance_t<config::enabled("tim17"), "tim17", stm32wba52::tim17::TIM17_BASE, stm32wba52::tim16x::tim16x_t>{};
+
+inline constexpr auto tim2 = named_instance_t<config::enabled("tim2"), "tim2", stm32wba52::tim2::TIM2_BASE, stm32wba52::tim2x::tim2x_t>{};
+
+inline constexpr auto tim3 = named_instance_t<config::enabled("tim3"), "tim3", stm32wba52::tim3::TIM3_BASE, stm32wba52::tim2x::tim2x_t>{};
+
+inline constexpr auto tsc = named_instance_t<config::enabled("tsc"), "tsc", stm32wba52::tsc::TSC_BASE, stm32wba52::tscx::tscx_t>{};
+
+inline constexpr auto usart1 = named_instance_t<config::enabled("usart1"), "usart1", stm32wba52::usart1::USART1_BASE, stm32wba52::usartx::usartx_t>{};
+
+inline constexpr auto usart2 = named_instance_t<config::enabled("usart2"), "usart2", stm32wba52::usart2::USART2_BASE, stm32wba52::usartx::usartx_t>{};
+
+inline constexpr auto wwdg = named_instance_t<config::enabled("wwdg"), "wwdg", stm32wba52::wwdg::WWDG_BASE, stm32wba52::wwdgx::wwdgx_t>{};
+
+} // namespace erworks::stm32

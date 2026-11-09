@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u375 {
 namespace regs {
 
@@ -429,11 +428,3 @@ namespace gpiodx {
 
 } // namespace gpiodx
 } // namespace erworks::stm32::stm32u375
-
-namespace erworks::stm32 {
-
-inline constexpr auto gpiod = stm32u375::gpiodx::gpiodx_t<"gpiod",stm32u375::gpiod::GPIOD_BASE>{};
-
-inline constexpr auto sec_gpiod = stm32u375::gpiodx::gpiodx_t<"sec_gpiod",stm32u375::sec_gpiod::SEC_GPIOD_BASE>{};
-
-} // namespace erworks::stm32

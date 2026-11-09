@@ -29,4 +29,64 @@
 #include "stm32wb05/usart.hpp"
 #include "stm32wb05/wakeup_reg_block.hpp"
 
+#include "stm32wb05/addresses.hpp"
+#include "../common/instances.hpp"
 #include "../core/cm0p.hpp"
+
+namespace erworks::stm32 {
+
+inline constexpr auto adc = instance_t<config::enabled("adc"), "adc", stm32wb05::adc::ADC_BASE, stm32wb05::adc::adc_t>{};
+
+inline constexpr auto blue_reg = instance_t<config::enabled("blue_reg"), "blue_reg", stm32wb05::blue_reg::BLUE_REG_BASE, stm32wb05::blue_reg::blue_reg_t>{};
+
+inline constexpr auto crc = instance_t<config::enabled("crc"), "crc", stm32wb05::crc::CRC_BASE, stm32wb05::crc::crc_t>{};
+
+inline constexpr auto dma = instance_t<config::enabled("dma"), "dma", stm32wb05::dma::DMA_BASE, stm32wb05::dma::dma_t>{};
+
+inline constexpr auto dmamux = instance_t<config::enabled("dmamux"), "dmamux", stm32wb05::dmamux::DMAMUX_BASE, stm32wb05::dmamux::dmamux_t>{};
+
+inline constexpr auto flash_ctrl = instance_t<config::enabled("flash_ctrl"), "flash_ctrl", stm32wb05::flash_ctrl::FLASH_CTRL_BASE, stm32wb05::flash_ctrl::flash_ctrl_t>{};
+
+inline constexpr auto globalstatmach_reg = instance_t<config::enabled("globalstatmach_reg"), "globalstatmach_reg", stm32wb05::globalstatmach_reg::GLOBALSTATMACH_REG_BASE, stm32wb05::globalstatmach_reg::globalstatmach_reg_t>{};
+
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32wb05::gpioa::GPIOA_BASE, stm32wb05::gpioa::gpioa_t>{};
+
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32wb05::gpiob::GPIOB_BASE, stm32wb05::gpiob::gpiob_t>{};
+
+inline constexpr auto i2c1 = instance_t<config::enabled("i2c1"), "i2c1", stm32wb05::i2c1::I2C1_BASE, stm32wb05::i2c1::i2c1_t>{};
+
+inline constexpr auto iwdg = instance_t<config::enabled("iwdg"), "iwdg", stm32wb05::iwdg::IWDG_BASE, stm32wb05::iwdg::iwdg_t>{};
+
+inline constexpr auto lpuart = instance_t<config::enabled("lpuart"), "lpuart", stm32wb05::lpuart::LPUART_BASE, stm32wb05::lpuart::lpuart_t>{};
+
+inline constexpr auto pka = instance_t<config::enabled("pka"), "pka", stm32wb05::pka::PKA_BASE, stm32wb05::pka::pka_t>{};
+
+inline constexpr auto pwrc = instance_t<config::enabled("pwrc"), "pwrc", stm32wb05::pwrc::PWRC_BASE, stm32wb05::pwrc::pwrc_t>{};
+
+inline constexpr auto radio_control_reg = instance_t<config::enabled("radio_control_reg"), "radio_control_reg", stm32wb05::radio_control_reg::RADIO_CONTROL_REG_BASE, stm32wb05::radio_control_reg::radio_control_reg_t>{};
+
+inline constexpr auto radio_reg_reg = instance_t<config::enabled("radio_reg_reg"), "radio_reg_reg", stm32wb05::radio_reg_reg::RADIO_REG_REG_BASE, stm32wb05::radio_reg_reg::radio_reg_reg_t>{};
+
+inline constexpr auto rcc = instance_t<config::enabled("rcc"), "rcc", stm32wb05::rcc::RCC_BASE, stm32wb05::rcc::rcc_t>{};
+
+inline constexpr auto rng = instance_t<config::enabled("rng"), "rng", stm32wb05::rng::RNG_BASE, stm32wb05::rng::rng_t>{};
+
+inline constexpr auto rrm_reg = instance_t<config::enabled("rrm_reg"), "rrm_reg", stm32wb05::rrm_reg::RRM_REG_BASE, stm32wb05::rrm_reg::rrm_reg_t>{};
+
+inline constexpr auto rtc = instance_t<config::enabled("rtc"), "rtc", stm32wb05::rtc::RTC_BASE, stm32wb05::rtc::rtc_t>{};
+
+inline constexpr auto spi3 = instance_t<config::enabled("spi3"), "spi3", stm32wb05::spi3::SPI3_BASE, stm32wb05::spi3::spi3_t>{};
+
+inline constexpr auto system_ctrl = instance_t<config::enabled("system_ctrl"), "system_ctrl", stm32wb05::system_ctrl::SYSTEM_CTRL_BASE, stm32wb05::system_ctrl::system_ctrl_t>{};
+
+inline constexpr auto tim16 = instance_t<config::enabled("tim16"), "tim16", stm32wb05::tim16::TIM16_BASE, stm32wb05::tim16::tim16_t>{};
+
+inline constexpr auto tim17 = instance_t<config::enabled("tim17"), "tim17", stm32wb05::tim17::TIM17_BASE, stm32wb05::tim17::tim17_t>{};
+
+inline constexpr auto tim2 = instance_t<config::enabled("tim2"), "tim2", stm32wb05::tim2::TIM2_BASE, stm32wb05::tim2::tim2_t>{};
+
+inline constexpr auto usart = instance_t<config::enabled("usart"), "usart", stm32wb05::usart::USART_BASE, stm32wb05::usart::usart_t>{};
+
+inline constexpr auto wakeup_reg = instance_t<config::enabled("wakeup_reg"), "wakeup_reg", stm32wb05::wakeup_reg::WAKEUP_REG_BASE, stm32wb05::wakeup_reg::wakeup_reg_t>{};
+
+} // namespace erworks::stm32

@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h7r {
 namespace regs {
 
@@ -617,9 +616,3 @@ namespace tamp {
 
 } // namespace tamp
 } // namespace erworks::stm32::stm32h7r
-
-namespace erworks::stm32 {
-
-inline constexpr auto tamp = stm32h7r::tamp::tamp_t<stm32h7r::tamp::TAMP_BASE>{};
-
-} // namespace erworks::stm32

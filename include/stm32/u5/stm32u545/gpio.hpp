@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u545 {
 namespace regs {
 
@@ -651,35 +650,3 @@ namespace gpiox_v4 {
 
 } // namespace gpiox_v4
 } // namespace erworks::stm32::stm32u545
-
-namespace erworks::stm32 {
-
-inline constexpr auto gpioa = stm32u545::gpiox::gpiox_t<"gpioa",stm32u545::gpioa::GPIOA_BASE>{};
-
-inline constexpr auto gpiob = stm32u545::gpiox_v2::gpiox_v2_t<"gpiob",stm32u545::gpiob::GPIOB_BASE>{};
-
-inline constexpr auto gpioc = stm32u545::gpiox_v3::gpiox_v3_t<"gpioc",stm32u545::gpioc::GPIOC_BASE>{};
-
-inline constexpr auto gpiod = stm32u545::gpiox_v3::gpiox_v3_t<"gpiod",stm32u545::gpiod::GPIOD_BASE>{};
-
-inline constexpr auto gpioe = stm32u545::gpiox_v3::gpiox_v3_t<"gpioe",stm32u545::gpioe::GPIOE_BASE>{};
-
-inline constexpr auto gpiog = stm32u545::gpiox_v3::gpiox_v3_t<"gpiog",stm32u545::gpiog::GPIOG_BASE>{};
-
-inline constexpr auto gpioh = stm32u545::gpiox_v4::gpiox_v4_t<"gpioh",stm32u545::gpioh::GPIOH_BASE>{};
-
-inline constexpr auto sec_gpioa = stm32u545::gpiox::gpiox_t<"sec_gpioa",stm32u545::sec_gpioa::SEC_GPIOA_BASE>{};
-
-inline constexpr auto sec_gpiob = stm32u545::gpiox_v2::gpiox_v2_t<"sec_gpiob",stm32u545::sec_gpiob::SEC_GPIOB_BASE>{};
-
-inline constexpr auto sec_gpioc = stm32u545::gpiox_v3::gpiox_v3_t<"sec_gpioc",stm32u545::sec_gpioc::SEC_GPIOC_BASE>{};
-
-inline constexpr auto sec_gpiod = stm32u545::gpiox_v3::gpiox_v3_t<"sec_gpiod",stm32u545::sec_gpiod::SEC_GPIOD_BASE>{};
-
-inline constexpr auto sec_gpioe = stm32u545::gpiox_v3::gpiox_v3_t<"sec_gpioe",stm32u545::sec_gpioe::SEC_GPIOE_BASE>{};
-
-inline constexpr auto sec_gpiog = stm32u545::gpiox_v3::gpiox_v3_t<"sec_gpiog",stm32u545::sec_gpiog::SEC_GPIOG_BASE>{};
-
-inline constexpr auto sec_gpioh = stm32u545::gpiox_v4::gpiox_v4_t<"sec_gpioh",stm32u545::sec_gpioh::SEC_GPIOH_BASE>{};
-
-} // namespace erworks::stm32

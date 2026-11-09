@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32wl33 {
 namespace regs {
 
@@ -171,9 +170,3 @@ namespace spi {
 
 } // namespace spi
 } // namespace erworks::stm32::stm32wl33
-
-namespace erworks::stm32 {
-
-inline constexpr auto spi = stm32wl33::spi::spi_t<stm32wl33::spi::SPI_BASE>{};
-
-} // namespace erworks::stm32

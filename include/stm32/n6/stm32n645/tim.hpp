@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32n645 {
 namespace regs {
 
@@ -2359,47 +2358,3 @@ namespace tim14 {
 
 } // namespace tim14
 } // namespace erworks::stm32::stm32n645
-
-namespace erworks::stm32 {
-
-inline constexpr auto tim10 = stm32n645::tim10::tim10_t<stm32n645::tim10::TIM10_BASE>{};
-
-inline constexpr auto tim11 = stm32n645::tim11::tim11_t<stm32n645::tim11::TIM11_BASE>{};
-
-inline constexpr auto tim12 = stm32n645::tim12::tim12_t<stm32n645::tim12::TIM12_BASE>{};
-
-inline constexpr auto tim13 = stm32n645::tim13::tim13_t<stm32n645::tim13::TIM13_BASE>{};
-
-inline constexpr auto tim14 = stm32n645::tim14::tim14_t<stm32n645::tim14::TIM14_BASE>{};
-
-inline constexpr auto tim15 = stm32n645::timx_v5::timx_v5_t<"tim15",stm32n645::tim15::TIM15_BASE>{};
-
-inline constexpr auto tim15_s = stm32n645::timx_v5::timx_v5_t<"tim15_s",stm32n645::tim15_s::TIM15_S_BASE>{};
-
-inline constexpr auto tim16 = stm32n645::timx_v6::timx_v6_t<"tim16",stm32n645::tim16::TIM16_BASE>{};
-
-inline constexpr auto tim16_s = stm32n645::timx_v6::timx_v6_t<"tim16_s",stm32n645::tim16_s::TIM16_S_BASE>{};
-
-inline constexpr auto tim17 = stm32n645::timx_v7::timx_v7_t<"tim17",stm32n645::tim17::TIM17_BASE>{};
-
-inline constexpr auto tim17_s = stm32n645::timx_v7::timx_v7_t<"tim17_s",stm32n645::tim17_s::TIM17_S_BASE>{};
-
-inline constexpr auto tim2 = stm32n645::timx::timx_t<"tim2",stm32n645::tim2::TIM2_BASE>{};
-
-inline constexpr auto tim2_s = stm32n645::timx::timx_t<"tim2_s",stm32n645::tim2_s::TIM2_S_BASE>{};
-
-inline constexpr auto tim3 = stm32n645::timx_v2::timx_v2_t<"tim3",stm32n645::tim3::TIM3_BASE>{};
-
-inline constexpr auto tim3_s = stm32n645::timx_v2::timx_v2_t<"tim3_s",stm32n645::tim3_s::TIM3_S_BASE>{};
-
-inline constexpr auto tim4 = stm32n645::timx_v3::timx_v3_t<"tim4",stm32n645::tim4::TIM4_BASE>{};
-
-inline constexpr auto tim4_s = stm32n645::timx_v3::timx_v3_t<"tim4_s",stm32n645::tim4_s::TIM4_S_BASE>{};
-
-inline constexpr auto tim5 = stm32n645::timx_v4::timx_v4_t<"tim5",stm32n645::tim5::TIM5_BASE>{};
-
-inline constexpr auto tim5_s = stm32n645::timx_v4::timx_v4_t<"tim5_s",stm32n645::tim5_s::TIM5_S_BASE>{};
-
-inline constexpr auto tim9 = stm32n645::tim9::tim9_t<stm32n645::tim9::TIM9_BASE>{};
-
-} // namespace erworks::stm32

@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u545 {
 namespace regs {
 
@@ -247,11 +246,3 @@ namespace tscx {
 
 } // namespace tscx
 } // namespace erworks::stm32::stm32u545
-
-namespace erworks::stm32 {
-
-inline constexpr auto sec_tsc = stm32u545::tscx::tscx_t<"sec_tsc",stm32u545::sec_tsc::SEC_TSC_BASE>{};
-
-inline constexpr auto tsc = stm32u545::tscx::tscx_t<"tsc",stm32u545::tsc::TSC_BASE>{};
-
-} // namespace erworks::stm32

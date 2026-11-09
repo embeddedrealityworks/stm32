@@ -59,4 +59,452 @@
 #include "stm32u5fx/vref.hpp"
 #include "stm32u5fx/wwdg.hpp"
 
+#include "stm32u5fx/addresses.hpp"
+#include "../common/instances.hpp"
 #include "../core/cm33.hpp"
+
+namespace erworks::stm32 {
+
+inline constexpr auto adc1 = named_instance_t<config::enabled("adc1"), "adc1", stm32u5fx::adc1::ADC1_BASE, stm32u5fx::adcx::adcx_t>{};
+
+inline constexpr auto adc12_common = named_instance_t<config::enabled("adc12_common"), "adc12_common", stm32u5fx::adc12_common::ADC12_COMMON_BASE, stm32u5fx::adcx_v2::adcx_v2_t>{};
+
+inline constexpr auto adc2 = named_instance_t<config::enabled("adc2"), "adc2", stm32u5fx::adc2::ADC2_BASE, stm32u5fx::adcx::adcx_t>{};
+
+inline constexpr auto adc4 = named_instance_t<config::enabled("adc4"), "adc4", stm32u5fx::adc4::ADC4_BASE, stm32u5fx::adcx_v3::adcx_v3_t>{};
+
+inline constexpr auto adf1 = named_instance_t<config::enabled("adf1"), "adf1", stm32u5fx::adf1::ADF1_BASE, stm32u5fx::adfx::adfx_t>{};
+
+inline constexpr auto comp = named_instance_t<config::enabled("comp"), "comp", stm32u5fx::comp::COMP_BASE, stm32u5fx::compx::compx_t>{};
+
+inline constexpr auto cordic = named_instance_t<config::enabled("cordic"), "cordic", stm32u5fx::cordic::CORDIC_BASE, stm32u5fx::cordicx::cordicx_t>{};
+
+inline constexpr auto crc = named_instance_t<config::enabled("crc"), "crc", stm32u5fx::crc::CRC_BASE, stm32u5fx::crcx::crcx_t>{};
+
+inline constexpr auto crs = named_instance_t<config::enabled("crs"), "crs", stm32u5fx::crs::CRS_BASE, stm32u5fx::crsx::crsx_t>{};
+
+inline constexpr auto dac1 = named_instance_t<config::enabled("dac1"), "dac1", stm32u5fx::dac1::DAC1_BASE, stm32u5fx::dacx::dacx_t>{};
+
+inline constexpr auto dbgmcu = instance_t<config::enabled("dbgmcu"), "dbgmcu", stm32u5fx::dbgmcu::DBGMCU_BASE, stm32u5fx::dbgmcu::dbgmcu_t>{};
+
+inline constexpr auto dcache1 = named_instance_t<config::enabled("dcache1"), "dcache1", stm32u5fx::dcache1::DCACHE1_BASE, stm32u5fx::dcachex::dcachex_t>{};
+
+inline constexpr auto dcache2 = named_instance_t<config::enabled("dcache2"), "dcache2", stm32u5fx::dcache2::DCACHE2_BASE, stm32u5fx::dcachex::dcachex_t>{};
+
+inline constexpr auto dcmi = named_instance_t<config::enabled("dcmi"), "dcmi", stm32u5fx::dcmi::DCMI_BASE, stm32u5fx::dcmix::dcmix_t>{};
+
+inline constexpr auto dlybos1 = named_instance_t<config::enabled("dlybos1"), "dlybos1", stm32u5fx::dlybos1::DLYBOS1_BASE, stm32u5fx::dlybx::dlybx_t>{};
+
+inline constexpr auto dlybos2 = named_instance_t<config::enabled("dlybos2"), "dlybos2", stm32u5fx::dlybos2::DLYBOS2_BASE, stm32u5fx::dlybx::dlybx_t>{};
+
+inline constexpr auto dlybsd1 = named_instance_t<config::enabled("dlybsd1"), "dlybsd1", stm32u5fx::dlybsd1::DLYBSD1_BASE, stm32u5fx::dlybx::dlybx_t>{};
+
+inline constexpr auto dlybsd2 = named_instance_t<config::enabled("dlybsd2"), "dlybsd2", stm32u5fx::dlybsd2::DLYBSD2_BASE, stm32u5fx::dlybx::dlybx_t>{};
+
+inline constexpr auto dma2d = named_instance_t<config::enabled("dma2d"), "dma2d", stm32u5fx::dma2d::DMA2D_BASE, stm32u5fx::dma2dx::dma2dx_t>{};
+
+inline constexpr auto dsi = named_instance_t<config::enabled("dsi"), "dsi", stm32u5fx::dsi::DSI_BASE, stm32u5fx::dsix::dsix_t>{};
+
+inline constexpr auto exti = named_instance_t<config::enabled("exti"), "exti", stm32u5fx::exti::EXTI_BASE, stm32u5fx::extix::extix_t>{};
+
+inline constexpr auto fdcan1 = named_instance_t<config::enabled("fdcan1"), "fdcan1", stm32u5fx::fdcan1::FDCAN1_BASE, stm32u5fx::fdcanx::fdcanx_t>{};
+
+inline constexpr auto fdcan1_ram = named_instance_t<config::enabled("fdcan1_ram"), "fdcan1_ram", stm32u5fx::fdcan1_ram::FDCAN1_RAM_BASE, stm32u5fx::fdcanx::fdcanx_t>{};
+
+inline constexpr auto flash = named_instance_t<config::enabled("flash"), "flash", stm32u5fx::flash::FLASH_BASE, stm32u5fx::flashx::flashx_t>{};
+
+inline constexpr auto fmac = named_instance_t<config::enabled("fmac"), "fmac", stm32u5fx::fmac::FMAC_BASE, stm32u5fx::fmacx::fmacx_t>{};
+
+inline constexpr auto fmc = named_instance_t<config::enabled("fmc"), "fmc", stm32u5fx::fmc::FMC_BASE, stm32u5fx::fmcx::fmcx_t>{};
+
+inline constexpr auto gfxmmu = named_instance_t<config::enabled("gfxmmu"), "gfxmmu", stm32u5fx::gfxmmu::GFXMMU_BASE, stm32u5fx::gfxmmux::gfxmmux_t>{};
+
+inline constexpr auto gfxmmu_lut = named_instance_t<config::enabled("gfxmmu_lut"), "gfxmmu_lut", stm32u5fx::gfxmmu_lut::GFXMMU_LUT_BASE, stm32u5fx::gfxmmu_lutx::gfxmmu_lutx_t>{};
+
+inline constexpr auto gfxtim = named_instance_t<config::enabled("gfxtim"), "gfxtim", stm32u5fx::gfxtim::GFXTIM_BASE, stm32u5fx::gfxtimx::gfxtimx_t>{};
+
+inline constexpr auto gpdma1 = named_instance_t<config::enabled("gpdma1"), "gpdma1", stm32u5fx::gpdma1::GPDMA1_BASE, stm32u5fx::gpdmax::gpdmax_t>{};
+
+inline constexpr auto gpioa = named_instance_t<config::enabled("gpioa"), "gpioa", stm32u5fx::gpioa::GPIOA_BASE, stm32u5fx::gpiox::gpiox_t>{};
+
+inline constexpr auto gpiob = named_instance_t<config::enabled("gpiob"), "gpiob", stm32u5fx::gpiob::GPIOB_BASE, stm32u5fx::gpiox_v2::gpiox_v2_t>{};
+
+inline constexpr auto gpioc = named_instance_t<config::enabled("gpioc"), "gpioc", stm32u5fx::gpioc::GPIOC_BASE, stm32u5fx::gpiox_v3::gpiox_v3_t>{};
+
+inline constexpr auto gpiod = named_instance_t<config::enabled("gpiod"), "gpiod", stm32u5fx::gpiod::GPIOD_BASE, stm32u5fx::gpiox_v3::gpiox_v3_t>{};
+
+inline constexpr auto gpioe = named_instance_t<config::enabled("gpioe"), "gpioe", stm32u5fx::gpioe::GPIOE_BASE, stm32u5fx::gpiox_v3::gpiox_v3_t>{};
+
+inline constexpr auto gpiof = named_instance_t<config::enabled("gpiof"), "gpiof", stm32u5fx::gpiof::GPIOF_BASE, stm32u5fx::gpiox_v3::gpiox_v3_t>{};
+
+inline constexpr auto gpiog = named_instance_t<config::enabled("gpiog"), "gpiog", stm32u5fx::gpiog::GPIOG_BASE, stm32u5fx::gpiox_v3::gpiox_v3_t>{};
+
+inline constexpr auto gpioh = named_instance_t<config::enabled("gpioh"), "gpioh", stm32u5fx::gpioh::GPIOH_BASE, stm32u5fx::gpiox_v4::gpiox_v4_t>{};
+
+inline constexpr auto gpioi = named_instance_t<config::enabled("gpioi"), "gpioi", stm32u5fx::gpioi::GPIOI_BASE, stm32u5fx::gpiox_v5::gpiox_v5_t>{};
+
+inline constexpr auto gpioj = named_instance_t<config::enabled("gpioj"), "gpioj", stm32u5fx::gpioj::GPIOJ_BASE, stm32u5fx::gpiox_v6::gpiox_v6_t>{};
+
+inline constexpr auto gtzc1_mpcbb1 = named_instance_t<config::enabled("gtzc1_mpcbb1"), "gtzc1_mpcbb1", stm32u5fx::gtzc1_mpcbb1::GTZC1_MPCBB1_BASE, stm32u5fx::gtzcx::gtzcx_t>{};
+
+inline constexpr auto gtzc1_mpcbb2 = named_instance_t<config::enabled("gtzc1_mpcbb2"), "gtzc1_mpcbb2", stm32u5fx::gtzc1_mpcbb2::GTZC1_MPCBB2_BASE, stm32u5fx::gtzcx_v2::gtzcx_v2_t>{};
+
+inline constexpr auto gtzc1_mpcbb3 = named_instance_t<config::enabled("gtzc1_mpcbb3"), "gtzc1_mpcbb3", stm32u5fx::gtzc1_mpcbb3::GTZC1_MPCBB3_BASE, stm32u5fx::gtzcx_v3::gtzcx_v3_t>{};
+
+inline constexpr auto gtzc1_mpcbb5 = named_instance_t<config::enabled("gtzc1_mpcbb5"), "gtzc1_mpcbb5", stm32u5fx::gtzc1_mpcbb5::GTZC1_MPCBB5_BASE, stm32u5fx::gtzcx_v4::gtzcx_v4_t>{};
+
+inline constexpr auto gtzc1_mpcbb6 = named_instance_t<config::enabled("gtzc1_mpcbb6"), "gtzc1_mpcbb6", stm32u5fx::gtzc1_mpcbb6::GTZC1_MPCBB6_BASE, stm32u5fx::gtzcx_v5::gtzcx_v5_t>{};
+
+inline constexpr auto gtzc1_tzic = named_instance_t<config::enabled("gtzc1_tzic"), "gtzc1_tzic", stm32u5fx::gtzc1_tzic::GTZC1_TZIC_BASE, stm32u5fx::gtzcx_v6::gtzcx_v6_t>{};
+
+inline constexpr auto gtzc1_tzsc = named_instance_t<config::enabled("gtzc1_tzsc"), "gtzc1_tzsc", stm32u5fx::gtzc1_tzsc::GTZC1_TZSC_BASE, stm32u5fx::gtzcx_v7::gtzcx_v7_t>{};
+
+inline constexpr auto gtzc2_mpcbb4 = named_instance_t<config::enabled("gtzc2_mpcbb4"), "gtzc2_mpcbb4", stm32u5fx::gtzc2_mpcbb4::GTZC2_MPCBB4_BASE, stm32u5fx::gtzcx_v8::gtzcx_v8_t>{};
+
+inline constexpr auto gtzc2_tzic = named_instance_t<config::enabled("gtzc2_tzic"), "gtzc2_tzic", stm32u5fx::gtzc2_tzic::GTZC2_TZIC_BASE, stm32u5fx::gtzcx_v9::gtzcx_v9_t>{};
+
+inline constexpr auto gtzc2_tzsc = named_instance_t<config::enabled("gtzc2_tzsc"), "gtzc2_tzsc", stm32u5fx::gtzc2_tzsc::GTZC2_TZSC_BASE, stm32u5fx::gtzcx_v10::gtzcx_v10_t>{};
+
+inline constexpr auto hash = named_instance_t<config::enabled("hash"), "hash", stm32u5fx::hash::HASH_BASE, stm32u5fx::hashx::hashx_t>{};
+
+inline constexpr auto hspi1 = named_instance_t<config::enabled("hspi1"), "hspi1", stm32u5fx::hspi1::HSPI1_BASE, stm32u5fx::hspix::hspix_t>{};
+
+inline constexpr auto i2c1 = named_instance_t<config::enabled("i2c1"), "i2c1", stm32u5fx::i2c1::I2C1_BASE, stm32u5fx::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c2 = named_instance_t<config::enabled("i2c2"), "i2c2", stm32u5fx::i2c2::I2C2_BASE, stm32u5fx::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c3 = named_instance_t<config::enabled("i2c3"), "i2c3", stm32u5fx::i2c3::I2C3_BASE, stm32u5fx::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c4 = named_instance_t<config::enabled("i2c4"), "i2c4", stm32u5fx::i2c4::I2C4_BASE, stm32u5fx::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c5 = named_instance_t<config::enabled("i2c5"), "i2c5", stm32u5fx::i2c5::I2C5_BASE, stm32u5fx::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c6 = named_instance_t<config::enabled("i2c6"), "i2c6", stm32u5fx::i2c6::I2C6_BASE, stm32u5fx::i2cx::i2cx_t>{};
+
+inline constexpr auto icache = named_instance_t<config::enabled("icache"), "icache", stm32u5fx::icache::ICACHE_BASE, stm32u5fx::icachex::icachex_t>{};
+
+inline constexpr auto iwdg = named_instance_t<config::enabled("iwdg"), "iwdg", stm32u5fx::iwdg::IWDG_BASE, stm32u5fx::iwdgx::iwdgx_t>{};
+
+inline constexpr auto jpeg = named_instance_t<config::enabled("jpeg"), "jpeg", stm32u5fx::jpeg::JPEG_BASE, stm32u5fx::jpegx::jpegx_t>{};
+
+inline constexpr auto lpdma1 = named_instance_t<config::enabled("lpdma1"), "lpdma1", stm32u5fx::lpdma1::LPDMA1_BASE, stm32u5fx::lpdmax::lpdmax_t>{};
+
+inline constexpr auto lpgpio1 = named_instance_t<config::enabled("lpgpio1"), "lpgpio1", stm32u5fx::lpgpio1::LPGPIO1_BASE, stm32u5fx::lpgpiox::lpgpiox_t>{};
+
+inline constexpr auto lptim1 = named_instance_t<config::enabled("lptim1"), "lptim1", stm32u5fx::lptim1::LPTIM1_BASE, stm32u5fx::lptimx::lptimx_t>{};
+
+inline constexpr auto lptim2 = named_instance_t<config::enabled("lptim2"), "lptim2", stm32u5fx::lptim2::LPTIM2_BASE, stm32u5fx::lptimx::lptimx_t>{};
+
+inline constexpr auto lptim3 = named_instance_t<config::enabled("lptim3"), "lptim3", stm32u5fx::lptim3::LPTIM3_BASE, stm32u5fx::lptimx::lptimx_t>{};
+
+inline constexpr auto lptim4 = named_instance_t<config::enabled("lptim4"), "lptim4", stm32u5fx::lptim4::LPTIM4_BASE, stm32u5fx::lptimx_v2::lptimx_v2_t>{};
+
+inline constexpr auto lpuart1 = named_instance_t<config::enabled("lpuart1"), "lpuart1", stm32u5fx::lpuart1::LPUART1_BASE, stm32u5fx::lpuartx::lpuartx_t>{};
+
+inline constexpr auto ltdc = named_instance_t<config::enabled("ltdc"), "ltdc", stm32u5fx::ltdc::LTDC_BASE, stm32u5fx::ltdcx::ltdcx_t>{};
+
+inline constexpr auto mdf1 = named_instance_t<config::enabled("mdf1"), "mdf1", stm32u5fx::mdf1::MDF1_BASE, stm32u5fx::mdfx::mdfx_t>{};
+
+inline constexpr auto octospi1 = named_instance_t<config::enabled("octospi1"), "octospi1", stm32u5fx::octospi1::OCTOSPI1_BASE, stm32u5fx::octospix::octospix_t>{};
+
+inline constexpr auto octospi2 = named_instance_t<config::enabled("octospi2"), "octospi2", stm32u5fx::octospi2::OCTOSPI2_BASE, stm32u5fx::octospix::octospix_t>{};
+
+inline constexpr auto octospim = named_instance_t<config::enabled("octospim"), "octospim", stm32u5fx::octospim::OCTOSPIM_BASE, stm32u5fx::octospix_v2::octospix_v2_t>{};
+
+inline constexpr auto opamp = named_instance_t<config::enabled("opamp"), "opamp", stm32u5fx::opamp::OPAMP_BASE, stm32u5fx::opampx::opampx_t>{};
+
+inline constexpr auto otg_hs = named_instance_t<config::enabled("otg_hs"), "otg_hs", stm32u5fx::otg_hs::OTG_HS_BASE, stm32u5fx::otg_hsx::otg_hsx_t>{};
+
+inline constexpr auto pssi = named_instance_t<config::enabled("pssi"), "pssi", stm32u5fx::pssi::PSSI_BASE, stm32u5fx::pssix::pssix_t>{};
+
+inline constexpr auto pwr = named_instance_t<config::enabled("pwr"), "pwr", stm32u5fx::pwr::PWR_BASE, stm32u5fx::pwrx::pwrx_t>{};
+
+inline constexpr auto ramcfg = named_instance_t<config::enabled("ramcfg"), "ramcfg", stm32u5fx::ramcfg::RAMCFG_BASE, stm32u5fx::ramcfgx::ramcfgx_t>{};
+
+inline constexpr auto rcc = named_instance_t<config::enabled("rcc"), "rcc", stm32u5fx::rcc::RCC_BASE, stm32u5fx::rccx::rccx_t>{};
+
+inline constexpr auto rng = named_instance_t<config::enabled("rng"), "rng", stm32u5fx::rng::RNG_BASE, stm32u5fx::rngx::rngx_t>{};
+
+inline constexpr auto rtc = named_instance_t<config::enabled("rtc"), "rtc", stm32u5fx::rtc::RTC_BASE, stm32u5fx::rtcx::rtcx_t>{};
+
+inline constexpr auto sai1 = named_instance_t<config::enabled("sai1"), "sai1", stm32u5fx::sai1::SAI1_BASE, stm32u5fx::saix::saix_t>{};
+
+inline constexpr auto sai2 = named_instance_t<config::enabled("sai2"), "sai2", stm32u5fx::sai2::SAI2_BASE, stm32u5fx::saix::saix_t>{};
+
+inline constexpr auto sdmmc1 = named_instance_t<config::enabled("sdmmc1"), "sdmmc1", stm32u5fx::sdmmc1::SDMMC1_BASE, stm32u5fx::sdmmcx::sdmmcx_t>{};
+
+inline constexpr auto sdmmc2 = named_instance_t<config::enabled("sdmmc2"), "sdmmc2", stm32u5fx::sdmmc2::SDMMC2_BASE, stm32u5fx::sdmmcx::sdmmcx_t>{};
+
+inline constexpr auto sec_adc1 = named_instance_t<config::enabled("sec_adc1"), "sec_adc1", stm32u5fx::sec_adc1::SEC_ADC1_BASE, stm32u5fx::adcx::adcx_t>{};
+
+inline constexpr auto sec_adc12_common = named_instance_t<config::enabled("sec_adc12_common"), "sec_adc12_common", stm32u5fx::sec_adc12_common::SEC_ADC12_COMMON_BASE, stm32u5fx::adcx_v2::adcx_v2_t>{};
+
+inline constexpr auto sec_adc2 = named_instance_t<config::enabled("sec_adc2"), "sec_adc2", stm32u5fx::sec_adc2::SEC_ADC2_BASE, stm32u5fx::adcx::adcx_t>{};
+
+inline constexpr auto sec_adc4 = named_instance_t<config::enabled("sec_adc4"), "sec_adc4", stm32u5fx::sec_adc4::SEC_ADC4_BASE, stm32u5fx::adcx_v3::adcx_v3_t>{};
+
+inline constexpr auto sec_adf1 = named_instance_t<config::enabled("sec_adf1"), "sec_adf1", stm32u5fx::sec_adf1::SEC_ADF1_BASE, stm32u5fx::adfx::adfx_t>{};
+
+inline constexpr auto sec_comp = named_instance_t<config::enabled("sec_comp"), "sec_comp", stm32u5fx::sec_comp::SEC_COMP_BASE, stm32u5fx::compx::compx_t>{};
+
+inline constexpr auto sec_cordic = named_instance_t<config::enabled("sec_cordic"), "sec_cordic", stm32u5fx::sec_cordic::SEC_CORDIC_BASE, stm32u5fx::cordicx::cordicx_t>{};
+
+inline constexpr auto sec_crc = named_instance_t<config::enabled("sec_crc"), "sec_crc", stm32u5fx::sec_crc::SEC_CRC_BASE, stm32u5fx::crcx::crcx_t>{};
+
+inline constexpr auto sec_crs = named_instance_t<config::enabled("sec_crs"), "sec_crs", stm32u5fx::sec_crs::SEC_CRS_BASE, stm32u5fx::crsx::crsx_t>{};
+
+inline constexpr auto sec_dac1 = named_instance_t<config::enabled("sec_dac1"), "sec_dac1", stm32u5fx::sec_dac1::SEC_DAC1_BASE, stm32u5fx::dacx::dacx_t>{};
+
+inline constexpr auto sec_dcache1 = named_instance_t<config::enabled("sec_dcache1"), "sec_dcache1", stm32u5fx::sec_dcache1::SEC_DCACHE1_BASE, stm32u5fx::dcachex::dcachex_t>{};
+
+inline constexpr auto sec_dcache2 = named_instance_t<config::enabled("sec_dcache2"), "sec_dcache2", stm32u5fx::sec_dcache2::SEC_DCACHE2_BASE, stm32u5fx::dcachex::dcachex_t>{};
+
+inline constexpr auto sec_dcmi = named_instance_t<config::enabled("sec_dcmi"), "sec_dcmi", stm32u5fx::sec_dcmi::SEC_DCMI_BASE, stm32u5fx::dcmix::dcmix_t>{};
+
+inline constexpr auto sec_dlybos1 = named_instance_t<config::enabled("sec_dlybos1"), "sec_dlybos1", stm32u5fx::sec_dlybos1::SEC_DLYBOS1_BASE, stm32u5fx::dlybx::dlybx_t>{};
+
+inline constexpr auto sec_dlybos2 = named_instance_t<config::enabled("sec_dlybos2"), "sec_dlybos2", stm32u5fx::sec_dlybos2::SEC_DLYBOS2_BASE, stm32u5fx::dlybx::dlybx_t>{};
+
+inline constexpr auto sec_dlybsd1 = named_instance_t<config::enabled("sec_dlybsd1"), "sec_dlybsd1", stm32u5fx::sec_dlybsd1::SEC_DLYBSD1_BASE, stm32u5fx::dlybx::dlybx_t>{};
+
+inline constexpr auto sec_dlybsd2 = named_instance_t<config::enabled("sec_dlybsd2"), "sec_dlybsd2", stm32u5fx::sec_dlybsd2::SEC_DLYBSD2_BASE, stm32u5fx::dlybx::dlybx_t>{};
+
+inline constexpr auto sec_dma2d = named_instance_t<config::enabled("sec_dma2d"), "sec_dma2d", stm32u5fx::sec_dma2d::SEC_DMA2D_BASE, stm32u5fx::dma2dx::dma2dx_t>{};
+
+inline constexpr auto sec_dsi = named_instance_t<config::enabled("sec_dsi"), "sec_dsi", stm32u5fx::sec_dsi::SEC_DSI_BASE, stm32u5fx::dsix::dsix_t>{};
+
+inline constexpr auto sec_exti = named_instance_t<config::enabled("sec_exti"), "sec_exti", stm32u5fx::sec_exti::SEC_EXTI_BASE, stm32u5fx::extix::extix_t>{};
+
+inline constexpr auto sec_fdcan1 = named_instance_t<config::enabled("sec_fdcan1"), "sec_fdcan1", stm32u5fx::sec_fdcan1::SEC_FDCAN1_BASE, stm32u5fx::fdcanx::fdcanx_t>{};
+
+inline constexpr auto sec_fdcan1_ram = named_instance_t<config::enabled("sec_fdcan1_ram"), "sec_fdcan1_ram", stm32u5fx::sec_fdcan1_ram::SEC_FDCAN1_RAM_BASE, stm32u5fx::fdcanx::fdcanx_t>{};
+
+inline constexpr auto sec_flash = named_instance_t<config::enabled("sec_flash"), "sec_flash", stm32u5fx::sec_flash::SEC_FLASH_BASE, stm32u5fx::flashx::flashx_t>{};
+
+inline constexpr auto sec_fmac = named_instance_t<config::enabled("sec_fmac"), "sec_fmac", stm32u5fx::sec_fmac::SEC_FMAC_BASE, stm32u5fx::fmacx::fmacx_t>{};
+
+inline constexpr auto sec_fmc = named_instance_t<config::enabled("sec_fmc"), "sec_fmc", stm32u5fx::sec_fmc::SEC_FMC_BASE, stm32u5fx::fmcx::fmcx_t>{};
+
+inline constexpr auto sec_gfxmmu = named_instance_t<config::enabled("sec_gfxmmu"), "sec_gfxmmu", stm32u5fx::sec_gfxmmu::SEC_GFXMMU_BASE, stm32u5fx::gfxmmux::gfxmmux_t>{};
+
+inline constexpr auto sec_gfxmmu_lut = named_instance_t<config::enabled("sec_gfxmmu_lut"), "sec_gfxmmu_lut", stm32u5fx::sec_gfxmmu_lut::SEC_GFXMMU_LUT_BASE, stm32u5fx::gfxmmu_lutx::gfxmmu_lutx_t>{};
+
+inline constexpr auto sec_gfxtim = named_instance_t<config::enabled("sec_gfxtim"), "sec_gfxtim", stm32u5fx::sec_gfxtim::SEC_GFXTIM_BASE, stm32u5fx::gfxtimx::gfxtimx_t>{};
+
+inline constexpr auto sec_gpdma1 = named_instance_t<config::enabled("sec_gpdma1"), "sec_gpdma1", stm32u5fx::sec_gpdma1::SEC_GPDMA1_BASE, stm32u5fx::gpdmax::gpdmax_t>{};
+
+inline constexpr auto sec_gpioa = named_instance_t<config::enabled("sec_gpioa"), "sec_gpioa", stm32u5fx::sec_gpioa::SEC_GPIOA_BASE, stm32u5fx::gpiox::gpiox_t>{};
+
+inline constexpr auto sec_gpiob = named_instance_t<config::enabled("sec_gpiob"), "sec_gpiob", stm32u5fx::sec_gpiob::SEC_GPIOB_BASE, stm32u5fx::gpiox_v2::gpiox_v2_t>{};
+
+inline constexpr auto sec_gpioc = named_instance_t<config::enabled("sec_gpioc"), "sec_gpioc", stm32u5fx::sec_gpioc::SEC_GPIOC_BASE, stm32u5fx::gpiox_v3::gpiox_v3_t>{};
+
+inline constexpr auto sec_gpiod = named_instance_t<config::enabled("sec_gpiod"), "sec_gpiod", stm32u5fx::sec_gpiod::SEC_GPIOD_BASE, stm32u5fx::gpiox_v3::gpiox_v3_t>{};
+
+inline constexpr auto sec_gpioe = named_instance_t<config::enabled("sec_gpioe"), "sec_gpioe", stm32u5fx::sec_gpioe::SEC_GPIOE_BASE, stm32u5fx::gpiox_v3::gpiox_v3_t>{};
+
+inline constexpr auto sec_gpiof = named_instance_t<config::enabled("sec_gpiof"), "sec_gpiof", stm32u5fx::sec_gpiof::SEC_GPIOF_BASE, stm32u5fx::gpiox_v3::gpiox_v3_t>{};
+
+inline constexpr auto sec_gpiog = named_instance_t<config::enabled("sec_gpiog"), "sec_gpiog", stm32u5fx::sec_gpiog::SEC_GPIOG_BASE, stm32u5fx::gpiox_v3::gpiox_v3_t>{};
+
+inline constexpr auto sec_gpioh = named_instance_t<config::enabled("sec_gpioh"), "sec_gpioh", stm32u5fx::sec_gpioh::SEC_GPIOH_BASE, stm32u5fx::gpiox_v4::gpiox_v4_t>{};
+
+inline constexpr auto sec_gpioi = named_instance_t<config::enabled("sec_gpioi"), "sec_gpioi", stm32u5fx::sec_gpioi::SEC_GPIOI_BASE, stm32u5fx::gpiox_v5::gpiox_v5_t>{};
+
+inline constexpr auto sec_gpioj = named_instance_t<config::enabled("sec_gpioj"), "sec_gpioj", stm32u5fx::sec_gpioj::SEC_GPIOJ_BASE, stm32u5fx::gpiox_v6::gpiox_v6_t>{};
+
+inline constexpr auto sec_gtzc1_mpcbb1 = named_instance_t<config::enabled("sec_gtzc1_mpcbb1"), "sec_gtzc1_mpcbb1", stm32u5fx::sec_gtzc1_mpcbb1::SEC_GTZC1_MPCBB1_BASE, stm32u5fx::gtzcx::gtzcx_t>{};
+
+inline constexpr auto sec_gtzc1_mpcbb2 = named_instance_t<config::enabled("sec_gtzc1_mpcbb2"), "sec_gtzc1_mpcbb2", stm32u5fx::sec_gtzc1_mpcbb2::SEC_GTZC1_MPCBB2_BASE, stm32u5fx::gtzcx_v2::gtzcx_v2_t>{};
+
+inline constexpr auto sec_gtzc1_mpcbb3 = named_instance_t<config::enabled("sec_gtzc1_mpcbb3"), "sec_gtzc1_mpcbb3", stm32u5fx::sec_gtzc1_mpcbb3::SEC_GTZC1_MPCBB3_BASE, stm32u5fx::gtzcx_v3::gtzcx_v3_t>{};
+
+inline constexpr auto sec_gtzc1_mpcbb5 = named_instance_t<config::enabled("sec_gtzc1_mpcbb5"), "sec_gtzc1_mpcbb5", stm32u5fx::sec_gtzc1_mpcbb5::SEC_GTZC1_MPCBB5_BASE, stm32u5fx::gtzcx_v4::gtzcx_v4_t>{};
+
+inline constexpr auto sec_gtzc1_mpcbb6 = named_instance_t<config::enabled("sec_gtzc1_mpcbb6"), "sec_gtzc1_mpcbb6", stm32u5fx::sec_gtzc1_mpcbb6::SEC_GTZC1_MPCBB6_BASE, stm32u5fx::gtzcx_v5::gtzcx_v5_t>{};
+
+inline constexpr auto sec_gtzc1_tzic = named_instance_t<config::enabled("sec_gtzc1_tzic"), "sec_gtzc1_tzic", stm32u5fx::sec_gtzc1_tzic::SEC_GTZC1_TZIC_BASE, stm32u5fx::gtzcx_v6::gtzcx_v6_t>{};
+
+inline constexpr auto sec_gtzc1_tzsc = named_instance_t<config::enabled("sec_gtzc1_tzsc"), "sec_gtzc1_tzsc", stm32u5fx::sec_gtzc1_tzsc::SEC_GTZC1_TZSC_BASE, stm32u5fx::gtzcx_v7::gtzcx_v7_t>{};
+
+inline constexpr auto sec_gtzc2_mpcbb4 = named_instance_t<config::enabled("sec_gtzc2_mpcbb4"), "sec_gtzc2_mpcbb4", stm32u5fx::sec_gtzc2_mpcbb4::SEC_GTZC2_MPCBB4_BASE, stm32u5fx::gtzcx_v8::gtzcx_v8_t>{};
+
+inline constexpr auto sec_gtzc2_tzic = named_instance_t<config::enabled("sec_gtzc2_tzic"), "sec_gtzc2_tzic", stm32u5fx::sec_gtzc2_tzic::SEC_GTZC2_TZIC_BASE, stm32u5fx::gtzcx_v9::gtzcx_v9_t>{};
+
+inline constexpr auto sec_gtzc2_tzsc = named_instance_t<config::enabled("sec_gtzc2_tzsc"), "sec_gtzc2_tzsc", stm32u5fx::sec_gtzc2_tzsc::SEC_GTZC2_TZSC_BASE, stm32u5fx::gtzcx_v10::gtzcx_v10_t>{};
+
+inline constexpr auto sec_hash = named_instance_t<config::enabled("sec_hash"), "sec_hash", stm32u5fx::sec_hash::SEC_HASH_BASE, stm32u5fx::hashx::hashx_t>{};
+
+inline constexpr auto sec_hspi1 = named_instance_t<config::enabled("sec_hspi1"), "sec_hspi1", stm32u5fx::sec_hspi1::SEC_HSPI1_BASE, stm32u5fx::hspix::hspix_t>{};
+
+inline constexpr auto sec_i2c1 = named_instance_t<config::enabled("sec_i2c1"), "sec_i2c1", stm32u5fx::sec_i2c1::SEC_I2C1_BASE, stm32u5fx::i2cx::i2cx_t>{};
+
+inline constexpr auto sec_i2c2 = named_instance_t<config::enabled("sec_i2c2"), "sec_i2c2", stm32u5fx::sec_i2c2::SEC_I2C2_BASE, stm32u5fx::i2cx::i2cx_t>{};
+
+inline constexpr auto sec_i2c3 = named_instance_t<config::enabled("sec_i2c3"), "sec_i2c3", stm32u5fx::sec_i2c3::SEC_I2C3_BASE, stm32u5fx::i2cx::i2cx_t>{};
+
+inline constexpr auto sec_i2c4 = named_instance_t<config::enabled("sec_i2c4"), "sec_i2c4", stm32u5fx::sec_i2c4::SEC_I2C4_BASE, stm32u5fx::i2cx::i2cx_t>{};
+
+inline constexpr auto sec_i2c5 = instance_t<config::enabled("sec_i2c5"), "sec_i2c5", stm32u5fx::sec_i2c5::SEC_I2C5_BASE, stm32u5fx::sec_i2c5::sec_i2c5_t>{};
+
+inline constexpr auto sec_i2c6 = instance_t<config::enabled("sec_i2c6"), "sec_i2c6", stm32u5fx::sec_i2c6::SEC_I2C6_BASE, stm32u5fx::sec_i2c6::sec_i2c6_t>{};
+
+inline constexpr auto sec_icache = named_instance_t<config::enabled("sec_icache"), "sec_icache", stm32u5fx::sec_icache::SEC_ICACHE_BASE, stm32u5fx::icachex::icachex_t>{};
+
+inline constexpr auto sec_iwdg = named_instance_t<config::enabled("sec_iwdg"), "sec_iwdg", stm32u5fx::sec_iwdg::SEC_IWDG_BASE, stm32u5fx::iwdgx::iwdgx_t>{};
+
+inline constexpr auto sec_jpeg = named_instance_t<config::enabled("sec_jpeg"), "sec_jpeg", stm32u5fx::sec_jpeg::SEC_JPEG_BASE, stm32u5fx::jpegx::jpegx_t>{};
+
+inline constexpr auto sec_lpdma1 = named_instance_t<config::enabled("sec_lpdma1"), "sec_lpdma1", stm32u5fx::sec_lpdma1::SEC_LPDMA1_BASE, stm32u5fx::lpdmax::lpdmax_t>{};
+
+inline constexpr auto sec_lpgpio1 = named_instance_t<config::enabled("sec_lpgpio1"), "sec_lpgpio1", stm32u5fx::sec_lpgpio1::SEC_LPGPIO1_BASE, stm32u5fx::lpgpiox::lpgpiox_t>{};
+
+inline constexpr auto sec_lptim1 = named_instance_t<config::enabled("sec_lptim1"), "sec_lptim1", stm32u5fx::sec_lptim1::SEC_LPTIM1_BASE, stm32u5fx::lptimx::lptimx_t>{};
+
+inline constexpr auto sec_lptim2 = named_instance_t<config::enabled("sec_lptim2"), "sec_lptim2", stm32u5fx::sec_lptim2::SEC_LPTIM2_BASE, stm32u5fx::lptimx::lptimx_t>{};
+
+inline constexpr auto sec_lptim3 = named_instance_t<config::enabled("sec_lptim3"), "sec_lptim3", stm32u5fx::sec_lptim3::SEC_LPTIM3_BASE, stm32u5fx::lptimx::lptimx_t>{};
+
+inline constexpr auto sec_lptim4 = named_instance_t<config::enabled("sec_lptim4"), "sec_lptim4", stm32u5fx::sec_lptim4::SEC_LPTIM4_BASE, stm32u5fx::lptimx_v2::lptimx_v2_t>{};
+
+inline constexpr auto sec_lpuart1 = named_instance_t<config::enabled("sec_lpuart1"), "sec_lpuart1", stm32u5fx::sec_lpuart1::SEC_LPUART1_BASE, stm32u5fx::lpuartx::lpuartx_t>{};
+
+inline constexpr auto sec_ltdc = named_instance_t<config::enabled("sec_ltdc"), "sec_ltdc", stm32u5fx::sec_ltdc::SEC_LTDC_BASE, stm32u5fx::ltdcx::ltdcx_t>{};
+
+inline constexpr auto sec_mdf1 = named_instance_t<config::enabled("sec_mdf1"), "sec_mdf1", stm32u5fx::sec_mdf1::SEC_MDF1_BASE, stm32u5fx::mdfx::mdfx_t>{};
+
+inline constexpr auto sec_octospi1 = named_instance_t<config::enabled("sec_octospi1"), "sec_octospi1", stm32u5fx::sec_octospi1::SEC_OCTOSPI1_BASE, stm32u5fx::octospix::octospix_t>{};
+
+inline constexpr auto sec_octospi2 = named_instance_t<config::enabled("sec_octospi2"), "sec_octospi2", stm32u5fx::sec_octospi2::SEC_OCTOSPI2_BASE, stm32u5fx::octospix::octospix_t>{};
+
+inline constexpr auto sec_octospim = named_instance_t<config::enabled("sec_octospim"), "sec_octospim", stm32u5fx::sec_octospim::SEC_OCTOSPIM_BASE, stm32u5fx::octospix_v2::octospix_v2_t>{};
+
+inline constexpr auto sec_opamp = named_instance_t<config::enabled("sec_opamp"), "sec_opamp", stm32u5fx::sec_opamp::SEC_OPAMP_BASE, stm32u5fx::opampx::opampx_t>{};
+
+inline constexpr auto sec_otg_hs = named_instance_t<config::enabled("sec_otg_hs"), "sec_otg_hs", stm32u5fx::sec_otg_hs::SEC_OTG_HS_BASE, stm32u5fx::otg_hsx::otg_hsx_t>{};
+
+inline constexpr auto sec_pssi = named_instance_t<config::enabled("sec_pssi"), "sec_pssi", stm32u5fx::sec_pssi::SEC_PSSI_BASE, stm32u5fx::pssix::pssix_t>{};
+
+inline constexpr auto sec_pwr = named_instance_t<config::enabled("sec_pwr"), "sec_pwr", stm32u5fx::sec_pwr::SEC_PWR_BASE, stm32u5fx::pwrx::pwrx_t>{};
+
+inline constexpr auto sec_ramcfg = named_instance_t<config::enabled("sec_ramcfg"), "sec_ramcfg", stm32u5fx::sec_ramcfg::SEC_RAMCFG_BASE, stm32u5fx::ramcfgx::ramcfgx_t>{};
+
+inline constexpr auto sec_rcc = named_instance_t<config::enabled("sec_rcc"), "sec_rcc", stm32u5fx::sec_rcc::SEC_RCC_BASE, stm32u5fx::rccx::rccx_t>{};
+
+inline constexpr auto sec_rng = named_instance_t<config::enabled("sec_rng"), "sec_rng", stm32u5fx::sec_rng::SEC_RNG_BASE, stm32u5fx::rngx::rngx_t>{};
+
+inline constexpr auto sec_rtc = named_instance_t<config::enabled("sec_rtc"), "sec_rtc", stm32u5fx::sec_rtc::SEC_RTC_BASE, stm32u5fx::rtcx::rtcx_t>{};
+
+inline constexpr auto sec_sai1 = named_instance_t<config::enabled("sec_sai1"), "sec_sai1", stm32u5fx::sec_sai1::SEC_SAI1_BASE, stm32u5fx::saix::saix_t>{};
+
+inline constexpr auto sec_sai2 = named_instance_t<config::enabled("sec_sai2"), "sec_sai2", stm32u5fx::sec_sai2::SEC_SAI2_BASE, stm32u5fx::saix::saix_t>{};
+
+inline constexpr auto sec_sdmmc1 = named_instance_t<config::enabled("sec_sdmmc1"), "sec_sdmmc1", stm32u5fx::sec_sdmmc1::SEC_SDMMC1_BASE, stm32u5fx::sdmmcx::sdmmcx_t>{};
+
+inline constexpr auto sec_sdmmc2 = named_instance_t<config::enabled("sec_sdmmc2"), "sec_sdmmc2", stm32u5fx::sec_sdmmc2::SEC_SDMMC2_BASE, stm32u5fx::sdmmcx::sdmmcx_t>{};
+
+inline constexpr auto sec_spi1 = named_instance_t<config::enabled("sec_spi1"), "sec_spi1", stm32u5fx::sec_spi1::SEC_SPI1_BASE, stm32u5fx::spix::spix_t>{};
+
+inline constexpr auto sec_spi2 = named_instance_t<config::enabled("sec_spi2"), "sec_spi2", stm32u5fx::sec_spi2::SEC_SPI2_BASE, stm32u5fx::spix::spix_t>{};
+
+inline constexpr auto sec_spi3 = named_instance_t<config::enabled("sec_spi3"), "sec_spi3", stm32u5fx::sec_spi3::SEC_SPI3_BASE, stm32u5fx::spix::spix_t>{};
+
+inline constexpr auto sec_syscfg = named_instance_t<config::enabled("sec_syscfg"), "sec_syscfg", stm32u5fx::sec_syscfg::SEC_SYSCFG_BASE, stm32u5fx::syscfgx::syscfgx_t>{};
+
+inline constexpr auto sec_tamp = named_instance_t<config::enabled("sec_tamp"), "sec_tamp", stm32u5fx::sec_tamp::SEC_TAMP_BASE, stm32u5fx::tampx::tampx_t>{};
+
+inline constexpr auto sec_tim1 = named_instance_t<config::enabled("sec_tim1"), "sec_tim1", stm32u5fx::sec_tim1::SEC_TIM1_BASE, stm32u5fx::timx::timx_t>{};
+
+inline constexpr auto sec_tim15 = named_instance_t<config::enabled("sec_tim15"), "sec_tim15", stm32u5fx::sec_tim15::SEC_TIM15_BASE, stm32u5fx::timx_v4::timx_v4_t>{};
+
+inline constexpr auto sec_tim16 = named_instance_t<config::enabled("sec_tim16"), "sec_tim16", stm32u5fx::sec_tim16::SEC_TIM16_BASE, stm32u5fx::timx_v5::timx_v5_t>{};
+
+inline constexpr auto sec_tim17 = named_instance_t<config::enabled("sec_tim17"), "sec_tim17", stm32u5fx::sec_tim17::SEC_TIM17_BASE, stm32u5fx::timx_v5::timx_v5_t>{};
+
+inline constexpr auto sec_tim2 = named_instance_t<config::enabled("sec_tim2"), "sec_tim2", stm32u5fx::sec_tim2::SEC_TIM2_BASE, stm32u5fx::timx_v2::timx_v2_t>{};
+
+inline constexpr auto sec_tim3 = named_instance_t<config::enabled("sec_tim3"), "sec_tim3", stm32u5fx::sec_tim3::SEC_TIM3_BASE, stm32u5fx::timx_v2::timx_v2_t>{};
+
+inline constexpr auto sec_tim4 = named_instance_t<config::enabled("sec_tim4"), "sec_tim4", stm32u5fx::sec_tim4::SEC_TIM4_BASE, stm32u5fx::timx_v2::timx_v2_t>{};
+
+inline constexpr auto sec_tim5 = named_instance_t<config::enabled("sec_tim5"), "sec_tim5", stm32u5fx::sec_tim5::SEC_TIM5_BASE, stm32u5fx::timx_v2::timx_v2_t>{};
+
+inline constexpr auto sec_tim6 = named_instance_t<config::enabled("sec_tim6"), "sec_tim6", stm32u5fx::sec_tim6::SEC_TIM6_BASE, stm32u5fx::timx_v3::timx_v3_t>{};
+
+inline constexpr auto sec_tim7 = named_instance_t<config::enabled("sec_tim7"), "sec_tim7", stm32u5fx::sec_tim7::SEC_TIM7_BASE, stm32u5fx::timx_v3::timx_v3_t>{};
+
+inline constexpr auto sec_tim8 = named_instance_t<config::enabled("sec_tim8"), "sec_tim8", stm32u5fx::sec_tim8::SEC_TIM8_BASE, stm32u5fx::timx::timx_t>{};
+
+inline constexpr auto sec_tsc = named_instance_t<config::enabled("sec_tsc"), "sec_tsc", stm32u5fx::sec_tsc::SEC_TSC_BASE, stm32u5fx::tscx::tscx_t>{};
+
+inline constexpr auto sec_uart4 = named_instance_t<config::enabled("sec_uart4"), "sec_uart4", stm32u5fx::sec_uart4::SEC_UART4_BASE, stm32u5fx::usartx::usartx_t>{};
+
+inline constexpr auto sec_uart5 = named_instance_t<config::enabled("sec_uart5"), "sec_uart5", stm32u5fx::sec_uart5::SEC_UART5_BASE, stm32u5fx::usartx::usartx_t>{};
+
+inline constexpr auto sec_ucpd1 = named_instance_t<config::enabled("sec_ucpd1"), "sec_ucpd1", stm32u5fx::sec_ucpd1::SEC_UCPD1_BASE, stm32u5fx::ucpdx::ucpdx_t>{};
+
+inline constexpr auto sec_usart1 = named_instance_t<config::enabled("sec_usart1"), "sec_usart1", stm32u5fx::sec_usart1::SEC_USART1_BASE, stm32u5fx::usartx::usartx_t>{};
+
+inline constexpr auto sec_usart2 = named_instance_t<config::enabled("sec_usart2"), "sec_usart2", stm32u5fx::sec_usart2::SEC_USART2_BASE, stm32u5fx::usartx::usartx_t>{};
+
+inline constexpr auto sec_usart3 = named_instance_t<config::enabled("sec_usart3"), "sec_usart3", stm32u5fx::sec_usart3::SEC_USART3_BASE, stm32u5fx::usartx::usartx_t>{};
+
+inline constexpr auto sec_usart6 = named_instance_t<config::enabled("sec_usart6"), "sec_usart6", stm32u5fx::sec_usart6::SEC_USART6_BASE, stm32u5fx::usartx::usartx_t>{};
+
+inline constexpr auto sec_vrefbuf = named_instance_t<config::enabled("sec_vrefbuf"), "sec_vrefbuf", stm32u5fx::sec_vrefbuf::SEC_VREFBUF_BASE, stm32u5fx::vrefx::vrefx_t>{};
+
+inline constexpr auto sec_wwdg = named_instance_t<config::enabled("sec_wwdg"), "sec_wwdg", stm32u5fx::sec_wwdg::SEC_WWDG_BASE, stm32u5fx::wwdgx::wwdgx_t>{};
+
+inline constexpr auto spi1 = named_instance_t<config::enabled("spi1"), "spi1", stm32u5fx::spi1::SPI1_BASE, stm32u5fx::spix::spix_t>{};
+
+inline constexpr auto spi2 = named_instance_t<config::enabled("spi2"), "spi2", stm32u5fx::spi2::SPI2_BASE, stm32u5fx::spix::spix_t>{};
+
+inline constexpr auto spi3 = named_instance_t<config::enabled("spi3"), "spi3", stm32u5fx::spi3::SPI3_BASE, stm32u5fx::spix::spix_t>{};
+
+inline constexpr auto syscfg = named_instance_t<config::enabled("syscfg"), "syscfg", stm32u5fx::syscfg::SYSCFG_BASE, stm32u5fx::syscfgx::syscfgx_t>{};
+
+inline constexpr auto tamp = named_instance_t<config::enabled("tamp"), "tamp", stm32u5fx::tamp::TAMP_BASE, stm32u5fx::tampx::tampx_t>{};
+
+inline constexpr auto tim1 = named_instance_t<config::enabled("tim1"), "tim1", stm32u5fx::tim1::TIM1_BASE, stm32u5fx::timx::timx_t>{};
+
+inline constexpr auto tim15 = named_instance_t<config::enabled("tim15"), "tim15", stm32u5fx::tim15::TIM15_BASE, stm32u5fx::timx_v4::timx_v4_t>{};
+
+inline constexpr auto tim16 = named_instance_t<config::enabled("tim16"), "tim16", stm32u5fx::tim16::TIM16_BASE, stm32u5fx::timx_v5::timx_v5_t>{};
+
+inline constexpr auto tim17 = named_instance_t<config::enabled("tim17"), "tim17", stm32u5fx::tim17::TIM17_BASE, stm32u5fx::timx_v5::timx_v5_t>{};
+
+inline constexpr auto tim2 = named_instance_t<config::enabled("tim2"), "tim2", stm32u5fx::tim2::TIM2_BASE, stm32u5fx::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim3 = named_instance_t<config::enabled("tim3"), "tim3", stm32u5fx::tim3::TIM3_BASE, stm32u5fx::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim4 = named_instance_t<config::enabled("tim4"), "tim4", stm32u5fx::tim4::TIM4_BASE, stm32u5fx::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim5 = named_instance_t<config::enabled("tim5"), "tim5", stm32u5fx::tim5::TIM5_BASE, stm32u5fx::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim6 = named_instance_t<config::enabled("tim6"), "tim6", stm32u5fx::tim6::TIM6_BASE, stm32u5fx::timx_v3::timx_v3_t>{};
+
+inline constexpr auto tim7 = named_instance_t<config::enabled("tim7"), "tim7", stm32u5fx::tim7::TIM7_BASE, stm32u5fx::timx_v3::timx_v3_t>{};
+
+inline constexpr auto tim8 = named_instance_t<config::enabled("tim8"), "tim8", stm32u5fx::tim8::TIM8_BASE, stm32u5fx::timx::timx_t>{};
+
+inline constexpr auto tsc = named_instance_t<config::enabled("tsc"), "tsc", stm32u5fx::tsc::TSC_BASE, stm32u5fx::tscx::tscx_t>{};
+
+inline constexpr auto uart4 = named_instance_t<config::enabled("uart4"), "uart4", stm32u5fx::uart4::UART4_BASE, stm32u5fx::usartx::usartx_t>{};
+
+inline constexpr auto uart5 = named_instance_t<config::enabled("uart5"), "uart5", stm32u5fx::uart5::UART5_BASE, stm32u5fx::usartx::usartx_t>{};
+
+inline constexpr auto ucpd1 = named_instance_t<config::enabled("ucpd1"), "ucpd1", stm32u5fx::ucpd1::UCPD1_BASE, stm32u5fx::ucpdx::ucpdx_t>{};
+
+inline constexpr auto usart1 = named_instance_t<config::enabled("usart1"), "usart1", stm32u5fx::usart1::USART1_BASE, stm32u5fx::usartx::usartx_t>{};
+
+inline constexpr auto usart2 = named_instance_t<config::enabled("usart2"), "usart2", stm32u5fx::usart2::USART2_BASE, stm32u5fx::usartx::usartx_t>{};
+
+inline constexpr auto usart3 = named_instance_t<config::enabled("usart3"), "usart3", stm32u5fx::usart3::USART3_BASE, stm32u5fx::usartx::usartx_t>{};
+
+inline constexpr auto usart6 = named_instance_t<config::enabled("usart6"), "usart6", stm32u5fx::usart6::USART6_BASE, stm32u5fx::usartx::usartx_t>{};
+
+inline constexpr auto vrefbuf = named_instance_t<config::enabled("vrefbuf"), "vrefbuf", stm32u5fx::vrefbuf::VREFBUF_BASE, stm32u5fx::vrefx::vrefx_t>{};
+
+inline constexpr auto wwdg = named_instance_t<config::enabled("wwdg"), "wwdg", stm32u5fx::wwdg::WWDG_BASE, stm32u5fx::wwdgx::wwdgx_t>{};
+
+} // namespace erworks::stm32

@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32wl5x_cm4 {
 namespace regs {
 
@@ -210,11 +209,3 @@ namespace tzsc {
 
 } // namespace tzsc
 } // namespace erworks::stm32::stm32wl5x_cm4
-
-namespace erworks::stm32 {
-
-inline constexpr auto tzic = stm32wl5x_cm4::tzic::tzic_t<stm32wl5x_cm4::tzic::TZIC_BASE>{};
-
-inline constexpr auto tzsc = stm32wl5x_cm4::tzsc::tzsc_t<stm32wl5x_cm4::tzsc::TZSC_BASE>{};
-
-} // namespace erworks::stm32

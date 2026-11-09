@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32l4s5 {
 namespace regs {
 
@@ -53,9 +52,3 @@ namespace octospim {
 
 } // namespace octospim
 } // namespace erworks::stm32::stm32l4s5
-
-namespace erworks::stm32 {
-
-inline constexpr auto octospim = stm32l4s5::octospim::octospim_t<stm32l4s5::octospim::OCTOSPIM_BASE>{};
-
-} // namespace erworks::stm32

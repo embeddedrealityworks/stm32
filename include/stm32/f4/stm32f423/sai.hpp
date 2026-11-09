@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32f423 {
 namespace regs {
 
@@ -325,9 +324,3 @@ namespace sai {
 
 } // namespace sai
 } // namespace erworks::stm32::stm32f423
-
-namespace erworks::stm32 {
-
-inline constexpr auto sai = stm32f423::sai::sai_t<stm32f423::sai::SAI_BASE>{};
-
-} // namespace erworks::stm32

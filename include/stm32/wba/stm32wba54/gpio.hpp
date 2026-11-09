@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32wba54 {
 namespace regs {
 
@@ -1207,23 +1206,3 @@ namespace gpiox_v4 {
 
 } // namespace gpiox_v4
 } // namespace erworks::stm32::stm32wba54
-
-namespace erworks::stm32 {
-
-inline constexpr auto gpioa = stm32wba54::gpiox::gpiox_t<"gpioa",stm32wba54::gpioa::GPIOA_BASE>{};
-
-inline constexpr auto gpiob = stm32wba54::gpiox_v2::gpiox_v2_t<"gpiob",stm32wba54::gpiob::GPIOB_BASE>{};
-
-inline constexpr auto gpioc = stm32wba54::gpiox_v3::gpiox_v3_t<"gpioc",stm32wba54::gpioc::GPIOC_BASE>{};
-
-inline constexpr auto gpioh = stm32wba54::gpiox_v4::gpiox_v4_t<"gpioh",stm32wba54::gpioh::GPIOH_BASE>{};
-
-inline constexpr auto sec_gpioa = stm32wba54::gpiox::gpiox_t<"sec_gpioa",stm32wba54::sec_gpioa::SEC_GPIOA_BASE>{};
-
-inline constexpr auto sec_gpiob = stm32wba54::gpiox_v2::gpiox_v2_t<"sec_gpiob",stm32wba54::sec_gpiob::SEC_GPIOB_BASE>{};
-
-inline constexpr auto sec_gpioc = stm32wba54::gpiox_v3::gpiox_v3_t<"sec_gpioc",stm32wba54::sec_gpioc::SEC_GPIOC_BASE>{};
-
-inline constexpr auto sec_gpioh = stm32wba54::gpiox_v4::gpiox_v4_t<"sec_gpioh",stm32wba54::sec_gpioh::SEC_GPIOH_BASE>{};
-
-} // namespace erworks::stm32

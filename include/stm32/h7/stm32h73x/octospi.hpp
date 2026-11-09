@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h73x {
 namespace regs {
 
@@ -489,11 +488,3 @@ namespace octospix {
 
 } // namespace octospix
 } // namespace erworks::stm32::stm32h73x
-
-namespace erworks::stm32 {
-
-inline constexpr auto octospi1 = stm32h73x::octospix::octospix_t<"octospi1",stm32h73x::octospi1::OCTOSPI1_BASE>{};
-
-inline constexpr auto octospi2 = stm32h73x::octospix::octospix_t<"octospi2",stm32h73x::octospi2::OCTOSPI2_BASE>{};
-
-} // namespace erworks::stm32

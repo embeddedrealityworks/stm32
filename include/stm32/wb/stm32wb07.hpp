@@ -30,4 +30,66 @@
 #include "stm32wb07/usart.hpp"
 #include "stm32wb07/wakeup.hpp"
 
+#include "stm32wb07/addresses.hpp"
+#include "../common/instances.hpp"
 #include "../core/cm0p.hpp"
+
+namespace erworks::stm32 {
+
+inline constexpr auto adc = instance_t<config::enabled("adc"), "adc", stm32wb07::adc::ADC_BASE, stm32wb07::adc::adc_t>{};
+
+inline constexpr auto blue = instance_t<config::enabled("blue"), "blue", stm32wb07::blue::BLUE_BASE, stm32wb07::blue::blue_t>{};
+
+inline constexpr auto crc = instance_t<config::enabled("crc"), "crc", stm32wb07::crc::CRC_BASE, stm32wb07::crc::crc_t>{};
+
+inline constexpr auto dma = instance_t<config::enabled("dma"), "dma", stm32wb07::dma::DMA_BASE, stm32wb07::dma::dma_t>{};
+
+inline constexpr auto dmamux = instance_t<config::enabled("dmamux"), "dmamux", stm32wb07::dmamux::DMAMUX_BASE, stm32wb07::dmamux::dmamux_t>{};
+
+inline constexpr auto flash_ctrl = instance_t<config::enabled("flash_ctrl"), "flash_ctrl", stm32wb07::flash_ctrl::FLASH_CTRL_BASE, stm32wb07::flash_ctrl::flash_ctrl_t>{};
+
+inline constexpr auto globalstatmach = instance_t<config::enabled("globalstatmach"), "globalstatmach", stm32wb07::globalstatmach::GLOBALSTATMACH_BASE, stm32wb07::globalstatmach::globalstatmach_t>{};
+
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32wb07::gpioa::GPIOA_BASE, stm32wb07::gpioa::gpioa_t>{};
+
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32wb07::gpiob::GPIOB_BASE, stm32wb07::gpiob::gpiob_t>{};
+
+inline constexpr auto i2c1 = instance_t<config::enabled("i2c1"), "i2c1", stm32wb07::i2c1::I2C1_BASE, stm32wb07::i2c1::i2c1_t>{};
+
+inline constexpr auto i2c2 = instance_t<config::enabled("i2c2"), "i2c2", stm32wb07::i2c2::I2C2_BASE, stm32wb07::i2c2::i2c2_t>{};
+
+inline constexpr auto iwdg = instance_t<config::enabled("iwdg"), "iwdg", stm32wb07::iwdg::IWDG_BASE, stm32wb07::iwdg::iwdg_t>{};
+
+inline constexpr auto lpuart = instance_t<config::enabled("lpuart"), "lpuart", stm32wb07::lpuart::LPUART_BASE, stm32wb07::lpuart::lpuart_t>{};
+
+inline constexpr auto pka = instance_t<config::enabled("pka"), "pka", stm32wb07::pka::PKA_BASE, stm32wb07::pka::pka_t>{};
+
+inline constexpr auto pwrc = instance_t<config::enabled("pwrc"), "pwrc", stm32wb07::pwrc::PWRC_BASE, stm32wb07::pwrc::pwrc_t>{};
+
+inline constexpr auto radio = instance_t<config::enabled("radio"), "radio", stm32wb07::radio::RADIO_BASE, stm32wb07::radio::radio_t>{};
+
+inline constexpr auto radio_control = instance_t<config::enabled("radio_control"), "radio_control", stm32wb07::radio_control::RADIO_CONTROL_BASE, stm32wb07::radio_control::radio_control_t>{};
+
+inline constexpr auto rcc = instance_t<config::enabled("rcc"), "rcc", stm32wb07::rcc::RCC_BASE, stm32wb07::rcc::rcc_t>{};
+
+inline constexpr auto rng = instance_t<config::enabled("rng"), "rng", stm32wb07::rng::RNG_BASE, stm32wb07::rng::rng_t>{};
+
+inline constexpr auto rrm = instance_t<config::enabled("rrm"), "rrm", stm32wb07::rrm::RRM_BASE, stm32wb07::rrm::rrm_t>{};
+
+inline constexpr auto rtc = instance_t<config::enabled("rtc"), "rtc", stm32wb07::rtc::RTC_BASE, stm32wb07::rtc::rtc_t>{};
+
+inline constexpr auto spi1 = instance_t<config::enabled("spi1"), "spi1", stm32wb07::spi1::SPI1_BASE, stm32wb07::spi1::spi1_t>{};
+
+inline constexpr auto spi2 = instance_t<config::enabled("spi2"), "spi2", stm32wb07::spi2::SPI2_BASE, stm32wb07::spi2::spi2_t>{};
+
+inline constexpr auto spi3 = instance_t<config::enabled("spi3"), "spi3", stm32wb07::spi3::SPI3_BASE, stm32wb07::spi3::spi3_t>{};
+
+inline constexpr auto system_ctrl = instance_t<config::enabled("system_ctrl"), "system_ctrl", stm32wb07::system_ctrl::SYSTEM_CTRL_BASE, stm32wb07::system_ctrl::system_ctrl_t>{};
+
+inline constexpr auto tim1 = instance_t<config::enabled("tim1"), "tim1", stm32wb07::tim1::TIM1_BASE, stm32wb07::tim1::tim1_t>{};
+
+inline constexpr auto usart = instance_t<config::enabled("usart"), "usart", stm32wb07::usart::USART_BASE, stm32wb07::usart::usart_t>{};
+
+inline constexpr auto wakeup = instance_t<config::enabled("wakeup"), "wakeup", stm32wb07::wakeup::WAKEUP_BASE, stm32wb07::wakeup::wakeup_t>{};
+
+} // namespace erworks::stm32

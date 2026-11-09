@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u585 {
 namespace regs {
 
@@ -359,11 +358,3 @@ namespace ramcfgx {
 
 } // namespace ramcfgx
 } // namespace erworks::stm32::stm32u585
-
-namespace erworks::stm32 {
-
-inline constexpr auto ramcfg = stm32u585::ramcfgx::ramcfgx_t<"ramcfg",stm32u585::ramcfg::RAMCFG_BASE>{};
-
-inline constexpr auto sec_ramcfg = stm32u585::ramcfgx::ramcfgx_t<"sec_ramcfg",stm32u585::sec_ramcfg::SEC_RAMCFG_BASE>{};
-
-} // namespace erworks::stm32

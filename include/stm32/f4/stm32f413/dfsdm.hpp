@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32f413 {
 namespace regs {
 
@@ -852,11 +851,3 @@ namespace dfsdmx {
 
 } // namespace dfsdmx
 } // namespace erworks::stm32::stm32f413
-
-namespace erworks::stm32 {
-
-inline constexpr auto dfsdm1 = stm32f413::dfsdmx::dfsdmx_t<"dfsdm1",stm32f413::dfsdm1::DFSDM1_BASE>{};
-
-inline constexpr auto dfsdm2 = stm32f413::dfsdmx::dfsdmx_t<"dfsdm2",stm32f413::dfsdm2::DFSDM2_BASE>{};
-
-} // namespace erworks::stm32

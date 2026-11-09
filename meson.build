@@ -39,7 +39,7 @@ ioc_parse = files('scripts/ioc-parse.py')
 fs.read(ioc_file)
 
 ioc = {}
-ioc_kv = run_command(python3, ioc_parse, '--format', 'kv', ioc_file, check: true)
+ioc_kv = run_command(python3, ioc_parse, ioc_file, check: true)
 foreach line : ioc_kv.stdout().split('\n')
   if line == ''
     continue

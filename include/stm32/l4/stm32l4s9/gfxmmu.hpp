@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32l4s9 {
 namespace regs {
 
@@ -182,9 +181,3 @@ namespace gfxmmu {
 
 } // namespace gfxmmu
 } // namespace erworks::stm32::stm32l4s9
-
-namespace erworks::stm32 {
-
-inline constexpr auto gfxmmu = stm32l4s9::gfxmmu::gfxmmu_t<stm32l4s9::gfxmmu::GFXMMU_BASE>{};
-
-} // namespace erworks::stm32

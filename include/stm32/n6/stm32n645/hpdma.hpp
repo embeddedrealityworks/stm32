@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32n645 {
 namespace regs {
 
@@ -1437,11 +1436,3 @@ namespace hpdmax {
 
 } // namespace hpdmax
 } // namespace erworks::stm32::stm32n645
-
-namespace erworks::stm32 {
-
-inline constexpr auto hpdma = stm32n645::hpdmax::hpdmax_t<"hpdma",stm32n645::hpdma::HPDMA_BASE>{};
-
-inline constexpr auto hpdma_s = stm32n645::hpdmax::hpdmax_t<"hpdma_s",stm32n645::hpdma_s::HPDMA_S_BASE>{};
-
-} // namespace erworks::stm32

@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32f439 {
 namespace regs {
 
@@ -171,9 +170,3 @@ namespace flash {
 
 } // namespace flash
 } // namespace erworks::stm32::stm32f439
-
-namespace erworks::stm32 {
-
-inline constexpr auto flash = stm32f439::flash::flash_t<stm32f439::flash::FLASH_BASE>{};
-
-} // namespace erworks::stm32

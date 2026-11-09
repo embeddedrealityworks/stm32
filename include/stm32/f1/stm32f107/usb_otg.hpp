@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32f107 {
 namespace regs {
 
@@ -1394,15 +1393,3 @@ namespace usb_otg_pwrclk {
 
 } // namespace usb_otg_pwrclk
 } // namespace erworks::stm32::stm32f107
-
-namespace erworks::stm32 {
-
-inline constexpr auto usb_otg_device = stm32f107::usb_otg_device::usb_otg_device_t<stm32f107::usb_otg_device::USB_OTG_DEVICE_BASE>{};
-
-inline constexpr auto usb_otg_global = stm32f107::usb_otg_global::usb_otg_global_t<stm32f107::usb_otg_global::USB_OTG_GLOBAL_BASE>{};
-
-inline constexpr auto usb_otg_host = stm32f107::usb_otg_host::usb_otg_host_t<stm32f107::usb_otg_host::USB_OTG_HOST_BASE>{};
-
-inline constexpr auto usb_otg_pwrclk = stm32f107::usb_otg_pwrclk::usb_otg_pwrclk_t<stm32f107::usb_otg_pwrclk::USB_OTG_PWRCLK_BASE>{};
-
-} // namespace erworks::stm32

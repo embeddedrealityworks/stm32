@@ -36,4 +36,138 @@
 #include "stm32l431/vref.hpp"
 #include "stm32l431/wwdg.hpp"
 
+#include "stm32l431/addresses.hpp"
+#include "../common/instances.hpp"
 #include "../core/cm4.hpp"
+
+namespace erworks::stm32 {
+
+inline constexpr auto adc1 = named_instance_t<config::enabled("adc1"), "adc1", stm32l431::adc1::ADC1_BASE, stm32l431::adcx::adcx_t>{};
+
+inline constexpr auto adc123_common = instance_t<config::enabled("adc123_common"), "adc123_common", stm32l431::adc123_common::ADC123_COMMON_BASE, stm32l431::adc123_common::adc123_common_t>{};
+
+inline constexpr auto adc2 = named_instance_t<config::enabled("adc2"), "adc2", stm32l431::adc2::ADC2_BASE, stm32l431::adcx::adcx_t>{};
+
+inline constexpr auto adc3 = named_instance_t<config::enabled("adc3"), "adc3", stm32l431::adc3::ADC3_BASE, stm32l431::adcx::adcx_t>{};
+
+inline constexpr auto aes = instance_t<config::enabled("aes"), "aes", stm32l431::aes::AES_BASE, stm32l431::aes::aes_t>{};
+
+inline constexpr auto can1 = instance_t<config::enabled("can1"), "can1", stm32l431::can1::CAN1_BASE, stm32l431::can1::can1_t>{};
+
+inline constexpr auto comp = instance_t<config::enabled("comp"), "comp", stm32l431::comp::COMP_BASE, stm32l431::comp::comp_t>{};
+
+inline constexpr auto crc = instance_t<config::enabled("crc"), "crc", stm32l431::crc::CRC_BASE, stm32l431::crc::crc_t>{};
+
+inline constexpr auto crs = instance_t<config::enabled("crs"), "crs", stm32l431::crs::CRS_BASE, stm32l431::crs::crs_t>{};
+
+inline constexpr auto dac1 = instance_t<config::enabled("dac1"), "dac1", stm32l431::dac1::DAC1_BASE, stm32l431::dac1::dac1_t>{};
+
+inline constexpr auto dbgmcu = instance_t<config::enabled("dbgmcu"), "dbgmcu", stm32l431::dbgmcu::DBGMCU_BASE, stm32l431::dbgmcu::dbgmcu_t>{};
+
+inline constexpr auto dfsdm = instance_t<config::enabled("dfsdm"), "dfsdm", stm32l431::dfsdm::DFSDM_BASE, stm32l431::dfsdm::dfsdm_t>{};
+
+inline constexpr auto dma1 = named_instance_t<config::enabled("dma1"), "dma1", stm32l431::dma1::DMA1_BASE, stm32l431::dmax::dmax_t>{};
+
+inline constexpr auto dma2 = named_instance_t<config::enabled("dma2"), "dma2", stm32l431::dma2::DMA2_BASE, stm32l431::dmax::dmax_t>{};
+
+inline constexpr auto exti = instance_t<config::enabled("exti"), "exti", stm32l431::exti::EXTI_BASE, stm32l431::exti::exti_t>{};
+
+inline constexpr auto firewall = instance_t<config::enabled("firewall"), "firewall", stm32l431::firewall::FIREWALL_BASE, stm32l431::firewall::firewall_t>{};
+
+inline constexpr auto flash = instance_t<config::enabled("flash"), "flash", stm32l431::flash::FLASH_BASE, stm32l431::flash::flash_t>{};
+
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32l431::gpioa::GPIOA_BASE, stm32l431::gpioa::gpioa_t>{};
+
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32l431::gpiob::GPIOB_BASE, stm32l431::gpiob::gpiob_t>{};
+
+inline constexpr auto gpioc = named_instance_t<config::enabled("gpioc"), "gpioc", stm32l431::gpioc::GPIOC_BASE, stm32l431::gpiox::gpiox_t>{};
+
+inline constexpr auto gpiod = named_instance_t<config::enabled("gpiod"), "gpiod", stm32l431::gpiod::GPIOD_BASE, stm32l431::gpiox::gpiox_t>{};
+
+inline constexpr auto gpioe = named_instance_t<config::enabled("gpioe"), "gpioe", stm32l431::gpioe::GPIOE_BASE, stm32l431::gpiox::gpiox_t>{};
+
+inline constexpr auto gpiof = named_instance_t<config::enabled("gpiof"), "gpiof", stm32l431::gpiof::GPIOF_BASE, stm32l431::gpiox::gpiox_t>{};
+
+inline constexpr auto gpiog = named_instance_t<config::enabled("gpiog"), "gpiog", stm32l431::gpiog::GPIOG_BASE, stm32l431::gpiox::gpiox_t>{};
+
+inline constexpr auto gpioh = named_instance_t<config::enabled("gpioh"), "gpioh", stm32l431::gpioh::GPIOH_BASE, stm32l431::gpiox::gpiox_t>{};
+
+inline constexpr auto i2c1 = named_instance_t<config::enabled("i2c1"), "i2c1", stm32l431::i2c1::I2C1_BASE, stm32l431::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c2 = named_instance_t<config::enabled("i2c2"), "i2c2", stm32l431::i2c2::I2C2_BASE, stm32l431::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c3 = named_instance_t<config::enabled("i2c3"), "i2c3", stm32l431::i2c3::I2C3_BASE, stm32l431::i2cx::i2cx_t>{};
+
+inline constexpr auto iwdg = instance_t<config::enabled("iwdg"), "iwdg", stm32l431::iwdg::IWDG_BASE, stm32l431::iwdg::iwdg_t>{};
+
+inline constexpr auto lcd = instance_t<config::enabled("lcd"), "lcd", stm32l431::lcd::LCD_BASE, stm32l431::lcd::lcd_t>{};
+
+inline constexpr auto lptim1 = named_instance_t<config::enabled("lptim1"), "lptim1", stm32l431::lptim1::LPTIM1_BASE, stm32l431::lptimx::lptimx_t>{};
+
+inline constexpr auto lptim2 = named_instance_t<config::enabled("lptim2"), "lptim2", stm32l431::lptim2::LPTIM2_BASE, stm32l431::lptimx::lptimx_t>{};
+
+inline constexpr auto lpuart1 = instance_t<config::enabled("lpuart1"), "lpuart1", stm32l431::lpuart1::LPUART1_BASE, stm32l431::lpuart1::lpuart1_t>{};
+
+inline constexpr auto opamp = instance_t<config::enabled("opamp"), "opamp", stm32l431::opamp::OPAMP_BASE, stm32l431::opamp::opamp_t>{};
+
+inline constexpr auto pwr = instance_t<config::enabled("pwr"), "pwr", stm32l431::pwr::PWR_BASE, stm32l431::pwr::pwr_t>{};
+
+inline constexpr auto quadspi = instance_t<config::enabled("quadspi"), "quadspi", stm32l431::quadspi::QUADSPI_BASE, stm32l431::quadspi::quadspi_t>{};
+
+inline constexpr auto rcc = instance_t<config::enabled("rcc"), "rcc", stm32l431::rcc::RCC_BASE, stm32l431::rcc::rcc_t>{};
+
+inline constexpr auto rng = instance_t<config::enabled("rng"), "rng", stm32l431::rng::RNG_BASE, stm32l431::rng::rng_t>{};
+
+inline constexpr auto rtc = instance_t<config::enabled("rtc"), "rtc", stm32l431::rtc::RTC_BASE, stm32l431::rtc::rtc_t>{};
+
+inline constexpr auto sai1 = instance_t<config::enabled("sai1"), "sai1", stm32l431::sai1::SAI1_BASE, stm32l431::sai1::sai1_t>{};
+
+inline constexpr auto sdmmc = instance_t<config::enabled("sdmmc"), "sdmmc", stm32l431::sdmmc::SDMMC_BASE, stm32l431::sdmmc::sdmmc_t>{};
+
+inline constexpr auto spi1 = named_instance_t<config::enabled("spi1"), "spi1", stm32l431::spi1::SPI1_BASE, stm32l431::spix::spix_t>{};
+
+inline constexpr auto spi2 = named_instance_t<config::enabled("spi2"), "spi2", stm32l431::spi2::SPI2_BASE, stm32l431::spix::spix_t>{};
+
+inline constexpr auto spi3 = named_instance_t<config::enabled("spi3"), "spi3", stm32l431::spi3::SPI3_BASE, stm32l431::spix::spix_t>{};
+
+inline constexpr auto swpmi1 = instance_t<config::enabled("swpmi1"), "swpmi1", stm32l431::swpmi1::SWPMI1_BASE, stm32l431::swpmi1::swpmi1_t>{};
+
+inline constexpr auto syscfg = instance_t<config::enabled("syscfg"), "syscfg", stm32l431::syscfg::SYSCFG_BASE, stm32l431::syscfg::syscfg_t>{};
+
+inline constexpr auto tim1 = instance_t<config::enabled("tim1"), "tim1", stm32l431::tim1::TIM1_BASE, stm32l431::tim1::tim1_t>{};
+
+inline constexpr auto tim15 = instance_t<config::enabled("tim15"), "tim15", stm32l431::tim15::TIM15_BASE, stm32l431::tim15::tim15_t>{};
+
+inline constexpr auto tim16 = named_instance_t<config::enabled("tim16"), "tim16", stm32l431::tim16::TIM16_BASE, stm32l431::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim17 = named_instance_t<config::enabled("tim17"), "tim17", stm32l431::tim17::TIM17_BASE, stm32l431::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim2 = instance_t<config::enabled("tim2"), "tim2", stm32l431::tim2::TIM2_BASE, stm32l431::tim2::tim2_t>{};
+
+inline constexpr auto tim3 = instance_t<config::enabled("tim3"), "tim3", stm32l431::tim3::TIM3_BASE, stm32l431::tim3::tim3_t>{};
+
+inline constexpr auto tim4 = named_instance_t<config::enabled("tim4"), "tim4", stm32l431::tim4::TIM4_BASE, stm32l431::timx::timx_t>{};
+
+inline constexpr auto tim5 = named_instance_t<config::enabled("tim5"), "tim5", stm32l431::tim5::TIM5_BASE, stm32l431::timx::timx_t>{};
+
+inline constexpr auto tim6 = named_instance_t<config::enabled("tim6"), "tim6", stm32l431::tim6::TIM6_BASE, stm32l431::timx_v3::timx_v3_t>{};
+
+inline constexpr auto tim7 = named_instance_t<config::enabled("tim7"), "tim7", stm32l431::tim7::TIM7_BASE, stm32l431::timx_v3::timx_v3_t>{};
+
+inline constexpr auto tim8 = instance_t<config::enabled("tim8"), "tim8", stm32l431::tim8::TIM8_BASE, stm32l431::tim8::tim8_t>{};
+
+inline constexpr auto tsc = instance_t<config::enabled("tsc"), "tsc", stm32l431::tsc::TSC_BASE, stm32l431::tsc::tsc_t>{};
+
+inline constexpr auto uart4 = named_instance_t<config::enabled("uart4"), "uart4", stm32l431::uart4::UART4_BASE, stm32l431::usartx::usartx_t>{};
+
+inline constexpr auto usart1 = named_instance_t<config::enabled("usart1"), "usart1", stm32l431::usart1::USART1_BASE, stm32l431::usartx::usartx_t>{};
+
+inline constexpr auto usart2 = named_instance_t<config::enabled("usart2"), "usart2", stm32l431::usart2::USART2_BASE, stm32l431::usartx::usartx_t>{};
+
+inline constexpr auto usart3 = instance_t<config::enabled("usart3"), "usart3", stm32l431::usart3::USART3_BASE, stm32l431::usart3::usart3_t>{};
+
+inline constexpr auto vrefbuf = instance_t<config::enabled("vrefbuf"), "vrefbuf", stm32l431::vrefbuf::VREFBUF_BASE, stm32l431::vrefbuf::vrefbuf_t>{};
+
+inline constexpr auto wwdg = instance_t<config::enabled("wwdg"), "wwdg", stm32l431::wwdg::WWDG_BASE, stm32l431::wwdg::wwdg_t>{};
+
+} // namespace erworks::stm32

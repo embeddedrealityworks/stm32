@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32wb05 {
 namespace regs {
 
@@ -213,9 +212,3 @@ namespace wakeup_reg {
 
 } // namespace wakeup_reg
 } // namespace erworks::stm32::stm32wb05
-
-namespace erworks::stm32 {
-
-inline constexpr auto wakeup_reg = stm32wb05::wakeup_reg::wakeup_reg_t<stm32wb05::wakeup_reg::WAKEUP_REG_BASE>{};
-
-} // namespace erworks::stm32

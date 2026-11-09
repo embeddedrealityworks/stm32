@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32wba55 {
 namespace regs {
 
@@ -702,11 +701,3 @@ namespace gpdmax {
 
 } // namespace gpdmax
 } // namespace erworks::stm32::stm32wba55
-
-namespace erworks::stm32 {
-
-inline constexpr auto gpdma = stm32wba55::gpdmax::gpdmax_t<"gpdma",stm32wba55::gpdma::GPDMA_BASE>{};
-
-inline constexpr auto sec_gpdma = stm32wba55::gpdmax::gpdmax_t<"sec_gpdma",stm32wba55::sec_gpdma::SEC_GPDMA_BASE>{};
-
-} // namespace erworks::stm32

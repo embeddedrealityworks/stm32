@@ -22,4 +22,82 @@
 #include "stm32f410/usart.hpp"
 #include "stm32f410/wwdg.hpp"
 
+#include "stm32f410/addresses.hpp"
+#include "../common/instances.hpp"
 #include "../core/cm4.hpp"
+
+namespace erworks::stm32 {
+
+inline constexpr auto adc1 = instance_t<config::enabled("adc1"), "adc1", stm32f410::adc1::ADC1_BASE, stm32f410::adc1::adc1_t>{};
+
+inline constexpr auto adc_common = instance_t<config::enabled("adc_common"), "adc_common", stm32f410::adc_common::ADC_COMMON_BASE, stm32f410::adc_common::adc_common_t>{};
+
+inline constexpr auto crc = instance_t<config::enabled("crc"), "crc", stm32f410::crc::CRC_BASE, stm32f410::crc::crc_t>{};
+
+inline constexpr auto dac = instance_t<config::enabled("dac"), "dac", stm32f410::dac::DAC_BASE, stm32f410::dac::dac_t>{};
+
+inline constexpr auto dbg = instance_t<config::enabled("dbg"), "dbg", stm32f410::dbg::DBG_BASE, stm32f410::dbg::dbg_t>{};
+
+inline constexpr auto dma1 = named_instance_t<config::enabled("dma1"), "dma1", stm32f410::dma1::DMA1_BASE, stm32f410::dmax::dmax_t>{};
+
+inline constexpr auto dma2 = named_instance_t<config::enabled("dma2"), "dma2", stm32f410::dma2::DMA2_BASE, stm32f410::dmax::dmax_t>{};
+
+inline constexpr auto exti = instance_t<config::enabled("exti"), "exti", stm32f410::exti::EXTI_BASE, stm32f410::exti::exti_t>{};
+
+inline constexpr auto flash = instance_t<config::enabled("flash"), "flash", stm32f410::flash::FLASH_BASE, stm32f410::flash::flash_t>{};
+
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32f410::gpioa::GPIOA_BASE, stm32f410::gpioa::gpioa_t>{};
+
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32f410::gpiob::GPIOB_BASE, stm32f410::gpiob::gpiob_t>{};
+
+inline constexpr auto gpioc = named_instance_t<config::enabled("gpioc"), "gpioc", stm32f410::gpioc::GPIOC_BASE, stm32f410::gpiox::gpiox_t>{};
+
+inline constexpr auto gpioh = named_instance_t<config::enabled("gpioh"), "gpioh", stm32f410::gpioh::GPIOH_BASE, stm32f410::gpiox::gpiox_t>{};
+
+inline constexpr auto i2c1 = named_instance_t<config::enabled("i2c1"), "i2c1", stm32f410::i2c1::I2C1_BASE, stm32f410::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c2 = named_instance_t<config::enabled("i2c2"), "i2c2", stm32f410::i2c2::I2C2_BASE, stm32f410::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c4 = instance_t<config::enabled("i2c4"), "i2c4", stm32f410::i2c4::I2C4_BASE, stm32f410::i2c4::i2c4_t>{};
+
+inline constexpr auto iwdg = instance_t<config::enabled("iwdg"), "iwdg", stm32f410::iwdg::IWDG_BASE, stm32f410::iwdg::iwdg_t>{};
+
+inline constexpr auto lptim1 = instance_t<config::enabled("lptim1"), "lptim1", stm32f410::lptim1::LPTIM1_BASE, stm32f410::lptim1::lptim1_t>{};
+
+inline constexpr auto pwr = instance_t<config::enabled("pwr"), "pwr", stm32f410::pwr::PWR_BASE, stm32f410::pwr::pwr_t>{};
+
+inline constexpr auto rcc = instance_t<config::enabled("rcc"), "rcc", stm32f410::rcc::RCC_BASE, stm32f410::rcc::rcc_t>{};
+
+inline constexpr auto rng = instance_t<config::enabled("rng"), "rng", stm32f410::rng::RNG_BASE, stm32f410::rng::rng_t>{};
+
+inline constexpr auto rtc = instance_t<config::enabled("rtc"), "rtc", stm32f410::rtc::RTC_BASE, stm32f410::rtc::rtc_t>{};
+
+inline constexpr auto spi1 = named_instance_t<config::enabled("spi1"), "spi1", stm32f410::spi1::SPI1_BASE, stm32f410::spix::spix_t>{};
+
+inline constexpr auto spi2 = named_instance_t<config::enabled("spi2"), "spi2", stm32f410::spi2::SPI2_BASE, stm32f410::spix::spix_t>{};
+
+inline constexpr auto spi5 = named_instance_t<config::enabled("spi5"), "spi5", stm32f410::spi5::SPI5_BASE, stm32f410::spix::spix_t>{};
+
+inline constexpr auto syscfg = instance_t<config::enabled("syscfg"), "syscfg", stm32f410::syscfg::SYSCFG_BASE, stm32f410::syscfg::syscfg_t>{};
+
+inline constexpr auto tim1 = named_instance_t<config::enabled("tim1"), "tim1", stm32f410::tim1::TIM1_BASE, stm32f410::timx::timx_t>{};
+
+inline constexpr auto tim11 = instance_t<config::enabled("tim11"), "tim11", stm32f410::tim11::TIM11_BASE, stm32f410::tim11::tim11_t>{};
+
+inline constexpr auto tim5 = instance_t<config::enabled("tim5"), "tim5", stm32f410::tim5::TIM5_BASE, stm32f410::tim5::tim5_t>{};
+
+inline constexpr auto tim6 = instance_t<config::enabled("tim6"), "tim6", stm32f410::tim6::TIM6_BASE, stm32f410::tim6::tim6_t>{};
+
+inline constexpr auto tim8 = named_instance_t<config::enabled("tim8"), "tim8", stm32f410::tim8::TIM8_BASE, stm32f410::timx::timx_t>{};
+
+inline constexpr auto tim9 = instance_t<config::enabled("tim9"), "tim9", stm32f410::tim9::TIM9_BASE, stm32f410::tim9::tim9_t>{};
+
+inline constexpr auto usart1 = named_instance_t<config::enabled("usart1"), "usart1", stm32f410::usart1::USART1_BASE, stm32f410::usartx::usartx_t>{};
+
+inline constexpr auto usart2 = named_instance_t<config::enabled("usart2"), "usart2", stm32f410::usart2::USART2_BASE, stm32f410::usartx::usartx_t>{};
+
+inline constexpr auto usart6 = named_instance_t<config::enabled("usart6"), "usart6", stm32f410::usart6::USART6_BASE, stm32f410::usartx::usartx_t>{};
+
+inline constexpr auto wwdg = instance_t<config::enabled("wwdg"), "wwdg", stm32f410::wwdg::WWDG_BASE, stm32f410::wwdg::wwdg_t>{};
+
+} // namespace erworks::stm32

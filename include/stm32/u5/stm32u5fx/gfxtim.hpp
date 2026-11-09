@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u5fx {
 namespace regs {
 
@@ -524,11 +523,3 @@ namespace gfxtimx {
 
 } // namespace gfxtimx
 } // namespace erworks::stm32::stm32u5fx
-
-namespace erworks::stm32 {
-
-inline constexpr auto gfxtim = stm32u5fx::gfxtimx::gfxtimx_t<"gfxtim",stm32u5fx::gfxtim::GFXTIM_BASE>{};
-
-inline constexpr auto sec_gfxtim = stm32u5fx::gfxtimx::gfxtimx_t<"sec_gfxtim",stm32u5fx::sec_gfxtim::SEC_GFXTIM_BASE>{};
-
-} // namespace erworks::stm32

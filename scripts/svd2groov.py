@@ -758,6 +758,7 @@ def generate_aggregate(
         lines.append(f'#include "{mcu}/{ptype}.hpp"')
     lines.append('')
     lines.append(f'#include "{mcu}/addresses.hpp"')
+    lines.append('#include "../common/instances.hpp"')
     if cpu_variant:
         lines.append(f'#include "../core/{cpu_variant}.hpp"')
     lines.append('')
@@ -772,13 +773,12 @@ def generate_aggregate(
         if p_lower in core_names:
             continue
 
+        # Guarded: a disabled instance never instantiates its group (common/instances.hpp).
         lines.append('')
-        if ns:
-            lines.append(f'inline constexpr auto {p_lower} = {mcu}::{ns}::{ns}_t<'
-                          f'"{p_lower}",{mcu}::{p_lower}::{p_upper}_BASE>{{}};')
-        else:
-            lines.append(f'inline constexpr auto {p_lower} = {mcu}::{p_lower}::{p_lower}_t<'
-                          f'{mcu}::{p_lower}::{p_upper}_BASE>{{}};')
+        helper, group = ('named_instance_t', f'{mcu}::{ns}::{ns}_t') if ns else \
+                        ('instance_t', f'{mcu}::{p_lower}::{p_lower}_t')
+        lines.append(f'inline constexpr auto {p_lower} = {helper}<config::enabled("{p_lower}"), '
+                      f'"{p_lower}", {mcu}::{p_lower}::{p_upper}_BASE, {group}>{{}};')
 
     lines.append('')
     lines.append('} // namespace erworks::stm32')

@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h7b0 {
 namespace regs {
 
@@ -58,15 +57,3 @@ namespace dlybx {
 
 } // namespace dlybx
 } // namespace erworks::stm32::stm32h7b0
-
-namespace erworks::stm32 {
-
-inline constexpr auto delay_block_octospi1 = stm32h7b0::dlybx::dlybx_t<"delay_block_octospi1",stm32h7b0::delay_block_octospi1::DELAY_BLOCK_OCTOSPI1_BASE>{};
-
-inline constexpr auto delay_block_octospi2 = stm32h7b0::dlybx::dlybx_t<"delay_block_octospi2",stm32h7b0::delay_block_octospi2::DELAY_BLOCK_OCTOSPI2_BASE>{};
-
-inline constexpr auto delay_block_sdmmc1 = stm32h7b0::dlybx::dlybx_t<"delay_block_sdmmc1",stm32h7b0::delay_block_sdmmc1::DELAY_BLOCK_SDMMC1_BASE>{};
-
-inline constexpr auto delay_block_sdmmc2 = stm32h7b0::dlybx::dlybx_t<"delay_block_sdmmc2",stm32h7b0::delay_block_sdmmc2::DELAY_BLOCK_SDMMC2_BASE>{};
-
-} // namespace erworks::stm32

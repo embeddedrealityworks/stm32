@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32g030 {
 namespace regs {
 
@@ -437,9 +436,3 @@ namespace adc {
 
 } // namespace adc
 } // namespace erworks::stm32::stm32g030
-
-namespace erworks::stm32 {
-
-inline constexpr auto adc = stm32g030::adc::adc_t<stm32g030::adc::ADC_BASE>{};
-
-} // namespace erworks::stm32

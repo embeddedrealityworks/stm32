@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32wb50_cm4 {
 namespace regs {
 
@@ -485,11 +484,3 @@ namespace dma2 {
 
 } // namespace dma2
 } // namespace erworks::stm32::stm32wb50_cm4
-
-namespace erworks::stm32 {
-
-inline constexpr auto dma1 = stm32wb50_cm4::dma1::dma1_t<stm32wb50_cm4::dma1::DMA1_BASE>{};
-
-inline constexpr auto dma2 = stm32wb50_cm4::dma2::dma2_t<stm32wb50_cm4::dma2::DMA2_BASE>{};
-
-} // namespace erworks::stm32

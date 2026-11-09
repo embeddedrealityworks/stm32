@@ -57,4 +57,252 @@
 #include "stm32h733/vrefbuf.hpp"
 #include "stm32h733/wwdg.hpp"
 
+#include "stm32h733/addresses.hpp"
+#include "../common/instances.hpp"
 #include "../core/cm7.hpp"
+
+namespace erworks::stm32 {
+
+inline constexpr auto adc1 = named_instance_t<config::enabled("adc1"), "adc1", stm32h733::adc1::ADC1_BASE, stm32h733::adcx::adcx_t>{};
+
+inline constexpr auto adc12_common = instance_t<config::enabled("adc12_common"), "adc12_common", stm32h733::adc12_common::ADC12_COMMON_BASE, stm32h733::adc12_common::adc12_common_t>{};
+
+inline constexpr auto adc2 = named_instance_t<config::enabled("adc2"), "adc2", stm32h733::adc2::ADC2_BASE, stm32h733::adcx::adcx_t>{};
+
+inline constexpr auto adc3 = instance_t<config::enabled("adc3"), "adc3", stm32h733::adc3::ADC3_BASE, stm32h733::adc3::adc3_t>{};
+
+inline constexpr auto adc3_common = instance_t<config::enabled("adc3_common"), "adc3_common", stm32h733::adc3_common::ADC3_COMMON_BASE, stm32h733::adc3_common::adc3_common_t>{};
+
+inline constexpr auto axi = instance_t<config::enabled("axi"), "axi", stm32h733::axi::AXI_BASE, stm32h733::axi::axi_t>{};
+
+inline constexpr auto bdma = instance_t<config::enabled("bdma"), "bdma", stm32h733::bdma::BDMA_BASE, stm32h733::bdma::bdma_t>{};
+
+inline constexpr auto can_ccu = instance_t<config::enabled("can_ccu"), "can_ccu", stm32h733::can_ccu::CAN_CCU_BASE, stm32h733::can_ccu::can_ccu_t>{};
+
+inline constexpr auto cec = instance_t<config::enabled("cec"), "cec", stm32h733::cec::CEC_BASE, stm32h733::cec::cec_t>{};
+
+inline constexpr auto comp1 = instance_t<config::enabled("comp1"), "comp1", stm32h733::comp1::COMP1_BASE, stm32h733::comp1::comp1_t>{};
+
+inline constexpr auto cordic = instance_t<config::enabled("cordic"), "cordic", stm32h733::cordic::CORDIC_BASE, stm32h733::cordic::cordic_t>{};
+
+inline constexpr auto crc = instance_t<config::enabled("crc"), "crc", stm32h733::crc::CRC_BASE, stm32h733::crc::crc_t>{};
+
+inline constexpr auto crs = instance_t<config::enabled("crs"), "crs", stm32h733::crs::CRS_BASE, stm32h733::crs::crs_t>{};
+
+inline constexpr auto cryp = instance_t<config::enabled("cryp"), "cryp", stm32h733::cryp::CRYP_BASE, stm32h733::cryp::cryp_t>{};
+
+inline constexpr auto dac = instance_t<config::enabled("dac"), "dac", stm32h733::dac::DAC_BASE, stm32h733::dac::dac_t>{};
+
+inline constexpr auto dbgmcu = instance_t<config::enabled("dbgmcu"), "dbgmcu", stm32h733::dbgmcu::DBGMCU_BASE, stm32h733::dbgmcu::dbgmcu_t>{};
+
+inline constexpr auto dcmi = instance_t<config::enabled("dcmi"), "dcmi", stm32h733::dcmi::DCMI_BASE, stm32h733::dcmi::dcmi_t>{};
+
+inline constexpr auto delay_block_octospi1 = named_instance_t<config::enabled("delay_block_octospi1"), "delay_block_octospi1", stm32h733::delay_block_octospi1::DELAY_BLOCK_OCTOSPI1_BASE, stm32h733::dlybx::dlybx_t>{};
+
+inline constexpr auto delay_block_octospi2 = named_instance_t<config::enabled("delay_block_octospi2"), "delay_block_octospi2", stm32h733::delay_block_octospi2::DELAY_BLOCK_OCTOSPI2_BASE, stm32h733::dlybx::dlybx_t>{};
+
+inline constexpr auto delay_block_sdmmc1 = named_instance_t<config::enabled("delay_block_sdmmc1"), "delay_block_sdmmc1", stm32h733::delay_block_sdmmc1::DELAY_BLOCK_SDMMC1_BASE, stm32h733::dlybx::dlybx_t>{};
+
+inline constexpr auto delay_block_sdmmc2 = named_instance_t<config::enabled("delay_block_sdmmc2"), "delay_block_sdmmc2", stm32h733::delay_block_sdmmc2::DELAY_BLOCK_SDMMC2_BASE, stm32h733::dlybx::dlybx_t>{};
+
+inline constexpr auto dfsdm = instance_t<config::enabled("dfsdm"), "dfsdm", stm32h733::dfsdm::DFSDM_BASE, stm32h733::dfsdm::dfsdm_t>{};
+
+inline constexpr auto dma1 = named_instance_t<config::enabled("dma1"), "dma1", stm32h733::dma1::DMA1_BASE, stm32h733::dmax::dmax_t>{};
+
+inline constexpr auto dma2 = named_instance_t<config::enabled("dma2"), "dma2", stm32h733::dma2::DMA2_BASE, stm32h733::dmax::dmax_t>{};
+
+inline constexpr auto dma2d = instance_t<config::enabled("dma2d"), "dma2d", stm32h733::dma2d::DMA2D_BASE, stm32h733::dma2d::dma2d_t>{};
+
+inline constexpr auto dmamux1 = instance_t<config::enabled("dmamux1"), "dmamux1", stm32h733::dmamux1::DMAMUX1_BASE, stm32h733::dmamux1::dmamux1_t>{};
+
+inline constexpr auto dmamux2 = instance_t<config::enabled("dmamux2"), "dmamux2", stm32h733::dmamux2::DMAMUX2_BASE, stm32h733::dmamux2::dmamux2_t>{};
+
+inline constexpr auto ethernet_mac = instance_t<config::enabled("ethernet_mac"), "ethernet_mac", stm32h733::ethernet_mac::ETHERNET_MAC_BASE, stm32h733::ethernet_mac::ethernet_mac_t>{};
+
+inline constexpr auto exti = instance_t<config::enabled("exti"), "exti", stm32h733::exti::EXTI_BASE, stm32h733::exti::exti_t>{};
+
+inline constexpr auto fdcan1 = named_instance_t<config::enabled("fdcan1"), "fdcan1", stm32h733::fdcan1::FDCAN1_BASE, stm32h733::fdcanx::fdcanx_t>{};
+
+inline constexpr auto fdcan2 = named_instance_t<config::enabled("fdcan2"), "fdcan2", stm32h733::fdcan2::FDCAN2_BASE, stm32h733::fdcanx::fdcanx_t>{};
+
+inline constexpr auto fdcan3 = named_instance_t<config::enabled("fdcan3"), "fdcan3", stm32h733::fdcan3::FDCAN3_BASE, stm32h733::fdcanx::fdcanx_t>{};
+
+inline constexpr auto flash = instance_t<config::enabled("flash"), "flash", stm32h733::flash::FLASH_BASE, stm32h733::flash::flash_t>{};
+
+inline constexpr auto fmac = instance_t<config::enabled("fmac"), "fmac", stm32h733::fmac::FMAC_BASE, stm32h733::fmac::fmac_t>{};
+
+inline constexpr auto fmc = instance_t<config::enabled("fmc"), "fmc", stm32h733::fmc::FMC_BASE, stm32h733::fmc::fmc_t>{};
+
+inline constexpr auto gpioa = named_instance_t<config::enabled("gpioa"), "gpioa", stm32h733::gpioa::GPIOA_BASE, stm32h733::gpiox::gpiox_t>{};
+
+inline constexpr auto gpiob = named_instance_t<config::enabled("gpiob"), "gpiob", stm32h733::gpiob::GPIOB_BASE, stm32h733::gpiox::gpiox_t>{};
+
+inline constexpr auto gpioc = named_instance_t<config::enabled("gpioc"), "gpioc", stm32h733::gpioc::GPIOC_BASE, stm32h733::gpiox::gpiox_t>{};
+
+inline constexpr auto gpiod = named_instance_t<config::enabled("gpiod"), "gpiod", stm32h733::gpiod::GPIOD_BASE, stm32h733::gpiox::gpiox_t>{};
+
+inline constexpr auto gpioe = named_instance_t<config::enabled("gpioe"), "gpioe", stm32h733::gpioe::GPIOE_BASE, stm32h733::gpiox::gpiox_t>{};
+
+inline constexpr auto gpiof = named_instance_t<config::enabled("gpiof"), "gpiof", stm32h733::gpiof::GPIOF_BASE, stm32h733::gpiox::gpiox_t>{};
+
+inline constexpr auto gpiog = named_instance_t<config::enabled("gpiog"), "gpiog", stm32h733::gpiog::GPIOG_BASE, stm32h733::gpiox::gpiox_t>{};
+
+inline constexpr auto gpioh = named_instance_t<config::enabled("gpioh"), "gpioh", stm32h733::gpioh::GPIOH_BASE, stm32h733::gpiox::gpiox_t>{};
+
+inline constexpr auto gpioj = named_instance_t<config::enabled("gpioj"), "gpioj", stm32h733::gpioj::GPIOJ_BASE, stm32h733::gpiox::gpiox_t>{};
+
+inline constexpr auto gpiok = named_instance_t<config::enabled("gpiok"), "gpiok", stm32h733::gpiok::GPIOK_BASE, stm32h733::gpiox::gpiox_t>{};
+
+inline constexpr auto hash = instance_t<config::enabled("hash"), "hash", stm32h733::hash::HASH_BASE, stm32h733::hash::hash_t>{};
+
+inline constexpr auto hsem = instance_t<config::enabled("hsem"), "hsem", stm32h733::hsem::HSEM_BASE, stm32h733::hsem::hsem_t>{};
+
+inline constexpr auto i2c1 = named_instance_t<config::enabled("i2c1"), "i2c1", stm32h733::i2c1::I2C1_BASE, stm32h733::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c2 = named_instance_t<config::enabled("i2c2"), "i2c2", stm32h733::i2c2::I2C2_BASE, stm32h733::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c3 = named_instance_t<config::enabled("i2c3"), "i2c3", stm32h733::i2c3::I2C3_BASE, stm32h733::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c4 = named_instance_t<config::enabled("i2c4"), "i2c4", stm32h733::i2c4::I2C4_BASE, stm32h733::i2cx::i2cx_t>{};
+
+inline constexpr auto i2c5 = named_instance_t<config::enabled("i2c5"), "i2c5", stm32h733::i2c5::I2C5_BASE, stm32h733::i2cx::i2cx_t>{};
+
+inline constexpr auto iwdg1 = instance_t<config::enabled("iwdg1"), "iwdg1", stm32h733::iwdg1::IWDG1_BASE, stm32h733::iwdg1::iwdg1_t>{};
+
+inline constexpr auto lptim1 = named_instance_t<config::enabled("lptim1"), "lptim1", stm32h733::lptim1::LPTIM1_BASE, stm32h733::lptimx::lptimx_t>{};
+
+inline constexpr auto lptim2 = named_instance_t<config::enabled("lptim2"), "lptim2", stm32h733::lptim2::LPTIM2_BASE, stm32h733::lptimx::lptimx_t>{};
+
+inline constexpr auto lptim3 = named_instance_t<config::enabled("lptim3"), "lptim3", stm32h733::lptim3::LPTIM3_BASE, stm32h733::lptimx_v2::lptimx_v2_t>{};
+
+inline constexpr auto lptim4 = named_instance_t<config::enabled("lptim4"), "lptim4", stm32h733::lptim4::LPTIM4_BASE, stm32h733::lptimx_v2::lptimx_v2_t>{};
+
+inline constexpr auto lptim5 = named_instance_t<config::enabled("lptim5"), "lptim5", stm32h733::lptim5::LPTIM5_BASE, stm32h733::lptimx_v2::lptimx_v2_t>{};
+
+inline constexpr auto lpuart1 = instance_t<config::enabled("lpuart1"), "lpuart1", stm32h733::lpuart1::LPUART1_BASE, stm32h733::lpuart1::lpuart1_t>{};
+
+inline constexpr auto ltdc = instance_t<config::enabled("ltdc"), "ltdc", stm32h733::ltdc::LTDC_BASE, stm32h733::ltdc::ltdc_t>{};
+
+inline constexpr auto mdios = instance_t<config::enabled("mdios"), "mdios", stm32h733::mdios::MDIOS_BASE, stm32h733::mdios::mdios_t>{};
+
+inline constexpr auto mdma = instance_t<config::enabled("mdma"), "mdma", stm32h733::mdma::MDMA_BASE, stm32h733::mdma::mdma_t>{};
+
+inline constexpr auto octospi1 = named_instance_t<config::enabled("octospi1"), "octospi1", stm32h733::octospi1::OCTOSPI1_BASE, stm32h733::octospix::octospix_t>{};
+
+inline constexpr auto octospi2 = named_instance_t<config::enabled("octospi2"), "octospi2", stm32h733::octospi2::OCTOSPI2_BASE, stm32h733::octospix::octospix_t>{};
+
+inline constexpr auto octospii_o_manager = instance_t<config::enabled("octospii_o_manager"), "octospii_o_manager", stm32h733::octospii_o_manager::OCTOSPII_O_MANAGER_BASE, stm32h733::octospii_o_manager::octospii_o_manager_t>{};
+
+inline constexpr auto opamp = instance_t<config::enabled("opamp"), "opamp", stm32h733::opamp::OPAMP_BASE, stm32h733::opamp::opamp_t>{};
+
+inline constexpr auto otfdec1 = named_instance_t<config::enabled("otfdec1"), "otfdec1", stm32h733::otfdec1::OTFDEC1_BASE, stm32h733::otfdecx::otfdecx_t>{};
+
+inline constexpr auto otfdec2 = named_instance_t<config::enabled("otfdec2"), "otfdec2", stm32h733::otfdec2::OTFDEC2_BASE, stm32h733::otfdecx::otfdecx_t>{};
+
+inline constexpr auto otg1_hs_device = instance_t<config::enabled("otg1_hs_device"), "otg1_hs_device", stm32h733::otg1_hs_device::OTG1_HS_DEVICE_BASE, stm32h733::otg1_hs_device::otg1_hs_device_t>{};
+
+inline constexpr auto otg1_hs_global = instance_t<config::enabled("otg1_hs_global"), "otg1_hs_global", stm32h733::otg1_hs_global::OTG1_HS_GLOBAL_BASE, stm32h733::otg1_hs_global::otg1_hs_global_t>{};
+
+inline constexpr auto otg1_hs_host = instance_t<config::enabled("otg1_hs_host"), "otg1_hs_host", stm32h733::otg1_hs_host::OTG1_HS_HOST_BASE, stm32h733::otg1_hs_host::otg1_hs_host_t>{};
+
+inline constexpr auto otg1_hs_pwrclk = instance_t<config::enabled("otg1_hs_pwrclk"), "otg1_hs_pwrclk", stm32h733::otg1_hs_pwrclk::OTG1_HS_PWRCLK_BASE, stm32h733::otg1_hs_pwrclk::otg1_hs_pwrclk_t>{};
+
+inline constexpr auto pssi = instance_t<config::enabled("pssi"), "pssi", stm32h733::pssi::PSSI_BASE, stm32h733::pssi::pssi_t>{};
+
+inline constexpr auto pwr = instance_t<config::enabled("pwr"), "pwr", stm32h733::pwr::PWR_BASE, stm32h733::pwr::pwr_t>{};
+
+inline constexpr auto ramecc1 = instance_t<config::enabled("ramecc1"), "ramecc1", stm32h733::ramecc1::RAMECC1_BASE, stm32h733::ramecc1::ramecc1_t>{};
+
+inline constexpr auto ramecc2 = instance_t<config::enabled("ramecc2"), "ramecc2", stm32h733::ramecc2::RAMECC2_BASE, stm32h733::ramecc2::ramecc2_t>{};
+
+inline constexpr auto ramecc3 = instance_t<config::enabled("ramecc3"), "ramecc3", stm32h733::ramecc3::RAMECC3_BASE, stm32h733::ramecc3::ramecc3_t>{};
+
+inline constexpr auto rcc = instance_t<config::enabled("rcc"), "rcc", stm32h733::rcc::RCC_BASE, stm32h733::rcc::rcc_t>{};
+
+inline constexpr auto rng = instance_t<config::enabled("rng"), "rng", stm32h733::rng::RNG_BASE, stm32h733::rng::rng_t>{};
+
+inline constexpr auto rtc = instance_t<config::enabled("rtc"), "rtc", stm32h733::rtc::RTC_BASE, stm32h733::rtc::rtc_t>{};
+
+inline constexpr auto sai1 = named_instance_t<config::enabled("sai1"), "sai1", stm32h733::sai1::SAI1_BASE, stm32h733::saix::saix_t>{};
+
+inline constexpr auto sai4 = named_instance_t<config::enabled("sai4"), "sai4", stm32h733::sai4::SAI4_BASE, stm32h733::saix::saix_t>{};
+
+inline constexpr auto sdmmc1 = named_instance_t<config::enabled("sdmmc1"), "sdmmc1", stm32h733::sdmmc1::SDMMC1_BASE, stm32h733::sdmmcx::sdmmcx_t>{};
+
+inline constexpr auto sdmmc2 = named_instance_t<config::enabled("sdmmc2"), "sdmmc2", stm32h733::sdmmc2::SDMMC2_BASE, stm32h733::sdmmcx::sdmmcx_t>{};
+
+inline constexpr auto spdifrx = instance_t<config::enabled("spdifrx"), "spdifrx", stm32h733::spdifrx::SPDIFRX_BASE, stm32h733::spdifrx::spdifrx_t>{};
+
+inline constexpr auto spi1 = named_instance_t<config::enabled("spi1"), "spi1", stm32h733::spi1::SPI1_BASE, stm32h733::spix::spix_t>{};
+
+inline constexpr auto spi2 = named_instance_t<config::enabled("spi2"), "spi2", stm32h733::spi2::SPI2_BASE, stm32h733::spix::spix_t>{};
+
+inline constexpr auto spi3 = named_instance_t<config::enabled("spi3"), "spi3", stm32h733::spi3::SPI3_BASE, stm32h733::spix::spix_t>{};
+
+inline constexpr auto spi4 = named_instance_t<config::enabled("spi4"), "spi4", stm32h733::spi4::SPI4_BASE, stm32h733::spix::spix_t>{};
+
+inline constexpr auto spi5 = named_instance_t<config::enabled("spi5"), "spi5", stm32h733::spi5::SPI5_BASE, stm32h733::spix::spix_t>{};
+
+inline constexpr auto spi6 = named_instance_t<config::enabled("spi6"), "spi6", stm32h733::spi6::SPI6_BASE, stm32h733::spix::spix_t>{};
+
+inline constexpr auto swpmi = instance_t<config::enabled("swpmi"), "swpmi", stm32h733::swpmi::SWPMI_BASE, stm32h733::swpmi::swpmi_t>{};
+
+inline constexpr auto syscfg = instance_t<config::enabled("syscfg"), "syscfg", stm32h733::syscfg::SYSCFG_BASE, stm32h733::syscfg::syscfg_t>{};
+
+inline constexpr auto tim1 = named_instance_t<config::enabled("tim1"), "tim1", stm32h733::tim1::TIM1_BASE, stm32h733::timx::timx_t>{};
+
+inline constexpr auto tim12 = named_instance_t<config::enabled("tim12"), "tim12", stm32h733::tim12::TIM12_BASE, stm32h733::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim13 = named_instance_t<config::enabled("tim13"), "tim13", stm32h733::tim13::TIM13_BASE, stm32h733::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim14 = named_instance_t<config::enabled("tim14"), "tim14", stm32h733::tim14::TIM14_BASE, stm32h733::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim15 = instance_t<config::enabled("tim15"), "tim15", stm32h733::tim15::TIM15_BASE, stm32h733::tim15::tim15_t>{};
+
+inline constexpr auto tim16 = instance_t<config::enabled("tim16"), "tim16", stm32h733::tim16::TIM16_BASE, stm32h733::tim16::tim16_t>{};
+
+inline constexpr auto tim17 = instance_t<config::enabled("tim17"), "tim17", stm32h733::tim17::TIM17_BASE, stm32h733::tim17::tim17_t>{};
+
+inline constexpr auto tim2 = named_instance_t<config::enabled("tim2"), "tim2", stm32h733::tim2::TIM2_BASE, stm32h733::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim23 = named_instance_t<config::enabled("tim23"), "tim23", stm32h733::tim23::TIM23_BASE, stm32h733::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim24 = named_instance_t<config::enabled("tim24"), "tim24", stm32h733::tim24::TIM24_BASE, stm32h733::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim3 = named_instance_t<config::enabled("tim3"), "tim3", stm32h733::tim3::TIM3_BASE, stm32h733::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim4 = named_instance_t<config::enabled("tim4"), "tim4", stm32h733::tim4::TIM4_BASE, stm32h733::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim5 = named_instance_t<config::enabled("tim5"), "tim5", stm32h733::tim5::TIM5_BASE, stm32h733::timx_v2::timx_v2_t>{};
+
+inline constexpr auto tim6 = named_instance_t<config::enabled("tim6"), "tim6", stm32h733::tim6::TIM6_BASE, stm32h733::timx_v3::timx_v3_t>{};
+
+inline constexpr auto tim7 = named_instance_t<config::enabled("tim7"), "tim7", stm32h733::tim7::TIM7_BASE, stm32h733::timx_v3::timx_v3_t>{};
+
+inline constexpr auto tim8 = named_instance_t<config::enabled("tim8"), "tim8", stm32h733::tim8::TIM8_BASE, stm32h733::timx::timx_t>{};
+
+inline constexpr auto uart4 = named_instance_t<config::enabled("uart4"), "uart4", stm32h733::uart4::UART4_BASE, stm32h733::usartx::usartx_t>{};
+
+inline constexpr auto uart5 = named_instance_t<config::enabled("uart5"), "uart5", stm32h733::uart5::UART5_BASE, stm32h733::usartx::usartx_t>{};
+
+inline constexpr auto uart7 = named_instance_t<config::enabled("uart7"), "uart7", stm32h733::uart7::UART7_BASE, stm32h733::usartx::usartx_t>{};
+
+inline constexpr auto uart8 = named_instance_t<config::enabled("uart8"), "uart8", stm32h733::uart8::UART8_BASE, stm32h733::usartx::usartx_t>{};
+
+inline constexpr auto uart9 = named_instance_t<config::enabled("uart9"), "uart9", stm32h733::uart9::UART9_BASE, stm32h733::usartx::usartx_t>{};
+
+inline constexpr auto usart1 = named_instance_t<config::enabled("usart1"), "usart1", stm32h733::usart1::USART1_BASE, stm32h733::usartx::usartx_t>{};
+
+inline constexpr auto usart10 = named_instance_t<config::enabled("usart10"), "usart10", stm32h733::usart10::USART10_BASE, stm32h733::usartx::usartx_t>{};
+
+inline constexpr auto usart2 = named_instance_t<config::enabled("usart2"), "usart2", stm32h733::usart2::USART2_BASE, stm32h733::usartx::usartx_t>{};
+
+inline constexpr auto usart3 = named_instance_t<config::enabled("usart3"), "usart3", stm32h733::usart3::USART3_BASE, stm32h733::usartx::usartx_t>{};
+
+inline constexpr auto usart6 = named_instance_t<config::enabled("usart6"), "usart6", stm32h733::usart6::USART6_BASE, stm32h733::usartx::usartx_t>{};
+
+inline constexpr auto vrefbuf = instance_t<config::enabled("vrefbuf"), "vrefbuf", stm32h733::vrefbuf::VREFBUF_BASE, stm32h733::vrefbuf::vrefbuf_t>{};
+
+inline constexpr auto wwdg1 = instance_t<config::enabled("wwdg1"), "wwdg1", stm32h733::wwdg1::WWDG1_BASE, stm32h733::wwdg1::wwdg1_t>{};
+
+} // namespace erworks::stm32

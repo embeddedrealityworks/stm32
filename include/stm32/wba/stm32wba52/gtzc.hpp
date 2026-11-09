@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32wba52 {
 namespace regs {
 
@@ -810,27 +809,3 @@ namespace gtzcx_v4 {
 
 } // namespace gtzcx_v4
 } // namespace erworks::stm32::stm32wba52
-
-namespace erworks::stm32 {
-
-inline constexpr auto gtzc1_mpcbb1 = stm32wba52::gtzcx_v3::gtzcx_v3_t<"gtzc1_mpcbb1",stm32wba52::gtzc1_mpcbb1::GTZC1_MPCBB1_BASE>{};
-
-inline constexpr auto gtzc1_mpcbb2 = stm32wba52::gtzcx_v3::gtzcx_v3_t<"gtzc1_mpcbb2",stm32wba52::gtzc1_mpcbb2::GTZC1_MPCBB2_BASE>{};
-
-inline constexpr auto gtzc1_mpcbb6 = stm32wba52::gtzcx_v4::gtzcx_v4_t<"gtzc1_mpcbb6",stm32wba52::gtzc1_mpcbb6::GTZC1_MPCBB6_BASE>{};
-
-inline constexpr auto gtzc1_tzic = stm32wba52::gtzcx_v2::gtzcx_v2_t<"gtzc1_tzic",stm32wba52::gtzc1_tzic::GTZC1_TZIC_BASE>{};
-
-inline constexpr auto gtzc1_tzsc = stm32wba52::gtzcx::gtzcx_t<"gtzc1_tzsc",stm32wba52::gtzc1_tzsc::GTZC1_TZSC_BASE>{};
-
-inline constexpr auto sec_gtzc1_mpcbb1 = stm32wba52::gtzcx_v3::gtzcx_v3_t<"sec_gtzc1_mpcbb1",stm32wba52::sec_gtzc1_mpcbb1::SEC_GTZC1_MPCBB1_BASE>{};
-
-inline constexpr auto sec_gtzc1_mpcbb2 = stm32wba52::gtzcx_v3::gtzcx_v3_t<"sec_gtzc1_mpcbb2",stm32wba52::sec_gtzc1_mpcbb2::SEC_GTZC1_MPCBB2_BASE>{};
-
-inline constexpr auto sec_gtzc1_mpcbb6 = stm32wba52::gtzcx_v4::gtzcx_v4_t<"sec_gtzc1_mpcbb6",stm32wba52::sec_gtzc1_mpcbb6::SEC_GTZC1_MPCBB6_BASE>{};
-
-inline constexpr auto sec_gtzc1_tzic = stm32wba52::gtzcx_v2::gtzcx_v2_t<"sec_gtzc1_tzic",stm32wba52::sec_gtzc1_tzic::SEC_GTZC1_TZIC_BASE>{};
-
-inline constexpr auto sec_gtzc1_tzsc = stm32wba52::gtzcx::gtzcx_t<"sec_gtzc1_tzsc",stm32wba52::sec_gtzc1_tzsc::SEC_GTZC1_TZSC_BASE>{};
-
-} // namespace erworks::stm32

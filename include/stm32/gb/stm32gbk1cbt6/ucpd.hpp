@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32gbk1cbt6 {
 namespace regs {
 
@@ -334,9 +333,3 @@ namespace ucpd1 {
 
 } // namespace ucpd1
 } // namespace erworks::stm32::stm32gbk1cbt6
-
-namespace erworks::stm32 {
-
-inline constexpr auto ucpd1 = stm32gbk1cbt6::ucpd1::ucpd1_t<stm32gbk1cbt6::ucpd1::UCPD1_BASE>{};
-
-} // namespace erworks::stm32

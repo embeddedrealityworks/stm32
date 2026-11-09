@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32wl33 {
 namespace regs {
 
@@ -293,9 +292,3 @@ namespace lcsc {
 
 } // namespace lcsc
 } // namespace erworks::stm32::stm32wl33
-
-namespace erworks::stm32 {
-
-inline constexpr auto lcsc = stm32wl33::lcsc::lcsc_t<stm32wl33::lcsc::LCSC_BASE>{};
-
-} // namespace erworks::stm32

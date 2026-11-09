@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32n655 {
 namespace regs {
 
@@ -501,19 +500,3 @@ namespace xspix {
 
 } // namespace xspix
 } // namespace erworks::stm32::stm32n655
-
-namespace erworks::stm32 {
-
-inline constexpr auto xspi1 = stm32n655::xspix::xspix_t<"xspi1",stm32n655::xspi1::XSPI1_BASE>{};
-
-inline constexpr auto xspi1_s = stm32n655::xspix::xspix_t<"xspi1_s",stm32n655::xspi1_s::XSPI1_S_BASE>{};
-
-inline constexpr auto xspi2 = stm32n655::xspix::xspix_t<"xspi2",stm32n655::xspi2::XSPI2_BASE>{};
-
-inline constexpr auto xspi2_s = stm32n655::xspix::xspix_t<"xspi2_s",stm32n655::xspi2_s::XSPI2_S_BASE>{};
-
-inline constexpr auto xspi3 = stm32n655::xspix::xspix_t<"xspi3",stm32n655::xspi3::XSPI3_BASE>{};
-
-inline constexpr auto xspi3_s = stm32n655::xspix::xspix_t<"xspi3_s",stm32n655::xspi3_s::XSPI3_S_BASE>{};
-
-} // namespace erworks::stm32

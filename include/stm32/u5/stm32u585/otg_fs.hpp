@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u585 {
 namespace regs {
 
@@ -1587,11 +1586,3 @@ namespace otg_fsx {
 
 } // namespace otg_fsx
 } // namespace erworks::stm32::stm32u585
-
-namespace erworks::stm32 {
-
-inline constexpr auto otg_fs = stm32u585::otg_fsx::otg_fsx_t<"otg_fs",stm32u585::otg_fs::OTG_FS_BASE>{};
-
-inline constexpr auto sec_otg_fs = stm32u585::otg_fsx::otg_fsx_t<"sec_otg_fs",stm32u585::sec_otg_fs::SEC_OTG_FS_BASE>{};
-
-} // namespace erworks::stm32

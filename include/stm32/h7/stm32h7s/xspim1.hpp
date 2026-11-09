@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h7s {
 namespace regs {
 
@@ -42,9 +41,3 @@ namespace xspim1 {
 
 } // namespace xspim1
 } // namespace erworks::stm32::stm32h7s
-
-namespace erworks::stm32 {
-
-inline constexpr auto xspim1 = stm32h7s::xspim1::xspim1_t<stm32h7s::xspim1::XSPIM1_BASE>{};
-
-} // namespace erworks::stm32

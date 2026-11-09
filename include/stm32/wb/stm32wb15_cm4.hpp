@@ -28,4 +28,76 @@
 #include "stm32wb15_cm4/usart.hpp"
 #include "stm32wb15_cm4/wwdg.hpp"
 
+#include "stm32wb15_cm4/addresses.hpp"
+#include "../common/instances.hpp"
 #include "../core/cm4.hpp"
+
+namespace erworks::stm32 {
+
+inline constexpr auto adc = instance_t<config::enabled("adc"), "adc", stm32wb15_cm4::adc::ADC_BASE, stm32wb15_cm4::adc::adc_t>{};
+
+inline constexpr auto aes2 = instance_t<config::enabled("aes2"), "aes2", stm32wb15_cm4::aes2::AES2_BASE, stm32wb15_cm4::aes2::aes2_t>{};
+
+inline constexpr auto comp = instance_t<config::enabled("comp"), "comp", stm32wb15_cm4::comp::COMP_BASE, stm32wb15_cm4::comp::comp_t>{};
+
+inline constexpr auto crc = instance_t<config::enabled("crc"), "crc", stm32wb15_cm4::crc::CRC_BASE, stm32wb15_cm4::crc::crc_t>{};
+
+inline constexpr auto dbgmcu = instance_t<config::enabled("dbgmcu"), "dbgmcu", stm32wb15_cm4::dbgmcu::DBGMCU_BASE, stm32wb15_cm4::dbgmcu::dbgmcu_t>{};
+
+inline constexpr auto dma1 = instance_t<config::enabled("dma1"), "dma1", stm32wb15_cm4::dma1::DMA1_BASE, stm32wb15_cm4::dma1::dma1_t>{};
+
+inline constexpr auto dmamux = instance_t<config::enabled("dmamux"), "dmamux", stm32wb15_cm4::dmamux::DMAMUX_BASE, stm32wb15_cm4::dmamux::dmamux_t>{};
+
+inline constexpr auto exti = instance_t<config::enabled("exti"), "exti", stm32wb15_cm4::exti::EXTI_BASE, stm32wb15_cm4::exti::exti_t>{};
+
+inline constexpr auto flash = instance_t<config::enabled("flash"), "flash", stm32wb15_cm4::flash::FLASH_BASE, stm32wb15_cm4::flash::flash_t>{};
+
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32wb15_cm4::gpioa::GPIOA_BASE, stm32wb15_cm4::gpioa::gpioa_t>{};
+
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32wb15_cm4::gpiob::GPIOB_BASE, stm32wb15_cm4::gpiob::gpiob_t>{};
+
+inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32wb15_cm4::gpioc::GPIOC_BASE, stm32wb15_cm4::gpioc::gpioc_t>{};
+
+inline constexpr auto gpioe = instance_t<config::enabled("gpioe"), "gpioe", stm32wb15_cm4::gpioe::GPIOE_BASE, stm32wb15_cm4::gpioe::gpioe_t>{};
+
+inline constexpr auto gpioh = instance_t<config::enabled("gpioh"), "gpioh", stm32wb15_cm4::gpioh::GPIOH_BASE, stm32wb15_cm4::gpioh::gpioh_t>{};
+
+inline constexpr auto hsem = instance_t<config::enabled("hsem"), "hsem", stm32wb15_cm4::hsem::HSEM_BASE, stm32wb15_cm4::hsem::hsem_t>{};
+
+inline constexpr auto i2c1 = instance_t<config::enabled("i2c1"), "i2c1", stm32wb15_cm4::i2c1::I2C1_BASE, stm32wb15_cm4::i2c1::i2c1_t>{};
+
+inline constexpr auto ipcc = instance_t<config::enabled("ipcc"), "ipcc", stm32wb15_cm4::ipcc::IPCC_BASE, stm32wb15_cm4::ipcc::ipcc_t>{};
+
+inline constexpr auto iwdg = instance_t<config::enabled("iwdg"), "iwdg", stm32wb15_cm4::iwdg::IWDG_BASE, stm32wb15_cm4::iwdg::iwdg_t>{};
+
+inline constexpr auto lptim1 = named_instance_t<config::enabled("lptim1"), "lptim1", stm32wb15_cm4::lptim1::LPTIM1_BASE, stm32wb15_cm4::lptimx::lptimx_t>{};
+
+inline constexpr auto lptim2 = named_instance_t<config::enabled("lptim2"), "lptim2", stm32wb15_cm4::lptim2::LPTIM2_BASE, stm32wb15_cm4::lptimx::lptimx_t>{};
+
+inline constexpr auto lpuart1 = instance_t<config::enabled("lpuart1"), "lpuart1", stm32wb15_cm4::lpuart1::LPUART1_BASE, stm32wb15_cm4::lpuart1::lpuart1_t>{};
+
+inline constexpr auto pka = instance_t<config::enabled("pka"), "pka", stm32wb15_cm4::pka::PKA_BASE, stm32wb15_cm4::pka::pka_t>{};
+
+inline constexpr auto pwr = instance_t<config::enabled("pwr"), "pwr", stm32wb15_cm4::pwr::PWR_BASE, stm32wb15_cm4::pwr::pwr_t>{};
+
+inline constexpr auto rcc = instance_t<config::enabled("rcc"), "rcc", stm32wb15_cm4::rcc::RCC_BASE, stm32wb15_cm4::rcc::rcc_t>{};
+
+inline constexpr auto rng = instance_t<config::enabled("rng"), "rng", stm32wb15_cm4::rng::RNG_BASE, stm32wb15_cm4::rng::rng_t>{};
+
+inline constexpr auto rtc = instance_t<config::enabled("rtc"), "rtc", stm32wb15_cm4::rtc::RTC_BASE, stm32wb15_cm4::rtc::rtc_t>{};
+
+inline constexpr auto spi1 = instance_t<config::enabled("spi1"), "spi1", stm32wb15_cm4::spi1::SPI1_BASE, stm32wb15_cm4::spi1::spi1_t>{};
+
+inline constexpr auto syscfg = instance_t<config::enabled("syscfg"), "syscfg", stm32wb15_cm4::syscfg::SYSCFG_BASE, stm32wb15_cm4::syscfg::syscfg_t>{};
+
+inline constexpr auto tim1 = instance_t<config::enabled("tim1"), "tim1", stm32wb15_cm4::tim1::TIM1_BASE, stm32wb15_cm4::tim1::tim1_t>{};
+
+inline constexpr auto tim2 = instance_t<config::enabled("tim2"), "tim2", stm32wb15_cm4::tim2::TIM2_BASE, stm32wb15_cm4::tim2::tim2_t>{};
+
+inline constexpr auto tsc = instance_t<config::enabled("tsc"), "tsc", stm32wb15_cm4::tsc::TSC_BASE, stm32wb15_cm4::tsc::tsc_t>{};
+
+inline constexpr auto usart1 = instance_t<config::enabled("usart1"), "usart1", stm32wb15_cm4::usart1::USART1_BASE, stm32wb15_cm4::usart1::usart1_t>{};
+
+inline constexpr auto wwdg = instance_t<config::enabled("wwdg"), "wwdg", stm32wb15_cm4::wwdg::WWDG_BASE, stm32wb15_cm4::wwdg::wwdg_t>{};
+
+} // namespace erworks::stm32

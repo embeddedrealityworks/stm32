@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u545 {
 namespace regs {
 
@@ -830,11 +829,3 @@ namespace mdfx {
 
 } // namespace mdfx
 } // namespace erworks::stm32::stm32u545
-
-namespace erworks::stm32 {
-
-inline constexpr auto mdf1 = stm32u545::mdfx::mdfx_t<"mdf1",stm32u545::mdf1::MDF1_BASE>{};
-
-inline constexpr auto sec_mdf1 = stm32u545::mdfx::mdfx_t<"sec_mdf1",stm32u545::sec_mdf1::SEC_MDF1_BASE>{};
-
-} // namespace erworks::stm32

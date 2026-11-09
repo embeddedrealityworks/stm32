@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h563 {
 namespace regs {
 
@@ -78,11 +77,3 @@ namespace cordicx {
 
 } // namespace cordicx
 } // namespace erworks::stm32::stm32h563
-
-namespace erworks::stm32 {
-
-inline constexpr auto cordic = stm32h563::cordicx::cordicx_t<"cordic",stm32h563::cordic::CORDIC_BASE>{};
-
-inline constexpr auto sec_cordic = stm32h563::cordicx::cordicx_t<"sec_cordic",stm32h563::sec_cordic::SEC_CORDIC_BASE>{};
-
-} // namespace erworks::stm32

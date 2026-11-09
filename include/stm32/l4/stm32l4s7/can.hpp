@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32l4s7 {
 namespace regs {
 
@@ -964,9 +963,3 @@ namespace can1 {
 
 } // namespace can1
 } // namespace erworks::stm32::stm32l4s7
-
-namespace erworks::stm32 {
-
-inline constexpr auto can1 = stm32l4s7::can1::can1_t<stm32l4s7::can1::CAN1_BASE>{};
-
-} // namespace erworks::stm32

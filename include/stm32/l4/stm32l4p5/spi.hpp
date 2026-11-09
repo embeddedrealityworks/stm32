@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32l4p5 {
 namespace regs {
 
@@ -170,13 +169,3 @@ namespace spix {
 
 } // namespace spix
 } // namespace erworks::stm32::stm32l4p5
-
-namespace erworks::stm32 {
-
-inline constexpr auto spi1 = stm32l4p5::spix::spix_t<"spi1",stm32l4p5::spi1::SPI1_BASE>{};
-
-inline constexpr auto spi2 = stm32l4p5::spix::spix_t<"spi2",stm32l4p5::spi2::SPI2_BASE>{};
-
-inline constexpr auto spi3 = stm32l4p5::spix::spix_t<"spi3",stm32l4p5::spi3::SPI3_BASE>{};
-
-} // namespace erworks::stm32

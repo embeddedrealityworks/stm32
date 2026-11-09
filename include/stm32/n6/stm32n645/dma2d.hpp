@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32n645 {
 namespace regs {
 
@@ -2945,11 +2944,3 @@ namespace dma2dx {
 
 } // namespace dma2dx
 } // namespace erworks::stm32::stm32n645
-
-namespace erworks::stm32 {
-
-inline constexpr auto dma2d = stm32n645::dma2dx::dma2dx_t<"dma2d",stm32n645::dma2d::DMA2D_BASE>{};
-
-inline constexpr auto dma2d_s = stm32n645::dma2dx::dma2dx_t<"dma2d_s",stm32n645::dma2d_s::DMA2D_S_BASE>{};
-
-} // namespace erworks::stm32

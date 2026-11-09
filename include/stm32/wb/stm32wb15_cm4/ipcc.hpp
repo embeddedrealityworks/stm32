@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32wb15_cm4 {
 namespace regs {
 
@@ -137,9 +136,3 @@ namespace ipcc {
 
 } // namespace ipcc
 } // namespace erworks::stm32::stm32wb15_cm4
-
-namespace erworks::stm32 {
-
-inline constexpr auto ipcc = stm32wb15_cm4::ipcc::ipcc_t<stm32wb15_cm4::ipcc::IPCC_BASE>{};
-
-} // namespace erworks::stm32

@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h7s {
 namespace regs {
 
@@ -1005,29 +1004,3 @@ namespace gpioo {
 
 } // namespace gpioo
 } // namespace erworks::stm32::stm32h7s
-
-namespace erworks::stm32 {
-
-inline constexpr auto gpioa = stm32h7s::gpioa::gpioa_t<stm32h7s::gpioa::GPIOA_BASE>{};
-
-inline constexpr auto gpiob = stm32h7s::gpiob::gpiob_t<stm32h7s::gpiob::GPIOB_BASE>{};
-
-inline constexpr auto gpioc = stm32h7s::gpioc::gpioc_t<stm32h7s::gpioc::GPIOC_BASE>{};
-
-inline constexpr auto gpiod = stm32h7s::gpiod::gpiod_t<stm32h7s::gpiod::GPIOD_BASE>{};
-
-inline constexpr auto gpioe = stm32h7s::gpioe::gpioe_t<stm32h7s::gpioe::GPIOE_BASE>{};
-
-inline constexpr auto gpiof = stm32h7s::gpiof::gpiof_t<stm32h7s::gpiof::GPIOF_BASE>{};
-
-inline constexpr auto gpiog = stm32h7s::gpiog::gpiog_t<stm32h7s::gpiog::GPIOG_BASE>{};
-
-inline constexpr auto gpioh = stm32h7s::gpioh::gpioh_t<stm32h7s::gpioh::GPIOH_BASE>{};
-
-inline constexpr auto gpiom = stm32h7s::gpiom::gpiom_t<stm32h7s::gpiom::GPIOM_BASE>{};
-
-inline constexpr auto gpion = stm32h7s::gpion::gpion_t<stm32h7s::gpion::GPION_BASE>{};
-
-inline constexpr auto gpioo = stm32h7s::gpioo::gpioo_t<stm32h7s::gpioo::GPIOO_BASE>{};
-
-} // namespace erworks::stm32

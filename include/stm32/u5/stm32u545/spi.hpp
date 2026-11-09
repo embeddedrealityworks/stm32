@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u545 {
 namespace regs {
 
@@ -322,19 +321,3 @@ namespace spix {
 
 } // namespace spix
 } // namespace erworks::stm32::stm32u545
-
-namespace erworks::stm32 {
-
-inline constexpr auto sec_spi1 = stm32u545::spix::spix_t<"sec_spi1",stm32u545::sec_spi1::SEC_SPI1_BASE>{};
-
-inline constexpr auto sec_spi2 = stm32u545::spix::spix_t<"sec_spi2",stm32u545::sec_spi2::SEC_SPI2_BASE>{};
-
-inline constexpr auto sec_spi3 = stm32u545::spix::spix_t<"sec_spi3",stm32u545::sec_spi3::SEC_SPI3_BASE>{};
-
-inline constexpr auto spi1 = stm32u545::spix::spix_t<"spi1",stm32u545::spi1::SPI1_BASE>{};
-
-inline constexpr auto spi2 = stm32u545::spix::spix_t<"spi2",stm32u545::spi2::SPI2_BASE>{};
-
-inline constexpr auto spi3 = stm32u545::spix::spix_t<"spi3",stm32u545::spi3::SPI3_BASE>{};
-
-} // namespace erworks::stm32

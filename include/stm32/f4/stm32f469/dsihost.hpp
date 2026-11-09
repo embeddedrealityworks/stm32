@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32f469 {
 namespace regs {
 
@@ -1477,9 +1476,3 @@ namespace dsihost {
 
 } // namespace dsihost
 } // namespace erworks::stm32::stm32f469
-
-namespace erworks::stm32 {
-
-inline constexpr auto dsihost = stm32f469::dsihost::dsihost_t<stm32f469::dsihost::DSIHOST_BASE>{};
-
-} // namespace erworks::stm32

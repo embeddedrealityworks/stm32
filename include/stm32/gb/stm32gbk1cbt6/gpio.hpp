@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32gbk1cbt6 {
 namespace regs {
 
@@ -493,21 +492,3 @@ namespace gpiob {
 
 } // namespace gpiob
 } // namespace erworks::stm32::stm32gbk1cbt6
-
-namespace erworks::stm32 {
-
-inline constexpr auto gpioa = stm32gbk1cbt6::gpioa::gpioa_t<stm32gbk1cbt6::gpioa::GPIOA_BASE>{};
-
-inline constexpr auto gpiob = stm32gbk1cbt6::gpiob::gpiob_t<stm32gbk1cbt6::gpiob::GPIOB_BASE>{};
-
-inline constexpr auto gpioc = stm32gbk1cbt6::gpiox::gpiox_t<"gpioc",stm32gbk1cbt6::gpioc::GPIOC_BASE>{};
-
-inline constexpr auto gpiod = stm32gbk1cbt6::gpiox::gpiox_t<"gpiod",stm32gbk1cbt6::gpiod::GPIOD_BASE>{};
-
-inline constexpr auto gpioe = stm32gbk1cbt6::gpiox::gpiox_t<"gpioe",stm32gbk1cbt6::gpioe::GPIOE_BASE>{};
-
-inline constexpr auto gpiof = stm32gbk1cbt6::gpiox::gpiox_t<"gpiof",stm32gbk1cbt6::gpiof::GPIOF_BASE>{};
-
-inline constexpr auto gpiog = stm32gbk1cbt6::gpiox::gpiox_t<"gpiog",stm32gbk1cbt6::gpiog::GPIOG_BASE>{};
-
-} // namespace erworks::stm32

@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u585 {
 namespace regs {
 
@@ -392,9 +391,3 @@ namespace dbgmcu {
 
 } // namespace dbgmcu
 } // namespace erworks::stm32::stm32u585
-
-namespace erworks::stm32 {
-
-inline constexpr auto dbgmcu = stm32u585::dbgmcu::dbgmcu_t<stm32u585::dbgmcu::DBGMCU_BASE>{};
-
-} // namespace erworks::stm32

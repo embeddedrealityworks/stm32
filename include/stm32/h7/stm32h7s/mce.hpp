@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h7s {
 namespace regs {
 
@@ -782,13 +781,3 @@ namespace mcex {
 
 } // namespace mcex
 } // namespace erworks::stm32::stm32h7s
-
-namespace erworks::stm32 {
-
-inline constexpr auto mce1 = stm32h7s::mcex::mcex_t<"mce1",stm32h7s::mce1::MCE1_BASE>{};
-
-inline constexpr auto mce2 = stm32h7s::mcex::mcex_t<"mce2",stm32h7s::mce2::MCE2_BASE>{};
-
-inline constexpr auto mce3 = stm32h7s::mcex::mcex_t<"mce3",stm32h7s::mce3::MCE3_BASE>{};
-
-} // namespace erworks::stm32

@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h7a3 {
 namespace regs {
 
@@ -224,9 +223,3 @@ namespace ramecc {
 
 } // namespace ramecc
 } // namespace erworks::stm32::stm32h7a3
-
-namespace erworks::stm32 {
-
-inline constexpr auto ramecc = stm32h7a3::ramecc::ramecc_t<stm32h7a3::ramecc::RAMECC_BASE>{};
-
-} // namespace erworks::stm32

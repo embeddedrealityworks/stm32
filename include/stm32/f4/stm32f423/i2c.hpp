@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32f423 {
 namespace regs {
 
@@ -514,15 +513,3 @@ namespace fmpi2c {
 
 } // namespace fmpi2c
 } // namespace erworks::stm32::stm32f423
-
-namespace erworks::stm32 {
-
-inline constexpr auto fmpi2c = stm32f423::fmpi2c::fmpi2c_t<stm32f423::fmpi2c::FMPI2C_BASE>{};
-
-inline constexpr auto i2c1 = stm32f423::i2cx::i2cx_t<"i2c1",stm32f423::i2c1::I2C1_BASE>{};
-
-inline constexpr auto i2c2 = stm32f423::i2cx::i2cx_t<"i2c2",stm32f423::i2c2::I2C2_BASE>{};
-
-inline constexpr auto i2c3 = stm32f423::i2cx::i2cx_t<"i2c3",stm32f423::i2c3::I2C3_BASE>{};
-
-} // namespace erworks::stm32

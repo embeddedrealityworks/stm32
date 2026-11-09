@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32l552 {
 namespace regs {
 
@@ -822,19 +821,3 @@ namespace adcx_v3 {
 
 } // namespace adcx_v3
 } // namespace erworks::stm32::stm32l552
-
-namespace erworks::stm32 {
-
-inline constexpr auto adc1 = stm32l552::adcx::adcx_t<"adc1",stm32l552::adc1::ADC1_BASE>{};
-
-inline constexpr auto adc2 = stm32l552::adcx_v2::adcx_v2_t<"adc2",stm32l552::adc2::ADC2_BASE>{};
-
-inline constexpr auto adc_common = stm32l552::adcx_v3::adcx_v3_t<"adc_common",stm32l552::adc_common::ADC_COMMON_BASE>{};
-
-inline constexpr auto sec_adc1 = stm32l552::adcx::adcx_t<"sec_adc1",stm32l552::sec_adc1::SEC_ADC1_BASE>{};
-
-inline constexpr auto sec_adc2 = stm32l552::adcx_v2::adcx_v2_t<"sec_adc2",stm32l552::sec_adc2::SEC_ADC2_BASE>{};
-
-inline constexpr auto sec_adc_common = stm32l552::adcx_v3::adcx_v3_t<"sec_adc_common",stm32l552::sec_adc_common::SEC_ADC_COMMON_BASE>{};
-
-} // namespace erworks::stm32

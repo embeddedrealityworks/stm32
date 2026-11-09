@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u375 {
 namespace regs {
 
@@ -240,11 +239,3 @@ namespace usbx {
 
 } // namespace usbx
 } // namespace erworks::stm32::stm32u375
-
-namespace erworks::stm32 {
-
-inline constexpr auto sec_usb = stm32u375::usbx::usbx_t<"sec_usb",stm32u375::sec_usb::SEC_USB_BASE>{};
-
-inline constexpr auto usb = stm32u375::usbx::usbx_t<"usb",stm32u375::usb::USB_BASE>{};
-
-} // namespace erworks::stm32

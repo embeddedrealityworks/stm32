@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h562 {
 namespace regs {
 
@@ -249,11 +248,3 @@ namespace dcmix {
 
 } // namespace dcmix
 } // namespace erworks::stm32::stm32h562
-
-namespace erworks::stm32 {
-
-inline constexpr auto dcmi = stm32h562::dcmix::dcmix_t<"dcmi",stm32h562::dcmi::DCMI_BASE>{};
-
-inline constexpr auto sec_dcmi = stm32h562::dcmix::dcmix_t<"sec_dcmi",stm32h562::sec_dcmi::SEC_DCMI_BASE>{};
-
-} // namespace erworks::stm32

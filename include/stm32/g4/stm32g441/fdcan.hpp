@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32g441 {
 namespace regs {
 
@@ -793,11 +792,3 @@ namespace fdcanx {
 
 } // namespace fdcanx
 } // namespace erworks::stm32::stm32g441
-
-namespace erworks::stm32 {
-
-inline constexpr auto fdcan = stm32g441::fdcanx::fdcanx_t<"fdcan",stm32g441::fdcan::FDCAN_BASE>{};
-
-inline constexpr auto fdcan1 = stm32g441::fdcanx::fdcanx_t<"fdcan1",stm32g441::fdcan1::FDCAN1_BASE>{};
-
-} // namespace erworks::stm32

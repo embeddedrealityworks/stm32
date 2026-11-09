@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32f746 {
 namespace regs {
 
@@ -179,9 +178,3 @@ namespace spdif_rx {
 
 } // namespace spdif_rx
 } // namespace erworks::stm32::stm32f746
-
-namespace erworks::stm32 {
-
-inline constexpr auto spdif_rx = stm32f746::spdif_rx::spdif_rx_t<stm32f746::spdif_rx::SPDIF_RX_BASE>{};
-
-} // namespace erworks::stm32

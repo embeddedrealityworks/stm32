@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u385 {
 namespace regs {
 
@@ -727,15 +726,3 @@ namespace i3cx {
 
 } // namespace i3cx
 } // namespace erworks::stm32::stm32u385
-
-namespace erworks::stm32 {
-
-inline constexpr auto i3c1 = stm32u385::i3cx::i3cx_t<"i3c1",stm32u385::i3c1::I3C1_BASE>{};
-
-inline constexpr auto i3c2 = stm32u385::i3cx::i3cx_t<"i3c2",stm32u385::i3c2::I3C2_BASE>{};
-
-inline constexpr auto sec_i3c1 = stm32u385::i3cx::i3cx_t<"sec_i3c1",stm32u385::sec_i3c1::SEC_I3C1_BASE>{};
-
-inline constexpr auto sec_i3c2 = stm32u385::i3cx::i3cx_t<"sec_i3c2",stm32u385::sec_i3c2::SEC_I3C2_BASE>{};
-
-} // namespace erworks::stm32

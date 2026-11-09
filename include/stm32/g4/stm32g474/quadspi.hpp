@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32g474 {
 namespace regs {
 
@@ -276,9 +275,3 @@ namespace quadspi {
 
 } // namespace quadspi
 } // namespace erworks::stm32::stm32g474
-
-namespace erworks::stm32 {
-
-inline constexpr auto quadspi = stm32g474::quadspi::quadspi_t<stm32g474::quadspi::QUADSPI_BASE>{};
-
-} // namespace erworks::stm32

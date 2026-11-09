@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h73x {
 namespace regs {
 
@@ -398,9 +397,3 @@ namespace dac {
 
 } // namespace dac
 } // namespace erworks::stm32::stm32h73x
-
-namespace erworks::stm32 {
-
-inline constexpr auto dac = stm32h73x::dac::dac_t<stm32h73x::dac::DAC_BASE>{};
-
-} // namespace erworks::stm32

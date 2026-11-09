@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h7s {
 namespace regs {
 
@@ -267,9 +266,3 @@ namespace ramcfg {
 
 } // namespace ramcfg
 } // namespace erworks::stm32::stm32h7s
-
-namespace erworks::stm32 {
-
-inline constexpr auto ramcfg = stm32h7s::ramcfg::ramcfg_t<stm32h7s::ramcfg::RAMCFG_BASE>{};
-
-} // namespace erworks::stm32

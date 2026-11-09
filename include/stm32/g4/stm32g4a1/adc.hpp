@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32g4a1 {
 namespace regs {
 
@@ -875,17 +874,3 @@ namespace adc3 {
 
 } // namespace adc3
 } // namespace erworks::stm32::stm32g4a1
-
-namespace erworks::stm32 {
-
-inline constexpr auto adc1 = stm32g4a1::adcx::adcx_t<"adc1",stm32g4a1::adc1::ADC1_BASE>{};
-
-inline constexpr auto adc12_common = stm32g4a1::adcx_v2::adcx_v2_t<"adc12_common",stm32g4a1::adc12_common::ADC12_COMMON_BASE>{};
-
-inline constexpr auto adc2 = stm32g4a1::adcx::adcx_t<"adc2",stm32g4a1::adc2::ADC2_BASE>{};
-
-inline constexpr auto adc3 = stm32g4a1::adc3::adc3_t<stm32g4a1::adc3::ADC3_BASE>{};
-
-inline constexpr auto adc345_common = stm32g4a1::adcx_v2::adcx_v2_t<"adc345_common",stm32g4a1::adc345_common::ADC345_COMMON_BASE>{};
-
-} // namespace erworks::stm32

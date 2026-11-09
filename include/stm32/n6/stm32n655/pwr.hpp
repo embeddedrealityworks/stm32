@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32n655 {
 namespace regs {
 
@@ -414,11 +413,3 @@ namespace pwrx {
 
 } // namespace pwrx
 } // namespace erworks::stm32::stm32n655
-
-namespace erworks::stm32 {
-
-inline constexpr auto pwr = stm32n655::pwrx::pwrx_t<"pwr",stm32n655::pwr::PWR_BASE>{};
-
-inline constexpr auto pwr_s = stm32n655::pwrx::pwrx_t<"pwr_s",stm32n655::pwr_s::PWR_S_BASE>{};
-
-} // namespace erworks::stm32

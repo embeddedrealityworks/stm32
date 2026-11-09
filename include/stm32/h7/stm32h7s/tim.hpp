@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h7s {
 namespace regs {
 
@@ -2844,35 +2843,3 @@ namespace tim17 {
 
 } // namespace tim17
 } // namespace erworks::stm32::stm32h7s
-
-namespace erworks::stm32 {
-
-inline constexpr auto tim1 = stm32h7s::tim1::tim1_t<stm32h7s::tim1::TIM1_BASE>{};
-
-inline constexpr auto tim12 = stm32h7s::tim12::tim12_t<stm32h7s::tim12::TIM12_BASE>{};
-
-inline constexpr auto tim13 = stm32h7s::tim13::tim13_t<stm32h7s::tim13::TIM13_BASE>{};
-
-inline constexpr auto tim14 = stm32h7s::tim14::tim14_t<stm32h7s::tim14::TIM14_BASE>{};
-
-inline constexpr auto tim15 = stm32h7s::tim15::tim15_t<stm32h7s::tim15::TIM15_BASE>{};
-
-inline constexpr auto tim16 = stm32h7s::tim16::tim16_t<stm32h7s::tim16::TIM16_BASE>{};
-
-inline constexpr auto tim17 = stm32h7s::tim17::tim17_t<stm32h7s::tim17::TIM17_BASE>{};
-
-inline constexpr auto tim2 = stm32h7s::tim2::tim2_t<stm32h7s::tim2::TIM2_BASE>{};
-
-inline constexpr auto tim3 = stm32h7s::tim3::tim3_t<stm32h7s::tim3::TIM3_BASE>{};
-
-inline constexpr auto tim4 = stm32h7s::tim4::tim4_t<stm32h7s::tim4::TIM4_BASE>{};
-
-inline constexpr auto tim5 = stm32h7s::tim5::tim5_t<stm32h7s::tim5::TIM5_BASE>{};
-
-inline constexpr auto tim6 = stm32h7s::tim6::tim6_t<stm32h7s::tim6::TIM6_BASE>{};
-
-inline constexpr auto tim7 = stm32h7s::tim7::tim7_t<stm32h7s::tim7::TIM7_BASE>{};
-
-inline constexpr auto tim9 = stm32h7s::tim9::tim9_t<stm32h7s::tim9::TIM9_BASE>{};
-
-} // namespace erworks::stm32

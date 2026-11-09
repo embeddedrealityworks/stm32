@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h723 {
 namespace regs {
 
@@ -208,9 +207,3 @@ namespace swpmi {
 
 } // namespace swpmi
 } // namespace erworks::stm32::stm32h723
-
-namespace erworks::stm32 {
-
-inline constexpr auto swpmi = stm32h723::swpmi::swpmi_t<stm32h723::swpmi::SWPMI_BASE>{};
-
-} // namespace erworks::stm32

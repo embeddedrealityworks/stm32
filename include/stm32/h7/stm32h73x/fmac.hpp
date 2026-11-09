@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h73x {
 namespace regs {
 
@@ -179,9 +178,3 @@ namespace fmac {
 
 } // namespace fmac
 } // namespace erworks::stm32::stm32h73x
-
-namespace erworks::stm32 {
-
-inline constexpr auto fmac = stm32h73x::fmac::fmac_t<stm32h73x::fmac::FMAC_BASE>{};
-
-} // namespace erworks::stm32

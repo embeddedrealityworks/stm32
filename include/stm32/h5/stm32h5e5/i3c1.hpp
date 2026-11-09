@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h5e5 {
 namespace regs {
 
@@ -725,15 +724,3 @@ namespace i3c1x {
 
 } // namespace i3c1x
 } // namespace erworks::stm32::stm32h5e5
-
-namespace erworks::stm32 {
-
-inline constexpr auto i3c1 = stm32h5e5::i3c1x::i3c1x_t<"i3c1",stm32h5e5::i3c1::I3C1_BASE>{};
-
-inline constexpr auto i3c1_s = stm32h5e5::i3c1x::i3c1x_t<"i3c1_s",stm32h5e5::i3c1_s::I3C1_S_BASE>{};
-
-inline constexpr auto i3c2 = stm32h5e5::i3c1x::i3c1x_t<"i3c2",stm32h5e5::i3c2::I3C2_BASE>{};
-
-inline constexpr auto i3c2_s = stm32h5e5::i3c1x::i3c1x_t<"i3c2_s",stm32h5e5::i3c2_s::I3C2_S_BASE>{};
-
-} // namespace erworks::stm32

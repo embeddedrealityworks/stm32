@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h742 {
 namespace regs {
 
@@ -2342,13 +2341,3 @@ namespace ethernet_mac {
 
 } // namespace ethernet_mac
 } // namespace erworks::stm32::stm32h742
-
-namespace erworks::stm32 {
-
-inline constexpr auto ethernet_dma = stm32h742::ethernet_dma::ethernet_dma_t<stm32h742::ethernet_dma::ETHERNET_DMA_BASE>{};
-
-inline constexpr auto ethernet_mac = stm32h742::ethernet_mac::ethernet_mac_t<stm32h742::ethernet_mac::ETHERNET_MAC_BASE>{};
-
-inline constexpr auto ethernet_mtl = stm32h742::ethernet_mtl::ethernet_mtl_t<stm32h742::ethernet_mtl::ETHERNET_MTL_BASE>{};
-
-} // namespace erworks::stm32

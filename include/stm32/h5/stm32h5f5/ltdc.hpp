@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32h5f5 {
 namespace regs {
 
@@ -554,11 +553,3 @@ namespace ltdcx {
 
 } // namespace ltdcx
 } // namespace erworks::stm32::stm32h5f5
-
-namespace erworks::stm32 {
-
-inline constexpr auto ltdc = stm32h5f5::ltdcx::ltdcx_t<"ltdc",stm32h5f5::ltdc::LTDC_BASE>{};
-
-inline constexpr auto ltdc_s = stm32h5f5::ltdcx::ltdcx_t<"ltdc_s",stm32h5f5::ltdc_s::LTDC_S_BASE>{};
-
-} // namespace erworks::stm32

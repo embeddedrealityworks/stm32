@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32f479 {
 namespace regs {
 
@@ -451,29 +450,3 @@ namespace gpioa {
 
 } // namespace gpioa
 } // namespace erworks::stm32::stm32f479
-
-namespace erworks::stm32 {
-
-inline constexpr auto gpioa = stm32f479::gpioa::gpioa_t<stm32f479::gpioa::GPIOA_BASE>{};
-
-inline constexpr auto gpiob = stm32f479::gpiob::gpiob_t<stm32f479::gpiob::GPIOB_BASE>{};
-
-inline constexpr auto gpioc = stm32f479::gpiox::gpiox_t<"gpioc",stm32f479::gpioc::GPIOC_BASE>{};
-
-inline constexpr auto gpiod = stm32f479::gpiox::gpiox_t<"gpiod",stm32f479::gpiod::GPIOD_BASE>{};
-
-inline constexpr auto gpioe = stm32f479::gpiox::gpiox_t<"gpioe",stm32f479::gpioe::GPIOE_BASE>{};
-
-inline constexpr auto gpiof = stm32f479::gpiox::gpiox_t<"gpiof",stm32f479::gpiof::GPIOF_BASE>{};
-
-inline constexpr auto gpiog = stm32f479::gpiox::gpiox_t<"gpiog",stm32f479::gpiog::GPIOG_BASE>{};
-
-inline constexpr auto gpioh = stm32f479::gpiox::gpiox_t<"gpioh",stm32f479::gpioh::GPIOH_BASE>{};
-
-inline constexpr auto gpioi = stm32f479::gpiox::gpiox_t<"gpioi",stm32f479::gpioi::GPIOI_BASE>{};
-
-inline constexpr auto gpioj = stm32f479::gpiox::gpiox_t<"gpioj",stm32f479::gpioj::GPIOJ_BASE>{};
-
-inline constexpr auto gpiok = stm32f479::gpiox::gpiox_t<"gpiok",stm32f479::gpiok::GPIOK_BASE>{};
-
-} // namespace erworks::stm32

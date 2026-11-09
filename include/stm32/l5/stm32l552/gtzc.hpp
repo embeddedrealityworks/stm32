@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32l552 {
 namespace regs {
 
@@ -4086,19 +4085,3 @@ namespace gtzc_mpcbb2 {
 
 } // namespace gtzc_mpcbb2
 } // namespace erworks::stm32::stm32l552
-
-namespace erworks::stm32 {
-
-inline constexpr auto gtzc_mpcbb1 = stm32l552::gtzc_mpcbb1::gtzc_mpcbb1_t<stm32l552::gtzc_mpcbb1::GTZC_MPCBB1_BASE>{};
-
-inline constexpr auto gtzc_mpcbb2 = stm32l552::gtzc_mpcbb2::gtzc_mpcbb2_t<stm32l552::gtzc_mpcbb2::GTZC_MPCBB2_BASE>{};
-
-inline constexpr auto gtzc_tzic = stm32l552::gtzcx::gtzcx_t<"gtzc_tzic",stm32l552::gtzc_tzic::GTZC_TZIC_BASE>{};
-
-inline constexpr auto gtzc_tzsc = stm32l552::gtzcx_v2::gtzcx_v2_t<"gtzc_tzsc",stm32l552::gtzc_tzsc::GTZC_TZSC_BASE>{};
-
-inline constexpr auto sec_gtzc_tzic = stm32l552::gtzcx::gtzcx_t<"sec_gtzc_tzic",stm32l552::sec_gtzc_tzic::SEC_GTZC_TZIC_BASE>{};
-
-inline constexpr auto sec_gtzc_tzsc = stm32l552::gtzcx_v2::gtzcx_v2_t<"sec_gtzc_tzsc",stm32l552::sec_gtzc_tzsc::SEC_GTZC_TZSC_BASE>{};
-
-} // namespace erworks::stm32

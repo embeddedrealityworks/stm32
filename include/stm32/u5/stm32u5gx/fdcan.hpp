@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u5gx {
 namespace regs {
 
@@ -793,15 +792,3 @@ namespace fdcanx {
 
 } // namespace fdcanx
 } // namespace erworks::stm32::stm32u5gx
-
-namespace erworks::stm32 {
-
-inline constexpr auto fdcan1 = stm32u5gx::fdcanx::fdcanx_t<"fdcan1",stm32u5gx::fdcan1::FDCAN1_BASE>{};
-
-inline constexpr auto fdcan1_ram = stm32u5gx::fdcanx::fdcanx_t<"fdcan1_ram",stm32u5gx::fdcan1_ram::FDCAN1_RAM_BASE>{};
-
-inline constexpr auto sec_fdcan1 = stm32u5gx::fdcanx::fdcanx_t<"sec_fdcan1",stm32u5gx::sec_fdcan1::SEC_FDCAN1_BASE>{};
-
-inline constexpr auto sec_fdcan1_ram = stm32u5gx::fdcanx::fdcanx_t<"sec_fdcan1_ram",stm32u5gx::sec_fdcan1_ram::SEC_FDCAN1_RAM_BASE>{};
-
-} // namespace erworks::stm32

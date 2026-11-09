@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32f479 {
 namespace regs {
 
@@ -87,9 +86,3 @@ namespace iwdg {
 
 } // namespace iwdg
 } // namespace erworks::stm32::stm32f479
-
-namespace erworks::stm32 {
-
-inline constexpr auto iwdg = stm32f479::iwdg::iwdg_t<stm32f479::iwdg::IWDG_BASE>{};
-
-} // namespace erworks::stm32

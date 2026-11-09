@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32u599 {
 namespace regs {
 
@@ -263,11 +262,3 @@ namespace syscfgx {
 
 } // namespace syscfgx
 } // namespace erworks::stm32::stm32u599
-
-namespace erworks::stm32 {
-
-inline constexpr auto sec_syscfg = stm32u599::syscfgx::syscfgx_t<"sec_syscfg",stm32u599::sec_syscfg::SEC_SYSCFG_BASE>{};
-
-inline constexpr auto syscfg = stm32u599::syscfgx::syscfgx_t<"syscfg",stm32u599::syscfg::SYSCFG_BASE>{};
-
-} // namespace erworks::stm32

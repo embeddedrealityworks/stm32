@@ -3,7 +3,6 @@
 #include <groov/groov.hpp>
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "addresses.hpp"
 namespace erworks::stm32::stm32n655 {
 namespace regs {
 
@@ -2813,11 +2812,3 @@ namespace dcmippx {
 
 } // namespace dcmippx
 } // namespace erworks::stm32::stm32n655
-
-namespace erworks::stm32 {
-
-inline constexpr auto dcmipp = stm32n655::dcmippx::dcmippx_t<"dcmipp",stm32n655::dcmipp::DCMIPP_BASE>{};
-
-inline constexpr auto dcmipp_s = stm32n655::dcmippx::dcmippx_t<"dcmipp_s",stm32n655::dcmipp_s::DCMIPP_S_BASE>{};
-
-} // namespace erworks::stm32
