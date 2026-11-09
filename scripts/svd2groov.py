@@ -636,8 +636,6 @@ def emit_shared_files(registry: RegisterRegistry, groups: GroupRegistry,
 
 
 # ---------------------------------------------------------------------------
-# Code generation: addresses header
-# ---------------------------------------------------------------------------
 
 
 def generate_addresses_header(mcu: str, peripherals: list[Peripheral]) -> str:
@@ -676,10 +674,17 @@ def generate_aggregate(
     for ptype in sorted({key[0] for key in periph_groups.values()}):
         lines.append(f'#include "../peripherals/{ptype}.hpp"')
     lines.append('')
-    lines.append(f'#include "{mcu}/addresses.hpp"')
     lines.append('#include "../common/instances.hpp"')
     if cpu_variant:
         lines.append(f'#include "../core/{cpu_variant}.hpp"')
+    lines.append('')
+    lines.append(f'namespace erworks::stm32::{mcu} {{')
+    for p in sorted(peripherals, key=lambda p: p.name.lower()):
+        p_lower, p_upper = p.name.lower(), p.name.upper()
+        lines.append(
+            f'namespace {p_lower} {{ inline constexpr std::uint32_t {p_upper}_BASE = '
+            f'{format_address(p.base_address)}; }} // namespace {p_lower}')
+    lines.append(f'}} // namespace erworks::stm32::{mcu}')
     lines.append('')
     lines.append('namespace erworks::stm32 {')
 
@@ -767,15 +772,9 @@ def emit_mcu_files(mcu_data: MCUData, groups: GroupRegistry, output_base: Path,
                    src_base: Path) -> None:
     mcu = mcu_data.mcu
     family_dir = output_base / family_from_mcu(mcu)
-    mcu_dir = family_dir / mcu
-
-    # Fully regenerated, nothing hand-written: wipe stale layout.
-    if mcu_dir.exists():
-        shutil.rmtree(mcu_dir)
-    mcu_dir.mkdir(parents=True, exist_ok=True)
-
-    (mcu_dir / 'addresses.hpp').write_text(
-        generate_addresses_header(mcu, mcu_data.peripherals))
+    # Old layout's <family>/<mcu>/ directory; everything is in the aggregate now.
+    shutil.rmtree(family_dir / mcu, ignore_errors=True)
+    family_dir.mkdir(parents=True, exist_ok=True)
 
     irq_path = src_base / family_from_mcu(mcu) / mcu / 'irq_vector.cpp'
     irq_vector = generate_irq_vector_file(mcu, collect_interrupts(mcu_data.peripherals))

@@ -38,10 +38,10 @@ on the headers committed to `include/stm32`.
 . Assigns each 1-bit field a type from its name (`classify_bittype`); wider
   fields become the smallest `std::uintN_t`.
 . Maps SVD access to `common::access::{rw,ro,wo}`.
-. Emits the shared files, `<family>/<mcu>/addresses.hpp` and the aggregate
+. Emits the shared files and the aggregate
   `<family>/<mcu>.hpp` under `-o` (`include/stm32/`), and
-  `<family>/<mcu>/irq_vector.cpp` under `--src-output` (`src/`). The aggregate holds one `inline constexpr`
-  instance per peripheral and includes `core/<cpu>.hpp`, skipping names the core
+  `<family>/<mcu>/irq_vector.cpp` under `--src-output` (`src/`). The aggregate holds the base addresses
+  (`<mcu>::<periph>::<PERIPH>_BASE`), one `inline constexpr` instance per peripheral, and includes `core/<cpu>.hpp`, skipping names the core
   header already defines.
 
 .Baseline
