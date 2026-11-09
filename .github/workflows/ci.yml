@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+env:
+  ATFE_VERSION: 23.1.0
+
+jobs:
+  generator:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generator self-check
+        run: python3 tests/svd2groov_test.py
+      - name: Generated files match svd/
+        run: |
+          python3 scripts/svd2groov.py svd/*.svd -o include/stm32 --src-output src
+          if [ -n "$(git status --porcelain -- include/stm32 src)" ]; then
+            git status --short -- include/stm32 src | head -50
+            echo "::error::include/stm32 or src differ from svd2groov.py output; regenerate and commit"
+            exit 1
+          fi
+
+  headers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        # shortcut: h5, h7, l4, n6 and u5 have parts over 2.5 GB (n6 6.8 GB) per TU,
+        # too close to a 7 GB runner; add them back once compile cost is reduced.
+        family: [c0, f0, f1, f2, f3, f4, f7, g0, g4, gb,
+                 l0, l1, l5, u0, u3, wb, wba, wl]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install meson and ninja
+        run: pipx install meson==1.12.1 && pipx install ninja
+
+      - name: Prepare toolchain directory
+        run: sudo mkdir -p /opt/toolchain && sudo chown "$USER" /opt/toolchain
+
+      - name: Cache toolchain
+        id: toolchain
+        uses: actions/cache@v4
+        with:
+          path: /opt/toolchain/llvm-23
+          key: atfe-${{ env.ATFE_VERSION }}-linux-x86_64
+
+      - name: Download toolchain
+        if: steps.toolchain.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /opt/toolchain/llvm-23
+          curl -fsSL "https://github.com/arm/arm-toolchain/releases/download/release-${ATFE_VERSION}-ATfE/ATfE-${ATFE_VERSION}-Linux-x86_64.tar.xz" \
+            | tar -xJ --strip-components=1 -C /opt/toolchain/llvm-23
+
+      # The F103RC build supplies the compile flags and builds the smoke image.
+      - name: Configure and build
+        run: |
+          meson setup build --cross-file tests/data/toolchain.txt -Dioc="$PWD/tests/data/stm32F103RCtx.ioc"
+          meson compile -C build
+          meson test -C build --print-errorlogs
+
+      # Budget: 7 GB per TU, the memory of a private-repo runner.
+      - name: Compile ${{ matrix.family }} headers
+        run: python3 scripts/check-headers.py build --family ${{ matrix.family }} --budget-gb 7 -j 2
