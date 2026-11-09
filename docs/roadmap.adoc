@@ -32,9 +32,10 @@ on the headers committed to `include/stm32`.
 . Maps SVD access to `common::access::{rw,ro,wo}`.
 . Emits `<family>/<mcu>/<type>.hpp`, `addresses.hpp` and the aggregate
   `<family>/<mcu>.hpp` under `-o` (`include/stm32/`), and
-  `<family>/<mcu>/irq_vector.cpp` under `--src-output` (`src/`). The aggregate holds one `inline constexpr`
-  group per instance and includes `core/<cpu>.hpp`, skipping names the core
-  header already defines.
+  `<family>/<mcu>/irq_vector.cpp` under `--src-output` (`src/`). Each type header
+  holds one `inline constexpr` group per instance of that type, skipping names the
+  core header already defines. The aggregate includes every type header and
+  `core/<cpu>.hpp`.
 
 .Baseline
 [cols="3,2"]
@@ -210,14 +211,32 @@ aggregates include `core/cm0p.hpp`. `derivedFrom` is resolved source first,
 so the 12 instances in 6 SVDs (U5 `SEC_I2C5`/`SEC_I2C6`) that derive from a derived
 peripheral no longer depend on document order; `tests/svd2groov_test.py` covers it.
 
-* Add a CI job that compiles every aggregate on LLVM 23 with one memory-limited
-  job per family. Compile `irq_vector.cpp` for every MCU in the same job, and fail
-  if rerunning the generator changes `include/stm32`.
-* Reduce compile cost. Measure per-peripheral includes (`<stm32/f1/stm32f103/rcc.hpp>`
-  plus one instance) against the aggregate on the target toolchain, then choose a
-  public form, such as instances in the per-type headers with `mcu.hpp` as a
-  convenience include. Start with `stm32n657` (775 s, 6.8 GB), the slowest part,
-  which is too close to the 8 GB test machine's memory.
+Compile cost, measured on `stm32n657` (LLVM 23, `-fsyntax-only`): the aggregate
+takes 745 s and 6.7 GB, but all 94 type headers without instances take 2.3 s.
+The cost is the instances: naming a `groov::group` checks its constraints, which
+instantiates every register and its bus senders, and register types include the
+base address, so every instance pays in full. GFXMMU's LUT is about half of it.
+Instances therefore live in their per-type headers, and meson generates
+`<stm32/mcu/<type>.hpp>` and `<stm32/mcu/core.hpp>` for the configured part, so a
+file that uses RCC compiles in 2 s. `<stm32/mcu.hpp>` includes only the types
+the `.ioc` configures, plus RCC, FLASH, PWR, GPIO and the core (F103 test part:
+1.9 s instead of 4.6 s); `<stm32/<family>/<mcu>.hpp>` includes everything.
+C++20 modules were tried on F103 and rejected for now: building the module costs
+as much as the aggregate, and the header-only Groov, stdx and async libraries
+fail when mixed with `import` (redefined concepts, `make_spec` not found).
+
+* Get `.github/workflows/ci.yml` green on GitHub. It is written but has not run
+  yet. One job per family runs `scripts/check-headers.py`, which compiles each
+  aggregate and its `irq_vector.cpp` with the build's flags and that part's core
+  flags, and fails a TU over 7 GB, the memory of a private-repo runner. Another
+  job runs the generator self-check and fails if regenerating changes
+  `include/stm32` or `src`. H5, H7, L4, N6 and U5 are left out of the matrix
+  until compile cost is reduced: they have parts over 2.5 GB per TU, and N6 needs
+  6.8 GB.
+* Check the heavy families (H5, H7, L4, N6, U5) per type header instead of per
+  aggregate, and add them back to the CI matrix. Compile cost grows faster than
+  the number of instances in a TU: `gfxmmu_lut.hpp` alone takes 43 s and 1.75 GB
+  on `stm32n657`, but adds about 380 s to the aggregate.
 
 *Exit:* 187 of 187 compile in CI with a stated per-TU memory budget.
 
@@ -311,13 +330,11 @@ on each core.
 ==== Decisions to confirm
 
 Decided: generated headers are committed under `include/stm32`, and the build does
-not run `svd2groov.py`. That is 177 MB and 7,479 headers in git, so generator
+not run `svd2groov.py`. Per-peripheral includes (`<stm32/mcu/<type>.hpp>`) are the
+main API, and `<stm32/mcu.hpp>` includes what the `.ioc` configures. That is 177 MB and 7,479 headers in git, so generator
 changes show up as large diffs.
 
 . *Source of the overlay data.* Options are transcribing from ST reference manuals,
   or starting from the community `stm32-rs` patches if the licence allows, and then
   reviewing against the manuals. Starting from `stm32-rs` should be faster, but its
   coverage and licence have not been checked.
-. *Per-peripheral includes as the main API.* Recommended if the M1 measurement
-  confirms that they reduce compile cost. It changes what `<stm32/mcu.hpp>` means to
-  users.
