@@ -49,31 +49,18 @@ template <stdx::ct_string Name> struct disabled {
 // The group alias G is only applied when On, so a disabled instance never forms
 // (or constraint-checks) its groov::group type.
 template <bool On, stdx::ct_string Name, std::uint32_t Base,
-          template <std::uint32_t> class G>
-struct instance {
-  using type = G<Base>;
-};
-template <stdx::ct_string Name, std::uint32_t Base, template <std::uint32_t> class G>
-struct instance<false, Name, Base, G> {
-  using type = disabled<Name>;
-};
-
-template <bool On, stdx::ct_string Name, std::uint32_t Base,
           template <stdx::ct_string, std::uint32_t> class G>
-struct named_instance {
+struct instance {
   using type = G<Name, Base>;
 };
 template <stdx::ct_string Name, std::uint32_t Base,
           template <stdx::ct_string, std::uint32_t> class G>
-struct named_instance<false, Name, Base, G> {
+struct instance<false, Name, Base, G> {
   using type = disabled<Name>;
 };
 } // namespace detail
 
-template <bool On, stdx::ct_string Name, std::uint32_t Base, template <std::uint32_t> class G>
-using instance_t = typename detail::instance<On, Name, Base, G>::type;
-
 template <bool On, stdx::ct_string Name, std::uint32_t Base,
           template <stdx::ct_string, std::uint32_t> class G>
-using named_instance_t = typename detail::named_instance<On, Name, Base, G>::type;
+using instance_t = typename detail::instance<On, Name, Base, G>::type;
 } // namespace erworks::stm32

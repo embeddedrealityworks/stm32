@@ -151,28 +151,35 @@ def fpu_for(core: str, line: str, stem: str) -> str:
 
 # Clock and pin setup from the .ioc needs these even when no Mcu.IP<n> names them.
 ALWAYS_USED = ("rcc", "flash", "pwr")
+# Tried when the .ioc name itself matches nothing: older SVDs say ethernet_*, H7
+# calls its HS controller otg1_hs and its FS one otg2_hs, L496 OTG host is usb_host.
+IP_ALIASES = {"eth": "ethernet", "usb_otg_hs": "otg1_hs", "usb_otg_fs": "otg2_hs",
+              "usb_host": "otg_fs"}
 
 
 def used_instances(aggregate: Path, ips: list[str]) -> tuple[list[str], list[str]]:
     """Instances the .ioc uses, and the IP names that match none.
 
     An IP name matches an instance (USART3 -> usart3), instances with a number
-    (CAN -> can1, can2) or the instance without its number (ADC1 -> adc on G0).
-    GPIO ports always count, and a used instance brings its secure alias (_s).
+    (CAN -> can1, can2), sub-blocks (ADC1 -> adc1_2, USB -> usb_fs, USB_OTG_FS ->
+    otg_fs_*, ETH -> ethernet_*, GTZC_S -> gtzc1_tzsc) or the instance without
+    its number (ADC1 -> adc on G0). GPIO ports always count, and a used instance
+    brings its secure alias (_s).
     """
     names = set(re.findall(r"^inline constexpr auto (\w+) =", aggregate.read_text(), re.M))
     used = {n for n in names if re.fullmatch(r"gpio[a-z]", n)}
     unmatched = []
     for ip in [*ALWAYS_USED, *ips]:
-        numbered = {n for n in names if re.fullmatch(rf"{ip}\d+", n)}
-        unnumbered = ip.rstrip("0123456789")
-        if ip in names:
-            used.add(ip)
-        elif numbered:
-            used |= numbered
-        elif unnumbered in names:
-            used.add(unnumbered)
-        elif ip not in ALWAYS_USED:
+        found: set[str] = set()
+        for base in (re.sub(r"^usb_(?=otg)|_n?s$", "", ip), IP_ALIASES.get(ip)):
+            if found or not base:
+                break
+            number = "" if base[-1].isdigit() else r"\d*"  # tim1 must not take tim15
+            found = {n for n in names if re.fullmatch(rf"{base}{number}(_\w+)?", n)}
+            if base not in names and (unnumbered := base.rstrip("0123456789")) in names:
+                found.add(unnumbered)
+        used |= found
+        if not found and ip not in ALWAYS_USED:
             unmatched.append(ip)
     used |= {f"{n}_s" for n in used} & names
     return sorted(used), unmatched
@@ -227,9 +234,15 @@ def extract_memory(info: dict[str, str], raw: dict[str, str]) -> dict[str, str]:
     mem = {k: info[k] for k in ("flash_origin", "flash_kb", "ram_origin", "ram_kb") if k in info}
     return {
         **mem,
-        "heap_size":    raw.get("ProjectManager.HeapSize",  "0x200"),
-        "stack_size":   raw.get("ProjectManager.StackSize", "0x400"),
+        "heap_size":    secure_value(raw.get("ProjectManager.HeapSize",  "0x200")),
+        "stack_size":   secure_value(raw.get("ProjectManager.StackSize", "0x400")),
     }
+
+
+def secure_value(value: str) -> str:
+    """TrustZone .ioc files give one value per context (M33S-0x400,M33NS-0x400);
+    a single-image build runs secure."""
+    return dict(p.split("-", 1) for p in value.split(",") if "-" in p).get("M33S", value)
 
 
 def extract_clocks(raw: dict[str, str]) -> dict[str, str]:

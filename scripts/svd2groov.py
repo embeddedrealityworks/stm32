@@ -2,8 +2,10 @@
 """
 SVD to GROOV C++ header generator.
 
-Parses STM32 SVD files and generates GROOV-compatible C++ headers
-with per-MCU register deduplication and bittype classification.
+Parses STM32 SVD files and generates GROOV-compatible C++ headers with
+bittype classification. Registers and peripherals are shared by every MCU:
+registers/<type>.hpp and peripherals/<type>.hpp are rebuilt from exactly the
+SVDs given, so always pass all of svd/*.svd.
 """
 
 import argparse
@@ -64,9 +66,14 @@ class RegisterTemplate:
     signature: str = ""
 
 
+def versioned(stem: str, index: int, count: int) -> str:
+    """stem_vN, N in hex with as many digits as the largest N needs (tim_v00..tim_vcc)."""
+    return f'{stem}_v{index:0{len(f"{count - 1:x}")}x}'
+
+
 @dataclass
 class RegisterRegistry:
-    """Per-MCU register template registry for deduplication."""
+    """Register templates shared by all MCUs, deduplicated per peripheral type."""
     sig_to_template: dict[str, RegisterTemplate] = field(default_factory=dict)
     version_counters: dict[tuple[str, str], int] = field(
         default_factory=lambda: defaultdict(int))
@@ -74,8 +81,8 @@ class RegisterRegistry:
     def get_or_create(self, ptype: str, reg_name: str, sig: str,
                        reg: 'Register', label: str) -> None:
         if sig not in self.sig_to_template:
-            self.version_counters[(ptype, reg_name)] += 1
             ver = self.version_counters[(ptype, reg_name)]
+            self.version_counters[(ptype, reg_name)] += 1
             all_fields = [
                 Field(f.name, f.msb, f.lsb, f.access, f.cpp_type)
                 for f in reg.fields
@@ -92,6 +99,29 @@ class RegisterRegistry:
             used = self.sig_to_template[sig].used_by
             if label not in used:
                 used.append(label)
+
+    def stem(self, t: RegisterTemplate) -> str:
+        return versioned(f'{t.periph_type}_{t.reg_name}', t.version,
+                         self.version_counters[(t.periph_type, t.reg_name)])
+
+
+GroupKey = tuple[str, tuple[tuple[str, str, int], ...]]  # (type, ((sig, reg, offset), ...))
+
+
+@dataclass
+class GroupRegistry:
+    """Peripheral groups shared by all MCUs: the same registers, names and offsets."""
+    ids: dict[GroupKey, int] = field(default_factory=dict)
+    counts: dict[str, int] = field(default_factory=lambda: defaultdict(int))
+
+    def get_or_create(self, key: GroupKey) -> GroupKey:
+        if key not in self.ids:
+            self.ids[key] = self.counts[key[0]]
+            self.counts[key[0]] += 1
+        return key
+
+    def name(self, key: GroupKey) -> str:
+        return versioned(key[0], self.ids[key], self.counts[key[0]])
 
 
 _SVD_CPU_MAP: dict[str, str] = {
@@ -118,12 +148,7 @@ class MCUData:
     mcu: str
     cpu_variant: str
     peripherals: list[Peripheral]
-    periph_types: dict[str, str]
-    type_peripherals: dict[str, list[Peripheral]]
-    shared_ns: dict[str, str | None]
-    shared_representative: dict[str, Peripheral]
-    reg_template_map: dict[tuple[str, str], str]  # (periph, reg) -> sig
-    registry: RegisterRegistry
+    groups: dict[str, GroupKey]  # peripheral name -> its shared group
     total_regs: int
 
 
@@ -489,8 +514,8 @@ def field_line(f: Field, register_access: str, is_last: bool) -> str:
 # ---------------------------------------------------------------------------
 
 
-def collect_mcu(svd_path: str, verbose: bool = False) -> MCUData:
-    registry = RegisterRegistry()
+def collect_mcu(svd_path: str, registry: RegisterRegistry, groups: GroupRegistry,
+                verbose: bool = False) -> MCUData:
     mcu = mcu_name_from_svd(svd_path)
     if verbose:
         print(f"Processing {mcu} from {svd_path}")
@@ -502,217 +527,103 @@ def collect_mcu(svd_path: str, verbose: bool = False) -> MCUData:
 
     peripherals = parse_svd(svd_path)
 
+    periph_groups: dict[str, GroupKey] = {}
+    total_regs = 0
     for p in peripherals:
+        ptype = normalize_periph_type(p)
+        members = []
         for reg in p.registers:
             resolve_field_types(reg)
             reg.signature = compute_signature(reg)
-
-    periph_types = {p.name: normalize_periph_type(p) for p in peripherals}
-
-    reg_template_map: dict[tuple[str, str], str] = {}
-    total_regs = 0
-    for p in peripherals:
-        ptype = periph_types[p.name]
-        for reg in p.registers:
-            total_regs += 1
-            label = f'{mcu}::{p.name}'
             # Templates live in their type's header, so don't dedup across types:
-            # cryp.hpp must not depend on a template defined in hash.hpp.
+            # registers/cryp.hpp must not depend on registers/hash.hpp.
             sig = f'{ptype}|{reg.signature}'
-            registry.get_or_create(ptype, reg.name.lower(), sig, reg, label)
-            reg_template_map[(p.name, reg.name)] = sig
-
-    type_peripherals: dict[str, list[Peripheral]] = defaultdict(list)
-    for p in peripherals:
-        type_peripherals[periph_types[p.name]].append(p)
-
-    shared_ns: dict[str, str | None] = {}
-    shared_representative: dict[str, Peripheral] = {}
-    periph_by_name = {p.name: p for p in peripherals}
-
-    for ptype, p_list in type_peripherals.items():
-        ptype_names = {p.name for p in p_list}
-
-        children: dict[str, list[str]] = defaultdict(list)
-        for p in p_list:
-            if p.derived_from and p.derived_from in ptype_names:
-                children[p.derived_from].append(p.name)
-
-        in_group: set[str] = set()
-        groups: list[list[Peripheral]] = []
-        for p in p_list:
-            is_derived = bool(p.derived_from and p.derived_from in ptype_names)
-            if children.get(p.name) and not is_derived:
-                group = [p] + [periph_by_name[c] for c in children[p.name]]
-                groups.append(group)
-                in_group.update(member.name for member in group)
-
-        if len(groups) == 1:
-            ns = f'{ptype}x'
-            shared_representative[ns] = groups[0][0]
-            for p in groups[0]:
-                shared_ns[p.name] = ns
-        elif len(groups) > 1:
-            for i, group in enumerate(groups):
-                ns = f'{ptype}x' if i == 0 else f'{ptype}x_v{i + 1}'
-                shared_representative[ns] = group[0]
-                for p in group:
-                    shared_ns[p.name] = ns
-
-        for p in p_list:
-            if p.name not in in_group:
-                shared_ns[p.name] = None
+            registry.get_or_create(ptype, reg.name.lower(), sig, reg, f'{mcu}::{p.name}')
+            members.append((sig, reg.name.lower(), reg.offset))
+        total_regs += len(p.registers)
+        periph_groups[p.name] = groups.get_or_create((ptype, tuple(members)))
 
     if verbose:
-        print(f"  {len(peripherals)} peripherals, {total_regs} registers, "
-              f"{len(registry.sig_to_template)} unique templates")
+        print(f"  {len(peripherals)} peripherals, {total_regs} registers")
 
     return MCUData(mcu=mcu, cpu_variant=cpu_variant, peripherals=peripherals,
-                    periph_types=periph_types, type_peripherals=dict(type_peripherals),
-                    shared_ns=shared_ns, shared_representative=shared_representative,
-                    reg_template_map=reg_template_map, registry=registry,
-                    total_regs=total_regs)
+                   groups=periph_groups, total_regs=total_regs)
 
 
 # ---------------------------------------------------------------------------
-# Code generation: register templates (inlined into peripheral headers)
+# Code generation: shared registers/<type>.hpp and peripherals/<type>.hpp
 # ---------------------------------------------------------------------------
 
 
-def template_stem(t: RegisterTemplate) -> str:
-    return f'{t.periph_type}_{t.reg_name}_v{t.version}'
-
-
-def template_name(t: RegisterTemplate) -> str:
-    return f'{template_stem(t)}_tt'
-
-
-def register_template_lines(templates: list[RegisterTemplate]) -> list[str]:
-    lines = ['namespace regs {']
-
-    for tmpl in templates:
-        lines.append('')
-        stem = template_stem(tmpl)
-        tname = f'{stem}_tt'
-        lines.append(f'// {stem}: {tmpl.reg_name.upper()}')
-        lines.append('template <stdx::ct_string name,')
-        lines.append(f'{" " * 10}std::uint32_t   baseaddress,')
-        lines.append(f'{" " * 10}std::uint32_t   offset>')
-        lines.append(f'using {tname} =')
-
-        lines.append('  groov::reg<name,')
-        lines.append(f'{" " * 13}std::uint32_t,')
-        lines.append(f'{" " * 13}baseaddress + offset,')
-        lines.append(f'{" " * 13}common::access::{map_access(tmpl.access)},')
-
-        for i, f in enumerate(tmpl.fields):
-            is_last = i == len(tmpl.fields) - 1
-            line = field_line(f, tmpl.access, is_last)
-            if is_last:
-                line += '>;'
-            lines.append(line)
-
-    lines.append('')
-    lines.append('} // namespace regs')
-    return lines
-
-
-# ---------------------------------------------------------------------------
-# Code generation: peripheral headers
-# ---------------------------------------------------------------------------
-
-
-def _emit_peripheral_namespace(
-    lines: list[str], p: Peripheral, name_label: str, ns_name: str,
-    reg_template_map: dict[tuple[str, str], str],
-    sig_to_template: dict[str, RegisterTemplate], shared: bool,
-) -> None:
-    lines.append('')
-    lines.append(f'namespace {ns_name} {{')
-
-    reg_aliases = []
-    for reg in p.registers:
-        sig = reg_template_map[(p.name, reg.name)]
-        tmpl = sig_to_template[sig]
-        tname = template_name(tmpl)
-        alias = f'{reg.name.lower()}_tt'
-        lines.append('  template <stdx::ct_string name,')
-        lines.append(f'{" " * 12}std::uint32_t   baseaddress,')
-        lines.append(f'{" " * 12}std::uint32_t   offset>')
-        lines.append(f'  using {alias} = regs::{tname}<name, baseaddress, offset>;')
-        reg_aliases.append((alias, reg.name.lower(), reg.offset))
-
-    lines.append('')
-
-    if shared:
-        lines.append('  template <stdx::ct_string name, std::uint32_t baseaddress>')
-        lines.append(f'  using {ns_name}_t =')
-        lines.append('    groov::group<name,')
-    else:
-        lines.append('  template <std::uint32_t baseaddress>')
-        lines.append(f'  using {ns_name}_t =')
-        lines.append(f'    groov::group<"{name_label}",')
-
-    lines.append(f'{" " * 17}groov::mmio_bus<>,')
-
-    for i, (alias, reg_lower, offset) in enumerate(reg_aliases):
-        comma = '>;' if i == len(reg_aliases) - 1 else ','
-        lines.append(f'{" " * 17}{alias}<"{reg_lower}", baseaddress, '
-                      f'{format_offset(offset)}>{comma}')
-
-    lines.append('')
-    lines.append(f'}} // namespace {ns_name}')
-
-
-def _peripheral_body_lines(
-    peripherals: list[Peripheral], reg_template_map: dict[tuple[str, str], str],
-    sig_to_template: dict[str, RegisterTemplate],
-    shared_ns: dict[str, str | None], shared_representative: dict[str, Peripheral],
-) -> list[str]:
-    lines: list[str] = []
-    emitted_shared: set[str] = set()
-
-    for p in peripherals:
-        ns = shared_ns.get(p.name)
-        if ns and ns not in emitted_shared:
-            _emit_peripheral_namespace(lines, shared_representative[ns], ns, ns,
-                                        reg_template_map, sig_to_template, shared=True)
-            emitted_shared.add(ns)
-
-    for p in peripherals:
-        if shared_ns.get(p.name) is None:
-            p_lower = p.name.lower()
-            _emit_peripheral_namespace(lines, p, p_lower, p_lower, reg_template_map,
-                                        sig_to_template, shared=False)
-
-    return lines
-
-
-def generate_peripheral_file(
-    mcu: str, ptype: str, peripherals: list[Peripheral],
-    reg_template_map: dict[tuple[str, str], str],
-    sig_to_template: dict[str, RegisterTemplate],
-    shared_ns: dict[str, str | None], shared_representative: dict[str, Peripheral],
-) -> str:
-    """Per-MCU <family>/<mcu>/<ptype>.hpp; nothing is shared between MCUs."""
-    templates = sorted(
-        (t for t in sig_to_template.values() if t.periph_type == ptype),
-        key=lambda t: (t.reg_name, t.version))
-
+def generate_registers_file(templates: list[RegisterTemplate], registry: RegisterRegistry) -> str:
     lines = [
         '/* File autogenerated with svd2groov */',
         '#pragma once',
         '#include <groov/groov.hpp>',
-        '#include "../../common/access.hpp"',
-        '#include "../../common/bittypes.hpp"',
-        f'namespace erworks::stm32::{mcu} {{',
-        *register_template_lines(templates),
-        *_peripheral_body_lines(peripherals, reg_template_map, sig_to_template,
-                                 shared_ns, shared_representative),
-        f'}} // namespace erworks::stm32::{mcu}',
-        '',
+        '#include "../common/access.hpp"',
+        '#include "../common/bittypes.hpp"',
+        'namespace erworks::stm32::registers {',
     ]
+    for tmpl in templates:
+        lines.append('')
+        lines.append(f'// {tmpl.reg_name.upper()}: {", ".join(tmpl.used_by[:3])}'
+                     f'{f" and {len(tmpl.used_by) - 3} more" if len(tmpl.used_by) > 3 else ""}')
+        lines.append('template <stdx::ct_string name,')
+        lines.append(f'{" " * 10}std::uint32_t   baseaddress,')
+        lines.append(f'{" " * 10}std::uint32_t   offset>')
+        lines.append(f'using {registry.stem(tmpl)}_tt =')
+        lines.append('  groov::reg<name,')
+        lines.append(f'{" " * 13}std::uint32_t,')
+        lines.append(f'{" " * 13}baseaddress + offset,')
+        lines.append(f'{" " * 13}common::access::{map_access(tmpl.access)},')
+        for i, f in enumerate(tmpl.fields):
+            is_last = i == len(tmpl.fields) - 1
+            lines.append(field_line(f, tmpl.access, is_last) + ('>;' if is_last else ''))
+    lines += ['', '} // namespace erworks::stm32::registers', '']
     return '\n'.join(lines)
+
+
+def generate_peripherals_file(ptype: str, keys: list[GroupKey], registry: RegisterRegistry,
+                              groups: GroupRegistry) -> str:
+    lines = [
+        '/* File autogenerated with svd2groov */',
+        '#pragma once',
+        f'#include "../registers/{ptype}.hpp"',
+        'namespace erworks::stm32::peripherals {',
+    ]
+    for key in keys:
+        lines.append('')
+        lines.append('template <stdx::ct_string name, std::uint32_t baseaddress>')
+        lines.append(f'using {groups.name(key)}_t =')
+        lines.append('  groov::group<name,')
+        lines.append(f'{" " * 15}groov::mmio_bus<>{"," if key[1] else ">;"}')
+        for i, (sig, reg, offset) in enumerate(key[1]):
+            end = '>;' if i == len(key[1]) - 1 else ','
+            lines.append(f'{" " * 15}registers::{registry.stem(registry.sig_to_template[sig])}_tt'
+                         f'<"{reg}", baseaddress, {format_offset(offset)}>{end}')
+    lines += ['', '} // namespace erworks::stm32::peripherals', '']
+    return '\n'.join(lines)
+
+
+def emit_shared_files(registry: RegisterRegistry, groups: GroupRegistry,
+                      output_base: Path) -> None:
+    templates: dict[str, list[RegisterTemplate]] = defaultdict(list)
+    for tmpl in registry.sig_to_template.values():
+        templates[tmpl.periph_type].append(tmpl)
+    keys: dict[str, list[GroupKey]] = defaultdict(list)
+    for key in groups.ids:  # insertion order is version order
+        keys[key[0]].append(key)
+
+    for sub in ('registers', 'peripherals'):
+        # Fully regenerated, nothing hand-written: wipe stale types.
+        shutil.rmtree(output_base / sub, ignore_errors=True)
+        (output_base / sub).mkdir(parents=True)
+    for ptype, tmpls in templates.items():
+        tmpls.sort(key=lambda t: (t.reg_name, t.version))
+        (output_base / 'registers' / f'{ptype}.hpp').write_text(
+            generate_registers_file(tmpls, registry))
+        (output_base / 'peripherals' / f'{ptype}.hpp').write_text(
+            generate_peripherals_file(ptype, keys[ptype], registry, groups))
 
 
 # ---------------------------------------------------------------------------
@@ -749,13 +660,12 @@ def generate_addresses_header(mcu: str, peripherals: list[Peripheral]) -> str:
 
 def generate_aggregate(
     mcu: str, cpu_variant: str, peripherals: list[Peripheral],
-    type_peripherals: dict[str, list[Peripheral]], shared_ns: dict[str, str | None],
-    core_names: set[str],
+    periph_groups: dict[str, GroupKey], groups: GroupRegistry, core_names: set[str],
 ) -> str:
     lines = [f'/* File autogenerated with svd2groov for {mcu} */', '#pragma once', '']
 
-    for ptype in sorted(type_peripherals):
-        lines.append(f'#include "{mcu}/{ptype}.hpp"')
+    for ptype in sorted({key[0] for key in periph_groups.values()}):
+        lines.append(f'#include "../peripherals/{ptype}.hpp"')
     lines.append('')
     lines.append(f'#include "{mcu}/addresses.hpp"')
     lines.append('#include "../common/instances.hpp"')
@@ -766,7 +676,6 @@ def generate_aggregate(
 
     for p in sorted(peripherals, key=lambda p: p.name.lower()):
         p_lower, p_upper = p.name.lower(), p.name.upper()
-        ns = shared_ns.get(p.name)
 
         # Already defined in erworks::stm32 by the core header (scb, mpu, ...);
         # emitting it again from the SVD would be a redefinition.
@@ -775,10 +684,9 @@ def generate_aggregate(
 
         # Guarded: a disabled instance never instantiates its group (common/instances.hpp).
         lines.append('')
-        helper, group = ('named_instance_t', f'{mcu}::{ns}::{ns}_t') if ns else \
-                        ('instance_t', f'{mcu}::{p_lower}::{p_lower}_t')
-        lines.append(f'inline constexpr auto {p_lower} = {helper}<config::enabled("{p_lower}"), '
-                      f'"{p_lower}", {mcu}::{p_lower}::{p_upper}_BASE, {group}>{{}};')
+        lines.append(f'inline constexpr auto {p_lower} = instance_t<config::enabled("{p_lower}"), '
+                     f'"{p_lower}", {mcu}::{p_lower}::{p_upper}_BASE, '
+                     f'peripherals::{groups.name(periph_groups[p.name])}_t>{{}};')
 
     lines.append('')
     lines.append('} // namespace erworks::stm32')
@@ -846,8 +754,8 @@ def generate_irq_vector_file(mcu: str, irqs: list[Interrupt]) -> str:
     return '\n'.join(lines)
 
 
-def emit_mcu_files(mcu_data: MCUData, output_base: Path, src_base: Path,
-                   verbose: bool = False) -> None:
+def emit_mcu_files(mcu_data: MCUData, groups: GroupRegistry, output_base: Path,
+                   src_base: Path) -> None:
     mcu = mcu_data.mcu
     family_dir = output_base / family_from_mcu(mcu)
     mcu_dir = family_dir / mcu
@@ -856,13 +764,6 @@ def emit_mcu_files(mcu_data: MCUData, output_base: Path, src_base: Path,
     if mcu_dir.exists():
         shutil.rmtree(mcu_dir)
     mcu_dir.mkdir(parents=True, exist_ok=True)
-
-    for ptype, p_list in mcu_data.type_peripherals.items():
-        content = generate_peripheral_file(
-            mcu, ptype, p_list, mcu_data.reg_template_map,
-            mcu_data.registry.sig_to_template, mcu_data.shared_ns,
-            mcu_data.shared_representative)
-        (mcu_dir / f'{ptype}.hpp').write_text(content)
 
     (mcu_dir / 'addresses.hpp').write_text(
         generate_addresses_header(mcu, mcu_data.peripherals))
@@ -881,11 +782,8 @@ def emit_mcu_files(mcu_data: MCUData, output_base: Path, src_base: Path,
         core_names = set(re.findall(r'constexpr auto\s+(\w+)', core_header.read_text()))
 
     (family_dir / f'{mcu}.hpp').write_text(generate_aggregate(
-        mcu, mcu_data.cpu_variant, mcu_data.peripherals,
-        mcu_data.type_peripherals, mcu_data.shared_ns, core_names))
-
-    if verbose:
-        print(f"  emitted {len(mcu_data.type_peripherals)} peripheral files")
+        mcu, mcu_data.cpu_variant, mcu_data.peripherals, mcu_data.groups, groups,
+        core_names))
 
 
 # ---------------------------------------------------------------------------
@@ -934,25 +832,22 @@ def main() -> int:
     output_base = Path(args.output)
     src_base = Path(args.src_output)
 
-    all_mcu_data = [collect_mcu(svd_path, verbose=args.verbose)
-                     for svd_path in args.svd_files]
+    registry, groups = RegisterRegistry(), GroupRegistry()
+    # Sorted: version numbers follow first use, so the order must not depend on the shell.
+    all_mcu_data = [collect_mcu(svd_path, registry, groups, verbose=args.verbose)
+                    for svd_path in sorted(args.svd_files)]
+    emit_shared_files(registry, groups, output_base)
     for mcu_data in all_mcu_data:
-        emit_mcu_files(mcu_data, output_base, src_base, verbose=args.verbose)
+        emit_mcu_files(mcu_data, groups, output_base, src_base)
 
     if args.stats:
         total_regs = sum(d.total_regs for d in all_mcu_data)
-        total_tmpl = sum(len(d.registry.sig_to_template) for d in all_mcu_data)
-
+        total_groups = sum(len(d.groups) for d in all_mcu_data)
         print("\n--- Statistics ---")
-        print(f"MCUs processed:          {len(all_mcu_data)}")
-        print(f"Total registers:         {total_regs}")
-        print(f"Per-MCU unique templates:{total_tmpl}")
-        if total_regs:
-            ratio = (1 - total_tmpl / total_regs) * 100
-            print(f"Register dedup ratio:    {ratio:.1f}% "
-                  f"({total_regs - total_tmpl} duplicates eliminated)")
-        print(f"Per-MCU periph headers:  "
-              f"{sum(len(d.type_peripherals) for d in all_mcu_data)}")
+        print(f"MCUs processed:      {len(all_mcu_data)}")
+        print(f"Registers:           {total_regs} -> {len(registry.sig_to_template)} shared")
+        print(f"Peripherals:         {total_groups} -> {len(groups.ids)} shared")
+        print(f"Peripheral types:    {len(groups.counts)}")
 
     return 0
 

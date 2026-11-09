@@ -38,4 +38,9 @@ for bad in ('C', 'MISSING'):
     else:
         raise AssertionError(f'derivedFrom="{bad}" was not rejected')
 
+# Variant names: hex, widened only once a name has more than 16 variants.
+assert svd2groov.versioned('adc', 15, 16) == 'adc_vf'
+assert svd2groov.versioned('adc', 0, 17) == 'adc_v00'
+assert svd2groov.versioned('tim', 194, 195) == 'tim_vc2'
+
 print('svd2groov: ok')
