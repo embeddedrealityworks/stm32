@@ -150,6 +150,37 @@ def fpu_for(core: str, line: str, stem: str) -> str:
     return {"cortex-m4": "fpv4-sp-d16", "cortex-m33": "fpv5-sp-d16"}.get(core, "auto")
 
 
+# Clock and pin setup from the .ioc needs these even when no Mcu.IP<n> names them.
+ALWAYS_USED = ("rcc", "flash", "pwr")
+
+
+def used_types(type_dir: Path, ips: list[str]) -> tuple[list[str], list[str]]:
+    """Type headers for the .ioc peripherals, and the names that match none.
+
+    An IP name matches an instance (USART3 -> usart3), an instance with a number
+    (CAN -> can1, can2), the instance without its number (ADC1 -> adc on G0), or a
+    type (GPIO -> gpio.hpp). GPIO ports always count.
+    """
+    instances = {name: h.stem for h in type_dir.glob("*.hpp")
+                 for name in re.findall(r"^inline constexpr auto (\w+) =", h.read_text(), re.M)}
+    types = {t for name, t in instances.items() if re.fullmatch(r"gpio[a-z]", name)}
+    unmatched = []
+    for ip in [*ALWAYS_USED, *ips]:
+        numbered = [t for name, t in instances.items() if re.fullmatch(rf"{ip}\d+", name)]
+        unnumbered = ip.rstrip("0123456789")
+        if ip in instances:
+            types.add(instances[ip])
+        elif numbered:
+            types.update(numbered)
+        elif unnumbered in instances:
+            types.add(instances[unnumbered])
+        elif (type_dir / f"{ip}.hpp").exists():
+            types.add(ip)
+        elif ip not in ALWAYS_USED:
+            unmatched.append(ip)
+    return sorted(types), unmatched
+
+
 def extract_mcu_info(raw: dict[str, str]) -> dict[str, str]:
     name = raw.get("Mcu.UserName", raw.get("Mcu.Name", ""))
     info: dict[str, str] = {"mcu_name": name}
@@ -180,6 +211,14 @@ def extract_mcu_info(raw: dict[str, str]) -> dict[str, str]:
     header = (HEADER_ROOT / family / f"{stem}.hpp").read_text()
     m = re.search(r"core/(cm\w+)\.hpp", header)
     header_core = HEADER_CORES[m.group(1)] if m else part["core"]
+    # Per-type headers, forwarded as <stm32/mcu/<type>.hpp> by include/stm32/mcu/meson.build
+    info["mcu_types"] = ",".join(sorted(
+        h.stem for h in (HEADER_ROOT / family / stem).glob("*.hpp") if h.stem != "addresses"))
+    info["mcu_core_header"] = m.group(1) if m else ""
+    # <stm32/mcu.hpp> includes only these; see include/stm32/meson.build
+    used, unmatched = used_types(HEADER_ROOT / family / stem, extract_peripherals(raw))
+    info["mcu_used_types"] = ",".join(used)
+    info["mcu_unmatched_ips"] = ",".join(unmatched)
     if header_core != part["core"]:
         sys.exit(f"Error: {name} is a {part['core']}, but {stem}.hpp is for {header_core}")
 
