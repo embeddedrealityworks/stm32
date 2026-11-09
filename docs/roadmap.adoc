@@ -21,8 +21,8 @@ on the headers committed to `include/stm32`.
 
 ==== How svd2groov.py works today
 
-. Parses each SVD with `ElementTree`, resolving `derivedFrom` peripherals in a
-  second pass.
+. Parses each SVD with `ElementTree`, resolving `derivedFrom` peripherals
+  source first, in any document order, and failing on a cycle or unknown source.
 . Groups instances into a type by `groupName`, falling back to the name with
   trailing digits removed.
 . Deduplicates registers per MCU and per type into `regs::<type>_<reg>_v<n>_tt`
@@ -205,7 +205,9 @@ registers moved to a `<name>_lut` group at the same base, so GFXMMU compiles
 (`mcu::gfxmmu_lut`). Splitting the LUT into 512-register groups instead was no
 faster. The 16 SVDs that say CM0 for M0+ parts are corrected by `_CPU_FIX`
 in `svd2groov.py`, matched by MCU-name prefix ahead of `<cpu><name>`, so their
-aggregates include `core/cm0p.hpp`.
+aggregates include `core/cm0p.hpp`. `derivedFrom` is resolved source first,
+so the 12 instances in 6 SVDs (U5 `SEC_I2C5`/`SEC_I2C6`) that derive from a derived
+peripheral no longer depend on document order; `tests/svd2groov_test.py` covers it.
 
 * Add a CI job that compiles every aggregate on LLVM 23 with one memory-limited
   job per family. Compile `irq_vector.cpp` for every MCU in the same job, and fail
@@ -215,9 +217,6 @@ aggregates include `core/cm0p.hpp`.
   public form, such as instances in the per-type headers with `mcu.hpp` as a
   convenience include. Start with `stm32n657` (775 s, 6.8 GB), the slowest part,
   which is too close to the 8 GB test machine's memory.
-* Make `derivedFrom` resolution independent of document order. 12 instances in 6
-  SVDs derive from a derived peripheral. None end up empty today, but only because
-  of the order they appear in.
 
 *Exit:* 187 of 187 compile in CI with a stated per-TU memory budget.
 

@@ -251,15 +251,26 @@ def parse_svd(filename: str) -> list[Peripheral]:
     if peripherals_elem is None:
         return []
 
-    for elem in peripherals_elem.findall('peripheral'):
-        if elem.get('derivedFrom') is None:
-            p = parse_peripheral(elem, peripherals)
-            peripherals[p.name] = p
+    elems = {e.find('name').text: e for e in peripherals_elem.findall('peripheral')}
 
-    for elem in peripherals_elem.findall('peripheral'):
-        if elem.get('derivedFrom') is not None:
-            p = parse_peripheral(elem, peripherals)
-            peripherals[p.name] = p
+    # Sources first, recursively, so a chain of derivedFrom works in any document order.
+    def resolve(name: str, chain: tuple[str, ...] = ()) -> None:
+        if name in peripherals:
+            return
+        if name in chain:
+            raise SystemExit(f'{filename}: derivedFrom cycle {" -> ".join(chain + (name,))}')
+        source = elems[name].get('derivedFrom')
+        if source is not None:
+            if source not in elems:
+                raise SystemExit(f'{filename}: {name} derives from unknown {source}')
+            resolve(source, chain + (name,))
+        peripherals[name] = parse_peripheral(elems[name], peripherals)
+
+    for name in elems:
+        resolve(name)
+    # Keep the old order (plain peripherals, then derived) so generated output is stable.
+    peripherals = {n: peripherals[n] for n in sorted(
+        elems, key=lambda n: elems[n].get('derivedFrom') is not None)}
 
     for p in list(peripherals.values()):
         lut = split_lut(p)
