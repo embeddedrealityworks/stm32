@@ -33,6 +33,14 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using opamp_v2_t =
   groov::group<name,
                groov::mmio_bus<>,
+               registers::opamp_opamp1_csr_v1_tt<"opamp1_csr", baseaddress, 0x0>,
+               registers::opamp_opamp1_otr_v0_tt<"opamp1_otr", baseaddress, 0x4>,
+               registers::opamp_opamp1_hsotr_v0_tt<"opamp1_hsotr", baseaddress, 0x8>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using opamp_v3_t =
+  groov::group<name,
+               groov::mmio_bus<>,
                registers::opamp_opamp1_csr_v2_tt<"opamp1_csr", baseaddress, 0x0>,
                registers::opamp_opamp1_otr_v1_tt<"opamp1_otr", baseaddress, 0x4>,
                registers::opamp_opamp1_hsotr_v1_tt<"opamp1_hsotr", baseaddress, 0x8>,
@@ -41,7 +49,7 @@ using opamp_v2_t =
                registers::opamp_opamp1_hsotr_v1_tt<"opamp2_hsotr", baseaddress, 0x18>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using opamp_v3_t =
+using opamp_v4_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::opamp_csr_v0_tt<"csr", baseaddress, 0x0>,
@@ -49,7 +57,7 @@ using opamp_v3_t =
                registers::opamp_lpotr_v0_tt<"lpotr", baseaddress, 0x8>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using opamp_v4_t =
+using opamp_v5_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::opamp_opamp1_csr_v3_tt<"opamp1_csr", baseaddress, 0x0>,
@@ -60,7 +68,7 @@ using opamp_v4_t =
                registers::opamp_opamp1_hsotr_v1_tt<"opamp2_lpotr", baseaddress, 0x18>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using opamp_v5_t =
+using opamp_v6_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::opamp_opamp1_csr_v3_tt<"opamp1_csr", baseaddress, 0x0>,
@@ -68,7 +76,7 @@ using opamp_v5_t =
                registers::opamp_opamp1_hsotr_v1_tt<"opamp1_lpotr", baseaddress, 0x8>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using opamp_v6_t =
+using opamp_v7_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::opamp_opamp1_csr_v3_tt<"opamp1_csr", baseaddress, 0x0>,
@@ -79,7 +87,7 @@ using opamp_v6_t =
                registers::opamp_opamp1_hsotr_v1_tt<"opamp2_lpotr", baseaddress, 0x18>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using opamp_v7_t =
+using opamp_v8_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::opamp_opamp_csr_v0_tt<"opamp_csr", baseaddress, 0x0>,
@@ -87,7 +95,7 @@ using opamp_v7_t =
                registers::opamp_opamp_lpotr_v0_tt<"opamp_lpotr", baseaddress, 0x8>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using opamp_v8_t =
+using opamp_v9_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::opamp_opamp1_csr_v4_tt<"opamp1_csr", baseaddress, 0x0>,
@@ -98,7 +106,7 @@ using opamp_v8_t =
                registers::opamp_opamp_lpotr_v0_tt<"opamp2_lpotr", baseaddress, 0x18>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using opamp_v9_t =
+using opamp_va_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::opamp_opamp1_csr_v5_tt<"opamp1_csr", baseaddress, 0x0>,

@@ -216,7 +216,7 @@ using usb_bcdr_v1_tt =
                groov::field<"dcden", common::bit_enable, 1, 1>,
                groov::field<"bcden", common::bit_enable, 0, 0>>;
 
-// BTABLE: stm32f0x0::USB, stm32f0x1::USB, stm32f0x2::USB and 60 more
+// BTABLE: stm32f0x0::USB, stm32f0x1::USB, stm32f0x2::USB and 62 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -256,7 +256,7 @@ using usb_cntr_v0_tt =
                groov::field<"pdwn", bool, 1, 1>,
                groov::field<"fres", bool, 0, 0>>;
 
-// CNTR: stm32f101::USB, stm32f102::USB, stm32f103::USB and 11 more
+// CNTR: stm32f101::USB, stm32f102::USB, stm32f103::USB and 13 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -529,7 +529,7 @@ using usb_daddr_v0_tt =
                groov::field<"ef", bool, 7, 7>,
                groov::field<"add", std::uint8_t, 6, 0>>;
 
-// DADDR: stm32f373::USB, stm32f3x8::USB
+// DADDR: stm32f302::USB_FS, stm32f303::USB_FS, stm32f373::USB and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -590,7 +590,7 @@ using usb_ep0r_v1_tt =
                groov::field<"stat_tx", std::uint8_t, 5, 4>,
                groov::field<"ea", std::uint8_t, 3, 0>>;
 
-// FNR: stm32f0x0::USB, stm32f0x1::USB, stm32f0x2::USB and 60 more
+// FNR: stm32f0x0::USB, stm32f0x1::USB, stm32f0x2::USB and 62 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -651,7 +651,7 @@ using usb_istr_v1_tt =
                groov::field<"dir", bool, 4, 4>,
                groov::field<"ep_id", std::uint8_t, 3, 0>>;
 
-// ISTR: stm32f373::USB, stm32f3x8::USB
+// ISTR: stm32f302::USB_FS, stm32f303::USB_FS, stm32f373::USB and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -953,7 +953,7 @@ using usb_usb_daddr_v0_tt =
                groov::field<"ef", bool, 7, 7>,
                groov::field<"add", std::uint8_t, 6, 0>>;
 
-// USB_EP0R: stm32f373::USB, stm32f3x8::USB
+// USB_EP0R: stm32f302::USB_FS, stm32f303::USB_FS, stm32f373::USB and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

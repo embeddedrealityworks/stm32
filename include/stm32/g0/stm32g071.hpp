@@ -3,10 +3,10 @@
 
 #include "../peripherals/adc.hpp"
 #include "../peripherals/cec.hpp"
-#include "../peripherals/comp1.hpp"
+#include "../peripherals/comp.hpp"
 #include "../peripherals/crc.hpp"
 #include "../peripherals/dac.hpp"
-#include "../peripherals/dbg.hpp"
+#include "../peripherals/dbgmcu.hpp"
 #include "../peripherals/dma.hpp"
 #include "../peripherals/dmamux.hpp"
 #include "../peripherals/exti.hpp"
@@ -33,15 +33,15 @@
 
 namespace erworks::stm32 {
 
-inline constexpr auto adc = instance_t<config::enabled("adc"), "adc", stm32g071::adc::ADC_BASE, peripherals::adc_v12_t>{};
+inline constexpr auto adc = instance_t<config::enabled("adc"), "adc", stm32g071::adc::ADC_BASE, peripherals::adc_v13_t>{};
 
-inline constexpr auto comp = instance_t<config::enabled("comp"), "comp", stm32g071::comp::COMP_BASE, peripherals::comp1_v0_t>{};
+inline constexpr auto comp = instance_t<config::enabled("comp"), "comp", stm32g071::comp::COMP_BASE, peripherals::comp_v01_t>{};
 
 inline constexpr auto crc = instance_t<config::enabled("crc"), "crc", stm32g071::crc::CRC_BASE, peripherals::crc_v8_t>{};
 
-inline constexpr auto dac = instance_t<config::enabled("dac"), "dac", stm32g071::dac::DAC_BASE, peripherals::dac_v04_t>{};
+inline constexpr auto dac = instance_t<config::enabled("dac"), "dac", stm32g071::dac::DAC_BASE, peripherals::dac_v05_t>{};
 
-inline constexpr auto dbg = instance_t<config::enabled("dbg"), "dbg", stm32g071::dbg::DBG_BASE, peripherals::dbg_v10_t>{};
+inline constexpr auto dbg = instance_t<config::enabled("dbg"), "dbg", stm32g071::dbg::DBG_BASE, peripherals::dbgmcu_v15_t>{};
 
 inline constexpr auto dma1 = instance_t<config::enabled("dma1"), "dma1", stm32g071::dma1::DMA1_BASE, peripherals::dma_v09_t>{};
 
@@ -53,17 +53,17 @@ inline constexpr auto exti = instance_t<config::enabled("exti"), "exti", stm32g0
 
 inline constexpr auto flash = instance_t<config::enabled("flash"), "flash", stm32g071::flash::FLASH_BASE, peripherals::flash_v18_t>{};
 
-inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32g071::gpioa::GPIOA_BASE, peripherals::gpio_v0a_t>{};
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32g071::gpioa::GPIOA_BASE, peripherals::gpio_v0f_t>{};
 
-inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32g071::gpiob::GPIOB_BASE, peripherals::gpio_v0a_t>{};
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32g071::gpiob::GPIOB_BASE, peripherals::gpio_v0f_t>{};
 
-inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32g071::gpioc::GPIOC_BASE, peripherals::gpio_v0a_t>{};
+inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32g071::gpioc::GPIOC_BASE, peripherals::gpio_v0f_t>{};
 
-inline constexpr auto gpiod = instance_t<config::enabled("gpiod"), "gpiod", stm32g071::gpiod::GPIOD_BASE, peripherals::gpio_v0a_t>{};
+inline constexpr auto gpiod = instance_t<config::enabled("gpiod"), "gpiod", stm32g071::gpiod::GPIOD_BASE, peripherals::gpio_v0f_t>{};
 
-inline constexpr auto gpiof = instance_t<config::enabled("gpiof"), "gpiof", stm32g071::gpiof::GPIOF_BASE, peripherals::gpio_v0a_t>{};
+inline constexpr auto gpiof = instance_t<config::enabled("gpiof"), "gpiof", stm32g071::gpiof::GPIOF_BASE, peripherals::gpio_v0f_t>{};
 
-inline constexpr auto hdmi_cec = instance_t<config::enabled("hdmi_cec"), "hdmi_cec", stm32g071::hdmi_cec::HDMI_CEC_BASE, peripherals::cec_v4_t>{};
+inline constexpr auto hdmi_cec = instance_t<config::enabled("hdmi_cec"), "hdmi_cec", stm32g071::hdmi_cec::HDMI_CEC_BASE, peripherals::cec_v5_t>{};
 
 inline constexpr auto i2c1 = instance_t<config::enabled("i2c1"), "i2c1", stm32g071::i2c1::I2C1_BASE, peripherals::i2c_v0a_t>{};
 
@@ -87,27 +87,27 @@ inline constexpr auto spi1 = instance_t<config::enabled("spi1"), "spi1", stm32g0
 
 inline constexpr auto spi2 = instance_t<config::enabled("spi2"), "spi2", stm32g071::spi2::SPI2_BASE, peripherals::spi_v0a_t>{};
 
-inline constexpr auto syscfg = instance_t<config::enabled("syscfg"), "syscfg", stm32g071::syscfg::SYSCFG_BASE, peripherals::syscfg_v0f_t>{};
+inline constexpr auto syscfg = instance_t<config::enabled("syscfg"), "syscfg", stm32g071::syscfg::SYSCFG_BASE, peripherals::syscfg_v10_t>{};
 
 inline constexpr auto tamp = instance_t<config::enabled("tamp"), "tamp", stm32g071::tamp::TAMP_BASE, peripherals::tamp_v03_t>{};
 
-inline constexpr auto tim1 = instance_t<config::enabled("tim1"), "tim1", stm32g071::tim1::TIM1_BASE, peripherals::tim_v4e_t>{};
+inline constexpr auto tim1 = instance_t<config::enabled("tim1"), "tim1", stm32g071::tim1::TIM1_BASE, peripherals::tim_v05d_t>{};
 
-inline constexpr auto tim14 = instance_t<config::enabled("tim14"), "tim14", stm32g071::tim14::TIM14_BASE, peripherals::tim_v41_t>{};
+inline constexpr auto tim14 = instance_t<config::enabled("tim14"), "tim14", stm32g071::tim14::TIM14_BASE, peripherals::tim_v050_t>{};
 
-inline constexpr auto tim15 = instance_t<config::enabled("tim15"), "tim15", stm32g071::tim15::TIM15_BASE, peripherals::tim_v4b_t>{};
+inline constexpr auto tim15 = instance_t<config::enabled("tim15"), "tim15", stm32g071::tim15::TIM15_BASE, peripherals::tim_v05a_t>{};
 
-inline constexpr auto tim16 = instance_t<config::enabled("tim16"), "tim16", stm32g071::tim16::TIM16_BASE, peripherals::tim_v50_t>{};
+inline constexpr auto tim16 = instance_t<config::enabled("tim16"), "tim16", stm32g071::tim16::TIM16_BASE, peripherals::tim_v05f_t>{};
 
-inline constexpr auto tim17 = instance_t<config::enabled("tim17"), "tim17", stm32g071::tim17::TIM17_BASE, peripherals::tim_v50_t>{};
+inline constexpr auto tim17 = instance_t<config::enabled("tim17"), "tim17", stm32g071::tim17::TIM17_BASE, peripherals::tim_v05f_t>{};
 
-inline constexpr auto tim2 = instance_t<config::enabled("tim2"), "tim2", stm32g071::tim2::TIM2_BASE, peripherals::tim_v42_t>{};
+inline constexpr auto tim2 = instance_t<config::enabled("tim2"), "tim2", stm32g071::tim2::TIM2_BASE, peripherals::tim_v051_t>{};
 
-inline constexpr auto tim3 = instance_t<config::enabled("tim3"), "tim3", stm32g071::tim3::TIM3_BASE, peripherals::tim_v42_t>{};
+inline constexpr auto tim3 = instance_t<config::enabled("tim3"), "tim3", stm32g071::tim3::TIM3_BASE, peripherals::tim_v051_t>{};
 
-inline constexpr auto tim6 = instance_t<config::enabled("tim6"), "tim6", stm32g071::tim6::TIM6_BASE, peripherals::tim_v4f_t>{};
+inline constexpr auto tim6 = instance_t<config::enabled("tim6"), "tim6", stm32g071::tim6::TIM6_BASE, peripherals::tim_v05e_t>{};
 
-inline constexpr auto tim7 = instance_t<config::enabled("tim7"), "tim7", stm32g071::tim7::TIM7_BASE, peripherals::tim_v4f_t>{};
+inline constexpr auto tim7 = instance_t<config::enabled("tim7"), "tim7", stm32g071::tim7::TIM7_BASE, peripherals::tim_v05e_t>{};
 
 inline constexpr auto ucpd1 = instance_t<config::enabled("ucpd1"), "ucpd1", stm32g071::ucpd1::UCPD1_BASE, peripherals::ucpd_v0_t>{};
 

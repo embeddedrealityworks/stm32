@@ -5,7 +5,7 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
-// CLK32COUNT_REG: stm32wb06::RADIO_CONTROL, stm32wb07::RADIO_CONTROL, stm32wb09::RADIO_CONTROL
+// CLK32COUNT_REG: stm32wb05::RADIO_CONTROL_REG, stm32wb06::RADIO_CONTROL, stm32wb07::RADIO_CONTROL and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -17,7 +17,7 @@ using radio_control_clk32count_reg_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 9, common::access::ro>,
                groov::field<"slow_count", std::uint16_t, 8, 0>>;
 
-// CLK32FREQUENCY_REG: stm32wb06::RADIO_CONTROL, stm32wb07::RADIO_CONTROL, stm32wb09::RADIO_CONTROL
+// CLK32FREQUENCY_REG: stm32wb05::RADIO_CONTROL_REG, stm32wb06::RADIO_CONTROL, stm32wb07::RADIO_CONTROL and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -29,7 +29,7 @@ using radio_control_clk32frequency_reg_v0_tt =
                groov::field<"reserved0", std::uint8_t, 31, 27>,
                groov::field<"slow_frequency", std::uint32_t, 26, 0>>;
 
-// CLK32PERIOD_REG: stm32wb06::RADIO_CONTROL, stm32wb07::RADIO_CONTROL, stm32wb09::RADIO_CONTROL
+// CLK32PERIOD_REG: stm32wb05::RADIO_CONTROL_REG, stm32wb06::RADIO_CONTROL, stm32wb07::RADIO_CONTROL and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -41,7 +41,7 @@ using radio_control_clk32period_reg_v0_tt =
                groov::field<"reserved0", std::uint16_t, 31, 19>,
                groov::field<"slow_period", std::uint32_t, 18, 0>>;
 
-// RADIO_CONTROL_ID: stm32wb06::RADIO_CONTROL, stm32wb07::RADIO_CONTROL, stm32wb09::RADIO_CONTROL
+// RADIO_CONTROL_ID: stm32wb05::RADIO_CONTROL_REG, stm32wb06::RADIO_CONTROL, stm32wb07::RADIO_CONTROL and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -56,7 +56,7 @@ using radio_control_radio_control_id_v0_tt =
                groov::field<"revision", std::uint8_t, 7, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 0>>;
 
-// RADIO_CONTROL_IRQ_ENABLE: stm32wb06::RADIO_CONTROL, stm32wb07::RADIO_CONTROL, stm32wb09::RADIO_CONTROL
+// RADIO_CONTROL_IRQ_ENABLE: stm32wb05::RADIO_CONTROL_REG, stm32wb06::RADIO_CONTROL, stm32wb07::RADIO_CONTROL and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -70,7 +70,7 @@ using radio_control_radio_control_irq_enable_v0_tt =
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
                groov::field<"slow_clk_irq_mask", bool, 0, 0>>;
 
-// RADIO_CONTROL_IRQ_STATUS: stm32wb06::RADIO_CONTROL, stm32wb07::RADIO_CONTROL, stm32wb09::RADIO_CONTROL
+// RADIO_CONTROL_IRQ_STATUS: stm32wb05::RADIO_CONTROL_REG, stm32wb06::RADIO_CONTROL, stm32wb07::RADIO_CONTROL and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

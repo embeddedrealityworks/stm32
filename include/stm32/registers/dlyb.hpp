@@ -22,7 +22,7 @@ using dlyb_cfgr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
                groov::field<"sel", std::uint8_t, 3, 0>>;
 
-// DLYB_CFGR: stm32h523::DLYBOS1, stm32h523::DLYBOS1_S, stm32h523::DLYBSD1 and 107 more
+// DLYB_CFGR: stm32h523::DLYBOS1, stm32h523::DLYBOS1_S, stm32h523::DLYBSD1 and 139 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -39,7 +39,7 @@ using dlyb_dlyb_cfgr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
                groov::field<"sel", std::uint8_t, 3, 0>>;
 
-// DLYB_CR: stm32h523::DLYBOS1, stm32h523::DLYBOS1_S, stm32h523::DLYBSD1 and 17 more
+// DLYB_CR: stm32h523::DLYBOS1, stm32h523::DLYBOS1_S, stm32h523::DLYBSD1 and 49 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -64,5 +64,35 @@ using dlyb_dlyb_cr_v1_tt =
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"sen", common::bit_enable, 1, 1>,
                groov::field<"den", common::bit_enable, 0, 0>>;
+
+// DLYBSD_CFG: stm32n645::DLYBSD, stm32n645::DLYBSD_S, stm32n645::DLYBSD2 and 13 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dlyb_dlybsd_cfg_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint16_t, 31, 23, common::access::ro>,
+               groov::field<"sdmmc_dll_antiglitch_en", common::bit_enable, 22, 22>,
+               groov::field<"sdmmc_dll_byp_cmd", std::uint8_t, 21, 17>,
+               groov::field<"sdmmc_dll_byp_en", common::bit_enable, 16, 16>,
+               groov::field<"reserved0", std::uint16_t, 15, 7, common::access::ro>,
+               groov::field<"sdmmc_rx_tap_sel", std::uint8_t, 6, 1>,
+               groov::field<"sdmmc_dll_en", common::bit_enable, 0, 0>>;
+
+// DLYBSD_STATUS: stm32n645::DLYBSD, stm32n645::DLYBSD_S, stm32n645::DLYBSD2 and 13 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dlyb_dlybsd_status_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
+               groov::field<"sdmmc_rx_tap_sel_ack", bool, 1, 1>,
+               groov::field<"sdmmc_dll_lock", common::bit_locked, 0, 0>>;
 
 } // namespace erworks::stm32::registers

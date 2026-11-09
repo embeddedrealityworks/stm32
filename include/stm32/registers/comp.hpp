@@ -5,6 +5,63 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
+// CFGR1: stm32h723::COMP1, stm32h725::COMP1, stm32h730::COMP1 and 18 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using comp_cfgr1_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"lock", common::bit_locked, 31, 31>,
+               groov::field<"reserved6", std::uint8_t, 30, 28, common::access::ro>,
+               groov::field<"blanking", std::uint8_t, 27, 24>,
+               groov::field<"reserved5", std::uint8_t, 23, 21, common::access::ro>,
+               groov::field<"inpsel", bool, 20, 20>,
+               groov::field<"reserved4", bool, 19, 19, common::access::ro>,
+               groov::field<"inmsel", std::uint8_t, 18, 16>,
+               groov::field<"reserved3", std::uint8_t, 15, 14, common::access::ro>,
+               groov::field<"pwrmode", std::uint8_t, 13, 12>,
+               groov::field<"reserved2", std::uint8_t, 11, 10, common::access::ro>,
+               groov::field<"hyst", std::uint8_t, 9, 8>,
+               groov::field<"reserved1", bool, 7, 7, common::access::ro>,
+               groov::field<"iten", common::bit_enable, 6, 6>,
+               groov::field<"reserved0", std::uint8_t, 5, 4, common::access::ro>,
+               groov::field<"polarity", bool, 3, 3>,
+               groov::field<"scalen", common::bit_enable, 2, 2>,
+               groov::field<"brgen", common::bit_enable, 1, 1>,
+               groov::field<"en", common::bit_enable, 0, 0>>;
+
+// CFGR2: stm32h723::COMP1, stm32h725::COMP1, stm32h730::COMP1 and 18 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using comp_cfgr2_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"lock", common::bit_locked, 31, 31>,
+               groov::field<"reserved6", std::uint8_t, 30, 28, common::access::ro>,
+               groov::field<"blanking", std::uint8_t, 27, 24>,
+               groov::field<"reserved5", std::uint8_t, 23, 21, common::access::ro>,
+               groov::field<"inpsel", bool, 20, 20>,
+               groov::field<"reserved4", bool, 19, 19, common::access::ro>,
+               groov::field<"inmsel", std::uint8_t, 18, 16>,
+               groov::field<"reserved3", std::uint8_t, 15, 14, common::access::ro>,
+               groov::field<"pwrmode", std::uint8_t, 13, 12>,
+               groov::field<"reserved2", std::uint8_t, 11, 10, common::access::ro>,
+               groov::field<"hyst", std::uint8_t, 9, 8>,
+               groov::field<"reserved1", bool, 7, 7, common::access::ro>,
+               groov::field<"iten", common::bit_enable, 6, 6>,
+               groov::field<"reserved0", bool, 5, 5, common::access::ro>,
+               groov::field<"winmode", common::bit_enable, 4, 4>,
+               groov::field<"polarity", bool, 3, 3>,
+               groov::field<"scalen", common::bit_enable, 2, 2>,
+               groov::field<"brgen", common::bit_enable, 1, 1>,
+               groov::field<"en", common::bit_enable, 0, 0>>;
+
 // COMP1_CSR: stm32g051::COMP, stm32g0b1::COMP, stm32g0c1::COMP and 7 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -30,11 +87,36 @@ using comp_comp1_csr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
                groov::field<"en", common::bit_enable, 0, 0>>;
 
-// COMP1_CSR: stm32l412::COMP, stm32l422::COMP, stm32l471::COMP and 17 more
+// COMP1_CSR: stm32g070::COMP, stm32g071::COMP, stm32g081::COMP
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using comp_comp1_csr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"lock", common::bit_locked, 31, 31>,
+               groov::field<"value", bool, 30, 30>,
+               groov::field<"reserved3", std::uint8_t, 29, 25, common::access::ro>,
+               groov::field<"blanksel", std::uint8_t, 24, 20>,
+               groov::field<"pwrmode", std::uint8_t, 19, 18>,
+               groov::field<"hyst", std::uint8_t, 17, 16>,
+               groov::field<"polarity", bool, 15, 15>,
+               groov::field<"winout", bool, 14, 14>,
+               groov::field<"reserved2", std::uint8_t, 13, 12, common::access::ro>,
+               groov::field<"winmode", common::bit_enable, 11, 11>,
+               groov::field<"reserved1", bool, 10, 10, common::access::ro>,
+               groov::field<"inpsel", std::uint8_t, 9, 8>,
+               groov::field<"inmsel", std::uint8_t, 7, 4>,
+               groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
+               groov::field<"en", common::bit_enable, 0, 0>>;
+
+// COMP1_CSR: stm32l412::COMP, stm32l422::COMP, stm32l471::COMP and 17 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using comp_comp1_csr_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -59,7 +141,7 @@ using comp_comp1_csr_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using comp_comp1_csr_v2_tt =
+using comp_comp1_csr_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -86,7 +168,7 @@ using comp_comp1_csr_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using comp_comp1_csr_v3_tt =
+using comp_comp1_csr_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -110,7 +192,7 @@ using comp_comp1_csr_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using comp_comp1_csr_v4_tt =
+using comp_comp1_csr_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -135,7 +217,7 @@ using comp_comp1_csr_v4_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using comp_comp1_csr_v5_tt =
+using comp_comp1_csr_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -162,7 +244,7 @@ using comp_comp1_csr_v5_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using comp_comp1_csr_v6_tt =
+using comp_comp1_csr_v7_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -186,7 +268,7 @@ using comp_comp1_csr_v6_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using comp_comp1_csr_v7_tt =
+using comp_comp1_csr_v8_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -582,5 +664,47 @@ using comp_csr_v1_tt =
                groov::field<"pwrmode", std::uint8_t, 3, 2>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
                groov::field<"en", common::bit_enable, 0, 0>>;
+
+// ICFR: stm32h723::COMP1, stm32h725::COMP1, stm32h730::COMP1 and 18 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using comp_icfr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::wo,
+               groov::field<"reserved1", std::uint16_t, 31, 18, common::access::ro>,
+               groov::field<"cc2if", bool, 17, 17>,
+               groov::field<"cc1if", bool, 16, 16>,
+               groov::field<"reserved0", std::uint16_t, 15, 0, common::access::ro>>;
+
+// OR: stm32h723::COMP1, stm32h725::COMP1, stm32h730::COMP1 and 18 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using comp_or_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"or", std::uint32_t, 31, 11>,
+               groov::field<"afop", std::uint16_t, 10, 0>>;
+
+// SR: stm32h723::COMP1, stm32h725::COMP1, stm32h730::COMP1 and 18 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using comp_sr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved1", std::uint16_t, 31, 18>,
+               groov::field<"c2if", bool, 17, 17>,
+               groov::field<"c1if", bool, 16, 16>,
+               groov::field<"reserved0", std::uint16_t, 15, 2>,
+               groov::field<"c2val", bool, 1, 1>,
+               groov::field<"c1val", bool, 0, 0>>;
 
 } // namespace erworks::stm32::registers

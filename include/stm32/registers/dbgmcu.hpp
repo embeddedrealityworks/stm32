@@ -856,6 +856,106 @@ using dbgmcu_apb4fz1_v3_tt =
                groov::field<"i2c4", bool, 7, 7>,
                groov::field<"reserved0", std::uint8_t, 6, 0, common::access::ro>>;
 
+// APB_FZ1: stm32g030::DBG
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_apb_fz1_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
+               groov::field<"dbg_i2c1_stop", bool, 21, 21>,
+               groov::field<"reserved1", std::uint8_t, 20, 13, common::access::ro>,
+               groov::field<"dbg_iwdg_stop", bool, 12, 12>,
+               groov::field<"dbg_wwdg_stop", bool, 11, 11>,
+               groov::field<"dbg_rtc_stop", bool, 10, 10>,
+               groov::field<"reserved0", std::uint8_t, 9, 2, common::access::ro>,
+               groov::field<"dbg_tim3_stop", bool, 1, 1>,
+               groov::field<"dbg_tim2_stop", bool, 0, 0>>;
+
+// APB_FZ1: stm32g031::DBG, stm32g041::DBG
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_apb_fz1_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"dbg_lptim1_stop", bool, 31, 31>,
+               groov::field<"dbg_lptim2_stop", bool, 30, 30>,
+               groov::field<"reserved2", std::uint8_t, 29, 22, common::access::ro>,
+               groov::field<"dbg_i2c1_stop", bool, 21, 21>,
+               groov::field<"reserved1", std::uint8_t, 20, 13, common::access::ro>,
+               groov::field<"dbg_iwdg_stop", bool, 12, 12>,
+               groov::field<"dbg_wwdg_stop", bool, 11, 11>,
+               groov::field<"dbg_rtc_stop", bool, 10, 10>,
+               groov::field<"reserved0", std::uint8_t, 9, 2, common::access::ro>,
+               groov::field<"dbg_tim3_stop", bool, 1, 1>,
+               groov::field<"dbg_tim2_stop", bool, 0, 0>>;
+
+// APB_FZ1: stm32g070::DBG, stm32g071::DBG, stm32g081::DBG
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_apb_fz1_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"dbg_lptim1_stop", bool, 31, 31>,
+               groov::field<"dbg_lptim2_stop", bool, 30, 30>,
+               groov::field<"reserved3", std::uint8_t, 29, 22, common::access::ro>,
+               groov::field<"dbg_i2c1_stop", bool, 21, 21>,
+               groov::field<"reserved2", std::uint8_t, 20, 13, common::access::ro>,
+               groov::field<"dbg_iwdg_stop", bool, 12, 12>,
+               groov::field<"dbg_wwdg_stop", bool, 11, 11>,
+               groov::field<"dbg_rtc_stop", bool, 10, 10>,
+               groov::field<"reserved1", std::uint8_t, 9, 6, common::access::ro>,
+               groov::field<"dbg_tim7_stop", bool, 5, 5>,
+               groov::field<"dbg_timer6_stop", bool, 4, 4>,
+               groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
+               groov::field<"dbg_tim3_stop", bool, 1, 1>,
+               groov::field<"dbg_timer2_stop", bool, 0, 0>>;
+
+// APB_FZ2: stm32g030::DBG, stm32g031::DBG, stm32g041::DBG
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_apb_fz2_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint16_t, 31, 19, common::access::ro>,
+               groov::field<"dbg_tim17_stop", bool, 18, 18>,
+               groov::field<"dbg_tim16_stop", bool, 17, 17>,
+               groov::field<"reserved2", bool, 16, 16, common::access::ro>,
+               groov::field<"dbg_tim14_stop", bool, 15, 15>,
+               groov::field<"reserved1", std::uint8_t, 14, 12, common::access::ro>,
+               groov::field<"dbg_tim1_stop", bool, 11, 11>,
+               groov::field<"reserved0", std::uint16_t, 10, 0, common::access::ro>>;
+
+// APB_FZ2: stm32g070::DBG, stm32g071::DBG, stm32g081::DBG
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_apb_fz2_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 19, common::access::ro>,
+               groov::field<"dbg_tim17_stop", bool, 18, 18>,
+               groov::field<"dbg_tim16_stop", bool, 17, 17>,
+               groov::field<"dbg_tim15_stop", bool, 16, 16>,
+               groov::field<"dbg_tim14_stop", bool, 15, 15>,
+               groov::field<"reserved1", std::uint8_t, 14, 12, common::access::ro>,
+               groov::field<"dbg_tim1_stop", bool, 11, 11>,
+               groov::field<"reserved0", std::uint16_t, 10, 0, common::access::ro>>;
+
 // C2AP_B1FZR1: stm32wb30_cm4::DBGMCU, stm32wb35_cm4::DBGMCU, stm32wb50_cm4::DBGMCU and 2 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -942,7 +1042,7 @@ using dbgmcu_cidr1_v0_tt =
                groov::field<"class", std::uint8_t, 7, 4>,
                groov::field<"preamble", std::uint8_t, 3, 0>>;
 
-// CR: stm32f0x0::DBGMCU, stm32f0x1::DBGMCU, stm32f0x2::DBGMCU and 1 more
+// CR: stm32f0x0::DBGMCU, stm32f0x1::DBGMCU, stm32f0x2::DBGMCU and 7 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -956,7 +1056,7 @@ using dbgmcu_cr_v0_tt =
                groov::field<"dbg_stop", bool, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
-// CR: stm32f301::DBGMCU, stm32f302::DBGMCU, stm32f303::DBGMCU and 41 more
+// CR: stm32f100::DBG, stm32f101::DBG
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -965,7 +1065,113 @@ using dbgmcu_cr_v1_tt =
              std::uint32_t,
              baseaddress + offset,
              common::access::rw,
-               groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
+               groov::field<"reserved4", std::uint8_t, 31, 28, common::access::ro>,
+               groov::field<"dbg_tim14_stop", bool, 27, 27>,
+               groov::field<"dbg_tim13_stop", bool, 26, 26>,
+               groov::field<"dbg_tim12_stop", bool, 25, 25>,
+               groov::field<"dbg_tim17_stop", bool, 24, 24>,
+               groov::field<"dbg_tim16_stop", bool, 23, 23>,
+               groov::field<"dbg_tim15_stop", bool, 22, 22>,
+               groov::field<"reserved3", bool, 21, 21, common::access::ro>,
+               groov::field<"dbg_tim7_stop", bool, 20, 20>,
+               groov::field<"dbg_tim6_stop", bool, 19, 19>,
+               groov::field<"dbg_tim5_stop", bool, 18, 18>,
+               groov::field<"reserved2", bool, 17, 17, common::access::ro>,
+               groov::field<"dbg_i2c2_smbus_timeout", bool, 16, 16>,
+               groov::field<"dbg_i2c1_smbus_timeout", bool, 15, 15>,
+               groov::field<"reserved1", bool, 14, 14, common::access::ro>,
+               groov::field<"dbg_tim4_stop", bool, 13, 13>,
+               groov::field<"dbg_tim3_stop", bool, 12, 12>,
+               groov::field<"dbg_tim2_stop", bool, 11, 11>,
+               groov::field<"dbg_tim1_stop", bool, 10, 10>,
+               groov::field<"dbg_wwdg_stop", bool, 9, 9>,
+               groov::field<"dbg_iwdg_stop", bool, 8, 8>,
+               groov::field<"trace_mode", std::uint8_t, 7, 6>,
+               groov::field<"trace_ioen", common::bit_enable, 5, 5>,
+               groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
+               groov::field<"dbg_standby", bool, 2, 2>,
+               groov::field<"dbg_stop", bool, 1, 1>,
+               groov::field<"dbg_sleep", bool, 0, 0>>;
+
+// CR: stm32f102::DBG
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_cr_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"dbg_i2c1_smbus_timeout", bool, 15, 15>,
+               groov::field<"reserved2", std::uint8_t, 14, 13, common::access::ro>,
+               groov::field<"dbg_tim3_stop", bool, 12, 12>,
+               groov::field<"dbg_tim2_stop", bool, 11, 11>,
+               groov::field<"reserved1", bool, 10, 10, common::access::ro>,
+               groov::field<"dbg_wwdg_stop", bool, 9, 9>,
+               groov::field<"dbg_iwdg_stop", bool, 8, 8>,
+               groov::field<"trace_mode", std::uint8_t, 7, 6>,
+               groov::field<"trace_ioen", common::bit_enable, 5, 5>,
+               groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
+               groov::field<"dbg_standby", bool, 2, 2>,
+               groov::field<"dbg_stop", bool, 1, 1>,
+               groov::field<"dbg_sleep", bool, 0, 0>>;
+
+// CR: stm32f103::DBG
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_cr_v3_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint16_t, 31, 22, common::access::ro>,
+               groov::field<"dbg_can2_stop", bool, 21, 21>,
+               groov::field<"dbg_tim7_stop", bool, 20, 20>,
+               groov::field<"dbg_tim6_stop", bool, 19, 19>,
+               groov::field<"dbg_tim5_stop", bool, 18, 18>,
+               groov::field<"dbg_tim8_stop", bool, 17, 17>,
+               groov::field<"dbg_i2c2_smbus_timeout", bool, 16, 16>,
+               groov::field<"dbg_i2c1_smbus_timeout", bool, 15, 15>,
+               groov::field<"dbg_can1_stop", bool, 14, 14>,
+               groov::field<"dbg_tim4_stop", bool, 13, 13>,
+               groov::field<"dbg_tim3_stop", bool, 12, 12>,
+               groov::field<"dbg_tim2_stop", bool, 11, 11>,
+               groov::field<"dbg_tim1_stop", bool, 10, 10>,
+               groov::field<"dbg_wwdg_stop", bool, 9, 9>,
+               groov::field<"dbg_iwdg_stop", bool, 8, 8>,
+               groov::field<"trace_mode", std::uint8_t, 7, 6>,
+               groov::field<"trace_ioen", common::bit_enable, 5, 5>,
+               groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
+               groov::field<"dbg_standby", bool, 2, 2>,
+               groov::field<"dbg_stop", bool, 1, 1>,
+               groov::field<"dbg_sleep", bool, 0, 0>>;
+
+// CR: stm32f107::DBG
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_cr_v4_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
+               groov::field<"dbg_can2_stop", bool, 21, 21>,
+               groov::field<"dbg_tim7_stop", bool, 20, 20>,
+               groov::field<"dbg_tim6_stop", bool, 19, 19>,
+               groov::field<"dbg_tim5_stop", bool, 18, 18>,
+               groov::field<"reserved1", bool, 17, 17, common::access::ro>,
+               groov::field<"dbg_i2c2_smbus_timeout", bool, 16, 16>,
+               groov::field<"dbg_i2c1_smbus_timeout", bool, 15, 15>,
+               groov::field<"dbg_can1_stop", bool, 14, 14>,
+               groov::field<"dbg_tim4_stop", bool, 13, 13>,
+               groov::field<"dbg_tim3_stop", bool, 12, 12>,
+               groov::field<"dbg_tim2_stop", bool, 11, 11>,
+               groov::field<"dbg_tim1_stop", bool, 10, 10>,
+               groov::field<"dbg_wwdg_stop", bool, 9, 9>,
+               groov::field<"dbg_iwdg_stop", bool, 8, 8>,
                groov::field<"trace_mode", std::uint8_t, 7, 6>,
                groov::field<"trace_ioen", common::bit_enable, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
@@ -977,7 +1183,7 @@ using dbgmcu_cr_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_cr_v2_tt =
+using dbgmcu_cr_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1003,7 +1209,7 @@ using dbgmcu_cr_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_cr_v3_tt =
+using dbgmcu_cr_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1029,7 +1235,7 @@ using dbgmcu_cr_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_cr_v4_tt =
+using dbgmcu_cr_v7_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1052,7 +1258,7 @@ using dbgmcu_cr_v4_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_cr_v5_tt =
+using dbgmcu_cr_v8_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1066,7 +1272,7 @@ using dbgmcu_cr_v5_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_cr_v6_tt =
+using dbgmcu_cr_v9_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1084,7 +1290,7 @@ using dbgmcu_cr_v6_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_cr_v7_tt =
+using dbgmcu_cr_va_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1102,7 +1308,7 @@ using dbgmcu_cr_v7_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_cr_v8_tt =
+using dbgmcu_cr_vb_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1143,6 +1349,127 @@ using dbgmcu_dbg_apb1_fz_v0_tt =
                groov::field<"dbg_i2c1_stop", bool, 21, 21>,
                groov::field<"reserved0", std::uint32_t, 20, 0, common::access::ro>>;
 
+// DBG_APB_FZ1: stm32c011::DBG, stm32c031::DBG
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbg_apb_fz1_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint16_t, 31, 22, common::access::ro>,
+               groov::field<"dbg_i2c1_smbus_timeout", bool, 21, 21>,
+               groov::field<"reserved2", std::uint8_t, 20, 13, common::access::ro>,
+               groov::field<"dbg_iwdg_stop", bool, 12, 12>,
+               groov::field<"dbg_wwdg_stop", bool, 11, 11>,
+               groov::field<"dbg_rtc_stop", bool, 10, 10>,
+               groov::field<"reserved1", std::uint8_t, 9, 2, common::access::ro>,
+               groov::field<"dbg_tim3_stop", bool, 1, 1>,
+               groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
+
+// DBG_APB_FZ1: stm32c051::DBG, stm32c071::DBG, stm32c091::DBG and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbg_apb_fz1_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
+               groov::field<"dbg_i2c1_smbus_timeout", bool, 21, 21>,
+               groov::field<"reserved1", std::uint8_t, 20, 13, common::access::ro>,
+               groov::field<"dbg_iwdg_stop", bool, 12, 12>,
+               groov::field<"dbg_wwdg_stop", bool, 11, 11>,
+               groov::field<"dbg_rtc_stop", bool, 10, 10>,
+               groov::field<"reserved0", std::uint8_t, 9, 2, common::access::ro>,
+               groov::field<"dbg_tim3_stop", bool, 1, 1>,
+               groov::field<"dbg_tim2_stop", bool, 0, 0>>;
+
+// DBG_APB_FZ1: stm32g050::DBG
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbg_apb_fz1_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved4", std::uint16_t, 31, 23, common::access::ro>,
+               groov::field<"dbg_i2c2_smbus_timeout", bool, 22, 22>,
+               groov::field<"dbg_i2c1_smbus_timeout", bool, 21, 21>,
+               groov::field<"reserved3", std::uint8_t, 20, 13, common::access::ro>,
+               groov::field<"dbg_iwdg_stop", bool, 12, 12>,
+               groov::field<"dbg_wwdg_stop", bool, 11, 11>,
+               groov::field<"dbg_rtc_stop", bool, 10, 10>,
+               groov::field<"reserved2", std::uint8_t, 9, 6, common::access::ro>,
+               groov::field<"dbg_tim7_stop", bool, 5, 5>,
+               groov::field<"dbg_tim6_stop", bool, 4, 4>,
+               groov::field<"reserved1", std::uint8_t, 3, 2, common::access::ro>,
+               groov::field<"dbg_tim3_stop", bool, 1, 1>,
+               groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
+
+// DBG_APB_FZ1: stm32g051::DBG, stm32g061::DBG, stm32g0b0::DBG and 2 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbg_apb_fz1_v3_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"dbg_lptim1_stop", bool, 31, 31>,
+               groov::field<"dbg_lptim2_stop", bool, 30, 30>,
+               groov::field<"reserved3", std::uint8_t, 29, 22, common::access::ro>,
+               groov::field<"dbg_i2c1_smbus_timeout", bool, 21, 21>,
+               groov::field<"reserved2", std::uint8_t, 20, 13, common::access::ro>,
+               groov::field<"dbg_iwdg_stop", bool, 12, 12>,
+               groov::field<"dbg_wwdg_stop", bool, 11, 11>,
+               groov::field<"dbg_rtc_stop", bool, 10, 10>,
+               groov::field<"reserved1", std::uint8_t, 9, 6, common::access::ro>,
+               groov::field<"dbg_tim7_stop", bool, 5, 5>,
+               groov::field<"dbg_tim6_stop", bool, 4, 4>,
+               groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
+               groov::field<"dbg_tim3_stop", bool, 1, 1>,
+               groov::field<"dbg_tim2_stop", bool, 0, 0>>;
+
+// DBG_APB_FZ2: stm32c011::DBG, stm32c031::DBG, stm32c051::DBG and 3 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbg_apb_fz2_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint16_t, 31, 19, common::access::ro>,
+               groov::field<"dbg_tim17_stop", bool, 18, 18>,
+               groov::field<"dbg_tim16_stop", bool, 17, 17>,
+               groov::field<"reserved2", bool, 16, 16, common::access::ro>,
+               groov::field<"dbg_tim14_stop", bool, 15, 15>,
+               groov::field<"reserved1", std::uint8_t, 14, 12, common::access::ro>,
+               groov::field<"dbg_tim1_stop", bool, 11, 11>,
+               groov::field<"reserved0", std::uint16_t, 10, 0, common::access::ro>>;
+
+// DBG_APB_FZ2: stm32g050::DBG, stm32g051::DBG, stm32g061::DBG and 3 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbg_apb_fz2_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 19, common::access::ro>,
+               groov::field<"dbg_tim17_stop", bool, 18, 18>,
+               groov::field<"dbg_tim16_stop", bool, 17, 17>,
+               groov::field<"dbg_tim15_stop", bool, 16, 16>,
+               groov::field<"dbg_tim14_stop", bool, 15, 15>,
+               groov::field<"reserved1", std::uint8_t, 14, 12, common::access::ro>,
+               groov::field<"dbg_tim1_stop", bool, 11, 11>,
+               groov::field<"reserved0", std::uint16_t, 10, 0, common::access::ro>>;
+
 // DBG_AUTH_DEVICE: stm32u535::DBGMCU, stm32u545::DBGMCU, stm32u595::DBGMCU and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -1154,6 +1481,46 @@ using dbgmcu_dbg_auth_device_v0_tt =
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"auth_id", std::uint16_t, 15, 0>>;
+
+// DBG_CR: stm32c011::DBG, stm32c031::DBG, stm32c051::DBG and 12 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbg_cr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint32_t, 31, 3, common::access::ro>,
+               groov::field<"dbg_standby", bool, 2, 2>,
+               groov::field<"dbg_stop", bool, 1, 1>,
+               groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
+
+// DBG_IDCODE: stm32c011::DBG, stm32c031::DBG, stm32h503::DBGMCU and 18 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbg_idcode_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"rev_id", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"reserved0", std::uint8_t, 15, 12, common::access::ro>,
+               groov::field<"dev_id", std::uint16_t, 11, 0, common::access::ro>>;
+
+// DBG_IDCODE: stm32c051::DBG, stm32c071::DBG, stm32c091::DBG and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbg_idcode_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"rev_id", std::uint16_t, 31, 16>,
+               groov::field<"reserved0", std::uint8_t, 15, 12>,
+               groov::field<"dev_id", std::uint16_t, 11, 0>>;
 
 // DBGMCU_AHB1FZ1: stm32n645::DBGMCU, stm32n645::DBGMCU_S, stm32n647::DBGMCU and 5 more
 template <stdx::ct_string name,
@@ -1182,7 +1549,7 @@ using dbgmcu_dbgmcu_ahb1fz1_v0_tt =
                groov::field<"dbg_gpdma1_ch1_stop", bool, 1, 1>,
                groov::field<"dbg_gpdma1_ch0_stop", bool, 0, 0>>;
 
-// DBGMCU_AHB1FZR: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 1 more
+// DBGMCU_AHB1FZR: stm32h503::DBGMCU, stm32h523::DBGMCU, stm32h523::DBGMCU_S and 2 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1210,11 +1577,53 @@ using dbgmcu_dbgmcu_ahb1fzr_v0_tt =
                groov::field<"dbg_gpdma1_1_stop", bool, 1, 1>,
                groov::field<"dbg_gpdma1_0_stop", bool, 0, 0>>;
 
-// DBGMCU_AHB1FZR: stm32h5e4::DBGMCU, stm32h5e4::DBGMCU_S, stm32h5e5::DBGMCU and 5 more
+// DBGMCU_AHB1FZR: stm32h562::DBGMCU, stm32h563::DBGMCU, stm32h573::DBGMCU
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using dbgmcu_dbgmcu_ahb1fzr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"dbg_gpdma2_15_stop", bool, 31, 31>,
+               groov::field<"dbg_gpdma2_14_stop", bool, 30, 30>,
+               groov::field<"dbg_gpdma2_13_stop", bool, 29, 29>,
+               groov::field<"dbg_gpdma2_12_stop", bool, 28, 28>,
+               groov::field<"dbg_gpdma2_11_stop", bool, 27, 27>,
+               groov::field<"dbg_gpdma2_10_stop", bool, 26, 26>,
+               groov::field<"dbg_gpdma2_9_stop", bool, 25, 25>,
+               groov::field<"dbg_gpdma2_8_stop", bool, 24, 24>,
+               groov::field<"dbg_gpdma2_7_stop", bool, 23, 23>,
+               groov::field<"dbg_gpdma2_6_stop", bool, 22, 22>,
+               groov::field<"dbg_gpdma2_5_stop", bool, 21, 21>,
+               groov::field<"dbg_gpdma2_4_stop", bool, 20, 20>,
+               groov::field<"dbg_gpdma2_3_stop", bool, 19, 19>,
+               groov::field<"dbg_gpdma2_2_stop", bool, 18, 18>,
+               groov::field<"dbg_gpdma2_1_stop", bool, 17, 17>,
+               groov::field<"dbg_gpdma2_0_stop", bool, 16, 16>,
+               groov::field<"dbg_gpdma1_15_stop", bool, 15, 15>,
+               groov::field<"dbg_gpdma1_14_stop", bool, 14, 14>,
+               groov::field<"dbg_gpdma1_13_stop", bool, 13, 13>,
+               groov::field<"dbg_gpdma1_12_stop", bool, 12, 12>,
+               groov::field<"dbg_gpdma1_11_stop", bool, 11, 11>,
+               groov::field<"dbg_gpdma1_10_stop", bool, 10, 10>,
+               groov::field<"dbg_gpdma1_9_stop", bool, 9, 9>,
+               groov::field<"dbg_gpdma1_8_stop", bool, 8, 8>,
+               groov::field<"dbg_gpdma1_7_stop", bool, 7, 7>,
+               groov::field<"dbg_gpdma1_6_stop", bool, 6, 6>,
+               groov::field<"dbg_gpdma1_5_stop", bool, 5, 5>,
+               groov::field<"dbg_gpdma1_4_stop", bool, 4, 4>,
+               groov::field<"dbg_gpdma1_3_stop", bool, 3, 3>,
+               groov::field<"dbg_gpdma1_2_stop", bool, 2, 2>,
+               groov::field<"dbg_gpdma1_1_stop", bool, 1, 1>,
+               groov::field<"dbg_gpdma1_0_stop", bool, 0, 0>>;
+
+// DBGMCU_AHB1FZR: stm32h5e4::DBGMCU, stm32h5e4::DBGMCU_S, stm32h5e5::DBGMCU and 5 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_ahb1fzr_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1250,7 +1659,7 @@ using dbgmcu_dbgmcu_ahb1fzr_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_ahb1fzr_v2_tt =
+using dbgmcu_dbgmcu_ahb1fzr_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1277,7 +1686,7 @@ using dbgmcu_dbgmcu_ahb1fzr_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_ahb1fzr_v3_tt =
+using dbgmcu_dbgmcu_ahb1fzr_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1300,7 +1709,7 @@ using dbgmcu_dbgmcu_ahb1fzr_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_ahb1fzr_v4_tt =
+using dbgmcu_dbgmcu_ahb1fzr_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1369,6 +1778,153 @@ using dbgmcu_dbgmcu_ahb5fzr_v0_tt =
                groov::field<"dbg_hpdma_2_stop", bool, 2, 2>,
                groov::field<"dbg_hpdma_1_stop", bool, 1, 1>,
                groov::field<"dbg_hpdma_0_stop", bool, 0, 0>>;
+
+// DBGMCU_APB1_FZ: stm32f215::DBG
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_apb1_fz_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint8_t, 31, 27, common::access::ro>,
+               groov::field<"dbg_can2_stop", bool, 26, 26>,
+               groov::field<"dbg_can1_stop", bool, 25, 25>,
+               groov::field<"reserved2", bool, 24, 24, common::access::ro>,
+               groov::field<"dbg_j2c3smbus_timeout", bool, 23, 23>,
+               groov::field<"dbg_j2c2_smbus_timeout", bool, 22, 22>,
+               groov::field<"dbg_j2c1_smbus_timeout", bool, 21, 21>,
+               groov::field<"reserved1", std::uint8_t, 20, 13, common::access::ro>,
+               groov::field<"dbg_iwdeg_stop", bool, 12, 12>,
+               groov::field<"dbg_wwdg_stop", bool, 11, 11>,
+               groov::field<"dbg_rtc_stop", bool, 10, 10>,
+               groov::field<"reserved0", bool, 9, 9, common::access::ro>,
+               groov::field<"dbg_tim14_stop", bool, 8, 8>,
+               groov::field<"dbg_tim13_stop", bool, 7, 7>,
+               groov::field<"dbg_tim12_stop", bool, 6, 6>,
+               groov::field<"dbg_tim7_stop", bool, 5, 5>,
+               groov::field<"dbg_tim6_stop", bool, 4, 4>,
+               groov::field<"dbg_tim5_stop", bool, 3, 3>,
+               groov::field<"dbg_tim4_stop", bool, 2, 2>,
+               groov::field<"dbg_tim3_stop", bool, 1, 1>,
+               groov::field<"dbg_tim2_stop", bool, 0, 0>>;
+
+// DBGMCU_APB1_FZ: stm32f217::DBG, stm32f405::DBG, stm32f407::DBG and 18 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_apb1_fz_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint8_t, 31, 27, common::access::ro>,
+               groov::field<"dbg_can2_stop", bool, 26, 26>,
+               groov::field<"dbg_can1_stop", bool, 25, 25>,
+               groov::field<"reserved2", bool, 24, 24, common::access::ro>,
+               groov::field<"dbg_j2c3smbus_timeout", bool, 23, 23>,
+               groov::field<"dbg_j2c2_smbus_timeout", bool, 22, 22>,
+               groov::field<"dbg_j2c1_smbus_timeout", bool, 21, 21>,
+               groov::field<"reserved1", std::uint8_t, 20, 13, common::access::ro>,
+               groov::field<"dbg_iwdeg_stop", bool, 12, 12>,
+               groov::field<"dbg_wwdg_stop", bool, 11, 11>,
+               groov::field<"reserved0", std::uint8_t, 10, 9, common::access::ro>,
+               groov::field<"dbg_tim14_stop", bool, 8, 8>,
+               groov::field<"dbg_tim13_stop", bool, 7, 7>,
+               groov::field<"dbg_tim12_stop", bool, 6, 6>,
+               groov::field<"dbg_tim7_stop", bool, 5, 5>,
+               groov::field<"dbg_tim6_stop", bool, 4, 4>,
+               groov::field<"dbg_tim5_stop", bool, 3, 3>,
+               groov::field<"dbg_tim4_stop", bool, 2, 2>,
+               groov::field<"dbg_tim3_stop", bool, 1, 1>,
+               groov::field<"dbg_tim2_stop", bool, 0, 0>>;
+
+// DBGMCU_APB1_FZ: stm32f401::DBG, stm32f410::DBG, stm32f411::DBG and 3 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_apb1_fz_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
+               groov::field<"dbg_i2c3smbus_timeout", bool, 23, 23>,
+               groov::field<"dbg_i2c2_smbus_timeout", bool, 22, 22>,
+               groov::field<"dbg_i2c1_smbus_timeout", bool, 21, 21>,
+               groov::field<"reserved1", std::uint8_t, 20, 13, common::access::ro>,
+               groov::field<"dbg_iwdeg_stop", bool, 12, 12>,
+               groov::field<"dbg_wwdg_stop", bool, 11, 11>,
+               groov::field<"dbg_rtc_stop", bool, 10, 10>,
+               groov::field<"reserved0", std::uint8_t, 9, 4, common::access::ro>,
+               groov::field<"dbg_tim5_stop", bool, 3, 3>,
+               groov::field<"dbg_tim4_stop", bool, 2, 2>,
+               groov::field<"dbg_tim3_stop", bool, 1, 1>,
+               groov::field<"dbg_tim2_stop", bool, 0, 0>>;
+
+// DBGMCU_APB1_FZ: stm32f446::DBG
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_apb1_fz_v3_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint8_t, 31, 27, common::access::ro>,
+               groov::field<"dbg_can2_stop", bool, 26, 26>,
+               groov::field<"dbg_can1_stop", bool, 25, 25>,
+               groov::field<"dbg_i2cfmp_smbus_timeout", bool, 24, 24>,
+               groov::field<"dbg_j2c3smbus_timeout", bool, 23, 23>,
+               groov::field<"dbg_j2c2_smbus_timeout", bool, 22, 22>,
+               groov::field<"dbg_j2c1_smbus_timeout", bool, 21, 21>,
+               groov::field<"reserved1", std::uint8_t, 20, 13, common::access::ro>,
+               groov::field<"dbg_iwdeg_stop", bool, 12, 12>,
+               groov::field<"dbg_wwdg_stop", bool, 11, 11>,
+               groov::field<"dbg_rtc_stop", bool, 10, 10>,
+               groov::field<"reserved0", bool, 9, 9, common::access::ro>,
+               groov::field<"dbg_tim14_stop", bool, 8, 8>,
+               groov::field<"dbg_tim13_stop", bool, 7, 7>,
+               groov::field<"dbg_tim12_stop", bool, 6, 6>,
+               groov::field<"dbg_tim7_stop", bool, 5, 5>,
+               groov::field<"dbg_tim6_stop", bool, 4, 4>,
+               groov::field<"dbg_tim5_stop", bool, 3, 3>,
+               groov::field<"dbg_tim4_stop", bool, 2, 2>,
+               groov::field<"dbg_tim3_stop", bool, 1, 1>,
+               groov::field<"dbg_tim2_stop", bool, 0, 0>>;
+
+// DBGMCU_APB1_FZ: stm32f768::DBG, stm32f769::DBG, stm32f778::DBG and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_apb1_fz_v4_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint8_t, 31, 27, common::access::ro>,
+               groov::field<"dbg_can2_stop", bool, 26, 26>,
+               groov::field<"dbg_can1_stop", bool, 25, 25>,
+               groov::field<"dbg_i2c4_smbus_timeout", bool, 24, 24>,
+               groov::field<"dbg_j2c3smbus_timeout", bool, 23, 23>,
+               groov::field<"dbg_j2c2_smbus_timeout", bool, 22, 22>,
+               groov::field<"dbg_j2c1_smbus_timeout", bool, 21, 21>,
+               groov::field<"reserved0", std::uint8_t, 20, 14, common::access::ro>,
+               groov::field<"dbg_can3_stop", bool, 13, 13>,
+               groov::field<"dbg_iwdeg_stop", bool, 12, 12>,
+               groov::field<"dbg_wwdg_stop", bool, 11, 11>,
+               groov::field<"dbg_rtc_stop", bool, 10, 10>,
+               groov::field<"dbg_lptim1_stop", bool, 9, 9>,
+               groov::field<"dbg_tim14_stop", bool, 8, 8>,
+               groov::field<"dbg_tim13_stop", bool, 7, 7>,
+               groov::field<"dbg_tim12_stop", bool, 6, 6>,
+               groov::field<"dbg_tim7_stop", bool, 5, 5>,
+               groov::field<"dbg_tim6_stop", bool, 4, 4>,
+               groov::field<"dbg_tim5_stop", bool, 3, 3>,
+               groov::field<"dbg_tim4_stop", bool, 2, 2>,
+               groov::field<"dbg_tim3_stop", bool, 1, 1>,
+               groov::field<"dbg_tim2_stop", bool, 0, 0>>;
 
 // DBGMCU_APB1FZR: stm32h7r::DBGMCU, stm32h7s::DBGMCU
 template <stdx::ct_string name,
@@ -1450,7 +2006,7 @@ using dbgmcu_dbgmcu_apb1hfz1_v1_tt =
                groov::field<"dbg_fdcan_stop", bool, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
-// DBGMCU_APB1HFZR: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 15 more
+// DBGMCU_APB1HFZR: stm32h503::DBGMCU, stm32h523::DBGMCU, stm32h523::DBGMCU_S and 19 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1521,11 +2077,34 @@ using dbgmcu_dbgmcu_apb1lfz1_v1_tt =
                groov::field<"dbg_tim3_stop", bool, 1, 1>,
                groov::field<"dbg_tim2_stop", bool, 0, 0>>;
 
-// DBGMCU_APB1LFZR: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 9 more
+// DBGMCU_APB1LFZR: stm32h503::DBGMCU
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using dbgmcu_dbgmcu_apb1lfzr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
+               groov::field<"dbg_i3c1_stop", bool, 23, 23>,
+               groov::field<"dbg_i2c2_stop", bool, 22, 22>,
+               groov::field<"dbg_i2c1_stop", bool, 21, 21>,
+               groov::field<"reserved2", std::uint8_t, 20, 13, common::access::ro>,
+               groov::field<"dbg_iwdg_stop", bool, 12, 12>,
+               groov::field<"dbg_wwdg_stop", bool, 11, 11>,
+               groov::field<"reserved1", std::uint8_t, 10, 6, common::access::ro>,
+               groov::field<"dbg_tim7_stop", bool, 5, 5>,
+               groov::field<"dbg_tim6_stop", bool, 4, 4>,
+               groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
+               groov::field<"dbg_tim3_stop", bool, 1, 1>,
+               groov::field<"dbg_tim2_stop", bool, 0, 0>>;
+
+// DBGMCU_APB1LFZR: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 12 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_apb1lfzr_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1552,7 +2131,7 @@ using dbgmcu_dbgmcu_apb1lfzr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_apb1lfzr_v1_tt =
+using dbgmcu_dbgmcu_apb1lfzr_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1578,7 +2157,7 @@ using dbgmcu_dbgmcu_apb1lfzr_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_apb1lfzr_v2_tt =
+using dbgmcu_dbgmcu_apb1lfzr_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1591,6 +2170,39 @@ using dbgmcu_dbgmcu_apb1lfzr_v2_tt =
                groov::field<"reserved0", std::uint16_t, 10, 2, common::access::ro>,
                groov::field<"dbg_tim3_stop", bool, 1, 1>,
                groov::field<"dbg_tim2_stop", bool, 0, 0>>;
+
+// DBGMCU_APB2_FZ: stm32f215::DBG, stm32f217::DBG, stm32f405::DBG and 24 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_apb2_fz_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint16_t, 31, 19, common::access::ro>,
+               groov::field<"dbg_tim11_stop", bool, 18, 18>,
+               groov::field<"dbg_tim10_stop", bool, 17, 17>,
+               groov::field<"dbg_tim9_stop", bool, 16, 16>,
+               groov::field<"reserved0", std::uint16_t, 15, 2, common::access::ro>,
+               groov::field<"dbg_tim8_stop", bool, 1, 1>,
+               groov::field<"dbg_tim1_stop", bool, 0, 0>>;
+
+// DBGMCU_APB2_FZ: stm32f401::DBG, stm32f410::DBG, stm32f411::DBG and 3 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_apb2_fz_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint16_t, 31, 19, common::access::ro>,
+               groov::field<"dbg_tim11_stop", bool, 18, 18>,
+               groov::field<"dbg_tim10_stop", bool, 17, 17>,
+               groov::field<"dbg_tim9_stop", bool, 16, 16>,
+               groov::field<"reserved0", std::uint16_t, 15, 1, common::access::ro>,
+               groov::field<"dbg_tim1_stop", bool, 0, 0>>;
 
 // DBGMCU_APB2FZ: stm32h7r::DBGMCU, stm32h7s::DBGMCU
 template <stdx::ct_string name,
@@ -1645,11 +2257,24 @@ using dbgmcu_dbgmcu_apb2fz1_v1_tt =
                groov::field<"dbg_tim8_stop", bool, 1, 1>,
                groov::field<"dbg_tim1_stop", bool, 0, 0>>;
 
-// DBGMCU_APB2FZR: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 9 more
+// DBGMCU_APB2FZR: stm32h503::DBGMCU
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using dbgmcu_dbgmcu_apb2fzr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint32_t, 31, 12, common::access::ro>,
+               groov::field<"dbg_tim1_stop", bool, 11, 11>,
+               groov::field<"reserved0", std::uint16_t, 10, 0, common::access::ro>>;
+
+// DBGMCU_APB2FZR: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 12 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_apb2fzr_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1668,7 +2293,7 @@ using dbgmcu_dbgmcu_apb2fzr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_apb2fzr_v1_tt =
+using dbgmcu_dbgmcu_apb2fzr_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1685,7 +2310,7 @@ using dbgmcu_dbgmcu_apb2fzr_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_apb2fzr_v2_tt =
+using dbgmcu_dbgmcu_apb2fzr_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1703,7 +2328,7 @@ using dbgmcu_dbgmcu_apb2fzr_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_apb2fzr_v3_tt =
+using dbgmcu_dbgmcu_apb2fzr_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1722,7 +2347,7 @@ using dbgmcu_dbgmcu_apb2fzr_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_apb2fzr_v4_tt =
+using dbgmcu_dbgmcu_apb2fzr_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1747,11 +2372,28 @@ using dbgmcu_dbgmcu_apb3fz1_v0_tt =
                groov::field<"wwdg1", bool, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 0, common::access::ro>>;
 
-// DBGMCU_APB3FZR: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 1 more
+// DBGMCU_APB3FZR: stm32h503::DBGMCU
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using dbgmcu_dbgmcu_apb3fzr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", bool, 31, 31, common::access::ro>,
+               groov::field<"dbg_rtc_stop", bool, 30, 30>,
+               groov::field<"reserved2", std::uint16_t, 29, 18, common::access::ro>,
+               groov::field<"dbg_lptim1_stop", bool, 17, 17>,
+               groov::field<"reserved1", std::uint8_t, 16, 13, common::access::ro>,
+               groov::field<"dbg_i3c2_stop", bool, 12, 12>,
+               groov::field<"reserved0", std::uint16_t, 11, 0, common::access::ro>>;
+
+// DBGMCU_APB3FZR: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_apb3fzr_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1773,7 +2415,7 @@ using dbgmcu_dbgmcu_apb3fzr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_apb3fzr_v1_tt =
+using dbgmcu_dbgmcu_apb3fzr_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1796,7 +2438,7 @@ using dbgmcu_dbgmcu_apb3fzr_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_apb3fzr_v2_tt =
+using dbgmcu_dbgmcu_apb3fzr_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1902,7 +2544,7 @@ using dbgmcu_dbgmcu_apb7fzr_v0_tt =
                groov::field<"dbg_i2c3_stop", bool, 10, 10>,
                groov::field<"reserved0", std::uint16_t, 9, 0, common::access::ro>>;
 
-// DBGMCU_CIDR0: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 19 more
+// DBGMCU_CIDR0: stm32h503::DBGMCU, stm32h562::DBGMCU, stm32h563::DBGMCU and 8 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1910,11 +2552,11 @@ using dbgmcu_dbgmcu_cidr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
-             common::access::ro,
-               groov::field<"reserved0", std::uint32_t, 31, 8>,
-               groov::field<"preamble", std::uint8_t, 7, 0>>;
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
+               groov::field<"preamble", std::uint8_t, 7, 0, common::access::ro>>;
 
-// DBGMCU_CIDR0: stm32h7r::DBGMCU, stm32h7s::DBGMCU, stm32u031::DBGMCU and 4 more
+// DBGMCU_CIDR0: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 19 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1922,28 +2564,15 @@ using dbgmcu_dbgmcu_cidr0_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
-             common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"preamble", std::uint8_t, 7, 0, common::access::ro>>;
+             common::access::ro,
+               groov::field<"reserved0", std::uint32_t, 31, 8>,
+               groov::field<"preamble", std::uint8_t, 7, 0>>;
 
-// DBGMCU_CIDR1: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 19 more
+// DBGMCU_CIDR1: stm32h503::DBGMCU, stm32h562::DBGMCU, stm32h563::DBGMCU and 8 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using dbgmcu_dbgmcu_cidr1_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             baseaddress + offset,
-             common::access::ro,
-               groov::field<"reserved0", std::uint32_t, 31, 8>,
-               groov::field<"class", std::uint8_t, 7, 4>,
-               groov::field<"preamble", std::uint8_t, 3, 0>>;
-
-// DBGMCU_CIDR1: stm32h7r::DBGMCU, stm32h7s::DBGMCU, stm32u031::DBGMCU and 4 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using dbgmcu_dbgmcu_cidr1_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1952,11 +2581,81 @@ using dbgmcu_dbgmcu_cidr1_v1_tt =
                groov::field<"class", std::uint8_t, 7, 4, common::access::ro>,
                groov::field<"preamble", std::uint8_t, 3, 0, common::access::ro>>;
 
-// DBGMCU_CR: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 9 more
+// DBGMCU_CIDR1: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 19 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_cidr1_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", std::uint32_t, 31, 8>,
+               groov::field<"class", std::uint8_t, 7, 4>,
+               groov::field<"preamble", std::uint8_t, 3, 0>>;
+
+// DBGMCU_CR: stm32f215::DBG, stm32f217::DBG, stm32f301::DBGMCU and 68 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using dbgmcu_dbgmcu_cr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
+               groov::field<"trace_mode", std::uint8_t, 7, 6>,
+               groov::field<"trace_ioen", common::bit_enable, 5, 5>,
+               groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
+               groov::field<"dbg_standby", bool, 2, 2>,
+               groov::field<"dbg_stop", bool, 1, 1>,
+               groov::field<"dbg_sleep", bool, 0, 0>>;
+
+// DBGMCU_CR: stm32f405::DBG, stm32f407::DBG
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_cr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
+               groov::field<"dbg_tim7_stop", bool, 20, 20>,
+               groov::field<"dbg_tim6_stop", bool, 19, 19>,
+               groov::field<"dbg_tim5_stop", bool, 18, 18>,
+               groov::field<"dbg_tim8_stop", bool, 17, 17>,
+               groov::field<"dbg_i2c2_smbus_timeout", bool, 16, 16>,
+               groov::field<"reserved1", std::uint8_t, 15, 8, common::access::ro>,
+               groov::field<"trace_mode", std::uint8_t, 7, 6>,
+               groov::field<"trace_ioen", common::bit_enable, 5, 5>,
+               groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
+               groov::field<"dbg_standby", bool, 2, 2>,
+               groov::field<"dbg_stop", bool, 1, 1>,
+               groov::field<"dbg_sleep", bool, 0, 0>>;
+
+// DBGMCU_CR: stm32f768::DBG, stm32f769::DBG, stm32f778::DBG and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_cr_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
+               groov::field<"trace_mode", std::uint8_t, 7, 6>,
+               groov::field<"trace_clkinen", common::bit_enable, 5, 5>,
+               groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
+               groov::field<"dbg_standby", bool, 2, 2>,
+               groov::field<"dbg_stop", bool, 1, 1>,
+               groov::field<"dbg_sleep", bool, 0, 0>>;
+
+// DBGMCU_CR: stm32h503::DBGMCU, stm32h523::DBGMCU, stm32h523::DBGMCU_S and 13 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_cr_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1976,7 +2675,7 @@ using dbgmcu_dbgmcu_cr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_cr_v1_tt =
+using dbgmcu_dbgmcu_cr_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1996,7 +2695,7 @@ using dbgmcu_dbgmcu_cr_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_cr_v2_tt =
+using dbgmcu_dbgmcu_cr_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2017,7 +2716,7 @@ using dbgmcu_dbgmcu_cr_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_cr_v3_tt =
+using dbgmcu_dbgmcu_cr_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2033,25 +2732,11 @@ using dbgmcu_dbgmcu_cr_v3_tt =
                groov::field<"dbg_stop", bool, 1, 1>,
                groov::field<"dbg_sleep", bool, 0, 0>>;
 
-// DBGMCU_CR: stm32u031::DBGMCU, stm32u073::DBGMCU, stm32u083::DBGMCU
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using dbgmcu_dbgmcu_cr_v4_tt =
-  groov::reg<name,
-             std::uint32_t,
-             baseaddress + offset,
-             common::access::rw,
-               groov::field<"reserved1", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"dbg_standby", bool, 2, 2>,
-               groov::field<"dbg_stop", bool, 1, 1>,
-               groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
-
 // DBGMCU_CR: stm32u375::DBGMCU, stm32u385::DBGMCU
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_cr_v5_tt =
+using dbgmcu_dbgmcu_cr_v7_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2065,7 +2750,7 @@ using dbgmcu_dbgmcu_cr_v5_tt =
                groov::field<"dbg_stop", bool, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
-// DBGMCU_DBG_AUTH_ACK: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 9 more
+// DBGMCU_DBG_AUTH_ACK: stm32h503::DBGMCU, stm32h562::DBGMCU, stm32h563::DBGMCU and 3 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2073,12 +2758,12 @@ using dbgmcu_dbgmcu_dbg_auth_ack_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
-             common::access::ro,
-               groov::field<"reserved0", std::uint32_t, 31, 2>,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"dev_ack", bool, 1, 1>,
                groov::field<"host_ack", bool, 0, 0>>;
 
-// DBGMCU_DBG_AUTH_ACK: stm32h7r::DBGMCU, stm32h7s::DBGMCU
+// DBGMCU_DBG_AUTH_ACK: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 9 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2086,8 +2771,8 @@ using dbgmcu_dbgmcu_dbg_auth_ack_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
-             common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
+             common::access::ro,
+               groov::field<"reserved0", std::uint32_t, 31, 2>,
                groov::field<"dev_ack", bool, 1, 1>,
                groov::field<"host_ack", bool, 0, 0>>;
 
@@ -2104,7 +2789,7 @@ using dbgmcu_dbgmcu_dbg_auth_ack_v2_tt =
                groov::field<"device_ack", bool, 1, 1, common::access::ro>,
                groov::field<"host_ack", bool, 0, 0, common::access::ro>>;
 
-// DBGMCU_DBG_AUTH_DEVICE: stm32u031::DBGMCU, stm32u073::DBGMCU, stm32u083::DBGMCU
+// DBGMCU_DBG_AUTH_DEVICE: stm32h503::DBGMCU, stm32h562::DBGMCU, stm32h563::DBGMCU and 4 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2148,7 +2833,7 @@ using dbgmcu_dbgmcu_dbg_auth_device_v3_tt =
              common::access::ro,
                groov::field<"auth_id", std::uint32_t, 31, 0>>;
 
-// DBGMCU_DBG_AUTH_HOST: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 22 more
+// DBGMCU_DBG_AUTH_HOST: stm32h503::DBGMCU, stm32h523::DBGMCU, stm32h523::DBGMCU_S and 26 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2204,33 +2889,7 @@ using dbgmcu_dbgmcu_edbgrq_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 1>,
                groov::field<"dbg_cpu", bool, 0, 0>>;
 
-// DBGMCU_IDC: stm32h7r::DBGMCU, stm32h7s::DBGMCU, stm32n645::DBGMCU and 12 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using dbgmcu_dbgmcu_idc_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             baseaddress + offset,
-             common::access::rw,
-               groov::field<"rev_id", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"reserved0", std::uint8_t, 15, 12, common::access::ro>,
-               groov::field<"dev_id", std::uint16_t, 11, 0, common::access::ro>>;
-
-// DBGMCU_IDCODE: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 19 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using dbgmcu_dbgmcu_idcode_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             baseaddress + offset,
-             common::access::ro,
-               groov::field<"rev_id", std::uint16_t, 31, 16>,
-               groov::field<"reserved0", std::uint8_t, 15, 12>,
-               groov::field<"dev_id", std::uint16_t, 11, 0>>;
-
-// DBGMCU_PIDR0: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 19 more
+// DBGMCU_PIDR0: stm32h503::DBGMCU, stm32h562::DBGMCU, stm32h563::DBGMCU and 8 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2238,11 +2897,11 @@ using dbgmcu_dbgmcu_pidr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
-             common::access::ro,
-               groov::field<"reserved0", std::uint32_t, 31, 8>,
-               groov::field<"partnum", std::uint8_t, 7, 0>>;
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
+               groov::field<"partnum", std::uint8_t, 7, 0, common::access::ro>>;
 
-// DBGMCU_PIDR0: stm32h7r::DBGMCU, stm32h7s::DBGMCU, stm32u031::DBGMCU and 4 more
+// DBGMCU_PIDR0: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 19 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2250,28 +2909,15 @@ using dbgmcu_dbgmcu_pidr0_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
-             common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"partnum", std::uint8_t, 7, 0, common::access::ro>>;
+             common::access::ro,
+               groov::field<"reserved0", std::uint32_t, 31, 8>,
+               groov::field<"partnum", std::uint8_t, 7, 0>>;
 
-// DBGMCU_PIDR1: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 19 more
+// DBGMCU_PIDR1: stm32h503::DBGMCU, stm32h562::DBGMCU, stm32h563::DBGMCU and 8 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using dbgmcu_dbgmcu_pidr1_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             baseaddress + offset,
-             common::access::ro,
-               groov::field<"reserved0", std::uint32_t, 31, 8>,
-               groov::field<"jep106id", std::uint8_t, 7, 4>,
-               groov::field<"partnum", std::uint8_t, 3, 0>>;
-
-// DBGMCU_PIDR1: stm32h7r::DBGMCU, stm32h7s::DBGMCU, stm32u031::DBGMCU and 4 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using dbgmcu_dbgmcu_pidr1_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2280,25 +2926,24 @@ using dbgmcu_dbgmcu_pidr1_v1_tt =
                groov::field<"jep106id", std::uint8_t, 7, 4, common::access::ro>,
                groov::field<"partnum", std::uint8_t, 3, 0, common::access::ro>>;
 
-// DBGMCU_PIDR2: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 19 more
+// DBGMCU_PIDR1: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 19 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_pidr2_v0_tt =
+using dbgmcu_dbgmcu_pidr1_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 8>,
-               groov::field<"revision", std::uint8_t, 7, 4>,
-               groov::field<"jedec", bool, 3, 3>,
-               groov::field<"jep106id", std::uint8_t, 2, 0>>;
+               groov::field<"jep106id", std::uint8_t, 7, 4>,
+               groov::field<"partnum", std::uint8_t, 3, 0>>;
 
-// DBGMCU_PIDR2: stm32h7r::DBGMCU, stm32h7s::DBGMCU, stm32u031::DBGMCU and 4 more
+// DBGMCU_PIDR2: stm32h503::DBGMCU, stm32h562::DBGMCU, stm32h563::DBGMCU and 8 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_pidr2_v1_tt =
+using dbgmcu_dbgmcu_pidr2_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2308,24 +2953,25 @@ using dbgmcu_dbgmcu_pidr2_v1_tt =
                groov::field<"jedec", bool, 3, 3, common::access::ro>,
                groov::field<"jep106id", std::uint8_t, 2, 0, common::access::ro>>;
 
-// DBGMCU_PIDR3: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 19 more
+// DBGMCU_PIDR2: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 19 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_pidr3_v0_tt =
+using dbgmcu_dbgmcu_pidr2_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 8>,
-               groov::field<"revand", std::uint8_t, 7, 4>,
-               groov::field<"cmod", std::uint8_t, 3, 0>>;
+               groov::field<"revision", std::uint8_t, 7, 4>,
+               groov::field<"jedec", bool, 3, 3>,
+               groov::field<"jep106id", std::uint8_t, 2, 0>>;
 
-// DBGMCU_PIDR3: stm32h7r::DBGMCU, stm32h7s::DBGMCU, stm32u031::DBGMCU and 4 more
+// DBGMCU_PIDR3: stm32h503::DBGMCU, stm32h562::DBGMCU, stm32h563::DBGMCU and 8 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_pidr3_v1_tt =
+using dbgmcu_dbgmcu_pidr3_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2334,11 +2980,37 @@ using dbgmcu_dbgmcu_pidr3_v1_tt =
                groov::field<"revand", std::uint8_t, 7, 4, common::access::ro>,
                groov::field<"cmod", std::uint8_t, 3, 0, common::access::ro>>;
 
-// DBGMCU_PIDR4: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 9 more
+// DBGMCU_PIDR3: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 19 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_pidr3_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", std::uint32_t, 31, 8>,
+               groov::field<"revand", std::uint8_t, 7, 4>,
+               groov::field<"cmod", std::uint8_t, 3, 0>>;
+
+// DBGMCU_PIDR4: stm32h503::DBGMCU, stm32h562::DBGMCU, stm32h563::DBGMCU and 8 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using dbgmcu_dbgmcu_pidr4_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
+               groov::field<"size", std::uint8_t, 7, 4, common::access::ro>,
+               groov::field<"jep106con", std::uint8_t, 3, 0, common::access::ro>>;
+
+// DBGMCU_PIDR4: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 9 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_pidr4_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2351,7 +3023,7 @@ using dbgmcu_dbgmcu_pidr4_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_pidr4_v1_tt =
+using dbgmcu_dbgmcu_pidr4_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2359,19 +3031,6 @@ using dbgmcu_dbgmcu_pidr4_v1_tt =
                groov::field<"reserved0", std::uint32_t, 31, 8>,
                groov::field<"kcount4", std::uint8_t, 7, 4>,
                groov::field<"jep106con", std::uint8_t, 3, 0>>;
-
-// DBGMCU_PIDR4: stm32h7r::DBGMCU, stm32h7s::DBGMCU, stm32u031::DBGMCU and 4 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using dbgmcu_dbgmcu_pidr4_v2_tt =
-  groov::reg<name,
-             std::uint32_t,
-             baseaddress + offset,
-             common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"size", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"jep106con", std::uint8_t, 3, 0, common::access::ro>>;
 
 // DBGMCU_PIDR4: stm32wba50::DBGMCU, stm32wba52::DBGMCU, stm32wba54::DBGMCU and 1 more
 template <stdx::ct_string name,
@@ -2418,11 +3077,23 @@ using dbgmcu_dbgmcu_scr_v0_tt =
                groov::field<"dbg_stop", bool, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
-// DBGMCU_SR: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 13 more
+// DBGMCU_SR: stm32h503::DBGMCU, stm32h562::DBGMCU, stm32h563::DBGMCU and 3 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using dbgmcu_dbgmcu_sr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ap_enabled", std::uint16_t, 31, 16, common::access::wo>,
+               groov::field<"ap_present", std::uint16_t, 15, 0, common::access::wo>>;
+
+// DBGMCU_SR: stm32h523::DBGMCU, stm32h523::DBGMCU_S, stm32h533::DBGMCU and 13 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dbgmcu_dbgmcu_sr_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2434,7 +3105,7 @@ using dbgmcu_dbgmcu_sr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_sr_v1_tt =
+using dbgmcu_dbgmcu_sr_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2446,7 +3117,7 @@ using dbgmcu_dbgmcu_sr_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_sr_v2_tt =
+using dbgmcu_dbgmcu_sr_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2462,7 +3133,7 @@ using dbgmcu_dbgmcu_sr_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dbgmcu_dbgmcu_sr_v3_tt =
+using dbgmcu_dbgmcu_sr_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2473,18 +3144,6 @@ using dbgmcu_dbgmcu_sr_v3_tt =
                groov::field<"reserved0", std::uint16_t, 15, 2, common::access::ro>,
                groov::field<"ap0_present", bool, 1, 1, common::access::ro>,
                groov::field<"ap1_present", bool, 0, 0, common::access::ro>>;
-
-// DBGMCU_SR: stm32u375::DBGMCU, stm32u385::DBGMCU
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using dbgmcu_dbgmcu_sr_v4_tt =
-  groov::reg<name,
-             std::uint32_t,
-             baseaddress + offset,
-             common::access::rw,
-               groov::field<"ap_enabled", std::uint16_t, 31, 16, common::access::wo>,
-               groov::field<"ap_present", std::uint16_t, 15, 0, common::access::wo>>;
 
 // IDCODE: stm32f0x0::DBGMCU, stm32f0x1::DBGMCU, stm32f0x2::DBGMCU and 1 more
 template <stdx::ct_string name,
@@ -2499,7 +3158,7 @@ using dbgmcu_idcode_v0_tt =
                groov::field<"div_id", std::uint8_t, 15, 12>,
                groov::field<"dev_id", std::uint16_t, 11, 0>>;
 
-// IDCODE: stm32f301::DBGMCU, stm32f302::DBGMCU, stm32f303::DBGMCU and 63 more
+// IDCODE: stm32f100::DBG, stm32f101::DBG, stm32f102::DBG and 110 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2512,7 +3171,7 @@ using dbgmcu_idcode_v1_tt =
                groov::field<"reserved0", std::uint8_t, 15, 12>,
                groov::field<"dev_id", std::uint16_t, 11, 0>>;
 
-// IDCODE: stm32g431::DBGMCU, stm32g441::DBGMCU, stm32g471::DBGMCU and 21 more
+// IDCODE: stm32g070::DBG, stm32g071::DBG, stm32g081::DBG and 24 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

@@ -5,6 +5,20 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
+// CR: stm32h723::OctoSPII_O_Manager, stm32h725::OctoSPII_O_Manager, stm32h730::OctoSPII_O_Manager and 6 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using octospim_cr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
+               groov::field<"req2ack_time", std::uint8_t, 23, 16>,
+               groov::field<"reserved0", std::uint16_t, 15, 1, common::access::ro>,
+               groov::field<"muxen", common::bit_enable, 0, 0>>;
+
 // OCTOSPIM_CR: stm32h5e4::OCTOSPIM, stm32h5e4::OCTOSPIM_S, stm32h5e5::OCTOSPIM and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -24,7 +38,7 @@ using octospim_octospim_cr_v0_tt =
                groov::field<"mode", common::bit_enable, 1, 1>,
                groov::field<"muxen", common::bit_enable, 0, 0>>;
 
-// P1CR: stm32l4p5::OCTOSPIM, stm32l4q5::OCTOSPIM, stm32l4r5::OCTOSPIM and 5 more
+// P1CR: stm32h723::OctoSPII_O_Manager, stm32h725::OctoSPII_O_Manager, stm32h730::OctoSPII_O_Manager and 14 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

@@ -412,6 +412,34 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using spi_v1a_t =
   groov::group<name,
                groov::mmio_bus<>,
+               registers::spi_spi_cr1_v0_tt<"spi2_cr1", baseaddress, 0x0>,
+               registers::spi_spi_cr2_v0_tt<"spi2_cr2", baseaddress, 0x4>,
+               registers::spi_spi_sr_v0_tt<"spi2_sr", baseaddress, 0x8>,
+               registers::spi_spi_dr_v0_tt<"spi2_dr", baseaddress, 0xc>,
+               registers::spi_spi_crcpr_v0_tt<"spi2_crcpr", baseaddress, 0x10>,
+               registers::spi_spi_rxcrcr_v1_tt<"spi2_rxcrcr", baseaddress, 0x14>,
+               registers::spi_spi_txcrcr_v1_tt<"spi2_txcrcr", baseaddress, 0x18>,
+               registers::spi_spi2_i2scfgr_v0_tt<"spi2_i2scfgr", baseaddress, 0x1c>,
+               registers::spi_spi_i2spr_v0_tt<"spi2_i2spr", baseaddress, 0x20>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using spi_v1b_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::spi_spi_cr1_v0_tt<"spi1_cr1", baseaddress, 0x0>,
+               registers::spi_spi_cr2_v0_tt<"spi1_cr2", baseaddress, 0x4>,
+               registers::spi_spi_sr_v0_tt<"spi1_sr", baseaddress, 0x8>,
+               registers::spi_spi_dr_v0_tt<"spi1_dr", baseaddress, 0xc>,
+               registers::spi_spi_crcpr_v0_tt<"spi1_crcpr", baseaddress, 0x10>,
+               registers::spi_spi_rxcrcr_v1_tt<"spi1_rxcrcr", baseaddress, 0x14>,
+               registers::spi_spi_txcrcr_v1_tt<"spi1_txcrcr", baseaddress, 0x18>,
+               registers::spi_spi2_i2scfgr_v0_tt<"spi1_i2scfgr", baseaddress, 0x1c>,
+               registers::spi_spi_i2spr_v0_tt<"spi1_i2spr", baseaddress, 0x20>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using spi_v1c_t =
+  groov::group<name,
+               groov::mmio_bus<>,
                registers::spi_spi_cr1_v0_tt<"spi_sspcr1", baseaddress, 0x0>,
                registers::spi_spi_cr2_v0_tt<"spi_sspcr2", baseaddress, 0x4>,
                registers::spi_spi_sr_v0_tt<"spi_sspsr", baseaddress, 0x8>,
@@ -421,7 +449,21 @@ using spi_v1a_t =
                registers::spi_spi_ssptxcrcr_v0_tt<"spi_ssptxcrcr", baseaddress, 0x18>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using spi_v1b_t =
+using spi_v1d_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::spi_spi_cr1_v0_tt<"spi_sspcr1", baseaddress, 0x0>,
+               registers::spi_spi_cr2_v0_tt<"spi_sspcr2", baseaddress, 0x4>,
+               registers::spi_spi_sr_v0_tt<"spi_sspsr", baseaddress, 0x8>,
+               registers::spi_spi_dr_v0_tt<"spi_sspdr", baseaddress, 0xc>,
+               registers::spi_spi_crcpr_v0_tt<"spi_sspcrcpr", baseaddress, 0x10>,
+               registers::spi_spi_rxcrcr_v1_tt<"spi_ssprxcrcr", baseaddress, 0x14>,
+               registers::spi_spi_ssptxcrcr_v0_tt<"spi_ssptxcrcr", baseaddress, 0x18>,
+               registers::spi_spi2_i2scfgr_v0_tt<"spi2s_i2scfgr", baseaddress, 0x1c>,
+               registers::spi_spi_i2spr_v0_tt<"spi2s_i2spr", baseaddress, 0x20>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using spi_v1e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::spi_cr1_v0_tt<"cr1", baseaddress, 0x0>,

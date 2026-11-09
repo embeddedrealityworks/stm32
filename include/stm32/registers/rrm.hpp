@@ -5,7 +5,7 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
-// BLE_IRQ_ENABLE: stm32wb06::RRM, stm32wb07::RRM, stm32wb09::RRM
+// BLE_IRQ_ENABLE: stm32wb05::RRM_REG, stm32wb06::RRM, stm32wb07::RRM and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -21,7 +21,7 @@ using rrm_ble_irq_enable_v0_tt =
                groov::field<"port_release", bool, 1, 1>,
                groov::field<"port_grant", bool, 0, 0>>;
 
-// BLE_IRQ_STATUS: stm32wb06::RRM, stm32wb07::RRM, stm32wb09::RRM
+// BLE_IRQ_STATUS: stm32wb05::RRM_REG, stm32wb06::RRM, stm32wb07::RRM and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -37,7 +37,7 @@ using rrm_ble_irq_status_v0_tt =
                groov::field<"port_release", bool, 1, 1>,
                groov::field<"port_grant", bool, 0, 0>>;
 
-// SEMA_IRQ_ENABLE: stm32wb06::RRM, stm32wb07::RRM, stm32wb09::RRM
+// SEMA_IRQ_ENABLE: stm32wb05::RRM_REG, stm32wb06::RRM, stm32wb07::RRM and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -50,7 +50,7 @@ using rrm_sema_irq_enable_v0_tt =
                groov::field<"unlock", common::bit_locked, 1, 1>,
                groov::field<"lock", common::bit_locked, 0, 0>>;
 
-// UDRA_CTRL0: stm32wb06::RRM, stm32wb07::RRM, stm32wb09::RRM
+// UDRA_CTRL0: stm32wb05::RRM_REG, stm32wb06::RRM, stm32wb07::RRM and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -62,7 +62,7 @@ using rrm_udra_ctrl0_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
                groov::field<"reload_rdcfgptr", bool, 0, 0>>;
 
-// UDRA_IRQ_ENABLE: stm32wb06::RRM, stm32wb07::RRM, stm32wb09::RRM
+// UDRA_IRQ_ENABLE: stm32wb05::RRM_REG, stm32wb06::RRM, stm32wb07::RRM and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -76,7 +76,7 @@ using rrm_udra_irq_enable_v0_tt =
                groov::field<"cmd_start", bool, 1, 1>,
                groov::field<"radio_cfg_ptr_reloaded", bool, 0, 0>>;
 
-// UDRA_IRQ_STATUS: stm32wb06::RRM, stm32wb07::RRM, stm32wb09::RRM
+// UDRA_IRQ_STATUS: stm32wb05::RRM_REG, stm32wb06::RRM, stm32wb07::RRM and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -90,7 +90,7 @@ using rrm_udra_irq_status_v0_tt =
                groov::field<"cmd_stard", bool, 1, 1>,
                groov::field<"radio_cfg_ptr_reloaded", bool, 0, 0>>;
 
-// UDRA_RADIO_CFG_PTR: stm32wb06::RRM, stm32wb07::RRM, stm32wb09::RRM
+// UDRA_RADIO_CFG_PTR: stm32wb05::RRM_REG, stm32wb06::RRM, stm32wb07::RRM and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -101,7 +101,7 @@ using rrm_udra_radio_cfg_ptr_v0_tt =
              common::access::ro,
                groov::field<"radio_config_address", std::uint32_t, 31, 0>>;
 
-// VP_CPU_CMD_BUS: stm32wb06::RRM, stm32wb07::RRM, stm32wb09::RRM
+// VP_CPU_CMD_BUS: stm32wb05::RRM_REG, stm32wb06::RRM, stm32wb07::RRM and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -114,7 +114,7 @@ using rrm_vp_cpu_cmd_bus_v0_tt =
                groov::field<"command_req", bool, 3, 3>,
                groov::field<"command", std::uint8_t, 2, 0>>;
 
-// VP_CPU_IRQ_STATUS: stm32wb06::RRM, stm32wb07::RRM, stm32wb09::RRM
+// VP_CPU_IRQ_STATUS: stm32wb05::RRM_REG, stm32wb06::RRM, stm32wb07::RRM and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -130,7 +130,7 @@ using rrm_vp_cpu_irq_status_v0_tt =
                groov::field<"port_release", bool, 1, 1>,
                groov::field<"port_grant", bool, 0, 0>>;
 
-// VP_CPU_SEMA_BUS: stm32wb06::RRM, stm32wb07::RRM, stm32wb09::RRM
+// VP_CPU_SEMA_BUS: stm32wb05::RRM_REG, stm32wb06::RRM, stm32wb07::RRM and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

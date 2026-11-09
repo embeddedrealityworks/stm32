@@ -5,7 +5,7 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
-// WORD0: stm32wb06::GLOBALSTATMACH, stm32wb07::GLOBALSTATMACH, stm32wb09::GLOBALSTATMACH
+// WORD0: stm32wb05::GLOBALSTATMACH_REG, stm32wb06::GLOBALSTATMACH, stm32wb07::GLOBALSTATMACH and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -16,7 +16,7 @@ using globalstatmach_word0_v0_tt =
              common::access::rw,
                groov::field<"radioconfigptr", std::uint32_t, 31, 0>>;
 
-// WORD1: stm32wb06::GLOBALSTATMACH, stm32wb07::GLOBALSTATMACH, stm32wb09::GLOBALSTATMACH
+// WORD1: stm32wb05::GLOBALSTATMACH_REG, stm32wb06::GLOBALSTATMACH, stm32wb07::GLOBALSTATMACH and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -31,7 +31,7 @@ using globalstatmach_word1_v0_tt =
                groov::field<"active", bool, 7, 7>,
                groov::field<"curstmachnum", std::uint8_t, 6, 0>>;
 
-// WORD2: stm32wb06::GLOBALSTATMACH, stm32wb07::GLOBALSTATMACH, stm32wb09::GLOBALSTATMACH
+// WORD2: stm32wb05::GLOBALSTATMACH_REG, stm32wb06::GLOBALSTATMACH, stm32wb07::GLOBALSTATMACH and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -45,7 +45,7 @@ using globalstatmach_word2_v0_tt =
                groov::field<"transmitnocaldelaychk", std::uint8_t, 15, 8>,
                groov::field<"transmitcaldelaychk", std::uint8_t, 7, 0>>;
 
-// WORD3: stm32wb06::GLOBALSTATMACH, stm32wb07::GLOBALSTATMACH, stm32wb09::GLOBALSTATMACH
+// WORD3: stm32wb05::GLOBALSTATMACH_REG, stm32wb06::GLOBALSTATMACH, stm32wb07::GLOBALSTATMACH and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -61,7 +61,7 @@ using globalstatmach_word3_v0_tt =
                groov::field<"txdatareadycheck", std::uint8_t, 15, 8>,
                groov::field<"configendduration", std::uint8_t, 7, 0>>;
 
-// WORD4: stm32wb06::GLOBALSTATMACH, stm32wb07::GLOBALSTATMACH, stm32wb09::GLOBALSTATMACH
+// WORD4: stm32wb05::GLOBALSTATMACH_REG, stm32wb06::GLOBALSTATMACH, stm32wb07::GLOBALSTATMACH and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -74,7 +74,7 @@ using globalstatmach_word4_v0_tt =
                groov::field<"rcvtimeout", std::uint32_t, 27, 8>,
                groov::field<"txreadytimeout", std::uint8_t, 7, 0>>;
 
-// WORD5: stm32wb06::GLOBALSTATMACH, stm32wb07::GLOBALSTATMACH, stm32wb09::GLOBALSTATMACH
+// WORD5: stm32wb05::GLOBALSTATMACH_REG, stm32wb06::GLOBALSTATMACH, stm32wb07::GLOBALSTATMACH and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -100,7 +100,7 @@ using globalstatmach_word5_v0_tt =
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
                groov::field<"autotxrxskipen", common::bit_enable, 0, 0>>;
 
-// WORD6: stm32wb06::GLOBALSTATMACH, stm32wb07::GLOBALSTATMACH, stm32wb09::GLOBALSTATMACH
+// WORD6: stm32wb05::GLOBALSTATMACH_REG, stm32wb06::GLOBALSTATMACH, stm32wb07::GLOBALSTATMACH and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

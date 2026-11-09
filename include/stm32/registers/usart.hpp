@@ -2895,7 +2895,7 @@ using usart_usart_autocr_v0_tt =
                groov::field<"trigpol", bool, 16, 16>,
                groov::field<"tdn", std::uint16_t, 15, 0>>;
 
-// USART_BRR: stm32c011::USART1, stm32c011::USART2, stm32c031::USART1 and 316 more
+// USART_BRR: stm32c011::USART1, stm32c011::USART2, stm32c031::USART1 and 412 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2974,7 +2974,7 @@ using usart_usart_cr1_alternate1_v0_tt =
                groov::field<"uesm", bool, 1, 1>,
                groov::field<"ue", bool, 0, 0>>;
 
-// USART_CR1_DISABLED: stm32c011::USART1, stm32c011::USART2, stm32c031::USART1 and 297 more
+// USART_CR1_DISABLED: stm32c011::USART1, stm32c011::USART2, stm32c031::USART1 and 393 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3007,7 +3007,7 @@ using usart_usart_cr1_disabled_v0_tt =
                groov::field<"uesm", bool, 1, 1>,
                groov::field<"ue", bool, 0, 0>>;
 
-// USART_CR1_ENABLED: stm32c011::USART1, stm32c011::USART2, stm32c031::USART1 and 297 more
+// USART_CR1_ENABLED: stm32c011::USART1, stm32c011::USART2, stm32c031::USART1 and 393 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3041,7 +3041,7 @@ using usart_usart_cr1_enabled_v0_tt =
                groov::field<"uesm", bool, 1, 1>,
                groov::field<"ue", bool, 0, 0>>;
 
-// USART_CR2: stm32c011::USART1, stm32c011::USART2, stm32c031::USART1 and 300 more
+// USART_CR2: stm32c011::USART1, stm32c011::USART2, stm32c031::USART1 and 396 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3140,7 +3140,7 @@ using usart_usart_cr3_v0_tt =
                groov::field<"iren", common::bit_enable, 1, 1>,
                groov::field<"eie", common::bit_enable, 0, 0>>;
 
-// USART_CR3: stm32h503::USART1, stm32h503::USART2, stm32h503::USART3 and 202 more
+// USART_CR3: stm32h503::USART1, stm32h503::USART2, stm32h503::USART3 and 298 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3210,7 +3210,7 @@ using usart_usart_cr3_v2_tt =
                groov::field<"iren", common::bit_enable, 1, 1>,
                groov::field<"eie", common::bit_enable, 0, 0>>;
 
-// USART_CR3_ALTERNATE1: stm32h523::USART, stm32h523::USART_S, stm32h523::USART2 and 21 more
+// USART_CR3_ALTERNATE1: stm32h523::USART, stm32h523::USART_S, stm32h523::USART2 and 117 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3275,7 +3275,7 @@ using usart_usart_cr3_alternate1_v1_tt =
                groov::field<"iren", common::bit_enable, 1, 1>,
                groov::field<"eie", common::bit_enable, 0, 0>>;
 
-// USART_GTPR: stm32c011::USART1, stm32c011::USART2, stm32c031::USART1 and 316 more
+// USART_GTPR: stm32c011::USART1, stm32c011::USART2, stm32c031::USART1 and 412 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3317,7 +3317,7 @@ using usart_usart_icr_v0_tt =
                groov::field<"fecf", bool, 1, 1, common::access::wo>,
                groov::field<"pecf", bool, 0, 0, common::access::wo>>;
 
-// USART_ICR: stm32c051::USART1, stm32c051::USART2, stm32c071::USART1 and 59 more
+// USART_ICR: stm32c051::USART1, stm32c051::USART2, stm32c071::USART1 and 155 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3400,7 +3400,7 @@ using usart_usart_icr_v3_tt =
                groov::field<"fecf", bool, 1, 1>,
                groov::field<"pecf", bool, 0, 0>>;
 
-// USART_ISR: stm32c051::USART1, stm32c051::USART2, stm32c071::USART1 and 59 more
+// USART_ISR: stm32c051::USART1, stm32c051::USART2, stm32c071::USART1 and 155 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3517,7 +3517,7 @@ using usart_usart_isr_v2_tt =
                groov::field<"fe", common::bit_enable, 1, 1>,
                groov::field<"pe", common::bit_enable, 0, 0>>;
 
-// USART_ISR_ALTERNATE1: stm32c051::USART1, stm32c051::USART2, stm32c071::USART1 and 134 more
+// USART_ISR_ALTERNATE1: stm32c051::USART1, stm32c051::USART2, stm32c071::USART1 and 230 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3700,7 +3700,7 @@ using usart_usart_isr_enabled_v0_tt =
                groov::field<"fe", common::bit_enable, 1, 1, common::access::ro>,
                groov::field<"pe", common::bit_enable, 0, 0, common::access::ro>>;
 
-// USART_PRESC: stm32c011::USART1, stm32c011::USART2, stm32c031::USART1 and 324 more
+// USART_PRESC: stm32c011::USART1, stm32c011::USART2, stm32c031::USART1 and 420 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3724,7 +3724,7 @@ using usart_usart_rdr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 9, common::access::ro>,
                groov::field<"rdr", std::uint16_t, 8, 0, common::access::ro>>;
 
-// USART_RDR: stm32c051::USART1, stm32c051::USART2, stm32c071::USART1 and 67 more
+// USART_RDR: stm32c051::USART1, stm32c051::USART2, stm32c071::USART1 and 163 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3752,7 +3752,7 @@ using usart_usart_rqr_v0_tt =
                groov::field<"sbkrq", bool, 1, 1, common::access::wo>,
                groov::field<"abrrq", bool, 0, 0, common::access::wo>>;
 
-// USART_RQR: stm32c051::USART1, stm32c051::USART2, stm32c071::USART1 and 72 more
+// USART_RQR: stm32c051::USART1, stm32c051::USART2, stm32c071::USART1 and 168 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3784,7 +3784,7 @@ using usart_usart_rqr_v2_tt =
                groov::field<"sbkrq", bool, 1, 1>,
                groov::field<"abrrq", bool, 0, 0>>;
 
-// USART_RTOR: stm32c011::USART1, stm32c011::USART2, stm32c031::USART1 and 292 more
+// USART_RTOR: stm32c011::USART1, stm32c011::USART2, stm32c031::USART1 and 388 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3796,7 +3796,7 @@ using usart_usart_rtor_v0_tt =
                groov::field<"blen", std::uint8_t, 31, 24>,
                groov::field<"rto", std::uint32_t, 23, 0>>;
 
-// USART_TDR: stm32c011::USART1, stm32c011::USART2, stm32c031::USART1 and 300 more
+// USART_TDR: stm32c011::USART1, stm32c011::USART2, stm32c031::USART1 and 396 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

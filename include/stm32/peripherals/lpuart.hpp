@@ -76,6 +76,24 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using lpuart_v4_t =
   groov::group<name,
                groov::mmio_bus<>,
+               registers::lpuart_lpuart_cr1_enabled_v1_tt<"lpuart1_cr1", baseaddress, 0x0>,
+               registers::lpuart_lpuart_cr1_disabled_v2_tt<"lpuart1_cr1_alternate1", baseaddress, 0x0>,
+               registers::lpuart_lpuart_cr2_v0_tt<"lpuart1_cr2", baseaddress, 0x4>,
+               registers::lpuart_lpuart_cr3_v1_tt<"lpuart1_cr3", baseaddress, 0x8>,
+               registers::lpuart_lpuart_cr3_alternate1_v0_tt<"lpuart1_cr3_alternate1", baseaddress, 0x8>,
+               registers::lpuart_lpuart_brr_v0_tt<"lpuart1_brr", baseaddress, 0xc>,
+               registers::lpuart_lpuart_rqr_v1_tt<"lpuart1_rqr", baseaddress, 0x18>,
+               registers::lpuart_lpuart_isr_v0_tt<"lpuart1_isr", baseaddress, 0x1c>,
+               registers::lpuart_lpuart_isr_alternate1_v0_tt<"lpuart1_isr_alternate1", baseaddress, 0x1c>,
+               registers::lpuart_lpuart_icr_v1_tt<"lpuart1_icr", baseaddress, 0x20>,
+               registers::lpuart_lpuart_rdr_v1_tt<"lpuart1_rdr", baseaddress, 0x24>,
+               registers::lpuart_lpuart_tdr_v0_tt<"lpuart1_tdr", baseaddress, 0x28>,
+               registers::lpuart_lpuart_presc_v0_tt<"lpuart1_presc", baseaddress, 0x2c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using lpuart_v5_t =
+  groov::group<name,
+               groov::mmio_bus<>,
                registers::lpuart_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::lpuart_cr2_v0_tt<"cr2", baseaddress, 0x4>,
                registers::lpuart_cr3_v0_tt<"cr3", baseaddress, 0x8>,
@@ -90,7 +108,7 @@ using lpuart_v4_t =
                registers::lpuart_presc_v0_tt<"presc", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using lpuart_v5_t =
+using lpuart_v6_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::lpuart_lpuart_cr1_enabled_v1_tt<"lpuart_cr1", baseaddress, 0x0>,
@@ -107,7 +125,7 @@ using lpuart_v5_t =
                registers::lpuart_lpuart_presc_v0_tt<"lpuart_presc", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using lpuart_v6_t =
+using lpuart_v7_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::lpuart_lpuart_cr1_v0_tt<"lpuart_cr1", baseaddress, 0x0>,
@@ -126,7 +144,7 @@ using lpuart_v6_t =
                registers::lpuart_lpuart_autocr_v0_tt<"lpuart_autocr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using lpuart_v7_t =
+using lpuart_v8_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::lpuart_cr1_enabled_v0_tt<"cr1_enabled", baseaddress, 0x0>,
@@ -144,7 +162,7 @@ using lpuart_v7_t =
                registers::lpuart_autocr_v0_tt<"autocr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using lpuart_v8_t =
+using lpuart_v9_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::lpuart_cr1_enabled_v0_tt<"cr1", baseaddress, 0x0>,
@@ -160,7 +178,7 @@ using lpuart_v8_t =
                registers::lpuart_autocr_v1_tt<"autocr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using lpuart_v9_t =
+using lpuart_va_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::lpuart_cr1_v1_tt<"cr1", baseaddress, 0x0>,
@@ -175,7 +193,7 @@ using lpuart_v9_t =
                registers::lpuart_lpuart_presc_v0_tt<"presc", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using lpuart_va_t =
+using lpuart_vb_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::lpuart_cr1_v2_tt<"cr1", baseaddress, 0x0>,
@@ -190,7 +208,7 @@ using lpuart_va_t =
                registers::lpuart_lpuart_presc_v0_tt<"presc", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using lpuart_vb_t =
+using lpuart_vc_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::lpuart_lpuart_cr1_enabled_v1_tt<"lpuart_cr1", baseaddress, 0x0>,

@@ -13,6 +13,14 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using octospim_v1_t =
   groov::group<name,
                groov::mmio_bus<>,
+               registers::octospim_cr_v0_tt<"cr", baseaddress, 0x0>,
+               registers::octospim_p1cr_v0_tt<"p1cr", baseaddress, 0x4>,
+               registers::octospim_p1cr_v0_tt<"p2cr", baseaddress, 0x8>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using octospim_v2_t =
+  groov::group<name,
+               groov::mmio_bus<>,
                registers::octospim_p1cr_v0_tt<"p1cr", baseaddress, 0x4>,
                registers::octospim_p1cr_v0_tt<"p2cr", baseaddress, 0x8>>;
 

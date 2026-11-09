@@ -87,7 +87,7 @@ using opamp_opamp1_csr_v0_tt =
                groov::field<"force_vp", bool, 1, 1>,
                groov::field<"opaen", common::bit_enable, 0, 0>>;
 
-// OPAMP1_CSR: stm32h503::OPAMP1
+// OPAMP1_CSR: stm32h503::OPAMP1, stm32h5e4::OPAMP1, stm32h5e4::OPAMP1_S and 6 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -213,7 +213,7 @@ using opamp_opamp1_csr_v5_tt =
                groov::field<"opalpm", bool, 1, 1>,
                groov::field<"opaen", common::bit_enable, 0, 0>>;
 
-// OPAMP1_HSOTR: stm32h503::OPAMP1
+// OPAMP1_HSOTR: stm32h503::OPAMP1, stm32h5e4::OPAMP1, stm32h5e4::OPAMP1_S and 6 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -241,7 +241,7 @@ using opamp_opamp1_hsotr_v1_tt =
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
                groov::field<"trimlpoffsetn", std::uint8_t, 4, 0>>;
 
-// OPAMP1_OTR: stm32h503::OPAMP1, stm32u031::OPAMP, stm32u073::OPAMP and 25 more
+// OPAMP1_OTR: stm32h503::OPAMP1, stm32h5e4::OPAMP1, stm32h5e4::OPAMP1_S and 33 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

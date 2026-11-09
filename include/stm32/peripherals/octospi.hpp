@@ -71,6 +71,38 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using octospi_v2_t =
   groov::group<name,
                groov::mmio_bus<>,
+               registers::octospi_octospi1_cr_v0_tt<"octospi1_cr", baseaddress, 0x0>,
+               registers::octospi_octospi1_dcr1_v0_tt<"octospi1_dcr1", baseaddress, 0x8>,
+               registers::octospi_octospi_dcr2_v0_tt<"octospi1_dcr2", baseaddress, 0xc>,
+               registers::octospi_octospi1_dcr3_v0_tt<"octospi1_dcr3", baseaddress, 0x10>,
+               registers::octospi_octospi_dcr4_v0_tt<"octospi1_dcr4", baseaddress, 0x14>,
+               registers::octospi_octospi_sr_v0_tt<"octospi1_sr", baseaddress, 0x20>,
+               registers::octospi_octospi_fcr_v0_tt<"octospi1_fcr", baseaddress, 0x24>,
+               registers::octospi_octospi_dlr_v0_tt<"octospi1_dlr", baseaddress, 0x40>,
+               registers::octospi_octospi_ar_v0_tt<"octospi1_ar", baseaddress, 0x48>,
+               registers::octospi_octospi_dr_v0_tt<"octospi1_dr", baseaddress, 0x50>,
+               registers::octospi_octospi_psmkr_v0_tt<"octospi1_psmkr", baseaddress, 0x80>,
+               registers::octospi_octospi_psmar_v0_tt<"octospi1_psmar", baseaddress, 0x88>,
+               registers::octospi_octospi_pir_v0_tt<"octospi1_pir", baseaddress, 0x90>,
+               registers::octospi_octospi_ccr_v0_tt<"octospi1_ccr", baseaddress, 0x100>,
+               registers::octospi_octospi_tcr_v0_tt<"octospi1_tcr", baseaddress, 0x108>,
+               registers::octospi_octospi_ir_v0_tt<"octospi1_ir", baseaddress, 0x110>,
+               registers::octospi_octospi_abr_v0_tt<"octospi1_abr", baseaddress, 0x120>,
+               registers::octospi_octospi_lptr_v0_tt<"octospi1_lptr", baseaddress, 0x130>,
+               registers::octospi_octospi_ccr_v0_tt<"octospi1_wpccr", baseaddress, 0x140>,
+               registers::octospi_octospi_tcr_v0_tt<"octospi1_wptcr", baseaddress, 0x148>,
+               registers::octospi_octospi_ir_v0_tt<"octospi1_wpir", baseaddress, 0x150>,
+               registers::octospi_octospi_abr_v0_tt<"octospi1_wpabr", baseaddress, 0x160>,
+               registers::octospi_octospi_ccr_v0_tt<"octospi1_wccr", baseaddress, 0x180>,
+               registers::octospi_octospi_wtcr_v0_tt<"octospi1_wtcr", baseaddress, 0x188>,
+               registers::octospi_octospi_ir_v0_tt<"octospi1_wir", baseaddress, 0x190>,
+               registers::octospi_octospi_abr_v0_tt<"octospi1_wabr", baseaddress, 0x1a0>,
+               registers::octospi_octospi_hlcr_v0_tt<"octospi1_hlcr", baseaddress, 0x200>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using octospi_v3_t =
+  groov::group<name,
+               groov::mmio_bus<>,
                registers::octospi_cr_v0_tt<"cr", baseaddress, 0x0>,
                registers::octospi_dcr1_v0_tt<"dcr1", baseaddress, 0x8>,
                registers::octospi_dcr2_v0_tt<"dcr2", baseaddress, 0xc>,
@@ -100,7 +132,7 @@ using octospi_v2_t =
                registers::octospi_hlcr_v0_tt<"hlcr", baseaddress, 0x200>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using octospi_v3_t =
+using octospi_v4_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::octospi_cr_v0_tt<"cr", baseaddress, 0x0>,
@@ -132,7 +164,7 @@ using octospi_v3_t =
                registers::octospi_ir_v0_tt<"wir", baseaddress, 0x190>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using octospi_v4_t =
+using octospi_v5_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::octospi_cr_v0_tt<"cr", baseaddress, 0x0>,
@@ -163,7 +195,7 @@ using octospi_v4_t =
                registers::octospi_mid_v0_tt<"mid", baseaddress, 0x3fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using octospi_v5_t =
+using octospi_v6_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::octospi_cr_v0_tt<"cr", baseaddress, 0x0>,
@@ -191,7 +223,7 @@ using octospi_v5_t =
                registers::octospi_hlcr_v0_tt<"hlcr", baseaddress, 0x200>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using octospi_v6_t =
+using octospi_v7_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::octospi_cr_v0_tt<"cr", baseaddress, 0x0>,
@@ -223,7 +255,7 @@ using octospi_v6_t =
                registers::octospi_abr_v0_tt<"wabr", baseaddress, 0x1a0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using octospi_v7_t =
+using octospi_v8_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::octospi_octospi_cr_v0_tt<"octospi_cr", baseaddress, 0x0>,
@@ -255,7 +287,7 @@ using octospi_v7_t =
                registers::octospi_octospi_hlcr_v0_tt<"octospi_hlcr", baseaddress, 0x200>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using octospi_v8_t =
+using octospi_v9_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::octospi_cr_v0_tt<"cr", baseaddress, 0x0>,
@@ -287,7 +319,7 @@ using octospi_v8_t =
                registers::octospi_hlcr_v0_tt<"hlcr", baseaddress, 0x200>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using octospi_v9_t =
+using octospi_va_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::octospi_cr_v0_tt<"cr", baseaddress, 0x0>,
@@ -319,7 +351,7 @@ using octospi_v9_t =
                registers::octospi_hlcr_v0_tt<"hlcr", baseaddress, 0x200>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using octospi_va_t =
+using octospi_vb_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::octospi_cr_v1_tt<"cr", baseaddress, 0x0>,

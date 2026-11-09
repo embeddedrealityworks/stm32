@@ -129,30 +129,43 @@ using syscfg_v06_t =
                registers::syscfg_exticr4_v0_tt<"syscfg_exticr4", baseaddress, 0x14>,
                registers::syscfg_syscfg_cfgr2_v1_tt<"syscfg_cfgr2", baseaddress, 0x18>,
                registers::syscfg_syscfg_rcr_v0_tt<"syscfg_rcr", baseaddress, 0x4>,
-               registers::syscfg_syscfg_cfgr3_v1_tt<"syscfg_cfgr3", baseaddress, 0x50>,
-               registers::syscfg_opamp2_csr_v0_tt<"opamp2_csr", baseaddress, 0x3c>,
+               registers::syscfg_comp1_csr_v0_tt<"comp1_csr", baseaddress, 0x1c>,
                registers::syscfg_comp2_csr_v1_tt<"comp2_csr", baseaddress, 0x20>,
-               registers::syscfg_comp4_csr_v1_tt<"comp4_csr", baseaddress, 0x28>,
-               registers::syscfg_comp6_csr_v1_tt<"comp6_csr", baseaddress, 0x30>>;
+               registers::syscfg_comp3_csr_v0_tt<"comp3_csr", baseaddress, 0x24>,
+               registers::syscfg_comp4_csr_v0_tt<"comp4_csr", baseaddress, 0x28>,
+               registers::syscfg_comp5_csr_v0_tt<"comp5_csr", baseaddress, 0x2c>,
+               registers::syscfg_comp6_csr_v0_tt<"comp6_csr", baseaddress, 0x30>,
+               registers::syscfg_comp7_csr_v0_tt<"comp7_csr", baseaddress, 0x34>,
+               registers::syscfg_opamp1_csr_v0_tt<"opamp1_csr", baseaddress, 0x38>,
+               registers::syscfg_opamp2_csr_v1_tt<"opamp2_csr", baseaddress, 0x3c>,
+               registers::syscfg_opamp3_csr_v0_tt<"opamp3_csr", baseaddress, 0x40>,
+               registers::syscfg_opamp4_csr_v0_tt<"opamp4_csr", baseaddress, 0x44>,
+               registers::syscfg_syscfg_cfgr3_v2_tt<"syscfg_cfgr3", baseaddress, 0x50>,
+               registers::syscfg_syscfg_cfgr4_v0_tt<"syscfg_cfgr4", baseaddress, 0x48>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using syscfg_v07_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::syscfg_memrm_v0_tt<"memrm", baseaddress, 0x0>,
-               registers::syscfg_pmc_v1_tt<"pmc", baseaddress, 0x4>,
-               registers::syscfg_exticr1_v0_tt<"exticr1", baseaddress, 0x8>,
-               registers::syscfg_exticr2_v0_tt<"exticr2", baseaddress, 0xc>,
-               registers::syscfg_exticr3_v0_tt<"exticr3", baseaddress, 0x10>,
-               registers::syscfg_exticr4_v0_tt<"exticr4", baseaddress, 0x14>,
-               registers::syscfg_cmpcr_v1_tt<"cmpcr", baseaddress, 0x20>>;
+               registers::syscfg_syscfg_cfgr1_v2_tt<"syscfg_cfgr1", baseaddress, 0x0>,
+               registers::syscfg_exticr1_v0_tt<"syscfg_exticr1", baseaddress, 0x8>,
+               registers::syscfg_exticr2_v0_tt<"syscfg_exticr2", baseaddress, 0xc>,
+               registers::syscfg_exticr3_v0_tt<"syscfg_exticr3", baseaddress, 0x10>,
+               registers::syscfg_exticr4_v0_tt<"syscfg_exticr4", baseaddress, 0x14>,
+               registers::syscfg_syscfg_cfgr2_v1_tt<"syscfg_cfgr2", baseaddress, 0x18>,
+               registers::syscfg_syscfg_rcr_v0_tt<"syscfg_rcr", baseaddress, 0x4>,
+               registers::syscfg_syscfg_cfgr3_v1_tt<"syscfg_cfgr3", baseaddress, 0x50>,
+               registers::syscfg_opamp2_csr_v0_tt<"opamp2_csr", baseaddress, 0x3c>,
+               registers::syscfg_comp2_csr_v2_tt<"comp2_csr", baseaddress, 0x20>,
+               registers::syscfg_comp4_csr_v1_tt<"comp4_csr", baseaddress, 0x28>,
+               registers::syscfg_comp6_csr_v1_tt<"comp6_csr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using syscfg_v08_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_memrm_v0_tt<"memrm", baseaddress, 0x0>,
-               registers::syscfg_pmc_v0_tt<"pmc", baseaddress, 0x4>,
+               registers::syscfg_pmc_v1_tt<"pmc", baseaddress, 0x4>,
                registers::syscfg_exticr1_v0_tt<"exticr1", baseaddress, 0x8>,
                registers::syscfg_exticr2_v0_tt<"exticr2", baseaddress, 0xc>,
                registers::syscfg_exticr3_v0_tt<"exticr3", baseaddress, 0x10>,
@@ -164,13 +177,12 @@ using syscfg_v09_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_memrm_v0_tt<"memrm", baseaddress, 0x0>,
-               registers::syscfg_pmc_v1_tt<"pmc", baseaddress, 0x4>,
+               registers::syscfg_pmc_v0_tt<"pmc", baseaddress, 0x4>,
                registers::syscfg_exticr1_v0_tt<"exticr1", baseaddress, 0x8>,
                registers::syscfg_exticr2_v0_tt<"exticr2", baseaddress, 0xc>,
                registers::syscfg_exticr3_v0_tt<"exticr3", baseaddress, 0x10>,
                registers::syscfg_exticr4_v0_tt<"exticr4", baseaddress, 0x14>,
-               registers::syscfg_cmpcr_v1_tt<"cmpcr", baseaddress, 0x20>,
-               registers::syscfg_cfgr_v0_tt<"cfgr", baseaddress, 0x2c>>;
+               registers::syscfg_cmpcr_v1_tt<"cmpcr", baseaddress, 0x20>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using syscfg_v0a_t =
@@ -183,10 +195,23 @@ using syscfg_v0a_t =
                registers::syscfg_exticr3_v0_tt<"exticr3", baseaddress, 0x10>,
                registers::syscfg_exticr4_v0_tt<"exticr4", baseaddress, 0x14>,
                registers::syscfg_cmpcr_v1_tt<"cmpcr", baseaddress, 0x20>,
-               registers::syscfg_i2c_bufout_v0_tt<"i2c_bufout", baseaddress, 0x2c>>;
+               registers::syscfg_cfgr_v0_tt<"cfgr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using syscfg_v0b_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::syscfg_memrm_v0_tt<"memrm", baseaddress, 0x0>,
+               registers::syscfg_pmc_v1_tt<"pmc", baseaddress, 0x4>,
+               registers::syscfg_exticr1_v0_tt<"exticr1", baseaddress, 0x8>,
+               registers::syscfg_exticr2_v0_tt<"exticr2", baseaddress, 0xc>,
+               registers::syscfg_exticr3_v0_tt<"exticr3", baseaddress, 0x10>,
+               registers::syscfg_exticr4_v0_tt<"exticr4", baseaddress, 0x14>,
+               registers::syscfg_cmpcr_v1_tt<"cmpcr", baseaddress, 0x20>,
+               registers::syscfg_i2c_bufout_v0_tt<"i2c_bufout", baseaddress, 0x2c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using syscfg_v0c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_memrm_v1_tt<"memrm", baseaddress, 0x0>,
@@ -198,7 +223,7 @@ using syscfg_v0b_t =
                registers::syscfg_cmpcr_v1_tt<"cmpcr", baseaddress, 0x20>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v0c_t =
+using syscfg_v0d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_memrm_v0_tt<"memrm", baseaddress, 0x0>,
@@ -210,7 +235,7 @@ using syscfg_v0c_t =
                registers::syscfg_cmpcr_v1_tt<"cmpcr", baseaddress, 0x20>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v0d_t =
+using syscfg_v0e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_memrmp_v0_tt<"memrmp", baseaddress, 0x0>,
@@ -222,7 +247,7 @@ using syscfg_v0d_t =
                registers::syscfg_cmpcr_v1_tt<"cmpcr", baseaddress, 0x20>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v0e_t =
+using syscfg_v0f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_cfgr1_v1_tt<"cfgr1", baseaddress, 0x0>,
@@ -257,7 +282,7 @@ using syscfg_v0e_t =
                registers::syscfg_itline29_v0_tt<"itline29", baseaddress, 0xf4>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v0f_t =
+using syscfg_v10_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_cfgr1_v1_tt<"cfgr1", baseaddress, 0x0>,
@@ -295,7 +320,7 @@ using syscfg_v0f_t =
                registers::syscfg_itline31_v0_tt<"itline31", baseaddress, 0xfc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v10_t =
+using syscfg_v11_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_itline0_v0_tt<"itline0", baseaddress, 0x80>,
@@ -328,7 +353,7 @@ using syscfg_v10_t =
                registers::syscfg_itline29_v2_tt<"itline29", baseaddress, 0xf4>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v11_t =
+using syscfg_v12_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_itline0_v0_tt<"itline0", baseaddress, 0x80>,
@@ -362,7 +387,7 @@ using syscfg_v11_t =
                registers::syscfg_itline31_v0_tt<"itline31", baseaddress, 0xfc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v12_t =
+using syscfg_v13_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_memrmp_v1_tt<"memrmp", baseaddress, 0x0>,
@@ -377,7 +402,7 @@ using syscfg_v12_t =
                registers::syscfg_skr_v0_tt<"skr", baseaddress, 0x24>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v13_t =
+using syscfg_v14_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_pmcr_v0_tt<"pmcr", baseaddress, 0x4>,
@@ -408,7 +433,7 @@ using syscfg_v13_t =
                registers::syscfg_ur17_v0_tt<"ur17", baseaddress, 0x344>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v14_t =
+using syscfg_v15_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_pmcr_v1_tt<"pmcr", baseaddress, 0x4>,
@@ -440,7 +465,7 @@ using syscfg_v14_t =
                registers::syscfg_ur17_v0_tt<"ur17", baseaddress, 0x344>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v15_t =
+using syscfg_v16_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_pmcr_v1_tt<"pmcr", baseaddress, 0x4>,
@@ -474,7 +499,7 @@ using syscfg_v15_t =
                registers::syscfg_ur17_v0_tt<"ur17", baseaddress, 0x344>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v16_t =
+using syscfg_v17_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_pmcr_v0_tt<"pmcr", baseaddress, 0x4>,
@@ -488,20 +513,6 @@ using syscfg_v16_t =
                registers::syscfg_syscfg_brk_lockupr_v0_tt<"syscfg_brk_lockupr", baseaddress, 0x118>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v17_t =
-  groov::group<name,
-               groov::mmio_bus<>,
-               registers::syscfg_cfgr1_v3_tt<"cfgr1", baseaddress, 0x0>,
-               registers::syscfg_cfgr2_v3_tt<"cfgr2", baseaddress, 0x4>,
-               registers::syscfg_exticr1_v0_tt<"exticr1", baseaddress, 0x8>,
-               registers::syscfg_exticr2_v0_tt<"exticr2", baseaddress, 0xc>,
-               registers::syscfg_exticr3_v0_tt<"exticr3", baseaddress, 0x10>,
-               registers::syscfg_exticr4_v0_tt<"exticr4", baseaddress, 0x14>,
-               registers::syscfg_cfgr3_v0_tt<"cfgr3", baseaddress, 0x20>,
-               registers::syscfg_comp1_csr_v0_tt<"comp1_csr", baseaddress, 0x18>,
-               registers::syscfg_comp2_csr_v2_tt<"comp2_csr", baseaddress, 0x1c>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
 using syscfg_v18_t =
   groov::group<name,
                groov::mmio_bus<>,
@@ -512,7 +523,7 @@ using syscfg_v18_t =
                registers::syscfg_exticr3_v0_tt<"exticr3", baseaddress, 0x10>,
                registers::syscfg_exticr4_v0_tt<"exticr4", baseaddress, 0x14>,
                registers::syscfg_cfgr3_v0_tt<"cfgr3", baseaddress, 0x20>,
-               registers::syscfg_comp1_csr_v0_tt<"comp1_csr", baseaddress, 0x18>,
+               registers::syscfg_comp1_csr_v1_tt<"comp1_csr", baseaddress, 0x18>,
                registers::syscfg_comp2_csr_v3_tt<"comp2_csr", baseaddress, 0x1c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
@@ -520,12 +531,14 @@ using syscfg_v19_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_cfgr1_v3_tt<"cfgr1", baseaddress, 0x0>,
-               registers::syscfg_cfgr2_v4_tt<"cfgr2", baseaddress, 0x4>,
+               registers::syscfg_cfgr2_v3_tt<"cfgr2", baseaddress, 0x4>,
                registers::syscfg_exticr1_v0_tt<"exticr1", baseaddress, 0x8>,
                registers::syscfg_exticr2_v0_tt<"exticr2", baseaddress, 0xc>,
                registers::syscfg_exticr3_v0_tt<"exticr3", baseaddress, 0x10>,
                registers::syscfg_exticr4_v0_tt<"exticr4", baseaddress, 0x14>,
-               registers::syscfg_cfgr3_v0_tt<"cfgr3", baseaddress, 0x20>>;
+               registers::syscfg_cfgr3_v0_tt<"cfgr3", baseaddress, 0x20>,
+               registers::syscfg_comp1_csr_v1_tt<"comp1_csr", baseaddress, 0x18>,
+               registers::syscfg_comp2_csr_v4_tt<"comp2_csr", baseaddress, 0x1c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using syscfg_v1a_t =
@@ -537,12 +550,24 @@ using syscfg_v1a_t =
                registers::syscfg_exticr2_v0_tt<"exticr2", baseaddress, 0xc>,
                registers::syscfg_exticr3_v0_tt<"exticr3", baseaddress, 0x10>,
                registers::syscfg_exticr4_v0_tt<"exticr4", baseaddress, 0x14>,
-               registers::syscfg_cfgr3_v0_tt<"cfgr3", baseaddress, 0x20>,
-               registers::syscfg_comp1_csr_v1_tt<"comp1_csr", baseaddress, 0x18>,
-               registers::syscfg_comp2_csr_v4_tt<"comp2_csr", baseaddress, 0x1c>>;
+               registers::syscfg_cfgr3_v0_tt<"cfgr3", baseaddress, 0x20>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using syscfg_v1b_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::syscfg_cfgr1_v3_tt<"cfgr1", baseaddress, 0x0>,
+               registers::syscfg_cfgr2_v4_tt<"cfgr2", baseaddress, 0x4>,
+               registers::syscfg_exticr1_v0_tt<"exticr1", baseaddress, 0x8>,
+               registers::syscfg_exticr2_v0_tt<"exticr2", baseaddress, 0xc>,
+               registers::syscfg_exticr3_v0_tt<"exticr3", baseaddress, 0x10>,
+               registers::syscfg_exticr4_v0_tt<"exticr4", baseaddress, 0x14>,
+               registers::syscfg_cfgr3_v0_tt<"cfgr3", baseaddress, 0x20>,
+               registers::syscfg_comp1_csr_v2_tt<"comp1_csr", baseaddress, 0x18>,
+               registers::syscfg_comp2_csr_v5_tt<"comp2_csr", baseaddress, 0x1c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using syscfg_v1c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_cfgr1_v3_tt<"memrmp", baseaddress, 0x0>,
@@ -553,7 +578,7 @@ using syscfg_v1b_t =
                registers::syscfg_exticr4_v0_tt<"exticr4", baseaddress, 0x14>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v1c_t =
+using syscfg_v1d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_cfgr1_v3_tt<"memrmp", baseaddress, 0x0>,
@@ -564,7 +589,7 @@ using syscfg_v1c_t =
                registers::syscfg_exticr4_v0_tt<"exticr4", baseaddress, 0x14>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v1d_t =
+using syscfg_v1e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_memrmp_v2_tt<"memrmp", baseaddress, 0x0>,
@@ -579,7 +604,7 @@ using syscfg_v1d_t =
                registers::syscfg_skr_v0_tt<"skr", baseaddress, 0x24>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v1e_t =
+using syscfg_v1f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_memrmp_v3_tt<"memrmp", baseaddress, 0x0>,
@@ -594,7 +619,7 @@ using syscfg_v1e_t =
                registers::syscfg_skr_v0_tt<"skr", baseaddress, 0x24>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v1f_t =
+using syscfg_v20_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_seccfgr_v0_tt<"seccfgr", baseaddress, 0x0>,
@@ -610,7 +635,7 @@ using syscfg_v1f_t =
                registers::syscfg_rsscmdr_v0_tt<"rsscmdr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v20_t =
+using syscfg_v21_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_syscfg_bootcr_v0_tt<"syscfg_bootcr", baseaddress, 0x0>,
@@ -647,7 +672,7 @@ using syscfg_v20_t =
                registers::syscfg_syscfg_nonsec_aidcr_v0_tt<"syscfg_nonsec_aidcr", baseaddress, 0x800>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v21_t =
+using syscfg_v22_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_syscfg_cfgr1_v3_tt<"syscfg_cfgr1", baseaddress, 0x0>,
@@ -682,48 +707,6 @@ using syscfg_v21_t =
                registers::syscfg_syscfg_itline24_v1_tt<"syscfg_itline24", baseaddress, 0xe0>,
                registers::syscfg_syscfg_itline25_v0_tt<"syscfg_itline25", baseaddress, 0xe4>,
                registers::syscfg_syscfg_itline26_v1_tt<"syscfg_itline26", baseaddress, 0xe8>,
-               registers::syscfg_syscfg_itline27_v0_tt<"syscfg_itline27", baseaddress, 0xec>,
-               registers::syscfg_syscfg_itline28_v2_tt<"syscfg_itline28", baseaddress, 0xf0>,
-               registers::syscfg_syscfg_itline29_v0_tt<"syscfg_itline29", baseaddress, 0xf4>,
-               registers::syscfg_syscfg_itline30_v0_tt<"syscfg_itline30", baseaddress, 0xf8>,
-               registers::syscfg_syscfg_itline31_v0_tt<"syscfg_itline31", baseaddress, 0xfc>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v22_t =
-  groov::group<name,
-               groov::mmio_bus<>,
-               registers::syscfg_syscfg_cfgr1_v3_tt<"syscfg_cfgr1", baseaddress, 0x0>,
-               registers::syscfg_syscfg_cfgr2_v2_tt<"syscfg_cfgr2", baseaddress, 0x18>,
-               registers::syscfg_scsr_v1_tt<"syscfg_scsr", baseaddress, 0x1c>,
-               registers::syscfg_syscfg_skr_v0_tt<"syscfg_skr", baseaddress, 0x20>,
-               registers::syscfg_syscfg_tsccr_v0_tt<"syscfg_tsccr", baseaddress, 0x24>,
-               registers::syscfg_syscfg_itline0_v0_tt<"syscfg_itline0", baseaddress, 0x80>,
-               registers::syscfg_syscfg_itline1_v1_tt<"syscfg_itline1", baseaddress, 0x84>,
-               registers::syscfg_syscfg_itline2_v2_tt<"syscfg_itline2", baseaddress, 0x88>,
-               registers::syscfg_syscfg_itline3_v2_tt<"syscfg_itline3", baseaddress, 0x8c>,
-               registers::syscfg_syscfg_itline4_v2_tt<"syscfg_itline4", baseaddress, 0x90>,
-               registers::syscfg_syscfg_itline5_v0_tt<"syscfg_itline5", baseaddress, 0x94>,
-               registers::syscfg_syscfg_itline6_v0_tt<"syscfg_itline6", baseaddress, 0x98>,
-               registers::syscfg_syscfg_itline7_v0_tt<"syscfg_itline7", baseaddress, 0x9c>,
-               registers::syscfg_syscfg_itline8_v1_tt<"syscfg_itline8", baseaddress, 0xa0>,
-               registers::syscfg_syscfg_itline9_v0_tt<"syscfg_itline9", baseaddress, 0xa4>,
-               registers::syscfg_syscfg_itline10_v0_tt<"syscfg_itline10", baseaddress, 0xa8>,
-               registers::syscfg_syscfg_itline11_v2_tt<"syscfg_itline11", baseaddress, 0xac>,
-               registers::syscfg_syscfg_itline12_v3_tt<"syscfg_itline12", baseaddress, 0xb0>,
-               registers::syscfg_syscfg_itline13_v0_tt<"syscfg_itline13", baseaddress, 0xb4>,
-               registers::syscfg_syscfg_itline14_v2_tt<"syscfg_itline14", baseaddress, 0xb8>,
-               registers::syscfg_syscfg_itline15_v1_tt<"syscfg_itline15", baseaddress, 0xbc>,
-               registers::syscfg_syscfg_itline16_v0_tt<"syscfg_itline16", baseaddress, 0xc0>,
-               registers::syscfg_syscfg_itline17_v0_tt<"syscfg_itline17", baseaddress, 0xc4>,
-               registers::syscfg_syscfg_itline18_v0_tt<"syscfg_itline18", baseaddress, 0xc8>,
-               registers::syscfg_syscfg_itline19_v3_tt<"syscfg_itline19", baseaddress, 0xcc>,
-               registers::syscfg_syscfg_itline21_v0_tt<"syscfg_itline20", baseaddress, 0xd0>,
-               registers::syscfg_syscfg_itline21_v2_tt<"syscfg_itline21", baseaddress, 0xd4>,
-               registers::syscfg_syscfg_itline22_v2_tt<"syscfg_itline22", baseaddress, 0xd8>,
-               registers::syscfg_syscfg_itline23_v0_tt<"syscfg_itline23", baseaddress, 0xdc>,
-               registers::syscfg_syscfg_itline24_v2_tt<"syscfg_itline24", baseaddress, 0xe0>,
-               registers::syscfg_syscfg_itline25_v0_tt<"syscfg_itline25", baseaddress, 0xe4>,
-               registers::syscfg_syscfg_itline26_v2_tt<"syscfg_itline26", baseaddress, 0xe8>,
                registers::syscfg_syscfg_itline27_v0_tt<"syscfg_itline27", baseaddress, 0xec>,
                registers::syscfg_syscfg_itline28_v2_tt<"syscfg_itline28", baseaddress, 0xf0>,
                registers::syscfg_syscfg_itline29_v0_tt<"syscfg_itline29", baseaddress, 0xf4>,
@@ -770,10 +753,52 @@ using syscfg_v23_t =
                registers::syscfg_syscfg_itline28_v2_tt<"syscfg_itline28", baseaddress, 0xf0>,
                registers::syscfg_syscfg_itline29_v0_tt<"syscfg_itline29", baseaddress, 0xf4>,
                registers::syscfg_syscfg_itline30_v0_tt<"syscfg_itline30", baseaddress, 0xf8>,
-               registers::syscfg_syscfg_itline31_v1_tt<"syscfg_itline31", baseaddress, 0xfc>>;
+               registers::syscfg_syscfg_itline31_v0_tt<"syscfg_itline31", baseaddress, 0xfc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using syscfg_v24_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::syscfg_syscfg_cfgr1_v3_tt<"syscfg_cfgr1", baseaddress, 0x0>,
+               registers::syscfg_syscfg_cfgr2_v2_tt<"syscfg_cfgr2", baseaddress, 0x18>,
+               registers::syscfg_scsr_v1_tt<"syscfg_scsr", baseaddress, 0x1c>,
+               registers::syscfg_syscfg_skr_v0_tt<"syscfg_skr", baseaddress, 0x20>,
+               registers::syscfg_syscfg_tsccr_v0_tt<"syscfg_tsccr", baseaddress, 0x24>,
+               registers::syscfg_syscfg_itline0_v0_tt<"syscfg_itline0", baseaddress, 0x80>,
+               registers::syscfg_syscfg_itline1_v1_tt<"syscfg_itline1", baseaddress, 0x84>,
+               registers::syscfg_syscfg_itline2_v2_tt<"syscfg_itline2", baseaddress, 0x88>,
+               registers::syscfg_syscfg_itline3_v2_tt<"syscfg_itline3", baseaddress, 0x8c>,
+               registers::syscfg_syscfg_itline4_v2_tt<"syscfg_itline4", baseaddress, 0x90>,
+               registers::syscfg_syscfg_itline5_v0_tt<"syscfg_itline5", baseaddress, 0x94>,
+               registers::syscfg_syscfg_itline6_v0_tt<"syscfg_itline6", baseaddress, 0x98>,
+               registers::syscfg_syscfg_itline7_v0_tt<"syscfg_itline7", baseaddress, 0x9c>,
+               registers::syscfg_syscfg_itline8_v1_tt<"syscfg_itline8", baseaddress, 0xa0>,
+               registers::syscfg_syscfg_itline9_v0_tt<"syscfg_itline9", baseaddress, 0xa4>,
+               registers::syscfg_syscfg_itline10_v0_tt<"syscfg_itline10", baseaddress, 0xa8>,
+               registers::syscfg_syscfg_itline11_v2_tt<"syscfg_itline11", baseaddress, 0xac>,
+               registers::syscfg_syscfg_itline12_v3_tt<"syscfg_itline12", baseaddress, 0xb0>,
+               registers::syscfg_syscfg_itline13_v0_tt<"syscfg_itline13", baseaddress, 0xb4>,
+               registers::syscfg_syscfg_itline14_v2_tt<"syscfg_itline14", baseaddress, 0xb8>,
+               registers::syscfg_syscfg_itline15_v1_tt<"syscfg_itline15", baseaddress, 0xbc>,
+               registers::syscfg_syscfg_itline16_v0_tt<"syscfg_itline16", baseaddress, 0xc0>,
+               registers::syscfg_syscfg_itline17_v0_tt<"syscfg_itline17", baseaddress, 0xc4>,
+               registers::syscfg_syscfg_itline18_v0_tt<"syscfg_itline18", baseaddress, 0xc8>,
+               registers::syscfg_syscfg_itline19_v3_tt<"syscfg_itline19", baseaddress, 0xcc>,
+               registers::syscfg_syscfg_itline21_v0_tt<"syscfg_itline20", baseaddress, 0xd0>,
+               registers::syscfg_syscfg_itline21_v2_tt<"syscfg_itline21", baseaddress, 0xd4>,
+               registers::syscfg_syscfg_itline22_v2_tt<"syscfg_itline22", baseaddress, 0xd8>,
+               registers::syscfg_syscfg_itline23_v0_tt<"syscfg_itline23", baseaddress, 0xdc>,
+               registers::syscfg_syscfg_itline24_v2_tt<"syscfg_itline24", baseaddress, 0xe0>,
+               registers::syscfg_syscfg_itline25_v0_tt<"syscfg_itline25", baseaddress, 0xe4>,
+               registers::syscfg_syscfg_itline26_v2_tt<"syscfg_itline26", baseaddress, 0xe8>,
+               registers::syscfg_syscfg_itline27_v0_tt<"syscfg_itline27", baseaddress, 0xec>,
+               registers::syscfg_syscfg_itline28_v2_tt<"syscfg_itline28", baseaddress, 0xf0>,
+               registers::syscfg_syscfg_itline29_v0_tt<"syscfg_itline29", baseaddress, 0xf4>,
+               registers::syscfg_syscfg_itline30_v0_tt<"syscfg_itline30", baseaddress, 0xf8>,
+               registers::syscfg_syscfg_itline31_v1_tt<"syscfg_itline31", baseaddress, 0xfc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using syscfg_v25_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_syscfg_seccfgr_v0_tt<"syscfg_seccfgr", baseaddress, 0x0>,
@@ -788,7 +813,7 @@ using syscfg_v24_t =
                registers::syscfg_syscfg_rsscmdr_v0_tt<"syscfg_rsscmdr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v25_t =
+using syscfg_v26_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_seccfgr_v1_tt<"seccfgr", baseaddress, 0x0>,
@@ -804,7 +829,7 @@ using syscfg_v25_t =
                registers::syscfg_rsscmdr_v1_tt<"rsscmdr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v26_t =
+using syscfg_v27_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_seccfgr_v1_tt<"seccfgr", baseaddress, 0x0>,
@@ -821,7 +846,7 @@ using syscfg_v26_t =
                registers::syscfg_ucpdr_v0_tt<"ucpdr", baseaddress, 0x70>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v27_t =
+using syscfg_v28_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_seccfgr_v1_tt<"seccfgr", baseaddress, 0x0>,
@@ -838,7 +863,7 @@ using syscfg_v27_t =
                registers::syscfg_otghsphycr_v0_tt<"otghsphycr", baseaddress, 0x74>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v28_t =
+using syscfg_v29_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_memrmp_v2_tt<"memrmp", baseaddress, 0x0>,
@@ -859,7 +884,30 @@ using syscfg_v28_t =
                registers::syscfg_sipcr_v0_tt<"sipcr", baseaddress, 0x110>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v29_t =
+using syscfg_v2a_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::syscfg_memrmp_v2_tt<"syscfg_memrmp", baseaddress, 0x0>,
+               registers::syscfg_cfgr1_v8_tt<"syscfg_cfgr1", baseaddress, 0x4>,
+               registers::syscfg_exticr1_v1_tt<"syscfg_exticr1", baseaddress, 0x8>,
+               registers::syscfg_exticr2_v1_tt<"syscfg_exticr2", baseaddress, 0xc>,
+               registers::syscfg_exticr3_v1_tt<"syscfg_exticr3", baseaddress, 0x10>,
+               registers::syscfg_exticr4_v1_tt<"syscfg_exticr4", baseaddress, 0x14>,
+               registers::syscfg_scsr_v2_tt<"syscfg_scsr", baseaddress, 0x18>,
+               registers::syscfg_cfgr2_v5_tt<"syscfg_cfgr2", baseaddress, 0x1c>,
+               registers::syscfg_swpr_v1_tt<"syscfg_swpr", baseaddress, 0x20>,
+               registers::syscfg_skr_v0_tt<"syscfg_skr", baseaddress, 0x24>,
+               registers::syscfg_swpr2_v0_tt<"syscfg_swpr2", baseaddress, 0x28>,
+               registers::syscfg_vrefbuf_csr_v0_tt<"vrefbuf_csr", baseaddress, 0x30>,
+               registers::syscfg_vrefbuf_ccr_v0_tt<"vrefbuf_ccr", baseaddress, 0x34>,
+               registers::syscfg_imr1_v0_tt<"syscfg_imr1", baseaddress, 0x100>,
+               registers::syscfg_imr2_v0_tt<"syscfg_imr2", baseaddress, 0x104>,
+               registers::syscfg_c2imr1_v0_tt<"syscfg_c2imr1", baseaddress, 0x108>,
+               registers::syscfg_c2imr2_v0_tt<"syscfg_c2imr2", baseaddress, 0x10c>,
+               registers::syscfg_sipcr_v0_tt<"syscfg_sipcr", baseaddress, 0x110>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using syscfg_v2b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_syscfg_seccfgr_v0_tt<"syscfg_seccfgr", baseaddress, 0x0>,
@@ -875,7 +923,7 @@ using syscfg_v29_t =
                registers::syscfg_syscfg_rsscmdr_v0_tt<"syscfg_rsscmdr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v2a_t =
+using syscfg_v2c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_memrmp_v2_tt<"memrmp", baseaddress, 0x0>,
@@ -895,7 +943,7 @@ using syscfg_v2a_t =
                registers::syscfg_rfdcr_v0_tt<"rfdcr", baseaddress, 0x208>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v2b_t =
+using syscfg_v2d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_imr1_v1_tt<"imr1", baseaddress, 0x0>,
@@ -904,7 +952,7 @@ using syscfg_v2b_t =
                registers::syscfg_c2imr2_v1_tt<"c2imr2", baseaddress, 0xc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using syscfg_v2c_t =
+using syscfg_v2e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::syscfg_memrmp_v2_tt<"memrmp", baseaddress, 0x0>,

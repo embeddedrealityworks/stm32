@@ -5,6 +5,562 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
+// DMABMR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmabmr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint8_t, 31, 26, common::access::ro>,
+               groov::field<"aab", bool, 25, 25>,
+               groov::field<"fpm", bool, 24, 24>,
+               groov::field<"usp", bool, 23, 23>,
+               groov::field<"rdp", std::uint8_t, 22, 17>,
+               groov::field<"fb", bool, 16, 16>,
+               groov::field<"rtpr", std::uint8_t, 15, 14>,
+               groov::field<"pbl", std::uint8_t, 13, 8>,
+               groov::field<"reserved0", bool, 7, 7, common::access::ro>,
+               groov::field<"dsl", std::uint8_t, 6, 2>,
+               groov::field<"da", bool, 1, 1>,
+               groov::field<"sr", bool, 0, 0>>;
+
+// DMABMR: stm32f215::Ethernet_DMA, stm32f217::Ethernet_DMA, stm32f405::Ethernet_DMA and 20 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmabmr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint8_t, 31, 27, common::access::ro>,
+               groov::field<"mb", bool, 26, 26>,
+               groov::field<"aab", bool, 25, 25>,
+               groov::field<"fpm", bool, 24, 24>,
+               groov::field<"usp", bool, 23, 23>,
+               groov::field<"rdp", std::uint8_t, 22, 17>,
+               groov::field<"fb", bool, 16, 16>,
+               groov::field<"rtpr", std::uint8_t, 15, 14>,
+               groov::field<"pbl", std::uint8_t, 13, 8>,
+               groov::field<"edfe", common::bit_enable, 7, 7>,
+               groov::field<"dsl", std::uint8_t, 6, 2>,
+               groov::field<"da", bool, 1, 1>,
+               groov::field<"sr", bool, 0, 0>>;
+
+// DMACCARXBR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmaccarxbr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"currbufaptr", std::uint32_t, 31, 0>>;
+
+// DMACCARXDR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmaccarxdr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"currdesaptr", std::uint32_t, 31, 0>>;
+
+// DMACCATXBR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmaccatxbr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"curtbufaptr", std::uint32_t, 31, 0>>;
+
+// DMACCATXDR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmaccatxdr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"curtdesaptr", std::uint32_t, 31, 0>>;
+
+// DMACCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmaccr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
+               groov::field<"dsl", std::uint8_t, 20, 18>,
+               groov::field<"reserved1", bool, 17, 17, common::access::ro>,
+               groov::field<"pblx8", bool, 16, 16>,
+               groov::field<"reserved0", std::uint8_t, 15, 14, common::access::ro>,
+               groov::field<"mss", std::uint16_t, 13, 0>>;
+
+// DMACHRBAR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmachrbar_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"hrbap", std::uint32_t, 31, 0>>;
+
+// DMACHRDR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmachrdr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"hrdap", std::uint32_t, 31, 0>>;
+
+// DMACHTBAR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmachtbar_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"htbap", std::uint32_t, 31, 0>>;
+
+// DMACHTDR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmachtdr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"htdap", std::uint32_t, 31, 0>>;
+
+// DMACIER: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmacier_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"nie", common::bit_enable, 15, 15>,
+               groov::field<"aie", common::bit_enable, 14, 14>,
+               groov::field<"cdee", bool, 13, 13>,
+               groov::field<"fbee", bool, 12, 12>,
+               groov::field<"erie", common::bit_enable, 11, 11>,
+               groov::field<"etie", common::bit_enable, 10, 10>,
+               groov::field<"rwte", bool, 9, 9>,
+               groov::field<"rse", bool, 8, 8>,
+               groov::field<"rbue", bool, 7, 7>,
+               groov::field<"rie", common::bit_enable, 6, 6>,
+               groov::field<"reserved0", std::uint8_t, 5, 3, common::access::ro>,
+               groov::field<"tbue", bool, 2, 2>,
+               groov::field<"txse", bool, 1, 1>,
+               groov::field<"tie", common::bit_enable, 0, 0>>;
+
+// DMACMFCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmacmfcr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved1", std::uint16_t, 31, 16>,
+               groov::field<"mfco", bool, 15, 15>,
+               groov::field<"reserved0", std::uint8_t, 14, 11>,
+               groov::field<"mfc", std::uint16_t, 10, 0>>;
+
+// DMACRXCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmacrxcr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"rpf", bool, 31, 31>,
+               groov::field<"reserved1", std::uint16_t, 30, 22, common::access::ro>,
+               groov::field<"rxpbl", std::uint8_t, 21, 16>,
+               groov::field<"reserved0", bool, 15, 15, common::access::ro>,
+               groov::field<"rbsz", std::uint16_t, 14, 1>,
+               groov::field<"sr", bool, 0, 0>>;
+
+// DMACRXDLAR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmacrxdlar_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"rdesla", std::uint32_t, 31, 2>,
+               groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
+
+// DMACRXDTPR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmacrxdtpr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"rdt", std::uint32_t, 31, 2>,
+               groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
+
+// DMACRXIWTR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmacrxiwtr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
+               groov::field<"rwt", std::uint8_t, 7, 0>>;
+
+// DMACRXRLR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmacrxrlr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
+               groov::field<"rdrl", std::uint16_t, 9, 0>>;
+
+// DMACSR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmacsr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint16_t, 31, 22, common::access::ro>,
+               groov::field<"reb", std::uint8_t, 21, 19, common::access::ro>,
+               groov::field<"teb", std::uint8_t, 18, 16, common::access::ro>,
+               groov::field<"nis", bool, 15, 15>,
+               groov::field<"ais", bool, 14, 14>,
+               groov::field<"cde", common::bit_enable, 13, 13>,
+               groov::field<"fbe", bool, 12, 12>,
+               groov::field<"er", bool, 11, 11>,
+               groov::field<"et", bool, 10, 10>,
+               groov::field<"rwt", bool, 9, 9>,
+               groov::field<"rps", bool, 8, 8>,
+               groov::field<"rbu", bool, 7, 7>,
+               groov::field<"ri", bool, 6, 6>,
+               groov::field<"reserved0", std::uint8_t, 5, 3, common::access::ro>,
+               groov::field<"tbu", bool, 2, 2>,
+               groov::field<"tps", bool, 1, 1>,
+               groov::field<"ti", bool, 0, 0>>;
+
+// DMACTXCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmactxcr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint16_t, 31, 22, common::access::ro>,
+               groov::field<"txpbl", std::uint8_t, 21, 16>,
+               groov::field<"reserved2", std::uint8_t, 15, 13, common::access::ro>,
+               groov::field<"tse", bool, 12, 12>,
+               groov::field<"reserved1", std::uint8_t, 11, 5, common::access::ro>,
+               groov::field<"osf", bool, 4, 4>,
+               groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
+               groov::field<"st", bool, 0, 0>>;
+
+// DMACTXDLAR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmactxdlar_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"tdesla", std::uint32_t, 31, 2>,
+               groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
+
+// DMACTXDTPR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmactxdtpr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"tdt", std::uint32_t, 31, 2>,
+               groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
+
+// DMACTXRLR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmactxrlr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
+               groov::field<"tdrl", std::uint16_t, 9, 0>>;
+
+// DMADSR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmadsr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved1", std::uint16_t, 31, 16>,
+               groov::field<"tps0", std::uint8_t, 15, 12>,
+               groov::field<"rps0", std::uint8_t, 11, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 1>,
+               groov::field<"axwhsts", bool, 0, 0>>;
+
+// DMAIER: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmaier_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
+               groov::field<"nise", bool, 16, 16>,
+               groov::field<"aise", bool, 15, 15>,
+               groov::field<"erie", common::bit_enable, 14, 14>,
+               groov::field<"fbeie", common::bit_enable, 13, 13>,
+               groov::field<"reserved0", std::uint8_t, 12, 11, common::access::ro>,
+               groov::field<"etie", common::bit_enable, 10, 10>,
+               groov::field<"rwtie", common::bit_enable, 9, 9>,
+               groov::field<"rpsie", common::bit_enable, 8, 8>,
+               groov::field<"rbuie", common::bit_enable, 7, 7>,
+               groov::field<"rie", common::bit_enable, 6, 6>,
+               groov::field<"tuie", common::bit_enable, 5, 5>,
+               groov::field<"roie", common::bit_enable, 4, 4>,
+               groov::field<"tjtie", common::bit_enable, 3, 3>,
+               groov::field<"tbuie", common::bit_enable, 2, 2>,
+               groov::field<"tpsie", common::bit_enable, 1, 1>,
+               groov::field<"tie", common::bit_enable, 0, 0>>;
+
+// DMAISR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmaisr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved1", std::uint16_t, 31, 18>,
+               groov::field<"macis", bool, 17, 17>,
+               groov::field<"mtlis", bool, 16, 16>,
+               groov::field<"reserved0", std::uint16_t, 15, 1>,
+               groov::field<"dc0is", bool, 0, 0>>;
+
+// DMAMFBOCR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmamfbocr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", std::uint8_t, 31, 29>,
+               groov::field<"ofoc", bool, 28, 28>,
+               groov::field<"mfa", std::uint16_t, 27, 17>,
+               groov::field<"omfc", bool, 16, 16>,
+               groov::field<"mfc", std::uint16_t, 15, 0>>;
+
+// DMAMFBOCR: stm32f215::Ethernet_DMA, stm32f217::Ethernet_DMA, stm32f405::Ethernet_DMA and 20 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmamfbocr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint8_t, 31, 29, common::access::ro>,
+               groov::field<"ofoc", bool, 28, 28>,
+               groov::field<"mfa", std::uint16_t, 27, 17>,
+               groov::field<"omfc", bool, 16, 16>,
+               groov::field<"mfc", std::uint16_t, 15, 0>>;
+
+// DMAMR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmamr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 17, common::access::ro>,
+               groov::field<"intm", bool, 16, 16>,
+               groov::field<"reserved1", bool, 15, 15, common::access::ro>,
+               groov::field<"pr", std::uint8_t, 14, 12, common::access::ro>,
+               groov::field<"txpr", bool, 11, 11, common::access::ro>,
+               groov::field<"reserved0", std::uint16_t, 10, 2, common::access::ro>,
+               groov::field<"da", bool, 1, 1, common::access::ro>,
+               groov::field<"swr", bool, 0, 0>>;
+
+// DMAOMR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmaomr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved5", std::uint8_t, 31, 27, common::access::ro>,
+               groov::field<"dtcefd", bool, 26, 26>,
+               groov::field<"rsf", bool, 25, 25>,
+               groov::field<"dfrf", bool, 24, 24>,
+               groov::field<"reserved4", std::uint8_t, 23, 22, common::access::ro>,
+               groov::field<"tsf", bool, 21, 21>,
+               groov::field<"ftf", bool, 20, 20>,
+               groov::field<"reserved3", std::uint8_t, 19, 17, common::access::ro>,
+               groov::field<"ttc", std::uint8_t, 16, 14>,
+               groov::field<"st", bool, 13, 13>,
+               groov::field<"reserved2", std::uint8_t, 12, 8, common::access::ro>,
+               groov::field<"fef", bool, 7, 7>,
+               groov::field<"fugf", bool, 6, 6>,
+               groov::field<"reserved1", bool, 5, 5, common::access::ro>,
+               groov::field<"rtc", std::uint8_t, 4, 3>,
+               groov::field<"osf", bool, 2, 2>,
+               groov::field<"sr", bool, 1, 1>,
+               groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
+
+// DMARDLAR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmardlar_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"srl", std::uint32_t, 31, 0>>;
+
+// DMARPDR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmarpdr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"rpd", std::uint32_t, 31, 0>>;
+
+// DMARSWTR: stm32f215::Ethernet_DMA, stm32f217::Ethernet_DMA, stm32f405::Ethernet_DMA and 20 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmarswtr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
+               groov::field<"rswtc", std::uint8_t, 7, 0>>;
+
+// DMASR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmasr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
+               groov::field<"tsts", bool, 29, 29, common::access::ro>,
+               groov::field<"pmts", bool, 28, 28, common::access::ro>,
+               groov::field<"mmcs", bool, 27, 27, common::access::ro>,
+               groov::field<"reserved1", bool, 26, 26, common::access::ro>,
+               groov::field<"ebs", std::uint8_t, 25, 23, common::access::ro>,
+               groov::field<"tps", std::uint8_t, 22, 20, common::access::ro>,
+               groov::field<"rps", std::uint8_t, 19, 17, common::access::ro>,
+               groov::field<"nis", bool, 16, 16>,
+               groov::field<"ais", bool, 15, 15>,
+               groov::field<"ers", bool, 14, 14>,
+               groov::field<"fbes", bool, 13, 13>,
+               groov::field<"reserved0", std::uint8_t, 12, 11, common::access::ro>,
+               groov::field<"ets", bool, 10, 10>,
+               groov::field<"pwts", bool, 9, 9>,
+               groov::field<"rpss", bool, 8, 8>,
+               groov::field<"rbus", bool, 7, 7>,
+               groov::field<"rs", bool, 6, 6>,
+               groov::field<"tus", bool, 5, 5>,
+               groov::field<"ros", bool, 4, 4>,
+               groov::field<"tjts", bool, 3, 3>,
+               groov::field<"tbus", bool, 2, 2>,
+               groov::field<"tpss", bool, 1, 1>,
+               groov::field<"ts", bool, 0, 0>>;
+
+// DMATDLAR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmatdlar_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"stl", std::uint32_t, 31, 0>>;
+
+// DMATPDR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_dmatpdr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"tpd", std::uint32_t, 31, 0>>;
+
 // ETH_DMAA4DACR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -124,7 +680,7 @@ using eth_eth_dmac0txcr_v0_tt =
                groov::field<"tcw", std::uint8_t, 3, 1, common::access::ro>,
                groov::field<"st", bool, 0, 0>>;
 
-// ETH_DMACCARXBR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_DMACCARXBR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -146,7 +702,7 @@ using eth_eth_dmaccarxbr_v1_tt =
              common::access::ro,
                groov::field<"currbufaptr", std::uint32_t, 31, 0>>;
 
-// ETH_DMACCARXDR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_DMACCARXDR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -168,7 +724,7 @@ using eth_eth_dmaccarxdr_v1_tt =
              common::access::ro,
                groov::field<"currdesaptr", std::uint32_t, 31, 0>>;
 
-// ETH_DMACCATXBR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_DMACCATXBR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -190,7 +746,7 @@ using eth_eth_dmaccatxbr_v1_tt =
              common::access::ro,
                groov::field<"curtbufaptr", std::uint32_t, 31, 0>>;
 
-// ETH_DMACCATXDR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_DMACCATXDR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -212,7 +768,7 @@ using eth_eth_dmaccatxdr_v1_tt =
              common::access::ro,
                groov::field<"curtdesaptr", std::uint32_t, 31, 0>>;
 
-// ETH_DMACCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_DMACCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -246,7 +802,7 @@ using eth_eth_dmaccr_v1_tt =
                groov::field<"reserved0", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"mss", std::uint16_t, 13, 0>>;
 
-// ETH_DMACIER: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_DMACIER: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -271,7 +827,7 @@ using eth_eth_dmacier_v0_tt =
                groov::field<"txse", bool, 1, 1>,
                groov::field<"tie", common::bit_enable, 0, 0>>;
 
-// ETH_DMACMFCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_DMACMFCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -285,7 +841,7 @@ using eth_eth_dmacmfcr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 14, 11, common::access::ro>,
                groov::field<"mfc", std::uint16_t, 10, 0>>;
 
-// ETH_DMACRXCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_DMACRXCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -301,7 +857,7 @@ using eth_eth_dmacrxcr_v0_tt =
                groov::field<"rbsz", std::uint16_t, 14, 1>,
                groov::field<"sr", bool, 0, 0>>;
 
-// ETH_DMACRXDLAR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_DMACRXDLAR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -312,7 +868,7 @@ using eth_eth_dmacrxdlar_v0_tt =
              common::access::rw,
                groov::field<"rdesla", std::uint32_t, 31, 0>>;
 
-// ETH_DMACRXDTPR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_DMACRXDTPR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -323,7 +879,7 @@ using eth_eth_dmacrxdtpr_v0_tt =
              common::access::rw,
                groov::field<"rdt", std::uint32_t, 31, 0>>;
 
-// ETH_DMACRXIWTR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_DMACRXIWTR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -355,7 +911,7 @@ using eth_eth_dmacrxiwtr_v1_tt =
                groov::field<"itw", std::uint8_t, 12, 8>,
                groov::field<"rwt", std::uint8_t, 7, 0>>;
 
-// ETH_DMACRXRLR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_DMACRXRLR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -369,7 +925,7 @@ using eth_eth_dmacrxrlr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 15, 10, common::access::ro>,
                groov::field<"rdrl", std::uint16_t, 9, 0>>;
 
-// ETH_DMACSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_DMACSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -396,7 +952,7 @@ using eth_eth_dmacsr_v0_tt =
                groov::field<"tps", bool, 1, 1>,
                groov::field<"ti", bool, 0, 0>>;
 
-// ETH_DMACTXCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_DMACTXCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -414,7 +970,7 @@ using eth_eth_dmactxcr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
                groov::field<"st", bool, 0, 0>>;
 
-// ETH_DMACTXDLAR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_DMACTXDLAR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -425,7 +981,7 @@ using eth_eth_dmactxdlar_v0_tt =
              common::access::rw,
                groov::field<"tdesla", std::uint32_t, 31, 0>>;
 
-// ETH_DMACTXDTPR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_DMACTXDTPR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -436,7 +992,7 @@ using eth_eth_dmactxdtpr_v0_tt =
              common::access::rw,
                groov::field<"tdt", std::uint32_t, 31, 0>>;
 
-// ETH_DMACTXRLR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_DMACTXRLR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -448,7 +1004,7 @@ using eth_eth_dmactxrlr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"tdrl", std::uint16_t, 9, 0>>;
 
-// ETH_DMADSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 3 more
+// ETH_DMADSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -496,7 +1052,7 @@ using eth_eth_dmadsr_v2_tt =
                groov::field<"axrhsts", bool, 1, 1, common::access::ro>,
                groov::field<"axwhsts", bool, 0, 0, common::access::ro>>;
 
-// ETH_DMAISR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 3 more
+// ETH_DMAISR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -554,7 +1110,7 @@ using eth_eth_dmalpiei_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"lpiei", std::uint8_t, 3, 0>>;
 
-// ETH_DMAMR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_DMAMR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -592,7 +1148,7 @@ using eth_eth_dmamr_v1_tt =
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
                groov::field<"swr", bool, 0, 0>>;
 
-// ETH_DMASBMR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_DMASBMR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 29 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -654,7 +1210,7 @@ using eth_eth_dmatbsctrl0r_v0_tt =
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
                groov::field<"ftov", bool, 0, 0>>;
 
-// ETH_MAC1USTCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MAC1USTCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -699,7 +1255,7 @@ using eth_eth_mac_tmrqr_v0_tt =
                groov::field<"tmrq", std::uint8_t, 18, 16>,
                groov::field<"typ", std::uint16_t, 15, 0>>;
 
-// ETH_MACA0HR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACA0HR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 29 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -726,7 +1282,7 @@ using eth_eth_maca0hr_v1_tt =
                groov::field<"dcs", bool, 16, 16>,
                groov::field<"addrhi", std::uint16_t, 15, 0>>;
 
-// ETH_MACA0LR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACA0LR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -737,7 +1293,7 @@ using eth_eth_maca0lr_v0_tt =
              common::access::rw,
                groov::field<"addrlo", std::uint32_t, 31, 0>>;
 
-// ETH_MACA1HR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACA1HR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -768,7 +1324,7 @@ using eth_eth_maca1hr_v1_tt =
                groov::field<"dcs", bool, 16, 16>,
                groov::field<"addrhi", std::uint16_t, 15, 0>>;
 
-// ETH_MACACR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACACR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -785,7 +1341,7 @@ using eth_eth_macacr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
                groov::field<"atsfc", bool, 0, 0>>;
 
-// ETH_MACARPAR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACARPAR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -796,7 +1352,7 @@ using eth_eth_macarpar_v0_tt =
              common::access::rw,
                groov::field<"arppa", std::uint32_t, 31, 0>>;
 
-// ETH_MACATSNR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACATSNR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -820,7 +1376,7 @@ using eth_eth_macatsnr_v1_tt =
                groov::field<"reserved0", bool, 31, 31>,
                groov::field<"auxtslo", std::uint32_t, 30, 0>>;
 
-// ETH_MACATSSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACATSSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -842,7 +1398,7 @@ using eth_eth_macatssr_v1_tt =
              common::access::ro,
                groov::field<"auxtshi", std::uint32_t, 31, 0>>;
 
-// ETH_MACCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -914,7 +1470,7 @@ using eth_eth_maccr_v1_tt =
                groov::field<"te", bool, 1, 1>,
                groov::field<"re", bool, 0, 0>>;
 
-// ETH_MACCSRSWCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACCSRSWCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -928,7 +1484,7 @@ using eth_eth_maccsrswcr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
                groov::field<"rcwe", bool, 0, 0>>;
 
-// ETH_MACDR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACDR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -960,7 +1516,7 @@ using eth_eth_macdr_v1_tt =
                groov::field<"rfcfcsts", std::uint8_t, 2, 1>,
                groov::field<"rpests", bool, 0, 0>>;
 
-// ETH_MACECR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 3 more
+// ETH_MACECR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1038,7 +1594,7 @@ using eth_eth_macfpecsr_v1_tt =
                groov::field<"sver", bool, 1, 1>,
                groov::field<"efpe", common::bit_enable, 0, 0>>;
 
-// ETH_MACHT0R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACHT0R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1049,7 +1605,7 @@ using eth_eth_macht0r_v0_tt =
              common::access::rw,
                groov::field<"ht31t0", std::uint32_t, 31, 0>>;
 
-// ETH_MACHT1R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACHT1R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1060,7 +1616,7 @@ using eth_eth_macht1r_v0_tt =
              common::access::rw,
                groov::field<"ht63t32", std::uint32_t, 31, 0>>;
 
-// ETH_MACHWF0R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACHWF0R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1128,7 +1684,7 @@ using eth_eth_machwf0r_v1_tt =
                groov::field<"gmiisel", bool, 1, 1>,
                groov::field<"miisel", bool, 0, 0>>;
 
-// ETH_MACHWF1R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 3 more
+// ETH_MACHWF1R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1215,7 +1771,7 @@ using eth_eth_machwf1r_v2_tt =
                groov::field<"spram", bool, 5, 5, common::access::ro>,
                groov::field<"rxfifosize", std::uint8_t, 4, 0, common::access::ro>>;
 
-// ETH_MACHWF2R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACHWF2R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1259,7 +1815,7 @@ using eth_eth_machwf2r_v1_tt =
                groov::field<"reserved0", std::uint8_t, 5, 4>,
                groov::field<"rxqcnt", std::uint8_t, 3, 0>>;
 
-// ETH_MACHWF3R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 3 more
+// ETH_MACHWF3R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1330,7 +1886,7 @@ using eth_eth_machwf3r_v2_tt =
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"nrvf", std::uint8_t, 2, 0, common::access::ro>>;
 
-// ETH_MACIER: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 3 more
+// ETH_MACIER: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1394,7 +1950,7 @@ using eth_eth_macier_v2_tt =
                groov::field<"reserved0", std::uint8_t, 2, 1, common::access::ro>,
                groov::field<"rgsmiiie", common::bit_enable, 0, 0>>;
 
-// ETH_MACISR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 3 more
+// ETH_MACISR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1474,7 +2030,7 @@ using eth_eth_macisr_v2_tt =
                groov::field<"reserved0", std::uint8_t, 2, 1, common::access::ro>,
                groov::field<"rgsmiiis", bool, 0, 0, common::access::ro>>;
 
-// ETH_MACL3A00R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACL3A00R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1485,7 +2041,7 @@ using eth_eth_macl3a00r_v0_tt =
              common::access::rw,
                groov::field<"l3a00", std::uint32_t, 31, 0>>;
 
-// ETH_MACL3A01R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACL3A01R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1496,7 +2052,7 @@ using eth_eth_macl3a01r_v0_tt =
              common::access::rw,
                groov::field<"l3a01", std::uint32_t, 31, 0>>;
 
-// ETH_MACL3A10R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACL3A10R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1507,7 +2063,7 @@ using eth_eth_macl3a10r_v0_tt =
              common::access::rw,
                groov::field<"l3a10", std::uint32_t, 31, 0>>;
 
-// ETH_MACL3A11R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACL3A11R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1518,7 +2074,7 @@ using eth_eth_macl3a11r_v0_tt =
              common::access::rw,
                groov::field<"l3a11", std::uint32_t, 31, 0>>;
 
-// ETH_MACL3A20R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACL3A20R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1529,7 +2085,7 @@ using eth_eth_macl3a20r_v0_tt =
              common::access::rw,
                groov::field<"l3a20", std::uint32_t, 31, 0>>;
 
-// ETH_MACL3A21R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACL3A21R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1540,7 +2096,7 @@ using eth_eth_macl3a21r_v0_tt =
              common::access::rw,
                groov::field<"l3a21", std::uint32_t, 31, 0>>;
 
-// ETH_MACL3A30R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACL3A30R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1551,7 +2107,7 @@ using eth_eth_macl3a30r_v0_tt =
              common::access::rw,
                groov::field<"l3a30", std::uint32_t, 31, 0>>;
 
-// ETH_MACL3A31R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACL3A31R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1562,7 +2118,7 @@ using eth_eth_macl3a31r_v0_tt =
              common::access::rw,
                groov::field<"l3a31", std::uint32_t, 31, 0>>;
 
-// ETH_MACL3L4C0R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACL3L4C0R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1616,7 +2172,7 @@ using eth_eth_macl3l4c0r_v1_tt =
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
                groov::field<"l3pen0", bool, 0, 0>>;
 
-// ETH_MACL3L4C1R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACL3L4C1R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1670,7 +2226,7 @@ using eth_eth_macl3l4c1r_v1_tt =
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
                groov::field<"l3pen1", bool, 0, 0>>;
 
-// ETH_MACL4A0R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACL4A0R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1682,7 +2238,7 @@ using eth_eth_macl4a0r_v0_tt =
                groov::field<"l4dp0", std::uint16_t, 31, 16>,
                groov::field<"l4sp0", std::uint16_t, 15, 0>>;
 
-// ETH_MACL4A1R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACL4A1R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1694,7 +2250,7 @@ using eth_eth_macl4a1r_v0_tt =
                groov::field<"l4dp1", std::uint16_t, 31, 16>,
                groov::field<"l4sp1", std::uint16_t, 15, 0>>;
 
-// ETH_MACLCSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACLCSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1719,32 +2275,7 @@ using eth_eth_maclcsr_v0_tt =
                groov::field<"tlpiex", bool, 1, 1, common::access::ro>,
                groov::field<"tlpien", common::bit_enable, 0, 0, common::access::ro>>;
 
-// ETH_MACLCSR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using eth_eth_maclcsr_v1_tt =
-  groov::reg<name,
-             std::uint32_t,
-             baseaddress + offset,
-             common::access::rw,
-               groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
-               groov::field<"lpitcse", bool, 21, 21>,
-               groov::field<"lpite", bool, 20, 20>,
-               groov::field<"lpitxa", bool, 19, 19>,
-               groov::field<"plsen", common::bit_enable, 18, 18>,
-               groov::field<"pls", bool, 17, 17>,
-               groov::field<"lpien", common::bit_enable, 16, 16>,
-               groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"rlpist", bool, 9, 9, common::access::ro>,
-               groov::field<"tlpist", bool, 8, 8, common::access::ro>,
-               groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"rlpiex", bool, 3, 3, common::access::ro>,
-               groov::field<"rlpien", common::bit_enable, 2, 2, common::access::ro>,
-               groov::field<"tlpiex", bool, 1, 1, common::access::ro>,
-               groov::field<"tlpien", common::bit_enable, 0, 0, common::access::ro>>;
-
-// ETH_MACLETR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACLETR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1756,7 +2287,7 @@ using eth_eth_macletr_v0_tt =
                groov::field<"reserved0", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"lpiet", std::uint32_t, 19, 0>>;
 
-// ETH_MACLMIR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACLMIR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1770,7 +2301,7 @@ using eth_eth_maclmir_v0_tt =
                groov::field<"drsyncr", std::uint8_t, 10, 8>,
                groov::field<"lsi", std::uint8_t, 7, 0>>;
 
-// ETH_MACLTCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACLTCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1783,7 +2314,7 @@ using eth_eth_macltcr_v0_tt =
                groov::field<"lst", std::uint16_t, 25, 16>,
                groov::field<"twt", std::uint16_t, 15, 0>>;
 
-// ETH_MACMDIOAR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACMDIOAR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1829,7 +2360,7 @@ using eth_eth_macmdioar_v1_tt =
                groov::field<"c45e", common::bit_enable, 1, 1>,
                groov::field<"gb", bool, 0, 0>>;
 
-// ETH_MACMDIODR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACMDIODR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1853,7 +2384,7 @@ using eth_eth_macmdiodr_v1_tt =
                groov::field<"ra", std::uint16_t, 31, 16>,
                groov::field<"gd", std::uint16_t, 15, 0>>;
 
-// ETH_MACPCSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACPCSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1876,7 +2407,7 @@ using eth_eth_macpcsr_v0_tt =
                groov::field<"mgkpkten", common::bit_enable, 1, 1>,
                groov::field<"pwrdwn", bool, 0, 0>>;
 
-// ETH_MACPFR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACPFR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1920,7 +2451,7 @@ using eth_eth_macphycsr_v0_tt =
                groov::field<"lud", bool, 1, 1>,
                groov::field<"tc", bool, 0, 0>>;
 
-// ETH_MACPOCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 3 more
+// ETH_MACPOCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1960,7 +2491,7 @@ using eth_eth_macpocr_v1_tt =
                groov::field<"asyncen", common::bit_enable, 1, 1>,
                groov::field<"ptoen", common::bit_enable, 0, 0>>;
 
-// ETH_MACPPSCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 3 more
+// ETH_MACPPSCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1991,7 +2522,7 @@ using eth_eth_macppscr_v1_tt =
                groov::field<"ppsen0", bool, 4, 4>,
                groov::field<"ppsctrl", std::uint8_t, 3, 0>>;
 
-// ETH_MACPPSCR_ALTERNATE: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 3 more
+// ETH_MACPPSCR_ALTERNATE: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2043,7 +2574,7 @@ using eth_eth_macppscr_alternate1_v0_tt =
                groov::field<"ppsen0", bool, 4, 4>,
                groov::field<"ppscmd", std::uint8_t, 3, 0>>;
 
-// ETH_MACPPSIR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACPPSIR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2054,7 +2585,7 @@ using eth_eth_macppsir_v0_tt =
              common::access::rw,
                groov::field<"ppsint0", std::uint32_t, 31, 0>>;
 
-// ETH_MACPPSTTNR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACPPSTTNR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2066,7 +2597,7 @@ using eth_eth_macppsttnr_v0_tt =
                groov::field<"trgtbusy0", bool, 31, 31>,
                groov::field<"ttsl0", std::uint32_t, 30, 0>>;
 
-// ETH_MACPPSTTSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACPPSTTSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2077,7 +2608,7 @@ using eth_eth_macppsttsr_v0_tt =
              common::access::rw,
                groov::field<"tstrh0", std::uint32_t, 31, 0>>;
 
-// ETH_MACPPSWR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACPPSWR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2110,7 +2641,7 @@ using eth_eth_macprstimur_v0_tt =
              common::access::rw,
                groov::field<"mptu", std::uint32_t, 31, 0>>;
 
-// ETH_MACQTXFCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACQTXFCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2127,7 +2658,7 @@ using eth_eth_macqtxfcr_v0_tt =
                groov::field<"tfe", common::bit_enable, 1, 1>,
                groov::field<"fcb_bpa", bool, 0, 0>>;
 
-// ETH_MACRWKPFR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACRWKPFR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2150,7 +2681,7 @@ using eth_eth_macrxdti_v0_tt =
                groov::field<"rxns", std::uint16_t, 31, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 0, common::access::ro>>;
 
-// ETH_MACRXFCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACRXFCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2238,7 +2769,7 @@ using eth_eth_macrxqcr_v0_tt =
                groov::field<"uffq", bool, 1, 1>,
                groov::field<"uffqe", bool, 0, 0>>;
 
-// ETH_MACRXTXSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACRXTXSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2257,7 +2788,7 @@ using eth_eth_macrxtxsr_v0_tt =
                groov::field<"ncarr", bool, 1, 1>,
                groov::field<"tjt", bool, 0, 0>>;
 
-// ETH_MACSPI0R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACSPI0R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2268,7 +2799,7 @@ using eth_eth_macspi0r_v0_tt =
              common::access::rw,
                groov::field<"spi0", std::uint32_t, 31, 0>>;
 
-// ETH_MACSPI1R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACSPI1R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2279,7 +2810,7 @@ using eth_eth_macspi1r_v0_tt =
              common::access::rw,
                groov::field<"spi1", std::uint32_t, 31, 0>>;
 
-// ETH_MACSPI2R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACSPI2R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2291,7 +2822,7 @@ using eth_eth_macspi2r_v0_tt =
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"spi2", std::uint16_t, 15, 0>>;
 
-// ETH_MACSSIR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACSSIR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2304,7 +2835,7 @@ using eth_eth_macssir_v0_tt =
                groov::field<"ssinc", std::uint8_t, 23, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 0, common::access::ro>>;
 
-// ETH_MACSTNR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACSTNR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2328,7 +2859,7 @@ using eth_eth_macstnr_v1_tt =
                groov::field<"reserved0", bool, 31, 31>,
                groov::field<"tsss", std::uint32_t, 30, 0>>;
 
-// ETH_MACSTNUR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACSTNUR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2340,7 +2871,7 @@ using eth_eth_macstnur_v0_tt =
                groov::field<"addsub", bool, 31, 31>,
                groov::field<"tsss", std::uint32_t, 30, 0>>;
 
-// ETH_MACSTSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACSTSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2362,7 +2893,7 @@ using eth_eth_macstsr_v1_tt =
              common::access::ro,
                groov::field<"tss", std::uint32_t, 31, 0>>;
 
-// ETH_MACSTSUR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACSTSUR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2373,7 +2904,7 @@ using eth_eth_macstsur_v0_tt =
              common::access::rw,
                groov::field<"tss", std::uint32_t, 31, 0>>;
 
-// ETH_MACTSAR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACTSAR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2384,7 +2915,7 @@ using eth_eth_mactsar_v0_tt =
              common::access::rw,
                groov::field<"tsar", std::uint32_t, 31, 0>>;
 
-// ETH_MACTSCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 3 more
+// ETH_MACTSCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2486,7 +3017,7 @@ using eth_eth_mactscr_v2_tt =
                groov::field<"tscfupdt", bool, 1, 1>,
                groov::field<"tsena", bool, 0, 0>>;
 
-// ETH_MACTSEACR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACTSEACR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2497,7 +3028,7 @@ using eth_eth_mactseacr_v0_tt =
              common::access::rw,
                groov::field<"osteac", std::uint32_t, 31, 0>>;
 
-// ETH_MACTSECNR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACTSECNR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2536,7 +3067,7 @@ using eth_eth_mactselr_v1_tt =
                groov::field<"etlsns", std::uint8_t, 15, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
-// ETH_MACTSIACR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACTSIACR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2547,7 +3078,7 @@ using eth_eth_mactsiacr_v0_tt =
              common::access::rw,
                groov::field<"ostiac", std::uint32_t, 31, 0>>;
 
-// ETH_MACTSICNR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACTSICNR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2586,7 +3117,7 @@ using eth_eth_mactsilr_v1_tt =
                groov::field<"itlsns", std::uint8_t, 15, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
-// ETH_MACTSSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACTSSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2642,7 +3173,7 @@ using eth_eth_mactxdti_v0_tt =
                groov::field<"txns", std::uint16_t, 31, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 0, common::access::ro>>;
 
-// ETH_MACTXTSSNR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACTXTSSNR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2654,7 +3185,7 @@ using eth_eth_mactxtssnr_v0_tt =
                groov::field<"txtssmis", bool, 31, 31, common::access::ro>,
                groov::field<"txtsslo", std::uint32_t, 30, 0>>;
 
-// ETH_MACTXTSSSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACTXTSSSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2676,7 +3207,7 @@ using eth_eth_mactxtsssr_v1_tt =
              common::access::ro,
                groov::field<"txtsshi", std::uint32_t, 31, 0>>;
 
-// ETH_MACVHTR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACVHTR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2688,7 +3219,7 @@ using eth_eth_macvhtr_v0_tt =
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"vlht", std::uint16_t, 15, 0>>;
 
-// ETH_MACVIR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MACVIR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2704,7 +3235,7 @@ using eth_eth_macvir_v0_tt =
                groov::field<"vlc", std::uint8_t, 17, 16>,
                groov::field<"vlt", std::uint16_t, 15, 0>>;
 
-// ETH_MACVIR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
+// ETH_MACVIR: stm32h750::ETH, stm32n645::ETH, stm32n645::ETH_S and 6 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2725,11 +3256,11 @@ using eth_eth_macvir_v1_tt =
                groov::field<"vlc", std::uint8_t, 17, 16>,
                groov::field<"vlt", std::uint16_t, 15, 0>>;
 
-// ETH_MACVIR_ALTERNATE: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
+// ETH_MACVIRALTERNATE: stm32h750::ETH, stm32n645::ETH, stm32n645::ETH_S and 6 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using eth_eth_macvir_alternate_v0_tt =
+using eth_eth_macviralternate_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2739,7 +3270,7 @@ using eth_eth_macvir_alternate_v0_tt =
                groov::field<"reserved0", std::uint8_t, 18, 16, common::access::ro>,
                groov::field<"vlt", std::uint16_t, 15, 0>>;
 
-// ETH_MACVR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACVR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2813,7 +3344,7 @@ using eth_eth_macvtdr_v0_tt =
                groov::field<"ven", common::bit_enable, 16, 16>,
                groov::field<"vid", std::uint16_t, 15, 0>>;
 
-// ETH_MACVTR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACVTR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2856,7 +3387,7 @@ using eth_eth_macwjbtr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
                groov::field<"wto", std::uint8_t, 3, 0>>;
 
-// ETH_MACWTR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MACWTR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2870,7 +3401,7 @@ using eth_eth_macwtr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
                groov::field<"wto", std::uint8_t, 3, 0>>;
 
-// ETH_MMC_CONTROL: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MMC_CONTROL: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2982,7 +3513,7 @@ using eth_eth_mmc_fpe_tx_isr_v0_tt =
                groov::field<"hrcis", bool, 1, 1>,
                groov::field<"fcis", bool, 0, 0>>;
 
-// ETH_MMC_RX_INTERRUPT: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MMC_RX_INTERRUPT: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3001,7 +3532,7 @@ using eth_eth_mmc_rx_interrupt_v0_tt =
                groov::field<"rxcrcerpis", bool, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
 
-// ETH_MMC_RX_INTERRUPT_MASK: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MMC_RX_INTERRUPT_MASK: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3042,7 +3573,7 @@ using eth_eth_mmc_tx_hrcr_v1_tt =
              common::access::rw,
                groov::field<"txhrc", std::uint32_t, 31, 0, common::access::ro>>;
 
-// ETH_MMC_TX_INTERRUPT: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MMC_TX_INTERRUPT: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3061,7 +3592,7 @@ using eth_eth_mmc_tx_interrupt_v0_tt =
                groov::field<"txscolgpis", bool, 14, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
 
-// ETH_MMC_TX_INTERRUPT_MASK: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MMC_TX_INTERRUPT_MASK: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3244,7 +3775,7 @@ using eth_eth_mtlfpecsr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
                groov::field<"afsz", std::uint8_t, 1, 0>>;
 
-// ETH_MTLISR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 3 more
+// ETH_MTLISR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3283,7 +3814,7 @@ using eth_eth_mtlisr_v2_tt =
                groov::field<"q1is", bool, 1, 1, common::access::ro>,
                groov::field<"q0is", bool, 0, 0, common::access::ro>>;
 
-// ETH_MTLOMR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MTLOMR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3338,7 +3869,7 @@ using eth_eth_mtlq0icsr_v0_tt =
                groov::field<"abpsis", bool, 1, 1>,
                groov::field<"txunfis", bool, 0, 0>>;
 
-// ETH_MTLQICSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MTLQICSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3410,7 +3941,7 @@ using eth_eth_mtlrxqdmamr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
                groov::field<"q0mdmach", bool, 0, 0>>;
 
-// ETH_MTLRXQDR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MTLRXQDR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3444,7 +3975,7 @@ using eth_eth_mtlrxqdr_v1_tt =
                groov::field<"rrcsts", std::uint8_t, 2, 1>,
                groov::field<"rwcsts", bool, 0, 0>>;
 
-// ETH_MTLRXQMPOCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MTLRXQMPOCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3460,7 +3991,7 @@ using eth_eth_mtlrxqmpocr_v0_tt =
                groov::field<"ovfcntovf", bool, 11, 11>,
                groov::field<"ovfpktcnt", std::uint16_t, 10, 0>>;
 
-// ETH_MTLRXQOMR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MTLRXQOMR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3599,7 +4130,7 @@ using eth_eth_mtltxq1sscr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 14, common::access::ro>,
                groov::field<"ssc", std::uint16_t, 13, 0>>;
 
-// ETH_MTLTXQDR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MTLTXQDR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3639,7 +4170,7 @@ using eth_eth_mtltxqdr_v1_tt =
                groov::field<"trcsts", std::uint8_t, 2, 1>,
                groov::field<"txqpaused", bool, 0, 0>>;
 
-// ETH_MTLTXQOMR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_MTLTXQOMR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 15 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3656,7 +4187,7 @@ using eth_eth_mtltxqomr_v0_tt =
                groov::field<"tsf", bool, 1, 1>,
                groov::field<"ftq", bool, 0, 0>>;
 
-// ETH_MTLTXQUR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 19 more
+// ETH_MTLTXQUR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3669,7 +4200,7 @@ using eth_eth_mtltxqur_v0_tt =
                groov::field<"ufcntovf", bool, 11, 11>,
                groov::field<"uffrmcnt", std::uint16_t, 10, 0>>;
 
-// ETH_RX_ALIGNMENT_ERROR_PACKETS: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_RX_ALIGNMENT_ERROR_PACKETS: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3691,7 +4222,7 @@ using eth_eth_rx_alignment_error_packets_v1_tt =
              common::access::ro,
                groov::field<"rxalgnerr", std::uint32_t, 31, 0>>;
 
-// ETH_RX_CRC_ERROR_PACKETS: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_RX_CRC_ERROR_PACKETS: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3735,7 +4266,7 @@ using eth_eth_rx_fpe_frag_cr_v1_tt =
              common::access::rw,
                groov::field<"ffc", std::uint32_t, 31, 0, common::access::ro>>;
 
-// ETH_RX_LPI_TRAN_CNTR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_RX_LPI_TRAN_CNTR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3757,7 +4288,7 @@ using eth_eth_rx_lpi_tran_cntr_v1_tt =
              common::access::ro,
                groov::field<"rxlpitrc", std::uint32_t, 31, 0>>;
 
-// ETH_RX_LPI_USEC_CNTR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_RX_LPI_USEC_CNTR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3845,7 +4376,7 @@ using eth_eth_rx_packet_smd_err_v1_tt =
              common::access::rw,
                groov::field<"psec", std::uint32_t, 31, 0, common::access::ro>>;
 
-// ETH_RX_UNICAST_PACKETS_GOOD: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_RX_UNICAST_PACKETS_GOOD: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3867,7 +4398,7 @@ using eth_eth_rx_unicast_packets_good_v1_tt =
              common::access::ro,
                groov::field<"rxucastg", std::uint32_t, 31, 0>>;
 
-// ETH_TX_LPI_TRAN_CNTR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_TX_LPI_TRAN_CNTR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3889,7 +4420,7 @@ using eth_eth_tx_lpi_tran_cntr_v1_tt =
              common::access::ro,
                groov::field<"txlpitrc", std::uint32_t, 31, 0>>;
 
-// ETH_TX_LPI_USEC_CNTR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_TX_LPI_USEC_CNTR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3911,7 +4442,7 @@ using eth_eth_tx_lpi_usec_cntr_v1_tt =
              common::access::ro,
                groov::field<"txlpiusc", std::uint32_t, 31, 0>>;
 
-// ETH_TX_MULTIPLE_COLLISION_GOOD_PACKETS: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_TX_MULTIPLE_COLLISION_GOOD_PACKETS: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3933,7 +4464,7 @@ using eth_eth_tx_multiple_collision_good_packets_v1_tt =
              common::access::ro,
                groov::field<"txmultcolg", std::uint32_t, 31, 0>>;
 
-// ETH_TX_PACKET_COUNT_GOOD: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_TX_PACKET_COUNT_GOOD: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3955,7 +4486,7 @@ using eth_eth_tx_packet_count_good_v1_tt =
              common::access::ro,
                groov::field<"txpktg", std::uint32_t, 31, 0>>;
 
-// ETH_TX_SINGLE_COLLISION_GOOD_PACKETS: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 11 more
+// ETH_TX_SINGLE_COLLISION_GOOD_PACKETS: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3971,6 +4502,2343 @@ template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using eth_eth_tx_single_collision_good_packets_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"txsnglcolg", std::uint32_t, 31, 0>>;
+
+// MAC1USTCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mac1ustcr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
+               groov::field<"tic_1us_cntr", std::uint16_t, 11, 0>>;
+
+// MACA0HR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maca0hr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"mo", bool, 31, 31, common::access::ro>,
+               groov::field<"reserved0", std::uint16_t, 30, 16, common::access::ro>,
+               groov::field<"maca0h", std::uint16_t, 15, 0>>;
+
+// MACA0LR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maca0lr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"maca0l", std::uint32_t, 31, 0>>;
+
+// MACA0LR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maca0lr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"addrlo", std::uint32_t, 31, 0>>;
+
+// MACA1HR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maca1hr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ae", bool, 31, 31>,
+               groov::field<"sa", bool, 30, 30>,
+               groov::field<"mbc", std::uint8_t, 29, 24>,
+               groov::field<"reserved0", std::uint8_t, 23, 16, common::access::ro>,
+               groov::field<"maca1h", std::uint16_t, 15, 0>>;
+
+// MACA1HR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maca1hr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ae", bool, 31, 31>,
+               groov::field<"sa", bool, 30, 30>,
+               groov::field<"mbc", std::uint8_t, 29, 24>,
+               groov::field<"reserved0", std::uint8_t, 23, 16, common::access::ro>,
+               groov::field<"addrhi", std::uint16_t, 15, 0>>;
+
+// MACA1LR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maca1lr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"maca1l", std::uint32_t, 31, 0>>;
+
+// MACA1LR: stm32f215::Ethernet_MAC, stm32f217::Ethernet_MAC, stm32f405::Ethernet_MAC and 19 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maca1lr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"maca1lr", std::uint32_t, 31, 0>>;
+
+// MACA2HR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maca2hr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ae", bool, 31, 31>,
+               groov::field<"sa", bool, 30, 30>,
+               groov::field<"mbc", std::uint8_t, 29, 24>,
+               groov::field<"reserved0", std::uint8_t, 23, 16, common::access::ro>,
+               groov::field<"eth_maca2hr", std::uint16_t, 15, 0>>;
+
+// MACA2HR: stm32f215::Ethernet_MAC, stm32f217::Ethernet_MAC, stm32f405::Ethernet_MAC and 20 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maca2hr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ae", bool, 31, 31>,
+               groov::field<"sa", bool, 30, 30>,
+               groov::field<"mbc", std::uint8_t, 29, 24>,
+               groov::field<"reserved0", std::uint8_t, 23, 16, common::access::ro>,
+               groov::field<"mac2ah", std::uint16_t, 15, 0>>;
+
+// MACA2LR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maca2lr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", bool, 31, 31, common::access::ro>,
+               groov::field<"maca2l", std::uint32_t, 30, 0>>;
+
+// MACA3HR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maca3hr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ae", bool, 31, 31>,
+               groov::field<"sa", bool, 30, 30>,
+               groov::field<"mbc", std::uint8_t, 29, 24>,
+               groov::field<"reserved0", std::uint8_t, 23, 16, common::access::ro>,
+               groov::field<"maca3h", std::uint16_t, 15, 0>>;
+
+// MACA3LR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 22 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maca3lr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"mbca3l", std::uint32_t, 31, 0>>;
+
+// MACA3LR: stm32f746::Ethernet_MAC
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maca3lr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"maca3l", std::uint32_t, 31, 0>>;
+
+// MACACR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macacr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
+               groov::field<"atsen3", bool, 7, 7>,
+               groov::field<"atsen2", bool, 6, 6>,
+               groov::field<"atsen1", bool, 5, 5>,
+               groov::field<"atsen0", bool, 4, 4>,
+               groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
+               groov::field<"atsfc", bool, 0, 0>>;
+
+// MACARPAR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macarpar_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"arppa", std::uint32_t, 31, 0>>;
+
+// MACATSNR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macatsnr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", bool, 31, 31>,
+               groov::field<"auxtslo", std::uint32_t, 30, 0>>;
+
+// MACATSSR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macatssr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"auxtshi", std::uint32_t, 31, 0>>;
+
+// MACCR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maccr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved4", std::uint8_t, 31, 24, common::access::ro>,
+               groov::field<"wd", bool, 23, 23>,
+               groov::field<"jd", bool, 22, 22>,
+               groov::field<"reserved3", std::uint8_t, 21, 20, common::access::ro>,
+               groov::field<"ifg", std::uint8_t, 19, 17>,
+               groov::field<"csd", bool, 16, 16>,
+               groov::field<"reserved2", bool, 15, 15, common::access::ro>,
+               groov::field<"fes", bool, 14, 14>,
+               groov::field<"rod", bool, 13, 13>,
+               groov::field<"lm", bool, 12, 12>,
+               groov::field<"dm", bool, 11, 11>,
+               groov::field<"ipco", bool, 10, 10>,
+               groov::field<"rd", bool, 9, 9>,
+               groov::field<"reserved1", bool, 8, 8, common::access::ro>,
+               groov::field<"apcs", bool, 7, 7>,
+               groov::field<"bl", std::uint8_t, 6, 5>,
+               groov::field<"dc", bool, 4, 4>,
+               groov::field<"te", bool, 3, 3>,
+               groov::field<"re", bool, 2, 2>,
+               groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
+
+// MACCR: stm32f215::Ethernet_MAC, stm32f217::Ethernet_MAC, stm32f405::Ethernet_MAC and 20 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maccr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved5", std::uint8_t, 31, 26, common::access::ro>,
+               groov::field<"cstf", bool, 25, 25>,
+               groov::field<"reserved4", bool, 24, 24, common::access::ro>,
+               groov::field<"wd", bool, 23, 23>,
+               groov::field<"jd", bool, 22, 22>,
+               groov::field<"reserved3", std::uint8_t, 21, 20, common::access::ro>,
+               groov::field<"ifg", std::uint8_t, 19, 17>,
+               groov::field<"csd", bool, 16, 16>,
+               groov::field<"reserved2", bool, 15, 15, common::access::ro>,
+               groov::field<"fes", bool, 14, 14>,
+               groov::field<"rod", bool, 13, 13>,
+               groov::field<"lm", bool, 12, 12>,
+               groov::field<"dm", bool, 11, 11>,
+               groov::field<"ipco", bool, 10, 10>,
+               groov::field<"rd", bool, 9, 9>,
+               groov::field<"reserved1", bool, 8, 8, common::access::ro>,
+               groov::field<"apcs", bool, 7, 7>,
+               groov::field<"bl", std::uint8_t, 6, 5>,
+               groov::field<"dc", bool, 4, 4>,
+               groov::field<"te", bool, 3, 3>,
+               groov::field<"re", bool, 2, 2>,
+               groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
+
+// MACCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maccr_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"arpen", common::bit_enable, 31, 31>,
+               groov::field<"sarc", std::uint8_t, 30, 28>,
+               groov::field<"ipc", bool, 27, 27>,
+               groov::field<"ipg", std::uint8_t, 26, 24>,
+               groov::field<"gpslce", bool, 23, 23>,
+               groov::field<"s2kp", bool, 22, 22>,
+               groov::field<"cst", bool, 21, 21>,
+               groov::field<"acs", bool, 20, 20>,
+               groov::field<"wd", bool, 19, 19>,
+               groov::field<"reserved2", bool, 18, 18, common::access::ro>,
+               groov::field<"jd", bool, 17, 17>,
+               groov::field<"je", bool, 16, 16>,
+               groov::field<"reserved1", bool, 15, 15, common::access::ro>,
+               groov::field<"fes", bool, 14, 14>,
+               groov::field<"dm", bool, 13, 13>,
+               groov::field<"lm", bool, 12, 12>,
+               groov::field<"ecrsfd", bool, 11, 11>,
+               groov::field<"do", bool, 10, 10>,
+               groov::field<"dcrs", bool, 9, 9>,
+               groov::field<"dr", bool, 8, 8>,
+               groov::field<"reserved0", bool, 7, 7, common::access::ro>,
+               groov::field<"bl", std::uint8_t, 6, 5>,
+               groov::field<"dc", bool, 4, 4>,
+               groov::field<"prelen", std::uint8_t, 3, 2>,
+               groov::field<"te", bool, 1, 1>,
+               groov::field<"re", bool, 0, 0>>;
+
+// MACDBGR: stm32f215::Ethernet_MAC, stm32f217::Ethernet_MAC
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macdbgr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved4", std::uint8_t, 31, 26>,
+               groov::field<"tff", bool, 25, 25>,
+               groov::field<"tfne", bool, 24, 24>,
+               groov::field<"reserved3", bool, 23, 23>,
+               groov::field<"tfwa", bool, 22, 22>,
+               groov::field<"tfrs", std::uint8_t, 21, 20>,
+               groov::field<"mtp", bool, 19, 19>,
+               groov::field<"mtfcs", std::uint8_t, 18, 17>,
+               groov::field<"mmtea", bool, 16, 16>,
+               groov::field<"reserved2", std::uint8_t, 15, 9>,
+               groov::field<"rffl", bool, 8, 8>,
+               groov::field<"reserved1", std::uint8_t, 7, 6>,
+               groov::field<"rfrcs", bool, 5, 5>,
+               groov::field<"rfwra", bool, 4, 4>,
+               groov::field<"reserved0", std::uint8_t, 3, 2>,
+               groov::field<"msfrwcs", bool, 1, 1>,
+               groov::field<"mmrpea", bool, 0, 0>>;
+
+// MACDBGR: stm32f405::Ethernet_MAC, stm32f407::Ethernet_MAC, stm32f415::Ethernet_MAC and 17 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macdbgr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", std::uint32_t, 31, 6>,
+               groov::field<"mcfhp", bool, 5, 5>,
+               groov::field<"mcp", bool, 4, 4>,
+               groov::field<"mcf", bool, 3, 3>,
+               groov::field<"ror", bool, 2, 2>,
+               groov::field<"csr", bool, 1, 1>,
+               groov::field<"cr", bool, 0, 0>>;
+
+// MACDBGR: stm32f746::Ethernet_MAC
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macdbgr_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved4", std::uint8_t, 31, 26>,
+               groov::field<"tff", bool, 25, 25>,
+               groov::field<"tfne", bool, 24, 24>,
+               groov::field<"reserved3", bool, 23, 23>,
+               groov::field<"tfwa", bool, 22, 22>,
+               groov::field<"tfrs", std::uint8_t, 21, 20>,
+               groov::field<"mtp", bool, 19, 19>,
+               groov::field<"mtfcs", std::uint8_t, 18, 17>,
+               groov::field<"mmtea", bool, 16, 16>,
+               groov::field<"reserved2", std::uint8_t, 15, 10>,
+               groov::field<"rffl", std::uint8_t, 9, 8>,
+               groov::field<"reserved1", bool, 7, 7>,
+               groov::field<"rfrcs", std::uint8_t, 6, 5>,
+               groov::field<"rfwra", bool, 4, 4>,
+               groov::field<"reserved0", bool, 3, 3>,
+               groov::field<"msfrwcs", std::uint8_t, 2, 1>,
+               groov::field<"mmrpea", bool, 0, 0>>;
+
+// MACDR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macdr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved1", std::uint16_t, 31, 19>,
+               groov::field<"tfcsts", std::uint8_t, 18, 17>,
+               groov::field<"tpests", bool, 16, 16>,
+               groov::field<"reserved0", std::uint16_t, 15, 3>,
+               groov::field<"rfcfcsts", std::uint8_t, 2, 1>,
+               groov::field<"rpests", bool, 0, 0>>;
+
+// MACECR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macecr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
+               groov::field<"eipg", std::uint8_t, 29, 25>,
+               groov::field<"eipgen", common::bit_enable, 24, 24>,
+               groov::field<"reserved1", std::uint8_t, 23, 19, common::access::ro>,
+               groov::field<"usp", bool, 18, 18>,
+               groov::field<"spen", common::bit_enable, 17, 17>,
+               groov::field<"dcrcc", bool, 16, 16>,
+               groov::field<"reserved0", std::uint8_t, 15, 14, common::access::ro>,
+               groov::field<"gpsl", std::uint16_t, 13, 0>>;
+
+// MACFCR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macfcr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"pt", std::uint16_t, 31, 16>,
+               groov::field<"reserved1", std::uint8_t, 15, 8, common::access::ro>,
+               groov::field<"zqpd", bool, 7, 7>,
+               groov::field<"reserved0", bool, 6, 6, common::access::ro>,
+               groov::field<"plt", std::uint8_t, 5, 4>,
+               groov::field<"upfd", bool, 3, 3>,
+               groov::field<"rfce", bool, 2, 2>,
+               groov::field<"tfce", bool, 1, 1>,
+               groov::field<"fcb_bpa", bool, 0, 0>>;
+
+// MACFCR: stm32f215::Ethernet_MAC, stm32f217::Ethernet_MAC, stm32f405::Ethernet_MAC and 20 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macfcr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"pt", std::uint16_t, 31, 16>,
+               groov::field<"reserved1", std::uint8_t, 15, 8, common::access::ro>,
+               groov::field<"zqpd", bool, 7, 7>,
+               groov::field<"reserved0", bool, 6, 6, common::access::ro>,
+               groov::field<"plt", std::uint8_t, 5, 4>,
+               groov::field<"upfd", bool, 3, 3>,
+               groov::field<"rfce", bool, 2, 2>,
+               groov::field<"tfce", bool, 1, 1>,
+               groov::field<"fcb", bool, 0, 0>>;
+
+// MACFFR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macffr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ra", bool, 31, 31>,
+               groov::field<"reserved0", std::uint32_t, 30, 11, common::access::ro>,
+               groov::field<"hpf", bool, 10, 10>,
+               groov::field<"saf", bool, 9, 9>,
+               groov::field<"saif", bool, 8, 8>,
+               groov::field<"pcf", std::uint8_t, 7, 6>,
+               groov::field<"bfd", bool, 5, 5>,
+               groov::field<"pam", bool, 4, 4>,
+               groov::field<"daif", bool, 3, 3>,
+               groov::field<"hm", bool, 2, 2>,
+               groov::field<"hu", bool, 1, 1>,
+               groov::field<"pm", bool, 0, 0>>;
+
+// MACFFR: stm32f215::Ethernet_MAC, stm32f217::Ethernet_MAC
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macffr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ra", bool, 31, 31>,
+               groov::field<"reserved1", std::uint32_t, 30, 11, common::access::ro>,
+               groov::field<"hpf", bool, 10, 10>,
+               groov::field<"saf", bool, 9, 9>,
+               groov::field<"saif", bool, 8, 8>,
+               groov::field<"reserved0", bool, 7, 7, common::access::ro>,
+               groov::field<"pcf", bool, 6, 6>,
+               groov::field<"bfd", bool, 5, 5>,
+               groov::field<"pam", bool, 4, 4>,
+               groov::field<"daif", bool, 3, 3>,
+               groov::field<"hm", bool, 2, 2>,
+               groov::field<"hu", bool, 1, 1>,
+               groov::field<"pm", bool, 0, 0>>;
+
+// MACFFR: stm32f405::Ethernet_MAC, stm32f407::Ethernet_MAC, stm32f415::Ethernet_MAC and 17 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macffr_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ra", bool, 31, 31>,
+               groov::field<"reserved0", std::uint32_t, 30, 10, common::access::ro>,
+               groov::field<"hpf", bool, 9, 9>,
+               groov::field<"saf", bool, 8, 8>,
+               groov::field<"saif", bool, 7, 7>,
+               groov::field<"pcf", bool, 6, 6>,
+               groov::field<"bfd", bool, 5, 5>,
+               groov::field<"ram", bool, 4, 4>,
+               groov::field<"daif", bool, 3, 3>,
+               groov::field<"hm", bool, 2, 2>,
+               groov::field<"hu", bool, 1, 1>,
+               groov::field<"pm", bool, 0, 0>>;
+
+// MACHT0R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macht0r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ht31t0", std::uint32_t, 31, 0>>;
+
+// MACHT1R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macht1r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ht63t32", std::uint32_t, 31, 0>>;
+
+// MACHTHR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_machthr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"hth", std::uint32_t, 31, 0>>;
+
+// MACHTLR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_machtlr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"htl", std::uint32_t, 31, 0>>;
+
+// MACHWF1R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 11 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_machwf1r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved4", bool, 31, 31>,
+               groov::field<"l3l4fnum", std::uint8_t, 30, 27>,
+               groov::field<"reserved3", bool, 26, 26>,
+               groov::field<"hashtblsz", std::uint8_t, 25, 24>,
+               groov::field<"reserved2", std::uint8_t, 23, 21>,
+               groov::field<"avsel", bool, 20, 20>,
+               groov::field<"dbgmema", bool, 19, 19>,
+               groov::field<"tsoen", common::bit_enable, 18, 18>,
+               groov::field<"sphen", common::bit_enable, 17, 17>,
+               groov::field<"dcben", common::bit_enable, 16, 16>,
+               groov::field<"reserved1", std::uint8_t, 15, 14>,
+               groov::field<"advthword", bool, 13, 13>,
+               groov::field<"ptoen", common::bit_enable, 12, 12>,
+               groov::field<"osten", common::bit_enable, 11, 11>,
+               groov::field<"txfifosize", std::uint8_t, 10, 6>,
+               groov::field<"reserved0", bool, 5, 5>,
+               groov::field<"rxfifosize", std::uint8_t, 4, 0>>;
+
+// MACHWF1R: stm32h742::Ethernet_MAC, stm32h743::Ethernet_MAC, stm32h753::Ethernet_MAC
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_machwf1r_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved3", bool, 31, 31>,
+               groov::field<"l3l4fnum", std::uint8_t, 30, 27>,
+               groov::field<"reserved2", bool, 26, 26>,
+               groov::field<"hashtblsz", std::uint8_t, 25, 24>,
+               groov::field<"reserved1", std::uint8_t, 23, 21>,
+               groov::field<"avsel", bool, 20, 20>,
+               groov::field<"dbgmema", bool, 19, 19>,
+               groov::field<"tsoen", common::bit_enable, 18, 18>,
+               groov::field<"sphen", common::bit_enable, 17, 17>,
+               groov::field<"dcben", common::bit_enable, 16, 16>,
+               groov::field<"addr64", std::uint8_t, 15, 14>,
+               groov::field<"advthword", bool, 13, 13>,
+               groov::field<"ptoen", common::bit_enable, 12, 12>,
+               groov::field<"osten", common::bit_enable, 11, 11>,
+               groov::field<"txfifosize", std::uint8_t, 10, 6>,
+               groov::field<"reserved0", bool, 5, 5>,
+               groov::field<"rxfifosize", std::uint8_t, 4, 0>>;
+
+// MACHWF2R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_machwf2r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved5", bool, 31, 31>,
+               groov::field<"auxsnapnum", std::uint8_t, 30, 28>,
+               groov::field<"reserved4", bool, 27, 27>,
+               groov::field<"ppsoutnum", std::uint8_t, 26, 24>,
+               groov::field<"reserved3", std::uint8_t, 23, 22>,
+               groov::field<"txchcnt", std::uint8_t, 21, 18>,
+               groov::field<"reserved2", std::uint8_t, 17, 16>,
+               groov::field<"rxchcnt", std::uint8_t, 15, 12>,
+               groov::field<"reserved1", std::uint8_t, 11, 10>,
+               groov::field<"txqcnt", std::uint8_t, 9, 6>,
+               groov::field<"reserved0", std::uint8_t, 5, 4>,
+               groov::field<"rxqcnt", std::uint8_t, 3, 0>>;
+
+// MACIER: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macier_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint32_t, 31, 15, common::access::ro>,
+               groov::field<"rxstsie", common::bit_enable, 14, 14>,
+               groov::field<"txstsie", common::bit_enable, 13, 13>,
+               groov::field<"tsie", common::bit_enable, 12, 12>,
+               groov::field<"reserved1", std::uint8_t, 11, 6, common::access::ro>,
+               groov::field<"lpiie", common::bit_enable, 5, 5>,
+               groov::field<"pmtie", common::bit_enable, 4, 4>,
+               groov::field<"phyie", common::bit_enable, 3, 3>,
+               groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
+
+// MACIMR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macimr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
+               groov::field<"tstim", bool, 9, 9>,
+               groov::field<"reserved1", std::uint8_t, 8, 4, common::access::ro>,
+               groov::field<"pmtim", bool, 3, 3>,
+               groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
+
+// MACISR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macisr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved3", std::uint32_t, 31, 15>,
+               groov::field<"rxstsis", bool, 14, 14>,
+               groov::field<"txstsis", bool, 13, 13>,
+               groov::field<"tsis", bool, 12, 12>,
+               groov::field<"reserved2", bool, 11, 11>,
+               groov::field<"mmctxis", bool, 10, 10>,
+               groov::field<"mmcrxis", bool, 9, 9>,
+               groov::field<"mmcis", bool, 8, 8>,
+               groov::field<"reserved1", std::uint8_t, 7, 6>,
+               groov::field<"lpiis", bool, 5, 5>,
+               groov::field<"pmtis", bool, 4, 4>,
+               groov::field<"phyis", bool, 3, 3>,
+               groov::field<"reserved0", std::uint8_t, 2, 0>>;
+
+// MACL3A00R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macl3a00r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"l3a00", std::uint32_t, 31, 0>>;
+
+// MACL3A01R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macl3a01r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"l3a01", std::uint32_t, 31, 0>>;
+
+// MACL3A10R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macl3a10r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"l3a10", std::uint32_t, 31, 0>>;
+
+// MACL3A11R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macl3a11r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"l3a11", std::uint32_t, 31, 0>>;
+
+// MACL3A20: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macl3a20_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"l3a20", std::uint32_t, 31, 0>>;
+
+// MACL3A21R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macl3a21r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"l3a21", std::uint32_t, 31, 0>>;
+
+// MACL3A30: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macl3a30_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"l3a30", std::uint32_t, 31, 0>>;
+
+// MACL3A31R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macl3a31r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"l3a31", std::uint32_t, 31, 0>>;
+
+// MACL3L4C0R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macl3l4c0r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
+               groov::field<"l4dpim0", bool, 21, 21>,
+               groov::field<"l4dpm0", bool, 20, 20>,
+               groov::field<"l4spim0", bool, 19, 19>,
+               groov::field<"l4spm0", bool, 18, 18>,
+               groov::field<"reserved1", bool, 17, 17, common::access::ro>,
+               groov::field<"l4pen0", bool, 16, 16>,
+               groov::field<"l3hdbm0", std::uint8_t, 15, 11>,
+               groov::field<"l3hsbm0", std::uint8_t, 10, 6>,
+               groov::field<"l3daim0", bool, 5, 5>,
+               groov::field<"l3dam0", bool, 4, 4>,
+               groov::field<"l3saim0", bool, 3, 3>,
+               groov::field<"l3sam0", bool, 2, 2>,
+               groov::field<"reserved0", bool, 1, 1, common::access::ro>,
+               groov::field<"l3pen0", bool, 0, 0>>;
+
+// MACL3L4C1R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macl3l4c1r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
+               groov::field<"l4dpim1", bool, 21, 21>,
+               groov::field<"l4dpm1", bool, 20, 20>,
+               groov::field<"l4spim1", bool, 19, 19>,
+               groov::field<"l4spm1", bool, 18, 18>,
+               groov::field<"reserved1", bool, 17, 17, common::access::ro>,
+               groov::field<"l4pen1", bool, 16, 16>,
+               groov::field<"l3hdbm1", std::uint8_t, 15, 11>,
+               groov::field<"l3hsbm1", std::uint8_t, 10, 6>,
+               groov::field<"l3daim1", bool, 5, 5>,
+               groov::field<"l3dam1", bool, 4, 4>,
+               groov::field<"l3saim1", bool, 3, 3>,
+               groov::field<"l3sam1", bool, 2, 2>,
+               groov::field<"reserved0", bool, 1, 1, common::access::ro>,
+               groov::field<"l3pen1", bool, 0, 0>>;
+
+// MACL4A0R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macl4a0r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"l4dp0", std::uint16_t, 31, 16>,
+               groov::field<"l4sp0", std::uint16_t, 15, 0>>;
+
+// MACL4A1R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macl4a1r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"l4dp1", std::uint16_t, 31, 16>,
+               groov::field<"l4sp1", std::uint16_t, 15, 0>>;
+
+// MACLCSR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 19 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maclcsr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
+               groov::field<"lpitcse", bool, 21, 21>,
+               groov::field<"lpite", bool, 20, 20>,
+               groov::field<"lpitxa", bool, 19, 19>,
+               groov::field<"plsen", common::bit_enable, 18, 18>,
+               groov::field<"pls", bool, 17, 17>,
+               groov::field<"lpien", common::bit_enable, 16, 16>,
+               groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
+               groov::field<"rlpist", bool, 9, 9, common::access::ro>,
+               groov::field<"tlpist", bool, 8, 8, common::access::ro>,
+               groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
+               groov::field<"rlpiex", bool, 3, 3, common::access::ro>,
+               groov::field<"rlpien", common::bit_enable, 2, 2, common::access::ro>,
+               groov::field<"tlpiex", bool, 1, 1, common::access::ro>,
+               groov::field<"tlpien", common::bit_enable, 0, 0, common::access::ro>>;
+
+// MACLCSR: stm32h742::Ethernet_MAC, stm32h743::Ethernet_MAC, stm32h753::Ethernet_MAC
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maclcsr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
+               groov::field<"lpite", bool, 20, 20>,
+               groov::field<"lpitxa", bool, 19, 19>,
+               groov::field<"plsen", common::bit_enable, 18, 18>,
+               groov::field<"pls", bool, 17, 17>,
+               groov::field<"lpien", common::bit_enable, 16, 16>,
+               groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
+               groov::field<"rlpist", bool, 9, 9, common::access::ro>,
+               groov::field<"tlpist", bool, 8, 8, common::access::ro>,
+               groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
+               groov::field<"rlpiex", bool, 3, 3, common::access::ro>,
+               groov::field<"rlpien", common::bit_enable, 2, 2, common::access::ro>,
+               groov::field<"tlpiex", bool, 1, 1, common::access::ro>,
+               groov::field<"tlpien", common::bit_enable, 0, 0, common::access::ro>>;
+
+// MACLETR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macletr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint16_t, 31, 17, common::access::ro>,
+               groov::field<"lpiet", std::uint32_t, 16, 0>>;
+
+// MACLMIR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_maclmir_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"lmpdri", std::uint8_t, 31, 24>,
+               groov::field<"reserved0", std::uint16_t, 23, 11, common::access::ro>,
+               groov::field<"drsyncr", std::uint8_t, 10, 8>,
+               groov::field<"lsi", std::uint8_t, 7, 0>>;
+
+// MACLTCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macltcr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint8_t, 31, 26, common::access::ro>,
+               groov::field<"lst", std::uint16_t, 25, 16>,
+               groov::field<"twt", std::uint16_t, 15, 0>>;
+
+// MACMDIOAR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macmdioar_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint8_t, 31, 28, common::access::ro>,
+               groov::field<"pse", bool, 27, 27>,
+               groov::field<"btb", bool, 26, 26>,
+               groov::field<"pa", std::uint8_t, 25, 21>,
+               groov::field<"rda", std::uint8_t, 20, 16>,
+               groov::field<"reserved1", bool, 15, 15, common::access::ro>,
+               groov::field<"ntc", std::uint8_t, 14, 12>,
+               groov::field<"cr", std::uint8_t, 11, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
+               groov::field<"skap", bool, 4, 4>,
+               groov::field<"goc", std::uint8_t, 3, 2>,
+               groov::field<"c45e", common::bit_enable, 1, 1>,
+               groov::field<"mb", bool, 0, 0>>;
+
+// MACMDIODR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macmdiodr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ra", std::uint16_t, 31, 16>,
+               groov::field<"md", std::uint16_t, 15, 0>>;
+
+// MACMIIAR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macmiiar_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"pa", std::uint8_t, 15, 11>,
+               groov::field<"mr", std::uint8_t, 10, 6>,
+               groov::field<"reserved0", bool, 5, 5, common::access::ro>,
+               groov::field<"cr", std::uint8_t, 4, 2>,
+               groov::field<"mw", bool, 1, 1>,
+               groov::field<"mb", bool, 0, 0>>;
+
+// MACMIIDR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 3 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macmiidr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"md", std::uint16_t, 15, 0>>;
+
+// MACMIIDR: stm32f405::Ethernet_MAC, stm32f407::Ethernet_MAC, stm32f415::Ethernet_MAC and 17 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macmiidr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"td", std::uint16_t, 15, 0>>;
+
+// MACPCSR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macpcsr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"rwkfiltrst", common::bit_reset, 31, 31>,
+               groov::field<"reserved3", std::uint8_t, 30, 29, common::access::ro>,
+               groov::field<"rwkptr", std::uint8_t, 28, 24>,
+               groov::field<"reserved2", std::uint16_t, 23, 11, common::access::ro>,
+               groov::field<"rwkpfe", common::bit_enable, 10, 10>,
+               groov::field<"glblucast", bool, 9, 9>,
+               groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
+               groov::field<"rwkprcvd", bool, 6, 6, common::access::ro>,
+               groov::field<"mgkprcvd", bool, 5, 5, common::access::ro>,
+               groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
+               groov::field<"rwkpkten", common::bit_enable, 2, 2>,
+               groov::field<"mgkpkten", common::bit_enable, 1, 1>,
+               groov::field<"pwrdwn", bool, 0, 0>>;
+
+// MACPFR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macpfr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ra", bool, 31, 31>,
+               groov::field<"reserved2", std::uint16_t, 30, 22, common::access::ro>,
+               groov::field<"dntu", bool, 21, 21>,
+               groov::field<"ipfe", common::bit_enable, 20, 20>,
+               groov::field<"reserved1", std::uint8_t, 19, 17, common::access::ro>,
+               groov::field<"vtfe", common::bit_enable, 16, 16>,
+               groov::field<"reserved0", std::uint8_t, 15, 11, common::access::ro>,
+               groov::field<"hpf", bool, 10, 10>,
+               groov::field<"saf", bool, 9, 9>,
+               groov::field<"saif", bool, 8, 8>,
+               groov::field<"pcf", std::uint8_t, 7, 6>,
+               groov::field<"dbf", bool, 5, 5>,
+               groov::field<"pm", bool, 4, 4>,
+               groov::field<"daif", bool, 3, 3>,
+               groov::field<"hmc", bool, 2, 2>,
+               groov::field<"huc", bool, 1, 1>,
+               groov::field<"pr", bool, 0, 0>>;
+
+// MACPMTCSR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macpmtcsr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"wffrpr", bool, 31, 31>,
+               groov::field<"reserved2", std::uint32_t, 30, 10, common::access::ro>,
+               groov::field<"gu", bool, 9, 9>,
+               groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
+               groov::field<"wfr", bool, 6, 6>,
+               groov::field<"mpr", bool, 5, 5>,
+               groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
+               groov::field<"wfe", common::bit_enable, 2, 2>,
+               groov::field<"mpe", common::bit_enable, 1, 1>,
+               groov::field<"pd", bool, 0, 0>>;
+
+// MACPOCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macpocr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"dn", std::uint8_t, 15, 8>,
+               groov::field<"reserved1", bool, 7, 7, common::access::ro>,
+               groov::field<"drrdis", common::bit_nenable, 6, 6>,
+               groov::field<"apdreqtrig", bool, 5, 5>,
+               groov::field<"asynctrig", bool, 4, 4>,
+               groov::field<"reserved0", bool, 3, 3, common::access::ro>,
+               groov::field<"apdreqen", common::bit_enable, 2, 2>,
+               groov::field<"asyncen", common::bit_enable, 1, 1>,
+               groov::field<"ptoen", common::bit_enable, 0, 0>>;
+
+// MACPPSCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macppscr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 7, common::access::ro>,
+               groov::field<"trgtmodsel0", std::uint8_t, 6, 5>,
+               groov::field<"ppsen0", bool, 4, 4>,
+               groov::field<"ppsctrl", std::uint8_t, 3, 0>>;
+
+// MACPPSIR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macppsir_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ppsint0", std::uint32_t, 31, 0>>;
+
+// MACPPSTTNR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macppsttnr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"trgtbusy0", bool, 31, 31>,
+               groov::field<"ttsl0", std::uint32_t, 30, 0>>;
+
+// MACPPSTTSR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macppsttsr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", bool, 31, 31, common::access::ro>,
+               groov::field<"tstrh0", std::uint32_t, 30, 0>>;
+
+// MACPPSWR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macppswr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ppswidth0", std::uint32_t, 31, 0>>;
+
+// MACQTXFCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macqtxfcr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"pt", std::uint16_t, 31, 16>,
+               groov::field<"reserved1", std::uint8_t, 15, 8, common::access::ro>,
+               groov::field<"dzpq", bool, 7, 7>,
+               groov::field<"plt", std::uint8_t, 6, 4>,
+               groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
+               groov::field<"tfe", common::bit_enable, 1, 1>,
+               groov::field<"fcb_bpa", bool, 0, 0>>;
+
+// MACRWKPFR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 11 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macrwkpfr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"wkupfrmftr", std::uint32_t, 31, 0>>;
+
+// MACRWKPFR: stm32h742::Ethernet_MAC, stm32h743::Ethernet_MAC, stm32h753::Ethernet_MAC
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macrwkpfr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"macrwkpfr", std::uint32_t, 31, 0>>;
+
+// MACRWUFFR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 13 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macrwuffr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 0, common::access::ro>>;
+
+// MACRXFCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macrxfcr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
+               groov::field<"up", bool, 1, 1>,
+               groov::field<"rfe", common::bit_enable, 0, 0>>;
+
+// MACRXTXSR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macrxtxsr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved1", std::uint32_t, 31, 9>,
+               groov::field<"rwt", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 6>,
+               groov::field<"excol", bool, 5, 5>,
+               groov::field<"lcol", bool, 4, 4>,
+               groov::field<"exdef", bool, 3, 3>,
+               groov::field<"lcarr", bool, 2, 2>,
+               groov::field<"ncarr", bool, 1, 1>,
+               groov::field<"tjt", bool, 0, 0>>;
+
+// MACSPI0R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macspi0r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"spi0", std::uint32_t, 31, 0>>;
+
+// MACSPI1R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macspi1r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"spi1", std::uint32_t, 31, 0>>;
+
+// MACSPI2R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macspi2r_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"spi2", std::uint16_t, 15, 0>>;
+
+// MACSR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macsr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
+               groov::field<"tsts", bool, 9, 9>,
+               groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
+               groov::field<"mmcts", bool, 6, 6>,
+               groov::field<"mmcrs", bool, 5, 5>,
+               groov::field<"mmcs", bool, 4, 4>,
+               groov::field<"pmts", bool, 3, 3>,
+               groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
+
+// MACSR: stm32f215::Ethernet_MAC, stm32f217::Ethernet_MAC, stm32f405::Ethernet_MAC and 20 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macsr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
+               groov::field<"tsts", bool, 9, 9>,
+               groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
+               groov::field<"mmcts", bool, 6, 6, common::access::ro>,
+               groov::field<"mmcrs", bool, 5, 5, common::access::ro>,
+               groov::field<"mmcs", bool, 4, 4, common::access::ro>,
+               groov::field<"pmts", bool, 3, 3, common::access::ro>,
+               groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
+
+// MACSSIR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macssir_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
+               groov::field<"ssinc", std::uint8_t, 23, 16>,
+               groov::field<"snsinc", std::uint8_t, 15, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
+
+// MACSTNR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macstnr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", bool, 31, 31>,
+               groov::field<"tsss", std::uint32_t, 30, 0>>;
+
+// MACSTNUR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macstnur_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"addsub", bool, 31, 31>,
+               groov::field<"tsss", std::uint32_t, 30, 0>>;
+
+// MACSTSR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macstsr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"tss", std::uint32_t, 31, 0>>;
+
+// MACSTSUR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macstsur_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"tss", std::uint32_t, 31, 0>>;
+
+// MACTSAR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mactsar_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"tsar", std::uint32_t, 31, 0>>;
+
+// MACTSCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mactscr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint8_t, 31, 25, common::access::ro>,
+               groov::field<"txtsstsm", bool, 24, 24>,
+               groov::field<"reserved2", std::uint8_t, 23, 20, common::access::ro>,
+               groov::field<"csc", bool, 19, 19, common::access::ro>,
+               groov::field<"tsenmacaddr", bool, 18, 18>,
+               groov::field<"snaptypsel", std::uint8_t, 17, 16>,
+               groov::field<"tsmstrena", bool, 15, 15>,
+               groov::field<"tsevntena", bool, 14, 14>,
+               groov::field<"tsipv4ena", bool, 13, 13>,
+               groov::field<"tsipv6ena", bool, 12, 12>,
+               groov::field<"tsipena", bool, 11, 11>,
+               groov::field<"tsver2ena", bool, 10, 10>,
+               groov::field<"tsctrlssr", bool, 9, 9>,
+               groov::field<"tsenall", bool, 8, 8>,
+               groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
+               groov::field<"tsaddreg", bool, 5, 5>,
+               groov::field<"reserved0", bool, 4, 4, common::access::ro>,
+               groov::field<"tsupdt", bool, 3, 3>,
+               groov::field<"tsinit", bool, 2, 2>,
+               groov::field<"tscfupdt", bool, 1, 1>,
+               groov::field<"tsena", bool, 0, 0>>;
+
+// MACTSEACR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mactseacr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"osteac", std::uint32_t, 31, 0>>;
+
+// MACTSECNR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mactsecnr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"tsec", std::uint32_t, 31, 0>>;
+
+// MACTSIACR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mactsiacr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ostiac", std::uint32_t, 31, 0>>;
+
+// MACTSICNR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mactsicnr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"tsic", std::uint32_t, 31, 0>>;
+
+// MACTSSR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mactssr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved2", std::uint8_t, 31, 30>,
+               groov::field<"atsns", std::uint8_t, 29, 25>,
+               groov::field<"atsstm", bool, 24, 24>,
+               groov::field<"reserved1", std::uint8_t, 23, 20>,
+               groov::field<"atsstn", std::uint8_t, 19, 16>,
+               groov::field<"txtssis", bool, 15, 15>,
+               groov::field<"reserved0", std::uint16_t, 14, 4>,
+               groov::field<"tstrgterr0", bool, 3, 3>,
+               groov::field<"auxtstrig", bool, 2, 2>,
+               groov::field<"tstargt0", bool, 1, 1>,
+               groov::field<"tssovf", bool, 0, 0>>;
+
+// MACTXTSSNR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mactxtssnr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"txtssmis", bool, 31, 31>,
+               groov::field<"txtsslo", std::uint32_t, 30, 0>>;
+
+// MACTXTSSSR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mactxtsssr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"txtsshi", std::uint32_t, 31, 0>>;
+
+// MACVHTR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macvhtr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"vlht", std::uint16_t, 15, 0>>;
+
+// MACVIR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macvir_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint16_t, 31, 21, common::access::ro>,
+               groov::field<"vlti", bool, 20, 20>,
+               groov::field<"csvl", bool, 19, 19>,
+               groov::field<"vlp", bool, 18, 18>,
+               groov::field<"vlc", std::uint8_t, 17, 16>,
+               groov::field<"vlt", std::uint16_t, 15, 0>>;
+
+// MACVLANTR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macvlantr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint16_t, 31, 17, common::access::ro>,
+               groov::field<"vlantc", bool, 16, 16>,
+               groov::field<"vlanti", std::uint16_t, 15, 0>>;
+
+// MACVR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macvr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", std::uint16_t, 31, 16>,
+               groov::field<"userver", std::uint8_t, 15, 8>,
+               groov::field<"snpsver", std::uint8_t, 7, 0>>;
+
+// MACVTR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macvtr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"eivlrxs", bool, 31, 31>,
+               groov::field<"reserved1", bool, 30, 30, common::access::ro>,
+               groov::field<"eivls", std::uint8_t, 29, 28>,
+               groov::field<"erivlt", bool, 27, 27>,
+               groov::field<"edvlp", bool, 26, 26>,
+               groov::field<"vthm", bool, 25, 25>,
+               groov::field<"evlrxs", bool, 24, 24>,
+               groov::field<"reserved0", bool, 23, 23, common::access::ro>,
+               groov::field<"evls", std::uint8_t, 22, 21>,
+               groov::field<"dovltc", bool, 20, 20>,
+               groov::field<"ersvlm", bool, 19, 19>,
+               groov::field<"esvl", bool, 18, 18>,
+               groov::field<"vtim", bool, 17, 17>,
+               groov::field<"etv", bool, 16, 16>,
+               groov::field<"vl", std::uint16_t, 15, 0>>;
+
+// MACWTR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_macwtr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
+               groov::field<"pwe", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
+               groov::field<"wto", std::uint8_t, 3, 0>>;
+
+// MMC_CONTROL: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmc_control_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
+               groov::field<"ucdbc", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
+               groov::field<"cntprstlvl", bool, 5, 5>,
+               groov::field<"cntprst", common::bit_reset, 4, 4>,
+               groov::field<"cntfreez", bool, 3, 3>,
+               groov::field<"rstonrd", bool, 2, 2>,
+               groov::field<"cntstopro", bool, 1, 1>,
+               groov::field<"cntrst", common::bit_reset, 0, 0>>;
+
+// MMC_RX_INTERRUPT: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmc_rx_interrupt_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved3", std::uint8_t, 31, 28>,
+               groov::field<"rxlpitrcis", bool, 27, 27>,
+               groov::field<"rxlpiuscis", bool, 26, 26>,
+               groov::field<"reserved2", std::uint8_t, 25, 18>,
+               groov::field<"rxucgpis", bool, 17, 17>,
+               groov::field<"reserved1", std::uint16_t, 16, 7>,
+               groov::field<"rxalgnerpis", bool, 6, 6>,
+               groov::field<"rxcrcerpis", bool, 5, 5>,
+               groov::field<"reserved0", std::uint8_t, 4, 0>>;
+
+// MMC_RX_INTERRUPT_MASK: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmc_rx_interrupt_mask_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
+               groov::field<"rxlpitrcim", bool, 27, 27, common::access::ro>,
+               groov::field<"rxlpiuscim", bool, 26, 26>,
+               groov::field<"reserved2", std::uint8_t, 25, 18, common::access::ro>,
+               groov::field<"rxucgpim", bool, 17, 17>,
+               groov::field<"reserved1", std::uint16_t, 16, 7, common::access::ro>,
+               groov::field<"rxalgnerpim", bool, 6, 6>,
+               groov::field<"rxcrcerpim", bool, 5, 5>,
+               groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
+
+// MMC_TX_INTERRUPT: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmc_tx_interrupt_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved3", std::uint8_t, 31, 28>,
+               groov::field<"txlpitrcis", bool, 27, 27>,
+               groov::field<"txlpiuscis", bool, 26, 26>,
+               groov::field<"reserved2", std::uint8_t, 25, 22>,
+               groov::field<"txgpktis", bool, 21, 21>,
+               groov::field<"reserved1", std::uint8_t, 20, 16>,
+               groov::field<"txmcolgpis", bool, 15, 15>,
+               groov::field<"txscolgpis", bool, 14, 14>,
+               groov::field<"reserved0", std::uint16_t, 13, 0>>;
+
+// MMC_TX_INTERRUPT_MASK: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmc_tx_interrupt_mask_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
+               groov::field<"txlpitrcim", bool, 27, 27, common::access::ro>,
+               groov::field<"txlpiuscim", bool, 26, 26>,
+               groov::field<"reserved2", std::uint8_t, 25, 22, common::access::ro>,
+               groov::field<"txgpktim", bool, 21, 21>,
+               groov::field<"reserved1", std::uint8_t, 20, 16, common::access::ro>,
+               groov::field<"txmcolgpim", bool, 15, 15>,
+               groov::field<"txscolgpim", bool, 14, 14>,
+               groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
+
+// MMCCR: stm32f101::ETHERNET_MMC, stm32f103::ETHERNET_MMC, stm32f107::ETHERNET_MMC
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmccr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"mcf", bool, 31, 31>,
+               groov::field<"reserved0", std::uint32_t, 30, 3, common::access::ro>,
+               groov::field<"ror", bool, 2, 2>,
+               groov::field<"csr", bool, 1, 1>,
+               groov::field<"cr", bool, 0, 0>>;
+
+// MMCCR: stm32f215::Ethernet_MMC, stm32f217::Ethernet_MMC, stm32f405::Ethernet_MMC and 20 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmccr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
+               groov::field<"mcfhp", bool, 5, 5>,
+               groov::field<"mcp", bool, 4, 4>,
+               groov::field<"mcf", bool, 3, 3>,
+               groov::field<"ror", bool, 2, 2>,
+               groov::field<"csr", bool, 1, 1>,
+               groov::field<"cr", bool, 0, 0>>;
+
+// MMCRFAECR: stm32f101::ETHERNET_MMC, stm32f103::ETHERNET_MMC, stm32f107::ETHERNET_MMC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmcrfaecr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"rfaec", std::uint32_t, 31, 0>>;
+
+// MMCRFCECR: stm32f101::ETHERNET_MMC, stm32f103::ETHERNET_MMC, stm32f107::ETHERNET_MMC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmcrfcecr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"rfcfc", std::uint32_t, 31, 0>>;
+
+// MMCRGUFCR: stm32f101::ETHERNET_MMC, stm32f103::ETHERNET_MMC, stm32f107::ETHERNET_MMC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmcrgufcr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"rgufc", std::uint32_t, 31, 0>>;
+
+// MMCRIMR: stm32f101::ETHERNET_MMC, stm32f103::ETHERNET_MMC, stm32f107::ETHERNET_MMC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmcrimr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 18, common::access::ro>,
+               groov::field<"rgufm", bool, 17, 17>,
+               groov::field<"reserved1", std::uint16_t, 16, 7, common::access::ro>,
+               groov::field<"rfaem", bool, 6, 6>,
+               groov::field<"rfcem", bool, 5, 5>,
+               groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
+
+// MMCRIR: stm32f101::ETHERNET_MMC, stm32f103::ETHERNET_MMC, stm32f107::ETHERNET_MMC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmcrir_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 18, common::access::ro>,
+               groov::field<"rgufs", bool, 17, 17>,
+               groov::field<"reserved1", std::uint16_t, 16, 7, common::access::ro>,
+               groov::field<"rfaes", bool, 6, 6>,
+               groov::field<"rfces", bool, 5, 5>,
+               groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
+
+// MMCTGFCR: stm32f101::ETHERNET_MMC, stm32f103::ETHERNET_MMC, stm32f107::ETHERNET_MMC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmctgfcr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"tgfc", std::uint32_t, 31, 0>>;
+
+// MMCTGFMSCCR: stm32f101::ETHERNET_MMC, stm32f103::ETHERNET_MMC, stm32f107::ETHERNET_MMC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmctgfmsccr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"tgfmscc", std::uint32_t, 31, 0>>;
+
+// MMCTGFSCCR: stm32f101::ETHERNET_MMC, stm32f103::ETHERNET_MMC, stm32f107::ETHERNET_MMC and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmctgfsccr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"tgfscc", std::uint32_t, 31, 0>>;
+
+// MMCTIMR: stm32f101::ETHERNET_MMC, stm32f103::ETHERNET_MMC, stm32f107::ETHERNET_MMC and 2 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmctimr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
+               groov::field<"tgfm", bool, 21, 21>,
+               groov::field<"reserved1", std::uint8_t, 20, 16, common::access::ro>,
+               groov::field<"tgfmscm", bool, 15, 15>,
+               groov::field<"tgfscm", bool, 14, 14>,
+               groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
+
+// MMCTIMR: stm32f405::Ethernet_MMC, stm32f407::Ethernet_MMC, stm32f415::Ethernet_MMC and 18 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmctimr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
+               groov::field<"tgfm", bool, 16, 16>,
+               groov::field<"tgfmscm", bool, 15, 15>,
+               groov::field<"tgfscm", bool, 14, 14>,
+               groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
+
+// MMCTIR: stm32f101::ETHERNET_MMC, stm32f103::ETHERNET_MMC, stm32f107::ETHERNET_MMC and 2 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmctir_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
+               groov::field<"tgfs", bool, 21, 21>,
+               groov::field<"reserved1", std::uint8_t, 20, 16, common::access::ro>,
+               groov::field<"tgfmscs", bool, 15, 15>,
+               groov::field<"tgfscs", bool, 14, 14>,
+               groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
+
+// MMCTIR: stm32f405::Ethernet_MMC, stm32f407::Ethernet_MMC, stm32f415::Ethernet_MMC and 18 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mmctir_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved2", std::uint16_t, 31, 22>,
+               groov::field<"tgfs", bool, 21, 21>,
+               groov::field<"reserved1", std::uint8_t, 20, 16>,
+               groov::field<"tgfmscs", bool, 15, 15>,
+               groov::field<"tgfscs", bool, 14, 14>,
+               groov::field<"reserved0", std::uint16_t, 13, 0>>;
+
+// MTLISR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mtlisr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", std::uint32_t, 31, 1>,
+               groov::field<"q0is", bool, 0, 0>>;
+
+// MTLOMR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mtlomr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
+               groov::field<"cntclr", bool, 9, 9>,
+               groov::field<"cntprst", common::bit_reset, 8, 8>,
+               groov::field<"reserved1", std::uint8_t, 7, 2, common::access::ro>,
+               groov::field<"dtxsts", bool, 1, 1>,
+               groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
+
+// MTLQICSR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mtlqicsr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint8_t, 31, 25, common::access::ro>,
+               groov::field<"rxoie", common::bit_enable, 24, 24>,
+               groov::field<"reserved2", std::uint8_t, 23, 17, common::access::ro>,
+               groov::field<"rxovfis", bool, 16, 16>,
+               groov::field<"reserved1", std::uint8_t, 15, 9, common::access::ro>,
+               groov::field<"txuie", common::bit_enable, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
+               groov::field<"txunfis", bool, 0, 0>>;
+
+// MTLRXQDR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mtlrxqdr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved2", std::uint8_t, 31, 30>,
+               groov::field<"prxq", std::uint16_t, 29, 16>,
+               groov::field<"reserved1", std::uint16_t, 15, 6>,
+               groov::field<"rxqsts", std::uint8_t, 5, 4>,
+               groov::field<"reserved0", bool, 3, 3>,
+               groov::field<"rrcsts", std::uint8_t, 2, 1>,
+               groov::field<"rwcsts", bool, 0, 0>>;
+
+// MTLRXQMPOCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mtlrxqmpocr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved1", std::uint8_t, 31, 28>,
+               groov::field<"miscntovf", bool, 27, 27>,
+               groov::field<"mispktcnt", std::uint16_t, 26, 16>,
+               groov::field<"reserved0", std::uint8_t, 15, 12>,
+               groov::field<"ovfcntovf", bool, 11, 11>,
+               groov::field<"ovfpktcnt", std::uint16_t, 10, 0>>;
+
+// MTLRXQOMR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mtlrxqomr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint16_t, 31, 23, common::access::ro>,
+               groov::field<"rqs", std::uint8_t, 22, 20, common::access::ro>,
+               groov::field<"reserved2", std::uint8_t, 19, 17, common::access::ro>,
+               groov::field<"rfd", std::uint8_t, 16, 14>,
+               groov::field<"reserved1", std::uint8_t, 13, 11, common::access::ro>,
+               groov::field<"rfa", std::uint8_t, 10, 8>,
+               groov::field<"ehfc", bool, 7, 7>,
+               groov::field<"dis_tcp_ef", bool, 6, 6>,
+               groov::field<"rsf", bool, 5, 5>,
+               groov::field<"fep", bool, 4, 4>,
+               groov::field<"fup", bool, 3, 3>,
+               groov::field<"reserved0", bool, 2, 2, common::access::ro>,
+               groov::field<"rtc", std::uint8_t, 1, 0>>;
+
+// MTLTXQDR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mtltxqdr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved2", std::uint16_t, 31, 23>,
+               groov::field<"stxstsf", std::uint8_t, 22, 20>,
+               groov::field<"reserved1", bool, 19, 19>,
+               groov::field<"ptxq", std::uint8_t, 18, 16>,
+               groov::field<"reserved0", std::uint16_t, 15, 6>,
+               groov::field<"txstsfsts", bool, 5, 5>,
+               groov::field<"txqsts", bool, 4, 4>,
+               groov::field<"twcsts", bool, 3, 3>,
+               groov::field<"trcsts", std::uint8_t, 2, 1>,
+               groov::field<"txqpaused", bool, 0, 0>>;
+
+// MTLTXQOMR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 11 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mtltxqomr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint8_t, 31, 25, common::access::ro>,
+               groov::field<"tqs", std::uint16_t, 24, 16>,
+               groov::field<"reserved0", std::uint16_t, 15, 7, common::access::ro>,
+               groov::field<"ttc", std::uint8_t, 6, 4>,
+               groov::field<"txqen", std::uint8_t, 3, 2, common::access::ro>,
+               groov::field<"tsf", bool, 1, 1>,
+               groov::field<"ftq", bool, 0, 0>>;
+
+// MTLTXQUR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_mtltxqur_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", std::uint32_t, 31, 12>,
+               groov::field<"ufcntovf", bool, 11, 11>,
+               groov::field<"uffrmcnt", std::uint16_t, 10, 0>>;
+
+// PTPPPSCR: stm32f215::Ethernet_PTP, stm32f217::Ethernet_PTP
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_ptpppscr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", std::uint32_t, 31, 4>,
+               groov::field<"ppsfreq", std::uint8_t, 3, 0>>;
+
+// PTPSSIR: stm32f101::ETHERNET_PTP, stm32f103::ETHERNET_PTP, stm32f107::ETHERNET_PTP and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_ptpssir_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
+               groov::field<"stssi", std::uint8_t, 7, 0>>;
+
+// PTPTSAR: stm32f101::ETHERNET_PTP, stm32f103::ETHERNET_PTP, stm32f107::ETHERNET_PTP and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_ptptsar_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"tsa", std::uint32_t, 31, 0>>;
+
+// PTPTSCR: stm32f101::ETHERNET_PTP, stm32f103::ETHERNET_PTP, stm32f107::ETHERNET_PTP
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_ptptscr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
+               groov::field<"tsaru", bool, 5, 5>,
+               groov::field<"tsite", bool, 4, 4>,
+               groov::field<"tsstu", bool, 3, 3>,
+               groov::field<"tssti", bool, 2, 2>,
+               groov::field<"tsfcu", bool, 1, 1>,
+               groov::field<"tse", bool, 0, 0>>;
+
+// PTPTSCR: stm32f215::Ethernet_PTP, stm32f217::Ethernet_PTP, stm32f405::Ethernet_PTP and 20 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_ptptscr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint16_t, 31, 19, common::access::ro>,
+               groov::field<"tspffmae", bool, 18, 18>,
+               groov::field<"tscnt", std::uint8_t, 17, 16>,
+               groov::field<"tssmrme", bool, 15, 15>,
+               groov::field<"tsseme", bool, 14, 14>,
+               groov::field<"tssipv4fe", common::bit_enable, 13, 13>,
+               groov::field<"tssipv6fe", common::bit_enable, 12, 12>,
+               groov::field<"tssptpoefe", common::bit_enable, 11, 11>,
+               groov::field<"tsptppsv2e", common::bit_enable, 10, 10>,
+               groov::field<"tsssr", bool, 9, 9>,
+               groov::field<"tssarfe", common::bit_enable, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
+               groov::field<"ttsaru", bool, 5, 5>,
+               groov::field<"tsite", bool, 4, 4>,
+               groov::field<"tsstu", bool, 3, 3>,
+               groov::field<"tssti", bool, 2, 2>,
+               groov::field<"tsfcu", bool, 1, 1>,
+               groov::field<"tse", bool, 0, 0>>;
+
+// PTPTSHR: stm32f101::ETHERNET_PTP, stm32f103::ETHERNET_PTP, stm32f107::ETHERNET_PTP and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_ptptshr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"sts", std::uint32_t, 31, 0>>;
+
+// PTPTSHUR: stm32f101::ETHERNET_PTP, stm32f103::ETHERNET_PTP, stm32f107::ETHERNET_PTP and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_ptptshur_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"tsus", std::uint32_t, 31, 0>>;
+
+// PTPTSLR: stm32f101::ETHERNET_PTP, stm32f103::ETHERNET_PTP, stm32f107::ETHERNET_PTP and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_ptptslr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"stpns", bool, 31, 31>,
+               groov::field<"stss", std::uint32_t, 30, 0>>;
+
+// PTPTSLUR: stm32f101::ETHERNET_PTP, stm32f103::ETHERNET_PTP, stm32f107::ETHERNET_PTP and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_ptptslur_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"tsupns", bool, 31, 31>,
+               groov::field<"tsuss", std::uint32_t, 30, 0>>;
+
+// PTPTSSR: stm32f215::Ethernet_PTP, stm32f217::Ethernet_PTP, stm32f405::Ethernet_PTP and 20 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_ptptssr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", std::uint32_t, 31, 2>,
+               groov::field<"tsttr", bool, 1, 1>,
+               groov::field<"tsso", bool, 0, 0>>;
+
+// PTPTTHR: stm32f101::ETHERNET_PTP, stm32f103::ETHERNET_PTP, stm32f107::ETHERNET_PTP and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_ptptthr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ttsh", std::uint32_t, 31, 0>>;
+
+// PTPTTLR: stm32f101::ETHERNET_PTP, stm32f103::ETHERNET_PTP, stm32f107::ETHERNET_PTP and 23 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_ptpttlr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ttsl", std::uint32_t, 31, 0>>;
+
+// RX_ALIGNMENT_ERROR_PACKETS: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_rx_alignment_error_packets_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"rxalgnerr", std::uint32_t, 31, 0>>;
+
+// RX_CRC_ERROR_PACKETS: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_rx_crc_error_packets_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"rxcrcerr", std::uint32_t, 31, 0>>;
+
+// RX_LPI_TRAN_CNTR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_rx_lpi_tran_cntr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"rxlpitrc", std::uint32_t, 31, 0>>;
+
+// RX_LPI_USEC_CNTR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_rx_lpi_usec_cntr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"rxlpiusc", std::uint32_t, 31, 0>>;
+
+// RX_UNICAST_PACKETS_GOOD: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_rx_unicast_packets_good_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"rxucastg", std::uint32_t, 31, 0>>;
+
+// TX_LPI_TRAN_CNTR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_tx_lpi_tran_cntr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"txlpitrc", std::uint32_t, 31, 0>>;
+
+// TX_LPI_USEC_CNTR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_tx_lpi_usec_cntr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"txlpiusc", std::uint32_t, 31, 0>>;
+
+// TX_MULTIPLE_COLLISION_GOOD_PACKETS: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_tx_multiple_collision_good_packets_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"txmultcolg", std::uint32_t, 31, 0>>;
+
+// TX_PACKET_COUNT_GOOD: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_tx_packet_count_good_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"txpktg", std::uint32_t, 31, 0>>;
+
+// TX_SINGLE_COLLISION_GOOD_PACKETS: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using eth_tx_single_collision_good_packets_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,

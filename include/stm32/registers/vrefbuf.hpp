@@ -5,7 +5,7 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
-// CCR: stm32g030::VREFBUF, stm32g031::VREFBUF, stm32g041::VREFBUF and 33 more
+// CCR: stm32g030::VREFBUF, stm32g031::VREFBUF, stm32g041::VREFBUF and 79 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -17,7 +17,7 @@ using vrefbuf_ccr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"trim", std::uint8_t, 5, 0>>;
 
-// CSR: stm32g030::VREFBUF, stm32g031::VREFBUF, stm32g041::VREFBUF and 47 more
+// CSR: stm32g030::VREFBUF, stm32g031::VREFBUF, stm32g041::VREFBUF and 73 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -33,7 +33,7 @@ using vrefbuf_csr_v0_tt =
                groov::field<"hiz", bool, 1, 1>,
                groov::field<"envr", bool, 0, 0>>;
 
-// VREFBUF_CCR: stm32g051::VREFBUF, stm32g061::VREFBUF, stm32g071::VREFBUF and 33 more
+// VREFBUF_CCR: stm32g051::VREFBUF, stm32g061::VREFBUF, stm32g071::VREFBUF and 39 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -45,7 +45,7 @@ using vrefbuf_vrefbuf_ccr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"trim", std::uint8_t, 5, 0>>;
 
-// VREFBUF_CSR: stm32g051::VREFBUF, stm32g061::VREFBUF, stm32g071::VREFBUF and 10 more
+// VREFBUF_CSR: stm32g051::VREFBUF, stm32g061::VREFBUF, stm32g071::VREFBUF and 36 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

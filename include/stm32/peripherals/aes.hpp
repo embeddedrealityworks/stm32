@@ -4,7 +4,7 @@
 namespace erworks::stm32::peripherals {
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using aes_v0_t =
+using aes_v00_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::aes_cr_v0_tt<"cr", baseaddress, 0x0>,
@@ -21,7 +21,7 @@ using aes_v0_t =
                registers::aes_ivr3_v0_tt<"ivr3", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using aes_v1_t =
+using aes_v01_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::aes_cr_v1_tt<"cr", baseaddress, 0x0>,
@@ -50,7 +50,7 @@ using aes_v1_t =
                registers::aes_susp7r_v0_tt<"susp7r", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using aes_v2_t =
+using aes_v02_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::aes_cr_v2_tt<"cr", baseaddress, 0x0>,
@@ -79,7 +79,7 @@ using aes_v2_t =
                registers::aes_susp7r_v0_tt<"susp7r", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using aes_v3_t =
+using aes_v03_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::aes_aes_cr_v0_tt<"aes_cr", baseaddress, 0x0>,
@@ -108,7 +108,7 @@ using aes_v3_t =
                registers::aes_aes_susp0r_v0_tt<"aes_susp7r", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using aes_v4_t =
+using aes_v04_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::aes_cr_v2_tt<"cr", baseaddress, 0x0>,
@@ -141,7 +141,7 @@ using aes_v4_t =
                registers::aes_ipidr_v0_tt<"sidr", baseaddress, 0x3fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using aes_v5_t =
+using aes_v05_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::aes_cr_v3_tt<"cr", baseaddress, 0x0>,
@@ -170,7 +170,7 @@ using aes_v5_t =
                registers::aes_susp0r_v1_tt<"susp7r", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using aes_v6_t =
+using aes_v06_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::aes_aes_cr_v1_tt<"aes_cr", baseaddress, 0x0>,
@@ -202,7 +202,7 @@ using aes_v6_t =
                registers::aes_aes_icr_v0_tt<"aes_icr", baseaddress, 0x308>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using aes_v7_t =
+using aes_v07_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::aes_aes_cr_v2_tt<"aes_cr", baseaddress, 0x0>,
@@ -234,7 +234,7 @@ using aes_v7_t =
                registers::aes_aes_icr_v1_tt<"aes_icr", baseaddress, 0x308>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using aes_v8_t =
+using aes_v08_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::aes_cr_v0_tt<"cr", baseaddress, 0x0>,
@@ -251,7 +251,7 @@ using aes_v8_t =
                registers::aes_ivr3_v1_tt<"ivr3", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using aes_v9_t =
+using aes_v09_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::aes_cr_v4_tt<"cr", baseaddress, 0x0>,
@@ -280,7 +280,7 @@ using aes_v9_t =
                registers::aes_susp7r_v0_tt<"susp7r", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using aes_va_t =
+using aes_v0a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::aes_aes_cr_v3_tt<"aes_cr", baseaddress, 0x0>,
@@ -312,7 +312,7 @@ using aes_va_t =
                registers::aes_aes_icr_v1_tt<"aes_icr", baseaddress, 0x308>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using aes_vb_t =
+using aes_v0b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::aes_cr_v5_tt<"cr", baseaddress, 0x0>,
@@ -344,7 +344,7 @@ using aes_vb_t =
                registers::aes_icr_v0_tt<"icr", baseaddress, 0x308>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using aes_vc_t =
+using aes_v0c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::aes_cr_v5_tt<"cr", baseaddress, 0x0>,
@@ -376,7 +376,69 @@ using aes_vc_t =
                registers::aes_icr_v0_tt<"icr", baseaddress, 0x308>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using aes_vd_t =
+using aes_v0d_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::aes_cr_v2_tt<"cr", baseaddress, 0x0>,
+               registers::aes_sr_v1_tt<"sr", baseaddress, 0x4>,
+               registers::aes_dinr_v0_tt<"dinr", baseaddress, 0x8>,
+               registers::aes_doutr_v3_tt<"doutr", baseaddress, 0xc>,
+               registers::aes_keyr4_v1_tt<"keyr0", baseaddress, 0x10>,
+               registers::aes_keyr4_v1_tt<"keyr1", baseaddress, 0x14>,
+               registers::aes_keyr4_v1_tt<"keyr2", baseaddress, 0x18>,
+               registers::aes_keyr4_v1_tt<"keyr3", baseaddress, 0x1c>,
+               registers::aes_ivr0_v2_tt<"ivr0", baseaddress, 0x20>,
+               registers::aes_ivr0_v2_tt<"ivr1", baseaddress, 0x24>,
+               registers::aes_ivr0_v2_tt<"ivr2", baseaddress, 0x28>,
+               registers::aes_ivr0_v2_tt<"ivr3", baseaddress, 0x2c>,
+               registers::aes_keyr4_v1_tt<"keyr4", baseaddress, 0x30>,
+               registers::aes_keyr4_v1_tt<"keyr5", baseaddress, 0x34>,
+               registers::aes_keyr4_v1_tt<"keyr6", baseaddress, 0x38>,
+               registers::aes_keyr4_v1_tt<"keyr7", baseaddress, 0x3c>,
+               registers::aes_susp0r_v3_tt<"susp0r", baseaddress, 0x40>,
+               registers::aes_susp1r_v2_tt<"susp1r", baseaddress, 0x44>,
+               registers::aes_susp2r_v2_tt<"susp2r", baseaddress, 0x48>,
+               registers::aes_susp3r_v2_tt<"susp3r", baseaddress, 0x4c>,
+               registers::aes_susp4r_v2_tt<"susp4r", baseaddress, 0x50>,
+               registers::aes_susp5r_v2_tt<"susp5r", baseaddress, 0x54>,
+               registers::aes_susp6r_v2_tt<"susp6r", baseaddress, 0x58>,
+               registers::aes_susp7r_v2_tt<"susp7r", baseaddress, 0x5c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using aes_v0e_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::aes_cr_v2_tt<"cr", baseaddress, 0x0>,
+               registers::aes_sr_v1_tt<"sr", baseaddress, 0x4>,
+               registers::aes_dinr_v0_tt<"dinr", baseaddress, 0x8>,
+               registers::aes_doutr_v0_tt<"doutr", baseaddress, 0xc>,
+               registers::aes_keyr0_v0_tt<"keyr0", baseaddress, 0x10>,
+               registers::aes_keyr1_v0_tt<"keyr1", baseaddress, 0x14>,
+               registers::aes_keyr2_v0_tt<"keyr2", baseaddress, 0x18>,
+               registers::aes_keyr3_v0_tt<"keyr3", baseaddress, 0x1c>,
+               registers::aes_ivr0_v0_tt<"ivr0", baseaddress, 0x20>,
+               registers::aes_ivr1_v0_tt<"ivr1", baseaddress, 0x24>,
+               registers::aes_ivr2_v0_tt<"ivr2", baseaddress, 0x28>,
+               registers::aes_ivr3_v0_tt<"ivr3", baseaddress, 0x2c>,
+               registers::aes_keyr4_v0_tt<"keyr4", baseaddress, 0x30>,
+               registers::aes_keyr5_v0_tt<"keyr5", baseaddress, 0x34>,
+               registers::aes_keyr6_v0_tt<"keyr6", baseaddress, 0x38>,
+               registers::aes_keyr7_v0_tt<"keyr7", baseaddress, 0x3c>,
+               registers::aes_susp0r_v0_tt<"susp0r", baseaddress, 0x40>,
+               registers::aes_susp1r_v0_tt<"susp1r", baseaddress, 0x44>,
+               registers::aes_susp2r_v0_tt<"susp2r", baseaddress, 0x48>,
+               registers::aes_susp3r_v0_tt<"susp3r", baseaddress, 0x4c>,
+               registers::aes_susp4r_v0_tt<"susp4r", baseaddress, 0x50>,
+               registers::aes_susp5r_v0_tt<"susp5r", baseaddress, 0x54>,
+               registers::aes_susp6r_v0_tt<"susp6r", baseaddress, 0x58>,
+               registers::aes_susp7r_v0_tt<"susp7r", baseaddress, 0x5c>,
+               registers::aes_hwcfr_v0_tt<"hwcfr", baseaddress, 0x60>,
+               registers::aes_verr_v0_tt<"verr", baseaddress, 0x64>,
+               registers::aes_ipidr_v0_tt<"ipidr", baseaddress, 0x68>,
+               registers::aes_ipidr_v0_tt<"sidr", baseaddress, 0x6c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using aes_v0f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::aes_aes_cr_v1_tt<"aes_cr", baseaddress, 0x0>,
@@ -408,7 +470,7 @@ using aes_vd_t =
                registers::aes_aes_icr_v1_tt<"aes_icr", baseaddress, 0x308>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using aes_ve_t =
+using aes_v10_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::aes_aes_cr_v4_tt<"aes_cr", baseaddress, 0x0>,
@@ -425,7 +487,7 @@ using aes_ve_t =
                registers::aes_aes_ivr0_v0_tt<"aes_ivr3", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using aes_vf_t =
+using aes_v11_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::aes_cr_v2_tt<"cr", baseaddress, 0x0>,

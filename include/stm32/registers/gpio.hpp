@@ -41,6 +41,36 @@ using gpio_afrh_v1_tt =
                groov::field<"afsel9", std::uint8_t, 7, 4>,
                groov::field<"afsel8", std::uint8_t, 3, 0>>;
 
+// AFRH: stm32wb05::GPIOA, stm32wb09::GPIOA
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_afrh_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"afsel11", std::uint8_t, 15, 12>,
+               groov::field<"afsel10", std::uint8_t, 11, 8>,
+               groov::field<"afsel9", std::uint8_t, 7, 4>,
+               groov::field<"afsel8", std::uint8_t, 3, 0>>;
+
+// AFRH: stm32wb05::GPIOB, stm32wb09::GPIOB
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_afrh_v3_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"afsel15", std::uint8_t, 31, 28>,
+               groov::field<"afsel14", std::uint8_t, 27, 24>,
+               groov::field<"afsel13", std::uint8_t, 23, 20>,
+               groov::field<"afsel12", std::uint8_t, 19, 16>,
+               groov::field<"reserved0", std::uint16_t, 15, 0, common::access::ro>>;
+
 // AFRL: stm32f0x0::GPIOF, stm32f0x0::GPIOA, stm32f0x0::GPIOD and 693 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -77,11 +107,26 @@ using gpio_afrl_v1_tt =
                groov::field<"afsel1", std::uint8_t, 7, 4>,
                groov::field<"afsel0", std::uint8_t, 3, 0>>;
 
-// AFRL: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+// AFRL: stm32wb05::GPIOA, stm32wb09::GPIOA
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_afrl_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"afsel3", std::uint8_t, 15, 12>,
+               groov::field<"afsel2", std::uint8_t, 11, 8>,
+               groov::field<"afsel1", std::uint8_t, 7, 4>,
+               groov::field<"afsel0", std::uint8_t, 3, 0>>;
+
+// AFRL: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_afrl_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -97,7 +142,7 @@ using gpio_afrl_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_afrl_v3_tt =
+using gpio_afrl_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -112,7 +157,7 @@ using gpio_afrl_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_afrl_v4_tt =
+using gpio_afrl_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -213,11 +258,55 @@ using gpio_brr_v2_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 0, common::access::ro>>;
 
-// BRR: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+// BRR: stm32wb05::GPIOA, stm32wb09::GPIOA
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_brr_v3_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint32_t, 31, 12, common::access::ro>,
+               groov::field<"br11", bool, 11, 11, common::access::wo>,
+               groov::field<"br10", bool, 10, 10, common::access::wo>,
+               groov::field<"br9", bool, 9, 9, common::access::wo>,
+               groov::field<"br8", bool, 8, 8, common::access::wo>,
+               groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
+               groov::field<"br3", bool, 3, 3, common::access::wo>,
+               groov::field<"br2", bool, 2, 2, common::access::wo>,
+               groov::field<"br1", bool, 1, 1, common::access::wo>,
+               groov::field<"br0", bool, 0, 0, common::access::wo>>;
+
+// BRR: stm32wb05::GPIOB, stm32wb06::GPIOB, stm32wb07::GPIOB and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_brr_v4_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"br15", bool, 15, 15>,
+               groov::field<"br14", bool, 14, 14>,
+               groov::field<"br13", bool, 13, 13>,
+               groov::field<"br12", bool, 12, 12>,
+               groov::field<"reserved0", std::uint8_t, 11, 8, common::access::ro>,
+               groov::field<"br7", bool, 7, 7>,
+               groov::field<"br6", bool, 6, 6>,
+               groov::field<"br5", bool, 5, 5>,
+               groov::field<"br4", bool, 4, 4>,
+               groov::field<"br3", bool, 3, 3>,
+               groov::field<"br2", bool, 2, 2>,
+               groov::field<"br1", bool, 1, 1>,
+               groov::field<"br0", bool, 0, 0>>;
+
+// BRR: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_brr_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -233,7 +322,7 @@ using gpio_brr_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_brr_v4_tt =
+using gpio_brr_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -248,7 +337,7 @@ using gpio_brr_v4_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_brr_v5_tt =
+using gpio_brr_v7_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -270,7 +359,7 @@ using gpio_brr_v5_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_brr_v6_tt =
+using gpio_brr_v8_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -321,11 +410,77 @@ using gpio_bsrr_v0_tt =
                groov::field<"bs1", bool, 1, 1>,
                groov::field<"bs0", bool, 0, 0>>;
 
-// BSRR: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+// BSRR: stm32wb05::GPIOA, stm32wb09::GPIOA
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_bsrr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
+               groov::field<"br11", bool, 27, 27, common::access::wo>,
+               groov::field<"br10", bool, 26, 26, common::access::wo>,
+               groov::field<"br9", bool, 25, 25, common::access::wo>,
+               groov::field<"br8", bool, 24, 24, common::access::wo>,
+               groov::field<"reserved2", std::uint8_t, 23, 20, common::access::ro>,
+               groov::field<"br3", bool, 19, 19, common::access::wo>,
+               groov::field<"br2", bool, 18, 18, common::access::wo>,
+               groov::field<"br1", bool, 17, 17, common::access::wo>,
+               groov::field<"br0", bool, 16, 16, common::access::wo>,
+               groov::field<"reserved1", std::uint8_t, 15, 12, common::access::ro>,
+               groov::field<"bs11", bool, 11, 11, common::access::wo>,
+               groov::field<"bs10", bool, 10, 10, common::access::wo>,
+               groov::field<"bs9", bool, 9, 9, common::access::wo>,
+               groov::field<"bs8", bool, 8, 8, common::access::wo>,
+               groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
+               groov::field<"bs3", bool, 3, 3, common::access::wo>,
+               groov::field<"bs2", bool, 2, 2, common::access::wo>,
+               groov::field<"bs1", bool, 1, 1, common::access::wo>,
+               groov::field<"bs0", bool, 0, 0, common::access::wo>>;
+
+// BSRR: stm32wb05::GPIOB, stm32wb06::GPIOB, stm32wb07::GPIOB and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_bsrr_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"br15", bool, 31, 31, common::access::wo>,
+               groov::field<"br14", bool, 30, 30, common::access::wo>,
+               groov::field<"br13", bool, 29, 29, common::access::wo>,
+               groov::field<"br12", bool, 28, 28, common::access::wo>,
+               groov::field<"reserved1", std::uint8_t, 27, 24, common::access::ro>,
+               groov::field<"br7", bool, 23, 23, common::access::wo>,
+               groov::field<"br6", bool, 22, 22, common::access::wo>,
+               groov::field<"br5", bool, 21, 21, common::access::wo>,
+               groov::field<"br4", bool, 20, 20, common::access::wo>,
+               groov::field<"br3", bool, 19, 19, common::access::wo>,
+               groov::field<"br2", bool, 18, 18, common::access::wo>,
+               groov::field<"br1", bool, 17, 17, common::access::wo>,
+               groov::field<"br0", bool, 16, 16, common::access::wo>,
+               groov::field<"bs15", bool, 15, 15, common::access::wo>,
+               groov::field<"bs14", bool, 14, 14, common::access::wo>,
+               groov::field<"bs13", bool, 13, 13, common::access::wo>,
+               groov::field<"bs12", bool, 12, 12, common::access::wo>,
+               groov::field<"reserved0", std::uint8_t, 11, 8, common::access::ro>,
+               groov::field<"bs7", bool, 7, 7, common::access::wo>,
+               groov::field<"bs6", bool, 6, 6, common::access::wo>,
+               groov::field<"bs5", bool, 5, 5, common::access::wo>,
+               groov::field<"bs4", bool, 4, 4, common::access::wo>,
+               groov::field<"bs3", bool, 3, 3, common::access::wo>,
+               groov::field<"bs2", bool, 2, 2, common::access::wo>,
+               groov::field<"bs1", bool, 1, 1, common::access::wo>,
+               groov::field<"bs0", bool, 0, 0, common::access::wo>>;
+
+// BSRR: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_bsrr_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -347,7 +502,7 @@ using gpio_bsrr_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_bsrr_v2_tt =
+using gpio_bsrr_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -367,7 +522,7 @@ using gpio_bsrr_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_bsrr_v3_tt =
+using gpio_bsrr_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -399,7 +554,7 @@ using gpio_bsrr_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_bsrr_v4_tt =
+using gpio_bsrr_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -462,7 +617,7 @@ using gpio_crl_v0_tt =
                groov::field<"cnf0", std::uint8_t, 3, 2>,
                groov::field<"mode0", std::uint8_t, 1, 0>>;
 
-// GPIOA_AFRH: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 306 more
+// GPIOA_AFRH: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 568 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -480,7 +635,25 @@ using gpio_gpioa_afrh_v0_tt =
                groov::field<"afsel9", std::uint8_t, 7, 4>,
                groov::field<"afsel8", std::uint8_t, 3, 0>>;
 
-// GPIOA_AFRL: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 305 more
+// GPIOA_AFRH: stm32wb06::GPIOA, stm32wb07::GPIOA
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_gpioa_afrh_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"afr15", std::uint8_t, 31, 28>,
+               groov::field<"afr14", std::uint8_t, 27, 24>,
+               groov::field<"afr13", std::uint8_t, 23, 20>,
+               groov::field<"afr12", std::uint8_t, 19, 16>,
+               groov::field<"afr11", std::uint8_t, 15, 12>,
+               groov::field<"afr10", std::uint8_t, 11, 8>,
+               groov::field<"afr9", std::uint8_t, 7, 4>,
+               groov::field<"afr8", std::uint8_t, 3, 0>>;
+
+// GPIOA_AFRL: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 569 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -498,11 +671,29 @@ using gpio_gpioa_afrl_v0_tt =
                groov::field<"afsel1", std::uint8_t, 7, 4>,
                groov::field<"afsel0", std::uint8_t, 3, 0>>;
 
-// GPIOA_AFRL: stm32wba50::GPIOA, stm32wba52::GPIOA, stm32wba52::SEC_GPIOA and 4 more
+// GPIOA_AFRL: stm32wb06::GPIOA, stm32wb07::GPIOA
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_gpioa_afrl_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"afr7", std::uint8_t, 31, 28>,
+               groov::field<"afr6", std::uint8_t, 27, 24>,
+               groov::field<"afr5", std::uint8_t, 23, 20>,
+               groov::field<"afr4", std::uint8_t, 19, 16>,
+               groov::field<"afr3", std::uint8_t, 15, 12>,
+               groov::field<"afr2", std::uint8_t, 11, 8>,
+               groov::field<"afr1", std::uint8_t, 7, 4>,
+               groov::field<"afr0", std::uint8_t, 3, 0>>;
+
+// GPIOA_AFRL: stm32wba50::GPIOA, stm32wba52::GPIOA, stm32wba52::SEC_GPIOA and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_gpioa_afrl_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -516,7 +707,7 @@ using gpio_gpioa_afrl_v1_tt =
                groov::field<"afsel1", std::uint8_t, 7, 4>,
                groov::field<"afsel0", std::uint8_t, 3, 0>>;
 
-// GPIOA_BRR: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 305 more
+// GPIOA_BRR: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 397 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -543,11 +734,38 @@ using gpio_gpioa_brr_v0_tt =
                groov::field<"br1", bool, 1, 1, common::access::wo>,
                groov::field<"br0", bool, 0, 0, common::access::wo>>;
 
-// GPIOA_BRR: stm32wba50::GPIOA, stm32wba52::GPIOA, stm32wba52::SEC_GPIOA and 4 more
+// GPIOA_BRR: stm32c051::GPIOA, stm32c051::GPIOB, stm32c051::GPIOC and 167 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_gpioa_brr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::wo,
+               groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"br15", bool, 15, 15>,
+               groov::field<"br14", bool, 14, 14>,
+               groov::field<"br13", bool, 13, 13>,
+               groov::field<"br12", bool, 12, 12>,
+               groov::field<"br11", bool, 11, 11>,
+               groov::field<"br10", bool, 10, 10>,
+               groov::field<"br9", bool, 9, 9>,
+               groov::field<"br8", bool, 8, 8>,
+               groov::field<"br7", bool, 7, 7>,
+               groov::field<"br6", bool, 6, 6>,
+               groov::field<"br5", bool, 5, 5>,
+               groov::field<"br4", bool, 4, 4>,
+               groov::field<"br3", bool, 3, 3>,
+               groov::field<"br2", bool, 2, 2>,
+               groov::field<"br1", bool, 1, 1>,
+               groov::field<"br0", bool, 0, 0>>;
+
+// GPIOA_BRR: stm32wba50::GPIOA, stm32wba52::GPIOA, stm32wba52::SEC_GPIOA and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_gpioa_brr_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -570,7 +788,7 @@ using gpio_gpioa_brr_v1_tt =
                groov::field<"br1", bool, 1, 1, common::access::wo>,
                groov::field<"br0", bool, 0, 0, common::access::wo>>;
 
-// GPIOA_BSRR: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 305 more
+// GPIOA_BSRR: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 395 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -612,11 +830,53 @@ using gpio_gpioa_bsrr_v0_tt =
                groov::field<"bs1", bool, 1, 1, common::access::wo>,
                groov::field<"bs0", bool, 0, 0, common::access::wo>>;
 
-// GPIOA_BSRR: stm32wba50::GPIOA, stm32wba52::GPIOA, stm32wba52::SEC_GPIOA and 4 more
+// GPIOA_BSRR: stm32c051::GPIOA, stm32c051::GPIOB, stm32c051::GPIOC and 169 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_gpioa_bsrr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::wo,
+               groov::field<"br15", bool, 31, 31>,
+               groov::field<"br14", bool, 30, 30>,
+               groov::field<"br13", bool, 29, 29>,
+               groov::field<"br12", bool, 28, 28>,
+               groov::field<"br11", bool, 27, 27>,
+               groov::field<"br10", bool, 26, 26>,
+               groov::field<"br9", bool, 25, 25>,
+               groov::field<"br8", bool, 24, 24>,
+               groov::field<"br7", bool, 23, 23>,
+               groov::field<"br6", bool, 22, 22>,
+               groov::field<"br5", bool, 21, 21>,
+               groov::field<"br4", bool, 20, 20>,
+               groov::field<"br3", bool, 19, 19>,
+               groov::field<"br2", bool, 18, 18>,
+               groov::field<"br1", bool, 17, 17>,
+               groov::field<"br0", bool, 16, 16>,
+               groov::field<"bs15", bool, 15, 15>,
+               groov::field<"bs14", bool, 14, 14>,
+               groov::field<"bs13", bool, 13, 13>,
+               groov::field<"bs12", bool, 12, 12>,
+               groov::field<"bs11", bool, 11, 11>,
+               groov::field<"bs10", bool, 10, 10>,
+               groov::field<"bs9", bool, 9, 9>,
+               groov::field<"bs8", bool, 8, 8>,
+               groov::field<"bs7", bool, 7, 7>,
+               groov::field<"bs6", bool, 6, 6>,
+               groov::field<"bs5", bool, 5, 5>,
+               groov::field<"bs4", bool, 4, 4>,
+               groov::field<"bs3", bool, 3, 3>,
+               groov::field<"bs2", bool, 2, 2>,
+               groov::field<"bs1", bool, 1, 1>,
+               groov::field<"bs0", bool, 0, 0>>;
+
+// GPIOA_BSRR: stm32wba50::GPIOA, stm32wba52::GPIOA, stm32wba52::SEC_GPIOA and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_gpioa_bsrr_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -654,7 +914,7 @@ using gpio_gpioa_bsrr_v1_tt =
                groov::field<"bs1", bool, 1, 1, common::access::wo>,
                groov::field<"bs0", bool, 0, 0, common::access::wo>>;
 
-// GPIOA_DELAYRH: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_DELAYRH: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -672,7 +932,7 @@ using gpio_gpioa_delayrh_v0_tt =
                groov::field<"delay9", std::uint8_t, 7, 4>,
                groov::field<"delay8", std::uint8_t, 3, 0>>;
 
-// GPIOA_DELAYRL: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_DELAYRL: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -690,7 +950,7 @@ using gpio_gpioa_delayrl_v0_tt =
                groov::field<"delay1", std::uint8_t, 7, 4>,
                groov::field<"delay0", std::uint8_t, 3, 0>>;
 
-// GPIOA_HSLVR: stm32h503::GPIOA, stm32h503::GPIOB, stm32h503::GPIOC and 240 more
+// GPIOA_HSLVR: stm32h503::GPIOA, stm32h503::GPIOB, stm32h503::GPIOC and 388 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -717,7 +977,7 @@ using gpio_gpioa_hslvr_v0_tt =
                groov::field<"hslv1", bool, 1, 1>,
                groov::field<"hslv0", bool, 0, 0>>;
 
-// GPIOA_HWCFGR0: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_HWCFGR0: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -729,7 +989,7 @@ using gpio_gpioa_hwcfgr0_v0_tt =
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"or_res", std::uint16_t, 15, 0, common::access::ro>>;
 
-// GPIOA_HWCFGR1: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_HWCFGR1: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -740,7 +1000,7 @@ using gpio_gpioa_hwcfgr1_v0_tt =
              common::access::rw,
                groov::field<"afrh_res", std::uint32_t, 31, 0, common::access::ro>>;
 
-// GPIOA_HWCFGR10: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_HWCFGR10: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -757,7 +1017,7 @@ using gpio_gpioa_hwcfgr10_v0_tt =
                groov::field<"afsize_cfg", std::uint8_t, 7, 4, common::access::ro>,
                groov::field<"ahb_iop", std::uint8_t, 3, 0, common::access::ro>>;
 
-// GPIOA_HWCFGR2: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_HWCFGR2: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -768,7 +1028,7 @@ using gpio_gpioa_hwcfgr2_v0_tt =
              common::access::rw,
                groov::field<"afrl_res", std::uint32_t, 31, 0, common::access::ro>>;
 
-// GPIOA_HWCFGR3: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_HWCFGR3: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -780,7 +1040,7 @@ using gpio_gpioa_hwcfgr3_v0_tt =
                groov::field<"otyper_res", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"odr_res", std::uint16_t, 15, 0, common::access::ro>>;
 
-// GPIOA_HWCFGR4: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_HWCFGR4: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -791,7 +1051,7 @@ using gpio_gpioa_hwcfgr4_v0_tt =
              common::access::rw,
                groov::field<"ospeed_res", std::uint32_t, 31, 0, common::access::ro>>;
 
-// GPIOA_HWCFGR5: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_HWCFGR5: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -802,7 +1062,7 @@ using gpio_gpioa_hwcfgr5_v0_tt =
              common::access::rw,
                groov::field<"pupdr_res", std::uint32_t, 31, 0, common::access::ro>>;
 
-// GPIOA_HWCFGR6: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_HWCFGR6: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -813,7 +1073,7 @@ using gpio_gpioa_hwcfgr6_v0_tt =
              common::access::rw,
                groov::field<"moder_res", std::uint32_t, 31, 0, common::access::ro>>;
 
-// GPIOA_HWCFGR7: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_HWCFGR7: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -831,7 +1091,7 @@ using gpio_gpioa_hwcfgr7_v0_tt =
                groov::field<"fast_af_io1", std::uint8_t, 7, 4, common::access::ro>,
                groov::field<"fast_af_io0", std::uint8_t, 3, 0, common::access::ro>>;
 
-// GPIOA_HWCFGR8: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_HWCFGR8: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -849,7 +1109,7 @@ using gpio_gpioa_hwcfgr8_v0_tt =
                groov::field<"fast_af_io9", std::uint8_t, 7, 4, common::access::ro>,
                groov::field<"fast_af_io8", std::uint8_t, 3, 0, common::access::ro>>;
 
-// GPIOA_HWCFGR9: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_HWCFGR9: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -861,7 +1121,7 @@ using gpio_gpioa_hwcfgr9_v0_tt =
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"en_io", std::uint16_t, 15, 0, common::access::ro>>;
 
-// GPIOA_IDR: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 305 more
+// GPIOA_IDR: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 395 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -888,11 +1148,65 @@ using gpio_gpioa_idr_v0_tt =
                groov::field<"id1", bool, 1, 1, common::access::ro>,
                groov::field<"id0", bool, 0, 0, common::access::ro>>;
 
-// GPIOA_IDR: stm32wba50::GPIOA, stm32wba52::GPIOA, stm32wba52::SEC_GPIOA and 4 more
+// GPIOA_IDR: stm32c051::GPIOA, stm32c051::GPIOB, stm32c051::GPIOC and 167 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_gpioa_idr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", std::uint16_t, 31, 16>,
+               groov::field<"id15", bool, 15, 15>,
+               groov::field<"id14", bool, 14, 14>,
+               groov::field<"id13", bool, 13, 13>,
+               groov::field<"id12", bool, 12, 12>,
+               groov::field<"id11", bool, 11, 11>,
+               groov::field<"id10", bool, 10, 10>,
+               groov::field<"id9", bool, 9, 9>,
+               groov::field<"id8", bool, 8, 8>,
+               groov::field<"id7", bool, 7, 7>,
+               groov::field<"id6", bool, 6, 6>,
+               groov::field<"id5", bool, 5, 5>,
+               groov::field<"id4", bool, 4, 4>,
+               groov::field<"id3", bool, 3, 3>,
+               groov::field<"id2", bool, 2, 2>,
+               groov::field<"id1", bool, 1, 1>,
+               groov::field<"id0", bool, 0, 0>>;
+
+// GPIOA_IDR: stm32wb06::GPIOA, stm32wb07::GPIOA
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_gpioa_idr_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", std::uint16_t, 31, 16>,
+               groov::field<"idr15", bool, 15, 15>,
+               groov::field<"idr14", bool, 14, 14>,
+               groov::field<"idr13", bool, 13, 13>,
+               groov::field<"idr12", bool, 12, 12>,
+               groov::field<"idr11", bool, 11, 11>,
+               groov::field<"idr10", bool, 10, 10>,
+               groov::field<"idr9", bool, 9, 9>,
+               groov::field<"idr8", bool, 8, 8>,
+               groov::field<"idr7", bool, 7, 7>,
+               groov::field<"idr6", bool, 6, 6>,
+               groov::field<"idr5", bool, 5, 5>,
+               groov::field<"idr4", bool, 4, 4>,
+               groov::field<"idr3", bool, 3, 3>,
+               groov::field<"idr2", bool, 2, 2>,
+               groov::field<"idr1", bool, 1, 1>,
+               groov::field<"idr0", bool, 0, 0>>;
+
+// GPIOA_IDR: stm32wba50::GPIOA, stm32wba52::GPIOA, stm32wba52::SEC_GPIOA and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_gpioa_idr_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -915,7 +1229,7 @@ using gpio_gpioa_idr_v1_tt =
                groov::field<"id1", bool, 1, 1, common::access::ro>,
                groov::field<"id0", bool, 0, 0, common::access::ro>>;
 
-// GPIOA_IPIDR: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_IPIDR: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -926,7 +1240,7 @@ using gpio_gpioa_ipidr_v0_tt =
              common::access::rw,
                groov::field<"ipid", std::uint32_t, 31, 0, common::access::ro>>;
 
-// GPIOA_LCKR: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 305 more
+// GPIOA_LCKR: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 567 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -982,7 +1296,7 @@ using gpio_gpioa_lckr_v1_tt =
                groov::field<"lck1", bool, 1, 1>,
                groov::field<"lck0", bool, 0, 0>>;
 
-// GPIOA_MODER: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 305 more
+// GPIOA_MODER: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 565 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1008,11 +1322,37 @@ using gpio_gpioa_moder_v0_tt =
                groov::field<"mode1", std::uint8_t, 3, 2>,
                groov::field<"mode0", std::uint8_t, 1, 0>>;
 
-// GPIOA_MODER: stm32wba50::GPIOA, stm32wba52::GPIOA, stm32wba52::SEC_GPIOA and 4 more
+// GPIOA_MODER: stm32wb06::GPIOA, stm32wb07::GPIOA
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_gpioa_moder_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"moder15", std::uint8_t, 31, 30>,
+               groov::field<"moder14", std::uint8_t, 29, 28>,
+               groov::field<"moder13", std::uint8_t, 27, 26>,
+               groov::field<"moder12", std::uint8_t, 25, 24>,
+               groov::field<"moder11", std::uint8_t, 23, 22>,
+               groov::field<"moder10", std::uint8_t, 21, 20>,
+               groov::field<"moder9", std::uint8_t, 19, 18>,
+               groov::field<"moder8", std::uint8_t, 17, 16>,
+               groov::field<"moder7", std::uint8_t, 15, 14>,
+               groov::field<"moder6", std::uint8_t, 13, 12>,
+               groov::field<"moder5", std::uint8_t, 11, 10>,
+               groov::field<"moder4", std::uint8_t, 9, 8>,
+               groov::field<"moder3", std::uint8_t, 7, 6>,
+               groov::field<"moder2", std::uint8_t, 5, 4>,
+               groov::field<"moder1", std::uint8_t, 3, 2>,
+               groov::field<"moder0", std::uint8_t, 1, 0>>;
+
+// GPIOA_MODER: stm32wba50::GPIOA, stm32wba52::GPIOA, stm32wba52::SEC_GPIOA and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_gpioa_moder_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1034,7 +1374,7 @@ using gpio_gpioa_moder_v1_tt =
                groov::field<"mode1", std::uint8_t, 3, 2>,
                groov::field<"mode0", std::uint8_t, 1, 0>>;
 
-// GPIOA_ODR: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 305 more
+// GPIOA_ODR: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 565 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1061,11 +1401,38 @@ using gpio_gpioa_odr_v0_tt =
                groov::field<"od1", bool, 1, 1>,
                groov::field<"od0", bool, 0, 0>>;
 
-// GPIOA_ODR: stm32wba50::GPIOA, stm32wba52::GPIOA, stm32wba52::SEC_GPIOA and 4 more
+// GPIOA_ODR: stm32wb06::GPIOA, stm32wb07::GPIOA
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_gpioa_odr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"odr15", bool, 15, 15>,
+               groov::field<"odr14", bool, 14, 14>,
+               groov::field<"odr13", bool, 13, 13>,
+               groov::field<"odr12", bool, 12, 12>,
+               groov::field<"odr11", bool, 11, 11>,
+               groov::field<"odr10", bool, 10, 10>,
+               groov::field<"odr9", bool, 9, 9>,
+               groov::field<"odr8", bool, 8, 8>,
+               groov::field<"odr7", bool, 7, 7>,
+               groov::field<"odr6", bool, 6, 6>,
+               groov::field<"odr5", bool, 5, 5>,
+               groov::field<"odr4", bool, 4, 4>,
+               groov::field<"odr3", bool, 3, 3>,
+               groov::field<"odr2", bool, 2, 2>,
+               groov::field<"odr1", bool, 1, 1>,
+               groov::field<"odr0", bool, 0, 0>>;
+
+// GPIOA_ODR: stm32wba50::GPIOA, stm32wba52::GPIOA, stm32wba52::SEC_GPIOA and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_gpioa_odr_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1088,7 +1455,7 @@ using gpio_gpioa_odr_v1_tt =
                groov::field<"od1", bool, 1, 1>,
                groov::field<"od0", bool, 0, 0>>;
 
-// GPIOA_OSPEEDR: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 305 more
+// GPIOA_OSPEEDR: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 565 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1114,11 +1481,37 @@ using gpio_gpioa_ospeedr_v0_tt =
                groov::field<"ospeed1", std::uint8_t, 3, 2>,
                groov::field<"ospeed0", std::uint8_t, 1, 0>>;
 
-// GPIOA_OSPEEDR: stm32wba50::GPIOA, stm32wba52::GPIOA, stm32wba52::SEC_GPIOA and 4 more
+// GPIOA_OSPEEDR: stm32wb06::GPIOA, stm32wb07::GPIOA
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_gpioa_ospeedr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ospeedr15", std::uint8_t, 31, 30>,
+               groov::field<"ospeedr14", std::uint8_t, 29, 28>,
+               groov::field<"ospeedr13", std::uint8_t, 27, 26>,
+               groov::field<"ospeedr12", std::uint8_t, 25, 24>,
+               groov::field<"ospeedr11", std::uint8_t, 23, 22>,
+               groov::field<"ospeedr10", std::uint8_t, 21, 20>,
+               groov::field<"ospeedr9", std::uint8_t, 19, 18>,
+               groov::field<"ospeedr8", std::uint8_t, 17, 16>,
+               groov::field<"ospeedr7", std::uint8_t, 15, 14>,
+               groov::field<"ospeedr6", std::uint8_t, 13, 12>,
+               groov::field<"ospeedr5", std::uint8_t, 11, 10>,
+               groov::field<"ospeedr4", std::uint8_t, 9, 8>,
+               groov::field<"ospeedr3", std::uint8_t, 7, 6>,
+               groov::field<"ospeedr2", std::uint8_t, 5, 4>,
+               groov::field<"ospeedr1", std::uint8_t, 3, 2>,
+               groov::field<"ospeedr0", std::uint8_t, 1, 0>>;
+
+// GPIOA_OSPEEDR: stm32wba50::GPIOA, stm32wba52::GPIOA, stm32wba52::SEC_GPIOA and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_gpioa_ospeedr_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1140,7 +1533,7 @@ using gpio_gpioa_ospeedr_v1_tt =
                groov::field<"ospeed1", std::uint8_t, 3, 2>,
                groov::field<"ospeed0", std::uint8_t, 1, 0>>;
 
-// GPIOA_OTYPER: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 305 more
+// GPIOA_OTYPER: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 567 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1194,7 +1587,7 @@ using gpio_gpioa_otyper_v1_tt =
                groov::field<"ot1", bool, 1, 1>,
                groov::field<"ot0", bool, 0, 0>>;
 
-// GPIOA_PIOCFGRH: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_PIOCFGRH: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1212,7 +1605,7 @@ using gpio_gpioa_piocfgrh_v0_tt =
                groov::field<"piocfg9", std::uint8_t, 7, 4>,
                groov::field<"piocfg8", std::uint8_t, 3, 0>>;
 
-// GPIOA_PIOCFGRL: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_PIOCFGRL: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1230,7 +1623,7 @@ using gpio_gpioa_piocfgrl_v0_tt =
                groov::field<"piocfg1", std::uint8_t, 7, 4>,
                groov::field<"piocfg0", std::uint8_t, 3, 0>>;
 
-// GPIOA_PRIVCFGR: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_PRIVCFGR: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1257,7 +1650,7 @@ using gpio_gpioa_privcfgr_v0_tt =
                groov::field<"priv1", bool, 1, 1>,
                groov::field<"priv0", bool, 0, 0>>;
 
-// GPIOA_PUPDR: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 305 more
+// GPIOA_PUPDR: stm32c011::GPIOA, stm32c011::GPIOB, stm32c011::GPIOC and 565 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1283,11 +1676,37 @@ using gpio_gpioa_pupdr_v0_tt =
                groov::field<"pupd1", std::uint8_t, 3, 2>,
                groov::field<"pupd0", std::uint8_t, 1, 0>>;
 
-// GPIOA_PUPDR: stm32wba50::GPIOA, stm32wba52::GPIOA, stm32wba52::SEC_GPIOA and 4 more
+// GPIOA_PUPDR: stm32wb06::GPIOA, stm32wb07::GPIOA
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_gpioa_pupdr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"pupdr15", std::uint8_t, 31, 30>,
+               groov::field<"pupdr14", std::uint8_t, 29, 28>,
+               groov::field<"pupdr13", std::uint8_t, 27, 26>,
+               groov::field<"pupdr12", std::uint8_t, 25, 24>,
+               groov::field<"pupdr11", std::uint8_t, 23, 22>,
+               groov::field<"pupdr10", std::uint8_t, 21, 20>,
+               groov::field<"pupdr9", std::uint8_t, 19, 18>,
+               groov::field<"pupdr8", std::uint8_t, 17, 16>,
+               groov::field<"pupdr7", std::uint8_t, 15, 14>,
+               groov::field<"pupdr6", std::uint8_t, 13, 12>,
+               groov::field<"pupdr5", std::uint8_t, 11, 10>,
+               groov::field<"pupdr4", std::uint8_t, 9, 8>,
+               groov::field<"pupdr3", std::uint8_t, 7, 6>,
+               groov::field<"pupdr2", std::uint8_t, 5, 4>,
+               groov::field<"pupdr1", std::uint8_t, 3, 2>,
+               groov::field<"pupdr0", std::uint8_t, 1, 0>>;
+
+// GPIOA_PUPDR: stm32wba50::GPIOA, stm32wba52::GPIOA, stm32wba52::SEC_GPIOA and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_gpioa_pupdr_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1309,7 +1728,7 @@ using gpio_gpioa_pupdr_v1_tt =
                groov::field<"pupd1", std::uint8_t, 3, 2>,
                groov::field<"pupd0", std::uint8_t, 1, 0>>;
 
-// GPIOA_RCFGLOCKR: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_RCFGLOCKR: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1336,7 +1755,7 @@ using gpio_gpioa_rcfglockr_v0_tt =
                groov::field<"rlock1", common::bit_locked, 1, 1>,
                groov::field<"rlock0", common::bit_locked, 0, 0>>;
 
-// GPIOA_SECCFGR: stm32h562::GPIOA, stm32h562::GPIOB, stm32h562::GPIOC and 243 more
+// GPIOA_SECCFGR: stm32h523::GPIOA, stm32h523::GPIOB, stm32h523::GPIOC and 479 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1390,7 +1809,7 @@ using gpio_gpioa_seccfgr_v1_tt =
                groov::field<"sec1", bool, 1, 1, common::access::wo>,
                groov::field<"sec0", bool, 0, 0, common::access::wo>>;
 
-// GPIOA_SIDR: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_SIDR: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1401,7 +1820,7 @@ using gpio_gpioa_sidr_v0_tt =
              common::access::rw,
                groov::field<"sid", std::uint32_t, 31, 0, common::access::ro>>;
 
-// GPIOA_VERR: stm32n645::GPIOA, stm32n645::GPIOA_S, stm32n647::GPIOA and 5 more
+// GPIOA_VERR: stm32n645::GPIOA, stm32n645::GPIOB, stm32n645::GPIOC and 93 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1807,11 +2226,55 @@ using gpio_idr_v1_tt =
                groov::field<"id1", bool, 1, 1>,
                groov::field<"id0", bool, 0, 0>>;
 
-// IDR: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+// IDR: stm32wb05::GPIOA, stm32wb09::GPIOA
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_idr_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved1", std::uint32_t, 31, 12>,
+               groov::field<"id11", bool, 11, 11>,
+               groov::field<"id10", bool, 10, 10>,
+               groov::field<"id9", bool, 9, 9>,
+               groov::field<"id8", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 4>,
+               groov::field<"id3", bool, 3, 3>,
+               groov::field<"id2", bool, 2, 2>,
+               groov::field<"id1", bool, 1, 1>,
+               groov::field<"id0", bool, 0, 0>>;
+
+// IDR: stm32wb05::GPIOB, stm32wb06::GPIOB, stm32wb07::GPIOB and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_idr_v3_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved1", std::uint16_t, 31, 16>,
+               groov::field<"id15", bool, 15, 15>,
+               groov::field<"id14", bool, 14, 14>,
+               groov::field<"id13", bool, 13, 13>,
+               groov::field<"id12", bool, 12, 12>,
+               groov::field<"reserved0", std::uint8_t, 11, 8>,
+               groov::field<"id7", bool, 7, 7>,
+               groov::field<"id6", bool, 6, 6>,
+               groov::field<"id5", bool, 5, 5>,
+               groov::field<"id4", bool, 4, 4>,
+               groov::field<"id3", bool, 3, 3>,
+               groov::field<"id2", bool, 2, 2>,
+               groov::field<"id1", bool, 1, 1>,
+               groov::field<"id0", bool, 0, 0>>;
+
+// IDR: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_idr_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1827,7 +2290,7 @@ using gpio_idr_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_idr_v3_tt =
+using gpio_idr_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1842,7 +2305,7 @@ using gpio_idr_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_idr_v4_tt =
+using gpio_idr_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1864,7 +2327,7 @@ using gpio_idr_v4_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_idr_v5_tt =
+using gpio_idr_v7_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1901,11 +2364,58 @@ using gpio_lckr_v0_tt =
                groov::field<"lck1", bool, 1, 1>,
                groov::field<"lck0", bool, 0, 0>>;
 
-// LCKR: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+// LCKR: stm32wb05::GPIOA, stm32wb09::GPIOA
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_lckr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint16_t, 31, 17, common::access::ro>,
+               groov::field<"lckk", bool, 16, 16>,
+               groov::field<"reserved1", std::uint8_t, 15, 12, common::access::ro>,
+               groov::field<"lck11", bool, 11, 11>,
+               groov::field<"lck10", bool, 10, 10>,
+               groov::field<"lck9", bool, 9, 9>,
+               groov::field<"lck8", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
+               groov::field<"lck3", bool, 3, 3>,
+               groov::field<"lck2", bool, 2, 2>,
+               groov::field<"lck1", bool, 1, 1>,
+               groov::field<"lck0", bool, 0, 0>>;
+
+// LCKR: stm32wb05::GPIOB, stm32wb06::GPIOB, stm32wb07::GPIOB and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_lckr_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
+               groov::field<"lckk", bool, 16, 16>,
+               groov::field<"lck15", bool, 15, 15>,
+               groov::field<"lck14", bool, 14, 14>,
+               groov::field<"lck13", bool, 13, 13>,
+               groov::field<"lck12", bool, 12, 12>,
+               groov::field<"reserved0", std::uint8_t, 11, 8, common::access::ro>,
+               groov::field<"lck7", bool, 7, 7>,
+               groov::field<"lck6", bool, 6, 6>,
+               groov::field<"lck5", bool, 5, 5>,
+               groov::field<"lck4", bool, 4, 4>,
+               groov::field<"lck3", bool, 3, 3>,
+               groov::field<"lck2", bool, 2, 2>,
+               groov::field<"lck1", bool, 1, 1>,
+               groov::field<"lck0", bool, 0, 0>>;
+
+// LCKR: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_lckr_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1923,7 +2433,7 @@ using gpio_lckr_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_lckr_v2_tt =
+using gpio_lckr_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1940,7 +2450,7 @@ using gpio_lckr_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_lckr_v3_tt =
+using gpio_lckr_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1963,7 +2473,7 @@ using gpio_lckr_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_lckr_v4_tt =
+using gpio_lckr_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2026,11 +2536,54 @@ using gpio_moder_v1_tt =
                groov::field<"mode1", std::uint8_t, 3, 2>,
                groov::field<"mode0", std::uint8_t, 1, 0>>;
 
-// MODER: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+// MODER: stm32wb05::GPIOA, stm32wb09::GPIOA
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_moder_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
+               groov::field<"mode11", std::uint8_t, 23, 22>,
+               groov::field<"mode10", std::uint8_t, 21, 20>,
+               groov::field<"mode9", std::uint8_t, 19, 18>,
+               groov::field<"mode8", std::uint8_t, 17, 16>,
+               groov::field<"reserved0", std::uint8_t, 15, 8, common::access::ro>,
+               groov::field<"mode3", std::uint8_t, 7, 6>,
+               groov::field<"mode2", std::uint8_t, 5, 4>,
+               groov::field<"mode1", std::uint8_t, 3, 2>,
+               groov::field<"mode0", std::uint8_t, 1, 0>>;
+
+// MODER: stm32wb05::GPIOB, stm32wb06::GPIOB, stm32wb07::GPIOB and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_moder_v3_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"mode15", std::uint8_t, 31, 30>,
+               groov::field<"mode14", std::uint8_t, 29, 28>,
+               groov::field<"mode13", std::uint8_t, 27, 26>,
+               groov::field<"mode12", std::uint8_t, 25, 24>,
+               groov::field<"reserved0", std::uint8_t, 23, 16, common::access::ro>,
+               groov::field<"mode7", std::uint8_t, 15, 14>,
+               groov::field<"mode6", std::uint8_t, 13, 12>,
+               groov::field<"mode5", std::uint8_t, 11, 10>,
+               groov::field<"mode4", std::uint8_t, 9, 8>,
+               groov::field<"mode3", std::uint8_t, 7, 6>,
+               groov::field<"mode2", std::uint8_t, 5, 4>,
+               groov::field<"mode1", std::uint8_t, 3, 2>,
+               groov::field<"mode0", std::uint8_t, 1, 0>>;
+
+// MODER: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_moder_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2046,7 +2599,7 @@ using gpio_moder_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_moder_v3_tt =
+using gpio_moder_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2061,7 +2614,7 @@ using gpio_moder_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_moder_v4_tt =
+using gpio_moder_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2082,7 +2635,7 @@ using gpio_moder_v4_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_moder_v5_tt =
+using gpio_moder_v7_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2145,11 +2698,55 @@ using gpio_odr_v1_tt =
                groov::field<"od1", bool, 1, 1>,
                groov::field<"od0", bool, 0, 0>>;
 
-// ODR: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+// ODR: stm32wb05::GPIOA, stm32wb09::GPIOA
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_odr_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint32_t, 31, 12, common::access::ro>,
+               groov::field<"od11", bool, 11, 11>,
+               groov::field<"od10", bool, 10, 10>,
+               groov::field<"od9", bool, 9, 9>,
+               groov::field<"od8", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
+               groov::field<"od3", bool, 3, 3>,
+               groov::field<"od2", bool, 2, 2>,
+               groov::field<"od1", bool, 1, 1>,
+               groov::field<"od0", bool, 0, 0>>;
+
+// ODR: stm32wb05::GPIOB, stm32wb06::GPIOB, stm32wb07::GPIOB and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_odr_v3_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"od15", bool, 15, 15>,
+               groov::field<"od14", bool, 14, 14>,
+               groov::field<"od13", bool, 13, 13>,
+               groov::field<"od12", bool, 12, 12>,
+               groov::field<"reserved0", std::uint8_t, 11, 8, common::access::ro>,
+               groov::field<"od7", bool, 7, 7>,
+               groov::field<"od6", bool, 6, 6>,
+               groov::field<"od5", bool, 5, 5>,
+               groov::field<"od4", bool, 4, 4>,
+               groov::field<"od3", bool, 3, 3>,
+               groov::field<"od2", bool, 2, 2>,
+               groov::field<"od1", bool, 1, 1>,
+               groov::field<"od0", bool, 0, 0>>;
+
+// ODR: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_odr_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2165,7 +2762,7 @@ using gpio_odr_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_odr_v3_tt =
+using gpio_odr_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2180,7 +2777,7 @@ using gpio_odr_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_odr_v4_tt =
+using gpio_odr_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2202,7 +2799,7 @@ using gpio_odr_v4_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_odr_v5_tt =
+using gpio_odr_v7_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2263,11 +2860,54 @@ using gpio_ospeedr_v1_tt =
                groov::field<"ospeed1", std::uint8_t, 3, 2>,
                groov::field<"ospeed0", std::uint8_t, 1, 0>>;
 
-// OSPEEDR: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+// OSPEEDR: stm32wb05::GPIOA, stm32wb09::GPIOA
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_ospeedr_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
+               groov::field<"ospeed11", std::uint8_t, 23, 22>,
+               groov::field<"ospeed10", std::uint8_t, 21, 20>,
+               groov::field<"ospeed9", std::uint8_t, 19, 18>,
+               groov::field<"ospeed8", std::uint8_t, 17, 16>,
+               groov::field<"reserved0", std::uint8_t, 15, 8, common::access::ro>,
+               groov::field<"ospeed3", std::uint8_t, 7, 6>,
+               groov::field<"ospeed2", std::uint8_t, 5, 4>,
+               groov::field<"ospeed1", std::uint8_t, 3, 2>,
+               groov::field<"ospeed0", std::uint8_t, 1, 0>>;
+
+// OSPEEDR: stm32wb05::GPIOB, stm32wb06::GPIOB, stm32wb07::GPIOB and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_ospeedr_v3_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"ospeed15", std::uint8_t, 31, 30>,
+               groov::field<"ospeed14", std::uint8_t, 29, 28>,
+               groov::field<"ospeed13", std::uint8_t, 27, 26>,
+               groov::field<"ospeed12", std::uint8_t, 25, 24>,
+               groov::field<"reserved0", std::uint8_t, 23, 16, common::access::ro>,
+               groov::field<"ospeed7", std::uint8_t, 15, 14>,
+               groov::field<"ospeed6", std::uint8_t, 13, 12>,
+               groov::field<"ospeed5", std::uint8_t, 11, 10>,
+               groov::field<"ospeed4", std::uint8_t, 9, 8>,
+               groov::field<"ospeed3", std::uint8_t, 7, 6>,
+               groov::field<"ospeed2", std::uint8_t, 5, 4>,
+               groov::field<"ospeed1", std::uint8_t, 3, 2>,
+               groov::field<"ospeed0", std::uint8_t, 1, 0>>;
+
+// OSPEEDR: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_ospeedr_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2283,7 +2923,7 @@ using gpio_ospeedr_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_ospeedr_v3_tt =
+using gpio_ospeedr_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2298,7 +2938,7 @@ using gpio_ospeedr_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_ospeedr_v4_tt =
+using gpio_ospeedr_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2319,7 +2959,7 @@ using gpio_ospeedr_v4_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_ospeedr_v5_tt =
+using gpio_ospeedr_v7_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2355,11 +2995,55 @@ using gpio_otyper_v0_tt =
                groov::field<"ot1", bool, 1, 1>,
                groov::field<"ot0", bool, 0, 0>>;
 
-// OTYPER: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+// OTYPER: stm32wb05::GPIOA, stm32wb09::GPIOA
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_otyper_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint32_t, 31, 12, common::access::ro>,
+               groov::field<"ot11", bool, 11, 11>,
+               groov::field<"ot10", bool, 10, 10>,
+               groov::field<"ot9", bool, 9, 9>,
+               groov::field<"ot8", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
+               groov::field<"ot3", bool, 3, 3>,
+               groov::field<"ot2", bool, 2, 2>,
+               groov::field<"ot1", bool, 1, 1>,
+               groov::field<"ot0", bool, 0, 0>>;
+
+// OTYPER: stm32wb05::GPIOB, stm32wb06::GPIOB, stm32wb07::GPIOB and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_otyper_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"ot15", bool, 15, 15>,
+               groov::field<"ot14", bool, 14, 14>,
+               groov::field<"ot13", bool, 13, 13>,
+               groov::field<"ot12", bool, 12, 12>,
+               groov::field<"reserved0", std::uint8_t, 11, 8, common::access::ro>,
+               groov::field<"ot7", bool, 7, 7>,
+               groov::field<"ot6", bool, 6, 6>,
+               groov::field<"ot5", bool, 5, 5>,
+               groov::field<"ot4", bool, 4, 4>,
+               groov::field<"ot3", bool, 3, 3>,
+               groov::field<"ot2", bool, 2, 2>,
+               groov::field<"ot1", bool, 1, 1>,
+               groov::field<"ot0", bool, 0, 0>>;
+
+// OTYPER: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_otyper_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2375,7 +3059,7 @@ using gpio_otyper_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_otyper_v2_tt =
+using gpio_otyper_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2390,7 +3074,7 @@ using gpio_otyper_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_otyper_v3_tt =
+using gpio_otyper_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2412,7 +3096,7 @@ using gpio_otyper_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_otyper_v4_tt =
+using gpio_otyper_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2473,11 +3157,54 @@ using gpio_pupdr_v1_tt =
                groov::field<"pupd1", std::uint8_t, 3, 2>,
                groov::field<"pupd0", std::uint8_t, 1, 0>>;
 
-// PUPDR: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+// PUPDR: stm32wb05::GPIOA, stm32wb09::GPIOA
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gpio_pupdr_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
+               groov::field<"pupd11", std::uint8_t, 23, 22>,
+               groov::field<"pupd10", std::uint8_t, 21, 20>,
+               groov::field<"pupd9", std::uint8_t, 19, 18>,
+               groov::field<"pupd8", std::uint8_t, 17, 16>,
+               groov::field<"reserved0", std::uint8_t, 15, 8, common::access::ro>,
+               groov::field<"pupd3", std::uint8_t, 7, 6>,
+               groov::field<"pupd2", std::uint8_t, 5, 4>,
+               groov::field<"pupd1", std::uint8_t, 3, 2>,
+               groov::field<"pupd0", std::uint8_t, 1, 0>>;
+
+// PUPDR: stm32wb05::GPIOB, stm32wb06::GPIOB, stm32wb07::GPIOB and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_pupdr_v3_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"pupd15", std::uint8_t, 31, 30>,
+               groov::field<"pupd14", std::uint8_t, 29, 28>,
+               groov::field<"pupd13", std::uint8_t, 27, 26>,
+               groov::field<"pupd12", std::uint8_t, 25, 24>,
+               groov::field<"reserved0", std::uint8_t, 23, 16, common::access::ro>,
+               groov::field<"pupd7", std::uint8_t, 15, 14>,
+               groov::field<"pupd6", std::uint8_t, 13, 12>,
+               groov::field<"pupd5", std::uint8_t, 11, 10>,
+               groov::field<"pupd4", std::uint8_t, 9, 8>,
+               groov::field<"pupd3", std::uint8_t, 7, 6>,
+               groov::field<"pupd2", std::uint8_t, 5, 4>,
+               groov::field<"pupd1", std::uint8_t, 3, 2>,
+               groov::field<"pupd0", std::uint8_t, 1, 0>>;
+
+// PUPDR: stm32wb10_cm4::GPIOE, stm32wb15_cm4::GPIOE, stm32wb30_cm4::GPIOE and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gpio_pupdr_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2493,7 +3220,7 @@ using gpio_pupdr_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_pupdr_v3_tt =
+using gpio_pupdr_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2508,7 +3235,7 @@ using gpio_pupdr_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_pupdr_v4_tt =
+using gpio_pupdr_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2529,7 +3256,7 @@ using gpio_pupdr_v4_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gpio_pupdr_v5_tt =
+using gpio_pupdr_v7_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,

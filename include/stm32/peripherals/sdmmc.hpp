@@ -139,6 +139,49 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using sdmmc_v4_t =
   groov::group<name,
                groov::mmio_bus<>,
+               registers::sdmmc_sdmmc_power_v0_tt<"sdmmc1_power", baseaddress, 0x0>,
+               registers::sdmmc_sdmmc_clkcr_v0_tt<"sdmmc1_clkcr", baseaddress, 0x4>,
+               registers::sdmmc_sdmmc_argr_v0_tt<"sdmmc1_argr", baseaddress, 0x8>,
+               registers::sdmmc_sdmmc_cmdr_v0_tt<"sdmmc1_cmdr", baseaddress, 0xc>,
+               registers::sdmmc_sdmmc_respcmdr_v0_tt<"sdmmc1_respcmdr", baseaddress, 0x10>,
+               registers::sdmmc_sdmmc_resp1r_v0_tt<"sdmmc1_resp1r", baseaddress, 0x14>,
+               registers::sdmmc_sdmmc_resp1r_v0_tt<"sdmmc1_resp2r", baseaddress, 0x18>,
+               registers::sdmmc_sdmmc_resp1r_v0_tt<"sdmmc1_resp3r", baseaddress, 0x1c>,
+               registers::sdmmc_sdmmc_resp1r_v0_tt<"sdmmc1_resp4r", baseaddress, 0x20>,
+               registers::sdmmc_sdmmc_dtimer_v0_tt<"sdmmc1_dtimer", baseaddress, 0x24>,
+               registers::sdmmc_sdmmc_dlenr_v0_tt<"sdmmc1_dlenr", baseaddress, 0x28>,
+               registers::sdmmc_sdmmc_dctrl_v0_tt<"sdmmc1_dctrl", baseaddress, 0x2c>,
+               registers::sdmmc_sdmmc_dcntr_v0_tt<"sdmmc1_dcntr", baseaddress, 0x30>,
+               registers::sdmmc_sdmmc_star_v0_tt<"sdmmc1_star", baseaddress, 0x34>,
+               registers::sdmmc_sdmmc_icr_v0_tt<"sdmmc1_icr", baseaddress, 0x38>,
+               registers::sdmmc_sdmmc_maskr_v0_tt<"sdmmc1_maskr", baseaddress, 0x3c>,
+               registers::sdmmc_sdmmc_acktimer_v0_tt<"sdmmc1_acktimer", baseaddress, 0x40>,
+               registers::sdmmc_sdmmc_idmactrlr_v0_tt<"sdmmc1_idmactrlr", baseaddress, 0x50>,
+               registers::sdmmc_sdmmc_idmabsizer_v0_tt<"sdmmc1_idmabsizer", baseaddress, 0x54>,
+               registers::sdmmc_sdmmc_idmabaser_v0_tt<"sdmmc1_idmabaser", baseaddress, 0x58>,
+               registers::sdmmc_sdmmc_idmalar_v0_tt<"sdmmc1_idmalar", baseaddress, 0x64>,
+               registers::sdmmc_sdmmc_idmabar_v0_tt<"sdmmc1_idmabar", baseaddress, 0x68>,
+               registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc1_fifor0", baseaddress, 0x80>,
+               registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc1_fifor1", baseaddress, 0x84>,
+               registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc1_fifor2", baseaddress, 0x88>,
+               registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc1_fifor3", baseaddress, 0x8c>,
+               registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc1_fifor4", baseaddress, 0x90>,
+               registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc1_fifor5", baseaddress, 0x94>,
+               registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc1_fifor6", baseaddress, 0x98>,
+               registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc1_fifor7", baseaddress, 0x9c>,
+               registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc1_fifor8", baseaddress, 0xa0>,
+               registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc1_fifor9", baseaddress, 0xa4>,
+               registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc1_fifor10", baseaddress, 0xa8>,
+               registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc1_fifor11", baseaddress, 0xac>,
+               registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc1_fifor12", baseaddress, 0xb0>,
+               registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc1_fifor13", baseaddress, 0xb4>,
+               registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc1_fifor14", baseaddress, 0xb8>,
+               registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc1_fifor15", baseaddress, 0xbc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using sdmmc_v5_t =
+  groov::group<name,
+               groov::mmio_bus<>,
                registers::sdmmc_sdmmc_power_v1_tt<"sdmmc_power", baseaddress, 0x0>,
                registers::sdmmc_sdmmc_clkcr_v1_tt<"sdmmc_clkcr", baseaddress, 0x4>,
                registers::sdmmc_arg_v0_tt<"sdmmc_argr", baseaddress, 0x8>,
@@ -163,7 +206,7 @@ using sdmmc_v4_t =
                registers::sdmmc_respcmd_v0_tt<"sdmmc_respcmdr", baseaddress, 0x10>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using sdmmc_v5_t =
+using sdmmc_v6_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::sdmmc_sdmmc_power_v1_tt<"power", baseaddress, 0x0>,
@@ -192,7 +235,7 @@ using sdmmc_v5_t =
                registers::sdmmc_respcmd_v0_tt<"respcmdr", baseaddress, 0x10>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using sdmmc_v6_t =
+using sdmmc_v7_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::sdmmc_sdmmc_power_v1_tt<"power", baseaddress, 0x0>,
@@ -219,7 +262,7 @@ using sdmmc_v6_t =
                registers::sdmmc_respcmd_v0_tt<"respcmdr", baseaddress, 0x10>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using sdmmc_v7_t =
+using sdmmc_v8_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::sdmmc_sdmmc_power_v1_tt<"sdmmc_power", baseaddress, 0x0>,
@@ -248,7 +291,7 @@ using sdmmc_v7_t =
                registers::sdmmc_respcmd_v0_tt<"sdmmc_respcmdr", baseaddress, 0x10>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using sdmmc_v8_t =
+using sdmmc_v9_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::sdmmc_sdmmc_power_v0_tt<"sdmmc_power", baseaddress, 0x0>,
@@ -291,7 +334,7 @@ using sdmmc_v8_t =
                registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc_fifor15", baseaddress, 0xbc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using sdmmc_v9_t =
+using sdmmc_va_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::sdmmc_sdmmc_power_v0_tt<"sdmmc_power", baseaddress, 0x0>,
@@ -335,7 +378,7 @@ using sdmmc_v9_t =
                registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc_fifor15", baseaddress, 0xbc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using sdmmc_va_t =
+using sdmmc_vb_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::sdmmc_sdmmc_power_v0_tt<"sdmmc_power", baseaddress, 0x0>,
@@ -378,7 +421,7 @@ using sdmmc_va_t =
                registers::sdmmc_sdmmc_fifor0_v0_tt<"sdmmc_fifor15", baseaddress, 0xbc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using sdmmc_vb_t =
+using sdmmc_vc_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::sdmmc_sdmmc_power_v1_tt<"power", baseaddress, 0x0>,

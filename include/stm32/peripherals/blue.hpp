@@ -35,8 +35,7 @@ using blue_v0_t =
                registers::blue_aesleprivprandreg_v0_tt<"aesleprivprandreg", baseaddress, 0x68>,
                registers::blue_aesleprivcmdreg_v0_tt<"aesleprivcmdreg", baseaddress, 0x6c>,
                registers::blue_aesleprivstatreg_v0_tt<"aesleprivstatreg", baseaddress, 0x70>,
-               registers::blue_debugcmdreg_v0_tt<"debugcmdreg", baseaddress, 0x74>,
-               registers::blue_debugstatusreg_v0_tt<"debugstatusreg", baseaddress, 0x78>>;
+               registers::blue_status2reg_v0_tt<"status2reg", baseaddress, 0x7c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using blue_v1_t =
@@ -70,6 +69,7 @@ using blue_v1_t =
                registers::blue_aesleprivprandreg_v0_tt<"aesleprivprandreg", baseaddress, 0x68>,
                registers::blue_aesleprivcmdreg_v0_tt<"aesleprivcmdreg", baseaddress, 0x6c>,
                registers::blue_aesleprivstatreg_v0_tt<"aesleprivstatreg", baseaddress, 0x70>,
-               registers::blue_status2reg_v0_tt<"status2reg", baseaddress, 0x7c>>;
+               registers::blue_debugcmdreg_v0_tt<"debugcmdreg", baseaddress, 0x74>,
+               registers::blue_debugstatusreg_v0_tt<"debugstatusreg", baseaddress, 0x78>>;
 
 } // namespace erworks::stm32::peripherals

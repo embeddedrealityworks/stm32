@@ -71,11 +71,34 @@ using dac_cr_v1_tt =
                groov::field<"boff1", bool, 1, 1>,
                groov::field<"en1", bool, 0, 0>>;
 
-// CR: stm32h723::DAC, stm32h725::DAC, stm32h730::DAC and 21 more
+// CR: stm32f373::DAC2, stm32f3x8::DAC2
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using dac_cr_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 14, common::access::ro>,
+               groov::field<"dmaudrie1", bool, 13, 13>,
+               groov::field<"dmaen1", bool, 12, 12>,
+               groov::field<"mamp13", bool, 11, 11>,
+               groov::field<"mamp12", bool, 10, 10>,
+               groov::field<"mamp11", bool, 9, 9>,
+               groov::field<"mamp10", bool, 8, 8>,
+               groov::field<"wave1", bool, 7, 7>,
+               groov::field<"wave2", bool, 6, 6>,
+               groov::field<"tsel1", std::uint8_t, 5, 3>,
+               groov::field<"ten1", bool, 2, 2>,
+               groov::field<"boff1", bool, 1, 1>,
+               groov::field<"en1", bool, 0, 0>>;
+
+// CR: stm32h723::DAC, stm32h725::DAC, stm32h730::DAC and 21 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dac_cr_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -105,7 +128,7 @@ using dac_cr_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dac_cr_v3_tt =
+using dac_cr_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -124,7 +147,7 @@ using dac_cr_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dac_cr_v4_tt =
+using dac_cr_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -154,7 +177,7 @@ using dac_cr_v4_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dac_cr_v5_tt =
+using dac_cr_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -176,7 +199,7 @@ using dac_cr_v5_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using dac_cr_v6_tt =
+using dac_cr_v7_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1189,7 +1212,7 @@ using dac_dhr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"dacdhr", std::uint8_t, 5, 0>>;
 
-// DHR12L1: stm32f0x1::DAC, stm32f0x2::DAC, stm32f0x8::DAC and 110 more
+// DHR12L1: stm32f0x1::DAC, stm32f0x2::DAC, stm32f0x8::DAC and 112 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1229,7 +1252,7 @@ using dac_dhr12ld_v0_tt =
                groov::field<"dacc1dhr", std::uint16_t, 15, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 0, common::access::ro>>;
 
-// DHR12R1: stm32f0x1::DAC, stm32f0x2::DAC, stm32f0x8::DAC and 110 more
+// DHR12R1: stm32f0x1::DAC, stm32f0x2::DAC, stm32f0x8::DAC and 112 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1267,7 +1290,7 @@ using dac_dhr12rd_v0_tt =
                groov::field<"reserved0", std::uint8_t, 15, 12, common::access::ro>,
                groov::field<"dacc1dhr", std::uint16_t, 11, 0>>;
 
-// DHR8R1: stm32f0x1::DAC, stm32f0x2::DAC, stm32f0x8::DAC and 110 more
+// DHR8R1: stm32f0x1::DAC, stm32f0x2::DAC, stm32f0x8::DAC and 112 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1316,7 +1339,7 @@ using dac_dor_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 6>,
                groov::field<"dacdor", std::uint8_t, 5, 0>>;
 
-// DOR1: stm32f0x1::DAC, stm32f0x2::DAC, stm32f0x8::DAC and 110 more
+// DOR1: stm32f0x1::DAC, stm32f0x2::DAC, stm32f0x8::DAC and 112 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1429,7 +1452,7 @@ using dac_sr_v0_tt =
                groov::field<"dmaudr1", bool, 13, 13>,
                groov::field<"reserved0", std::uint16_t, 12, 0, common::access::ro>>;
 
-// SR: stm32l052::DAC, stm32l053::DAC, stm32l062::DAC and 3 more
+// SR: stm32f373::DAC2, stm32f3x8::DAC2, stm32l052::DAC and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1468,7 +1491,7 @@ using dac_swtrigr_v0_tt =
                groov::field<"swtrig2", bool, 1, 1>,
                groov::field<"swtrig1", bool, 0, 0>>;
 
-// SWTRIGR: stm32l052::DAC, stm32l053::DAC, stm32l062::DAC and 3 more
+// SWTRIGR: stm32f373::DAC2, stm32f3x8::DAC2, stm32l052::DAC and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

@@ -99,6 +99,52 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using otfdec_v2_t =
   groov::group<name,
                groov::mmio_bus<>,
+               registers::otfdec_otfdec_cr_v0_tt<"otfdec1_cr", baseaddress, 0x0>,
+               registers::otfdec_otfdec_privcfgr_v0_tt<"otfdec1_privcfgr", baseaddress, 0x10>,
+               registers::otfdec_otfdec_r1cfgr_v0_tt<"otfdec1_r1cfgr", baseaddress, 0x20>,
+               registers::otfdec_otfdec_r1startaddr_v0_tt<"otfdec1_r1startaddr", baseaddress, 0x24>,
+               registers::otfdec_otfdec_r1endaddr_v0_tt<"otfdec1_r1endaddr", baseaddress, 0x28>,
+               registers::otfdec_otfdec_r1noncer0_v0_tt<"otfdec1_r1noncer0", baseaddress, 0x2c>,
+               registers::otfdec_otfdec_r1noncer0_v0_tt<"otfdec1_r1noncer1", baseaddress, 0x30>,
+               registers::otfdec_otfdec_r1keyr0_v0_tt<"otfdec1_r1keyr0", baseaddress, 0x34>,
+               registers::otfdec_otfdec_r1keyr0_v0_tt<"otfdec1_r1keyr1", baseaddress, 0x38>,
+               registers::otfdec_otfdec_r1keyr0_v0_tt<"otfdec1_r1keyr2", baseaddress, 0x3c>,
+               registers::otfdec_otfdec_r1keyr0_v0_tt<"otfdec1_r1keyr3", baseaddress, 0x40>,
+               registers::otfdec_otfdec_r1cfgr_v0_tt<"otfdec1_r2cfgr", baseaddress, 0x50>,
+               registers::otfdec_otfdec_r1startaddr_v0_tt<"otfdec1_r2startaddr", baseaddress, 0x54>,
+               registers::otfdec_otfdec_r1endaddr_v0_tt<"otfdec1_r2endaddr", baseaddress, 0x58>,
+               registers::otfdec_otfdec_r1noncer0_v0_tt<"otfdec1_r2noncer0", baseaddress, 0x5c>,
+               registers::otfdec_otfdec_r1noncer0_v0_tt<"otfdec1_r2noncer1", baseaddress, 0x60>,
+               registers::otfdec_otfdec_r1keyr0_v0_tt<"otfdec1_r2keyr0", baseaddress, 0x64>,
+               registers::otfdec_otfdec_r1keyr0_v0_tt<"otfdec1_r2keyr1", baseaddress, 0x68>,
+               registers::otfdec_otfdec_r1keyr0_v0_tt<"otfdec1_r2keyr2", baseaddress, 0x6c>,
+               registers::otfdec_otfdec_r1keyr0_v0_tt<"otfdec1_r2keyr3", baseaddress, 0x70>,
+               registers::otfdec_otfdec_r1cfgr_v0_tt<"otfdec1_r3cfgr", baseaddress, 0x80>,
+               registers::otfdec_otfdec_r1startaddr_v0_tt<"otfdec1_r3startaddr", baseaddress, 0x84>,
+               registers::otfdec_otfdec_r1endaddr_v0_tt<"otfdec1_r3endaddr", baseaddress, 0x88>,
+               registers::otfdec_otfdec_r1noncer0_v0_tt<"otfdec1_r3noncer0", baseaddress, 0x8c>,
+               registers::otfdec_otfdec_r1noncer0_v0_tt<"otfdec1_r3noncer1", baseaddress, 0x90>,
+               registers::otfdec_otfdec_r1keyr0_v0_tt<"otfdec1_r3keyr0", baseaddress, 0x94>,
+               registers::otfdec_otfdec_r1keyr0_v0_tt<"otfdec1_r3keyr1", baseaddress, 0x98>,
+               registers::otfdec_otfdec_r1keyr0_v0_tt<"otfdec1_r3keyr2", baseaddress, 0x9c>,
+               registers::otfdec_otfdec_r1keyr0_v0_tt<"otfdec1_r3keyr3", baseaddress, 0xa0>,
+               registers::otfdec_otfdec_r1cfgr_v0_tt<"otfdec1_r4cfgr", baseaddress, 0xb0>,
+               registers::otfdec_otfdec_r1startaddr_v0_tt<"otfdec1_r4startaddr", baseaddress, 0xb4>,
+               registers::otfdec_otfdec_r1endaddr_v0_tt<"otfdec1_r4endaddr", baseaddress, 0xb8>,
+               registers::otfdec_otfdec_r1noncer0_v0_tt<"otfdec1_r4noncer0", baseaddress, 0xbc>,
+               registers::otfdec_otfdec_r1noncer0_v0_tt<"otfdec1_r4noncer1", baseaddress, 0xc0>,
+               registers::otfdec_otfdec_r1keyr0_v0_tt<"otfdec1_r4keyr0", baseaddress, 0xc4>,
+               registers::otfdec_otfdec_r1keyr0_v0_tt<"otfdec1_r4keyr1", baseaddress, 0xc8>,
+               registers::otfdec_otfdec_r1keyr0_v0_tt<"otfdec1_r4keyr2", baseaddress, 0xcc>,
+               registers::otfdec_otfdec_r1keyr0_v0_tt<"otfdec1_r4keyr3", baseaddress, 0xd0>,
+               registers::otfdec_otfdec_isr_v0_tt<"otfdec1_isr", baseaddress, 0x300>,
+               registers::otfdec_otfdec_icr_v0_tt<"otfdec1_icr", baseaddress, 0x304>,
+               registers::otfdec_otfdec_ier_v0_tt<"otfdec1_ier", baseaddress, 0x308>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using otfdec_v3_t =
+  groov::group<name,
+               groov::mmio_bus<>,
                registers::otfdec_otfdec_r1cfgr_v1_tt<"otfdec_r1cfgr", baseaddress, 0x20>,
                registers::otfdec_otfdec_r1startaddr_v1_tt<"otfdec_r1startaddr", baseaddress, 0x24>,
                registers::otfdec_otfdec_r1endaddr_v1_tt<"otfdec_r1endaddr", baseaddress, 0x28>,
@@ -140,7 +186,7 @@ using otfdec_v2_t =
                registers::otfdec_otfdec_ier_v0_tt<"otfdec_ier", baseaddress, 0x308>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using otfdec_v3_t =
+using otfdec_v4_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::otfdec_cr_v0_tt<"cr", baseaddress, 0x0>,
@@ -185,7 +231,7 @@ using otfdec_v3_t =
                registers::otfdec_ier_v0_tt<"ier", baseaddress, 0x308>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using otfdec_v4_t =
+using otfdec_v5_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::otfdec_cr_v0_tt<"cr", baseaddress, 0x0>,
@@ -230,7 +276,7 @@ using otfdec_v4_t =
                registers::otfdec_ier_v0_tt<"ier", baseaddress, 0x308>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using otfdec_v5_t =
+using otfdec_v6_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::otfdec_cr_v0_tt<"cr", baseaddress, 0x0>,
@@ -276,7 +322,7 @@ using otfdec_v5_t =
                registers::otfdec_ier_v0_tt<"ier", baseaddress, 0x308>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using otfdec_v6_t =
+using otfdec_v7_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::otfdec_cr_v0_tt<"cr", baseaddress, 0x0>,

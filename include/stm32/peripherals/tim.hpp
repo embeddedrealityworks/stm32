@@ -4,7 +4,7 @@
 namespace erworks::stm32::peripherals {
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v00_t =
+using tim_v000_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v0_tt<"tim1_cr1", baseaddress, 0x0>,
@@ -37,7 +37,7 @@ using tim_v00_t =
                registers::tim_tim1_tisel_v0_tt<"tim1_tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v01_t =
+using tim_v001_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v0_tt<"tim3_cr1", baseaddress, 0x0>,
@@ -65,7 +65,7 @@ using tim_v01_t =
                registers::tim_tim3_tisel_v0_tt<"tim3_tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v02_t =
+using tim_v002_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim14_cr1_v0_tt<"tim14_cr1", baseaddress, 0x0>,
@@ -82,7 +82,7 @@ using tim_v02_t =
                registers::tim_tim14_tisel_v0_tt<"tim14_tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v03_t =
+using tim_v003_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim14_cr1_v0_tt<"tim16_cr1", baseaddress, 0x0>,
@@ -105,7 +105,7 @@ using tim_v03_t =
                registers::tim_tim14_tisel_v0_tt<"tim16_tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v04_t =
+using tim_v004_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim14_cr1_v0_tt<"tim17_cr1", baseaddress, 0x0>,
@@ -128,15 +128,220 @@ using tim_v04_t =
                registers::tim_tim14_tisel_v0_tt<"tim17_tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v05_t =
+using tim_v005_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v0_tt<"tim1_cr1", baseaddress, 0x0>,
+               registers::tim_tim1_cr2_v0_tt<"tim1_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v1_tt<"tim1_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_dier_v0_tt<"tim1_dier", baseaddress, 0xc>,
+               registers::tim_tim1_sr_v0_tt<"tim1_sr", baseaddress, 0x10>,
+               registers::tim_tim1_egr_v1_tt<"tim1_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim1_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim1_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim1_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim1_ccmr2_alternate1", baseaddress, 0x1c>,
+               registers::tim_tim1_ccer_v0_tt<"tim1_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim1_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim1_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v0_tt<"tim1_arr", baseaddress, 0x2c>,
+               registers::tim_tim1_rcr_v0_tt<"tim1_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v0_tt<"tim1_ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v0_tt<"tim1_ccr2", baseaddress, 0x38>,
+               registers::tim_tim1_ccr3_v0_tt<"tim1_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim1_ccr4_v0_tt<"tim1_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_bdtr_v0_tt<"tim1_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_dcr_v0_tt<"tim1_dcr", baseaddress, 0x48>,
+               registers::tim_tim1_dmar_v0_tt<"tim1_dmar", baseaddress, 0x4c>,
+               registers::tim_tim1_ccmr3_v1_tt<"tim1_ccmr3", baseaddress, 0x54>,
+               registers::tim_tim1_ccr5_v0_tt<"tim1_ccr5", baseaddress, 0x58>,
+               registers::tim_tim1_ccr6_v0_tt<"tim1_ccr6", baseaddress, 0x5c>,
+               registers::tim_tim1_af1_v0_tt<"tim1_af1", baseaddress, 0x60>,
+               registers::tim_tim1_af2_v0_tt<"tim1_af2", baseaddress, 0x64>,
+               registers::tim_tim1_tisel_v0_tt<"tim1_tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v006_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v0_tt<"tim2_cr1", baseaddress, 0x0>,
+               registers::tim_tim3_cr2_v0_tt<"tim2_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v1_tt<"tim2_smcr", baseaddress, 0x8>,
+               registers::tim_tim3_dier_v0_tt<"tim2_dier", baseaddress, 0xc>,
+               registers::tim_tim3_sr_v0_tt<"tim2_sr", baseaddress, 0x10>,
+               registers::tim_tim2_egr_v0_tt<"tim2_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim2_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim2_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim2_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim2_ccmr2_alternate1", baseaddress, 0x1c>,
+               registers::tim_tim3_ccer_v0_tt<"tim2_ccer", baseaddress, 0x20>,
+               registers::tim_tim2_cnt_v0_tt<"tim2_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_alternate1_v0_tt<"tim2_cnt_alternate1", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim2_psc", baseaddress, 0x28>,
+               registers::tim_tim2_arr_v0_tt<"tim2_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim2_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim2_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim2_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim2_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_dcr_v0_tt<"tim2_dcr", baseaddress, 0x48>,
+               registers::tim_tim3_dmar_v0_tt<"tim2_dmar", baseaddress, 0x4c>,
+               registers::tim_tim3_af1_v0_tt<"tim2_af1", baseaddress, 0x60>,
+               registers::tim_tim3_tisel_v0_tt<"tim2_tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v007_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v0_tt<"tim3_cr1", baseaddress, 0x0>,
+               registers::tim_tim3_cr2_v0_tt<"tim3_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v1_tt<"tim3_smcr", baseaddress, 0x8>,
+               registers::tim_tim3_dier_v0_tt<"tim3_dier", baseaddress, 0xc>,
+               registers::tim_tim3_sr_v0_tt<"tim3_sr", baseaddress, 0x10>,
+               registers::tim_tim2_egr_v0_tt<"tim3_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim3_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim3_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim3_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim3_ccmr2_alternate1", baseaddress, 0x1c>,
+               registers::tim_tim3_ccer_v0_tt<"tim3_ccer", baseaddress, 0x20>,
+               registers::tim_tim3_cnt_v0_tt<"tim3_cnt", baseaddress, 0x24>,
+               registers::tim_tim3_cnt_alternate_v0_tt<"tim3_cnt_alternate1", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim3_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v0_tt<"tim3_arr", baseaddress, 0x2c>,
+               registers::tim_tim1_ccr1_v0_tt<"tim3_ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v0_tt<"tim3_ccr2", baseaddress, 0x38>,
+               registers::tim_tim1_ccr3_v0_tt<"tim3_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim1_ccr4_v0_tt<"tim3_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_dcr_v0_tt<"tim3_dcr", baseaddress, 0x48>,
+               registers::tim_tim3_dmar_v0_tt<"tim3_dmar", baseaddress, 0x4c>,
+               registers::tim_tim3_af1_v0_tt<"tim3_af1", baseaddress, 0x60>,
+               registers::tim_tim3_tisel_v0_tt<"tim3_tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v008_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim14_cr1_v0_tt<"tim14_cr1", baseaddress, 0x0>,
+               registers::tim_tim14_dier_v0_tt<"tim14_dier", baseaddress, 0xc>,
+               registers::tim_tim14_sr_v0_tt<"tim14_sr", baseaddress, 0x10>,
+               registers::tim_tim14_egr_v1_tt<"tim14_egr", baseaddress, 0x14>,
+               registers::tim_tim14_ccmr1_input_v0_tt<"tim14_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim14_ccmr1_alternate1_v0_tt<"tim14_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim14_ccer_v0_tt<"tim14_ccer", baseaddress, 0x20>,
+               registers::tim_tim3_cnt_alternate_v0_tt<"tim14_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim14_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v0_tt<"tim14_arr", baseaddress, 0x2c>,
+               registers::tim_tim1_ccr1_v0_tt<"tim14_ccr1", baseaddress, 0x34>,
+               registers::tim_tim14_tisel_v0_tt<"tim14_tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v009_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim14_cr1_v0_tt<"tim16_cr1", baseaddress, 0x0>,
+               registers::tim_tim16_cr2_v0_tt<"tim16_cr2", baseaddress, 0x4>,
+               registers::tim_tim16_dier_v0_tt<"tim16_dier", baseaddress, 0xc>,
+               registers::tim_tim16_sr_v0_tt<"tim16_sr", baseaddress, 0x10>,
+               registers::tim_tim16_egr_v1_tt<"tim16_egr", baseaddress, 0x14>,
+               registers::tim_tim14_ccmr1_input_v0_tt<"tim16_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim14_ccmr1_alternate1_v0_tt<"tim16_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim16_ccer_v0_tt<"tim16_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim16_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim16_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v0_tt<"tim16_arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"tim16_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v0_tt<"tim16_ccr1", baseaddress, 0x34>,
+               registers::tim_tim16_bdtr_v0_tt<"tim16_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_dcr_v0_tt<"tim16_dcr", baseaddress, 0x48>,
+               registers::tim_tim3_dmar_v0_tt<"tim16_dmar", baseaddress, 0x4c>,
+               registers::tim_tim16_af1_v0_tt<"tim16_af1", baseaddress, 0x60>,
+               registers::tim_tim14_tisel_v0_tt<"tim16_tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v00a_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim14_cr1_v0_tt<"tim17_cr1", baseaddress, 0x0>,
+               registers::tim_tim16_cr2_v0_tt<"tim17_cr2", baseaddress, 0x4>,
+               registers::tim_tim16_dier_v0_tt<"tim17_dier", baseaddress, 0xc>,
+               registers::tim_tim16_sr_v0_tt<"tim17_sr", baseaddress, 0x10>,
+               registers::tim_tim16_egr_v1_tt<"tim17_egr", baseaddress, 0x14>,
+               registers::tim_tim14_ccmr1_input_v0_tt<"tim17_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim14_ccmr1_alternate1_v0_tt<"tim17_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim16_ccer_v0_tt<"tim17_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim17_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim17_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v0_tt<"tim17_arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"tim17_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v0_tt<"tim17_ccr1", baseaddress, 0x34>,
+               registers::tim_tim16_bdtr_v0_tt<"tim17_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_dcr_v0_tt<"tim17_dcr", baseaddress, 0x48>,
+               registers::tim_tim3_dmar_v0_tt<"tim17_dmar", baseaddress, 0x4c>,
+               registers::tim_tim16_af1_v0_tt<"tim17_af1", baseaddress, 0x60>,
+               registers::tim_tim14_tisel_v0_tt<"tim17_tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v00b_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v0_tt<"tim3_cr1", baseaddress, 0x0>,
+               registers::tim_tim3_cr2_v0_tt<"tim3_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v1_tt<"tim3_smcr", baseaddress, 0x8>,
+               registers::tim_tim3_dier_v0_tt<"tim3_dier", baseaddress, 0xc>,
+               registers::tim_tim3_sr_v0_tt<"tim3_sr", baseaddress, 0x10>,
+               registers::tim_tim2_egr_v0_tt<"tim3_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim3_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim3_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim3_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim3_ccmr2_alternate1", baseaddress, 0x1c>,
+               registers::tim_tim3_ccer_v0_tt<"tim3_ccer", baseaddress, 0x20>,
+               registers::tim_tim2_cnt_v0_tt<"tim3_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_alternate1_v0_tt<"tim3_cnt_alternate1", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim3_psc", baseaddress, 0x28>,
+               registers::tim_tim2_arr_v0_tt<"tim3_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim3_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim3_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim3_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim3_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_dcr_v0_tt<"tim3_dcr", baseaddress, 0x48>,
+               registers::tim_tim3_dmar_v0_tt<"tim3_dmar", baseaddress, 0x4c>,
+               registers::tim_tim3_af1_v0_tt<"tim3_af1", baseaddress, 0x60>,
+               registers::tim_tim3_tisel_v0_tt<"tim3_tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v00c_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim14_cr1_v0_tt<"tim15_cr1", baseaddress, 0x0>,
+               registers::tim_tim15_cr2_v0_tt<"tim15_cr2", baseaddress, 0x4>,
+               registers::tim_tim15_smcr_v0_tt<"tim15_smcr", baseaddress, 0x8>,
+               registers::tim_tim15_dier_v0_tt<"tim15_dier", baseaddress, 0xc>,
+               registers::tim_tim15_sr_v0_tt<"tim15_sr", baseaddress, 0x10>,
+               registers::tim_tim15_egr_v0_tt<"tim15_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim15_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim15_ccmr1_alternate1_v0_tt<"tim15_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim15_ccer_v0_tt<"tim15_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim15_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim15_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v0_tt<"tim15_arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"tim15_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v0_tt<"tim15_ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v0_tt<"tim15_ccr2", baseaddress, 0x38>,
+               registers::tim_tim16_bdtr_v0_tt<"tim15_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_dcr_v0_tt<"tim15_dcr", baseaddress, 0x48>,
+               registers::tim_tim3_dmar_v0_tt<"tim15_dmar", baseaddress, 0x4c>,
+               registers::tim_tim16_af1_v0_tt<"tim15_af1", baseaddress, 0x60>,
+               registers::tim_tim15_tisel_v0_tt<"tim15_tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v00d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v0_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v0_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v00_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v00_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v0_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v0_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -155,15 +360,15 @@ using tim_v05_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v06_t =
+using tim_v00e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v01_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -180,13 +385,13 @@ using tim_v06_t =
                registers::tim_dmar_v1_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v07_t =
+using tim_v00f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v1_tt<"cr1", baseaddress, 0x0>,
                registers::tim_dier_v02_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v2_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v02_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v02_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v2_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v01_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v2_tt<"ccer", baseaddress, 0x20>,
@@ -197,28 +402,28 @@ using tim_v07_t =
                registers::tim_or_v0_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v08_t =
+using tim_v010_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v2_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v2_tt<"cr2", baseaddress, 0x4>,
                registers::tim_dier_v03_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v3_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v03_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v03_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v3_tt<"egr", baseaddress, 0x14>,
                registers::tim_cnt_v0_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v09_t =
+using tim_v011_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v3_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v3_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v01_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v04_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v4_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v04_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v04_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v4_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v02_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v3_tt<"ccer", baseaddress, 0x20>,
@@ -233,14 +438,14 @@ using tim_v09_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v0a_t =
+using tim_v012_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v3_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
                registers::tim_dier_v05_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v5_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v05_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v05_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v5_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v01_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
@@ -254,15 +459,15 @@ using tim_v0a_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v0b_t =
+using tim_v013_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v0_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v0_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v00_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v00_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v0_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v3_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -281,15 +486,15 @@ using tim_v0b_t =
                registers::tim_bdtr_v0_tt<"bdtr", baseaddress, 0x44>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v0c_t =
+using tim_v014_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v02_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -306,15 +511,15 @@ using tim_v0c_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v0d_t =
+using tim_v015_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v3_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v2_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v01_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v07_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v6_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v06_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v06_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v6_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v02_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v4_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v6_tt<"ccer", baseaddress, 0x20>,
@@ -325,13 +530,13 @@ using tim_v0d_t =
                registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v0e_t =
+using tim_v016_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v1_tt<"cr1", baseaddress, 0x0>,
                registers::tim_dier_v02_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v2_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v02_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v02_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v2_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v01_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v2_tt<"ccer", baseaddress, 0x20>,
@@ -341,15 +546,15 @@ using tim_v0e_t =
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v0f_t =
+using tim_v017_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v1_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -366,15 +571,15 @@ using tim_v0f_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v10_t =
+using tim_v018_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v3_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v2_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v01_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v07_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v6_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v06_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v06_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v6_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v02_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v6_tt<"ccer", baseaddress, 0x20>,
@@ -385,14 +590,14 @@ using tim_v10_t =
                registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v11_t =
+using tim_v019_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v1_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v2_tt<"cr2", baseaddress, 0x4>,
                registers::tim_dier_v02_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v2_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v02_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v02_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v2_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v03_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v2_tt<"ccer", baseaddress, 0x20>,
@@ -402,15 +607,15 @@ using tim_v11_t =
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v12_t =
+using tim_v01a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v0_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v0_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v00_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v00_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v0_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -429,15 +634,15 @@ using tim_v12_t =
                registers::tim_bdtr_v0_tt<"bdtr", baseaddress, 0x44>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v13_t =
+using tim_v01b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -454,13 +659,13 @@ using tim_v13_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v14_t =
+using tim_v01c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v1_tt<"cr1", baseaddress, 0x0>,
                registers::tim_dier_v02_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v2_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v02_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v02_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v2_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v03_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v2_tt<"ccer", baseaddress, 0x20>,
@@ -470,15 +675,15 @@ using tim_v14_t =
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v15_t =
+using tim_v01d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -496,15 +701,15 @@ using tim_v15_t =
                registers::tim_tim2_or_v0_tt<"tim2_or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v16_t =
+using tim_v01e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -521,15 +726,15 @@ using tim_v16_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v17_t =
+using tim_v01f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -547,15 +752,15 @@ using tim_v17_t =
                registers::tim_tim2_or_v0_tt<"tim5_or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v18_t =
+using tim_v020_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v3_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v2_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v01_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v07_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v6_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v06_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v06_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v6_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v02_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v6_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v6_tt<"ccer", baseaddress, 0x20>,
@@ -566,15 +771,15 @@ using tim_v18_t =
                registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v19_t =
+using tim_v021_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v4_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v03_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v2_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -591,15 +796,15 @@ using tim_v19_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v1a_t =
+using tim_v022_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v5_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v04_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v04_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v4_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v04_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v04_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v4_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v3_tt<"ccer", baseaddress, 0x20>,
@@ -614,14 +819,14 @@ using tim_v1a_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v1b_t =
+using tim_v023_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
                registers::tim_dier_v05_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v7_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v07_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v07_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v7_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v05_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
@@ -636,28 +841,28 @@ using tim_v1b_t =
                registers::tim_or_v1_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v1c_t =
+using tim_v024_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v6_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v2_tt<"cr2", baseaddress, 0x4>,
                registers::tim_dier_v03_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v3_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v03_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v03_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v3_tt<"egr", baseaddress, 0x14>,
                registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v1d_t =
+using tim_v025_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v6_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v03_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v8_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v08_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v08_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v8_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -680,15 +885,168 @@ using tim_v1d_t =
                registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v1e_t =
+using tim_v026_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v03_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
+               registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
+               registers::tim_ccmr2_output_v2_tt<"ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_ccmr2_input_v0_tt<"ccmr2_input", baseaddress, 0x1c>,
+               registers::tim_ccer_v1_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_cnt_v2_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_arr_v2_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_ccr1_v2_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_ccr2_v2_tt<"ccr2", baseaddress, 0x38>,
+               registers::tim_ccr3_v2_tt<"ccr3", baseaddress, 0x3c>,
+               registers::tim_ccr4_v2_tt<"ccr4", baseaddress, 0x40>,
+               registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v027_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_v5_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v04_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v08_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v04_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v4_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_output_v06_tt<"ccmr1_output", baseaddress, 0x18>,
+               registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
+               registers::tim_ccer_v3_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>,
+               registers::tim_bdtr_v2_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v028_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_dier_v09_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v05_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v5_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_output_v07_tt<"ccmr1_output", baseaddress, 0x18>,
+               registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
+               registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_bdtr_v2_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
+               registers::tim_or_v3_tt<"or", baseaddress, 0x50>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v029_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_dier_v09_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v05_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v5_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_output_v07_tt<"ccmr1_output", baseaddress, 0x18>,
+               registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
+               registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_bdtr_v2_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v02a_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_v6_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v05_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v09_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v8_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
+               registers::tim_ccmr1_input_v0_tt<"ccmr1_input", baseaddress, 0x18>,
+               registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_ccmr2_input_v0_tt<"ccmr2_input", baseaddress, 0x1c>,
+               registers::tim_ccer_v7_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_rcr_v1_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>,
+               registers::tim_ccr3_v0_tt<"ccr3", baseaddress, 0x3c>,
+               registers::tim_ccr4_v0_tt<"ccr4", baseaddress, 0x40>,
+               registers::tim_bdtr_v1_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
+               registers::tim_ccmr3_output_v1_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
+               registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
+               registers::tim_or_v4_tt<"or", baseaddress, 0x60>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v02b_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_v6_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v05_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v09_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v8_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
+               registers::tim_ccmr1_input_v0_tt<"ccmr1_input", baseaddress, 0x18>,
+               registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_ccmr2_input_v0_tt<"ccmr2_input", baseaddress, 0x1c>,
+               registers::tim_ccer_v7_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_rcr_v1_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>,
+               registers::tim_ccr3_v0_tt<"ccr3", baseaddress, 0x3c>,
+               registers::tim_ccr4_v0_tt<"ccr4", baseaddress, 0x40>,
+               registers::tim_bdtr_v1_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
+               registers::tim_ccmr3_output_v1_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
+               registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
+               registers::tim_or_v5_tt<"or", baseaddress, 0x60>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v02c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -703,18 +1061,18 @@ using tim_v1e_t =
                registers::tim_ccr4_v2_tt<"ccr4", baseaddress, 0x40>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
-               registers::tim_or_v3_tt<"or", baseaddress, 0x50>>;
+               registers::tim_or_v6_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v1f_t =
+using tim_v02d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -732,15 +1090,15 @@ using tim_v1f_t =
                registers::tim_tim2_or_v0_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v20_t =
+using tim_v02e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -757,14 +1115,14 @@ using tim_v20_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v21_t =
+using tim_v02f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v3_tt<"cr1", baseaddress, 0x0>,
                registers::tim_smcr_v01_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v07_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v6_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v06_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v06_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v6_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v02_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v7_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v6_tt<"ccer", baseaddress, 0x20>,
@@ -775,13 +1133,38 @@ using tim_v21_t =
                registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v22_t =
+using tim_v030_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v03_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
+               registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
+               registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_ccmr2_input_v0_tt<"ccmr2_input", baseaddress, 0x1c>,
+               registers::tim_ccer_v1_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_cnt_v2_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_arr_v2_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_ccr1_v2_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_ccr2_v2_tt<"ccr2", baseaddress, 0x38>,
+               registers::tim_ccr3_v2_tt<"ccr3", baseaddress, 0x3c>,
+               registers::tim_ccr4_v2_tt<"ccr4", baseaddress, 0x40>,
+               registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v031_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v1_tt<"cr1", baseaddress, 0x0>,
                registers::tim_dier_v02_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v2_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v02_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v02_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v2_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v01_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v8_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v2_tt<"ccer", baseaddress, 0x20>,
@@ -791,13 +1174,13 @@ using tim_v22_t =
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v23_t =
+using tim_v032_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v1_tt<"cr1", baseaddress, 0x0>,
                registers::tim_dier_v02_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v2_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v02_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v02_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v2_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v01_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v8_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v2_tt<"ccer", baseaddress, 0x20>,
@@ -808,15 +1191,15 @@ using tim_v23_t =
                registers::tim_or_v0_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v24_t =
+using tim_v033_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -831,18 +1214,18 @@ using tim_v24_t =
                registers::tim_ccr4_v1_tt<"ccr4", baseaddress, 0x40>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
-               registers::tim_or_v3_tt<"or", baseaddress, 0x50>>;
+               registers::tim_or_v6_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v25_t =
+using tim_v034_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -859,15 +1242,15 @@ using tim_v25_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v26_t =
+using tim_v035_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -885,15 +1268,15 @@ using tim_v26_t =
                registers::tim_tim2_or_v0_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v27_t =
+using tim_v036_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v3_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v2_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v01_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v07_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v6_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v06_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v06_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v6_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v02_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v9_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v6_tt<"ccer", baseaddress, 0x20>,
@@ -904,15 +1287,15 @@ using tim_v27_t =
                registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v28_t =
+using tim_v037_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v1_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -927,18 +1310,18 @@ using tim_v28_t =
                registers::tim_ccr4_v1_tt<"ccr4", baseaddress, 0x40>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
-               registers::tim_or_v3_tt<"or", baseaddress, 0x50>>;
+               registers::tim_or_v6_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v29_t =
+using tim_v038_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v1_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -955,15 +1338,15 @@ using tim_v29_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v2a_t =
+using tim_v039_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v1_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -981,14 +1364,14 @@ using tim_v2a_t =
                registers::tim_tim2_or_v0_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v2b_t =
+using tim_v03a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v3_tt<"cr1", baseaddress, 0x0>,
                registers::tim_smcr_v01_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v07_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v6_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v06_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v06_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v6_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v02_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v9_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v6_tt<"ccer", baseaddress, 0x20>,
@@ -999,15 +1382,15 @@ using tim_v2b_t =
                registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v2c_t =
+using tim_v03b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v6_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v05_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v06_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v9_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v08_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v0a_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v8_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1029,27 +1412,27 @@ using tim_v2c_t =
                registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v2d_t =
+using tim_v03c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v2_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v2_tt<"cr2", baseaddress, 0x4>,
                registers::tim_dier_v03_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v3_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v03_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v03_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v3_tt<"egr", baseaddress, 0x14>,
                registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v2e_t =
+using tim_v03d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v3_tt<"cr1", baseaddress, 0x0>,
                registers::tim_smcr_v01_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v07_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v6_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v06_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v06_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v6_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v06_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v9_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v6_tt<"ccer", baseaddress, 0x20>,
@@ -1060,15 +1443,15 @@ using tim_v2e_t =
                registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v2f_t =
+using tim_v03e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v05_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v06_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v2_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1083,18 +1466,18 @@ using tim_v2f_t =
                registers::tim_ccr4_v1_tt<"ccr4", baseaddress, 0x40>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
-               registers::tim_or_v3_tt<"or", baseaddress, 0x50>>;
+               registers::tim_or_v6_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v30_t =
+using tim_v03f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v05_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v06_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v2_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1111,15 +1494,15 @@ using tim_v30_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v31_t =
+using tim_v040_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v05_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v06_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v2_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1134,16 +1517,16 @@ using tim_v31_t =
                registers::tim_ccr4_v1_tt<"ccr4", baseaddress, 0x40>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
-               registers::tim_or_v4_tt<"or", baseaddress, 0x50>>;
+               registers::tim_or_v7_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v32_t =
+using tim_v041_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v3_tt<"cr1", baseaddress, 0x0>,
                registers::tim_dier_v02_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v2_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v02_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v02_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v2_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v07_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v8_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v2_tt<"ccer", baseaddress, 0x20>,
@@ -1151,19 +1534,19 @@ using tim_v32_t =
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
-               registers::tim_smcr_v06_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v07_tt<"smcr", baseaddress, 0x8>,
                registers::tim_or_v1_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v33_t =
+using tim_v042_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v05_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v06_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1178,18 +1561,18 @@ using tim_v33_t =
                registers::tim_ccr4_v1_tt<"ccr4", baseaddress, 0x40>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
-               registers::tim_or_v3_tt<"or", baseaddress, 0x50>>;
+               registers::tim_or_v6_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v34_t =
+using tim_v043_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v05_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v06_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1206,15 +1589,15 @@ using tim_v34_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v35_t =
+using tim_v044_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v05_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v06_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1229,18 +1612,18 @@ using tim_v35_t =
                registers::tim_ccr4_v1_tt<"ccr4", baseaddress, 0x40>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
-               registers::tim_or_v4_tt<"or", baseaddress, 0x50>>;
+               registers::tim_or_v7_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v36_t =
+using tim_v045_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v0_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v05_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v06_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v0_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v00_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v00_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v0_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1262,15 +1645,15 @@ using tim_v36_t =
                registers::tim_ccr6_v0_tt<"crr6", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v37_t =
+using tim_v046_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v05_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v06_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v1_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1289,15 +1672,15 @@ using tim_v37_t =
                registers::tim_or2_v0_tt<"or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v38_t =
+using tim_v047_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v05_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v06_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v1_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1316,15 +1699,15 @@ using tim_v38_t =
                registers::tim_or2_v0_tt<"or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v39_t =
+using tim_v048_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v05_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v06_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v1_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1341,13 +1724,13 @@ using tim_v39_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v3a_t =
+using tim_v049_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v1_tt<"cr1", baseaddress, 0x0>,
                registers::tim_dier_v02_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v2_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v02_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v02_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v2_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v01_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v8_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v2_tt<"ccer", baseaddress, 0x20>,
@@ -1355,19 +1738,19 @@ using tim_v3a_t =
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
-               registers::tim_smcr_v07_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v08_tt<"smcr", baseaddress, 0x8>,
                registers::tim_or_v1_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v3b_t =
+using tim_v04a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v0_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v0_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v00_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v00_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v0_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1391,15 +1774,15 @@ using tim_v3b_t =
                registers::tim_af2_v0_tt<"af2", baseaddress, 0x64>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v3c_t =
+using tim_v04b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v1_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1418,15 +1801,15 @@ using tim_v3c_t =
                registers::tim_or2_v0_tt<"or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v3d_t =
+using tim_v04c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v1_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1445,15 +1828,15 @@ using tim_v3d_t =
                registers::tim_or2_v0_tt<"or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v3e_t =
+using tim_v04d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v0_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v0_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v00_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v00_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v0_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1475,14 +1858,14 @@ using tim_v3e_t =
                registers::tim_ccr6_v0_tt<"crr6", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v3f_t =
+using tim_v04e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_dier_v08_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v7_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v07_tt<"egr", baseaddress, 0x14>,
+               registers::tim_dier_v0a_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v07_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v7_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v08_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
@@ -1491,22 +1874,22 @@ using tim_v3f_t =
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
                registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
-               registers::tim_bdtr_v2_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_bdtr_v3_tt<"bdtr", baseaddress, 0x44>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_af1_v1_tt<"af1", baseaddress, 0x60>,
                registers::tim_tisel_v0_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v40_t =
+using tim_v04f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v6_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v08_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v09_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_va_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v08_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v0b_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v8_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1520,11 +1903,11 @@ using tim_v40_t =
                registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>,
                registers::tim_ccr3_v0_tt<"ccr3", baseaddress, 0x3c>,
                registers::tim_ccr4_v0_tt<"ccr4", baseaddress, 0x40>,
-               registers::tim_bdtr_v3_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_bdtr_v4_tt<"bdtr", baseaddress, 0x44>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_or1_v1_tt<"or1", baseaddress, 0x50>,
-               registers::tim_ccmr3_output_v1_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_ccmr3_output_v2_tt<"ccmr3_output", baseaddress, 0x54>,
                registers::tim_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
                registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
                registers::tim_af1_v2_tt<"af1", baseaddress, 0x60>,
@@ -1532,13 +1915,13 @@ using tim_v40_t =
                registers::tim_tisel_v1_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v41_t =
+using tim_v050_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
                registers::tim_dier_v02_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v2_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v02_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v02_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v2_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v05_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v8_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v2_tt<"ccer", baseaddress, 0x20>,
@@ -1549,15 +1932,15 @@ using tim_v41_t =
                registers::tim_tisel_v2_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v42_t =
+using tim_v051_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v09_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v0a_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1577,7 +1960,7 @@ using tim_v42_t =
                registers::tim_tisel_v3_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v43_t =
+using tim_v052_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v0_tt<"tim1_cr1", baseaddress, 0x0>,
@@ -1602,7 +1985,7 @@ using tim_v43_t =
                registers::tim_tim1_bdtr_v0_tt<"tim1_bdtr", baseaddress, 0x44>,
                registers::tim_tim1_dcr_v0_tt<"tim1_dcr", baseaddress, 0x48>,
                registers::tim_tim1_dmar_v0_tt<"tim1_dmar", baseaddress, 0x4c>,
-               registers::tim_ccmr3_output_v1_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_ccmr3_output_v2_tt<"ccmr3_output", baseaddress, 0x54>,
                registers::tim_tim1_ccr5_v0_tt<"tim1_ccr5", baseaddress, 0x58>,
                registers::tim_ccr6_v0_tt<"tim1_ccr6", baseaddress, 0x5c>,
                registers::tim_tim1_af1_v0_tt<"tim1_af1", baseaddress, 0x60>,
@@ -1610,7 +1993,7 @@ using tim_v43_t =
                registers::tim_tim1_tisel_v0_tt<"tim1_tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v44_t =
+using tim_v053_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v0_tt<"cr1", baseaddress, 0x0>,
@@ -1618,7 +2001,7 @@ using tim_v44_t =
                registers::tim_tim1_smcr_v0_tt<"smcr", baseaddress, 0x8>,
                registers::tim_tim3_dier_v0_tt<"dier", baseaddress, 0xc>,
                registers::tim_tim3_sr_v0_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v09_tt<"egr", baseaddress, 0x14>,
+               registers::tim_tim2_egr_v0_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v09_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1626,37 +2009,37 @@ using tim_v44_t =
                registers::tim_tim3_ccer_v0_tt<"ccer", baseaddress, 0x20>,
                registers::tim_cnt_v1_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"ccr4", baseaddress, 0x40>,
                registers::tim_tim1_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_tim3_af1_v0_tt<"af1", baseaddress, 0x60>,
                registers::tim_tim3_tisel_v0_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v45_t =
+using tim_v054_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v8_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v7_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_dier_v09_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_vb_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v0a_tt<"egr", baseaddress, 0x14>,
+               registers::tim_dier_v0b_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v0c_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v9_tt<"egr", baseaddress, 0x14>,
                registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v46_t =
+using tim_v055_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim14_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_tim14_dier_v0_tt<"dier", baseaddress, 0xc>,
                registers::tim_tim14_sr_v0_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v0b_tt<"egr", baseaddress, 0x14>,
+               registers::tim_tim14_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_tim14_ccmr1_output_v0_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim14_ccmr1_input_v0_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_tim14_ccer_v0_tt<"ccer", baseaddress, 0x20>,
@@ -1667,18 +2050,18 @@ using tim_v46_t =
                registers::tim_tim14_tisel_v0_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v47_t =
+using tim_v056_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim14_cr1_v0_tt<"cr1", baseaddress, 0x0>,
-               registers::tim_cr2_v8_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v0a_tt<"smcr", baseaddress, 0x8>,
-               registers::tim_dier_v0a_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_vc_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v0c_tt<"egr", baseaddress, 0x14>,
+               registers::tim_tim15_cr2_v0_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v0b_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v0c_tt<"dier", baseaddress, 0xc>,
+               registers::tim_tim15_sr_v0_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_va_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0a_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim1_ccmr1_input_v0_tt<"ccmr1_input", baseaddress, 0x18>,
-               registers::tim_ccer_v8_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_tim15_ccer_v0_tt<"ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
@@ -1689,17 +2072,17 @@ using tim_v47_t =
                registers::tim_tim1_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_tim16_af1_v0_tt<"af1", baseaddress, 0x60>,
-               registers::tim_tisel_v4_tt<"tisel", baseaddress, 0x68>>;
+               registers::tim_tim15_tisel_v0_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v48_t =
+using tim_v057_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim14_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_tim16_cr2_v0_tt<"cr2", baseaddress, 0x4>,
                registers::tim_tim16_dier_v0_tt<"dier", baseaddress, 0xc>,
                registers::tim_tim16_sr_v0_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v0d_tt<"egr", baseaddress, 0x14>,
+               registers::tim_tim16_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_tim14_ccmr1_output_v0_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim14_ccmr1_input_v0_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_tim16_ccer_v0_tt<"ccer", baseaddress, 0x20>,
@@ -1715,7 +2098,7 @@ using tim_v48_t =
                registers::tim_tim14_tisel_v0_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v49_t =
+using tim_v058_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v0_tt<"tim1_cr1", baseaddress, 0x0>,
@@ -1741,7 +2124,7 @@ using tim_v49_t =
                registers::tim_tim1_dcr_v0_tt<"tim1_dcr", baseaddress, 0x48>,
                registers::tim_tim1_dmar_v0_tt<"tim1_dmar", baseaddress, 0x4c>,
                registers::tim_tim1_or1_v0_tt<"tim1_or1", baseaddress, 0x50>,
-               registers::tim_ccmr3_output_v1_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_ccmr3_output_v2_tt<"ccmr3_output", baseaddress, 0x54>,
                registers::tim_tim1_ccr5_v0_tt<"tim1_ccr5", baseaddress, 0x58>,
                registers::tim_ccr6_v0_tt<"tim1_ccr6", baseaddress, 0x5c>,
                registers::tim_tim1_af1_v1_tt<"tim1_af1", baseaddress, 0x60>,
@@ -1749,7 +2132,7 @@ using tim_v49_t =
                registers::tim_tim1_tisel_v0_tt<"tim1_tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v4a_t =
+using tim_v059_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v0_tt<"cr1", baseaddress, 0x0>,
@@ -1757,39 +2140,39 @@ using tim_v4a_t =
                registers::tim_tim1_smcr_v0_tt<"smcr", baseaddress, 0x8>,
                registers::tim_tim3_dier_v0_tt<"dier", baseaddress, 0xc>,
                registers::tim_tim3_sr_v0_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v09_tt<"egr", baseaddress, 0x14>,
+               registers::tim_tim2_egr_v0_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v09_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
                registers::tim_ccmr2_input_v2_tt<"ccmr2_input", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"ccer", baseaddress, 0x20>,
                registers::tim_cnt_v1_tt<"cnt", baseaddress, 0x24>,
-               registers::tim_cnt_alternate5_v0_tt<"cnt_alternate5", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_alternate1_v0_tt<"cnt_alternate5", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"ccr4", baseaddress, 0x40>,
                registers::tim_tim1_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_tim1_or1_v0_tt<"or1", baseaddress, 0x50>,
                registers::tim_tim3_af1_v0_tt<"af1", baseaddress, 0x60>,
-               registers::tim_tisel_v4_tt<"tisel", baseaddress, 0x68>>;
+               registers::tim_tim15_tisel_v0_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v4b_t =
+using tim_v05a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim14_cr1_v0_tt<"cr1", baseaddress, 0x0>,
-               registers::tim_cr2_v8_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v0a_tt<"smcr", baseaddress, 0x8>,
-               registers::tim_dier_v0a_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_vc_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v0c_tt<"egr", baseaddress, 0x14>,
+               registers::tim_tim15_cr2_v0_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v0b_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v0c_tt<"dier", baseaddress, 0xc>,
+               registers::tim_tim15_sr_v0_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_va_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0a_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim1_ccmr1_input_v0_tt<"ccmr1_input", baseaddress, 0x18>,
-               registers::tim_ccer_v8_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_tim15_ccer_v0_tt<"ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
@@ -1800,17 +2183,17 @@ using tim_v4b_t =
                registers::tim_tim1_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_af1_v4_tt<"af1", baseaddress, 0x60>,
-               registers::tim_tisel_v4_tt<"tisel", baseaddress, 0x68>>;
+               registers::tim_tim15_tisel_v0_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v4c_t =
+using tim_v05b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim14_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_tim16_cr2_v0_tt<"cr2", baseaddress, 0x4>,
                registers::tim_tim16_dier_v0_tt<"dier", baseaddress, 0xc>,
                registers::tim_tim16_sr_v0_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v0d_tt<"egr", baseaddress, 0x14>,
+               registers::tim_tim16_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_tim14_ccmr1_output_v0_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim14_ccmr1_input_v0_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_tim16_ccer_v0_tt<"ccer", baseaddress, 0x20>,
@@ -1826,18 +2209,18 @@ using tim_v4c_t =
                registers::tim_tim14_tisel_v0_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v4d_t =
+using tim_v05c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim14_cr1_v0_tt<"cr1", baseaddress, 0x0>,
-               registers::tim_cr2_v8_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v0a_tt<"smcr", baseaddress, 0x8>,
-               registers::tim_dier_v0a_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_vc_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v0c_tt<"egr", baseaddress, 0x14>,
+               registers::tim_tim15_cr2_v0_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v0b_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v0c_tt<"dier", baseaddress, 0xc>,
+               registers::tim_tim15_sr_v0_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_va_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0a_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim1_ccmr1_input_v0_tt<"ccmr1_input", baseaddress, 0x18>,
-               registers::tim_ccer_v8_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_tim15_ccer_v0_tt<"ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
@@ -1849,15 +2232,15 @@ using tim_v4d_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v4e_t =
+using tim_v05d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v6_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v08_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v09_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_va_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v08_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v0b_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v8_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -1871,38 +2254,38 @@ using tim_v4e_t =
                registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>,
                registers::tim_ccr3_v0_tt<"ccr3", baseaddress, 0x3c>,
                registers::tim_ccr4_v0_tt<"ccr4", baseaddress, 0x40>,
-               registers::tim_bdtr_v3_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_bdtr_v4_tt<"bdtr", baseaddress, 0x44>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_or1_v1_tt<"or1", baseaddress, 0x50>,
-               registers::tim_ccmr3_output_v1_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_ccmr3_output_v2_tt<"ccmr3_output", baseaddress, 0x54>,
                registers::tim_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
                registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
                registers::tim_af1_v2_tt<"af1", baseaddress, 0x60>,
                registers::tim_af2_v1_tt<"af2", baseaddress, 0x64>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v4f_t =
+using tim_v05e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v6_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v2_tt<"cr2", baseaddress, 0x4>,
                registers::tim_dier_v03_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v3_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v03_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v03_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v3_tt<"egr", baseaddress, 0x14>,
                registers::tim_cnt_v4_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v50_t =
+using tim_v05f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_dier_v08_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v7_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v07_tt<"egr", baseaddress, 0x14>,
+               registers::tim_dier_v0a_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v07_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v7_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v08_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
@@ -1911,25 +2294,25 @@ using tim_v50_t =
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
                registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
-               registers::tim_bdtr_v2_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_bdtr_v3_tt<"bdtr", baseaddress, 0x44>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_af1_v1_tt<"af1", baseaddress, 0x60>,
                registers::tim_tisel_v3_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v51_t =
+using tim_v060_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim14_cr1_v0_tt<"cr1", baseaddress, 0x0>,
-               registers::tim_cr2_v8_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v0a_tt<"smcr", baseaddress, 0x8>,
-               registers::tim_dier_v0a_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_vc_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v0c_tt<"egr", baseaddress, 0x14>,
+               registers::tim_tim15_cr2_v0_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v0b_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v0c_tt<"dier", baseaddress, 0xc>,
+               registers::tim_tim15_sr_v0_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_va_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0a_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim1_ccmr1_input_v0_tt<"ccmr1_input", baseaddress, 0x18>,
-               registers::tim_ccer_v8_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_tim15_ccer_v0_tt<"ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
@@ -1940,22 +2323,22 @@ using tim_v51_t =
                registers::tim_tim1_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_af1_v5_tt<"af1", baseaddress, 0x60>,
-               registers::tim_tisel_v4_tt<"tisel", baseaddress, 0x68>>;
+               registers::tim_tim15_tisel_v0_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v52_t =
+using tim_v061_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim1_cr1", baseaddress, 0x0>,
                registers::tim_tim1_cr2_v1_tt<"tim1_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v1_tt<"tim1_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v2_tt<"tim1_smcr", baseaddress, 0x8>,
                registers::tim_tim1_dier_v1_tt<"tim1_dier", baseaddress, 0xc>,
                registers::tim_tim1_sr_v1_tt<"tim1_sr", baseaddress, 0x10>,
                registers::tim_tim1_egr_v1_tt<"tim1_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim1_ccmr1", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim1_ccmr1_alternate", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim1_ccmr1_alternate", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim1_ccmr2", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim1_ccmr2_alternate", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim1_ccmr2_alternate", baseaddress, 0x1c>,
                registers::tim_tim1_ccer_v1_tt<"tim1_ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"tim1_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim1_psc", baseaddress, 0x28>,
@@ -1978,27 +2361,27 @@ using tim_v52_t =
                registers::tim_tim1_dmar_v0_tt<"tim1_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v53_t =
+using tim_v062_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim2_cr1", baseaddress, 0x0>,
                registers::tim_tim2_cr2_v0_tt<"tim2_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v1_tt<"tim2_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v2_tt<"tim2_smcr", baseaddress, 0x8>,
                registers::tim_tim2_dier_v0_tt<"tim2_dier", baseaddress, 0xc>,
                registers::tim_tim2_sr_v0_tt<"tim2_sr", baseaddress, 0x10>,
-               registers::tim_egr_v09_tt<"tim2_egr", baseaddress, 0x14>,
+               registers::tim_tim2_egr_v0_tt<"tim2_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim2_ccmr1", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim2_ccmr1_alternate", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim2_ccmr1_alternate", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim2_ccmr2", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim2_ccmr2_alternate", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim2_ccmr2_alternate", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim2_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v0_tt<"tim2_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v1_tt<"tim2_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim2_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim2_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim2_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim2_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim2_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim2_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim2_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim2_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim2_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim2_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim2_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_ecr_v0_tt<"tim2_ecr", baseaddress, 0x58>,
                registers::tim_tim1_tisel_v0_tt<"tim2_tisel", baseaddress, 0x5c>,
                registers::tim_tim3_af1_v0_tt<"tim2_af1", baseaddress, 0x60>,
@@ -2007,19 +2390,19 @@ using tim_v53_t =
                registers::tim_tim1_dmar_v0_tt<"tim2_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v54_t =
+using tim_v063_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim3_cr1", baseaddress, 0x0>,
                registers::tim_tim2_cr2_v0_tt<"tim3_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v1_tt<"tim3_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v2_tt<"tim3_smcr", baseaddress, 0x8>,
                registers::tim_tim2_dier_v0_tt<"tim3_dier", baseaddress, 0xc>,
                registers::tim_tim2_sr_v0_tt<"tim3_sr", baseaddress, 0x10>,
-               registers::tim_egr_v09_tt<"tim3_egr", baseaddress, 0x14>,
+               registers::tim_tim2_egr_v0_tt<"tim3_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim3_ccmr1", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim3_ccmr1_alternate", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim3_ccmr1_alternate", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim3_ccmr2", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim3_ccmr2_alternate", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim3_ccmr2_alternate", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim3_ccer", baseaddress, 0x20>,
                registers::tim_tim3_cnt_alternate_v0_tt<"tim3_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim3_psc", baseaddress, 0x28>,
@@ -2036,40 +2419,40 @@ using tim_v54_t =
                registers::tim_tim1_dmar_v0_tt<"tim3_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v55_t =
+using tim_v064_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim6_cr1_v0_tt<"tim6_cr1", baseaddress, 0x0>,
                registers::tim_cr2_v7_tt<"tim6_cr2", baseaddress, 0x4>,
-               registers::tim_dier_v09_tt<"tim6_dier", baseaddress, 0xc>,
-               registers::tim_sr_vb_tt<"tim6_sr", baseaddress, 0x10>,
-               registers::tim_egr_v0a_tt<"tim6_egr", baseaddress, 0x14>,
+               registers::tim_dier_v0b_tt<"tim6_dier", baseaddress, 0xc>,
+               registers::tim_sr_v0c_tt<"tim6_sr", baseaddress, 0x10>,
+               registers::tim_egr_v9_tt<"tim6_egr", baseaddress, 0x14>,
                registers::tim_tim1_cnt_v0_tt<"tim6_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim6_psc", baseaddress, 0x28>,
                registers::tim_tim1_arr_v1_tt<"tim6_arr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v56_t =
+using tim_v065_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim5_cr1", baseaddress, 0x0>,
                registers::tim_tim2_cr2_v0_tt<"tim5_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v1_tt<"tim5_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v2_tt<"tim5_smcr", baseaddress, 0x8>,
                registers::tim_tim2_dier_v0_tt<"tim5_dier", baseaddress, 0xc>,
                registers::tim_tim2_sr_v0_tt<"tim5_sr", baseaddress, 0x10>,
-               registers::tim_egr_v09_tt<"tim5_egr", baseaddress, 0x14>,
+               registers::tim_tim2_egr_v0_tt<"tim5_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim5_ccmr1", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim5_ccmr1_alternate", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim5_ccmr1_alternate", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim5_ccmr2", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim5_ccmr2_alternate", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim5_ccmr2_alternate", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim5_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v0_tt<"tim5_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v1_tt<"tim5_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim5_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim5_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim5_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim5_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim5_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim5_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim5_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim5_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim5_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim5_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim5_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_ecr_v0_tt<"tim5_ecr", baseaddress, 0x58>,
                registers::tim_tim1_tisel_v0_tt<"tim5_tisel", baseaddress, 0x5c>,
                registers::tim_tim3_af1_v0_tt<"tim5_af1", baseaddress, 0x60>,
@@ -2078,14 +2461,14 @@ using tim_v56_t =
                registers::tim_tim1_dmar_v0_tt<"tim5_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v57_t =
+using tim_v066_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim16_cr1", baseaddress, 0x0>,
                registers::tim_tim16_cr2_v0_tt<"tim16_cr2", baseaddress, 0x4>,
                registers::tim_tim16_dier_v0_tt<"tim16_dier", baseaddress, 0xc>,
                registers::tim_tim16_sr_v0_tt<"tim16_sr", baseaddress, 0x10>,
-               registers::tim_egr_v0d_tt<"tim16_egr", baseaddress, 0x14>,
+               registers::tim_tim16_egr_v1_tt<"tim16_egr", baseaddress, 0x14>,
                registers::tim_tim14_ccmr1_input_v0_tt<"tim16_ccmr1", baseaddress, 0x18>,
                registers::tim_tim16_ccmr1_alternate_v0_tt<"tim16_ccmr1_alternate", baseaddress, 0x18>,
                registers::tim_tim16_ccer_v0_tt<"tim16_ccer", baseaddress, 0x20>,
@@ -2104,15 +2487,15 @@ using tim_v57_t =
                registers::tim_tim1_dmar_v0_tt<"tim16_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v58_t =
+using tim_v067_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v9_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v5_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v0b_tt<"smcr", baseaddress, 0x8>,
-               registers::tim_dier_v0b_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v4_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v04_tt<"egr", baseaddress, 0x14>,
+               registers::tim_smcr_v0c_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v08_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v04_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v4_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0b_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v3_tt<"ccer", baseaddress, 0x20>,
@@ -2122,7 +2505,7 @@ using tim_v58_t =
                registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
                registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>,
-               registers::tim_bdtr_v2_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_bdtr_v3_tt<"bdtr", baseaddress, 0x44>,
                registers::tim_dtr2_v0_tt<"dtr2", baseaddress, 0x54>,
                registers::tim_tisel_v3_tt<"tisel", baseaddress, 0x5c>,
                registers::tim_af1_v6_tt<"af1", baseaddress, 0x60>,
@@ -2131,19 +2514,19 @@ using tim_v58_t =
                registers::tim_dmar_v2_tt<"dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v59_t =
+using tim_v068_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim1_cr1", baseaddress, 0x0>,
                registers::tim_tim1_cr2_v1_tt<"tim1_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v1_tt<"tim1_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v2_tt<"tim1_smcr", baseaddress, 0x8>,
                registers::tim_tim1_dier_v1_tt<"tim1_dier", baseaddress, 0xc>,
                registers::tim_tim1_sr_v1_tt<"tim1_sr", baseaddress, 0x10>,
                registers::tim_tim1_egr_v0_tt<"tim1_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim1_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim1_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim1_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim1_ccmr2_input", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim1_ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim1_ccmr2_output", baseaddress, 0x1c>,
                registers::tim_tim1_ccer_v1_tt<"tim1_ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"tim1_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim1_psc", baseaddress, 0x28>,
@@ -2166,12 +2549,12 @@ using tim_v59_t =
                registers::tim_tim1_dmar_v0_tt<"tim1_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v5a_t =
+using tim_v069_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim2_cr1", baseaddress, 0x0>,
                registers::tim_tim2_cr2_v1_tt<"tim2_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v1_tt<"tim2_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v2_tt<"tim2_smcr", baseaddress, 0x8>,
                registers::tim_tim2_dier_v0_tt<"tim2_dier", baseaddress, 0xc>,
                registers::tim_tim2_sr_v0_tt<"tim2_sr", baseaddress, 0x10>,
                registers::tim_tim3_egr_v0_tt<"tim2_egr", baseaddress, 0x14>,
@@ -2180,13 +2563,13 @@ using tim_v5a_t =
                registers::tim_tim1_ccmr2_input_v0_tt<"tim2_ccmr2_input", baseaddress, 0x1c>,
                registers::tim_tim1_ccmr2_output_v0_tt<"tim2_ccmr2_output", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim2_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v1_tt<"tim2_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v0_tt<"tim2_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim2_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim2_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim2_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim2_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim2_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim2_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim2_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim2_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim2_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim2_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim2_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_ecr_v1_tt<"tim2_ecr", baseaddress, 0x58>,
                registers::tim_tim1_tisel_v0_tt<"tim2_tisel", baseaddress, 0x5c>,
                registers::tim_tim3_af1_v0_tt<"tim2_af1", baseaddress, 0x60>,
@@ -2195,7 +2578,7 @@ using tim_v5a_t =
                registers::tim_tim1_dmar_v0_tt<"tim2_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v5b_t =
+using tim_v06a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim3_cr1", baseaddress, 0x0>,
@@ -2224,33 +2607,259 @@ using tim_v5b_t =
                registers::tim_tim1_dmar_v0_tt<"tim3_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v5c_t =
+using tim_v06b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim6_cr1_v0_tt<"tim6_cr1", baseaddress, 0x0>,
                registers::tim_cr2_v7_tt<"tim6_cr2", baseaddress, 0x4>,
-               registers::tim_dier_v09_tt<"tim6_dier", baseaddress, 0xc>,
-               registers::tim_sr_vb_tt<"tim6_sr", baseaddress, 0x10>,
+               registers::tim_dier_v0b_tt<"tim6_dier", baseaddress, 0xc>,
+               registers::tim_sr_v0c_tt<"tim6_sr", baseaddress, 0x10>,
                registers::tim_tim6_egr_v0_tt<"tim6_egr", baseaddress, 0x14>,
                registers::tim_tim1_cnt_v0_tt<"tim6_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim6_psc", baseaddress, 0x28>,
                registers::tim_tim1_arr_v1_tt<"tim6_arr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v5d_t =
+using tim_v06c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim6_cr1_v0_tt<"tim7_cr1", baseaddress, 0x0>,
                registers::tim_cr2_v7_tt<"tim7_cr2", baseaddress, 0x4>,
-               registers::tim_dier_v09_tt<"tim7_dier", baseaddress, 0xc>,
-               registers::tim_sr_vb_tt<"tim7_sr", baseaddress, 0x10>,
+               registers::tim_dier_v0b_tt<"tim7_dier", baseaddress, 0xc>,
+               registers::tim_sr_v0c_tt<"tim7_sr", baseaddress, 0x10>,
                registers::tim_tim6_egr_v0_tt<"tim7_egr", baseaddress, 0x14>,
                registers::tim_tim1_cnt_v0_tt<"tim7_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim7_psc", baseaddress, 0x28>,
                registers::tim_tim1_arr_v1_tt<"tim7_arr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v5e_t =
+using tim_v06d_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v1_tt<"tim1_cr1", baseaddress, 0x0>,
+               registers::tim_tim1_cr2_v1_tt<"tim1_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v2_tt<"tim1_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_dier_v1_tt<"tim1_dier", baseaddress, 0xc>,
+               registers::tim_tim1_sr_v1_tt<"tim1_sr", baseaddress, 0x10>,
+               registers::tim_tim1_egr_v1_tt<"tim1_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim1_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim1_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim1_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim1_ccmr2_alternate1", baseaddress, 0x1c>,
+               registers::tim_tim1_ccer_v1_tt<"tim1_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim1_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim1_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim1_arr", baseaddress, 0x2c>,
+               registers::tim_tim1_rcr_v0_tt<"tim1_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v1_tt<"tim1_ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v1_tt<"tim1_ccr2", baseaddress, 0x38>,
+               registers::tim_tim1_ccr3_v1_tt<"tim1_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim1_ccr4_v1_tt<"tim1_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_bdtr_v0_tt<"tim1_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_ccr5_v1_tt<"tim1_ccr5", baseaddress, 0x48>,
+               registers::tim_tim1_ccr6_v1_tt<"tim1_ccr6", baseaddress, 0x4c>,
+               registers::tim_tim1_ccmr3_v1_tt<"tim1_ccmr3", baseaddress, 0x50>,
+               registers::tim_tim1_dtr2_v0_tt<"tim1_dtr2", baseaddress, 0x54>,
+               registers::tim_tim1_ecr_v1_tt<"tim1_ecr", baseaddress, 0x58>,
+               registers::tim_tim1_tisel_v0_tt<"tim1_tisel", baseaddress, 0x5c>,
+               registers::tim_tim1_af1_v2_tt<"tim1_af1", baseaddress, 0x60>,
+               registers::tim_tim1_af2_v2_tt<"tim1_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim1_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim1_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v06e_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v1_tt<"tim2_cr1", baseaddress, 0x0>,
+               registers::tim_tim2_cr2_v0_tt<"tim2_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v2_tt<"tim2_smcr", baseaddress, 0x8>,
+               registers::tim_tim2_dier_v0_tt<"tim2_dier", baseaddress, 0xc>,
+               registers::tim_tim2_sr_v0_tt<"tim2_sr", baseaddress, 0x10>,
+               registers::tim_tim2_egr_v0_tt<"tim2_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim2_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim2_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim2_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim2_ccmr2_alternate1", baseaddress, 0x1c>,
+               registers::tim_tim3_ccer_v0_tt<"tim2_ccer", baseaddress, 0x20>,
+               registers::tim_tim2_cnt_v1_tt<"tim2_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim2_psc", baseaddress, 0x28>,
+               registers::tim_tim2_arr_v0_tt<"tim2_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim2_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim2_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim2_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim2_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_ecr_v1_tt<"tim2_ecr", baseaddress, 0x58>,
+               registers::tim_tim1_tisel_v0_tt<"tim2_tisel", baseaddress, 0x5c>,
+               registers::tim_tim3_af1_v0_tt<"tim2_af1", baseaddress, 0x60>,
+               registers::tim_tim2_af2_v0_tt<"tim2_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim2_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim2_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v06f_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v1_tt<"tim3_cr1", baseaddress, 0x0>,
+               registers::tim_tim2_cr2_v0_tt<"tim3_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v2_tt<"tim3_smcr", baseaddress, 0x8>,
+               registers::tim_tim2_dier_v0_tt<"tim3_dier", baseaddress, 0xc>,
+               registers::tim_tim2_sr_v0_tt<"tim3_sr", baseaddress, 0x10>,
+               registers::tim_tim2_egr_v0_tt<"tim3_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim3_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim3_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim3_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim3_ccmr2_alternate1", baseaddress, 0x1c>,
+               registers::tim_tim3_ccer_v0_tt<"tim3_ccer", baseaddress, 0x20>,
+               registers::tim_tim3_cnt_alternate_v0_tt<"tim3_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim3_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim3_arr", baseaddress, 0x2c>,
+               registers::tim_tim1_ccr1_v1_tt<"tim3_ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v1_tt<"tim3_ccr2", baseaddress, 0x38>,
+               registers::tim_tim1_ccr3_v1_tt<"tim3_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim1_ccr4_v1_tt<"tim3_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_ecr_v1_tt<"tim3_ecr", baseaddress, 0x58>,
+               registers::tim_tim1_tisel_v0_tt<"tim3_tisel", baseaddress, 0x5c>,
+               registers::tim_tim3_af1_v0_tt<"tim3_af1", baseaddress, 0x60>,
+               registers::tim_tim2_af2_v0_tt<"tim3_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim3_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim3_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v070_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v1_tt<"tim4_cr1", baseaddress, 0x0>,
+               registers::tim_tim2_cr2_v0_tt<"tim4_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v2_tt<"tim4_smcr", baseaddress, 0x8>,
+               registers::tim_tim2_dier_v0_tt<"tim4_dier", baseaddress, 0xc>,
+               registers::tim_tim2_sr_v0_tt<"tim4_sr", baseaddress, 0x10>,
+               registers::tim_tim2_egr_v0_tt<"tim4_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim4_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim4_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim4_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim4_ccmr2_alternate1", baseaddress, 0x1c>,
+               registers::tim_tim3_ccer_v0_tt<"tim4_ccer", baseaddress, 0x20>,
+               registers::tim_tim3_cnt_alternate_v0_tt<"tim4_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim4_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim4_arr", baseaddress, 0x2c>,
+               registers::tim_tim1_ccr1_v1_tt<"tim4_ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v1_tt<"tim4_ccr2", baseaddress, 0x38>,
+               registers::tim_tim1_ccr3_v1_tt<"tim4_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim1_ccr4_v1_tt<"tim4_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_ecr_v1_tt<"tim4_ecr", baseaddress, 0x58>,
+               registers::tim_tim1_tisel_v0_tt<"tim4_tisel", baseaddress, 0x5c>,
+               registers::tim_tim3_af1_v0_tt<"tim4_af1", baseaddress, 0x60>,
+               registers::tim_tim2_af2_v0_tt<"tim4_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim4_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim4_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v071_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v1_tt<"tim5_cr1", baseaddress, 0x0>,
+               registers::tim_tim2_cr2_v0_tt<"tim5_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v2_tt<"tim5_smcr", baseaddress, 0x8>,
+               registers::tim_tim2_dier_v0_tt<"tim5_dier", baseaddress, 0xc>,
+               registers::tim_tim2_sr_v0_tt<"tim5_sr", baseaddress, 0x10>,
+               registers::tim_tim2_egr_v0_tt<"tim5_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim5_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim5_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim5_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim5_ccmr2_alternate1", baseaddress, 0x1c>,
+               registers::tim_tim3_ccer_v0_tt<"tim5_ccer", baseaddress, 0x20>,
+               registers::tim_tim2_cnt_v1_tt<"tim5_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim5_psc", baseaddress, 0x28>,
+               registers::tim_tim2_arr_v0_tt<"tim5_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim5_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim5_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim5_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim5_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_ecr_v1_tt<"tim5_ecr", baseaddress, 0x58>,
+               registers::tim_tim1_tisel_v0_tt<"tim5_tisel", baseaddress, 0x5c>,
+               registers::tim_tim3_af1_v0_tt<"tim5_af1", baseaddress, 0x60>,
+               registers::tim_tim2_af2_v0_tt<"tim5_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim5_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim5_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v072_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim6_cr1_v0_tt<"tim7_cr1", baseaddress, 0x0>,
+               registers::tim_cr2_v7_tt<"tim7_cr2", baseaddress, 0x4>,
+               registers::tim_dier_v0b_tt<"tim7_dier", baseaddress, 0xc>,
+               registers::tim_sr_v0c_tt<"tim7_sr", baseaddress, 0x10>,
+               registers::tim_egr_v9_tt<"tim7_egr", baseaddress, 0x14>,
+               registers::tim_tim1_cnt_v0_tt<"tim7_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim7_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim7_arr", baseaddress, 0x2c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v073_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v1_tt<"tim8_cr1", baseaddress, 0x0>,
+               registers::tim_tim1_cr2_v1_tt<"tim8_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v2_tt<"tim8_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_dier_v1_tt<"tim8_dier", baseaddress, 0xc>,
+               registers::tim_tim1_sr_v1_tt<"tim8_sr", baseaddress, 0x10>,
+               registers::tim_tim1_egr_v1_tt<"tim8_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim8_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim8_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim8_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim8_ccmr2_alternate1", baseaddress, 0x1c>,
+               registers::tim_tim1_ccer_v1_tt<"tim8_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim8_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim8_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim8_arr", baseaddress, 0x2c>,
+               registers::tim_tim1_rcr_v0_tt<"tim8_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v1_tt<"tim8_ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v1_tt<"tim8_ccr2", baseaddress, 0x38>,
+               registers::tim_tim1_ccr3_v1_tt<"tim8_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim1_ccr4_v1_tt<"tim8_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_bdtr_v0_tt<"tim8_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_ccr5_v1_tt<"tim8_ccr5", baseaddress, 0x48>,
+               registers::tim_tim1_ccr6_v1_tt<"tim8_ccr6", baseaddress, 0x4c>,
+               registers::tim_tim1_ccmr3_v1_tt<"tim8_ccmr3", baseaddress, 0x50>,
+               registers::tim_tim1_dtr2_v0_tt<"tim8_dtr2", baseaddress, 0x54>,
+               registers::tim_tim1_ecr_v1_tt<"tim8_ecr", baseaddress, 0x58>,
+               registers::tim_tim1_tisel_v0_tt<"tim8_tisel", baseaddress, 0x5c>,
+               registers::tim_tim1_af1_v2_tt<"tim8_af1", baseaddress, 0x60>,
+               registers::tim_tim1_af2_v2_tt<"tim8_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim8_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim8_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v074_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim16_cr1_v0_tt<"tim15_cr1", baseaddress, 0x0>,
+               registers::tim_tim15_cr2_v0_tt<"tim15_cr2", baseaddress, 0x4>,
+               registers::tim_tim15_smcr_v1_tt<"tim15_smcr", baseaddress, 0x8>,
+               registers::tim_tim15_dier_v0_tt<"tim15_dier", baseaddress, 0xc>,
+               registers::tim_tim15_sr_v0_tt<"tim15_sr", baseaddress, 0x10>,
+               registers::tim_tim15_egr_v0_tt<"tim15_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim15_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim15_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim15_ccer_v0_tt<"tim15_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim15_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim15_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim15_arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"tim15_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v1_tt<"tim15_ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v1_tt<"tim15_ccr2", baseaddress, 0x38>,
+               registers::tim_tim16_bdtr_v0_tt<"tim15_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_dtr2_v0_tt<"tim15_dtr2", baseaddress, 0x54>,
+               registers::tim_tim15_tisel_v0_tt<"tim15_tisel", baseaddress, 0x5c>,
+               registers::tim_tim16_af1_v1_tt<"tim15_af1", baseaddress, 0x60>,
+               registers::tim_tim2_af2_v0_tt<"tim15_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim15_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim15_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v075_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim12_cr1", baseaddress, 0x0>,
@@ -2267,10 +2876,10 @@ using tim_v5e_t =
                registers::tim_tim1_arr_v1_tt<"tim12_arr", baseaddress, 0x2c>,
                registers::tim_tim1_ccr1_v1_tt<"tim12_ccr1", baseaddress, 0x34>,
                registers::tim_tim1_ccr2_v1_tt<"tim12_ccr2", baseaddress, 0x38>,
-               registers::tim_tisel_v4_tt<"tim12_tisel", baseaddress, 0x5c>>;
+               registers::tim_tim15_tisel_v0_tt<"tim12_tisel", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v5f_t =
+using tim_v076_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim2_cr1", baseaddress, 0x0>,
@@ -2284,13 +2893,13 @@ using tim_v5f_t =
                registers::tim_tim1_ccmr2_input_v0_tt<"tim2_ccmr2_input", baseaddress, 0x1c>,
                registers::tim_tim1_ccmr2_output_v0_tt<"tim2_ccmr2_output", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim2_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v1_tt<"tim2_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v0_tt<"tim2_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim2_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim2_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim2_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim2_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim2_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim2_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim2_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim2_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim2_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim2_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim2_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_ecr_v1_tt<"tim2_ecr", baseaddress, 0x58>,
                registers::tim_tim1_tisel_v0_tt<"tim2_tisel", baseaddress, 0x5c>,
                registers::tim_tim3_af1_v0_tt<"tim2_af1", baseaddress, 0x60>,
@@ -2299,7 +2908,7 @@ using tim_v5f_t =
                registers::tim_tim1_dmar_v0_tt<"tim2_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v60_t =
+using tim_v077_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim4_cr1", baseaddress, 0x0>,
@@ -2328,7 +2937,7 @@ using tim_v60_t =
                registers::tim_tim1_dmar_v0_tt<"tim4_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v61_t =
+using tim_v078_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim5_cr1", baseaddress, 0x0>,
@@ -2342,13 +2951,13 @@ using tim_v61_t =
                registers::tim_tim1_ccmr2_input_v0_tt<"tim5_ccmr2_input", baseaddress, 0x1c>,
                registers::tim_tim1_ccmr2_output_v0_tt<"tim5_ccmr2_output", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim5_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v1_tt<"tim5_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v0_tt<"tim5_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim5_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim5_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim5_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim5_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim5_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim5_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim5_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim5_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim5_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim5_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim5_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_ecr_v1_tt<"tim5_ecr", baseaddress, 0x58>,
                registers::tim_tim1_tisel_v0_tt<"tim5_tisel", baseaddress, 0x5c>,
                registers::tim_tim3_af1_v0_tt<"tim5_af1", baseaddress, 0x60>,
@@ -2357,19 +2966,19 @@ using tim_v61_t =
                registers::tim_tim1_dmar_v0_tt<"tim5_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v62_t =
+using tim_v079_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim8_cr1", baseaddress, 0x0>,
                registers::tim_tim1_cr2_v1_tt<"tim8_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v1_tt<"tim8_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v2_tt<"tim8_smcr", baseaddress, 0x8>,
                registers::tim_tim1_dier_v1_tt<"tim8_dier", baseaddress, 0xc>,
                registers::tim_tim1_sr_v1_tt<"tim8_sr", baseaddress, 0x10>,
                registers::tim_tim1_egr_v0_tt<"tim8_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim8_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim8_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim8_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim8_ccmr2_input", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim8_ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim8_ccmr2_output", baseaddress, 0x1c>,
                registers::tim_tim1_ccer_v1_tt<"tim8_ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"tim8_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim8_psc", baseaddress, 0x28>,
@@ -2392,7 +3001,7 @@ using tim_v62_t =
                registers::tim_tim1_dmar_v0_tt<"tim8_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v63_t =
+using tim_v07a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim13_cr1", baseaddress, 0x0>,
@@ -2409,7 +3018,7 @@ using tim_v63_t =
                registers::tim_tim14_tisel_v0_tt<"tim13_tisel", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v64_t =
+using tim_v07b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim14_cr1", baseaddress, 0x0>,
@@ -2426,18 +3035,18 @@ using tim_v64_t =
                registers::tim_tim14_tisel_v0_tt<"tim14_tisel", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v65_t =
+using tim_v07c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim15_cr1", baseaddress, 0x0>,
-               registers::tim_cr2_v8_tt<"tim15_cr2", baseaddress, 0x4>,
+               registers::tim_tim15_cr2_v0_tt<"tim15_cr2", baseaddress, 0x4>,
                registers::tim_tim12_smcr_v0_tt<"tim15_smcr", baseaddress, 0x8>,
                registers::tim_tim15_dier_v0_tt<"tim15_dier", baseaddress, 0xc>,
-               registers::tim_sr_vc_tt<"tim15_sr", baseaddress, 0x10>,
+               registers::tim_tim15_sr_v0_tt<"tim15_sr", baseaddress, 0x10>,
                registers::tim_tim15_egr_v0_tt<"tim15_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim15_ccmr1_input", baseaddress, 0x18>,
                registers::tim_tim1_ccmr1_output_v0_tt<"tim15_ccmr1_output", baseaddress, 0x18>,
-               registers::tim_ccer_v8_tt<"tim15_ccer", baseaddress, 0x20>,
+               registers::tim_tim15_ccer_v0_tt<"tim15_ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"tim15_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim15_psc", baseaddress, 0x28>,
                registers::tim_tim1_arr_v1_tt<"tim15_arr", baseaddress, 0x2c>,
@@ -2446,14 +3055,14 @@ using tim_v65_t =
                registers::tim_tim1_ccr2_v1_tt<"tim15_ccr2", baseaddress, 0x38>,
                registers::tim_tim16_bdtr_v0_tt<"tim15_bdtr", baseaddress, 0x44>,
                registers::tim_tim1_dtr2_v0_tt<"tim15_dtr2", baseaddress, 0x54>,
-               registers::tim_tisel_v4_tt<"tim15_tisel", baseaddress, 0x5c>,
+               registers::tim_tim15_tisel_v0_tt<"tim15_tisel", baseaddress, 0x5c>,
                registers::tim_tim16_af1_v1_tt<"tim15_af1", baseaddress, 0x60>,
                registers::tim_tim2_af2_v0_tt<"tim15_af2", baseaddress, 0x64>,
                registers::tim_tim1_dcr_v1_tt<"tim15_dcr", baseaddress, 0x3dc>,
                registers::tim_tim1_dmar_v0_tt<"tim15_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v66_t =
+using tim_v07d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim16_cr1", baseaddress, 0x0>,
@@ -2478,7 +3087,7 @@ using tim_v66_t =
                registers::tim_tim1_dmar_v0_tt<"tim16_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v67_t =
+using tim_v07e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim17_cr1", baseaddress, 0x0>,
@@ -2504,15 +3113,120 @@ using tim_v67_t =
                registers::tim_tim1_dmar_v0_tt<"tim17_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v68_t =
+using tim_v07f_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim16_cr1_v0_tt<"tim12_cr1", baseaddress, 0x0>,
+               registers::tim_tim12_cr2_v1_tt<"tim12_cr2", baseaddress, 0x4>,
+               registers::tim_tim15_smcr_v0_tt<"tim12_smcr", baseaddress, 0x8>,
+               registers::tim_tim12_dier_v0_tt<"tim12_dier", baseaddress, 0xc>,
+               registers::tim_tim12_sr_v0_tt<"tim12_sr", baseaddress, 0x10>,
+               registers::tim_tim12_egr_v1_tt<"tim12_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim12_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim15_ccmr1_alternate1_v0_tt<"tim12_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim12_ccer_v0_tt<"tim12_ccer", baseaddress, 0x20>,
+               registers::tim_tim3_cnt_alternate_v0_tt<"tim12_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim12_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim12_arr", baseaddress, 0x2c>,
+               registers::tim_tim1_ccr1_v1_tt<"tim12_ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v1_tt<"tim12_ccr2", baseaddress, 0x38>,
+               registers::tim_tim15_tisel_v0_tt<"tim12_tisel", baseaddress, 0x5c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v080_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim16_cr1_v0_tt<"tim13_cr1", baseaddress, 0x0>,
+               registers::tim_tim14_dier_v0_tt<"tim13_dier", baseaddress, 0xc>,
+               registers::tim_tim14_sr_v0_tt<"tim13_sr", baseaddress, 0x10>,
+               registers::tim_tim14_egr_v1_tt<"tim13_egr", baseaddress, 0x14>,
+               registers::tim_tim14_ccmr1_input_v0_tt<"tim13_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim14_ccmr1_alternate1_v0_tt<"tim13_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim14_ccer_v0_tt<"tim13_ccer", baseaddress, 0x20>,
+               registers::tim_tim3_cnt_alternate_v0_tt<"tim13_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim13_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim13_arr", baseaddress, 0x2c>,
+               registers::tim_tim1_ccr1_v1_tt<"tim13_ccr1", baseaddress, 0x34>,
+               registers::tim_tim14_tisel_v0_tt<"tim13_tisel", baseaddress, 0x5c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v081_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim16_cr1_v0_tt<"tim14_cr1", baseaddress, 0x0>,
+               registers::tim_tim14_dier_v0_tt<"tim14_dier", baseaddress, 0xc>,
+               registers::tim_tim14_sr_v0_tt<"tim14_sr", baseaddress, 0x10>,
+               registers::tim_tim14_egr_v1_tt<"tim14_egr", baseaddress, 0x14>,
+               registers::tim_tim14_ccmr1_input_v0_tt<"tim14_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim14_ccmr1_alternate1_v0_tt<"tim14_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim14_ccer_v0_tt<"tim14_ccer", baseaddress, 0x20>,
+               registers::tim_tim3_cnt_alternate_v0_tt<"tim14_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim14_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim14_arr", baseaddress, 0x2c>,
+               registers::tim_tim1_ccr1_v1_tt<"tim14_ccr1", baseaddress, 0x34>,
+               registers::tim_tim14_tisel_v0_tt<"tim14_tisel", baseaddress, 0x5c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v082_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim16_cr1_v0_tt<"tim16_cr1", baseaddress, 0x0>,
+               registers::tim_tim16_cr2_v0_tt<"tim16_cr2", baseaddress, 0x4>,
+               registers::tim_tim16_dier_v0_tt<"tim16_dier", baseaddress, 0xc>,
+               registers::tim_tim16_sr_v0_tt<"tim16_sr", baseaddress, 0x10>,
+               registers::tim_tim16_egr_v1_tt<"tim16_egr", baseaddress, 0x14>,
+               registers::tim_tim14_ccmr1_input_v0_tt<"tim16_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim16_ccmr1_alternate_v0_tt<"tim16_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim16_ccer_v0_tt<"tim16_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim16_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim16_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim16_arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"tim16_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v1_tt<"tim16_ccr1", baseaddress, 0x34>,
+               registers::tim_tim16_bdtr_v0_tt<"tim16_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_dtr2_v0_tt<"tim16_dtr2", baseaddress, 0x54>,
+               registers::tim_tim14_tisel_v0_tt<"tim16_tisel", baseaddress, 0x5c>,
+               registers::tim_tim16_af1_v1_tt<"tim16_af1", baseaddress, 0x60>,
+               registers::tim_tim2_af2_v0_tt<"tim16_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim16_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim16_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v083_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim16_cr1_v0_tt<"tim17_cr1", baseaddress, 0x0>,
+               registers::tim_tim16_cr2_v0_tt<"tim17_cr2", baseaddress, 0x4>,
+               registers::tim_tim16_dier_v0_tt<"tim17_dier", baseaddress, 0xc>,
+               registers::tim_tim16_sr_v0_tt<"tim17_sr", baseaddress, 0x10>,
+               registers::tim_tim16_egr_v1_tt<"tim17_egr", baseaddress, 0x14>,
+               registers::tim_tim14_ccmr1_input_v0_tt<"tim17_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim16_ccmr1_alternate_v0_tt<"tim17_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim16_ccer_v0_tt<"tim17_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim17_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim17_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim17_arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"tim17_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v1_tt<"tim17_ccr1", baseaddress, 0x34>,
+               registers::tim_tim16_bdtr_v0_tt<"tim17_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_dtr2_v0_tt<"tim17_dtr2", baseaddress, 0x54>,
+               registers::tim_tim14_tisel_v0_tt<"tim17_tisel", baseaddress, 0x5c>,
+               registers::tim_tim16_af1_v1_tt<"tim17_af1", baseaddress, 0x60>,
+               registers::tim_tim2_af2_v0_tt<"tim17_af2", baseaddress, 0x64>,
+               registers::tim_tim17_or1_v0_tt<"tim17_or1", baseaddress, 0x68>,
+               registers::tim_tim1_dcr_v1_tt<"tim17_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim17_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v084_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v6_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v0c_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v0d_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_va_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v08_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v0b_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v8_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v4_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -2534,18 +3248,18 @@ using tim_v68_t =
                registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
                registers::tim_af1_v7_tt<"af1", baseaddress, 0x60>,
                registers::tim_af2_v3_tt<"af2", baseaddress, 0x64>,
-               registers::tim_tisel_v5_tt<"tisel", baseaddress, 0x68>>;
+               registers::tim_tisel_v4_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v69_t =
+using tim_v085_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v0c_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v0d_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -2561,18 +3275,89 @@ using tim_v69_t =
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_af1_v3_tt<"af1", baseaddress, 0x60>,
-               registers::tim_tisel_v5_tt<"tisel", baseaddress, 0x68>>;
+               registers::tim_tisel_v4_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v6a_t =
+using tim_v086_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_v5_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v0e_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v08_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v04_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v4_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_output_v06_tt<"ccmr1_output", baseaddress, 0x18>,
+               registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
+               registers::tim_ccer_v3_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>,
+               registers::tim_bdtr_v2_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
+               registers::tim_af1_v8_tt<"af1", baseaddress, 0x60>,
+               registers::tim_tisel_v3_tt<"tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v087_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_dier_v0a_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v07_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v7_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_output_v07_tt<"ccmr1_output", baseaddress, 0x18>,
+               registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
+               registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_bdtr_v2_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
+               registers::tim_af1_v1_tt<"tim16_af1", baseaddress, 0x60>,
+               registers::tim_tisel_v0_tt<"tim16_tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v088_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_dier_v0a_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v07_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v7_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_output_v07_tt<"ccmr1_output", baseaddress, 0x18>,
+               registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
+               registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_bdtr_v2_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
+               registers::tim_af1_v1_tt<"tim17_af1", baseaddress, 0x60>,
+               registers::tim_tisel_v0_tt<"tim17_tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v089_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v0c_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v0d_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v2_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -2588,18 +3373,18 @@ using tim_v6a_t =
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_af1_v3_tt<"af1", baseaddress, 0x60>,
-               registers::tim_tisel_v5_tt<"tisel", baseaddress, 0x68>>;
+               registers::tim_tisel_v4_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v6b_t =
+using tim_v08a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v6_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v0c_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v0d_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_va_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v08_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v0b_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v8_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v4_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -2621,22 +3406,22 @@ using tim_v6b_t =
                registers::tim_ccr6_v0_tt<"crr6", baseaddress, 0x5c>,
                registers::tim_af1_v7_tt<"af1", baseaddress, 0x60>,
                registers::tim_af2_v3_tt<"af2", baseaddress, 0x64>,
-               registers::tim_tisel_v5_tt<"tisel", baseaddress, 0x68>>;
+               registers::tim_tisel_v4_tt<"tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v6c_t =
+using tim_v08b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim1_cr1", baseaddress, 0x0>,
                registers::tim_tim1_cr2_v1_tt<"tim1_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v2_tt<"tim1_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v3_tt<"tim1_smcr", baseaddress, 0x8>,
                registers::tim_tim1_dier_v1_tt<"tim1_dier", baseaddress, 0xc>,
                registers::tim_tim1_sr_v1_tt<"tim1_sr", baseaddress, 0x10>,
                registers::tim_tim1_egr_v0_tt<"tim1_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim1_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim1_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim1_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim1_ccmr2_input", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim1_ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim1_ccmr2_output", baseaddress, 0x1c>,
                registers::tim_tim1_ccer_v1_tt<"tim1_ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"tim1_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim1_psc", baseaddress, 0x28>,
@@ -2659,27 +3444,27 @@ using tim_v6c_t =
                registers::tim_tim1_dmar_v0_tt<"tim1_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v6d_t =
+using tim_v08c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim2_cr1", baseaddress, 0x0>,
                registers::tim_tim2_cr2_v0_tt<"tim2_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v1_tt<"tim2_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v2_tt<"tim2_smcr", baseaddress, 0x8>,
                registers::tim_tim2_dier_v0_tt<"tim2_dier", baseaddress, 0xc>,
                registers::tim_tim2_sr_v0_tt<"tim2_sr", baseaddress, 0x10>,
                registers::tim_tim3_egr_v0_tt<"tim2_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim2_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim2_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim2_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim2_ccmr2_input", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim2_ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim2_ccmr2_output", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim2_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v0_tt<"tim2_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v1_tt<"tim2_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim2_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim2_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim2_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim2_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim2_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim2_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim2_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim2_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim2_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim2_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim2_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_ecr_v1_tt<"tim2_ecr", baseaddress, 0x58>,
                registers::tim_tim1_tisel_v0_tt<"tim2_tisel", baseaddress, 0x5c>,
                registers::tim_tim3_af1_v0_tt<"tim2_af1", baseaddress, 0x60>,
@@ -2688,27 +3473,27 @@ using tim_v6d_t =
                registers::tim_tim1_dmar_v0_tt<"tim2_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v6e_t =
+using tim_v08d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim3_cr1", baseaddress, 0x0>,
                registers::tim_tim2_cr2_v0_tt<"tim3_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v1_tt<"tim3_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v2_tt<"tim3_smcr", baseaddress, 0x8>,
                registers::tim_tim2_dier_v0_tt<"tim3_dier", baseaddress, 0xc>,
                registers::tim_tim2_sr_v0_tt<"tim3_sr", baseaddress, 0x10>,
                registers::tim_tim3_egr_v0_tt<"tim3_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim3_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim3_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim3_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim3_ccmr2_input", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim2_ccmr3_output", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim2_ccmr3_output", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim3_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v0_tt<"tim3_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v1_tt<"tim3_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim3_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim3_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim3_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim3_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim3_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim3_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim3_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim3_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim3_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim3_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim3_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_ecr_v1_tt<"tim3_ecr", baseaddress, 0x58>,
                registers::tim_tim1_tisel_v0_tt<"tim3_tisel", baseaddress, 0x5c>,
                registers::tim_tim3_af1_v0_tt<"tim3_af1", baseaddress, 0x60>,
@@ -2717,27 +3502,27 @@ using tim_v6e_t =
                registers::tim_tim1_dmar_v0_tt<"tim3_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v6f_t =
+using tim_v08e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim4_cr1", baseaddress, 0x0>,
                registers::tim_tim2_cr2_v0_tt<"tim4_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v1_tt<"tim4_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v2_tt<"tim4_smcr", baseaddress, 0x8>,
                registers::tim_tim2_dier_v0_tt<"tim4_dier", baseaddress, 0xc>,
                registers::tim_tim2_sr_v0_tt<"tim4_sr", baseaddress, 0x10>,
                registers::tim_tim3_egr_v0_tt<"tim4_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim4_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim4_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim4_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim4_ccmr2_input", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim4_ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim4_ccmr2_output", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim4_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v0_tt<"tim4_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v1_tt<"tim4_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim4_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim4_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim4_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim4_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim4_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim4_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim4_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim4_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim4_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim4_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim4_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_ecr_v1_tt<"tim4_ecr", baseaddress, 0x58>,
                registers::tim_tim1_tisel_v0_tt<"tim4_tisel", baseaddress, 0x5c>,
                registers::tim_tim3_af1_v0_tt<"tim4_af1", baseaddress, 0x60>,
@@ -2746,27 +3531,27 @@ using tim_v6f_t =
                registers::tim_tim1_dmar_v0_tt<"tim4_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v70_t =
+using tim_v08f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim5_cr1", baseaddress, 0x0>,
                registers::tim_tim2_cr2_v0_tt<"tim5_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v1_tt<"tim5_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v2_tt<"tim5_smcr", baseaddress, 0x8>,
                registers::tim_tim2_dier_v0_tt<"tim5_dier", baseaddress, 0xc>,
                registers::tim_tim2_sr_v0_tt<"tim5_sr", baseaddress, 0x10>,
                registers::tim_tim3_egr_v0_tt<"tim5_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim5_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim5_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim5_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim5_ccmr2_input", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim5_ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim5_ccmr2_output", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim5_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v0_tt<"tim5_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v1_tt<"tim5_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim5_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim5_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim5_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim5_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim5_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim5_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim5_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim5_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim5_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim5_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim5_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_ecr_v1_tt<"tim5_ecr", baseaddress, 0x58>,
                registers::tim_tim1_tisel_v0_tt<"tim5_tisel", baseaddress, 0x5c>,
                registers::tim_tim3_af1_v0_tt<"tim5_af1", baseaddress, 0x60>,
@@ -2775,47 +3560,47 @@ using tim_v70_t =
                registers::tim_tim1_dmar_v0_tt<"tim5_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v71_t =
+using tim_v090_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim9_cr1", baseaddress, 0x0>,
-               registers::tim_tim9_cr2_v0_tt<"tim9_cr2", baseaddress, 0x4>,
-               registers::tim_tim9_smcr_v0_tt<"tim9_smcr", baseaddress, 0x8>,
+               registers::tim_tim12_cr2_v1_tt<"tim9_cr2", baseaddress, 0x4>,
+               registers::tim_tim15_smcr_v0_tt<"tim9_smcr", baseaddress, 0x8>,
                registers::tim_tim12_dier_v0_tt<"tim9_dier", baseaddress, 0xc>,
                registers::tim_tim12_sr_v0_tt<"tim9_sr", baseaddress, 0x10>,
                registers::tim_tim12_egr_v0_tt<"tim9_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim9_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim9_ccmr1_output_v0_tt<"tim9_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim15_ccmr1_alternate1_v0_tt<"tim9_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim12_ccer_v0_tt<"tim9_ccer", baseaddress, 0x20>,
                registers::tim_tim3_cnt_alternate_v0_tt<"tim9_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim9_psc", baseaddress, 0x28>,
                registers::tim_tim1_arr_v1_tt<"tim9_arr", baseaddress, 0x2c>,
                registers::tim_tim1_ccr1_v1_tt<"tim9_ccr1", baseaddress, 0x34>,
                registers::tim_tim1_ccr2_v1_tt<"tim9_ccr2", baseaddress, 0x38>,
-               registers::tim_tisel_v4_tt<"tim9_tisel", baseaddress, 0x5c>>;
+               registers::tim_tim15_tisel_v0_tt<"tim9_tisel", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v72_t =
+using tim_v091_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim12_cr1", baseaddress, 0x0>,
-               registers::tim_tim9_cr2_v0_tt<"tim12_cr2", baseaddress, 0x4>,
-               registers::tim_tim9_smcr_v0_tt<"tim12_smcr", baseaddress, 0x8>,
+               registers::tim_tim12_cr2_v1_tt<"tim12_cr2", baseaddress, 0x4>,
+               registers::tim_tim15_smcr_v0_tt<"tim12_smcr", baseaddress, 0x8>,
                registers::tim_tim12_dier_v0_tt<"tim12_dier", baseaddress, 0xc>,
                registers::tim_tim12_sr_v0_tt<"tim12_sr", baseaddress, 0x10>,
                registers::tim_tim12_egr_v0_tt<"tim12_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim12_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim9_ccmr1_output_v0_tt<"tim12_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim15_ccmr1_alternate1_v0_tt<"tim12_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim12_ccer_v0_tt<"tim12_ccer", baseaddress, 0x20>,
                registers::tim_tim3_cnt_alternate_v0_tt<"tim12_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim12_psc", baseaddress, 0x28>,
                registers::tim_tim1_arr_v1_tt<"tim12_arr", baseaddress, 0x2c>,
                registers::tim_tim1_ccr1_v1_tt<"tim12_ccr1", baseaddress, 0x34>,
                registers::tim_tim1_ccr2_v1_tt<"tim12_ccr2", baseaddress, 0x38>,
-               registers::tim_tisel_v4_tt<"tim12_tisel", baseaddress, 0x5c>>;
+               registers::tim_tim15_tisel_v0_tt<"tim12_tisel", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v73_t =
+using tim_v092_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim13_cr1", baseaddress, 0x0>,
@@ -2823,7 +3608,7 @@ using tim_v73_t =
                registers::tim_tim14_sr_v0_tt<"tim13_sr", baseaddress, 0x10>,
                registers::tim_tim14_egr_v0_tt<"tim13_egr", baseaddress, 0x14>,
                registers::tim_tim14_ccmr1_input_v0_tt<"tim13_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim13_ccmr1_output_v0_tt<"tim13_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim14_ccmr1_alternate1_v0_tt<"tim13_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim14_ccer_v0_tt<"tim13_ccer", baseaddress, 0x20>,
                registers::tim_tim3_cnt_alternate_v0_tt<"tim13_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim13_psc", baseaddress, 0x28>,
@@ -2832,7 +3617,7 @@ using tim_v73_t =
                registers::tim_tim14_tisel_v0_tt<"tim13_tisel", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v74_t =
+using tim_v093_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim14_cr1", baseaddress, 0x0>,
@@ -2840,7 +3625,7 @@ using tim_v74_t =
                registers::tim_tim14_sr_v0_tt<"tim14_sr", baseaddress, 0x10>,
                registers::tim_tim14_egr_v0_tt<"tim14_egr", baseaddress, 0x14>,
                registers::tim_tim14_ccmr1_input_v0_tt<"tim14_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim13_ccmr1_output_v0_tt<"tim14_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim14_ccmr1_alternate1_v0_tt<"tim14_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim14_ccer_v0_tt<"tim14_ccer", baseaddress, 0x20>,
                registers::tim_tim3_cnt_alternate_v0_tt<"tim14_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim14_psc", baseaddress, 0x28>,
@@ -2849,18 +3634,18 @@ using tim_v74_t =
                registers::tim_tim14_tisel_v0_tt<"tim14_tisel", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v75_t =
+using tim_v094_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim15_cr1", baseaddress, 0x0>,
-               registers::tim_cr2_v8_tt<"tim15_cr2", baseaddress, 0x4>,
-               registers::tim_tim9_smcr_v0_tt<"tim15_smcr", baseaddress, 0x8>,
-               registers::tim_dier_v0a_tt<"tim15_dier", baseaddress, 0xc>,
-               registers::tim_sr_vc_tt<"tim15_sr", baseaddress, 0x10>,
+               registers::tim_tim15_cr2_v0_tt<"tim15_cr2", baseaddress, 0x4>,
+               registers::tim_tim15_smcr_v0_tt<"tim15_smcr", baseaddress, 0x8>,
+               registers::tim_dier_v0c_tt<"tim15_dier", baseaddress, 0xc>,
+               registers::tim_tim15_sr_v0_tt<"tim15_sr", baseaddress, 0x10>,
                registers::tim_tim15_egr_v0_tt<"tim15_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim15_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim15_ccmr1_output", baseaddress, 0x18>,
-               registers::tim_ccer_v8_tt<"tim15_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim15_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim15_ccer_v0_tt<"tim15_ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"tim15_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim15_psc", baseaddress, 0x28>,
                registers::tim_tim1_arr_v1_tt<"tim15_arr", baseaddress, 0x2c>,
@@ -2869,14 +3654,14 @@ using tim_v75_t =
                registers::tim_tim1_ccr2_v1_tt<"tim15_ccr2", baseaddress, 0x38>,
                registers::tim_tim16_bdtr_v0_tt<"tim15_bdtr", baseaddress, 0x44>,
                registers::tim_tim1_dtr2_v0_tt<"tim15_dtr2", baseaddress, 0x54>,
-               registers::tim_tisel_v4_tt<"tim15_tisel", baseaddress, 0x5c>,
+               registers::tim_tim15_tisel_v0_tt<"tim15_tisel", baseaddress, 0x5c>,
                registers::tim_tim16_af1_v1_tt<"tim15_af1", baseaddress, 0x60>,
                registers::tim_tim2_af2_v0_tt<"tim15_af2", baseaddress, 0x64>,
                registers::tim_tim1_dcr_v1_tt<"tim15_dcr", baseaddress, 0x3dc>,
                registers::tim_tim1_dmar_v0_tt<"tim15_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v76_t =
+using tim_v095_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim16_cr1", baseaddress, 0x0>,
@@ -2885,7 +3670,7 @@ using tim_v76_t =
                registers::tim_tim16_sr_v0_tt<"tim16_sr", baseaddress, 0x10>,
                registers::tim_tim16_egr_v0_tt<"tim16_egr", baseaddress, 0x14>,
                registers::tim_tim14_ccmr1_input_v0_tt<"tim16_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim16_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim16_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim16_ccer_v0_tt<"tim16_ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"tim16_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim16_psc", baseaddress, 0x28>,
@@ -2901,7 +3686,7 @@ using tim_v76_t =
                registers::tim_tim1_dmar_v0_tt<"tim16_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v77_t =
+using tim_v096_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim17_cr1", baseaddress, 0x0>,
@@ -2910,7 +3695,7 @@ using tim_v77_t =
                registers::tim_tim16_sr_v0_tt<"tim17_sr", baseaddress, 0x10>,
                registers::tim_tim16_egr_v0_tt<"tim17_egr", baseaddress, 0x14>,
                registers::tim_tim14_ccmr1_input_v0_tt<"tim17_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim17_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim17_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim16_ccer_v0_tt<"tim17_ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"tim17_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim17_psc", baseaddress, 0x28>,
@@ -2926,15 +3711,15 @@ using tim_v77_t =
                registers::tim_tim1_dmar_v0_tt<"tim17_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v78_t =
+using tim_v097_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -2949,18 +3734,18 @@ using tim_v78_t =
                registers::tim_ccr4_v1_tt<"ccr4", baseaddress, 0x40>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
-               registers::tim_or_v5_tt<"or", baseaddress, 0x50>>;
+               registers::tim_or_v8_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v79_t =
+using tim_v098_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v2_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v07_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v6_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v06_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v06_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v6_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v02_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v6_tt<"ccer", baseaddress, 0x20>,
@@ -2969,18 +3754,18 @@ using tim_v79_t =
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
                registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>,
-               registers::tim_or_v6_tt<"or", baseaddress, 0x50>>;
+               registers::tim_or_v9_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v7a_t =
+using tim_v099_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v2_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v07_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v6_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v06_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v06_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v6_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v02_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v6_tt<"ccer", baseaddress, 0x20>,
@@ -2989,16 +3774,16 @@ using tim_v7a_t =
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
                registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>,
-               registers::tim_or_v7_tt<"or", baseaddress, 0x50>>;
+               registers::tim_or_va_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v7b_t =
+using tim_v09a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v1_tt<"cr1", baseaddress, 0x0>,
                registers::tim_dier_v02_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v2_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v0e_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v02_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_vb_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v01_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v8_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v2_tt<"ccer", baseaddress, 0x20>,
@@ -3009,15 +3794,15 @@ using tim_v7b_t =
                registers::tim_or_v1_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v7c_t =
+using tim_v09b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v02_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v0f_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_vc_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0c_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v5_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3034,15 +3819,15 @@ using tim_v7c_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v7d_t =
+using tim_v09c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_va_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v2_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v01_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v07_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v6_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v10_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v06_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_vd_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0c_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_cnt_v0_tt<"cnt", baseaddress, 0x24>,
@@ -3053,13 +3838,13 @@ using tim_v7d_t =
                registers::tim_or_v1_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v7e_t =
+using tim_v09d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v3_tt<"cr1", baseaddress, 0x0>,
                registers::tim_dier_v02_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v2_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v02_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v02_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v2_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0d_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v2_tt<"ccer", baseaddress, 0x20>,
@@ -3067,19 +3852,19 @@ using tim_v7e_t =
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
-               registers::tim_or_v8_tt<"or", baseaddress, 0x50>,
+               registers::tim_or_vb_tt<"or", baseaddress, 0x50>,
                registers::tim_cr2_v2_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v0d_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v0f_tt<"smcr", baseaddress, 0x8>,
                registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v7f_t =
+using tim_v09e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v3_tt<"cr1", baseaddress, 0x0>,
                registers::tim_dier_v02_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v2_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v02_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v02_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v2_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0d_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v8_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v2_tt<"ccer", baseaddress, 0x20>,
@@ -3087,19 +3872,19 @@ using tim_v7f_t =
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
-               registers::tim_or_v8_tt<"or", baseaddress, 0x50>,
-               registers::tim_smcr_v0d_tt<"smcr", baseaddress, 0x8>>;
+               registers::tim_or_vb_tt<"or", baseaddress, 0x50>,
+               registers::tim_smcr_v0f_tt<"smcr", baseaddress, 0x8>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v80_t =
+using tim_v09f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v0_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v02_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_vd_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v08_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v0d_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v8_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3117,22 +3902,22 @@ using tim_v80_t =
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_or1_v3_tt<"or1", baseaddress, 0x50>,
-               registers::tim_ccmr3_output_v1_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_ccmr3_output_v2_tt<"ccmr3_output", baseaddress, 0x54>,
                registers::tim_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
                registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
                registers::tim_or2_v1_tt<"or2", baseaddress, 0x60>,
                registers::tim_or3_v0_tt<"or3", baseaddress, 0x64>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v81_t =
+using tim_v0a0_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v5_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v04_tt<"smcr", baseaddress, 0x8>,
-               registers::tim_dier_v0b_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v4_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v04_tt<"egr", baseaddress, 0x14>,
+               registers::tim_dier_v08_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v04_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v4_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v06_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v3_tt<"ccer", baseaddress, 0x20>,
@@ -3149,14 +3934,14 @@ using tim_v81_t =
                registers::tim_or2_v2_tt<"or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v82_t =
+using tim_v0a1_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_dier_v08_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v7_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v07_tt<"egr", baseaddress, 0x14>,
+               registers::tim_dier_v0a_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v07_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v7_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v07_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
@@ -3172,15 +3957,15 @@ using tim_v82_t =
                registers::tim_af1_v1_tt<"or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v83_t =
+using tim_v0a2_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v03_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3199,15 +3984,15 @@ using tim_v83_t =
                registers::tim_or2_v0_tt<"or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v84_t =
+using tim_v0a3_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v03_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3226,15 +4011,15 @@ using tim_v84_t =
                registers::tim_or2_v0_tt<"or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v85_t =
+using tim_v0a4_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v03_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3253,15 +4038,15 @@ using tim_v85_t =
                registers::tim_or2_v0_tt<"or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v86_t =
+using tim_v0a5_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v03_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3278,14 +4063,14 @@ using tim_v86_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v87_t =
+using tim_v0a6_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v5_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v04_tt<"smcr", baseaddress, 0x8>,
-               registers::tim_dier_v0b_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v4_tt<"sr", baseaddress, 0x10>,
+               registers::tim_dier_v08_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v04_tt<"sr", baseaddress, 0x10>,
                registers::tim_tim15_egr_v0_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v06_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
@@ -3303,14 +4088,14 @@ using tim_v87_t =
                registers::tim_or2_v3_tt<"or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v88_t =
+using tim_v0a7_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_dier_v0c_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v7_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v07_tt<"egr", baseaddress, 0x14>,
+               registers::tim_dier_v0d_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v07_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v7_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v08_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
@@ -3326,15 +4111,15 @@ using tim_v88_t =
                registers::tim_af1_v1_tt<"or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v89_t =
+using tim_v0a8_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v6_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v03_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_va_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v08_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v0b_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v8_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3352,22 +4137,22 @@ using tim_v89_t =
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_or1_v5_tt<"or1", baseaddress, 0x50>,
-               registers::tim_ccmr3_output_v1_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_ccmr3_output_v2_tt<"ccmr3_output", baseaddress, 0x54>,
                registers::tim_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
                registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
                registers::tim_or2_v1_tt<"or2", baseaddress, 0x60>,
                registers::tim_or3_v1_tt<"or3", baseaddress, 0x64>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v8a_t =
+using tim_v0a9_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v6_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v03_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_va_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v08_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v0b_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v8_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3385,22 +4170,22 @@ using tim_v8a_t =
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_or1_v6_tt<"or1", baseaddress, 0x50>,
-               registers::tim_ccmr3_output_v1_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_ccmr3_output_v2_tt<"ccmr3_output", baseaddress, 0x54>,
                registers::tim_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
                registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
                registers::tim_or2_v4_tt<"or2", baseaddress, 0x60>,
                registers::tim_or3_v2_tt<"or3", baseaddress, 0x64>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v8b_t =
+using tim_v0aa_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v01_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3415,17 +4200,17 @@ using tim_v8b_t =
                registers::tim_ccr4_v1_tt<"ccr4", baseaddress, 0x40>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
-               registers::tim_or_v5_tt<"or", baseaddress, 0x50>>;
+               registers::tim_or_v8_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v8c_t =
+using tim_v0ab_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_dier_v0d_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v5_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v05_tt<"egr", baseaddress, 0x14>,
+               registers::tim_dier_v09_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v05_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v5_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v08_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
@@ -3434,22 +4219,22 @@ using tim_v8c_t =
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
                registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
-               registers::tim_bdtr_v4_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_bdtr_v2_tt<"bdtr", baseaddress, 0x44>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_or_v1_tt<"or1", baseaddress, 0x50>,
                registers::tim_af1_v1_tt<"or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v8d_t =
+using tim_v0ac_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v0_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v0_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v00_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v00_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v0_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v00_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v0_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3467,21 +4252,21 @@ using tim_v8d_t =
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_or1_v5_tt<"or1", baseaddress, 0x50>,
-               registers::tim_ccmr3_output_v2_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_ccmr3_output_v3_tt<"ccmr3_output", baseaddress, 0x54>,
                registers::tim_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
                registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
                registers::tim_or2_v1_tt<"or2", baseaddress, 0x60>,
                registers::tim_af2_v1_tt<"or3", baseaddress, 0x64>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v8e_t =
+using tim_v0ad_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_dier_v0d_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v5_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v05_tt<"egr", baseaddress, 0x14>,
+               registers::tim_dier_v09_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v05_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v5_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v08_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
@@ -3490,20 +4275,20 @@ using tim_v8e_t =
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
                registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
-               registers::tim_bdtr_v4_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_bdtr_v2_tt<"bdtr", baseaddress, 0x44>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v8f_t =
+using tim_v0ae_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v01_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3518,18 +4303,18 @@ using tim_v8f_t =
                registers::tim_ccr4_v1_tt<"ccr4", baseaddress, 0x40>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
-               registers::tim_or_v5_tt<"or", baseaddress, 0x50>>;
+               registers::tim_or_v8_tt<"or", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v90_t =
+using tim_v0af_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v0_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v0_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v00_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v00_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v0_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3547,22 +4332,22 @@ using tim_v90_t =
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_or1_v5_tt<"or1", baseaddress, 0x50>,
-               registers::tim_ccmr3_output_v2_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_ccmr3_output_v3_tt<"ccmr3_output", baseaddress, 0x54>,
                registers::tim_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
                registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
                registers::tim_or2_v1_tt<"or2", baseaddress, 0x60>,
                registers::tim_af2_v1_tt<"or3", baseaddress, 0x64>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v91_t =
+using tim_v0b0_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v0_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v0_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v00_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v00_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v0_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3580,22 +4365,22 @@ using tim_v91_t =
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_or1_v6_tt<"or1", baseaddress, 0x50>,
-               registers::tim_ccmr3_output_v2_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_ccmr3_output_v3_tt<"ccmr3_output", baseaddress, 0x54>,
                registers::tim_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
                registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
                registers::tim_or2_v4_tt<"or2", baseaddress, 0x60>,
                registers::tim_or3_v2_tt<"or3", baseaddress, 0x64>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v92_t =
+using tim_v0b1_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v0_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v0_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v00_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v00_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v0_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3613,22 +4398,22 @@ using tim_v92_t =
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_or1_v5_tt<"or1", baseaddress, 0x50>,
-               registers::tim_ccmr3_output_v2_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_ccmr3_output_v3_tt<"ccmr3_output", baseaddress, 0x54>,
                registers::tim_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
                registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
                registers::tim_or2_v1_tt<"or2", baseaddress, 0x60>,
                registers::tim_af2_v1_tt<"or3", baseaddress, 0x64>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v93_t =
+using tim_v0b2_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v0_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v0_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v00_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v0_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v00_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v00_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v0_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3646,26 +4431,26 @@ using tim_v93_t =
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_or1_v6_tt<"or1", baseaddress, 0x50>,
-               registers::tim_ccmr3_output_v2_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_ccmr3_output_v3_tt<"ccmr3_output", baseaddress, 0x54>,
                registers::tim_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
                registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
                registers::tim_or2_v4_tt<"or2", baseaddress, 0x60>,
                registers::tim_or3_v2_tt<"or3", baseaddress, 0x64>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v94_t =
+using tim_v0b3_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v0_tt<"tim1_cr1", baseaddress, 0x0>,
                registers::tim_tim1_cr2_v0_tt<"tim1_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v3_tt<"tim1_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v4_tt<"tim1_smcr", baseaddress, 0x8>,
                registers::tim_tim1_dier_v0_tt<"tim1_dier", baseaddress, 0xc>,
                registers::tim_tim1_sr_v0_tt<"tim1_sr", baseaddress, 0x10>,
                registers::tim_tim1_egr_v0_tt<"tim1_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim1_ccmr1", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim1_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim1_ccmr1_alternate1", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim1_ccmr2", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim1_ccmr2_alternate", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim1_ccmr2_alternate", baseaddress, 0x1c>,
                registers::tim_tim1_ccer_v0_tt<"tim1_ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"tim1_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim1_psc", baseaddress, 0x28>,
@@ -3686,153 +4471,153 @@ using tim_v94_t =
                registers::tim_tim1_or3_v0_tt<"tim1_or3", baseaddress, 0x64>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v95_t =
+using tim_v0b4_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v0_tt<"tim2_cr1", baseaddress, 0x0>,
                registers::tim_tim3_cr2_v0_tt<"tim2_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v3_tt<"tim2_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v4_tt<"tim2_smcr", baseaddress, 0x8>,
                registers::tim_tim3_dier_v0_tt<"tim2_dier", baseaddress, 0xc>,
                registers::tim_tim3_sr_v0_tt<"tim2_sr", baseaddress, 0x10>,
                registers::tim_tim3_egr_v0_tt<"tim2_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim2_ccmr1", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim2_ccmr1_alternate", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim2_ccmr1_alternate", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim2_ccmr2", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim2_ccmr2_alternate", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim2_ccmr2_alternate", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim2_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v1_tt<"tim2_cnt", baseaddress, 0x24>,
-               registers::tim_cnt_alternate5_v0_tt<"tim2_cnt_alternate", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v0_tt<"tim2_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_alternate1_v0_tt<"tim2_cnt_alternate", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim2_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim2_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim2_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim2_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim2_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim2_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim2_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim2_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim2_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim2_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim2_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_dcr_v0_tt<"tim2_dcr", baseaddress, 0x48>,
                registers::tim_tim3_dmar_v0_tt<"tim2_dmar", baseaddress, 0x4c>,
                registers::tim_tim2_or1_v0_tt<"tim2_or1", baseaddress, 0x50>,
                registers::tim_tim2_or2_v0_tt<"tim2_or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v96_t =
+using tim_v0b5_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v0_tt<"tim3_cr1", baseaddress, 0x0>,
                registers::tim_tim3_cr2_v0_tt<"tim3_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v3_tt<"tim3_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v4_tt<"tim3_smcr", baseaddress, 0x8>,
                registers::tim_tim3_dier_v0_tt<"tim3_dier", baseaddress, 0xc>,
                registers::tim_tim3_sr_v0_tt<"tim3_sr", baseaddress, 0x10>,
                registers::tim_tim3_egr_v0_tt<"tim3_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim3_ccmr1", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim3_ccmr1_alternate", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim3_ccmr1_alternate", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim3_ccmr2", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim3_ccmr2_alternate", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim3_ccmr2_alternate", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim3_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v1_tt<"tim3_cnt", baseaddress, 0x24>,
-               registers::tim_cnt_alternate5_v0_tt<"tim3_cnt_alternate", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v0_tt<"tim3_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_alternate1_v0_tt<"tim3_cnt_alternate", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim3_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim3_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim3_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim3_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim3_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim3_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim3_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim3_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim3_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim3_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim3_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_dcr_v0_tt<"tim3_dcr", baseaddress, 0x48>,
                registers::tim_tim3_dmar_v0_tt<"tim3_dmar", baseaddress, 0x4c>,
                registers::tim_tim3_or1_v0_tt<"tim3_or1", baseaddress, 0x50>,
                registers::tim_tim2_or2_v0_tt<"tim3_or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v97_t =
+using tim_v0b6_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v0_tt<"tim4_cr1", baseaddress, 0x0>,
                registers::tim_tim3_cr2_v0_tt<"tim4_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v3_tt<"tim4_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v4_tt<"tim4_smcr", baseaddress, 0x8>,
                registers::tim_tim3_dier_v0_tt<"tim4_dier", baseaddress, 0xc>,
                registers::tim_tim3_sr_v0_tt<"tim4_sr", baseaddress, 0x10>,
                registers::tim_tim3_egr_v0_tt<"tim4_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim4_ccmr1", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim4_ccmr1_alternate", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim4_ccmr1_alternate", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim4_ccmr2", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim4_ccmr2_alternate", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim4_ccmr2_alternate", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim4_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v1_tt<"tim4_cnt", baseaddress, 0x24>,
-               registers::tim_cnt_alternate5_v0_tt<"tim4_cnt_alternate", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v0_tt<"tim4_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_alternate1_v0_tt<"tim4_cnt_alternate", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim4_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim4_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim4_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim4_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim4_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim4_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim4_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim4_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim4_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim4_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim4_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_dcr_v0_tt<"tim4_dcr", baseaddress, 0x48>,
                registers::tim_tim3_dmar_v0_tt<"tim4_dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v98_t =
+using tim_v0b7_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v0_tt<"tim5_cr1", baseaddress, 0x0>,
                registers::tim_tim3_cr2_v0_tt<"tim5_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v3_tt<"tim5_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v4_tt<"tim5_smcr", baseaddress, 0x8>,
                registers::tim_tim3_dier_v0_tt<"tim5_dier", baseaddress, 0xc>,
                registers::tim_tim3_sr_v0_tt<"tim5_sr", baseaddress, 0x10>,
                registers::tim_tim3_egr_v0_tt<"tim5_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim5_ccmr1", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim5_ccmr1_alternate", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim5_ccmr1_alternate", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim5_ccmr2", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim5_ccmr2_alternate", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim5_ccmr2_alternate", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim5_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v1_tt<"tim5_cnt", baseaddress, 0x24>,
-               registers::tim_cnt_alternate5_v0_tt<"tim5_cnt_alternate", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v0_tt<"tim5_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_alternate1_v0_tt<"tim5_cnt_alternate", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim5_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim5_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim5_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim5_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim5_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim5_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim5_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim5_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim5_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim5_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim5_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_dcr_v0_tt<"tim5_dcr", baseaddress, 0x48>,
                registers::tim_tim3_dmar_v0_tt<"tim5_dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v99_t =
+using tim_v0b8_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v8_tt<"tim6_cr1", baseaddress, 0x0>,
                registers::tim_cr2_v7_tt<"tim6_cr2", baseaddress, 0x4>,
-               registers::tim_dier_v09_tt<"tim6_dier", baseaddress, 0xc>,
-               registers::tim_sr_vb_tt<"tim6_sr", baseaddress, 0x10>,
+               registers::tim_dier_v0b_tt<"tim6_dier", baseaddress, 0xc>,
+               registers::tim_sr_v0c_tt<"tim6_sr", baseaddress, 0x10>,
                registers::tim_tim6_egr_v0_tt<"tim6_egr", baseaddress, 0x14>,
                registers::tim_tim1_cnt_v0_tt<"tim6_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim6_psc", baseaddress, 0x28>,
                registers::tim_tim1_arr_v0_tt<"tim6_arr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v9a_t =
+using tim_v0b9_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v8_tt<"tim7_cr1", baseaddress, 0x0>,
                registers::tim_cr2_v7_tt<"tim7_cr2", baseaddress, 0x4>,
-               registers::tim_dier_v09_tt<"tim7_dier", baseaddress, 0xc>,
-               registers::tim_sr_vb_tt<"tim7_sr", baseaddress, 0x10>,
+               registers::tim_dier_v0b_tt<"tim7_dier", baseaddress, 0xc>,
+               registers::tim_sr_v0c_tt<"tim7_sr", baseaddress, 0x10>,
                registers::tim_tim6_egr_v0_tt<"tim7_egr", baseaddress, 0x14>,
                registers::tim_tim1_cnt_v0_tt<"tim7_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim7_psc", baseaddress, 0x28>,
                registers::tim_tim1_arr_v0_tt<"tim7_arr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v9b_t =
+using tim_v0ba_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v0_tt<"tim8_cr1", baseaddress, 0x0>,
                registers::tim_tim1_cr2_v0_tt<"tim8_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v3_tt<"tim8_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v4_tt<"tim8_smcr", baseaddress, 0x8>,
                registers::tim_tim1_dier_v0_tt<"tim8_dier", baseaddress, 0xc>,
                registers::tim_tim1_sr_v0_tt<"tim8_sr", baseaddress, 0x10>,
                registers::tim_tim1_egr_v0_tt<"tim8_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim8_ccmr1", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim8_ccmr1_alternate", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim8_ccmr1_alternate", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim8_ccmr2", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim8_ccmr2_alternate", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim8_ccmr2_alternate", baseaddress, 0x1c>,
                registers::tim_tim1_ccer_v0_tt<"tim8_ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"tim8_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim8_psc", baseaddress, 0x28>,
@@ -3853,18 +4638,18 @@ using tim_v9b_t =
                registers::tim_tim8_or3_v0_tt<"tim8_or3", baseaddress, 0x64>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v9c_t =
+using tim_v0bb_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim14_cr1_v0_tt<"tim15_cr1", baseaddress, 0x0>,
-               registers::tim_cr2_v8_tt<"tim15_cr2", baseaddress, 0x4>,
-               registers::tim_tim9_smcr_v0_tt<"tim15_smcr", baseaddress, 0x8>,
+               registers::tim_tim15_cr2_v0_tt<"tim15_cr2", baseaddress, 0x4>,
+               registers::tim_tim15_smcr_v0_tt<"tim15_smcr", baseaddress, 0x8>,
                registers::tim_tim15_dier_v0_tt<"tim15_dier", baseaddress, 0xc>,
-               registers::tim_sr_vc_tt<"tim15_sr", baseaddress, 0x10>,
+               registers::tim_tim15_sr_v0_tt<"tim15_sr", baseaddress, 0x10>,
                registers::tim_tim15_egr_v0_tt<"tim15_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim15_ccmr1", baseaddress, 0x18>,
-               registers::tim_tim9_ccmr1_output_v0_tt<"tim15_ccmr1_alternate", baseaddress, 0x18>,
-               registers::tim_ccer_v8_tt<"tim15_ccer", baseaddress, 0x20>,
+               registers::tim_tim15_ccmr1_alternate1_v0_tt<"tim15_ccmr1_alternate", baseaddress, 0x18>,
+               registers::tim_tim15_ccer_v0_tt<"tim15_ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"tim15_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim15_psc", baseaddress, 0x28>,
                registers::tim_tim1_arr_v0_tt<"tim15_arr", baseaddress, 0x2c>,
@@ -3878,7 +4663,7 @@ using tim_v9c_t =
                registers::tim_tim15_or2_v0_tt<"tim15_or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v9d_t =
+using tim_v0bc_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim14_cr1_v0_tt<"tim16_cr1", baseaddress, 0x0>,
@@ -3887,7 +4672,7 @@ using tim_v9d_t =
                registers::tim_tim16_sr_v0_tt<"tim16_sr", baseaddress, 0x10>,
                registers::tim_tim16_egr_v0_tt<"tim16_egr", baseaddress, 0x14>,
                registers::tim_tim14_ccmr1_input_v0_tt<"tim16_ccmr1", baseaddress, 0x18>,
-               registers::tim_tim13_ccmr1_output_v0_tt<"tim16_ccmr1_alternate", baseaddress, 0x18>,
+               registers::tim_tim14_ccmr1_alternate1_v0_tt<"tim16_ccmr1_alternate", baseaddress, 0x18>,
                registers::tim_tim16_ccer_v0_tt<"tim16_ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"tim16_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim16_psc", baseaddress, 0x28>,
@@ -3901,7 +4686,7 @@ using tim_v9d_t =
                registers::tim_tim16_or2_v0_tt<"tim16_or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v9e_t =
+using tim_v0bd_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim14_cr1_v0_tt<"tim17_cr1", baseaddress, 0x0>,
@@ -3910,7 +4695,7 @@ using tim_v9e_t =
                registers::tim_tim16_sr_v0_tt<"tim17_sr", baseaddress, 0x10>,
                registers::tim_tim16_egr_v0_tt<"tim17_egr", baseaddress, 0x14>,
                registers::tim_tim14_ccmr1_input_v0_tt<"tim17_ccmr1", baseaddress, 0x18>,
-               registers::tim_tim13_ccmr1_output_v0_tt<"tim17_ccmr1_alternate", baseaddress, 0x18>,
+               registers::tim_tim14_ccmr1_alternate1_v0_tt<"tim17_ccmr1_alternate", baseaddress, 0x18>,
                registers::tim_tim16_ccer_v0_tt<"tim17_ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"tim17_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim17_psc", baseaddress, 0x28>,
@@ -3924,15 +4709,15 @@ using tim_v9e_t =
                registers::tim_tim17_or2_v0_tt<"tim17_or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_v9f_t =
+using tim_v0be_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
-               registers::tim_cr2_v9_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v0e_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_cr2_v8_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v10_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_vd_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v08_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v0d_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v8_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3950,22 +4735,22 @@ using tim_v9f_t =
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v2_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_or1_v3_tt<"or1", baseaddress, 0x50>,
-               registers::tim_ccmr3_output_v2_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_ccmr3_output_v3_tt<"ccmr3_output", baseaddress, 0x54>,
                registers::tim_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
                registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
                registers::tim_or2_v1_tt<"or2", baseaddress, 0x60>,
                registers::tim_af2_v1_tt<"or3", baseaddress, 0x64>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_va0_t =
+using tim_v0bf_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v0e_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v10_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -3984,15 +4769,15 @@ using tim_va0_t =
                registers::tim_or2_v0_tt<"or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_va1_t =
+using tim_v0c0_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v0e_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v10_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -4011,15 +4796,15 @@ using tim_va1_t =
                registers::tim_or2_v0_tt<"or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_va2_t =
+using tim_v0c1_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v0e_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v10_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v06_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -4036,28 +4821,28 @@ using tim_va2_t =
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_va3_t =
+using tim_v0c2_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_vb_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v2_tt<"cr2", baseaddress, 0x4>,
                registers::tim_dier_v03_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v3_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v03_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v03_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v3_tt<"egr", baseaddress, 0x14>,
                registers::tim_cnt_v8_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
-               registers::tim_arr_v4_tt<"arr", baseaddress, 0x2c>>;
+               registers::tim_arr_v3_tt<"arr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_va4_t =
+using tim_v0c3_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
-               registers::tim_cr2_v9_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v0e_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_cr2_v8_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v10_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_vd_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v08_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v0d_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v8_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -4075,21 +4860,21 @@ using tim_va4_t =
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v2_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_or1_v8_tt<"or1", baseaddress, 0x50>,
-               registers::tim_ccmr3_output_v2_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_ccmr3_output_v3_tt<"ccmr3_output", baseaddress, 0x54>,
                registers::tim_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
                registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
                registers::tim_or2_v5_tt<"or2", baseaddress, 0x60>,
                registers::tim_or3_v2_tt<"or3", baseaddress, 0x64>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_va5_t =
+using tim_v0c4_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
-               registers::tim_cr2_va_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_dier_v0b_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v4_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v04_tt<"egr", baseaddress, 0x14>,
+               registers::tim_cr2_v9_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_dier_v08_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v04_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v4_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0f_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v3_tt<"ccer", baseaddress, 0x20>,
@@ -4101,20 +4886,43 @@ using tim_va5_t =
                registers::tim_bdtr_v6_tt<"bdtr", baseaddress, 0x44>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
-               registers::tim_smcr_v0f_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_smcr_v11_tt<"smcr", baseaddress, 0x8>,
                registers::tim_or1_v4_tt<"or1", baseaddress, 0x50>,
-               registers::tim_or2_v6_tt<"or2", baseaddress, 0x60>,
+               registers::tim_af1_v8_tt<"or2", baseaddress, 0x60>,
                registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_va6_t =
+using tim_v0c5_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_dier_v08_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v7_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v07_tt<"egr", baseaddress, 0x14>,
+               registers::tim_dier_v0a_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v07_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v7_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_output_v08_tt<"ccmr1_output", baseaddress, 0x18>,
+               registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
+               registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_bdtr_v6_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
+               registers::tim_or_v1_tt<"or1", baseaddress, 0x50>,
+               registers::tim_or2_v6_tt<"or2", baseaddress, 0x60>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0c6_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_dier_v0a_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v07_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v7_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v08_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
@@ -4130,50 +4938,62 @@ using tim_va6_t =
                registers::tim_or2_v7_tt<"or2", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_va7_t =
+using tim_v0c7_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
-               registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_dier_v08_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v7_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v07_tt<"egr", baseaddress, 0x14>,
-               registers::tim_ccmr1_output_v08_tt<"ccmr1_output", baseaddress, 0x18>,
-               registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
-               registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
-               registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
-               registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
-               registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
-               registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
-               registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
-               registers::tim_bdtr_v6_tt<"bdtr", baseaddress, 0x44>,
-               registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
-               registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
-               registers::tim_or_v1_tt<"or1", baseaddress, 0x50>,
-               registers::tim_or2_v8_tt<"or2", baseaddress, 0x60>>;
+               registers::tim_tim1_cr1_v1_tt<"tim1_cr1", baseaddress, 0x0>,
+               registers::tim_tim1_cr2_v2_tt<"tim1_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v3_tt<"tim1_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_dier_v1_tt<"tim1_dier", baseaddress, 0xc>,
+               registers::tim_tim1_sr_v1_tt<"tim1_sr", baseaddress, 0x10>,
+               registers::tim_tim1_egr_v0_tt<"tim1_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim1_ccmr1_input", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim1_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim1_ccmr2_input", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim1_ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_tim1_ccer_v1_tt<"tim1_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim1_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim1_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim1_arr", baseaddress, 0x2c>,
+               registers::tim_tim1_rcr_v0_tt<"tim1_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v1_tt<"tim1_ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v1_tt<"tim1_ccr2", baseaddress, 0x38>,
+               registers::tim_tim1_ccr3_v1_tt<"tim1_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim1_ccr4_v1_tt<"tim1_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_bdtr_v0_tt<"tim1_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_ccr5_v1_tt<"tim1_ccr5", baseaddress, 0x48>,
+               registers::tim_tim1_ccr6_v1_tt<"tim1_ccr6", baseaddress, 0x4c>,
+               registers::tim_tim1_ccmr3_v1_tt<"tim1_ccmr3", baseaddress, 0x50>,
+               registers::tim_tim1_dtr2_v0_tt<"tim1_dtr2", baseaddress, 0x54>,
+               registers::tim_tim1_ecr_v1_tt<"tim1_ecr", baseaddress, 0x58>,
+               registers::tim_tim1_tisel_v0_tt<"tim1_tisel", baseaddress, 0x5c>,
+               registers::tim_tim1_af1_v2_tt<"tim1_af1", baseaddress, 0x60>,
+               registers::tim_tim1_af2_v2_tt<"tim1_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim1_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim1_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_va8_t =
+using tim_v0c8_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim2_cr1", baseaddress, 0x0>,
                registers::tim_tim2_cr2_v2_tt<"tim2_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v1_tt<"tim2_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v2_tt<"tim2_smcr", baseaddress, 0x8>,
                registers::tim_tim2_dier_v0_tt<"tim2_dier", baseaddress, 0xc>,
                registers::tim_tim2_sr_v0_tt<"tim2_sr", baseaddress, 0x10>,
                registers::tim_tim3_egr_v0_tt<"tim2_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim2_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim2_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim2_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim2_ccmr2_input", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim2_ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim2_ccmr2_output", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim2_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v0_tt<"tim2_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v1_tt<"tim2_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim2_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim2_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim2_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim2_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim2_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim2_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim2_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim2_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim2_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim2_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim2_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_ecr_v1_tt<"tim2_ecr", baseaddress, 0x58>,
                registers::tim_tim1_tisel_v0_tt<"tim2_tisel", baseaddress, 0x5c>,
                registers::tim_tim3_af1_v0_tt<"tim2_af1", baseaddress, 0x60>,
@@ -4182,27 +5002,27 @@ using tim_va8_t =
                registers::tim_tim1_dmar_v0_tt<"tim2_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_va9_t =
+using tim_v0c9_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim3_cr1", baseaddress, 0x0>,
                registers::tim_tim2_cr2_v2_tt<"tim3_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v1_tt<"tim3_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v2_tt<"tim3_smcr", baseaddress, 0x8>,
                registers::tim_tim2_dier_v0_tt<"tim3_dier", baseaddress, 0xc>,
                registers::tim_tim2_sr_v0_tt<"tim3_sr", baseaddress, 0x10>,
                registers::tim_tim3_egr_v0_tt<"tim3_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim3_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim3_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim3_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim3_ccmr2_input", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim3_ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim3_ccmr2_output", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim3_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v0_tt<"tim3_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v1_tt<"tim3_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim3_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim3_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim3_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim3_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim3_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim3_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim3_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim3_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim3_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim3_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim3_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_ecr_v1_tt<"tim3_ecr", baseaddress, 0x58>,
                registers::tim_tim1_tisel_v0_tt<"tim3_tisel", baseaddress, 0x5c>,
                registers::tim_tim3_af1_v0_tt<"tim3_af1", baseaddress, 0x60>,
@@ -4211,27 +5031,27 @@ using tim_va9_t =
                registers::tim_tim1_dmar_v0_tt<"tim3_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vaa_t =
+using tim_v0ca_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim4_cr1", baseaddress, 0x0>,
                registers::tim_tim2_cr2_v2_tt<"tim4_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v1_tt<"tim4_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v2_tt<"tim4_smcr", baseaddress, 0x8>,
                registers::tim_tim2_dier_v0_tt<"tim4_dier", baseaddress, 0xc>,
                registers::tim_tim2_sr_v0_tt<"tim4_sr", baseaddress, 0x10>,
                registers::tim_tim3_egr_v0_tt<"tim4_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim4_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim4_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim4_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim4_ccmr2_input", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim4_ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim4_ccmr2_output", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim4_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v0_tt<"tim4_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v1_tt<"tim4_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim4_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim4_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim4_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim4_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim4_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim4_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim4_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim4_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim4_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim4_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim4_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_ecr_v1_tt<"tim4_ecr", baseaddress, 0x58>,
                registers::tim_tim1_tisel_v0_tt<"tim4_tisel", baseaddress, 0x5c>,
                registers::tim_tim3_af1_v0_tt<"tim4_af1", baseaddress, 0x60>,
@@ -4240,27 +5060,27 @@ using tim_vaa_t =
                registers::tim_tim1_dmar_v0_tt<"tim4_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vab_t =
+using tim_v0cb_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim5_cr1", baseaddress, 0x0>,
                registers::tim_tim2_cr2_v2_tt<"tim5_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v1_tt<"tim5_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v2_tt<"tim5_smcr", baseaddress, 0x8>,
                registers::tim_tim2_dier_v0_tt<"tim5_dier", baseaddress, 0xc>,
                registers::tim_tim2_sr_v0_tt<"tim5_sr", baseaddress, 0x10>,
                registers::tim_tim3_egr_v0_tt<"tim5_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim5_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim5_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim5_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim5_ccmr2_input", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim5_ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim5_ccmr2_output", baseaddress, 0x1c>,
                registers::tim_tim3_ccer_v0_tt<"tim5_ccer", baseaddress, 0x20>,
-               registers::tim_tim2_cnt_v0_tt<"tim5_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_v1_tt<"tim5_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim5_psc", baseaddress, 0x28>,
-               registers::tim_arr_v3_tt<"tim5_arr", baseaddress, 0x2c>,
-               registers::tim_ccr1_v3_tt<"tim5_ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v3_tt<"tim5_ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v3_tt<"tim5_ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v3_tt<"tim5_ccr4", baseaddress, 0x40>,
+               registers::tim_tim2_arr_v0_tt<"tim5_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim5_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim5_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim5_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim5_ccr4", baseaddress, 0x40>,
                registers::tim_tim1_ecr_v1_tt<"tim5_ecr", baseaddress, 0x58>,
                registers::tim_tim1_tisel_v0_tt<"tim5_tisel", baseaddress, 0x5c>,
                registers::tim_tim3_af1_v0_tt<"tim5_af1", baseaddress, 0x60>,
@@ -4269,27 +5089,88 @@ using tim_vab_t =
                registers::tim_tim1_dmar_v0_tt<"tim5_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vac_t =
+using tim_v0cc_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim6_cr1_v0_tt<"tim6_cr1", baseaddress, 0x0>,
+               registers::tim_tim6_cr2_v0_tt<"tim6_cr2", baseaddress, 0x4>,
+               registers::tim_dier_v0b_tt<"tim6_dier", baseaddress, 0xc>,
+               registers::tim_sr_v0c_tt<"tim6_sr", baseaddress, 0x10>,
+               registers::tim_tim6_egr_v0_tt<"tim6_egr", baseaddress, 0x14>,
+               registers::tim_tim1_cnt_v0_tt<"tim6_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim6_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim6_arr", baseaddress, 0x2c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0cd_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim6_cr1_v0_tt<"tim7_cr1", baseaddress, 0x0>,
+               registers::tim_tim6_cr2_v0_tt<"tim7_cr2", baseaddress, 0x4>,
+               registers::tim_dier_v0b_tt<"tim7_dier", baseaddress, 0xc>,
+               registers::tim_sr_v0c_tt<"tim7_sr", baseaddress, 0x10>,
+               registers::tim_tim6_egr_v0_tt<"tim7_egr", baseaddress, 0x14>,
+               registers::tim_tim1_cnt_v0_tt<"tim7_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim7_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim7_arr", baseaddress, 0x2c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0ce_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v1_tt<"tim8_cr1", baseaddress, 0x0>,
+               registers::tim_tim1_cr2_v2_tt<"tim8_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v3_tt<"tim8_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_dier_v1_tt<"tim8_dier", baseaddress, 0xc>,
+               registers::tim_tim1_sr_v1_tt<"tim8_sr", baseaddress, 0x10>,
+               registers::tim_tim1_egr_v0_tt<"tim8_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim8_ccmr1_input", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim8_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim8_ccmr2_input", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim8_ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_tim1_ccer_v1_tt<"tim8_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim8_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim8_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim8_arr", baseaddress, 0x2c>,
+               registers::tim_tim1_rcr_v0_tt<"tim8_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v1_tt<"tim8_ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v1_tt<"tim8_ccr2", baseaddress, 0x38>,
+               registers::tim_tim1_ccr3_v1_tt<"tim8_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim1_ccr4_v1_tt<"tim8_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_bdtr_v0_tt<"tim8_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_ccr5_v1_tt<"tim8_ccr5", baseaddress, 0x48>,
+               registers::tim_tim1_ccr6_v1_tt<"tim8_ccr6", baseaddress, 0x4c>,
+               registers::tim_tim1_ccmr3_v1_tt<"tim8_ccmr3", baseaddress, 0x50>,
+               registers::tim_tim1_dtr2_v0_tt<"tim8_dtr2", baseaddress, 0x54>,
+               registers::tim_tim1_ecr_v1_tt<"tim8_ecr", baseaddress, 0x58>,
+               registers::tim_tim1_tisel_v0_tt<"tim8_tisel", baseaddress, 0x5c>,
+               registers::tim_tim1_af1_v2_tt<"tim8_af1", baseaddress, 0x60>,
+               registers::tim_tim1_af2_v2_tt<"tim8_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim8_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim8_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0cf_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim9_cr1", baseaddress, 0x0>,
-               registers::tim_tim9_cr2_v1_tt<"tim9_cr2", baseaddress, 0x4>,
-               registers::tim_tim9_smcr_v0_tt<"tim9_smcr", baseaddress, 0x8>,
+               registers::tim_tim9_cr2_v0_tt<"tim9_cr2", baseaddress, 0x4>,
+               registers::tim_tim15_smcr_v0_tt<"tim9_smcr", baseaddress, 0x8>,
                registers::tim_tim12_dier_v0_tt<"tim9_dier", baseaddress, 0xc>,
                registers::tim_tim12_sr_v0_tt<"tim9_sr", baseaddress, 0x10>,
                registers::tim_tim12_egr_v0_tt<"tim9_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim9_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim9_ccmr1_output_v0_tt<"tim9_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim15_ccmr1_alternate1_v0_tt<"tim9_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim12_ccer_v0_tt<"tim9_ccer", baseaddress, 0x20>,
                registers::tim_tim3_cnt_alternate_v0_tt<"tim9_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim9_psc", baseaddress, 0x28>,
                registers::tim_tim1_arr_v1_tt<"tim9_arr", baseaddress, 0x2c>,
                registers::tim_tim1_ccr1_v1_tt<"tim9_ccr1", baseaddress, 0x34>,
                registers::tim_tim1_ccr2_v1_tt<"tim9_ccr2", baseaddress, 0x38>,
-               registers::tim_tisel_v4_tt<"tim9_tisel", baseaddress, 0x5c>>;
+               registers::tim_tim15_tisel_v0_tt<"tim9_tisel", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vad_t =
+using tim_v0d0_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim10_cr1", baseaddress, 0x0>,
@@ -4297,7 +5178,7 @@ using tim_vad_t =
                registers::tim_tim14_sr_v0_tt<"tim10_sr", baseaddress, 0x10>,
                registers::tim_tim14_egr_v0_tt<"tim10_egr", baseaddress, 0x14>,
                registers::tim_tim14_ccmr1_input_v0_tt<"tim10_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim13_ccmr1_output_v0_tt<"tim10_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim14_ccmr1_alternate1_v0_tt<"tim10_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim14_ccer_v0_tt<"tim10_ccer", baseaddress, 0x20>,
                registers::tim_tim3_cnt_alternate_v0_tt<"tim10_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim10_psc", baseaddress, 0x28>,
@@ -4306,7 +5187,7 @@ using tim_vad_t =
                registers::tim_tim14_tisel_v0_tt<"tim10_tisel", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vae_t =
+using tim_v0d1_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim11_cr1", baseaddress, 0x0>,
@@ -4314,7 +5195,7 @@ using tim_vae_t =
                registers::tim_tim14_sr_v0_tt<"tim11_sr", baseaddress, 0x10>,
                registers::tim_tim14_egr_v0_tt<"tim11_egr", baseaddress, 0x14>,
                registers::tim_tim14_ccmr1_input_v0_tt<"tim11_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim13_ccmr1_output_v0_tt<"tim11_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim14_ccmr1_alternate1_v0_tt<"tim11_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim14_ccer_v0_tt<"tim11_ccer", baseaddress, 0x20>,
                registers::tim_tim3_cnt_alternate_v0_tt<"tim11_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim11_psc", baseaddress, 0x28>,
@@ -4323,38 +5204,38 @@ using tim_vae_t =
                registers::tim_tim14_tisel_v0_tt<"tim11_tisel", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vaf_t =
+using tim_v0d2_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim12_cr1", baseaddress, 0x0>,
-               registers::tim_tim9_cr2_v1_tt<"tim12_cr2", baseaddress, 0x4>,
-               registers::tim_tim9_smcr_v0_tt<"tim12_smcr", baseaddress, 0x8>,
+               registers::tim_tim9_cr2_v0_tt<"tim12_cr2", baseaddress, 0x4>,
+               registers::tim_tim15_smcr_v0_tt<"tim12_smcr", baseaddress, 0x8>,
                registers::tim_tim12_dier_v0_tt<"tim12_dier", baseaddress, 0xc>,
                registers::tim_tim12_sr_v0_tt<"tim12_sr", baseaddress, 0x10>,
                registers::tim_tim12_egr_v0_tt<"tim12_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim12_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim9_ccmr1_output_v0_tt<"tim12_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim15_ccmr1_alternate1_v0_tt<"tim12_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim12_ccer_v0_tt<"tim12_ccer", baseaddress, 0x20>,
                registers::tim_tim3_cnt_alternate_v0_tt<"tim12_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim12_psc", baseaddress, 0x28>,
                registers::tim_tim1_arr_v1_tt<"tim12_arr", baseaddress, 0x2c>,
                registers::tim_tim1_ccr1_v1_tt<"tim12_ccr1", baseaddress, 0x34>,
                registers::tim_tim1_ccr2_v1_tt<"tim12_ccr2", baseaddress, 0x38>,
-               registers::tim_tisel_v4_tt<"tim12_tisel", baseaddress, 0x5c>>;
+               registers::tim_tim15_tisel_v0_tt<"tim12_tisel", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vb0_t =
+using tim_v0d3_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim15_cr1", baseaddress, 0x0>,
-               registers::tim_tim15_cr2_v0_tt<"tim15_cr2", baseaddress, 0x4>,
-               registers::tim_tim15_smcr_v0_tt<"tim15_smcr", baseaddress, 0x8>,
-               registers::tim_dier_v0a_tt<"tim15_dier", baseaddress, 0xc>,
-               registers::tim_sr_vc_tt<"tim15_sr", baseaddress, 0x10>,
+               registers::tim_tim15_cr2_v1_tt<"tim15_cr2", baseaddress, 0x4>,
+               registers::tim_tim15_smcr_v1_tt<"tim15_smcr", baseaddress, 0x8>,
+               registers::tim_dier_v0c_tt<"tim15_dier", baseaddress, 0xc>,
+               registers::tim_tim15_sr_v0_tt<"tim15_sr", baseaddress, 0x10>,
                registers::tim_tim15_egr_v0_tt<"tim15_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim15_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim15_ccmr1_output", baseaddress, 0x18>,
-               registers::tim_ccer_v8_tt<"tim15_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim15_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim15_ccer_v0_tt<"tim15_ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"tim15_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim15_psc", baseaddress, 0x28>,
                registers::tim_tim1_arr_v1_tt<"tim15_arr", baseaddress, 0x2c>,
@@ -4363,14 +5244,14 @@ using tim_vb0_t =
                registers::tim_tim1_ccr2_v1_tt<"tim15_ccr2", baseaddress, 0x38>,
                registers::tim_tim16_bdtr_v0_tt<"tim15_bdtr", baseaddress, 0x44>,
                registers::tim_tim1_dtr2_v0_tt<"tim15_dtr2", baseaddress, 0x54>,
-               registers::tim_tisel_v4_tt<"tim15_tisel", baseaddress, 0x5c>,
+               registers::tim_tim15_tisel_v0_tt<"tim15_tisel", baseaddress, 0x5c>,
                registers::tim_tim16_af1_v1_tt<"tim15_af1", baseaddress, 0x60>,
                registers::tim_tim2_af2_v0_tt<"tim15_af2", baseaddress, 0x64>,
                registers::tim_tim1_dcr_v1_tt<"tim15_dcr", baseaddress, 0x3dc>,
                registers::tim_tim1_dmar_v0_tt<"tim15_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vb1_t =
+using tim_v0d4_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim16_cr1", baseaddress, 0x0>,
@@ -4395,7 +5276,7 @@ using tim_vb1_t =
                registers::tim_tim1_dmar_v0_tt<"tim16_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vb2_t =
+using tim_v0d5_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim16_cr1_v0_tt<"tim17_cr1", baseaddress, 0x0>,
@@ -4420,19 +5301,32 @@ using tim_vb2_t =
                registers::tim_tim1_dmar_v0_tt<"tim17_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vb3_t =
+using tim_v0d6_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim6_cr1_v0_tt<"tim18_cr1", baseaddress, 0x0>,
+               registers::tim_tim6_cr2_v0_tt<"tim18_cr2", baseaddress, 0x4>,
+               registers::tim_dier_v0b_tt<"tim18_dier", baseaddress, 0xc>,
+               registers::tim_sr_v0c_tt<"tim18_sr", baseaddress, 0x10>,
+               registers::tim_tim6_egr_v0_tt<"tim18_egr", baseaddress, 0x14>,
+               registers::tim_tim1_cnt_v0_tt<"tim18_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim18_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim18_arr", baseaddress, 0x2c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0d7_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v0_tt<"tim1_cr1", baseaddress, 0x0>,
                registers::tim_tim1_cr2_v0_tt<"tim1_cr2", baseaddress, 0x4>,
-               registers::tim_tim1_smcr_v4_tt<"tim1_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_smcr_v1_tt<"tim1_smcr", baseaddress, 0x8>,
                registers::tim_tim1_dier_v0_tt<"tim1_dier", baseaddress, 0xc>,
                registers::tim_tim1_sr_v0_tt<"tim1_sr", baseaddress, 0x10>,
                registers::tim_tim1_egr_v0_tt<"tim1_egr", baseaddress, 0x14>,
                registers::tim_tim1_ccmr1_input_v0_tt<"tim1_ccmr1_input", baseaddress, 0x18>,
-               registers::tim_tim1_ccmr1_alternate_v0_tt<"tim1_ccmr1_output", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim1_ccmr1_output", baseaddress, 0x18>,
                registers::tim_tim1_ccmr2_input_v0_tt<"tim1_ccmr2_input", baseaddress, 0x1c>,
-               registers::tim_tim1_ccmr2_alternate_v0_tt<"tim1_ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim1_ccmr2_output", baseaddress, 0x1c>,
                registers::tim_tim1_ccer_v0_tt<"tim1_ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"tim1_cnt", baseaddress, 0x24>,
                registers::tim_tim1_psc_v0_tt<"tim1_psc", baseaddress, 0x28>,
@@ -4454,15 +5348,348 @@ using tim_vb3_t =
                registers::tim_tim1_tisel_v0_tt<"tim1_tisel", baseaddress, 0x68>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vb4_t =
+using tim_v0d8_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v0_tt<"tim2_cr1", baseaddress, 0x0>,
+               registers::tim_tim3_cr2_v0_tt<"tim2_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v1_tt<"tim2_smcr", baseaddress, 0x8>,
+               registers::tim_tim3_dier_v0_tt<"tim2_dier", baseaddress, 0xc>,
+               registers::tim_tim3_sr_v0_tt<"tim2_sr", baseaddress, 0x10>,
+               registers::tim_tim2_egr_v0_tt<"tim2_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim2_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim2_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim2_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim2_ccmr2_alternate1", baseaddress, 0x1c>,
+               registers::tim_tim3_ccer_v0_tt<"tim2_ccer", baseaddress, 0x20>,
+               registers::tim_tim2_cnt_v0_tt<"tim2_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_alternate1_v0_tt<"tim2_cnt_alternate1", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim2_psc", baseaddress, 0x28>,
+               registers::tim_tim2_arr_v0_tt<"tim2_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim2_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim2_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim2_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim2_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_dcr_v0_tt<"tim2_dcr", baseaddress, 0x48>,
+               registers::tim_tim3_dmar_v0_tt<"tim2_dmar", baseaddress, 0x4c>,
+               registers::tim_tim1_or1_v2_tt<"tim2_or1", baseaddress, 0x50>,
+               registers::tim_tim3_af1_v0_tt<"tim2_af1", baseaddress, 0x60>,
+               registers::tim_tim3_tisel_v0_tt<"tim2_tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0d9_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v0_tt<"tim3_cr1", baseaddress, 0x0>,
+               registers::tim_tim3_cr2_v0_tt<"tim3_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v1_tt<"tim3_smcr", baseaddress, 0x8>,
+               registers::tim_tim3_dier_v0_tt<"tim3_dier", baseaddress, 0xc>,
+               registers::tim_tim3_sr_v0_tt<"tim3_sr", baseaddress, 0x10>,
+               registers::tim_tim2_egr_v0_tt<"tim3_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim3_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim3_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim3_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim3_ccmr2_alternate1", baseaddress, 0x1c>,
+               registers::tim_tim3_ccer_v0_tt<"tim3_ccer", baseaddress, 0x20>,
+               registers::tim_tim2_cnt_v0_tt<"tim3_cnt", baseaddress, 0x24>,
+               registers::tim_tim2_cnt_alternate1_v0_tt<"tim3_cnt_alternate1", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim3_psc", baseaddress, 0x28>,
+               registers::tim_tim2_arr_v0_tt<"tim3_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim3_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim3_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim3_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim3_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_dcr_v0_tt<"tim3_dcr", baseaddress, 0x48>,
+               registers::tim_tim3_dmar_v0_tt<"tim3_dmar", baseaddress, 0x4c>,
+               registers::tim_tim1_or1_v2_tt<"tim3_or1", baseaddress, 0x50>,
+               registers::tim_tim3_af1_v0_tt<"tim3_af1", baseaddress, 0x60>,
+               registers::tim_tim3_tisel_v0_tt<"tim3_tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0da_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim14_cr1_v0_tt<"tim15_cr1", baseaddress, 0x0>,
+               registers::tim_tim15_cr2_v0_tt<"tim15_cr2", baseaddress, 0x4>,
+               registers::tim_tim15_smcr_v0_tt<"tim15_smcr", baseaddress, 0x8>,
+               registers::tim_tim15_dier_v0_tt<"tim15_dier", baseaddress, 0xc>,
+               registers::tim_tim15_sr_v0_tt<"tim15_sr", baseaddress, 0x10>,
+               registers::tim_tim15_egr_v0_tt<"tim15_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim15_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim15_ccmr1_alternate1_v0_tt<"tim15_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim15_ccer_v0_tt<"tim15_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim15_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim15_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v0_tt<"tim15_arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"tim15_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v0_tt<"tim15_ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v0_tt<"tim15_ccr2", baseaddress, 0x38>,
+               registers::tim_tim16_bdtr_v0_tt<"tim15_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_dcr_v0_tt<"tim15_dcr", baseaddress, 0x48>,
+               registers::tim_tim3_dmar_v0_tt<"tim15_dmar", baseaddress, 0x4c>,
+               registers::tim_af1_v5_tt<"tim15_af1", baseaddress, 0x60>,
+               registers::tim_tim15_tisel_v0_tt<"tim15_tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0db_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim14_cr1_v0_tt<"tim16_cr1", baseaddress, 0x0>,
+               registers::tim_tim16_cr2_v0_tt<"tim16_cr2", baseaddress, 0x4>,
+               registers::tim_tim16_dier_v0_tt<"tim16_dier", baseaddress, 0xc>,
+               registers::tim_tim16_sr_v0_tt<"tim16_sr", baseaddress, 0x10>,
+               registers::tim_tim16_egr_v1_tt<"tim16_egr", baseaddress, 0x14>,
+               registers::tim_tim14_ccmr1_input_v0_tt<"tim16_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim14_ccmr1_alternate1_v0_tt<"tim16_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim16_ccer_v0_tt<"tim16_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim16_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim16_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v0_tt<"tim16_arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"tim16_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v0_tt<"tim16_ccr1", baseaddress, 0x34>,
+               registers::tim_tim16_bdtr_v0_tt<"tim16_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_dcr_v0_tt<"tim16_dcr", baseaddress, 0x48>,
+               registers::tim_tim3_dmar_v0_tt<"tim16_dmar", baseaddress, 0x4c>,
+               registers::tim_af1_v5_tt<"tim16_af1", baseaddress, 0x60>,
+               registers::tim_tim14_tisel_v0_tt<"tim16_tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0dc_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v1_tt<"tim1_cr1", baseaddress, 0x0>,
+               registers::tim_tim1_cr2_v2_tt<"tim1_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v2_tt<"tim1_smcr", baseaddress, 0x8>,
+               registers::tim_tim1_dier_v2_tt<"tim1_dier", baseaddress, 0xc>,
+               registers::tim_tim1_sr_v2_tt<"tim1_sr", baseaddress, 0x10>,
+               registers::tim_tim1_egr_v1_tt<"tim1_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim1_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim1_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim1_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim1_ccmr2_alternate1", baseaddress, 0x1c>,
+               registers::tim_tim1_ccer_v1_tt<"tim1_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim1_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim1_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim1_arr", baseaddress, 0x2c>,
+               registers::tim_tim1_rcr_v0_tt<"tim1_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v1_tt<"tim1_ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v1_tt<"tim1_ccr2", baseaddress, 0x38>,
+               registers::tim_tim1_ccr3_v1_tt<"tim1_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim1_ccr4_v1_tt<"tim1_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_bdtr_v0_tt<"tim1_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_ccr5_v1_tt<"tim1_ccr5", baseaddress, 0x48>,
+               registers::tim_tim1_ccr6_v1_tt<"tim1_ccr6", baseaddress, 0x4c>,
+               registers::tim_tim1_ccmr3_v1_tt<"tim1_ccmr3", baseaddress, 0x50>,
+               registers::tim_tim1_dtr2_v0_tt<"tim1_dtr2", baseaddress, 0x54>,
+               registers::tim_tim1_ecr_v2_tt<"tim1_ecr", baseaddress, 0x58>,
+               registers::tim_tim1_tisel_v0_tt<"tim1_tisel", baseaddress, 0x5c>,
+               registers::tim_tim1_af1_v2_tt<"tim1_af1", baseaddress, 0x60>,
+               registers::tim_tim1_af2_v2_tt<"tim1_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim1_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim1_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0dd_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v1_tt<"tim2_cr1", baseaddress, 0x0>,
+               registers::tim_tim2_cr2_v2_tt<"tim2_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v2_tt<"tim2_smcr", baseaddress, 0x8>,
+               registers::tim_tim2_dier_v1_tt<"tim2_dier", baseaddress, 0xc>,
+               registers::tim_tim2_sr_v1_tt<"tim2_sr", baseaddress, 0x10>,
+               registers::tim_tim2_egr_v0_tt<"tim2_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim2_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim2_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim2_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim2_ccmr2_alternate1", baseaddress, 0x1c>,
+               registers::tim_tim3_ccer_v0_tt<"tim2_ccer", baseaddress, 0x20>,
+               registers::tim_tim2_cnt_v1_tt<"tim2_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim2_psc", baseaddress, 0x28>,
+               registers::tim_tim2_arr_v0_tt<"tim2_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim2_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim2_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim2_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim2_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_ecr_v2_tt<"tim2_ecr", baseaddress, 0x58>,
+               registers::tim_tim1_tisel_v0_tt<"tim2_tisel", baseaddress, 0x5c>,
+               registers::tim_tim3_af1_v0_tt<"tim2_af1", baseaddress, 0x60>,
+               registers::tim_tim2_af2_v0_tt<"tim2_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim2_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim2_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0de_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v1_tt<"tim3_cr1", baseaddress, 0x0>,
+               registers::tim_tim2_cr2_v2_tt<"tim3_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v2_tt<"tim3_smcr", baseaddress, 0x8>,
+               registers::tim_tim2_dier_v1_tt<"tim3_dier", baseaddress, 0xc>,
+               registers::tim_tim2_sr_v1_tt<"tim3_sr", baseaddress, 0x10>,
+               registers::tim_tim2_egr_v0_tt<"tim3_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim3_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim3_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim3_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim3_ccmr2_alternate1", baseaddress, 0x1c>,
+               registers::tim_tim3_ccer_v0_tt<"tim3_ccer", baseaddress, 0x20>,
+               registers::tim_tim2_cnt_v1_tt<"tim3_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim3_psc", baseaddress, 0x28>,
+               registers::tim_tim2_arr_v0_tt<"tim3_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim3_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim3_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim3_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim3_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_ecr_v2_tt<"tim3_ecr", baseaddress, 0x58>,
+               registers::tim_tim1_tisel_v0_tt<"tim3_tisel", baseaddress, 0x5c>,
+               registers::tim_tim3_af1_v0_tt<"tim3_af1", baseaddress, 0x60>,
+               registers::tim_tim2_af2_v0_tt<"tim3_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim3_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim3_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0df_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v1_tt<"tim4_cr1", baseaddress, 0x0>,
+               registers::tim_tim2_cr2_v2_tt<"tim4_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v2_tt<"tim4_smcr", baseaddress, 0x8>,
+               registers::tim_tim2_dier_v1_tt<"tim4_dier", baseaddress, 0xc>,
+               registers::tim_tim2_sr_v1_tt<"tim4_sr", baseaddress, 0x10>,
+               registers::tim_tim2_egr_v0_tt<"tim4_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim4_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim4_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim4_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim4_ccmr2_alternate1", baseaddress, 0x1c>,
+               registers::tim_tim3_ccer_v0_tt<"tim4_ccer", baseaddress, 0x20>,
+               registers::tim_tim2_cnt_v1_tt<"tim4_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim4_psc", baseaddress, 0x28>,
+               registers::tim_tim2_arr_v0_tt<"tim4_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim4_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim4_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim4_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim4_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_ecr_v2_tt<"tim4_ecr", baseaddress, 0x58>,
+               registers::tim_tim1_tisel_v0_tt<"tim4_tisel", baseaddress, 0x5c>,
+               registers::tim_tim3_af1_v0_tt<"tim4_af1", baseaddress, 0x60>,
+               registers::tim_tim2_af2_v0_tt<"tim4_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim4_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim4_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0e0_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim6_cr1_v0_tt<"tim6_cr1", baseaddress, 0x0>,
+               registers::tim_tim6_cr2_v0_tt<"tim6_cr2", baseaddress, 0x4>,
+               registers::tim_dier_v0b_tt<"tim6_dier", baseaddress, 0xc>,
+               registers::tim_sr_v0c_tt<"tim6_sr", baseaddress, 0x10>,
+               registers::tim_egr_v9_tt<"tim6_egr", baseaddress, 0x14>,
+               registers::tim_tim1_cnt_v0_tt<"tim6_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim6_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim6_arr", baseaddress, 0x2c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0e1_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim6_cr1_v0_tt<"tim7_cr1", baseaddress, 0x0>,
+               registers::tim_tim6_cr2_v0_tt<"tim7_cr2", baseaddress, 0x4>,
+               registers::tim_dier_v0b_tt<"tim7_dier", baseaddress, 0xc>,
+               registers::tim_sr_v0c_tt<"tim7_sr", baseaddress, 0x10>,
+               registers::tim_egr_v9_tt<"tim7_egr", baseaddress, 0x14>,
+               registers::tim_tim1_cnt_v0_tt<"tim7_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim7_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim7_arr", baseaddress, 0x2c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0e2_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim16_cr1_v0_tt<"tim15_cr1", baseaddress, 0x0>,
+               registers::tim_tim15_cr2_v1_tt<"tim15_cr2", baseaddress, 0x4>,
+               registers::tim_tim15_smcr_v1_tt<"tim15_smcr", baseaddress, 0x8>,
+               registers::tim_tim15_dier_v0_tt<"tim15_dier", baseaddress, 0xc>,
+               registers::tim_tim15_sr_v0_tt<"tim15_sr", baseaddress, 0x10>,
+               registers::tim_tim15_egr_v0_tt<"tim15_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim15_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim15_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim15_ccer_v0_tt<"tim15_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim15_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim15_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim15_arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"tim15_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v1_tt<"tim15_ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v1_tt<"tim15_ccr2", baseaddress, 0x38>,
+               registers::tim_tim16_bdtr_v0_tt<"tim15_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_dtr2_v0_tt<"tim15_dtr2", baseaddress, 0x54>,
+               registers::tim_tim15_tisel_v0_tt<"tim15_tisel", baseaddress, 0x5c>,
+               registers::tim_tim16_af1_v1_tt<"tim15_af1", baseaddress, 0x60>,
+               registers::tim_tim2_af2_v0_tt<"tim15_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim15_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim15_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0e3_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim16_cr1_v0_tt<"tim16_cr1", baseaddress, 0x0>,
+               registers::tim_tim16_cr2_v0_tt<"tim16_cr2", baseaddress, 0x4>,
+               registers::tim_tim16_dier_v0_tt<"tim16_dier", baseaddress, 0xc>,
+               registers::tim_tim16_sr_v0_tt<"tim16_sr", baseaddress, 0x10>,
+               registers::tim_tim16_egr_v1_tt<"tim16_egr", baseaddress, 0x14>,
+               registers::tim_tim14_ccmr1_input_v0_tt<"tim16_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim16_ccmr1_alternate_v0_tt<"tim16_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim16_ccer_v0_tt<"tim16_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim16_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim16_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim16_arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"tim16_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v1_tt<"tim16_ccr1", baseaddress, 0x34>,
+               registers::tim_tim16_bdtr_v0_tt<"tim16_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_dtr2_v0_tt<"tim16_dtr2", baseaddress, 0x54>,
+               registers::tim_tim14_tisel_v0_tt<"tim16_tisel", baseaddress, 0x5c>,
+               registers::tim_tim16_af1_v1_tt<"tim16_af1", baseaddress, 0x60>,
+               registers::tim_tim2_af2_v0_tt<"tim16_af2", baseaddress, 0x64>,
+               registers::tim_tim16_or1_v2_tt<"tim16_or1", baseaddress, 0x68>,
+               registers::tim_tim1_dcr_v1_tt<"tim16_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim16_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0e4_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim16_cr1_v0_tt<"tim17_cr1", baseaddress, 0x0>,
+               registers::tim_tim16_cr2_v0_tt<"tim17_cr2", baseaddress, 0x4>,
+               registers::tim_tim16_dier_v0_tt<"tim17_dier", baseaddress, 0xc>,
+               registers::tim_tim16_sr_v0_tt<"tim17_sr", baseaddress, 0x10>,
+               registers::tim_tim16_egr_v1_tt<"tim17_egr", baseaddress, 0x14>,
+               registers::tim_tim14_ccmr1_input_v0_tt<"tim17_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim16_ccmr1_alternate_v0_tt<"tim17_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim16_ccer_v0_tt<"tim17_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim17_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim17_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim17_arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"tim17_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v1_tt<"tim17_ccr1", baseaddress, 0x34>,
+               registers::tim_tim16_bdtr_v0_tt<"tim17_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_dtr2_v0_tt<"tim17_dtr2", baseaddress, 0x54>,
+               registers::tim_tim14_tisel_v0_tt<"tim17_tisel", baseaddress, 0x5c>,
+               registers::tim_tim16_af1_v1_tt<"tim17_af1", baseaddress, 0x60>,
+               registers::tim_tim2_af2_v0_tt<"tim17_af2", baseaddress, 0x64>,
+               registers::tim_tim16_or1_v2_tt<"tim17_or1", baseaddress, 0x68>,
+               registers::tim_tim1_dcr_v1_tt<"tim17_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim17_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0e5_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_vc_tt<"cr1", baseaddress, 0x0>,
-               registers::tim_cr2_vb_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v10_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_cr2_va_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v12_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v0e_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_ve_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v08_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v0e_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v8_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v5_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v7_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -4470,34 +5697,34 @@ using tim_vb4_t =
                registers::tim_ccer_v7_tt<"ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
-               registers::tim_arr_v5_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_arr_v4_tt<"arr", baseaddress, 0x2c>,
                registers::tim_rcr_v1_tt<"rcr", baseaddress, 0x30>,
-               registers::tim_ccr1_v4_tt<"ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v4_tt<"ccr2", baseaddress, 0x38>,
-               registers::tim_ccr3_v4_tt<"ccr3", baseaddress, 0x3c>,
-               registers::tim_ccr4_v4_tt<"ccr4", baseaddress, 0x40>,
+               registers::tim_ccr1_v3_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_ccr2_v3_tt<"ccr2", baseaddress, 0x38>,
+               registers::tim_ccr3_v3_tt<"ccr3", baseaddress, 0x3c>,
+               registers::tim_ccr4_v3_tt<"ccr4", baseaddress, 0x40>,
                registers::tim_bdtr_v7_tt<"bdtr", baseaddress, 0x44>,
                registers::tim_ccr5_v1_tt<"ccr5", baseaddress, 0x48>,
                registers::tim_ccr6_v1_tt<"ccr6", baseaddress, 0x4c>,
                registers::tim_ccmr3_v0_tt<"ccmr3", baseaddress, 0x50>,
                registers::tim_dtr2_v0_tt<"dtr2", baseaddress, 0x54>,
                registers::tim_ecr_v0_tt<"ecr", baseaddress, 0x58>,
-               registers::tim_tisel_v5_tt<"tisel", baseaddress, 0x5c>,
-               registers::tim_af1_v8_tt<"af1", baseaddress, 0x60>,
+               registers::tim_tisel_v4_tt<"tisel", baseaddress, 0x5c>,
+               registers::tim_af1_v9_tt<"af1", baseaddress, 0x60>,
                registers::tim_af2_v4_tt<"af2", baseaddress, 0x64>,
                registers::tim_dcr_v1_tt<"dcr", baseaddress, 0x3dc>,
                registers::tim_dmar_v2_tt<"dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vb5_t =
+using tim_v0e6_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_vc_tt<"cr1", baseaddress, 0x0>,
-               registers::tim_cr2_vc_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v11_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_cr2_vb_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v13_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v0f_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_vf_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v0f_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -4511,45 +5738,45 @@ using tim_vb5_t =
                registers::tim_ccr3_v1_tt<"ccr3", baseaddress, 0x3c>,
                registers::tim_ccr4_v1_tt<"ccr4", baseaddress, 0x40>,
                registers::tim_ecr_v0_tt<"ecr", baseaddress, 0x58>,
-               registers::tim_tisel_v5_tt<"tisel", baseaddress, 0x5c>,
+               registers::tim_tisel_v4_tt<"tisel", baseaddress, 0x5c>,
                registers::tim_af1_v3_tt<"af1", baseaddress, 0x60>,
                registers::tim_af2_v2_tt<"af2", baseaddress, 0x64>,
                registers::tim_dcr_v1_tt<"dcr", baseaddress, 0x3dc>,
                registers::tim_dmar_v3_tt<"dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vb6_t =
+using tim_v0e7_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_vd_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v2_tt<"cr2", baseaddress, 0x4>,
                registers::tim_dier_v03_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v3_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v03_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v03_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v3_tt<"egr", baseaddress, 0x14>,
                registers::tim_cnt_v4_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
-               registers::tim_arr_v5_tt<"arr", baseaddress, 0x2c>>;
+               registers::tim_arr_v4_tt<"arr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vb7_t =
+using tim_v0e8_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v9_tt<"cr1", baseaddress, 0x0>,
-               registers::tim_cr2_va_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v12_tt<"smcr", baseaddress, 0x8>,
-               registers::tim_dier_v0b_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v4_tt<"sr", baseaddress, 0x10>,
+               registers::tim_cr2_v9_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v14_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v08_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v04_tt<"sr", baseaddress, 0x10>,
                registers::tim_tim15_egr_v0_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v10_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v3_tt<"ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
-               registers::tim_arr_v5_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_arr_v4_tt<"arr", baseaddress, 0x2c>,
                registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
-               registers::tim_ccr1_v4_tt<"ccr1", baseaddress, 0x34>,
-               registers::tim_ccr2_v4_tt<"ccr2", baseaddress, 0x38>,
-               registers::tim_bdtr_v2_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_ccr1_v3_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_ccr2_v3_tt<"ccr2", baseaddress, 0x38>,
+               registers::tim_bdtr_v3_tt<"bdtr", baseaddress, 0x44>,
                registers::tim_dtr2_v0_tt<"dtr2", baseaddress, 0x54>,
                registers::tim_tisel_v3_tt<"tisel", baseaddress, 0x5c>,
                registers::tim_af1_v6_tt<"af1", baseaddress, 0x60>,
@@ -4558,22 +5785,22 @@ using tim_vb7_t =
                registers::tim_dmar_v2_tt<"dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vb8_t =
+using tim_v0e9_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_dier_v08_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v7_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v07_tt<"egr", baseaddress, 0x14>,
+               registers::tim_dier_v0a_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v07_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v7_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v11_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
-               registers::tim_arr_v5_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_arr_v4_tt<"arr", baseaddress, 0x2c>,
                registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
-               registers::tim_ccr1_v4_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_ccr1_v3_tt<"ccr1", baseaddress, 0x34>,
                registers::tim_bdtr_v6_tt<"bdtr", baseaddress, 0x44>,
                registers::tim_or1_v9_tt<"or1", baseaddress, 0x50>,
                registers::tim_dtr2_v0_tt<"dtr2", baseaddress, 0x54>,
@@ -4584,11 +5811,11 @@ using tim_vb8_t =
                registers::tim_dmar_v2_tt<"dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vb9_t =
+using tim_v0ea_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_tim1_cr1_v1_tt<"tim1_cr1", baseaddress, 0x0>,
-               registers::tim_cr2_vb_tt<"tim1_cr2", baseaddress, 0x4>,
+               registers::tim_cr2_va_tt<"tim1_cr2", baseaddress, 0x4>,
                registers::tim_tim1_smcr_v5_tt<"tim1_smcr", baseaddress, 0x8>,
                registers::tim_tim1_dier_v1_tt<"tim1_dier", baseaddress, 0xc>,
                registers::tim_tim1_sr_v1_tt<"tim1_sr", baseaddress, 0x10>,
@@ -4619,15 +5846,15 @@ using tim_vb9_t =
                registers::tim_tim1_dmar_v0_tt<"tim1_dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vba_t =
+using tim_v0eb_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_vc_tt<"cr1", baseaddress, 0x0>,
-               registers::tim_cr2_vc_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v11_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_cr2_vb_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v13_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v0f_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_vf_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v0f_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v0e_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v6_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -4641,32 +5868,32 @@ using tim_vba_t =
                registers::tim_ccr3_v1_tt<"ccr3", baseaddress, 0x3c>,
                registers::tim_ccr4_v1_tt<"ccr4", baseaddress, 0x40>,
                registers::tim_ecr_v1_tt<"ecr", baseaddress, 0x58>,
-               registers::tim_tisel_v5_tt<"tisel", baseaddress, 0x5c>,
+               registers::tim_tisel_v4_tt<"tisel", baseaddress, 0x5c>,
                registers::tim_af1_v3_tt<"af1", baseaddress, 0x60>,
                registers::tim_af2_v2_tt<"af2", baseaddress, 0x64>,
                registers::tim_dcr_v1_tt<"dcr", baseaddress, 0x3dc>,
                registers::tim_dmar_v3_tt<"dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vbb_t =
+using tim_v0ec_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v9_tt<"cr1", baseaddress, 0x0>,
-               registers::tim_cr2_va_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_smcr_v12_tt<"smcr", baseaddress, 0x8>,
-               registers::tim_dier_v0b_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v4_tt<"sr", baseaddress, 0x10>,
+               registers::tim_cr2_v9_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v14_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v08_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v04_tt<"sr", baseaddress, 0x10>,
                registers::tim_tim15_egr_v0_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v10_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v3_tt<"ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
-               registers::tim_arr_v5_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_arr_v4_tt<"arr", baseaddress, 0x2c>,
                registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
-               registers::tim_ccr1_v4_tt<"ccr1", baseaddress, 0x34>,
-               registers::tim_ccr1_v4_tt<"ccr2", baseaddress, 0x38>,
-               registers::tim_bdtr_v2_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_ccr1_v3_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_ccr1_v3_tt<"ccr2", baseaddress, 0x38>,
+               registers::tim_bdtr_v3_tt<"bdtr", baseaddress, 0x44>,
                registers::tim_dtr2_v0_tt<"dtr2", baseaddress, 0x54>,
                registers::tim_tisel_v3_tt<"tisel", baseaddress, 0x5c>,
                registers::tim_af1_v6_tt<"af1", baseaddress, 0x60>,
@@ -4675,22 +5902,22 @@ using tim_vbb_t =
                registers::tim_dmar_v2_tt<"dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vbc_t =
+using tim_v0ed_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_dier_v08_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v7_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v07_tt<"egr", baseaddress, 0x14>,
+               registers::tim_dier_v0a_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v07_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v7_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v11_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
                registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
-               registers::tim_arr_v5_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_arr_v4_tt<"arr", baseaddress, 0x2c>,
                registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
-               registers::tim_ccr1_v4_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_ccr1_v3_tt<"ccr1", baseaddress, 0x34>,
                registers::tim_bdtr_v6_tt<"bdtr", baseaddress, 0x44>,
                registers::tim_dtr2_v0_tt<"dtr2", baseaddress, 0x54>,
                registers::tim_tisel_v0_tt<"tisel", baseaddress, 0x5c>,
@@ -4700,28 +5927,132 @@ using tim_vbc_t =
                registers::tim_dmar_v2_tt<"dmar", baseaddress, 0x3e0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vbd_t =
+using tim_v0ee_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_vd_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v2_tt<"cr2", baseaddress, 0x4>,
                registers::tim_dier_v03_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v3_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v03_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v03_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v3_tt<"egr", baseaddress, 0x14>,
                registers::tim_cnt_v4_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
-               registers::tim_arr_v6_tt<"arr", baseaddress, 0x2c>>;
+               registers::tim_arr_v5_tt<"arr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vbe_t =
+using tim_v0ef_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_ve_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_tim3_cr2_v0_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v15_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_tim3_dier_v0_tt<"dier", baseaddress, 0xc>,
+               registers::tim_tim3_sr_v0_tt<"sr", baseaddress, 0x10>,
+               registers::tim_tim3_egr_v0_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_v0_tt<"ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"ccmr1_in", baseaddress, 0x18>,
+               registers::tim_ccmr2_v0_tt<"ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"ccmr2_in", baseaddress, 0x1c>,
+               registers::tim_tim3_ccer_v0_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_cnt_v9_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v0_tt<"ccr2", baseaddress, 0x38>,
+               registers::tim_tim1_ccr3_v0_tt<"ccr3", baseaddress, 0x3c>,
+               registers::tim_tim1_ccr4_v0_tt<"ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_tim3_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
+               registers::tim_tim1_tisel_v0_tt<"tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0f0_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_vf_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_tim16_cr2_v0_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_dier_v10_tt<"dier", baseaddress, 0xc>,
+               registers::tim_tim16_sr_v0_tt<"sr", baseaddress, 0x10>,
+               registers::tim_tim16_egr_v0_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_v1_tt<"ccmr1", baseaddress, 0x18>,
+               registers::tim_tim14_ccmr1_input_v0_tt<"ccmr1_in", baseaddress, 0x18>,
+               registers::tim_tim16_ccer_v0_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_cnt_v9_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_ccr1_v4_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_bdtr_v8_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_tim3_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
+               registers::tim_af1_va_tt<"af1", baseaddress, 0x60>,
+               registers::tim_tim14_tisel_v0_tt<"tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0f1_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_vf_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_tim16_cr2_v0_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_dier_v10_tt<"dier", baseaddress, 0xc>,
+               registers::tim_tim16_sr_v0_tt<"sr", baseaddress, 0x10>,
+               registers::tim_tim16_egr_v0_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_v1_tt<"ccmr1", baseaddress, 0x18>,
+               registers::tim_tim14_ccmr1_input_v0_tt<"ccmr1_in", baseaddress, 0x18>,
+               registers::tim_tim16_ccer_v0_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_cnt_v9_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_ccr1_v4_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_bdtr_v8_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_tim3_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
+               registers::tim_tim3_or1_v0_tt<"or1", baseaddress, 0x50>,
+               registers::tim_af1_va_tt<"af1", baseaddress, 0x60>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0f2_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v0_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_vc_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v16_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v11_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v10_tt<"sr", baseaddress, 0x10>,
+               registers::tim_tim1_egr_v0_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_v2_tt<"ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"ccmr1_in", baseaddress, 0x18>,
+               registers::tim_ccmr2_v0_tt<"ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"ccmr2_in", baseaddress, 0x1c>,
+               registers::tim_tim1_ccer_v1_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_tim1_rcr_v0_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v0_tt<"ccr2", baseaddress, 0x38>,
+               registers::tim_tim1_ccr3_v0_tt<"ccr3", baseaddress, 0x3c>,
+               registers::tim_tim1_ccr4_v0_tt<"ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_bdtr_v1_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_ccmr3_v1_tt<"ccmr3", baseaddress, 0x54>,
+               registers::tim_ccmr3_in_v0_tt<"ccmr3_in", baseaddress, 0x54>,
+               registers::tim_tim1_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
+               registers::tim_tim1_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
+               registers::tim_af1_v5_tt<"af1", baseaddress, 0x60>,
+               registers::tim_tim1_af2_v1_tt<"af2", baseaddress, 0x64>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0f3_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v6_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v03_tt<"smcr", baseaddress, 0x8>,
                registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_va_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v08_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v0b_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v8_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_input_va_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
@@ -4738,29 +6069,29 @@ using tim_vbe_t =
                registers::tim_bdtr_v1_tt<"bdtr", baseaddress, 0x44>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
-               registers::tim_or_v9_tt<"or", baseaddress, 0x50>,
-               registers::tim_ccmr3_output_v1_tt<"ccmr3_output", baseaddress, 0x54>,
+               registers::tim_or_vc_tt<"or", baseaddress, 0x50>,
+               registers::tim_ccmr3_output_v2_tt<"ccmr3_output", baseaddress, 0x54>,
                registers::tim_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
                registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
                registers::tim_af1_v2_tt<"af1", baseaddress, 0x60>,
                registers::tim_af2_v1_tt<"af2", baseaddress, 0x64>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vbf_t =
+using tim_v0f4_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
                registers::tim_smcr_v03_tt<"smcr", baseaddress, 0x8>,
-               registers::tim_dier_v10_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v1_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v01_tt<"egr", baseaddress, 0x14>,
+               registers::tim_dier_v12_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
                registers::tim_ccmr2_input_v0_tt<"ccmr2_input", baseaddress, 0x1c>,
                registers::tim_ccer_v1_tt<"ccer", baseaddress, 0x20>,
-               registers::tim_cnt_v9_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_cnt_va_tt<"cnt", baseaddress, 0x24>,
                registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
                registers::tim_arr_v1_tt<"arr", baseaddress, 0x2c>,
                registers::tim_ccr1_v1_tt<"ccr1", baseaddress, 0x34>,
@@ -4769,18 +6100,18 @@ using tim_vbf_t =
                registers::tim_ccr4_v1_tt<"ccr4", baseaddress, 0x40>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
-               registers::tim_or_va_tt<"or", baseaddress, 0x50>,
+               registers::tim_or_vd_tt<"or", baseaddress, 0x50>,
                registers::tim_or2_v0_tt<"af", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vc0_t =
+using tim_v0f5_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_or2_v2_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
                registers::tim_or2_v2_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v5_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v05_tt<"egr", baseaddress, 0x14>,
+               registers::tim_sr_v05_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v5_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v08_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
@@ -4789,21 +6120,21 @@ using tim_vc0_t =
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
                registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
-               registers::tim_bdtr_v4_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_bdtr_v2_tt<"bdtr", baseaddress, 0x44>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
                registers::tim_or_v1_tt<"or", baseaddress, 0x50>,
                registers::tim_or2_v2_tt<"af1", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vc1_t =
+using tim_v0f6_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
                registers::tim_or2_v2_tt<"dier", baseaddress, 0x8>,
-               registers::tim_sr_v5_tt<"sr", baseaddress, 0xc>,
-               registers::tim_egr_v05_tt<"egr", baseaddress, 0x10>,
+               registers::tim_sr_v05_tt<"sr", baseaddress, 0xc>,
+               registers::tim_egr_v5_tt<"egr", baseaddress, 0x10>,
                registers::tim_ccmr1_output_v08_tt<"ccmr1_output", baseaddress, 0x14>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x1c>,
@@ -4812,21 +6143,21 @@ using tim_vc1_t =
                registers::tim_arr_v0_tt<"arr", baseaddress, 0x28>,
                registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x2c>,
                registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x30>,
-               registers::tim_bdtr_v4_tt<"bdtr", baseaddress, 0x34>,
+               registers::tim_bdtr_v2_tt<"bdtr", baseaddress, 0x34>,
                registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x38>,
                registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x3c>,
                registers::tim_or_v1_tt<"or", baseaddress, 0x40>,
                registers::tim_or2_v2_tt<"af1", baseaddress, 0x44>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using tim_vc2_t =
+using tim_v0f7_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
                registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
-               registers::tim_dier_v11_tt<"dier", baseaddress, 0xc>,
-               registers::tim_sr_v7_tt<"sr", baseaddress, 0x10>,
-               registers::tim_egr_v07_tt<"egr", baseaddress, 0x14>,
+               registers::tim_dier_v13_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v07_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v7_tt<"egr", baseaddress, 0x14>,
                registers::tim_ccmr1_output_v07_tt<"ccmr1_output", baseaddress, 0x18>,
                registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
                registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
@@ -4841,5 +6172,253 @@ using tim_vc2_t =
                registers::tim_or_v1_tt<"or1", baseaddress, 0x50>,
                registers::tim_or2_v2_tt<"af1", baseaddress, 0x60>,
                registers::tim_tisel_v0_tt<"tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0f8_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v1_tt<"tim2_cr1", baseaddress, 0x0>,
+               registers::tim_tim2_cr2_v0_tt<"tim2_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v2_tt<"tim2_smcr", baseaddress, 0x8>,
+               registers::tim_tim2_dier_v0_tt<"tim2_dier", baseaddress, 0xc>,
+               registers::tim_tim2_sr_v0_tt<"tim2_sr", baseaddress, 0x10>,
+               registers::tim_tim2_egr_v0_tt<"tim2_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim2_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim2_ccmr1_alternate", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim2_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim2_ccmr2_alternate", baseaddress, 0x1c>,
+               registers::tim_tim3_ccer_v0_tt<"tim2_ccer", baseaddress, 0x20>,
+               registers::tim_tim2_cnt_alternate1_v0_tt<"tim2_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim2_psc", baseaddress, 0x28>,
+               registers::tim_tim2_arr_v0_tt<"tim2_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim2_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim2_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim2_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim2_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_ecr_v1_tt<"tim2_ecr", baseaddress, 0x58>,
+               registers::tim_tim1_tisel_v0_tt<"tim2_tisel", baseaddress, 0x5c>,
+               registers::tim_tim3_af1_v0_tt<"tim2_af1", baseaddress, 0x60>,
+               registers::tim_tim2_af2_v0_tt<"tim2_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim2_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim2_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0f9_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim1_cr1_v1_tt<"tim_cr1", baseaddress, 0x0>,
+               registers::tim_tim2_cr2_v0_tt<"tim_cr2", baseaddress, 0x4>,
+               registers::tim_tim1_smcr_v2_tt<"tim_smcr", baseaddress, 0x8>,
+               registers::tim_tim2_dier_v0_tt<"tim_dier", baseaddress, 0xc>,
+               registers::tim_tim2_sr_v0_tt<"tim_sr", baseaddress, 0x10>,
+               registers::tim_tim2_egr_v0_tt<"tim_egr", baseaddress, 0x14>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"tim_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_alternate1_v0_tt<"tim_ccmr1_alternate", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"tim_ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_alternate1_v0_tt<"tim_ccmr2_alternate", baseaddress, 0x1c>,
+               registers::tim_tim3_ccer_v0_tt<"tim_ccer", baseaddress, 0x20>,
+               registers::tim_tim2_cnt_alternate1_v0_tt<"tim_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim_psc", baseaddress, 0x28>,
+               registers::tim_tim2_arr_v0_tt<"tim_arr", baseaddress, 0x2c>,
+               registers::tim_tim2_ccr1_v0_tt<"tim_ccr1", baseaddress, 0x34>,
+               registers::tim_tim2_ccr2_v0_tt<"tim_ccr2", baseaddress, 0x38>,
+               registers::tim_tim2_ccr3_v0_tt<"tim_ccr3", baseaddress, 0x3c>,
+               registers::tim_tim2_ccr4_v0_tt<"tim_ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_ecr_v1_tt<"tim_ecr", baseaddress, 0x58>,
+               registers::tim_tim1_tisel_v0_tt<"tim_tisel", baseaddress, 0x5c>,
+               registers::tim_tim3_af1_v0_tt<"tim_af1", baseaddress, 0x60>,
+               registers::tim_tim2_af2_v0_tt<"tim_af2", baseaddress, 0x64>,
+               registers::tim_tim1_dcr_v1_tt<"tim_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0fa_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_tim16_cr1_v0_tt<"tim_cr1", baseaddress, 0x0>,
+               registers::tim_tim16_cr2_v0_tt<"tim_cr2", baseaddress, 0x4>,
+               registers::tim_tim16_dier_v0_tt<"tim_dier", baseaddress, 0xc>,
+               registers::tim_tim16_sr_v0_tt<"tim_sr", baseaddress, 0x10>,
+               registers::tim_tim16_egr_v1_tt<"tim_egr", baseaddress, 0x14>,
+               registers::tim_tim14_ccmr1_input_v0_tt<"tim_ccmr1", baseaddress, 0x18>,
+               registers::tim_tim16_ccmr1_alternate_v0_tt<"tim_ccmr1_alternate1", baseaddress, 0x18>,
+               registers::tim_tim16_ccer_v0_tt<"tim_ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"tim_cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"tim_psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v1_tt<"tim_arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"tim_rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v1_tt<"tim_ccr1", baseaddress, 0x34>,
+               registers::tim_tim16_bdtr_v0_tt<"tim_bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_dtr2_v0_tt<"tim_dtr2", baseaddress, 0x54>,
+               registers::tim_tim14_tisel_v0_tt<"tim_tisel", baseaddress, 0x5c>,
+               registers::tim_tim16_af1_v1_tt<"tim_af1", baseaddress, 0x60>,
+               registers::tim_tim2_af2_v0_tt<"tim_af2", baseaddress, 0x64>,
+               registers::tim_tim16_or1_v2_tt<"tim_or1", baseaddress, 0x68>,
+               registers::tim_tim1_dcr_v1_tt<"tim_dcr", baseaddress, 0x3dc>,
+               registers::tim_tim1_dmar_v0_tt<"tim_dmar", baseaddress, 0x3e0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0fb_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_vf_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_vd_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v17_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v14_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v11_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_ve_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_v1_tt<"ccmr1", baseaddress, 0x18>,
+               registers::tim_tim14_ccmr1_input_v0_tt<"ccmr1_in", baseaddress, 0x18>,
+               registers::tim_tim16_ccer_v0_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_cnt_v9_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_ccr1_v4_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_bdtr_v8_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_tim1_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_tim3_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
+               registers::tim_or1_va_tt<"or1", baseaddress, 0x50>,
+               registers::tim_af1_vb_tt<"af1", baseaddress, 0x60>,
+               registers::tim_tim14_tisel_v0_tt<"tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0fc_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_ve_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_tim3_cr2_v0_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v18_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_tim3_dier_v0_tt<"dier", baseaddress, 0xc>,
+               registers::tim_tim3_sr_v0_tt<"sr", baseaddress, 0x10>,
+               registers::tim_tim3_egr_v0_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_v0_tt<"ccmr1", baseaddress, 0x18>,
+               registers::tim_tim1_ccmr1_input_v0_tt<"ccmr1_in", baseaddress, 0x18>,
+               registers::tim_ccmr2_v0_tt<"ccmr2", baseaddress, 0x1c>,
+               registers::tim_tim1_ccmr2_input_v0_tt<"ccmr2_in", baseaddress, 0x1c>,
+               registers::tim_tim3_ccer_v0_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_cnt_v9_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_tim1_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_tim1_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_tim16_rcr_v0_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_tim1_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_tim1_ccr2_v0_tt<"ccr2", baseaddress, 0x38>,
+               registers::tim_tim1_ccr3_v0_tt<"ccr3", baseaddress, 0x3c>,
+               registers::tim_tim1_ccr4_v0_tt<"ccr4", baseaddress, 0x40>,
+               registers::tim_tim1_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_tim3_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
+               registers::tim_or1_vb_tt<"or1", baseaddress, 0x50>,
+               registers::tim_af1_vc_tt<"af1", baseaddress, 0x60>,
+               registers::tim_tim1_tisel_v0_tt<"tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0fd_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_v6_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v19_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v00_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v0b_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_vf_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
+               registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
+               registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_ccmr2_input_v0_tt<"ccmr2_input", baseaddress, 0x1c>,
+               registers::tim_ccer_v8_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_tim1_cnt_v0_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_rcr_v1_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_ccr2_v0_tt<"ccr2", baseaddress, 0x38>,
+               registers::tim_ccr3_v0_tt<"ccr3", baseaddress, 0x3c>,
+               registers::tim_ccr4_v0_tt<"ccr4", baseaddress, 0x40>,
+               registers::tim_bdtr_v9_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
+               registers::tim_or_vc_tt<"or1", baseaddress, 0x50>,
+               registers::tim_ccmr3_output_v1_tt<"ccmr3outputcomparemode", baseaddress, 0x54>,
+               registers::tim_ccr5_v0_tt<"ccr5", baseaddress, 0x58>,
+               registers::tim_ccr6_v0_tt<"ccr6", baseaddress, 0x5c>,
+               registers::tim_af1_vd_tt<"af1", baseaddress, 0x60>,
+               registers::tim_or3_v0_tt<"af2", baseaddress, 0x64>,
+               registers::tim_tisel_v4_tt<"tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0fe_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_v7_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_v1_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_smcr_v03_tt<"smcr", baseaddress, 0x8>,
+               registers::tim_dier_v12_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v01_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v1_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_output_v04_tt<"ccmr1_output", baseaddress, 0x18>,
+               registers::tim_ccmr1_input_v1_tt<"ccmr1_input", baseaddress, 0x18>,
+               registers::tim_ccmr2_output_v3_tt<"ccmr2_output", baseaddress, 0x1c>,
+               registers::tim_ccmr2_input_v0_tt<"ccmr2_input", baseaddress, 0x1c>,
+               registers::tim_ccer_v1_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_cnt_v1_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_arr_v1_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_ccr1_v1_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_ccr2_v1_tt<"ccr2", baseaddress, 0x38>,
+               registers::tim_ccr3_v1_tt<"ccr3", baseaddress, 0x3c>,
+               registers::tim_ccr4_v1_tt<"ccr4", baseaddress, 0x40>,
+               registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
+               registers::tim_tim2_or1_v1_tt<"tim2_or1", baseaddress, 0x50>,
+               registers::tim_af1_v3_tt<"tim2_af1", baseaddress, 0x60>,
+               registers::tim_tisel_v3_tt<"tim2_tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v0ff_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_dier_v0a_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v07_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v7_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_output_v07_tt<"ccmr1_output", baseaddress, 0x18>,
+               registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
+               registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_cnt_vb_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_bdtr_va_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
+               registers::tim_or_v1_tt<"tim16_or1", baseaddress, 0x50>,
+               registers::tim_or2_v2_tt<"tim16_af1", baseaddress, 0x60>,
+               registers::tim_tisel_v2_tt<"tim16_tisel", baseaddress, 0x68>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using tim_v100_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::tim_cr1_v5_tt<"cr1", baseaddress, 0x0>,
+               registers::tim_cr2_v4_tt<"cr2", baseaddress, 0x4>,
+               registers::tim_dier_v0a_tt<"dier", baseaddress, 0xc>,
+               registers::tim_sr_v07_tt<"sr", baseaddress, 0x10>,
+               registers::tim_egr_v7_tt<"egr", baseaddress, 0x14>,
+               registers::tim_ccmr1_output_v07_tt<"ccmr1_output", baseaddress, 0x18>,
+               registers::tim_ccmr1_input_v2_tt<"ccmr1_input", baseaddress, 0x18>,
+               registers::tim_ccer_v4_tt<"ccer", baseaddress, 0x20>,
+               registers::tim_cnt_vb_tt<"cnt", baseaddress, 0x24>,
+               registers::tim_psc_v0_tt<"psc", baseaddress, 0x28>,
+               registers::tim_arr_v0_tt<"arr", baseaddress, 0x2c>,
+               registers::tim_rcr_v0_tt<"rcr", baseaddress, 0x30>,
+               registers::tim_ccr1_v0_tt<"ccr1", baseaddress, 0x34>,
+               registers::tim_bdtr_va_tt<"bdtr", baseaddress, 0x44>,
+               registers::tim_dcr_v0_tt<"dcr", baseaddress, 0x48>,
+               registers::tim_dmar_v0_tt<"dmar", baseaddress, 0x4c>,
+               registers::tim_or_v1_tt<"tim17_or1", baseaddress, 0x50>,
+               registers::tim_or2_v2_tt<"tim17_af1", baseaddress, 0x60>,
+               registers::tim_tisel_v2_tt<"tim17_tisel", baseaddress, 0x68>>;
 
 } // namespace erworks::stm32::peripherals

@@ -5,7 +5,7 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
-// AESLEPRIVCMDREG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// AESLEPRIVCMDREG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -19,7 +19,7 @@ using blue_aesleprivcmdreg_v0_tt =
                groov::field<"intena", bool, 1, 1>,
                groov::field<"start", bool, 0, 0, common::access::wo>>;
 
-// AESLEPRIVHASHREG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// AESLEPRIVHASHREG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -31,7 +31,7 @@ using blue_aesleprivhashreg_v0_tt =
                groov::field<"reserved0", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"hash", std::uint32_t, 23, 0>>;
 
-// AESLEPRIVPOINTERREG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// AESLEPRIVPOINTERREG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -43,7 +43,7 @@ using blue_aesleprivpointerreg_v0_tt =
                groov::field<"reserved0", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"pointer", std::uint32_t, 23, 0>>;
 
-// AESLEPRIVPRANDREG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// AESLEPRIVPRANDREG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -55,7 +55,7 @@ using blue_aesleprivprandreg_v0_tt =
                groov::field<"reserved0", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"prand", std::uint32_t, 23, 0>>;
 
-// AESLEPRIVSTATREG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// AESLEPRIVSTATREG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -69,7 +69,7 @@ using blue_aesleprivstatreg_v0_tt =
                groov::field<"keyfnd", bool, 1, 1>,
                groov::field<"busy", bool, 0, 0>>;
 
-// CMDREG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// CMDREG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -116,7 +116,7 @@ using blue_debugstatusreg_v0_tt =
                groov::field<"reserved0", std::uint16_t, 15, 7>,
                groov::field<"debugstatusreg", std::uint8_t, 6, 0>>;
 
-// INTERRUPT1ENABLEREG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// INTERRUPT1ENABLEREG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -155,7 +155,7 @@ using blue_interrupt1enablereg_v0_tt =
                groov::field<"addpointerror", bool, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 0>>;
 
-// INTERRUPT1LATENCYREG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// INTERRUPT1LATENCYREG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -167,7 +167,7 @@ using blue_interrupt1latencyreg_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 8>,
                groov::field<"interrupt1latency", std::uint8_t, 7, 0>>;
 
-// INTERRUPT1REG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// INTERRUPT1REG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -206,7 +206,7 @@ using blue_interrupt1reg_v0_tt =
                groov::field<"addpointerror", bool, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 0, common::access::ro>>;
 
-// INTERRUPT2REG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// INTERRUPT2REG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -219,7 +219,7 @@ using blue_interrupt2reg_v0_tt =
                groov::field<"aesleprivint", bool, 1, 1>,
                groov::field<"aesmanencint", bool, 0, 0>>;
 
-// MANAESCIPHERTEXT0REG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// MANAESCIPHERTEXT0REG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -230,7 +230,7 @@ using blue_manaesciphertext0reg_v0_tt =
              common::access::ro,
                groov::field<"aes", std::uint32_t, 31, 0>>;
 
-// MANAESCLEARTEXT0REG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// MANAESCLEARTEXT0REG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -241,7 +241,7 @@ using blue_manaescleartext0reg_v0_tt =
              common::access::rw,
                groov::field<"aes", std::uint32_t, 31, 0>>;
 
-// MANAESCMDREG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// MANAESCMDREG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -254,7 +254,7 @@ using blue_manaescmdreg_v0_tt =
                groov::field<"intena", bool, 1, 1>,
                groov::field<"start", bool, 0, 0, common::access::wo>>;
 
-// MANAESKEY0REG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// MANAESKEY0REG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -265,7 +265,7 @@ using blue_manaeskey0reg_v0_tt =
              common::access::rw,
                groov::field<"manaeskey_31_0", std::uint32_t, 31, 0>>;
 
-// MANAESKEY1REG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// MANAESKEY1REG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -276,7 +276,7 @@ using blue_manaeskey1reg_v0_tt =
              common::access::rw,
                groov::field<"manaeskey_63_32", std::uint32_t, 31, 0>>;
 
-// MANAESKEY2REG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// MANAESKEY2REG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -287,7 +287,7 @@ using blue_manaeskey2reg_v0_tt =
              common::access::rw,
                groov::field<"manaeskey_95_64", std::uint32_t, 31, 0>>;
 
-// MANAESKEY3REG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// MANAESKEY3REG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -298,7 +298,7 @@ using blue_manaeskey3reg_v0_tt =
              common::access::rw,
                groov::field<"manaeskey_127_96", std::uint32_t, 31, 0>>;
 
-// MANAESSTATREG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// MANAESSTATREG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -310,7 +310,7 @@ using blue_manaesstatreg_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 1>,
                groov::field<"busy", bool, 0, 0>>;
 
-// STATUS2REG: stm32wb09::BLUE
+// STATUS2REG: stm32wb05::BLUE_REG, stm32wb09::BLUE
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -326,7 +326,7 @@ using blue_status2reg_v0_tt =
                groov::field<"iqsamplesnumber", std::uint8_t, 7, 1>,
                groov::field<"iqsamplesready", bool, 0, 0>>;
 
-// STATUSREG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// STATUSREG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -367,7 +367,7 @@ using blue_statusreg_v0_tt =
                groov::field<"reserved0", std::uint8_t, 2, 1>,
                groov::field<"aesonflybusy", bool, 0, 0>>;
 
-// TIMEOUTDESTREG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// TIMEOUTDESTREG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -379,7 +379,7 @@ using blue_timeoutdestreg_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"destination", std::uint8_t, 1, 0>>;
 
-// TIMEOUTREG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// TIMEOUTREG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -390,7 +390,7 @@ using blue_timeoutreg_v0_tt =
              common::access::rw,
                groov::field<"timeout", std::uint32_t, 31, 0>>;
 
-// TIMERCAPTUREREG: stm32wb06::BLUE, stm32wb07::BLUE, stm32wb09::BLUE
+// TIMERCAPTUREREG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

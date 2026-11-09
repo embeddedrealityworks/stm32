@@ -228,6 +228,22 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using i2c_v0e_t =
   groov::group<name,
                groov::mmio_bus<>,
+               registers::i2c_i2c_cr1_v1_tt<"i2c1_cr1", baseaddress, 0x0>,
+               registers::i2c_i2c_cr2_v0_tt<"i2c1_cr2", baseaddress, 0x4>,
+               registers::i2c_i2c_oar1_v0_tt<"i2c1_oar1", baseaddress, 0x8>,
+               registers::i2c_i2c_oar2_v0_tt<"i2c1_oar2", baseaddress, 0xc>,
+               registers::i2c_i2c_timingr_v0_tt<"i2c1_timingr", baseaddress, 0x10>,
+               registers::i2c_i2c_timeoutr_v0_tt<"i2c1_timeoutr", baseaddress, 0x14>,
+               registers::i2c_i2c_isr_v0_tt<"i2c1_isr", baseaddress, 0x18>,
+               registers::i2c_i2c_icr_v1_tt<"i2c1_icr", baseaddress, 0x1c>,
+               registers::i2c_i2c_pecr_v1_tt<"i2c1_pecr", baseaddress, 0x20>,
+               registers::i2c_i2c_rxdr_v1_tt<"i2c1_rxdr", baseaddress, 0x24>,
+               registers::i2c_i2c_txdr_v0_tt<"i2c1_txdr", baseaddress, 0x28>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using i2c_v0f_t =
+  groov::group<name,
+               groov::mmio_bus<>,
                registers::i2c_cr1_v2_tt<"cr1", baseaddress, 0x0>,
                registers::i2c_cr2_v5_tt<"cr2", baseaddress, 0x4>,
                registers::i2c_oar1_v2_tt<"oar1", baseaddress, 0x8>,
@@ -241,7 +257,7 @@ using i2c_v0e_t =
                registers::i2c_txdr_v0_tt<"txdr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using i2c_v0f_t =
+using i2c_v10_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::i2c_cr1_v2_tt<"i2c_cr1", baseaddress, 0x0>,
@@ -257,7 +273,7 @@ using i2c_v0f_t =
                registers::i2c_txdr_v0_tt<"i2c_txdr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using i2c_v10_t =
+using i2c_v11_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::i2c_cr1_v1_tt<"cr1", baseaddress, 0x0>,
@@ -271,7 +287,7 @@ using i2c_v10_t =
                registers::i2c_trise_v0_tt<"trise", baseaddress, 0x20>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using i2c_v11_t =
+using i2c_v12_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::i2c_i2c_cr1_v2_tt<"i2c_cr1", baseaddress, 0x0>,
@@ -287,7 +303,7 @@ using i2c_v11_t =
                registers::i2c_i2c_txdr_v0_tt<"i2c_txdr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using i2c_v12_t =
+using i2c_v13_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::i2c_i2c_cr1_v3_tt<"i2c_cr1", baseaddress, 0x0>,
@@ -304,7 +320,7 @@ using i2c_v12_t =
                registers::i2c_i2c_autocr_v0_tt<"i2c_autocr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using i2c_v13_t =
+using i2c_v14_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::i2c_cr1_v6_tt<"cr1", baseaddress, 0x0>,
@@ -321,7 +337,23 @@ using i2c_v13_t =
                registers::i2c_i2c_autocr_v1_tt<"i2c_autocr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using i2c_v14_t =
+using i2c_v15_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::i2c_i2c2_cr1_v0_tt<"i2c2_cr1", baseaddress, 0x0>,
+               registers::i2c_i2c_cr2_v0_tt<"i2c2_cr2", baseaddress, 0x4>,
+               registers::i2c_i2c_oar1_v0_tt<"i2c2_oar1", baseaddress, 0x8>,
+               registers::i2c_i2c_oar2_v0_tt<"i2c2_oar2", baseaddress, 0xc>,
+               registers::i2c_i2c_timingr_v0_tt<"i2c2_timing", baseaddress, 0x10>,
+               registers::i2c_i2c2_timeout_v0_tt<"i2c2_timeout", baseaddress, 0x14>,
+               registers::i2c_i2c_isr_v0_tt<"i2c2_isr", baseaddress, 0x18>,
+               registers::i2c_i2c_icr_v0_tt<"i2c2_icr", baseaddress, 0x1c>,
+               registers::i2c_i2c_pecr_v1_tt<"i2c2_pecr", baseaddress, 0x20>,
+               registers::i2c_i2c_rxdr_v1_tt<"i2c2_rxdr", baseaddress, 0x24>,
+               registers::i2c_i2c_txdr_v0_tt<"i2c2_txdr", baseaddress, 0x28>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using i2c_v16_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::i2c_i2c_cr1_v1_tt<"i2c_cr1", baseaddress, 0x0>,
@@ -336,5 +368,21 @@ using i2c_v14_t =
                registers::i2c_i2c_rxdr_v0_tt<"i2c_rxdr", baseaddress, 0x24>,
                registers::i2c_i2c_txdr_v0_tt<"i2c_txdr", baseaddress, 0x28>,
                registers::i2c_i2c_autocr_v0_tt<"i2c_autocr", baseaddress, 0x2c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using i2c_v17_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::i2c_i2c2_cr1_v0_tt<"i2c_cr1", baseaddress, 0x0>,
+               registers::i2c_i2c_cr2_v0_tt<"i2c_cr2", baseaddress, 0x4>,
+               registers::i2c_i2c_oar1_v0_tt<"i2c_oar1", baseaddress, 0x8>,
+               registers::i2c_i2c_oar2_v0_tt<"i2c_oar2", baseaddress, 0xc>,
+               registers::i2c_i2c_timingr_v0_tt<"i2c_timing", baseaddress, 0x10>,
+               registers::i2c_i2c2_timeout_v0_tt<"i2c_timeout", baseaddress, 0x14>,
+               registers::i2c_i2c_isr_v0_tt<"i2c_isr", baseaddress, 0x18>,
+               registers::i2c_i2c_icr_v0_tt<"i2c_icr", baseaddress, 0x1c>,
+               registers::i2c_i2c_pecr_v1_tt<"i2c_pec", baseaddress, 0x20>,
+               registers::i2c_i2c_rxdr_v1_tt<"i2c_rxdr", baseaddress, 0x24>,
+               registers::i2c_i2c_txdr_v0_tt<"i2c_txdr", baseaddress, 0x28>>;
 
 } // namespace erworks::stm32::peripherals

@@ -5,7 +5,7 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
-// CEC_CFGR: stm32g051::HDMI_CEC, stm32g061::HDMI_CEC, stm32g0b1::HDMI_CEC and 11 more
+// CEC_CFGR: stm32f446::HDMI_CEC, stm32f745::CEC, stm32f746::CEC and 9 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -25,11 +25,31 @@ using cec_cec_cfgr_v0_tt =
                groov::field<"rxtol", bool, 3, 3>,
                groov::field<"sft", std::uint8_t, 2, 0>>;
 
-// CEC_CFGR: stm32g070::HDMI_CEC, stm32g071::HDMI_CEC, stm32g081::HDMI_CEC and 21 more
+// CEC_CFGR: stm32g051::HDMI_CEC, stm32g061::HDMI_CEC, stm32g0b1::HDMI_CEC and 11 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using cec_cec_cfgr_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"lstn", bool, 31, 31>,
+               groov::field<"oar", std::uint16_t, 30, 16>,
+               groov::field<"reserved0", std::uint8_t, 15, 9, common::access::ro>,
+               groov::field<"sftop", bool, 8, 8>,
+               groov::field<"brdnogen", common::bit_enable, 7, 7>,
+               groov::field<"lbpegen", common::bit_enable, 6, 6>,
+               groov::field<"bregen", common::bit_enable, 5, 5>,
+               groov::field<"brestp", bool, 4, 4>,
+               groov::field<"rxtol", bool, 3, 3>,
+               groov::field<"sft", std::uint8_t, 2, 0>>;
+
+// CEC_CFGR: stm32g070::HDMI_CEC, stm32g071::HDMI_CEC, stm32g081::HDMI_CEC and 21 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using cec_cec_cfgr_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -45,11 +65,25 @@ using cec_cec_cfgr_v1_tt =
                groov::field<"rxtol", bool, 3, 3>,
                groov::field<"sft", std::uint8_t, 2, 0>>;
 
-// CEC_CR: stm32g051::HDMI_CEC, stm32g061::HDMI_CEC, stm32g0b1::HDMI_CEC and 11 more
+// CEC_CR: stm32f446::HDMI_CEC
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using cec_cec_cr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
+               groov::field<"txeom", bool, 2, 2, common::access::ro>,
+               groov::field<"txsom", bool, 1, 1, common::access::ro>,
+               groov::field<"cecen", common::bit_enable, 0, 0>>;
+
+// CEC_CR: stm32g051::HDMI_CEC, stm32g061::HDMI_CEC, stm32g0b1::HDMI_CEC and 11 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using cec_cec_cr_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -188,26 +222,6 @@ using cec_cfgr_v1_tt =
                groov::field<"ie", common::bit_enable, 1, 1>,
                groov::field<"pe", common::bit_enable, 0, 0>>;
 
-// CFGR: stm32f745::CEC, stm32f746::CEC, stm32f750::CEC and 8 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using cec_cfgr_v2_tt =
-  groov::reg<name,
-             std::uint32_t,
-             baseaddress + offset,
-             common::access::rw,
-               groov::field<"lstn", bool, 31, 31>,
-               groov::field<"oar", std::uint16_t, 30, 16>,
-               groov::field<"reserved0", std::uint8_t, 15, 9, common::access::ro>,
-               groov::field<"sftop", bool, 8, 8>,
-               groov::field<"brdnogen", common::bit_enable, 7, 7>,
-               groov::field<"lbpegen", common::bit_enable, 6, 6>,
-               groov::field<"bregen", common::bit_enable, 5, 5>,
-               groov::field<"brestp", bool, 4, 4>,
-               groov::field<"rxtol", bool, 3, 3>,
-               groov::field<"sft", std::uint8_t, 2, 0>>;
-
 // CR: stm32f0x1::CEC, stm32f0x2::CEC, stm32f0x8::CEC and 36 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -259,7 +273,7 @@ using cec_esr_v0_tt =
                groov::field<"bpe", common::bit_enable, 1, 1>,
                groov::field<"bte", bool, 0, 0>>;
 
-// IER: stm32f0x1::CEC, stm32f0x2::CEC, stm32f0x8::CEC and 36 more
+// IER: stm32f0x1::CEC, stm32f0x2::CEC, stm32f0x8::CEC and 37 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -283,7 +297,7 @@ using cec_ier_v0_tt =
                groov::field<"rxendie", common::bit_enable, 1, 1>,
                groov::field<"rxbrie", common::bit_enable, 0, 0>>;
 
-// ISR: stm32f0x1::CEC, stm32f0x2::CEC, stm32f0x8::CEC and 40 more
+// ISR: stm32f0x1::CEC, stm32f0x2::CEC, stm32f0x8::CEC and 41 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -331,7 +345,7 @@ using cec_pres_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 14, common::access::ro>,
                groov::field<"presc", std::uint16_t, 13, 0>>;
 
-// RXD: stm32f100::CEC, stm32g051::HDMI_CEC, stm32g061::HDMI_CEC and 26 more
+// RXD: stm32f100::CEC, stm32f446::HDMI_CEC, stm32g051::HDMI_CEC and 27 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -367,7 +381,7 @@ using cec_txd_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"txd", std::uint8_t, 7, 0>>;
 
-// TXDR: stm32f0x1::CEC, stm32f0x2::CEC, stm32f0x8::CEC and 40 more
+// TXDR: stm32f0x1::CEC, stm32f0x2::CEC, stm32f0x8::CEC and 41 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

@@ -6,10 +6,9 @@
 #include "../peripherals/crc.hpp"
 #include "../peripherals/dma.hpp"
 #include "../peripherals/dmamux.hpp"
-#include "../peripherals/flash_ctrl.hpp"
+#include "../peripherals/flash.hpp"
 #include "../peripherals/globalstatmach.hpp"
-#include "../peripherals/gpioa.hpp"
-#include "../peripherals/gpiob.hpp"
+#include "../peripherals/gpio.hpp"
 #include "../peripherals/i2c.hpp"
 #include "../peripherals/iwdg.hpp"
 #include "../peripherals/lpuart.hpp"
@@ -22,9 +21,7 @@
 #include "../peripherals/rtc.hpp"
 #include "../peripherals/spi.hpp"
 #include "../peripherals/system_ctrl.hpp"
-#include "../peripherals/tim16.hpp"
-#include "../peripherals/tim17.hpp"
-#include "../peripherals/tim2.hpp"
+#include "../peripherals/tim.hpp"
 #include "../peripherals/trng.hpp"
 #include "../peripherals/usart.hpp"
 #include "../peripherals/wakeup.hpp"
@@ -35,9 +32,9 @@
 
 namespace erworks::stm32 {
 
-inline constexpr auto adc = instance_t<config::enabled("adc"), "adc", stm32wb09::adc::ADC_BASE, peripherals::adc_v3b_t>{};
+inline constexpr auto adc = instance_t<config::enabled("adc"), "adc", stm32wb09::adc::ADC_BASE, peripherals::adc_v3e_t>{};
 
-inline constexpr auto blue = instance_t<config::enabled("blue"), "blue", stm32wb09::blue::BLUE_BASE, peripherals::blue_v1_t>{};
+inline constexpr auto blue = instance_t<config::enabled("blue"), "blue", stm32wb09::blue::BLUE_BASE, peripherals::blue_v0_t>{};
 
 inline constexpr auto crc = instance_t<config::enabled("crc"), "crc", stm32wb09::crc::CRC_BASE, peripherals::crc_v1_t>{};
 
@@ -45,19 +42,19 @@ inline constexpr auto dma = instance_t<config::enabled("dma"), "dma", stm32wb09:
 
 inline constexpr auto dmamux = instance_t<config::enabled("dmamux"), "dmamux", stm32wb09::dmamux::DMAMUX_BASE, peripherals::dmamux_v0d_t>{};
 
-inline constexpr auto flash_ctrl = instance_t<config::enabled("flash_ctrl"), "flash_ctrl", stm32wb09::flash_ctrl::FLASH_CTRL_BASE, peripherals::flash_ctrl_v0_t>{};
+inline constexpr auto flash_ctrl = instance_t<config::enabled("flash_ctrl"), "flash_ctrl", stm32wb09::flash_ctrl::FLASH_CTRL_BASE, peripherals::flash_v34_t>{};
 
 inline constexpr auto globalstatmach = instance_t<config::enabled("globalstatmach"), "globalstatmach", stm32wb09::globalstatmach::GLOBALSTATMACH_BASE, peripherals::globalstatmach_v0_t>{};
 
-inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32wb09::gpioa::GPIOA_BASE, peripherals::gpioa_v2_t>{};
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32wb09::gpioa::GPIOA_BASE, peripherals::gpio_v3e_t>{};
 
-inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32wb09::gpiob::GPIOB_BASE, peripherals::gpiob_v3_t>{};
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32wb09::gpiob::GPIOB_BASE, peripherals::gpio_v3f_t>{};
 
 inline constexpr auto i2c1 = instance_t<config::enabled("i2c1"), "i2c1", stm32wb09::i2c1::I2C1_BASE, peripherals::i2c_v01_t>{};
 
 inline constexpr auto iwdg = instance_t<config::enabled("iwdg"), "iwdg", stm32wb09::iwdg::IWDG_BASE, peripherals::iwdg_ve_t>{};
 
-inline constexpr auto lpuart = instance_t<config::enabled("lpuart"), "lpuart", stm32wb09::lpuart::LPUART_BASE, peripherals::lpuart_v9_t>{};
+inline constexpr auto lpuart = instance_t<config::enabled("lpuart"), "lpuart", stm32wb09::lpuart::LPUART_BASE, peripherals::lpuart_va_t>{};
 
 inline constexpr auto pka = instance_t<config::enabled("pka"), "pka", stm32wb09::pka::PKA_BASE, peripherals::pka_v7_t>{};
 
@@ -77,15 +74,15 @@ inline constexpr auto spi3 = instance_t<config::enabled("spi3"), "spi3", stm32wb
 
 inline constexpr auto system_ctrl = instance_t<config::enabled("system_ctrl"), "system_ctrl", stm32wb09::system_ctrl::SYSTEM_CTRL_BASE, peripherals::system_ctrl_v0_t>{};
 
-inline constexpr auto tim16 = instance_t<config::enabled("tim16"), "tim16", stm32wb09::tim16::TIM16_BASE, peripherals::tim16_v4_t>{};
+inline constexpr auto tim16 = instance_t<config::enabled("tim16"), "tim16", stm32wb09::tim16::TIM16_BASE, peripherals::tim_v0f0_t>{};
 
-inline constexpr auto tim17 = instance_t<config::enabled("tim17"), "tim17", stm32wb09::tim17::TIM17_BASE, peripherals::tim17_v3_t>{};
+inline constexpr auto tim17 = instance_t<config::enabled("tim17"), "tim17", stm32wb09::tim17::TIM17_BASE, peripherals::tim_v0f1_t>{};
 
-inline constexpr auto tim2 = instance_t<config::enabled("tim2"), "tim2", stm32wb09::tim2::TIM2_BASE, peripherals::tim2_v4_t>{};
+inline constexpr auto tim2 = instance_t<config::enabled("tim2"), "tim2", stm32wb09::tim2::TIM2_BASE, peripherals::tim_v0ef_t>{};
 
 inline constexpr auto trng = instance_t<config::enabled("trng"), "trng", stm32wb09::trng::TRNG_BASE, peripherals::trng_v0_t>{};
 
-inline constexpr auto usart = instance_t<config::enabled("usart"), "usart", stm32wb09::usart::USART_BASE, peripherals::usart_v28_t>{};
+inline constexpr auto usart = instance_t<config::enabled("usart"), "usart", stm32wb09::usart::USART_BASE, peripherals::usart_v29_t>{};
 
 inline constexpr auto wakeup = instance_t<config::enabled("wakeup"), "wakeup", stm32wb09::wakeup::WAKEUP_BASE, peripherals::wakeup_v0_t>{};
 

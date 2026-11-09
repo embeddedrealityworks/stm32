@@ -346,6 +346,26 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using usart_v16_t =
   groov::group<name,
                groov::mmio_bus<>,
+               registers::usart_usart_cr1_enabled_v0_tt<"usart1_cr1", baseaddress, 0x0>,
+               registers::usart_usart_cr1_disabled_v0_tt<"usart1_cr1_alternate1", baseaddress, 0x0>,
+               registers::usart_usart_cr2_v0_tt<"usart1_cr2", baseaddress, 0x4>,
+               registers::usart_usart_cr3_v1_tt<"usart1_cr3", baseaddress, 0x8>,
+               registers::usart_usart_cr3_alternate1_v0_tt<"usart1_cr3_alternate1", baseaddress, 0x8>,
+               registers::usart_usart_brr_v0_tt<"usart1_brr", baseaddress, 0xc>,
+               registers::usart_usart_gtpr_v0_tt<"usart1_gtpr", baseaddress, 0x10>,
+               registers::usart_usart_rtor_v0_tt<"usart1_rtor", baseaddress, 0x14>,
+               registers::usart_usart_rqr_v1_tt<"usart1_rqr", baseaddress, 0x18>,
+               registers::usart_usart_isr_v0_tt<"usart1_isr", baseaddress, 0x1c>,
+               registers::usart_usart_isr_alternate1_v0_tt<"usart1_isr_alternate1", baseaddress, 0x1c>,
+               registers::usart_usart_icr_v1_tt<"usart1_icr", baseaddress, 0x20>,
+               registers::usart_usart_rdr_v1_tt<"usart1_rdr", baseaddress, 0x24>,
+               registers::usart_usart_tdr_v0_tt<"usart1_tdr", baseaddress, 0x28>,
+               registers::usart_usart_presc_v0_tt<"usart1_presc", baseaddress, 0x2c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using usart_v17_t =
+  groov::group<name,
+               groov::mmio_bus<>,
                registers::usart_cr1_v9_tt<"cr1", baseaddress, 0x0>,
                registers::usart_cr2_v7_tt<"cr2", baseaddress, 0x4>,
                registers::usart_cr3_v09_tt<"cr3", baseaddress, 0x8>,
@@ -360,7 +380,7 @@ using usart_v16_t =
                registers::usart_presc_v0_tt<"presc", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v17_t =
+using usart_v18_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_usart_cr1_enabled_v0_tt<"usart_cr1_enabled", baseaddress, 0x0>,
@@ -379,7 +399,7 @@ using usart_v17_t =
                registers::usart_usart_presc_v0_tt<"usart_presc", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v18_t =
+using usart_v19_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_cr1_va_tt<"cr1", baseaddress, 0x0>,
@@ -393,7 +413,7 @@ using usart_v18_t =
                registers::usart_tdr_v0_tt<"tdr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v19_t =
+using usart_v1a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_cr1_va_tt<"cr1", baseaddress, 0x0>,
@@ -407,7 +427,7 @@ using usart_v19_t =
                registers::usart_tdr_v0_tt<"tdr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v1a_t =
+using usart_v1b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_cr1_v5_tt<"cr1", baseaddress, 0x0>,
@@ -423,7 +443,7 @@ using usart_v1a_t =
                registers::usart_tdr_v0_tt<"tdr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v1b_t =
+using usart_v1c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_cr1_v5_tt<"cr1", baseaddress, 0x0>,
@@ -439,7 +459,7 @@ using usart_v1b_t =
                registers::usart_tdr_v0_tt<"tdr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v1c_t =
+using usart_v1d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_cr1_v5_tt<"cr1", baseaddress, 0x0>,
@@ -455,7 +475,7 @@ using usart_v1c_t =
                registers::usart_tdr_v0_tt<"tdr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v1d_t =
+using usart_v1e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_cr1_v5_tt<"cr1", baseaddress, 0x0>,
@@ -471,7 +491,7 @@ using usart_v1d_t =
                registers::usart_tdr_v0_tt<"tdr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v1e_t =
+using usart_v1f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_cr1_v5_tt<"cr1", baseaddress, 0x0>,
@@ -487,7 +507,7 @@ using usart_v1e_t =
                registers::usart_tdr_v0_tt<"tdr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v1f_t =
+using usart_v20_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_cr1_va_tt<"cr1", baseaddress, 0x0>,
@@ -501,7 +521,7 @@ using usart_v1f_t =
                registers::usart_tdr_v0_tt<"tdr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v20_t =
+using usart_v21_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_usart_cr1_enabled_v0_tt<"usart_cr1", baseaddress, 0x0>,
@@ -520,7 +540,7 @@ using usart_v20_t =
                registers::usart_usart_presc_v0_tt<"usart_presc", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v21_t =
+using usart_v22_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_lpuart_cr1_v0_tt<"lpuart_cr1", baseaddress, 0x0>,
@@ -537,7 +557,7 @@ using usart_v21_t =
                registers::usart_usart_presc_v0_tt<"lpuart_presc", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v22_t =
+using usart_v23_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_cr1_vb_tt<"cr1", baseaddress, 0x0>,
@@ -552,7 +572,7 @@ using usart_v22_t =
                registers::usart_presc_v0_tt<"presc", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v23_t =
+using usart_v24_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_cr1_v9_tt<"cr1", baseaddress, 0x0>,
@@ -569,7 +589,7 @@ using usart_v23_t =
                registers::usart_presc_v0_tt<"presc", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v24_t =
+using usart_v25_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_usart_cr1_enabled_v0_tt<"usart_cr1_fifo_enabled", baseaddress, 0x0>,
@@ -588,7 +608,7 @@ using usart_v24_t =
                registers::usart_usart_presc_v0_tt<"usart_presc", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v25_t =
+using usart_v26_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_usart_cr1_enabled_v0_tt<"usart_cr1", baseaddress, 0x0>,
@@ -607,7 +627,7 @@ using usart_v25_t =
                registers::usart_usart_presc_v0_tt<"usart_presc", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v26_t =
+using usart_v27_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_usart_cr1_v0_tt<"usart_cr1", baseaddress, 0x0>,
@@ -628,7 +648,7 @@ using usart_v26_t =
                registers::usart_usart_autocr_v0_tt<"usart_autocr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v27_t =
+using usart_v28_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_cr1_enabled_v0_tt<"cr1_enabled", baseaddress, 0x0>,
@@ -648,7 +668,7 @@ using usart_v27_t =
                registers::usart_autocr_v0_tt<"autocr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v28_t =
+using usart_v29_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_cr1_vc_tt<"cr1", baseaddress, 0x0>,
@@ -665,7 +685,7 @@ using usart_v28_t =
                registers::usart_usart_presc_v0_tt<"presc", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v29_t =
+using usart_v2a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_cr1_v9_tt<"cr1", baseaddress, 0x0>,
@@ -682,7 +702,7 @@ using usart_v29_t =
                registers::usart_presc_v0_tt<"presc", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v2a_t =
+using usart_v2b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_usart_cr1_enabled_v0_tt<"usart_cr1", baseaddress, 0x0>,
@@ -702,7 +722,7 @@ using usart_v2a_t =
                registers::usart_usart_autocr_v0_tt<"usart_autocr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v2b_t =
+using usart_v2c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_cr1_enabled_v1_tt<"cr1_enabled", baseaddress, 0x0>,
@@ -719,7 +739,7 @@ using usart_v2b_t =
                registers::usart_presc_v0_tt<"presc", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using usart_v2c_t =
+using usart_v2d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::usart_cr1_vd_tt<"cr1", baseaddress, 0x0>,

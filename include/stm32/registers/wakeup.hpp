@@ -5,7 +5,7 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
-// ABSOLUTE_TIME: stm32wb06::WAKEUP, stm32wb07::WAKEUP, stm32wb09::WAKEUP
+// ABSOLUTE_TIME: stm32wb05::WAKEUP_REG, stm32wb06::WAKEUP, stm32wb07::WAKEUP and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -16,7 +16,7 @@ using wakeup_absolute_time_v0_tt =
              common::access::ro,
                groov::field<"absolute_time", std::uint32_t, 31, 0>>;
 
-// AVERAGE_PERIOD_LENGTH: stm32wb06::WAKEUP, stm32wb07::WAKEUP, stm32wb09::WAKEUP
+// AVERAGE_PERIOD_LENGTH: stm32wb05::WAKEUP_REG, stm32wb06::WAKEUP, stm32wb07::WAKEUP and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -30,7 +30,7 @@ using wakeup_average_period_length_v0_tt =
                groov::field<"length_int", std::uint16_t, 13, 4>,
                groov::field<"length_fract", std::uint8_t, 3, 0>>;
 
-// BLUE_SLEEP_REQUEST_MODE: stm32wb06::WAKEUP, stm32wb07::WAKEUP, stm32wb09::WAKEUP
+// BLUE_SLEEP_REQUEST_MODE: stm32wb05::WAKEUP_REG, stm32wb06::WAKEUP, stm32wb07::WAKEUP and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -44,7 +44,7 @@ using wakeup_blue_sleep_request_mode_v0_tt =
                groov::field<"sleep_en", common::bit_enable, 29, 29>,
                groov::field<"reserved0", std::uint32_t, 28, 0, common::access::ro>>;
 
-// BLUE_WAKEUP_TIME: stm32wb06::WAKEUP, stm32wb07::WAKEUP, stm32wb09::WAKEUP
+// BLUE_WAKEUP_TIME: stm32wb05::WAKEUP_REG, stm32wb06::WAKEUP, stm32wb07::WAKEUP and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -55,7 +55,7 @@ using wakeup_blue_wakeup_time_v0_tt =
              common::access::rw,
                groov::field<"wakeup_time", std::uint32_t, 31, 0>>;
 
-// CM0_SLEEP_REQUEST_MODE: stm32wb06::WAKEUP, stm32wb07::WAKEUP, stm32wb09::WAKEUP
+// CM0_SLEEP_REQUEST_MODE: stm32wb05::WAKEUP_REG, stm32wb06::WAKEUP, stm32wb07::WAKEUP and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -68,7 +68,7 @@ using wakeup_cm0_sleep_request_mode_v0_tt =
                groov::field<"cpu_wakeup_en", common::bit_enable, 30, 30>,
                groov::field<"reserved0", std::uint32_t, 29, 0, common::access::ro>>;
 
-// CM0_WAKEUP_TIME: stm32wb06::WAKEUP, stm32wb07::WAKEUP, stm32wb09::WAKEUP
+// CM0_WAKEUP_TIME: stm32wb05::WAKEUP_REG, stm32wb06::WAKEUP, stm32wb07::WAKEUP and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -80,7 +80,7 @@ using wakeup_cm0_wakeup_time_v0_tt =
                groov::field<"wakeup_time", std::uint32_t, 31, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 0, common::access::ro>>;
 
-// MINIMUM_PERIOD_LENGTH: stm32wb06::WAKEUP, stm32wb07::WAKEUP, stm32wb09::WAKEUP
+// MINIMUM_PERIOD_LENGTH: stm32wb05::WAKEUP_REG, stm32wb06::WAKEUP, stm32wb07::WAKEUP and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -93,7 +93,7 @@ using wakeup_minimum_period_length_v0_tt =
                groov::field<"length", std::uint16_t, 13, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 0>>;
 
-// STATISTICS_RESTART: stm32wb06::WAKEUP, stm32wb07::WAKEUP, stm32wb09::WAKEUP
+// STATISTICS_RESTART: stm32wb05::WAKEUP_REG, stm32wb06::WAKEUP, stm32wb07::WAKEUP and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -106,7 +106,7 @@ using wakeup_statistics_restart_v0_tt =
                groov::field<"clr_avr", bool, 1, 1>,
                groov::field<"clr_min_max", bool, 0, 0>>;
 
-// WAKEUP_BLE_IRQ_ENABLE: stm32wb06::WAKEUP, stm32wb07::WAKEUP, stm32wb09::WAKEUP
+// WAKEUP_BLE_IRQ_ENABLE: stm32wb05::WAKEUP_REG, stm32wb06::WAKEUP, stm32wb07::WAKEUP and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -118,7 +118,7 @@ using wakeup_wakeup_ble_irq_enable_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
                groov::field<"wakeup_it", bool, 0, 0>>;
 
-// WAKEUP_OFFSET: stm32wb06::WAKEUP, stm32wb07::WAKEUP, stm32wb09::WAKEUP
+// WAKEUP_OFFSET: stm32wb05::WAKEUP_REG, stm32wb06::WAKEUP, stm32wb07::WAKEUP and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

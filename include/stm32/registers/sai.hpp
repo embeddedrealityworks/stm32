@@ -640,6 +640,44 @@ using sai_pdmdly_v0_tt =
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"dlym1l", std::uint8_t, 2, 0>>;
 
+// SAI1_ACLRFR: stm32h5e4::SAI1, stm32h5e4::SAI1_S, stm32h5e4::SAI2 and 17 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using sai_sai1_aclrfr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::wo,
+               groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
+               groov::field<"clfsdet", bool, 6, 6>,
+               groov::field<"cafsdet", bool, 5, 5>,
+               groov::field<"ccnrdy", common::bit_ready, 4, 4>,
+               groov::field<"reserved0", bool, 3, 3, common::access::ro>,
+               groov::field<"cwckcfg", bool, 2, 2>,
+               groov::field<"cmutedet", bool, 1, 1>,
+               groov::field<"covrudr", bool, 0, 0>>;
+
+// SAI1_ASR: stm32h5e4::SAI1, stm32h5e4::SAI1_S, stm32h5e4::SAI2 and 17 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using sai_sai1_asr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved1", std::uint16_t, 31, 19>,
+               groov::field<"flvl", std::uint8_t, 18, 16>,
+               groov::field<"reserved0", std::uint16_t, 15, 7>,
+               groov::field<"lfsdet", bool, 6, 6>,
+               groov::field<"afsdet", bool, 5, 5>,
+               groov::field<"cnrdy", common::bit_ready, 4, 4>,
+               groov::field<"freq", bool, 3, 3>,
+               groov::field<"wckcfg", bool, 2, 2>,
+               groov::field<"mutedet", bool, 1, 1>,
+               groov::field<"ovrudr", bool, 0, 0>>;
+
 // SAI_ACLRFR: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 29 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -658,25 +696,7 @@ using sai_sai_aclrfr_v0_tt =
                groov::field<"cmutedet", bool, 1, 1, common::access::wo>,
                groov::field<"covrudr", bool, 0, 0, common::access::wo>>;
 
-// SAI_ACLRFR: stm32u375::SAI, stm32u375::SEC_SAI1, stm32u385::SAI and 1 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using sai_sai_aclrfr_v1_tt =
-  groov::reg<name,
-             std::uint32_t,
-             baseaddress + offset,
-             common::access::wo,
-               groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"clfsdet", bool, 6, 6>,
-               groov::field<"cafsdet", bool, 5, 5>,
-               groov::field<"ccnrdy", common::bit_ready, 4, 4>,
-               groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"cwckcfg", bool, 2, 2>,
-               groov::field<"cmutedet", bool, 1, 1>,
-               groov::field<"covrudr", bool, 0, 0>>;
-
-// SAI_ACR1: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 33 more
+// SAI_ACR1: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 49 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -732,7 +752,7 @@ using sai_sai_acr1_v1_tt =
                groov::field<"prtcfg", std::uint8_t, 3, 2>,
                groov::field<"mode", std::uint8_t, 1, 0>>;
 
-// SAI_ACR2: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 99 more
+// SAI_ACR2: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 115 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -751,7 +771,7 @@ using sai_sai_acr2_v0_tt =
                groov::field<"fflush", bool, 3, 3, common::access::wo>,
                groov::field<"fth", std::uint8_t, 2, 0>>;
 
-// SAI_ADR: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 33 more
+// SAI_ADR: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 49 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -762,7 +782,7 @@ using sai_sai_adr_v0_tt =
              common::access::rw,
                groov::field<"data", std::uint32_t, 31, 0>>;
 
-// SAI_AFRCR: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 135 more
+// SAI_AFRCR: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 151 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -779,7 +799,7 @@ using sai_sai_afrcr_v0_tt =
                groov::field<"fsall", std::uint8_t, 14, 8>,
                groov::field<"frl", std::uint8_t, 7, 0>>;
 
-// SAI_AIM: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 33 more
+// SAI_AIM: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 49 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -797,7 +817,7 @@ using sai_sai_aim_v0_tt =
                groov::field<"mutedetie", common::bit_enable, 1, 1>,
                groov::field<"ovrudrie", common::bit_enable, 0, 0>>;
 
-// SAI_ASLOTR: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 33 more
+// SAI_ASLOTR: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 49 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -833,27 +853,7 @@ using sai_sai_asr_v0_tt =
                groov::field<"mutedet", bool, 1, 1, common::access::ro>,
                groov::field<"ovrudr", bool, 0, 0, common::access::ro>>;
 
-// SAI_ASR: stm32u375::SAI, stm32u375::SEC_SAI1, stm32u385::SAI and 1 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using sai_sai_asr_v1_tt =
-  groov::reg<name,
-             std::uint32_t,
-             baseaddress + offset,
-             common::access::ro,
-               groov::field<"reserved1", std::uint16_t, 31, 19>,
-               groov::field<"flvl", std::uint8_t, 18, 16>,
-               groov::field<"reserved0", std::uint16_t, 15, 7>,
-               groov::field<"lfsdet", bool, 6, 6>,
-               groov::field<"afsdet", bool, 5, 5>,
-               groov::field<"cnrdy", common::bit_ready, 4, 4>,
-               groov::field<"freq", bool, 3, 3>,
-               groov::field<"wckcfg", bool, 2, 2>,
-               groov::field<"mutedet", bool, 1, 1>,
-               groov::field<"ovrudr", bool, 0, 0>>;
-
-// SAI_GCR: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 29 more
+// SAI_GCR: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 45 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -867,7 +867,7 @@ using sai_sai_gcr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
                groov::field<"syncin", std::uint8_t, 1, 0>>;
 
-// SAI_PDMCR: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 29 more
+// SAI_PDMCR: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 45 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -903,7 +903,7 @@ using sai_sai_pdmcr_v1_tt =
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
                groov::field<"pdmen", common::bit_enable, 0, 0>>;
 
-// SAI_PDMDLY: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 33 more
+// SAI_PDMDLY: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 49 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

@@ -5,11 +5,31 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
-// ADC12_CCR: stm32u535::ADC12_Common, stm32u535::SEC_ADC12_Common, stm32u545::ADC12_Common and 13 more
+// ADC12_CCR: stm32n645::ADC12, stm32n645::ADC12_S, stm32n647::ADC12 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using adc_adc12_ccr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved4", std::uint8_t, 31, 25, common::access::ro>,
+               groov::field<"vbaten", common::bit_enable, 24, 24>,
+               groov::field<"reserved3", bool, 23, 23, common::access::ro>,
+               groov::field<"vrefen", common::bit_enable, 22, 22>,
+               groov::field<"reserved2", std::uint8_t, 21, 16, common::access::ro>,
+               groov::field<"damdf", std::uint8_t, 15, 14>,
+               groov::field<"reserved1", std::uint8_t, 13, 12, common::access::ro>,
+               groov::field<"delay", std::uint8_t, 11, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
+               groov::field<"dual", std::uint8_t, 4, 0>>;
+
+// ADC12_CCR: stm32u535::ADC12_Common, stm32u535::SEC_ADC12_Common, stm32u545::ADC12_Common and 13 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using adc_adc12_ccr_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -30,7 +50,7 @@ using adc_adc12_ccr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using adc_adc12_ccr_v1_tt =
+using adc_adc12_ccr_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -42,7 +62,7 @@ using adc_adc12_ccr_v1_tt =
                groov::field<"presc", std::uint8_t, 21, 18>,
                groov::field<"reserved0", std::uint32_t, 17, 0, common::access::ro>>;
 
-// ADC12_CDR2: stm32u535::ADC12_Common, stm32u535::SEC_ADC12_Common, stm32u545::ADC12_Common and 13 more
+// ADC12_CDR2: stm32n645::ADC12, stm32n645::ADC12_S, stm32n647::ADC12 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -50,14 +70,46 @@ using adc_adc12_cdr2_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
-             common::access::ro,
-               groov::field<"rdata_alt", std::uint32_t, 31, 0>>;
+             common::access::rw,
+               groov::field<"rdata_alt", std::uint32_t, 31, 0, common::access::ro>>;
+
+// ADC12_CSR: stm32n645::ADC12, stm32n645::ADC12_S, stm32n647::ADC12 and 5 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using adc_adc12_csr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint8_t, 31, 26, common::access::ro>,
+               groov::field<"awd3_slv", bool, 25, 25, common::access::ro>,
+               groov::field<"awd2_slv", bool, 24, 24, common::access::ro>,
+               groov::field<"awd1_slv", bool, 23, 23, common::access::ro>,
+               groov::field<"jeos_slv", bool, 22, 22, common::access::ro>,
+               groov::field<"jeoc_slv", bool, 21, 21, common::access::ro>,
+               groov::field<"ovr_slv", bool, 20, 20, common::access::ro>,
+               groov::field<"eos_slv", bool, 19, 19, common::access::ro>,
+               groov::field<"eoc_slv", bool, 18, 18, common::access::ro>,
+               groov::field<"eosmp_slv", bool, 17, 17, common::access::ro>,
+               groov::field<"adrdy_slv", common::bit_ready, 16, 16, common::access::ro>,
+               groov::field<"reserved0", std::uint8_t, 15, 10, common::access::ro>,
+               groov::field<"awd3_mst", bool, 9, 9, common::access::ro>,
+               groov::field<"awd2_mst", bool, 8, 8, common::access::ro>,
+               groov::field<"awd1_mst", bool, 7, 7, common::access::ro>,
+               groov::field<"jeos_mst", bool, 6, 6, common::access::ro>,
+               groov::field<"jeoc_mst", bool, 5, 5, common::access::ro>,
+               groov::field<"ovr_mst", bool, 4, 4, common::access::ro>,
+               groov::field<"eos_mst", bool, 3, 3, common::access::ro>,
+               groov::field<"eoc_mst", bool, 2, 2, common::access::ro>,
+               groov::field<"eosmp_mst", bool, 1, 1, common::access::ro>,
+               groov::field<"adrdy_mst", common::bit_ready, 0, 0, common::access::ro>>;
 
 // ADC12_CSR: stm32u535::ADC12_Common, stm32u535::SEC_ADC12_Common, stm32u545::ADC12_Common and 13 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using adc_adc12_csr_v0_tt =
+using adc_adc12_csr_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -88,6 +140,28 @@ using adc_adc12_csr_v0_tt =
                groov::field<"eoc_mst", bool, 2, 2>,
                groov::field<"eosmp_mst", bool, 1, 1>,
                groov::field<"adrdy_mst", common::bit_ready, 0, 0>>;
+
+// ADC1_CCR: stm32f3x4::ADC_Common
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using adc_adc1_ccr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint8_t, 31, 25, common::access::ro>,
+               groov::field<"vbaten", common::bit_enable, 24, 24>,
+               groov::field<"tsen", common::bit_enable, 23, 23>,
+               groov::field<"vrefen", common::bit_enable, 22, 22>,
+               groov::field<"reserved2", std::uint8_t, 21, 18, common::access::ro>,
+               groov::field<"ckmode", std::uint8_t, 17, 16>,
+               groov::field<"mdma", std::uint8_t, 15, 14>,
+               groov::field<"dmacfg", bool, 13, 13>,
+               groov::field<"reserved1", bool, 12, 12, common::access::ro>,
+               groov::field<"delay", std::uint8_t, 11, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
+               groov::field<"dual", std::uint8_t, 4, 0>>;
 
 // ADC_AWD1HTR: stm32n645::ADC1, stm32n645::ADC1_S, stm32n645::ADC2 and 21 more
 template <stdx::ct_string name,
@@ -798,7 +872,7 @@ using adc_adc_ccr_v7_tt =
                groov::field<"presc0", bool, 18, 18>,
                groov::field<"reserved0", std::uint32_t, 17, 0, common::access::ro>>;
 
-// ADC_CDR: stm32h523::ADCC, stm32h523::SEC_ADCC, stm32h533::ADCC and 39 more
+// ADC_CDR: stm32h523::ADCC, stm32h523::SEC_ADCC, stm32h533::ADCC and 43 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -810,7 +884,7 @@ using adc_adc_cdr_v0_tt =
                groov::field<"rdata_slv", std::uint16_t, 31, 16>,
                groov::field<"rdata_mst", std::uint16_t, 15, 0>>;
 
-// ADC_CDR: stm32h7r::ADC12_common, stm32h7s::ADC12_common, stm32l412::ADC12_Common and 5 more
+// ADC_CDR: stm32h7r::ADC12_common, stm32h7s::ADC12_common, stm32l412::ADC12_Common and 13 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3464,6 +3538,75 @@ using adc_adc_verr_v1_tt =
                groov::field<"majrev", std::uint8_t, 7, 4>,
                groov::field<"minrev", std::uint8_t, 3, 0>>;
 
+// ADCC_CCR: stm32u375::ADC12, stm32u375::SEC_ADC12, stm32u385::ADC12 and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using adc_adcc_ccr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint8_t, 31, 25, common::access::ro>,
+               groov::field<"vbaten", common::bit_enable, 24, 24>,
+               groov::field<"tsen", common::bit_enable, 23, 23>,
+               groov::field<"vrefen", common::bit_enable, 22, 22>,
+               groov::field<"reserved2", std::uint8_t, 21, 16, common::access::ro>,
+               groov::field<"damdf", std::uint8_t, 15, 14>,
+               groov::field<"reserved1", std::uint8_t, 13, 12, common::access::ro>,
+               groov::field<"delay", std::uint8_t, 11, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
+               groov::field<"dual", std::uint8_t, 4, 0>>;
+
+// ADCC_CDR2: stm32u375::ADC12, stm32u375::SEC_ADC12, stm32u385::ADC12 and 17 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using adc_adcc_cdr2_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"rdata_alt", std::uint32_t, 31, 0>>;
+
+// ADCC_CSR: stm32u375::ADC12, stm32u375::SEC_ADC12, stm32u385::ADC12 and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using adc_adcc_csr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved3", std::uint8_t, 31, 29>,
+               groov::field<"ldordy_slv", common::bit_ready, 28, 28>,
+               groov::field<"reserved2", bool, 27, 27>,
+               groov::field<"jqovf_slv", bool, 26, 26>,
+               groov::field<"awd3_slv", bool, 25, 25>,
+               groov::field<"awd2_slv", bool, 24, 24>,
+               groov::field<"awd1_slv", bool, 23, 23>,
+               groov::field<"jeos_slv", bool, 22, 22>,
+               groov::field<"jeoc_slv", bool, 21, 21>,
+               groov::field<"ovr_slv", bool, 20, 20>,
+               groov::field<"eos_slv", bool, 19, 19>,
+               groov::field<"eoc_slv", bool, 18, 18>,
+               groov::field<"eosmp_slv", bool, 17, 17>,
+               groov::field<"adrdy_slv", common::bit_ready, 16, 16>,
+               groov::field<"reserved1", std::uint8_t, 15, 13>,
+               groov::field<"ldordy_mst", common::bit_ready, 12, 12>,
+               groov::field<"reserved0", bool, 11, 11>,
+               groov::field<"jqovf_mst", bool, 10, 10>,
+               groov::field<"awd3_mst", bool, 9, 9>,
+               groov::field<"awd2_mst", bool, 8, 8>,
+               groov::field<"awd1_mst", bool, 7, 7>,
+               groov::field<"jeos_mst", bool, 6, 6>,
+               groov::field<"jeoc_mst", bool, 5, 5>,
+               groov::field<"ovr_mst", bool, 4, 4>,
+               groov::field<"eos_mst", bool, 3, 3>,
+               groov::field<"eoc_mst", bool, 2, 2>,
+               groov::field<"eosmp_mst", bool, 1, 1>,
+               groov::field<"adrdy_mst", common::bit_ready, 0, 0>>;
+
 // AWD2CR: stm32f301::ADC, stm32f302::ADC1, stm32f302::ADC2 and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -3940,7 +4083,7 @@ using adc_cdr_v0_tt =
                groov::field<"data2", std::uint16_t, 31, 16>,
                groov::field<"data1", std::uint16_t, 15, 0>>;
 
-// CDR: stm32f302::ADC1_2, stm32f302::ADC3_4, stm32f303::ADC1_2 and 84 more
+// CDR: stm32f302::ADC1_2, stm32f302::ADC3_4, stm32f303::ADC1_2 and 85 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5101,7 +5244,7 @@ using adc_csr_v0_tt =
                groov::field<"eoc1", bool, 1, 1>,
                groov::field<"awd1", bool, 0, 0>>;
 
-// CSR: stm32f301::ADC, stm32h723::ADC12_Common, stm32h725::ADC12_Common and 31 more
+// CSR: stm32f301::ADC, stm32f3x4::ADC_Common, stm32h723::ADC12_Common and 32 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

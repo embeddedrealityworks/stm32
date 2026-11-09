@@ -1384,6 +1384,44 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using flash_v34_t =
   groov::group<name,
                groov::mmio_bus<>,
+               registers::flash_command_v0_tt<"command", baseaddress, 0x0>,
+               registers::flash_config_v0_tt<"config", baseaddress, 0x4>,
+               registers::flash_irqstat_v0_tt<"irqstat", baseaddress, 0x8>,
+               registers::flash_irqmask_v0_tt<"irqmask", baseaddress, 0xc>,
+               registers::flash_irqraw_v0_tt<"irqraw", baseaddress, 0x10>,
+               registers::flash_size_v0_tt<"size", baseaddress, 0x14>,
+               registers::flash_address_v0_tt<"address", baseaddress, 0x18>,
+               registers::flash_lfsrval_v0_tt<"lfsrval", baseaddress, 0x24>,
+               registers::flash_pageprot0_v0_tt<"pageprot0", baseaddress, 0x34>,
+               registers::flash_pageprot1_v0_tt<"pageprot1", baseaddress, 0x38>,
+               registers::flash_data0_v0_tt<"data0", baseaddress, 0x40>,
+               registers::flash_data1_v0_tt<"data1", baseaddress, 0x44>,
+               registers::flash_data2_v0_tt<"data2", baseaddress, 0x48>,
+               registers::flash_data3_v0_tt<"data3", baseaddress, 0x4c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using flash_v35_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::flash_command_v0_tt<"command", baseaddress, 0x0>,
+               registers::flash_config_v1_tt<"config", baseaddress, 0x4>,
+               registers::flash_irqstat_v1_tt<"irqstat", baseaddress, 0x8>,
+               registers::flash_irqmask_v1_tt<"irqmask", baseaddress, 0xc>,
+               registers::flash_irqraw_v1_tt<"irqraw", baseaddress, 0x10>,
+               registers::flash_size_v1_tt<"size", baseaddress, 0x14>,
+               registers::flash_address_v0_tt<"address", baseaddress, 0x18>,
+               registers::flash_lfsrval_v0_tt<"lfsrval", baseaddress, 0x24>,
+               registers::flash_pageprot0_v1_tt<"pageprot0", baseaddress, 0x34>,
+               registers::flash_pageprot1_v1_tt<"pageprot1", baseaddress, 0x38>,
+               registers::flash_data0_v0_tt<"data0", baseaddress, 0x40>,
+               registers::flash_data1_v0_tt<"data1", baseaddress, 0x44>,
+               registers::flash_data2_v0_tt<"data2", baseaddress, 0x48>,
+               registers::flash_data3_v0_tt<"data3", baseaddress, 0x4c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using flash_v36_t =
+  groov::group<name,
+               groov::mmio_bus<>,
                registers::flash_acr_v10_tt<"acr", baseaddress, 0x0>,
                registers::flash_keyr_v2_tt<"keyr", baseaddress, 0x8>,
                registers::flash_optkeyr_v0_tt<"optkeyr", baseaddress, 0xc>,
@@ -1405,7 +1443,7 @@ using flash_v34_t =
                registers::flash_srrvr_v0_tt<"srrvr", baseaddress, 0x84>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using flash_v35_t =
+using flash_v37_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::flash_acr_v10_tt<"acr", baseaddress, 0x0>,
@@ -1429,7 +1467,7 @@ using flash_v35_t =
                registers::flash_srrvr_v1_tt<"srrvr", baseaddress, 0x84>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using flash_v36_t =
+using flash_v38_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::flash_flash_acr_v6_tt<"flash_acr", baseaddress, 0x0>,
@@ -1467,7 +1505,28 @@ using flash_v36_t =
                registers::flash_flash_privbbr1_v0_tt<"flash_privbbr4", baseaddress, 0xdc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using flash_v37_t =
+using flash_v39_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::flash_command_v0_tt<"command", baseaddress, 0x0>,
+               registers::flash_config_v2_tt<"config", baseaddress, 0x4>,
+               registers::flash_irqstat_v0_tt<"irqstat", baseaddress, 0x8>,
+               registers::flash_irqmask_v0_tt<"irqmask", baseaddress, 0xc>,
+               registers::flash_irqraw_v0_tt<"irqraw", baseaddress, 0x10>,
+               registers::flash_size_v0_tt<"size", baseaddress, 0x14>,
+               registers::flash_address_v0_tt<"address", baseaddress, 0x18>,
+               registers::flash_lfsrval_v0_tt<"lfsrval", baseaddress, 0x24>,
+               registers::flash_pageprot0_v0_tt<"pageprot0", baseaddress, 0x34>,
+               registers::flash_pageprot1_v0_tt<"pageprot1", baseaddress, 0x38>,
+               registers::flash_data0_v0_tt<"data0", baseaddress, 0x40>,
+               registers::flash_data1_v0_tt<"data1", baseaddress, 0x44>,
+               registers::flash_data2_v0_tt<"data2", baseaddress, 0x48>,
+               registers::flash_data3_v0_tt<"data3", baseaddress, 0x4c>,
+               registers::flash_unlock012_v0_tt<"unlock012", baseaddress, 0x50>,
+               registers::flash_unlock3_v0_tt<"unlock3", baseaddress, 0x54>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using flash_v3a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::flash_acr_v10_tt<"acr", baseaddress, 0x0>,
@@ -1492,7 +1551,7 @@ using flash_v37_t =
                registers::flash_srrvr_v2_tt<"srrvr", baseaddress, 0x84>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using flash_v38_t =
+using flash_v3b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::flash_acr_v10_tt<"acr", baseaddress, 0x0>,

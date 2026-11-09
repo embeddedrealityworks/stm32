@@ -9,7 +9,7 @@
 #include "../peripherals/exti.hpp"
 #include "../peripherals/flash.hpp"
 #include "../peripherals/gpio.hpp"
-#include "../peripherals/hardware_semaphore.hpp"
+#include "../peripherals/hsem.hpp"
 #include "../peripherals/i2c.hpp"
 #include "../peripherals/ipcc.hpp"
 #include "../peripherals/iwdg.hpp"
@@ -33,11 +33,11 @@
 
 namespace erworks::stm32 {
 
-inline constexpr auto adc = instance_t<config::enabled("adc"), "adc", stm32wb10_cm4::adc::ADC_BASE, peripherals::adc_v3d_t>{};
+inline constexpr auto adc = instance_t<config::enabled("adc"), "adc", stm32wb10_cm4::adc::ADC_BASE, peripherals::adc_v40_t>{};
 
 inline constexpr auto crc = instance_t<config::enabled("crc"), "crc", stm32wb10_cm4::crc::CRC_BASE, peripherals::crc_ve_t>{};
 
-inline constexpr auto dbgmcu = instance_t<config::enabled("dbgmcu"), "dbgmcu", stm32wb10_cm4::dbgmcu::DBGMCU_BASE, peripherals::dbgmcu_v19_t>{};
+inline constexpr auto dbgmcu = instance_t<config::enabled("dbgmcu"), "dbgmcu", stm32wb10_cm4::dbgmcu::DBGMCU_BASE, peripherals::dbgmcu_v2c_t>{};
 
 inline constexpr auto dma1 = instance_t<config::enabled("dma1"), "dma1", stm32wb10_cm4::dma1::DMA1_BASE, peripherals::dma_v02_t>{};
 
@@ -45,19 +45,19 @@ inline constexpr auto dmamux = instance_t<config::enabled("dmamux"), "dmamux", s
 
 inline constexpr auto exti = instance_t<config::enabled("exti"), "exti", stm32wb10_cm4::exti::EXTI_BASE, peripherals::exti_v21_t>{};
 
-inline constexpr auto flash = instance_t<config::enabled("flash"), "flash", stm32wb10_cm4::flash::FLASH_BASE, peripherals::flash_v34_t>{};
+inline constexpr auto flash = instance_t<config::enabled("flash"), "flash", stm32wb10_cm4::flash::FLASH_BASE, peripherals::flash_v36_t>{};
 
-inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32wb10_cm4::gpioa::GPIOA_BASE, peripherals::gpio_v0a_t>{};
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32wb10_cm4::gpioa::GPIOA_BASE, peripherals::gpio_v0f_t>{};
 
-inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32wb10_cm4::gpiob::GPIOB_BASE, peripherals::gpio_v0a_t>{};
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32wb10_cm4::gpiob::GPIOB_BASE, peripherals::gpio_v0f_t>{};
 
-inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32wb10_cm4::gpioc::GPIOC_BASE, peripherals::gpio_v0a_t>{};
+inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32wb10_cm4::gpioc::GPIOC_BASE, peripherals::gpio_v0f_t>{};
 
-inline constexpr auto gpioe = instance_t<config::enabled("gpioe"), "gpioe", stm32wb10_cm4::gpioe::GPIOE_BASE, peripherals::gpio_v22_t>{};
+inline constexpr auto gpioe = instance_t<config::enabled("gpioe"), "gpioe", stm32wb10_cm4::gpioe::GPIOE_BASE, peripherals::gpio_v42_t>{};
 
-inline constexpr auto gpioh = instance_t<config::enabled("gpioh"), "gpioh", stm32wb10_cm4::gpioh::GPIOH_BASE, peripherals::gpio_v23_t>{};
+inline constexpr auto gpioh = instance_t<config::enabled("gpioh"), "gpioh", stm32wb10_cm4::gpioh::GPIOH_BASE, peripherals::gpio_v43_t>{};
 
-inline constexpr auto hsem = instance_t<config::enabled("hsem"), "hsem", stm32wb10_cm4::hsem::HSEM_BASE, peripherals::hardware_semaphore_v0_t>{};
+inline constexpr auto hsem = instance_t<config::enabled("hsem"), "hsem", stm32wb10_cm4::hsem::HSEM_BASE, peripherals::hsem_v4_t>{};
 
 inline constexpr auto i2c1 = instance_t<config::enabled("i2c1"), "i2c1", stm32wb10_cm4::i2c1::I2C1_BASE, peripherals::i2c_v04_t>{};
 
@@ -65,9 +65,9 @@ inline constexpr auto ipcc = instance_t<config::enabled("ipcc"), "ipcc", stm32wb
 
 inline constexpr auto iwdg = instance_t<config::enabled("iwdg"), "iwdg", stm32wb10_cm4::iwdg::IWDG_BASE, peripherals::iwdg_v2_t>{};
 
-inline constexpr auto lptim1 = instance_t<config::enabled("lptim1"), "lptim1", stm32wb10_cm4::lptim1::LPTIM1_BASE, peripherals::lptim_v21_t>{};
+inline constexpr auto lptim1 = instance_t<config::enabled("lptim1"), "lptim1", stm32wb10_cm4::lptim1::LPTIM1_BASE, peripherals::lptim_v27_t>{};
 
-inline constexpr auto lptim2 = instance_t<config::enabled("lptim2"), "lptim2", stm32wb10_cm4::lptim2::LPTIM2_BASE, peripherals::lptim_v21_t>{};
+inline constexpr auto lptim2 = instance_t<config::enabled("lptim2"), "lptim2", stm32wb10_cm4::lptim2::LPTIM2_BASE, peripherals::lptim_v27_t>{};
 
 inline constexpr auto pka = instance_t<config::enabled("pka"), "pka", stm32wb10_cm4::pka::PKA_BASE, peripherals::pka_v8_t>{};
 
@@ -81,15 +81,15 @@ inline constexpr auto rtc = instance_t<config::enabled("rtc"), "rtc", stm32wb10_
 
 inline constexpr auto spi1 = instance_t<config::enabled("spi1"), "spi1", stm32wb10_cm4::spi1::SPI1_BASE, peripherals::spi_v13_t>{};
 
-inline constexpr auto syscfg = instance_t<config::enabled("syscfg"), "syscfg", stm32wb10_cm4::syscfg::SYSCFG_BASE, peripherals::syscfg_v28_t>{};
+inline constexpr auto syscfg = instance_t<config::enabled("syscfg"), "syscfg", stm32wb10_cm4::syscfg::SYSCFG_BASE, peripherals::syscfg_v29_t>{};
 
-inline constexpr auto tim1 = instance_t<config::enabled("tim1"), "tim1", stm32wb10_cm4::tim1::TIM1_BASE, peripherals::tim_vbe_t>{};
+inline constexpr auto tim1 = instance_t<config::enabled("tim1"), "tim1", stm32wb10_cm4::tim1::TIM1_BASE, peripherals::tim_v0f3_t>{};
 
-inline constexpr auto tim2 = instance_t<config::enabled("tim2"), "tim2", stm32wb10_cm4::tim2::TIM2_BASE, peripherals::tim_vbf_t>{};
+inline constexpr auto tim2 = instance_t<config::enabled("tim2"), "tim2", stm32wb10_cm4::tim2::TIM2_BASE, peripherals::tim_v0f4_t>{};
 
 inline constexpr auto tsc = instance_t<config::enabled("tsc"), "tsc", stm32wb10_cm4::tsc::TSC_BASE, peripherals::tsc_v8_t>{};
 
-inline constexpr auto usart1 = instance_t<config::enabled("usart1"), "usart1", stm32wb10_cm4::usart1::USART1_BASE, peripherals::usart_v29_t>{};
+inline constexpr auto usart1 = instance_t<config::enabled("usart1"), "usart1", stm32wb10_cm4::usart1::USART1_BASE, peripherals::usart_v2a_t>{};
 
 inline constexpr auto wwdg = instance_t<config::enabled("wwdg"), "wwdg", stm32wb10_cm4::wwdg::WWDG_BASE, peripherals::wwdg_v4_t>{};
 

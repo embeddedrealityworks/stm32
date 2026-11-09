@@ -42,5 +42,6 @@ for bad in ('C', 'MISSING'):
 assert svd2groov.versioned('adc', 15, 16) == 'adc_vf'
 assert svd2groov.versioned('adc', 0, 17) == 'adc_v00'
 assert svd2groov.versioned('tim', 194, 195) == 'tim_vc2'
+assert svd2groov.versioned('tim', 256, 257) == 'tim_v100'
 
 print('svd2groov: ok')

@@ -314,6 +314,19 @@ using flash_acr2_v0_tt =
                groov::field<"hdpadis", common::bit_nenable, 1, 1>,
                groov::field<"privmode", common::bit_enable, 0, 0>>;
 
+// ADDRESS: stm32wb05::FLASH_CTRL, stm32wb06::FLASH_CTRL, stm32wb07::FLASH_CTRL and 2 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_address_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"xaddr", std::uint16_t, 15, 6>,
+               groov::field<"yaddr", std::uint8_t, 5, 0>>;
+
 // AR: stm32f0x0::Flash, stm32f0x1::Flash, stm32f0x2::Flash and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -578,6 +591,67 @@ using flash_cfgr_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
                groov::field<"lven", common::bit_enable, 0, 0>>;
+
+// COMMAND: stm32wb05::FLASH_CTRL, stm32wb06::FLASH_CTRL, stm32wb07::FLASH_CTRL and 2 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_command_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
+               groov::field<"command", std::uint8_t, 7, 0>>;
+
+// CONFIG: stm32wb05::FLASH_CTRL, stm32wb09::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_config_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint32_t, 31, 6, common::access::ro>,
+               groov::field<"wait_state", std::uint8_t, 5, 4>,
+               groov::field<"reserved1", bool, 3, 3, common::access::ro>,
+               groov::field<"dis_group_write", bool, 2, 2>,
+               groov::field<"remap", bool, 1, 1>,
+               groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
+
+// CONFIG: stm32wb06::FLASH_CTRL, stm32wb07::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_config_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint32_t, 31, 6, common::access::ro>,
+               groov::field<"wait_states", std::uint8_t, 5, 4>,
+               groov::field<"reserved1", bool, 3, 3, common::access::ro>,
+               groov::field<"dis_group_write", bool, 2, 2>,
+               groov::field<"remap", bool, 1, 1>,
+               groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
+
+// CONFIG: stm32wl33::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_config_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint32_t, 31, 7, common::access::ro>,
+               groov::field<"sleep_sm", bool, 6, 6>,
+               groov::field<"wait_state", std::uint8_t, 5, 4>,
+               groov::field<"reserved1", bool, 3, 3, common::access::ro>,
+               groov::field<"dis_group_write", bool, 2, 2>,
+               groov::field<"remap", bool, 1, 1>,
+               groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // CR: stm32f0x0::Flash, stm32f0x1::Flash, stm32f0x2::Flash and 7 more
 template <stdx::ct_string name,
@@ -1209,6 +1283,50 @@ using flash_crcsaddr_v0_tt =
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"crc_start_addr", std::uint32_t, 19, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
+
+// DATA0: stm32wb05::FLASH_CTRL, stm32wb06::FLASH_CTRL, stm32wb07::FLASH_CTRL and 2 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_data0_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"data0", std::uint32_t, 31, 0>>;
+
+// DATA1: stm32wb05::FLASH_CTRL, stm32wb06::FLASH_CTRL, stm32wb07::FLASH_CTRL and 2 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_data1_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"data1", std::uint32_t, 31, 0>>;
+
+// DATA2: stm32wb05::FLASH_CTRL, stm32wb06::FLASH_CTRL, stm32wb07::FLASH_CTRL and 2 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_data2_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"data2", std::uint32_t, 31, 0>>;
+
+// DATA3: stm32wb05::FLASH_CTRL, stm32wb06::FLASH_CTRL, stm32wb07::FLASH_CTRL and 2 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_data3_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"data3", std::uint32_t, 31, 0>>;
 
 // ECC_FA1R: stm32h742::Flash, stm32h743::Flash, stm32h745_cm4::Flash and 9 more
 template <stdx::ct_string name,
@@ -7058,6 +7176,105 @@ using flash_ipccbr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 14, common::access::ro>,
                groov::field<"ipccdba", std::uint16_t, 13, 0>>;
 
+// IRQMASK: stm32wb05::FLASH_CTRL, stm32wb09::FLASH_CTRL, stm32wl33::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_irqmask_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
+               groov::field<"fnreadym", bool, 5, 5>,
+               groov::field<"readokm", bool, 4, 4>,
+               groov::field<"illcmdm", bool, 3, 3>,
+               groov::field<"cmdbusyerrm", bool, 2, 2>,
+               groov::field<"cmdstartm", bool, 1, 1>,
+               groov::field<"cmddonem", bool, 0, 0>>;
+
+// IRQMASK: stm32wb06::FLASH_CTRL, stm32wb07::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_irqmask_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
+               groov::field<"readokm", bool, 4, 4>,
+               groov::field<"illcmdm", bool, 3, 3>,
+               groov::field<"cmderrm", bool, 2, 2>,
+               groov::field<"cmdstartm", bool, 1, 1>,
+               groov::field<"cmddonem", bool, 0, 0>>;
+
+// IRQRAW: stm32wb05::FLASH_CTRL, stm32wb09::FLASH_CTRL, stm32wl33::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_irqraw_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
+               groov::field<"cmdsleeperr_ris", bool, 5, 5>,
+               groov::field<"readok_ris", bool, 4, 4>,
+               groov::field<"illcmd_ris", bool, 3, 3>,
+               groov::field<"cmdbusyerr_ris", bool, 2, 2>,
+               groov::field<"cmdstart_ris", bool, 1, 1>,
+               groov::field<"cmddone_ris", bool, 0, 0>>;
+
+// IRQRAW: stm32wb06::FLASH_CTRL, stm32wb07::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_irqraw_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
+               groov::field<"readok_ris", bool, 4, 4>,
+               groov::field<"illcmd_ris", bool, 3, 3>,
+               groov::field<"cmderr_ris", bool, 2, 2>,
+               groov::field<"cmdstart_ris", bool, 1, 1>,
+               groov::field<"cmddone_ris", bool, 0, 0>>;
+
+// IRQSTAT: stm32wb05::FLASH_CTRL, stm32wb09::FLASH_CTRL, stm32wl33::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_irqstat_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
+               groov::field<"fnready_mis", bool, 5, 5>,
+               groov::field<"readok_mis", bool, 4, 4>,
+               groov::field<"illcmd_mis", bool, 3, 3>,
+               groov::field<"cmdbusyerr_mis", bool, 2, 2>,
+               groov::field<"cmdstart_mis", bool, 1, 1>,
+               groov::field<"cmddone_mis", bool, 0, 0>>;
+
+// IRQSTAT: stm32wb06::FLASH_CTRL, stm32wb07::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_irqstat_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
+               groov::field<"readok_mis", bool, 4, 4>,
+               groov::field<"illcmd_mis", bool, 3, 3>,
+               groov::field<"cmderr_mis", bool, 2, 2>,
+               groov::field<"cmdstart_mis", bool, 1, 1>,
+               groov::field<"cmddone_mis", bool, 0, 0>>;
+
 // KEYR: stm32f0x0::Flash, stm32f0x1::Flash, stm32f0x2::Flash and 7 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -7134,6 +7351,17 @@ using flash_keyr2_v0_tt =
              baseaddress + offset,
              common::access::ro,
                groov::field<"keyr2", std::uint32_t, 31, 0>>;
+
+// LFSRVAL: stm32wb05::FLASH_CTRL, stm32wb06::FLASH_CTRL, stm32wb07::FLASH_CTRL and 2 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_lfsrval_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"lfsrval", std::uint32_t, 31, 0>>;
 
 // LVEKEYR: stm32l552::FLASH, stm32l552::SEC_FLASH, stm32l562::FLASH and 1 more
 template <stdx::ct_string name,
@@ -8225,6 +8453,66 @@ using flash_optsr_prg__v0_tt =
                groov::field<"bor_lev", std::uint8_t, 3, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
+// PAGEPROT0: stm32wb05::FLASH_CTRL, stm32wb09::FLASH_CTRL, stm32wl33::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_pageprot0_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", bool, 31, 31, common::access::ro>,
+               groov::field<"segoffset1", std::uint8_t, 30, 24>,
+               groov::field<"reserved2", bool, 23, 23, common::access::ro>,
+               groov::field<"segsize1", std::uint8_t, 22, 16>,
+               groov::field<"reserved1", bool, 15, 15, common::access::ro>,
+               groov::field<"segoffset0", std::uint8_t, 14, 8>,
+               groov::field<"reserved0", bool, 7, 7, common::access::ro>,
+               groov::field<"segsize0", std::uint8_t, 6, 0>>;
+
+// PAGEPROT0: stm32wb06::FLASH_CTRL, stm32wb07::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_pageprot0_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"seg1", std::uint16_t, 31, 16>,
+               groov::field<"seg0", std::uint16_t, 15, 0>>;
+
+// PAGEPROT1: stm32wb05::FLASH_CTRL, stm32wb09::FLASH_CTRL, stm32wl33::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_pageprot1_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", bool, 31, 31, common::access::ro>,
+               groov::field<"segoffset3", std::uint8_t, 30, 24>,
+               groov::field<"reserved2", bool, 23, 23, common::access::ro>,
+               groov::field<"segsize3", std::uint8_t, 22, 16>,
+               groov::field<"reserved1", bool, 15, 15, common::access::ro>,
+               groov::field<"segoffset2", std::uint8_t, 14, 8>,
+               groov::field<"reserved0", bool, 7, 7, common::access::ro>,
+               groov::field<"segsize2", std::uint8_t, 6, 0>>;
+
+// PAGEPROT1: stm32wb06::FLASH_CTRL, stm32wb07::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_pageprot1_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"seg3", std::uint16_t, 31, 16>,
+               groov::field<"seg2", std::uint16_t, 15, 0>>;
+
 // PCROP1AER: stm32g031::FLASH, stm32g041::FLASH, stm32g051::FLASH and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -9009,6 +9297,39 @@ using flash_sfr_v1_tt =
                groov::field<"fsd", bool, 7, 7>,
                groov::field<"sfsa", std::uint8_t, 6, 0>>;
 
+// SIZE: stm32wb05::FLASH_CTRL, stm32wb09::FLASH_CTRL, stm32wl33::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_size_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved1", std::uint16_t, 31, 23>,
+               groov::field<"package_size", std::uint8_t, 22, 21>,
+               groov::field<"jtag_disable", bool, 20, 20>,
+               groov::field<"flash_secure", bool, 19, 19>,
+               groov::field<"reserved0", bool, 18, 18>,
+               groov::field<"ram_size", bool, 17, 17>,
+               groov::field<"flash_size", std::uint32_t, 16, 0>>;
+
+// SIZE: stm32wb06::FLASH_CTRL, stm32wb07::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_size_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved1", std::uint16_t, 31, 21>,
+               groov::field<"swd_disable", bool, 20, 20>,
+               groov::field<"flash_secure", bool, 19, 19>,
+               groov::field<"ram_size", std::uint8_t, 18, 17>,
+               groov::field<"reserved0", bool, 16, 16>,
+               groov::field<"flash_size", std::uint16_t, 15, 0>>;
+
 // SR: stm32f0x0::Flash, stm32f0x1::Flash, stm32f0x2::Flash and 7 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -9499,6 +9820,28 @@ using flash_srrvr_v2_tt =
                groov::field<"sbrsa", std::uint8_t, 22, 18>,
                groov::field<"reserved0", std::uint8_t, 17, 16, common::access::ro>,
                groov::field<"sbrv", std::uint16_t, 15, 0>>;
+
+// UNLOCK012: stm32wl33::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_unlock012_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"unlock012", std::uint32_t, 31, 0>>;
+
+// UNLOCK3: stm32wl33::FLASH_CTRL
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using flash_unlock3_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"unlock3", std::uint32_t, 31, 0>>;
 
 // WPSN_CUR: stm32h723::Flash, stm32h725::Flash, stm32h730::Flash and 3 more
 template <stdx::ct_string name,

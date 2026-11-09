@@ -5,6 +5,50 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
+// C1ICR: stm32wb10_cm4::HSEM, stm32wb15_cm4::HSEM, stm32wb30_cm4::HSEM and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using hsem_c1icr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"iscm", std::uint32_t, 31, 0>>;
+
+// C1IER0: stm32wb10_cm4::HSEM, stm32wb15_cm4::HSEM, stm32wb30_cm4::HSEM and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using hsem_c1ier0_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"isem", std::uint32_t, 31, 0>>;
+
+// C1ISR: stm32wb10_cm4::HSEM, stm32wb15_cm4::HSEM, stm32wb30_cm4::HSEM and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using hsem_c1isr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"isfm", std::uint32_t, 31, 0>>;
+
+// C1MISR: stm32wb10_cm4::HSEM, stm32wb15_cm4::HSEM, stm32wb30_cm4::HSEM and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using hsem_c1misr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"misfm", std::uint32_t, 31, 0>>;
+
 // HSEM_C1ICR: stm32h723::HSEM, stm32h725::HSEM, stm32h730::HSEM and 10 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -268,7 +312,7 @@ using hsem_hsem_c2icr_v0_tt =
                groov::field<"isc1", bool, 1, 1>,
                groov::field<"isc0", bool, 0, 0>>;
 
-// HSEM_CR: stm32h723::HSEM, stm32h725::HSEM, stm32h730::HSEM and 3 more
+// HSEM_CR: stm32h723::HSEM, stm32h725::HSEM, stm32h730::HSEM and 10 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -375,7 +419,7 @@ using hsem_hsem_isr_v0_tt =
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"isf", std::uint16_t, 15, 0, common::access::ro>>;
 
-// HSEM_KEYR: stm32h723::HSEM, stm32h725::HSEM, stm32h730::HSEM and 21 more
+// HSEM_KEYR: stm32h723::HSEM, stm32h725::HSEM, stm32h730::HSEM and 28 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -449,7 +493,7 @@ using hsem_hsem_r0_v0_tt =
                groov::field<"masterid", std::uint8_t, 15, 8>,
                groov::field<"procid", std::uint8_t, 7, 0>>;
 
-// HSEM_R0: stm32h745_cm4::HSEM, stm32h745_cm7::HSEM, stm32h747_cm4::HSEM and 7 more
+// HSEM_R0: stm32h745_cm4::HSEM, stm32h745_cm7::HSEM, stm32h747_cm4::HSEM and 14 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -507,7 +551,7 @@ using hsem_hsem_rlr0_v0_tt =
                groov::field<"masterid", std::uint8_t, 15, 8>,
                groov::field<"procid", std::uint8_t, 7, 0>>;
 
-// HSEM_RLR0: stm32h745_cm4::HSEM, stm32h745_cm7::HSEM, stm32h747_cm4::HSEM and 7 more
+// HSEM_RLR0: stm32h745_cm4::HSEM, stm32h745_cm7::HSEM, stm32h747_cm4::HSEM and 14 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -598,5 +642,68 @@ using hsem_hsem_sisr_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"sisf", std::uint16_t, 15, 0, common::access::ro>>;
+
+// HWCFGR1: stm32wb10_cm4::HSEM, stm32wb15_cm4::HSEM, stm32wb30_cm4::HSEM and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using hsem_hwcfgr1_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", std::uint32_t, 31, 12>,
+               groov::field<"nbint", std::uint8_t, 11, 8>,
+               groov::field<"nbsem", std::uint8_t, 7, 0>>;
+
+// HWCFGR2: stm32wb10_cm4::HSEM, stm32wb15_cm4::HSEM, stm32wb30_cm4::HSEM and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using hsem_hwcfgr2_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", std::uint16_t, 31, 16>,
+               groov::field<"masterid4", std::uint8_t, 15, 12>,
+               groov::field<"masterid3", std::uint8_t, 11, 8>,
+               groov::field<"masterid2", std::uint8_t, 7, 4>,
+               groov::field<"masterid1", std::uint8_t, 3, 0>>;
+
+// IPIDR: stm32wb10_cm4::HSEM, stm32wb15_cm4::HSEM, stm32wb30_cm4::HSEM and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using hsem_ipidr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"id", std::uint32_t, 31, 0>>;
+
+// SIDR: stm32wb10_cm4::HSEM, stm32wb15_cm4::HSEM, stm32wb30_cm4::HSEM and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using hsem_sidr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"sid", std::uint32_t, 31, 0>>;
+
+// VERR: stm32wb10_cm4::HSEM, stm32wb15_cm4::HSEM, stm32wb30_cm4::HSEM and 4 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using hsem_verr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", std::uint32_t, 31, 8>,
+               groov::field<"majrev", std::uint8_t, 7, 4>,
+               groov::field<"minrev", std::uint8_t, 3, 0>>;
 
 } // namespace erworks::stm32::registers

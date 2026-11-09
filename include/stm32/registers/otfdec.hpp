@@ -59,7 +59,7 @@ using otfdec_isr_v0_tt =
                groov::field<"xoneif", bool, 1, 1>,
                groov::field<"seif", bool, 0, 0>>;
 
-// OTFDEC_CR: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h573::OTFDEC1 and 1 more
+// OTFDEC_CR: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h573::OTFDEC1 and 9 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -71,7 +71,7 @@ using otfdec_otfdec_cr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
                groov::field<"enc", bool, 0, 0>>;
 
-// OTFDEC_ICR: stm32h533::OTFDEC, stm32h533::OTFDEC_S
+// OTFDEC_ICR: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h5f4::OTFDEC1 and 7 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -99,7 +99,7 @@ using otfdec_otfdec_icr_v1_tt =
                groov::field<"xoneif", bool, 1, 1, common::access::wo>,
                groov::field<"seif", bool, 0, 0, common::access::wo>>;
 
-// OTFDEC_IER: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h573::OTFDEC1 and 11 more
+// OTFDEC_IER: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h573::OTFDEC1 and 19 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -113,7 +113,7 @@ using otfdec_otfdec_ier_v0_tt =
                groov::field<"xoneie", common::bit_enable, 1, 1>,
                groov::field<"seie", common::bit_enable, 0, 0>>;
 
-// OTFDEC_ISR: stm32h533::OTFDEC, stm32h533::OTFDEC_S
+// OTFDEC_ISR: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h5f4::OTFDEC1 and 7 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -141,7 +141,7 @@ using otfdec_otfdec_isr_v1_tt =
                groov::field<"xoneif", bool, 1, 1, common::access::ro>,
                groov::field<"seif", bool, 0, 0, common::access::ro>>;
 
-// OTFDEC_PRIVCFGR: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h573::OTFDEC1 and 1 more
+// OTFDEC_PRIVCFGR: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h573::OTFDEC1 and 9 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -153,7 +153,7 @@ using otfdec_otfdec_privcfgr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
                groov::field<"priv", bool, 0, 0>>;
 
-// OTFDEC_R1CFGR: stm32h533::OTFDEC, stm32h533::OTFDEC_S
+// OTFDEC_R1CFGR: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h5f4::OTFDEC1 and 7 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -189,7 +189,7 @@ using otfdec_otfdec_r1cfgr_v1_tt =
                groov::field<"configlock", common::bit_locked, 1, 1>,
                groov::field<"reg_en", common::bit_enable, 0, 0>>;
 
-// OTFDEC_R1ENDADDR: stm32h533::OTFDEC, stm32h533::OTFDEC_S
+// OTFDEC_R1ENDADDR: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h5f4::OTFDEC1 and 7 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -211,7 +211,7 @@ using otfdec_otfdec_r1endaddr_v1_tt =
              common::access::rw,
                groov::field<"regx_end_addr", std::uint32_t, 31, 0>>;
 
-// OTFDEC_R1KEYR0: stm32h533::OTFDEC, stm32h533::OTFDEC_S
+// OTFDEC_R1KEYR0: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h5f4::OTFDEC1 and 7 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -233,7 +233,7 @@ using otfdec_otfdec_r1keyr0_v1_tt =
              common::access::rw,
                groov::field<"regx_key", std::uint32_t, 31, 0, common::access::wo>>;
 
-// OTFDEC_R1NONCER0: stm32h533::OTFDEC, stm32h533::OTFDEC_S
+// OTFDEC_R1NONCER0: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h5f4::OTFDEC1 and 7 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -255,7 +255,7 @@ using otfdec_otfdec_r1noncer0_v1_tt =
              common::access::rw,
                groov::field<"regx_nonce", std::uint32_t, 31, 0>>;
 
-// OTFDEC_R1STARTADDR: stm32h533::OTFDEC, stm32h533::OTFDEC_S
+// OTFDEC_R1STARTADDR: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h5f4::OTFDEC1 and 7 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

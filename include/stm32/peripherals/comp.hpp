@@ -4,7 +4,7 @@
 namespace erworks::stm32::peripherals {
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using comp_v0_t =
+using comp_v00_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::comp_comp1_csr_v0_tt<"comp1_csr", baseaddress, 0x0>,
@@ -12,7 +12,14 @@ using comp_v0_t =
                registers::comp_comp1_csr_v0_tt<"comp3_csr", baseaddress, 0x8>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using comp_v1_t =
+using comp_v01_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::comp_comp1_csr_v1_tt<"comp1_csr", baseaddress, 0x0>,
+               registers::comp_comp1_csr_v1_tt<"comp2_csr", baseaddress, 0x4>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using comp_v02_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::comp_comp_c1csr_v0_tt<"comp_c1csr", baseaddress, 0x0>,
@@ -21,7 +28,7 @@ using comp_v1_t =
                registers::comp_comp_c1csr_v0_tt<"comp_c4csr", baseaddress, 0xc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using comp_v2_t =
+using comp_v03_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::comp_comp_c1csr_v0_tt<"comp_c1csr", baseaddress, 0x0>,
@@ -33,7 +40,7 @@ using comp_v2_t =
                registers::comp_comp_c1csr_v0_tt<"comp_c7csr", baseaddress, 0x18>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using comp_v3_t =
+using comp_v04_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::comp_comp_sr_v0_tt<"comp_sr", baseaddress, 0x0>,
@@ -42,7 +49,7 @@ using comp_v3_t =
                registers::comp_comp_cfgr2_v0_tt<"comp_cfgr2", baseaddress, 0x10>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using comp_v4_t =
+using comp_v05_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::comp_comp_sr_v1_tt<"comp_sr", baseaddress, 0x0>,
@@ -51,71 +58,91 @@ using comp_v4_t =
                registers::comp_comp_cfgr1_v1_tt<"comp_cfgr2", baseaddress, 0x10>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using comp_v5_t =
+using comp_v06_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::comp_sr_v0_tt<"sr", baseaddress, 0x0>,
+               registers::comp_icfr_v0_tt<"icfr", baseaddress, 0x4>,
+               registers::comp_or_v0_tt<"or", baseaddress, 0x8>,
+               registers::comp_cfgr1_v0_tt<"cfgr1", baseaddress, 0xc>,
+               registers::comp_cfgr2_v0_tt<"cfgr2", baseaddress, 0x10>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using comp_v07_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::comp_sr_v0_tt<"comp1_sr", baseaddress, 0x0>,
+               registers::comp_icfr_v0_tt<"comp1_icfr", baseaddress, 0x4>,
+               registers::comp_or_v0_tt<"comp1_or", baseaddress, 0x8>,
+               registers::comp_cfgr1_v0_tt<"comp1_cfgr1", baseaddress, 0xc>,
+               registers::comp_cfgr2_v0_tt<"comp1_cfgr2", baseaddress, 0x10>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using comp_v08_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::comp_csr_v0_tt<"csr", baseaddress, 0x0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using comp_v6_t =
-  groov::group<name,
-               groov::mmio_bus<>,
-               registers::comp_comp1_csr_v1_tt<"comp1_csr", baseaddress, 0x0>,
-               registers::comp_comp2_csr_v0_tt<"comp2_csr", baseaddress, 0x4>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
-using comp_v7_t =
+using comp_v09_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::comp_comp1_csr_v2_tt<"comp1_csr", baseaddress, 0x0>,
-               registers::comp_comp2_csr_v1_tt<"comp2_csr", baseaddress, 0x4>>;
+               registers::comp_comp2_csr_v0_tt<"comp2_csr", baseaddress, 0x4>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using comp_v8_t =
+using comp_v0a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::comp_comp1_csr_v3_tt<"comp1_csr", baseaddress, 0x0>,
+               registers::comp_comp2_csr_v1_tt<"comp2_csr", baseaddress, 0x4>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using comp_v0b_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::comp_comp1_csr_v4_tt<"comp1_csr", baseaddress, 0x0>,
                registers::comp_comp1_csr_v0_tt<"comp2_csr", baseaddress, 0x4>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using comp_v9_t =
+using comp_v0c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::comp_comp1_csr_v0_tt<"comp1_csr", baseaddress, 0x0>,
                registers::comp_comp1_csr_v0_tt<"comp2_csr", baseaddress, 0x4>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using comp_va_t =
-  groov::group<name,
-               groov::mmio_bus<>,
-               registers::comp_comp1_csr_v4_tt<"comp1_csr", baseaddress, 0x0>,
-               registers::comp_comp2_csr_v2_tt<"comp2_csr", baseaddress, 0x4>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
-using comp_vb_t =
+using comp_v0d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::comp_comp1_csr_v5_tt<"comp1_csr", baseaddress, 0x0>,
-               registers::comp_comp2_csr_v3_tt<"comp2_csr", baseaddress, 0x4>>;
+               registers::comp_comp2_csr_v2_tt<"comp2_csr", baseaddress, 0x4>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using comp_vc_t =
+using comp_v0e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::comp_comp1_csr_v6_tt<"comp1_csr", baseaddress, 0x0>,
+               registers::comp_comp2_csr_v3_tt<"comp2_csr", baseaddress, 0x4>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using comp_v0f_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::comp_comp1_csr_v7_tt<"comp1_csr", baseaddress, 0x0>,
                registers::comp_comp2_csr_v4_tt<"comp2_csr", baseaddress, 0x4>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using comp_vd_t =
+using comp_v10_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::comp_csr_v1_tt<"csr", baseaddress, 0x0>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using comp_ve_t =
+using comp_v11_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::comp_comp1_csr_v7_tt<"comp1_csr", baseaddress, 0x0>,
+               registers::comp_comp1_csr_v8_tt<"comp1_csr", baseaddress, 0x0>,
                registers::comp_comp2_csr_v5_tt<"comp2_csr", baseaddress, 0x4>>;
 
 } // namespace erworks::stm32::peripherals

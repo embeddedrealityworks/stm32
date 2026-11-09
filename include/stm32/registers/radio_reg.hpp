@@ -9,7 +9,7 @@ namespace erworks::stm32::registers {
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_aa0_dig_usr_v0_tt =
+using radio_reg_aa0_dig_usr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -21,7 +21,7 @@ using radio_reg_reg_block_aa0_dig_usr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_aa1_dig_usr_v0_tt =
+using radio_reg_aa1_dig_usr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -33,7 +33,7 @@ using radio_reg_reg_block_aa1_dig_usr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_aa2_dig_usr_v0_tt =
+using radio_reg_aa2_dig_usr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -45,7 +45,7 @@ using radio_reg_reg_block_aa2_dig_usr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_aa3_dig_usr_v0_tt =
+using radio_reg_aa3_dig_usr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -57,7 +57,7 @@ using radio_reg_reg_block_aa3_dig_usr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_afc1_dig_eng_v0_tt =
+using radio_reg_afc1_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -70,7 +70,7 @@ using radio_reg_reg_block_afc1_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_agc0_dig_eng_v0_tt =
+using radio_reg_agc0_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -83,7 +83,7 @@ using radio_reg_reg_block_agc0_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_agc10_dig_eng_v0_tt =
+using radio_reg_agc10_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -97,7 +97,7 @@ using radio_reg_reg_block_agc10_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_agc11_dig_eng_v0_tt =
+using radio_reg_agc11_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -111,7 +111,7 @@ using radio_reg_reg_block_agc11_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_agc12_dig_eng_v0_tt =
+using radio_reg_agc12_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -125,7 +125,7 @@ using radio_reg_reg_block_agc12_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_agc13_dig_eng_v0_tt =
+using radio_reg_agc13_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -139,7 +139,7 @@ using radio_reg_reg_block_agc13_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_agc14_dig_eng_v0_tt =
+using radio_reg_agc14_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -153,7 +153,7 @@ using radio_reg_reg_block_agc14_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_agc15_dig_eng_v0_tt =
+using radio_reg_agc15_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -167,7 +167,7 @@ using radio_reg_reg_block_agc15_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_agc16_dig_eng_v0_tt =
+using radio_reg_agc16_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -181,7 +181,7 @@ using radio_reg_reg_block_agc16_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_agc17_dig_eng_v0_tt =
+using radio_reg_agc17_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -195,7 +195,7 @@ using radio_reg_reg_block_agc17_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_agc18_dig_eng_v0_tt =
+using radio_reg_agc18_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -209,7 +209,7 @@ using radio_reg_reg_block_agc18_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_agc19_dig_eng_v0_tt =
+using radio_reg_agc19_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -223,7 +223,7 @@ using radio_reg_reg_block_agc19_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_agc1_dig_eng_v0_tt =
+using radio_reg_agc1_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -237,7 +237,7 @@ using radio_reg_reg_block_agc1_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_agc2_ana_tst_v0_tt =
+using radio_reg_agc2_ana_tst_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -250,7 +250,7 @@ using radio_reg_reg_block_agc2_ana_tst_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_agc_dig_out_v0_tt =
+using radio_reg_agc_dig_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -262,7 +262,7 @@ using radio_reg_reg_block_agc_dig_out_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_agc_hw_trim_out_v0_tt =
+using radio_reg_agc_hw_trim_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -275,7 +275,7 @@ using radio_reg_reg_block_agc_hw_trim_out_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_antsw0_dig_usr_v0_tt =
+using radio_reg_antsw0_dig_usr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -287,7 +287,7 @@ using radio_reg_reg_block_antsw0_dig_usr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_antsw1_dig_usr_v0_tt =
+using radio_reg_antsw1_dig_usr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -299,7 +299,7 @@ using radio_reg_reg_block_antsw1_dig_usr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_antsw2_dig_usr_v0_tt =
+using radio_reg_antsw2_dig_usr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -311,7 +311,7 @@ using radio_reg_reg_block_antsw2_dig_usr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_antsw3_dig_usr_v0_tt =
+using radio_reg_antsw3_dig_usr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -323,7 +323,7 @@ using radio_reg_reg_block_antsw3_dig_usr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_cbias0_ana_eng_v0_tt =
+using radio_reg_cbias0_ana_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -336,7 +336,7 @@ using radio_reg_reg_block_cbias0_ana_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_cbias0_hw_trim_out_v0_tt =
+using radio_reg_cbias0_hw_trim_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -349,7 +349,7 @@ using radio_reg_reg_block_cbias0_hw_trim_out_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_cbias1_ana_eng_v0_tt =
+using radio_reg_cbias1_ana_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -362,7 +362,7 @@ using radio_reg_reg_block_cbias1_ana_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_cr0_dig_eng_v0_tt =
+using radio_reg_cr0_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -375,7 +375,7 @@ using radio_reg_reg_block_cr0_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_cr0_lr_v0_tt =
+using radio_reg_cr0_lr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -388,7 +388,7 @@ using radio_reg_reg_block_cr0_lr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_dem_mod_dig_usr_v0_tt =
+using radio_reg_dem_mod_dig_usr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -401,7 +401,7 @@ using radio_reg_reg_block_dem_mod_dig_usr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_demod_dig_out_v0_tt =
+using radio_reg_demod_dig_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -416,7 +416,7 @@ using radio_reg_reg_block_demod_dig_out_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_demod_iq2_dig_tst_v0_tt =
+using radio_reg_demod_iq2_dig_tst_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -429,7 +429,7 @@ using radio_reg_reg_block_demod_iq2_dig_tst_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_dtb5_dig_eng_v0_tt =
+using radio_reg_dtb5_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -446,7 +446,7 @@ using radio_reg_reg_block_dtb5_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_fsm_status_dig_out_v0_tt =
+using radio_reg_fsm_status_dig_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -460,7 +460,7 @@ using radio_reg_reg_block_fsm_status_dig_out_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_ldo_ana_eng_v0_tt =
+using radio_reg_ldo_ana_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -472,7 +472,7 @@ using radio_reg_reg_block_ldo_ana_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_lr_aac_thr_dig_eng_v0_tt =
+using radio_reg_lr_aac_thr_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -484,7 +484,7 @@ using radio_reg_reg_block_lr_aac_thr_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_lr_pd_thr_dig_eng_v0_tt =
+using radio_reg_lr_pd_thr_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -496,7 +496,7 @@ using radio_reg_reg_block_lr_pd_thr_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_lr_rssi_thr_dig_eng_v0_tt =
+using radio_reg_lr_rssi_thr_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -508,7 +508,7 @@ using radio_reg_reg_block_lr_rssi_thr_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_phyctrl_dig_usr_v0_tt =
+using radio_reg_phyctrl_dig_usr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -520,7 +520,7 @@ using radio_reg_reg_block_phyctrl_dig_usr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_radio_fsm_usr_v0_tt =
+using radio_reg_radio_fsm_usr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -535,7 +535,7 @@ using radio_reg_reg_block_radio_fsm_usr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_rssi0_dig_out_v0_tt =
+using radio_reg_rssi0_dig_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -547,7 +547,7 @@ using radio_reg_reg_block_rssi0_dig_out_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_rssi1_dig_out_v0_tt =
+using radio_reg_rssi1_dig_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -559,7 +559,7 @@ using radio_reg_reg_block_rssi1_dig_out_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_rxadc_ana_usr_v0_tt =
+using radio_reg_rxadc_ana_usr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -574,7 +574,7 @@ using radio_reg_reg_block_rxadc_ana_usr_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_rxadc_hw_trim_out_v0_tt =
+using radio_reg_rxadc_hw_trim_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -587,7 +587,7 @@ using radio_reg_reg_block_rxadc_hw_trim_out_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_synthcal0_dig_eng_v0_tt =
+using radio_reg_synthcal0_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -601,7 +601,7 @@ using radio_reg_reg_block_synthcal0_dig_eng_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_synthcal0_dig_out_v0_tt =
+using radio_reg_synthcal0_dig_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -613,7 +613,7 @@ using radio_reg_reg_block_synthcal0_dig_out_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_synthcal1_dig_out_v0_tt =
+using radio_reg_synthcal1_dig_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -625,7 +625,7 @@ using radio_reg_reg_block_synthcal1_dig_out_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_synthcal2_dig_out_v0_tt =
+using radio_reg_synthcal2_dig_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -637,7 +637,7 @@ using radio_reg_reg_block_synthcal2_dig_out_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_synthcal3_dig_out_v0_tt =
+using radio_reg_synthcal3_dig_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -649,7 +649,7 @@ using radio_reg_reg_block_synthcal3_dig_out_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_synthcal4_dig_out_v0_tt =
+using radio_reg_synthcal4_dig_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -661,7 +661,7 @@ using radio_reg_reg_block_synthcal4_dig_out_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_synthcal5_dig_out_v0_tt =
+using radio_reg_synthcal5_dig_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -673,7 +673,7 @@ using radio_reg_reg_block_synthcal5_dig_out_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using radio_reg_reg_block_vit_conf_dig_eng_v0_tt =
+using radio_reg_vit_conf_dig_eng_v0_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,

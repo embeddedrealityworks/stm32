@@ -5,7 +5,118 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
-// I3C_BCR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 37 more
+// I3C1_CFGR: stm32h5e4::I3C1, stm32h5e4::I3C1_S, stm32h5e4::I3C2 and 13 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using i3c_i3c1_cfgr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved5", bool, 31, 31, common::access::ro>,
+               groov::field<"tsfset", bool, 30, 30, common::access::wo>,
+               groov::field<"reserved4", std::uint8_t, 29, 24, common::access::ro>,
+               groov::field<"fcfdis", common::bit_nenable, 23, 23>,
+               groov::field<"reserved3", bool, 22, 22, common::access::ro>,
+               groov::field<"cflush", bool, 21, 21, common::access::wo>,
+               groov::field<"cdmaen", common::bit_enable, 20, 20>,
+               groov::field<"tmode", common::bit_enable, 19, 19>,
+               groov::field<"smode", common::bit_enable, 18, 18>,
+               groov::field<"sflush", bool, 17, 17, common::access::wo>,
+               groov::field<"sdmaen", common::bit_enable, 16, 16>,
+               groov::field<"reserved2", bool, 15, 15, common::access::ro>,
+               groov::field<"txthres", bool, 14, 14>,
+               groov::field<"txflush", bool, 13, 13, common::access::wo>,
+               groov::field<"txdmaen", common::bit_enable, 12, 12>,
+               groov::field<"reserved1", bool, 11, 11, common::access::ro>,
+               groov::field<"rxthres", bool, 10, 10>,
+               groov::field<"rxflush", bool, 9, 9, common::access::wo>,
+               groov::field<"rxdmaen", common::bit_enable, 8, 8>,
+               groov::field<"hjack", bool, 7, 7>,
+               groov::field<"reserved0", bool, 6, 6, common::access::ro>,
+               groov::field<"hksdaen", common::bit_enable, 5, 5>,
+               groov::field<"exitptrn", bool, 4, 4>,
+               groov::field<"rstptrn", bool, 3, 3>,
+               groov::field<"noarbh", bool, 2, 2>,
+               groov::field<"crinit", bool, 1, 1>,
+               groov::field<"en", common::bit_enable, 0, 0>>;
+
+// I3C1_MISR: stm32h5e4::I3C1, stm32h5e4::I3C1_S, stm32h5e4::I3C2 and 13 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using i3c_i3c1_misr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"grpmis", bool, 31, 31>,
+               groov::field<"defmis", bool, 30, 30>,
+               groov::field<"intupdmis", bool, 29, 29>,
+               groov::field<"asupdmis", bool, 28, 28>,
+               groov::field<"rstmis", bool, 27, 27>,
+               groov::field<"mrlupdmis", bool, 26, 26>,
+               groov::field<"mwlupdmis", bool, 25, 25>,
+               groov::field<"daupdmis", bool, 24, 24>,
+               groov::field<"stamis", bool, 23, 23>,
+               groov::field<"getmis", bool, 22, 22>,
+               groov::field<"wkpmis", bool, 21, 21>,
+               groov::field<"reserved3", bool, 20, 20>,
+               groov::field<"hjmis", bool, 19, 19>,
+               groov::field<"crupdmis", bool, 18, 18>,
+               groov::field<"crmis", bool, 17, 17>,
+               groov::field<"ibiendmis", bool, 16, 16>,
+               groov::field<"ibimis", bool, 15, 15>,
+               groov::field<"reserved2", std::uint8_t, 14, 12>,
+               groov::field<"errmis", bool, 11, 11>,
+               groov::field<"rxtgtendmis", bool, 10, 10>,
+               groov::field<"fcmis", bool, 9, 9>,
+               groov::field<"reserved1", std::uint8_t, 8, 6>,
+               groov::field<"rxfnemis", bool, 5, 5>,
+               groov::field<"txfnfmis", bool, 4, 4>,
+               groov::field<"sfnemis", bool, 3, 3>,
+               groov::field<"cfnfmis", bool, 2, 2>,
+               groov::field<"reserved0", std::uint8_t, 1, 0>>;
+
+// I3C1_TIMINGR1: stm32h5e4::I3C1, stm32h5e4::I3C1_S, stm32h5e4::I3C2 and 21 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using i3c_i3c1_timingr1_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
+               groov::field<"sda_hd", std::uint8_t, 29, 28>,
+               groov::field<"reserved1", std::uint8_t, 27, 23, common::access::ro>,
+               groov::field<"free", std::uint8_t, 22, 16>,
+               groov::field<"reserved0", std::uint8_t, 15, 10, common::access::ro>,
+               groov::field<"asncr", std::uint8_t, 9, 8>,
+               groov::field<"aval", std::uint8_t, 7, 0>>;
+
+// I3C1_TIMINGR2: stm32h5e4::I3C1, stm32h5e4::I3C1_S, stm32h5e4::I3C2 and 21 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using i3c_i3c1_timingr2_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"stall", std::uint8_t, 15, 8>,
+               groov::field<"reserved0", bool, 7, 7, common::access::ro>,
+               groov::field<"stalll", bool, 6, 6>,
+               groov::field<"stalls", bool, 5, 5>,
+               groov::field<"stallr", bool, 4, 4>,
+               groov::field<"stalla", bool, 3, 3>,
+               groov::field<"stallc", bool, 2, 2>,
+               groov::field<"stalld", bool, 1, 1>,
+               groov::field<"stallt", bool, 0, 0>>;
+
+// I3C_BCR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 53 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -53,7 +164,7 @@ using i3c_i3c_cevr_v0_tt =
                groov::field<"cfcf", bool, 9, 9, common::access::wo>,
                groov::field<"reserved0", std::uint16_t, 8, 0, common::access::ro>>;
 
-// I3C_CEVR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 5 more
+// I3C_CEVR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 21 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -242,7 +353,7 @@ using i3c_i3c_cr_v0_tt =
                groov::field<"rnw", bool, 16, 16, common::access::wo>,
                groov::field<"dcnt", std::uint16_t, 15, 0, common::access::wo>>;
 
-// I3C_CR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 13 more
+// I3C_CR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 29 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -273,7 +384,7 @@ using i3c_i3c_cr_alternate_v0_tt =
                groov::field<"ccc", std::uint8_t, 23, 16, common::access::wo>,
                groov::field<"dcnt", std::uint16_t, 15, 0, common::access::wo>>;
 
-// I3C_CR_ALTERNATE1: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 13 more
+// I3C_CR_ALTERNATE1: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 29 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -288,7 +399,7 @@ using i3c_i3c_cr_alternate1_v0_tt =
                groov::field<"ccc", std::uint8_t, 23, 16>,
                groov::field<"dcnt", std::uint16_t, 15, 0>>;
 
-// I3C_CRCAPR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 37 more
+// I3C_CRCAPR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 53 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -303,7 +414,7 @@ using i3c_i3c_crcapr_v0_tt =
                groov::field<"capdhoff", bool, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
-// I3C_DCR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 37 more
+// I3C_DCR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 53 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -315,7 +426,7 @@ using i3c_i3c_dcr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"dcr", std::uint8_t, 7, 0>>;
 
-// I3C_DEVR0: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 37 more
+// I3C_DEVR0: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 53 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -336,7 +447,7 @@ using i3c_i3c_devr0_v0_tt =
                groov::field<"da", std::uint8_t, 7, 1>,
                groov::field<"daval", bool, 0, 0>>;
 
-// I3C_DEVR1: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 37 more
+// I3C_DEVR1: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 53 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -355,7 +466,7 @@ using i3c_i3c_devr1_v0_tt =
                groov::field<"da", std::uint8_t, 7, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
-// I3C_EPIDR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 37 more
+// I3C_EPIDR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 53 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -409,7 +520,7 @@ using i3c_i3c_evr_v0_tt =
                groov::field<"txfef", bool, 1, 1, common::access::ro>,
                groov::field<"cfef", bool, 0, 0, common::access::ro>>;
 
-// I3C_EVR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 5 more
+// I3C_EVR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 21 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -489,7 +600,7 @@ using i3c_i3c_evr_v2_tt =
                groov::field<"txfef", bool, 1, 1>,
                groov::field<"cfef", bool, 0, 0>>;
 
-// I3C_GETCAPR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 37 more
+// I3C_GETCAPR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 53 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -502,7 +613,7 @@ using i3c_i3c_getcapr_v0_tt =
                groov::field<"cappend", bool, 14, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
 
-// I3C_GETMXDSR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 37 more
+// I3C_GETMXDSR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 53 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -519,7 +630,7 @@ using i3c_i3c_getmxdsr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
                groov::field<"hoffas", std::uint8_t, 1, 0>>;
 
-// I3C_IBIDR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 37 more
+// I3C_IBIDR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 53 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -570,7 +681,7 @@ using i3c_i3c_ier_v0_tt =
                groov::field<"cfnfie", common::bit_enable, 2, 2, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
-// I3C_IER: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 5 more
+// I3C_IER: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 21 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -644,7 +755,7 @@ using i3c_i3c_ier_v2_tt =
                groov::field<"cfnfie", common::bit_enable, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0>>;
 
-// I3C_MAXRLR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 37 more
+// I3C_MAXRLR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 53 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -657,7 +768,7 @@ using i3c_i3c_maxrlr_v0_tt =
                groov::field<"ibip", std::uint8_t, 18, 16>,
                groov::field<"mrl", std::uint16_t, 15, 0>>;
 
-// I3C_MAXWLR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 37 more
+// I3C_MAXWLR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 53 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -718,7 +829,7 @@ using i3c_i3c_rdr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"rdb0", std::uint8_t, 7, 0, common::access::ro>>;
 
-// I3C_RDR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 13 more
+// I3C_RDR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 29 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -744,7 +855,7 @@ using i3c_i3c_rdwr_v0_tt =
                groov::field<"rdb1", std::uint8_t, 15, 8, common::access::ro>,
                groov::field<"rdb0", std::uint8_t, 7, 0, common::access::ro>>;
 
-// I3C_RDWR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 13 more
+// I3C_RDWR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 29 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -774,7 +885,7 @@ using i3c_i3c_rmr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
                groov::field<"ibirdcnt", std::uint8_t, 2, 0, common::access::ro>>;
 
-// I3C_RMR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 13 more
+// I3C_RMR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 29 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -809,7 +920,7 @@ using i3c_i3c_ser_v0_tt =
                groov::field<"perr", bool, 4, 4, common::access::ro>,
                groov::field<"coderr", std::uint8_t, 3, 0, common::access::ro>>;
 
-// I3C_SER: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 13 more
+// I3C_SER: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 29 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -844,7 +955,7 @@ using i3c_i3c_sr_v0_tt =
                groov::field<"reserved0", bool, 16, 16, common::access::ro>,
                groov::field<"xdcnt", std::uint16_t, 15, 0, common::access::ro>>;
 
-// I3C_SR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 5 more
+// I3C_SR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 21 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -888,7 +999,7 @@ using i3c_i3c_tdr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"tdb0", std::uint8_t, 7, 0, common::access::wo>>;
 
-// I3C_TDR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 13 more
+// I3C_TDR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 29 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -914,7 +1025,7 @@ using i3c_i3c_tdwr_v0_tt =
                groov::field<"tdb1", std::uint8_t, 15, 8, common::access::wo>,
                groov::field<"tdb0", std::uint8_t, 7, 0, common::access::wo>>;
 
-// I3C_TDWR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 13 more
+// I3C_TDWR: stm32h523::I3C, stm32h523::I3C_S, stm32h523::I3C2 and 29 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -928,7 +1039,7 @@ using i3c_i3c_tdwr_v1_tt =
                groov::field<"tdb1", std::uint8_t, 15, 8>,
                groov::field<"tdb0", std::uint8_t, 7, 0>>;
 
-// I3C_TGTTDR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 37 more
+// I3C_TGTTDR: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 53 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -941,7 +1052,7 @@ using i3c_i3c_tgttdr_v0_tt =
                groov::field<"preload", bool, 16, 16>,
                groov::field<"tgttdcnt", std::uint16_t, 15, 0>>;
 
-// I3C_TIMINGR0: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 37 more
+// I3C_TIMINGR0: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 53 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -972,23 +1083,6 @@ using i3c_i3c_timingr1_v0_tt =
                groov::field<"asncr", std::uint8_t, 9, 8>,
                groov::field<"aval", std::uint8_t, 7, 0>>;
 
-// I3C_TIMINGR1: stm32u375::I3C1, stm32u375::SEC_I3C1, stm32u375::I3C2 and 5 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using i3c_i3c_timingr1_v1_tt =
-  groov::reg<name,
-             std::uint32_t,
-             baseaddress + offset,
-             common::access::rw,
-               groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
-               groov::field<"sda_hd", std::uint8_t, 29, 28>,
-               groov::field<"reserved1", std::uint8_t, 27, 23, common::access::ro>,
-               groov::field<"free", std::uint8_t, 22, 16>,
-               groov::field<"reserved0", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"asncr", std::uint8_t, 9, 8>,
-               groov::field<"aval", std::uint8_t, 7, 0>>;
-
 // I3C_TIMINGR2: stm32h503::I3C1, stm32h503::I3C2, stm32h523::I3C and 29 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -1001,26 +1095,6 @@ using i3c_i3c_timingr2_v0_tt =
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"stall", std::uint8_t, 15, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"stalla", bool, 3, 3>,
-               groov::field<"stallc", bool, 2, 2>,
-               groov::field<"stalld", bool, 1, 1>,
-               groov::field<"stallt", bool, 0, 0>>;
-
-// I3C_TIMINGR2: stm32u375::I3C1, stm32u375::SEC_I3C1, stm32u375::I3C2 and 5 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using i3c_i3c_timingr2_v1_tt =
-  groov::reg<name,
-             std::uint32_t,
-             baseaddress + offset,
-             common::access::rw,
-               groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"stall", std::uint8_t, 15, 8>,
-               groov::field<"reserved0", bool, 7, 7, common::access::ro>,
-               groov::field<"stalll", bool, 6, 6>,
-               groov::field<"stalls", bool, 5, 5>,
-               groov::field<"stallr", bool, 4, 4>,
                groov::field<"stalla", bool, 3, 3>,
                groov::field<"stallc", bool, 2, 2>,
                groov::field<"stalld", bool, 1, 1>,

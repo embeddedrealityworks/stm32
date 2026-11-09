@@ -63,6 +63,18 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using dac_v03_t =
   groov::group<name,
                groov::mmio_bus<>,
+               registers::dac_cr_v2_tt<"cr", baseaddress, 0x0>,
+               registers::dac_swtrigr_v1_tt<"swtrigr", baseaddress, 0x4>,
+               registers::dac_dhr12r1_v0_tt<"dhr12r1", baseaddress, 0x8>,
+               registers::dac_dhr12l1_v0_tt<"dhr12l1", baseaddress, 0xc>,
+               registers::dac_dhr8r1_v0_tt<"dhr8r1", baseaddress, 0x10>,
+               registers::dac_dor1_v0_tt<"dor1", baseaddress, 0x2c>,
+               registers::dac_sr_v1_tt<"sr", baseaddress, 0x34>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dac_v04_t =
+  groov::group<name,
+               groov::mmio_bus<>,
                registers::dac_dac_cr_v0_tt<"dac_cr", baseaddress, 0x0>,
                registers::dac_dac_swtrgr_v0_tt<"dac_swtrgr", baseaddress, 0x4>,
                registers::dac_dac_dhr12r1_v0_tt<"dac_dhr12r1", baseaddress, 0x8>,
@@ -85,7 +97,7 @@ using dac_v03_t =
                registers::dac_dac_shrr_v0_tt<"dac_shrr", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dac_v04_t =
+using dac_v05_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dac_dac_cr_v1_tt<"dac_cr", baseaddress, 0x0>,
@@ -114,7 +126,7 @@ using dac_v04_t =
                registers::dac_sidr_v0_tt<"sidr", baseaddress, 0x3fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dac_v05_t =
+using dac_v06_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dac_dac_cr_v1_tt<"dac_cr", baseaddress, 0x0>,
@@ -142,7 +154,7 @@ using dac_v05_t =
                registers::dac_dac_stmodr_v0_tt<"dac_stmodr", baseaddress, 0x60>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dac_v06_t =
+using dac_v07_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dac_dac_cr_v0_tt<"dac_cr", baseaddress, 0x0>,
@@ -167,7 +179,7 @@ using dac_v06_t =
                registers::dac_dac_shrr_v0_tt<"dac_shrr", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dac_v07_t =
+using dac_v08_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dac_dac_cr_v0_tt<"dac_cr", baseaddress, 0x0>,
@@ -192,10 +204,10 @@ using dac_v07_t =
                registers::dac_dac_shrr_v0_tt<"dac_shrr", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dac_v08_t =
+using dac_v09_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::dac_cr_v2_tt<"cr", baseaddress, 0x0>,
+               registers::dac_cr_v3_tt<"cr", baseaddress, 0x0>,
                registers::dac_swtrigr_v0_tt<"swtrgr", baseaddress, 0x4>,
                registers::dac_dhr12r1_v0_tt<"dhr12r1", baseaddress, 0x8>,
                registers::dac_dhr12l1_v0_tt<"dhr12l1", baseaddress, 0xc>,
@@ -217,10 +229,10 @@ using dac_v08_t =
                registers::dac_dac_shrr_v1_tt<"shrr", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dac_v09_t =
+using dac_v0a_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::dac_cr_v2_tt<"dac_cr", baseaddress, 0x0>,
+               registers::dac_cr_v3_tt<"dac_cr", baseaddress, 0x0>,
                registers::dac_swtrigr_v0_tt<"dac_swtrgr", baseaddress, 0x4>,
                registers::dac_dhr12r1_v0_tt<"dac_dhr12r1", baseaddress, 0x8>,
                registers::dac_dhr12l1_v0_tt<"dac_dhr12l1", baseaddress, 0xc>,
@@ -242,29 +254,10 @@ using dac_v09_t =
                registers::dac_dac_shrr_v1_tt<"dac_shrr", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dac_v0a_t =
-  groov::group<name,
-               groov::mmio_bus<>,
-               registers::dac_cr_v0_tt<"cr", baseaddress, 0x0>,
-               registers::dac_swtrigr_v1_tt<"swtrigr", baseaddress, 0x4>,
-               registers::dac_dhr12r1_v0_tt<"dhr12r1", baseaddress, 0x8>,
-               registers::dac_dhr12l1_v0_tt<"dhr12l1", baseaddress, 0xc>,
-               registers::dac_dhr8r1_v0_tt<"dhr8r1", baseaddress, 0x10>,
-               registers::dac_dor1_v0_tt<"dor1", baseaddress, 0x2c>,
-               registers::dac_sr_v1_tt<"sr", baseaddress, 0x34>,
-               registers::dac_dhr12r2_v0_tt<"dhr12r2", baseaddress, 0x14>,
-               registers::dac_dhr12l2_v0_tt<"dhr12l2", baseaddress, 0x18>,
-               registers::dac_dhr8r2_v0_tt<"dhr8r2", baseaddress, 0x1c>,
-               registers::dac_dhr12rd_v0_tt<"dhr12rd", baseaddress, 0x20>,
-               registers::dac_dhr12ld_v0_tt<"dhr12ld", baseaddress, 0x24>,
-               registers::dac_dhr8rd_v0_tt<"dhr8rd", baseaddress, 0x28>,
-               registers::dac_dor2_v0_tt<"dor2", baseaddress, 0x30>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
 using dac_v0b_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::dac_cr_v3_tt<"cr", baseaddress, 0x0>,
+               registers::dac_cr_v0_tt<"cr", baseaddress, 0x0>,
                registers::dac_swtrigr_v1_tt<"swtrigr", baseaddress, 0x4>,
                registers::dac_dhr12r1_v0_tt<"dhr12r1", baseaddress, 0x8>,
                registers::dac_dhr12l1_v0_tt<"dhr12l1", baseaddress, 0xc>,
@@ -284,6 +277,25 @@ using dac_v0c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dac_cr_v4_tt<"cr", baseaddress, 0x0>,
+               registers::dac_swtrigr_v1_tt<"swtrigr", baseaddress, 0x4>,
+               registers::dac_dhr12r1_v0_tt<"dhr12r1", baseaddress, 0x8>,
+               registers::dac_dhr12l1_v0_tt<"dhr12l1", baseaddress, 0xc>,
+               registers::dac_dhr8r1_v0_tt<"dhr8r1", baseaddress, 0x10>,
+               registers::dac_dor1_v0_tt<"dor1", baseaddress, 0x2c>,
+               registers::dac_sr_v1_tt<"sr", baseaddress, 0x34>,
+               registers::dac_dhr12r2_v0_tt<"dhr12r2", baseaddress, 0x14>,
+               registers::dac_dhr12l2_v0_tt<"dhr12l2", baseaddress, 0x18>,
+               registers::dac_dhr8r2_v0_tt<"dhr8r2", baseaddress, 0x1c>,
+               registers::dac_dhr12rd_v0_tt<"dhr12rd", baseaddress, 0x20>,
+               registers::dac_dhr12ld_v0_tt<"dhr12ld", baseaddress, 0x24>,
+               registers::dac_dhr8rd_v0_tt<"dhr8rd", baseaddress, 0x28>,
+               registers::dac_dor2_v0_tt<"dor2", baseaddress, 0x30>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dac_v0d_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dac_cr_v5_tt<"cr", baseaddress, 0x0>,
                registers::dac_swtrigr_v0_tt<"swtrigr", baseaddress, 0x4>,
                registers::dac_dhr12r1_v0_tt<"dhr12r1", baseaddress, 0x8>,
                registers::dac_dhr12l1_v0_tt<"dhr12l1", baseaddress, 0xc>,
@@ -305,7 +317,7 @@ using dac_v0c_t =
                registers::dac_dac_shrr_v1_tt<"shrr", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dac_v0d_t =
+using dac_v0e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dac_dac_cr_v2_tt<"dac_cr", baseaddress, 0x0>,
@@ -330,7 +342,7 @@ using dac_v0d_t =
                registers::dac_dac_shrr_v1_tt<"dac_shrr", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dac_v0e_t =
+using dac_v0f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dac_dac_cr_v3_tt<"dac_cr", baseaddress, 0x0>,
@@ -347,7 +359,7 @@ using dac_v0e_t =
                registers::dac_dac_shrr_v2_tt<"dac_shrr", baseaddress, 0x4c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dac_v0f_t =
+using dac_v10_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dac_dac_cr_v0_tt<"dac_cr", baseaddress, 0x0>,
@@ -373,7 +385,7 @@ using dac_v0f_t =
                registers::dac_dac_autocr_v0_tt<"dac_autocr", baseaddress, 0x54>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dac_v10_t =
+using dac_v11_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dac_dac_cr_v1_tt<"dac_cr", baseaddress, 0x0>,
@@ -399,20 +411,20 @@ using dac_v10_t =
                registers::dac_dac_autocr_v1_tt<"dac_autocr", baseaddress, 0x54>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dac_v11_t =
+using dac_v12_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::dac_cr_v5_tt<"cr", baseaddress, 0x0>,
+               registers::dac_cr_v6_tt<"cr", baseaddress, 0x0>,
                registers::dac_swtrigr_v2_tt<"swtrigr", baseaddress, 0x4>,
                registers::dac_dhr_v0_tt<"dhr", baseaddress, 0x10>,
                registers::dac_dor_v0_tt<"dor", baseaddress, 0x2c>,
                registers::dac_sr_v2_tt<"sr", baseaddress, 0x34>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dac_v12_t =
+using dac_v13_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::dac_cr_v6_tt<"cr", baseaddress, 0x0>,
+               registers::dac_cr_v7_tt<"cr", baseaddress, 0x0>,
                registers::dac_dac_swtrgr_v3_tt<"swtrgr", baseaddress, 0x4>,
                registers::dac_dhr12r1_v0_tt<"dhr12r1", baseaddress, 0x8>,
                registers::dac_dhr12l1_v0_tt<"dhr12l1", baseaddress, 0xc>,

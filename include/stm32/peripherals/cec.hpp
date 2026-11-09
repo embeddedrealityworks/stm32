@@ -30,63 +30,74 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using cec_v2_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::cec_cr_v0_tt<"cr", baseaddress, 0x0>,
-               registers::cec_cfgr_v2_tt<"cfgr", baseaddress, 0x4>,
-               registers::cec_txdr_v0_tt<"txdr", baseaddress, 0x8>,
-               registers::cec_rxdr_v0_tt<"rxdr", baseaddress, 0xc>,
-               registers::cec_isr_v0_tt<"isr", baseaddress, 0x10>,
-               registers::cec_ier_v0_tt<"ier", baseaddress, 0x14>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
-using cec_v3_t =
-  groov::group<name,
-               groov::mmio_bus<>,
                registers::cec_cec_cr_v0_tt<"cec_cr", baseaddress, 0x0>,
                registers::cec_cec_cfgr_v0_tt<"cec_cfgr", baseaddress, 0x4>,
-               registers::cec_txdr_v0_tt<"cec_txdr", baseaddress, 0x8>,
-               registers::cec_rxd_v0_tt<"cec_rxdr", baseaddress, 0xc>,
-               registers::cec_isr_v0_tt<"cec_isr", baseaddress, 0x10>,
-               registers::cec_cec_ier_v0_tt<"cec_ier", baseaddress, 0x14>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
-using cec_v4_t =
-  groov::group<name,
-               groov::mmio_bus<>,
-               registers::cec_cr_v0_tt<"cec_cr", baseaddress, 0x0>,
-               registers::cec_cec_cfgr_v1_tt<"cec_cfgr", baseaddress, 0x4>,
                registers::cec_txdr_v0_tt<"cec_txdr", baseaddress, 0x8>,
                registers::cec_rxd_v0_tt<"cec_rxdr", baseaddress, 0xc>,
                registers::cec_isr_v0_tt<"cec_isr", baseaddress, 0x10>,
                registers::cec_ier_v0_tt<"cec_ier", baseaddress, 0x14>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
+using cec_v3_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::cec_cr_v0_tt<"cr", baseaddress, 0x0>,
+               registers::cec_cec_cfgr_v0_tt<"cfgr", baseaddress, 0x4>,
+               registers::cec_txdr_v0_tt<"txdr", baseaddress, 0x8>,
+               registers::cec_rxdr_v0_tt<"rxdr", baseaddress, 0xc>,
+               registers::cec_isr_v0_tt<"isr", baseaddress, 0x10>,
+               registers::cec_ier_v0_tt<"ier", baseaddress, 0x14>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using cec_v4_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::cec_cec_cr_v1_tt<"cec_cr", baseaddress, 0x0>,
+               registers::cec_cec_cfgr_v1_tt<"cec_cfgr", baseaddress, 0x4>,
+               registers::cec_txdr_v0_tt<"cec_txdr", baseaddress, 0x8>,
+               registers::cec_rxd_v0_tt<"cec_rxdr", baseaddress, 0xc>,
+               registers::cec_isr_v0_tt<"cec_isr", baseaddress, 0x10>,
+               registers::cec_cec_ier_v0_tt<"cec_ier", baseaddress, 0x14>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
 using cec_v5_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::cec_cec_cr_v0_tt<"cec_cr", baseaddress, 0x0>,
-               registers::cec_cec_cfgr_v0_tt<"cec_cfgr", baseaddress, 0x4>,
+               registers::cec_cr_v0_tt<"cec_cr", baseaddress, 0x0>,
+               registers::cec_cec_cfgr_v2_tt<"cec_cfgr", baseaddress, 0x4>,
+               registers::cec_txdr_v0_tt<"cec_txdr", baseaddress, 0x8>,
+               registers::cec_rxd_v0_tt<"cec_rxdr", baseaddress, 0xc>,
+               registers::cec_isr_v0_tt<"cec_isr", baseaddress, 0x10>,
+               registers::cec_ier_v0_tt<"cec_ier", baseaddress, 0x14>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using cec_v6_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::cec_cec_cr_v1_tt<"cec_cr", baseaddress, 0x0>,
+               registers::cec_cec_cfgr_v1_tt<"cec_cfgr", baseaddress, 0x4>,
                registers::cec_cec_txdr_v0_tt<"cec_txdr", baseaddress, 0x8>,
                registers::cec_cec_rxdr_v0_tt<"cec_rxdr", baseaddress, 0xc>,
                registers::cec_cec_isr_v0_tt<"cec_isr", baseaddress, 0x10>,
                registers::cec_cec_ier_v0_tt<"cec_ier", baseaddress, 0x14>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using cec_v6_t =
+using cec_v7_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::cec_cr_v0_tt<"cr", baseaddress, 0x0>,
-               registers::cec_cec_cfgr_v1_tt<"cfgr", baseaddress, 0x4>,
+               registers::cec_cec_cfgr_v2_tt<"cfgr", baseaddress, 0x4>,
                registers::cec_txdr_v0_tt<"txdr", baseaddress, 0x8>,
                registers::cec_rxd_v0_tt<"rxdr", baseaddress, 0xc>,
                registers::cec_isr_v0_tt<"isr", baseaddress, 0x10>,
                registers::cec_ier_v0_tt<"ier", baseaddress, 0x14>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using cec_v7_t =
+using cec_v8_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::cec_cec_cr_v0_tt<"cec_cr", baseaddress, 0x0>,
-               registers::cec_cec_cfgr_v0_tt<"cec_cfgr", baseaddress, 0x4>,
+               registers::cec_cec_cr_v1_tt<"cec_cr", baseaddress, 0x0>,
+               registers::cec_cec_cfgr_v1_tt<"cec_cfgr", baseaddress, 0x4>,
                registers::cec_cec_txdr_v1_tt<"cec_txdr", baseaddress, 0x8>,
                registers::cec_cec_rxdr_v1_tt<"cec_rxdr", baseaddress, 0xc>,
                registers::cec_cec_isr_v0_tt<"cec_isr", baseaddress, 0x10>,

@@ -83,6 +83,79 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using gtzc_v01_t =
   groov::group<name,
                groov::mmio_bus<>,
+               registers::gtzc_gtzc1_tzic_ier1_v0_tt<"gtzc1_tzic_ier1", baseaddress, 0x0>,
+               registers::gtzc_gtzc1_tzic_ier2_v0_tt<"gtzc1_tzic_ier2", baseaddress, 0x4>,
+               registers::gtzc_gtzc1_tzic_ier3_v0_tt<"gtzc1_tzic_ier3", baseaddress, 0x8>,
+               registers::gtzc_gtzc1_tzic_ier4_v0_tt<"gtzc1_tzic_ier4", baseaddress, 0xc>,
+               registers::gtzc_gtzc1_tzic_sr1_v0_tt<"gtzc1_tzic_sr1", baseaddress, 0x10>,
+               registers::gtzc_gtzc1_tzic_sr2_v0_tt<"gtzc1_tzic_sr2", baseaddress, 0x14>,
+               registers::gtzc_gtzc1_tzic_sr3_v0_tt<"gtzc1_tzic_sr3", baseaddress, 0x18>,
+               registers::gtzc_gtzc1_tzic_sr4_v0_tt<"gtzc1_tzic_sr4", baseaddress, 0x1c>,
+               registers::gtzc_gtzc1_tzic_fcr1_v0_tt<"gtzc1_tzic_fcr1", baseaddress, 0x20>,
+               registers::gtzc_gtzc1_tzic_fcr2_v0_tt<"gtzc1_tzic_fcr2", baseaddress, 0x24>,
+               registers::gtzc_gtzc1_tzic_fcr3_v0_tt<"gtzc1_tzic_fcr3", baseaddress, 0x28>,
+               registers::gtzc_gtzc1_tzic_fcr4_v0_tt<"gtzc1_tzic_fcr4", baseaddress, 0x2c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using gtzc_v02_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::gtzc_gtzc1_tzsc_cr_v0_tt<"gtzc1_tzsc_cr", baseaddress, 0x0>,
+               registers::gtzc_gtzc1_tzsc_seccfgr1_v0_tt<"gtzc1_tzsc_seccfgr1", baseaddress, 0x10>,
+               registers::gtzc_gtzc1_tzsc_seccfgr2_v0_tt<"gtzc1_tzsc_seccfgr2", baseaddress, 0x14>,
+               registers::gtzc_gtzc1_tzsc_seccfgr3_v0_tt<"gtzc1_tzsc_seccfgr3", baseaddress, 0x18>,
+               registers::gtzc_gtzc1_tzsc_privcfgr1_v1_tt<"gtzc1_tzsc_privcfgr1", baseaddress, 0x20>,
+               registers::gtzc_gtzc1_tzsc_privcfgr2_v1_tt<"gtzc1_tzsc_privcfgr2", baseaddress, 0x24>,
+               registers::gtzc_gtzc1_tzsc_privcfgr3_v1_tt<"gtzc1_tzsc_privcfgr3", baseaddress, 0x28>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm1acfgr", baseaddress, 0x40>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm1ar", baseaddress, 0x44>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm1bcfgr", baseaddress, 0x48>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm1br", baseaddress, 0x4c>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm2acfgr", baseaddress, 0x50>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm2ar", baseaddress, 0x54>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm2bcfgr", baseaddress, 0x58>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm2br", baseaddress, 0x5c>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm3acfgr", baseaddress, 0x60>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm3ar", baseaddress, 0x64>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm3bcfgr", baseaddress, 0x68>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm3br", baseaddress, 0x6c>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm4acfgr", baseaddress, 0x70>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm4ar", baseaddress, 0x74>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm4bcfgr", baseaddress, 0x78>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm4br", baseaddress, 0x7c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using gtzc_v03_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::gtzc_gtzc1_tzsc_cr_v0_tt<"gtzc1_tzsc_cr", baseaddress, 0x0>,
+               registers::gtzc_gtzc1_tzsc_seccfgr1_v0_tt<"gtzc1_tzsc_seccfgr1", baseaddress, 0x10>,
+               registers::gtzc_gtzc1_tzsc_seccfgr2_v0_tt<"gtzc1_tzsc_seccfgr2", baseaddress, 0x14>,
+               registers::gtzc_gtzc1_tzsc_seccfgr3_v0_tt<"gtzc1_tzsc_seccfgr3", baseaddress, 0x18>,
+               registers::gtzc_gtzc1_tzsc_privcfgr1_v2_tt<"gtzc1_tzsc_privcfgr1", baseaddress, 0x20>,
+               registers::gtzc_gtzc1_tzsc_privcfgr2_v2_tt<"gtzc1_tzsc_privcfgr2", baseaddress, 0x24>,
+               registers::gtzc_gtzc1_tzsc_privcfgr3_v1_tt<"gtzc1_tzsc_privcfgr3", baseaddress, 0x28>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm1acfgr", baseaddress, 0x40>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm1ar", baseaddress, 0x44>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm1bcfgr", baseaddress, 0x48>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm1br", baseaddress, 0x4c>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm2acfgr", baseaddress, 0x50>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm2ar", baseaddress, 0x54>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm2bcfgr", baseaddress, 0x58>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm2br", baseaddress, 0x5c>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm3acfgr", baseaddress, 0x60>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm3ar", baseaddress, 0x64>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm3bcfgr", baseaddress, 0x68>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm3br", baseaddress, 0x6c>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm4acfgr", baseaddress, 0x70>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm4ar", baseaddress, 0x74>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm4bcfgr", baseaddress, 0x78>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm4br", baseaddress, 0x7c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using gtzc_v04_t =
+  groov::group<name,
+               groov::mmio_bus<>,
                registers::gtzc_gtzc1_mpcbb1_cr_v0_tt<"gtzc1_mpcbb1_cr", baseaddress, 0x0>,
                registers::gtzc_gtzc1_mpcbb1_cfglock1_v0_tt<"gtzc1_mpcbb1_cfglock1", baseaddress, 0x10>,
                registers::gtzc_gtzc1_mpcbb1_seccfgr0_v0_tt<"gtzc1_mpcbb1_seccfgr0", baseaddress, 0x100>,
@@ -151,7 +224,7 @@ using gtzc_v01_t =
                registers::gtzc_gtzc1_mpcbb1_privcfgr0_v0_tt<"gtzc1_mpcbb1_privcfgr31", baseaddress, 0x27c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v02_t =
+using gtzc_v05_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_gtzc1_mpcbb1_cr_v0_tt<"gtzc1_mpcbb2_cr", baseaddress, 0x0>,
@@ -222,7 +295,7 @@ using gtzc_v02_t =
                registers::gtzc_gtzc1_mpcbb1_privcfgr0_v0_tt<"gtzc1_mpcbb2_privcfgr31", baseaddress, 0x27c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v03_t =
+using gtzc_v06_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_gtzc1_mpcbb1_cr_v0_tt<"gtzc1_mpcbb3_cr", baseaddress, 0x0>,
@@ -293,77 +366,32 @@ using gtzc_v03_t =
                registers::gtzc_gtzc1_mpcbb1_privcfgr0_v0_tt<"gtzc1_mpcbb3_privcfgr31", baseaddress, 0x27c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v04_t =
-  groov::group<name,
-               groov::mmio_bus<>,
-               registers::gtzc_gtzc1_tzic_ier1_v0_tt<"gtzc1_tzic_ier1", baseaddress, 0x0>,
-               registers::gtzc_gtzc1_tzic_ier2_v0_tt<"gtzc1_tzic_ier2", baseaddress, 0x4>,
-               registers::gtzc_gtzc1_tzic_ier3_v0_tt<"gtzc1_tzic_ier3", baseaddress, 0x8>,
-               registers::gtzc_gtzc1_tzic_ier4_v0_tt<"gtzc1_tzic_ier4", baseaddress, 0xc>,
-               registers::gtzc_gtzc1_tzic_sr1_v0_tt<"gtzc1_tzic_sr1", baseaddress, 0x10>,
-               registers::gtzc_gtzc1_tzic_sr2_v0_tt<"gtzc1_tzic_sr2", baseaddress, 0x14>,
-               registers::gtzc_gtzc1_tzic_sr3_v0_tt<"gtzc1_tzic_sr3", baseaddress, 0x18>,
-               registers::gtzc_gtzc1_tzic_sr4_v0_tt<"gtzc1_tzic_sr4", baseaddress, 0x1c>,
-               registers::gtzc_gtzc1_tzic_fcr1_v0_tt<"gtzc1_tzic_fcr1", baseaddress, 0x20>,
-               registers::gtzc_gtzc1_tzic_fcr2_v0_tt<"gtzc1_tzic_fcr2", baseaddress, 0x24>,
-               registers::gtzc_gtzc1_tzic_fcr3_v0_tt<"gtzc1_tzic_fcr3", baseaddress, 0x28>,
-               registers::gtzc_gtzc1_tzic_fcr4_v0_tt<"gtzc1_tzic_fcr4", baseaddress, 0x2c>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v05_t =
-  groov::group<name,
-               groov::mmio_bus<>,
-               registers::gtzc_gtzc1_tzsc_cr_v0_tt<"gtzc1_tzsc_cr", baseaddress, 0x0>,
-               registers::gtzc_gtzc1_tzsc_seccfgr1_v0_tt<"gtzc1_tzsc_seccfgr1", baseaddress, 0x10>,
-               registers::gtzc_gtzc1_tzsc_seccfgr2_v0_tt<"gtzc1_tzsc_seccfgr2", baseaddress, 0x14>,
-               registers::gtzc_gtzc1_tzsc_seccfgr3_v0_tt<"gtzc1_tzsc_seccfgr3", baseaddress, 0x18>,
-               registers::gtzc_gtzc1_tzsc_privcfgr1_v1_tt<"gtzc1_tzsc_privcfgr1", baseaddress, 0x20>,
-               registers::gtzc_gtzc1_tzsc_privcfgr2_v1_tt<"gtzc1_tzsc_privcfgr2", baseaddress, 0x24>,
-               registers::gtzc_gtzc1_tzsc_privcfgr3_v1_tt<"gtzc1_tzsc_privcfgr3", baseaddress, 0x28>,
-               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm1acfgr", baseaddress, 0x40>,
-               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm1ar", baseaddress, 0x44>,
-               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm1bcfgr", baseaddress, 0x48>,
-               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm1br", baseaddress, 0x4c>,
-               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm2acfgr", baseaddress, 0x50>,
-               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm2ar", baseaddress, 0x54>,
-               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm2bcfgr", baseaddress, 0x58>,
-               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm2br", baseaddress, 0x5c>,
-               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm3acfgr", baseaddress, 0x60>,
-               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm3ar", baseaddress, 0x64>,
-               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm3bcfgr", baseaddress, 0x68>,
-               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm3br", baseaddress, 0x6c>,
-               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm4acfgr", baseaddress, 0x70>,
-               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm4ar", baseaddress, 0x74>,
-               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm4bcfgr", baseaddress, 0x78>,
-               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm4br", baseaddress, 0x7c>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v06_t =
-  groov::group<name,
-               groov::mmio_bus<>,
-               registers::gtzc_gtzc1_tzic_ier1_v0_tt<"gtzc1_tzic_ier1", baseaddress, 0x0>,
-               registers::gtzc_gtzc1_tzic_ier2_v0_tt<"gtzc1_tzic_ier2", baseaddress, 0x4>,
-               registers::gtzc_gtzc1_tzic_ier3_v1_tt<"gtzc1_tzic_ier3", baseaddress, 0x8>,
-               registers::gtzc_gtzc1_tzic_ier4_v0_tt<"gtzc1_tzic_ier4", baseaddress, 0xc>,
-               registers::gtzc_gtzc1_tzic_sr1_v0_tt<"gtzc1_tzic_sr1", baseaddress, 0x10>,
-               registers::gtzc_gtzc1_tzic_sr2_v0_tt<"gtzc1_tzic_sr2", baseaddress, 0x14>,
-               registers::gtzc_gtzc1_tzic_sr3_v1_tt<"gtzc1_tzic_sr3", baseaddress, 0x18>,
-               registers::gtzc_gtzc1_tzic_sr4_v0_tt<"gtzc1_tzic_sr4", baseaddress, 0x1c>,
-               registers::gtzc_gtzc1_tzic_fcr1_v0_tt<"gtzc1_tzic_fcr1", baseaddress, 0x20>,
-               registers::gtzc_gtzc1_tzic_fcr2_v0_tt<"gtzc1_tzic_fcr2", baseaddress, 0x24>,
-               registers::gtzc_gtzc1_tzic_fcr3_v1_tt<"gtzc1_tzic_fcr3", baseaddress, 0x28>,
-               registers::gtzc_gtzc1_tzic_fcr4_v0_tt<"gtzc1_tzic_fcr4", baseaddress, 0x2c>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
 using gtzc_v07_t =
   groov::group<name,
                groov::mmio_bus<>,
+               registers::gtzc_gtzc1_tzic_ier1_v1_tt<"gtzc1_tzic_ier1", baseaddress, 0x0>,
+               registers::gtzc_gtzc1_tzic_ier2_v1_tt<"gtzc1_tzic_ier2", baseaddress, 0x4>,
+               registers::gtzc_gtzc1_tzic_ier3_v1_tt<"gtzc1_tzic_ier3", baseaddress, 0x8>,
+               registers::gtzc_gtzc1_tzic_ier4_v1_tt<"gtzc1_tzic_ier4", baseaddress, 0xc>,
+               registers::gtzc_gtzc1_tzic_sr1_v1_tt<"gtzc1_tzic_sr1", baseaddress, 0x10>,
+               registers::gtzc_gtzc1_tzic_sr2_v1_tt<"gtzc1_tzic_sr2", baseaddress, 0x14>,
+               registers::gtzc_gtzc1_tzic_sr3_v1_tt<"gtzc1_tzic_sr3", baseaddress, 0x18>,
+               registers::gtzc_gtzc1_tzic_sr4_v1_tt<"gtzc1_tzic_sr4", baseaddress, 0x1c>,
+               registers::gtzc_gtzc1_tzic_fcr1_v1_tt<"gtzc1_tzic_fcr1", baseaddress, 0x20>,
+               registers::gtzc_gtzc1_tzic_fcr2_v1_tt<"gtzc1_tzic_fcr2", baseaddress, 0x24>,
+               registers::gtzc_gtzc1_tzic_fcr3_v1_tt<"gtzc1_tzic_fcr3", baseaddress, 0x28>,
+               registers::gtzc_gtzc1_tzic_fcr4_v1_tt<"gtzc1_tzic_fcr4", baseaddress, 0x2c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using gtzc_v08_t =
+  groov::group<name,
+               groov::mmio_bus<>,
                registers::gtzc_gtzc1_tzsc_cr_v0_tt<"gtzc1_tzsc_cr", baseaddress, 0x0>,
-               registers::gtzc_gtzc1_tzsc_seccfgr1_v0_tt<"gtzc1_tzsc_seccfgr1", baseaddress, 0x10>,
-               registers::gtzc_gtzc1_tzsc_seccfgr2_v0_tt<"gtzc1_tzsc_seccfgr2", baseaddress, 0x14>,
+               registers::gtzc_gtzc1_tzsc_seccfgr1_v1_tt<"gtzc1_tzsc_seccfgr1", baseaddress, 0x10>,
+               registers::gtzc_gtzc1_tzsc_seccfgr2_v1_tt<"gtzc1_tzsc_seccfgr2", baseaddress, 0x14>,
                registers::gtzc_gtzc1_tzsc_seccfgr3_v1_tt<"gtzc1_tzsc_seccfgr3", baseaddress, 0x18>,
-               registers::gtzc_gtzc1_tzsc_privcfgr1_v1_tt<"gtzc1_tzsc_privcfgr1", baseaddress, 0x20>,
-               registers::gtzc_gtzc1_tzsc_privcfgr2_v1_tt<"gtzc1_tzsc_privcfgr2", baseaddress, 0x24>,
+               registers::gtzc_gtzc1_tzsc_privcfgr1_v3_tt<"gtzc1_tzsc_privcfgr1", baseaddress, 0x20>,
+               registers::gtzc_gtzc1_tzsc_privcfgr2_v3_tt<"gtzc1_tzsc_privcfgr2", baseaddress, 0x24>,
                registers::gtzc_gtzc1_tzsc_privcfgr3_v2_tt<"gtzc1_tzsc_privcfgr3", baseaddress, 0x28>,
                registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm1acfgr", baseaddress, 0x40>,
                registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm1ar", baseaddress, 0x44>,
@@ -383,32 +411,32 @@ using gtzc_v07_t =
                registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm4br", baseaddress, 0x7c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v08_t =
+using gtzc_v09_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::gtzc_gtzc1_tzic_ier1_v0_tt<"gtzc1_tzic_ier1", baseaddress, 0x0>,
-               registers::gtzc_gtzc1_tzic_ier2_v0_tt<"gtzc1_tzic_ier2", baseaddress, 0x4>,
+               registers::gtzc_gtzc1_tzic_ier1_v1_tt<"gtzc1_tzic_ier1", baseaddress, 0x0>,
+               registers::gtzc_gtzc1_tzic_ier2_v1_tt<"gtzc1_tzic_ier2", baseaddress, 0x4>,
                registers::gtzc_gtzc1_tzic_ier3_v2_tt<"gtzc1_tzic_ier3", baseaddress, 0x8>,
                registers::gtzc_gtzc1_tzic_ier4_v1_tt<"gtzc1_tzic_ier4", baseaddress, 0xc>,
-               registers::gtzc_gtzc1_tzic_sr1_v0_tt<"gtzc1_tzic_sr1", baseaddress, 0x10>,
-               registers::gtzc_gtzc1_tzic_sr2_v0_tt<"gtzc1_tzic_sr2", baseaddress, 0x14>,
+               registers::gtzc_gtzc1_tzic_sr1_v1_tt<"gtzc1_tzic_sr1", baseaddress, 0x10>,
+               registers::gtzc_gtzc1_tzic_sr2_v1_tt<"gtzc1_tzic_sr2", baseaddress, 0x14>,
                registers::gtzc_gtzc1_tzic_sr3_v2_tt<"gtzc1_tzic_sr3", baseaddress, 0x18>,
                registers::gtzc_gtzc1_tzic_sr4_v1_tt<"gtzc1_tzic_sr4", baseaddress, 0x1c>,
-               registers::gtzc_gtzc1_tzic_fcr1_v0_tt<"gtzc1_tzic_fcr1", baseaddress, 0x20>,
-               registers::gtzc_gtzc1_tzic_fcr2_v0_tt<"gtzc1_tzic_fcr2", baseaddress, 0x24>,
+               registers::gtzc_gtzc1_tzic_fcr1_v1_tt<"gtzc1_tzic_fcr1", baseaddress, 0x20>,
+               registers::gtzc_gtzc1_tzic_fcr2_v1_tt<"gtzc1_tzic_fcr2", baseaddress, 0x24>,
                registers::gtzc_gtzc1_tzic_fcr3_v2_tt<"gtzc1_tzic_fcr3", baseaddress, 0x28>,
                registers::gtzc_gtzc1_tzic_fcr4_v1_tt<"gtzc1_tzic_fcr4", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v09_t =
+using gtzc_v0a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_gtzc1_tzsc_cr_v0_tt<"gtzc1_tzsc_cr", baseaddress, 0x0>,
-               registers::gtzc_gtzc1_tzsc_seccfgr1_v0_tt<"gtzc1_tzsc_seccfgr1", baseaddress, 0x10>,
-               registers::gtzc_gtzc1_tzsc_seccfgr2_v0_tt<"gtzc1_tzsc_seccfgr2", baseaddress, 0x14>,
-               registers::gtzc_gtzc1_tzsc_seccfgr3_v0_tt<"gtzc1_tzsc_seccfgr3", baseaddress, 0x18>,
-               registers::gtzc_gtzc1_tzsc_privcfgr1_v1_tt<"gtzc1_tzsc_privcfgr1", baseaddress, 0x20>,
-               registers::gtzc_gtzc1_tzsc_privcfgr2_v1_tt<"gtzc1_tzsc_privcfgr2", baseaddress, 0x24>,
+               registers::gtzc_gtzc1_tzsc_seccfgr1_v1_tt<"gtzc1_tzsc_seccfgr1", baseaddress, 0x10>,
+               registers::gtzc_gtzc1_tzsc_seccfgr2_v1_tt<"gtzc1_tzsc_seccfgr2", baseaddress, 0x14>,
+               registers::gtzc_gtzc1_tzsc_seccfgr3_v2_tt<"gtzc1_tzsc_seccfgr3", baseaddress, 0x18>,
+               registers::gtzc_gtzc1_tzsc_privcfgr1_v3_tt<"gtzc1_tzsc_privcfgr1", baseaddress, 0x20>,
+               registers::gtzc_gtzc1_tzsc_privcfgr2_v3_tt<"gtzc1_tzsc_privcfgr2", baseaddress, 0x24>,
                registers::gtzc_gtzc1_tzsc_privcfgr3_v3_tt<"gtzc1_tzsc_privcfgr3", baseaddress, 0x28>,
                registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm1acfgr", baseaddress, 0x40>,
                registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm1ar", baseaddress, 0x44>,
@@ -428,7 +456,97 @@ using gtzc_v09_t =
                registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm4br", baseaddress, 0x7c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v0a_t =
+using gtzc_v0b_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::gtzc_gtzc1_tzic_ier1_v1_tt<"gtzc1_tzic_ier1", baseaddress, 0x0>,
+               registers::gtzc_gtzc1_tzic_ier2_v1_tt<"gtzc1_tzic_ier2", baseaddress, 0x4>,
+               registers::gtzc_gtzc1_tzic_ier3_v3_tt<"gtzc1_tzic_ier3", baseaddress, 0x8>,
+               registers::gtzc_gtzc1_tzic_ier4_v0_tt<"gtzc1_tzic_ier4", baseaddress, 0xc>,
+               registers::gtzc_gtzc1_tzic_sr1_v1_tt<"gtzc1_tzic_sr1", baseaddress, 0x10>,
+               registers::gtzc_gtzc1_tzic_sr2_v1_tt<"gtzc1_tzic_sr2", baseaddress, 0x14>,
+               registers::gtzc_gtzc1_tzic_sr3_v3_tt<"gtzc1_tzic_sr3", baseaddress, 0x18>,
+               registers::gtzc_gtzc1_tzic_sr4_v2_tt<"gtzc1_tzic_sr4", baseaddress, 0x1c>,
+               registers::gtzc_gtzc1_tzic_fcr1_v1_tt<"gtzc1_tzic_fcr1", baseaddress, 0x20>,
+               registers::gtzc_gtzc1_tzic_fcr2_v1_tt<"gtzc1_tzic_fcr2", baseaddress, 0x24>,
+               registers::gtzc_gtzc1_tzic_fcr3_v3_tt<"gtzc1_tzic_fcr3", baseaddress, 0x28>,
+               registers::gtzc_gtzc1_tzic_fcr4_v2_tt<"gtzc1_tzic_fcr4", baseaddress, 0x2c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using gtzc_v0c_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::gtzc_gtzc1_tzsc_cr_v0_tt<"gtzc1_tzsc_cr", baseaddress, 0x0>,
+               registers::gtzc_gtzc1_tzsc_seccfgr1_v1_tt<"gtzc1_tzsc_seccfgr1", baseaddress, 0x10>,
+               registers::gtzc_gtzc1_tzsc_seccfgr2_v1_tt<"gtzc1_tzsc_seccfgr2", baseaddress, 0x14>,
+               registers::gtzc_gtzc1_tzsc_seccfgr3_v1_tt<"gtzc1_tzsc_seccfgr3", baseaddress, 0x18>,
+               registers::gtzc_gtzc1_tzsc_privcfgr1_v3_tt<"gtzc1_tzsc_privcfgr1", baseaddress, 0x20>,
+               registers::gtzc_gtzc1_tzsc_privcfgr2_v3_tt<"gtzc1_tzsc_privcfgr2", baseaddress, 0x24>,
+               registers::gtzc_gtzc1_tzsc_privcfgr3_v4_tt<"gtzc1_tzsc_privcfgr3", baseaddress, 0x28>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm1acfgr", baseaddress, 0x40>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm1ar", baseaddress, 0x44>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm1bcfgr", baseaddress, 0x48>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm1br", baseaddress, 0x4c>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm2acfgr", baseaddress, 0x50>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm2ar", baseaddress, 0x54>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm2bcfgr", baseaddress, 0x58>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm2br", baseaddress, 0x5c>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm3acfgr", baseaddress, 0x60>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm3ar", baseaddress, 0x64>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm3bcfgr", baseaddress, 0x68>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm3br", baseaddress, 0x6c>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm4acfgr", baseaddress, 0x70>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm4ar", baseaddress, 0x74>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm4bcfgr", baseaddress, 0x78>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm4br", baseaddress, 0x7c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using gtzc_v0d_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::gtzc_gtzc1_tzsc_cr_v0_tt<"gtzc1_tzsc_cr", baseaddress, 0x0>,
+               registers::gtzc_gtzc1_tzsc_seccfgr1_v1_tt<"gtzc1_tzsc_seccfgr1", baseaddress, 0x10>,
+               registers::gtzc_gtzc1_tzsc_seccfgr2_v2_tt<"gtzc1_tzsc_seccfgr2", baseaddress, 0x14>,
+               registers::gtzc_gtzc1_tzsc_seccfgr3_v3_tt<"gtzc1_tzsc_seccfgr3", baseaddress, 0x18>,
+               registers::gtzc_gtzc1_tzsc_privcfgr1_v3_tt<"gtzc1_tzsc_privcfgr1", baseaddress, 0x20>,
+               registers::gtzc_gtzc1_tzsc_privcfgr2_v4_tt<"gtzc1_tzsc_privcfgr2", baseaddress, 0x24>,
+               registers::gtzc_gtzc1_tzsc_privcfgr3_v5_tt<"gtzc1_tzsc_privcfgr3", baseaddress, 0x28>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm1acfgr", baseaddress, 0x40>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm1ar", baseaddress, 0x44>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm1bcfgr", baseaddress, 0x48>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm1br", baseaddress, 0x4c>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm2acfgr", baseaddress, 0x50>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm2ar", baseaddress, 0x54>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm2bcfgr", baseaddress, 0x58>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm2br", baseaddress, 0x5c>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm3acfgr", baseaddress, 0x60>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm3ar", baseaddress, 0x64>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm3bcfgr", baseaddress, 0x68>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm3br", baseaddress, 0x6c>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm4acfgr", baseaddress, 0x70>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt<"gtzc1_tzsc_mpcwm4ar", baseaddress, 0x74>,
+               registers::gtzc_gtzc1_tzsc_mpcwm1acfgr_v0_tt<"gtzc1_tzsc_mpcwm4bcfgr", baseaddress, 0x78>,
+               registers::gtzc_gtzc1_tzsc_mpcwm4br_v0_tt<"gtzc1_tzsc_mpcwm4br", baseaddress, 0x7c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using gtzc_v0e_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::gtzc_gtzc1_tzic_ier1_v1_tt<"gtzc1_tzic_ier1", baseaddress, 0x0>,
+               registers::gtzc_gtzc1_tzic_ier2_v2_tt<"gtzc1_tzic_ier2", baseaddress, 0x4>,
+               registers::gtzc_gtzc1_tzic_ier3_v4_tt<"gtzc1_tzic_ier3", baseaddress, 0x8>,
+               registers::gtzc_gtzc1_tzic_ier4_v2_tt<"gtzc1_tzic_ier4", baseaddress, 0xc>,
+               registers::gtzc_gtzc1_tzic_sr1_v2_tt<"gtzc1_tzic_sr1", baseaddress, 0x10>,
+               registers::gtzc_gtzc1_tzic_sr2_v2_tt<"gtzc1_tzic_sr2", baseaddress, 0x14>,
+               registers::gtzc_gtzc1_tzic_sr3_v4_tt<"gtzc1_tzic_sr3", baseaddress, 0x18>,
+               registers::gtzc_gtzc1_tzic_sr4_v3_tt<"gtzc1_tzic_sr4", baseaddress, 0x1c>,
+               registers::gtzc_gtzc1_tzic_fcr1_v0_tt<"gtzc1_tzic_fcr1", baseaddress, 0x20>,
+               registers::gtzc_gtzc1_tzic_fcr2_v2_tt<"gtzc1_tzic_fcr2", baseaddress, 0x24>,
+               registers::gtzc_gtzc1_tzic_fcr3_v4_tt<"gtzc1_tzic_fcr3", baseaddress, 0x28>,
+               registers::gtzc_gtzc1_tzic_fcr4_v3_tt<"gtzc1_tzic_fcr4", baseaddress, 0x2c>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using gtzc_v0f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_mpcbb1_cr_v0_tt<"mpcbb1_cr", baseaddress, 0x0>,
@@ -500,7 +618,7 @@ using gtzc_v0a_t =
                registers::gtzc_mpcbb1_vctr63_v0_tt<"mpcbb1_vctr63", baseaddress, 0x1fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v0b_t =
+using gtzc_v10_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_mpcbb1_cr_v0_tt<"mpcbb2_cr", baseaddress, 0x0>,
@@ -572,7 +690,7 @@ using gtzc_v0b_t =
                registers::gtzc_mpcbb1_vctr63_v0_tt<"mpcbb2_vctr63", baseaddress, 0x1fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v0c_t =
+using gtzc_v11_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_ier1_v0_tt<"ier1", baseaddress, 0x0>,
@@ -586,7 +704,7 @@ using gtzc_v0c_t =
                registers::gtzc_fcr3_v0_tt<"fcr3", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v0d_t =
+using gtzc_v12_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_tzsc_cr_v0_tt<"tzsc_cr", baseaddress, 0x0>,
@@ -601,36 +719,36 @@ using gtzc_v0d_t =
                registers::gtzc_tzsc_mpcwm1_nswmr2_v0_tt<"tzsc_mpcwm2_nswmr2", baseaddress, 0x3c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v0e_t =
+using gtzc_v13_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_gtzc1_tzsc_cr_v0_tt<"gtzc1_tzsc_cr", baseaddress, 0x0>,
-               registers::gtzc_gtzc1_tzsc_seccfgr1_v1_tt<"gtzc1_tzsc_seccfgr1", baseaddress, 0x10>,
-               registers::gtzc_gtzc1_tzsc_seccfgr2_v1_tt<"gtzc1_tzsc_seccfgr2", baseaddress, 0x14>,
-               registers::gtzc_gtzc1_tzsc_seccfgr3_v2_tt<"gtzc1_tzsc_seccfgr3", baseaddress, 0x18>,
-               registers::gtzc_gtzc1_tzsc_privcfgr1_v2_tt<"gtzc1_tzsc_privcfgr1", baseaddress, 0x20>,
-               registers::gtzc_gtzc1_tzsc_privcfgr2_v2_tt<"gtzc1_tzsc_privcfgr2", baseaddress, 0x24>,
-               registers::gtzc_gtzc1_tzsc_privcfgr3_v4_tt<"gtzc1_tzsc_privcfgr3", baseaddress, 0x28>>;
+               registers::gtzc_gtzc1_tzsc_seccfgr1_v2_tt<"gtzc1_tzsc_seccfgr1", baseaddress, 0x10>,
+               registers::gtzc_gtzc1_tzsc_seccfgr2_v3_tt<"gtzc1_tzsc_seccfgr2", baseaddress, 0x14>,
+               registers::gtzc_gtzc1_tzsc_seccfgr3_v4_tt<"gtzc1_tzsc_seccfgr3", baseaddress, 0x18>,
+               registers::gtzc_gtzc1_tzsc_privcfgr1_v4_tt<"gtzc1_tzsc_privcfgr1", baseaddress, 0x20>,
+               registers::gtzc_gtzc1_tzsc_privcfgr2_v5_tt<"gtzc1_tzsc_privcfgr2", baseaddress, 0x24>,
+               registers::gtzc_gtzc1_tzsc_privcfgr3_v6_tt<"gtzc1_tzsc_privcfgr3", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v0f_t =
+using gtzc_v14_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::gtzc_gtzc1_tzic_ier1_v1_tt<"gtzc1_tzic_ier1", baseaddress, 0x0>,
-               registers::gtzc_gtzc1_tzic_ier2_v1_tt<"gtzc1_tzic_ier2", baseaddress, 0x4>,
-               registers::gtzc_gtzc1_tzic_ier3_v3_tt<"gtzc1_tzic_ier3", baseaddress, 0x8>,
-               registers::gtzc_gtzc1_tzic_ier4_v2_tt<"gtzc1_tzic_ier4", baseaddress, 0xc>,
-               registers::gtzc_gtzc1_tzic_sr1_v1_tt<"gtzc1_tzic_sr1", baseaddress, 0x10>,
-               registers::gtzc_gtzc1_tzic_sr2_v1_tt<"gtzc1_tzic_sr2", baseaddress, 0x14>,
-               registers::gtzc_gtzc1_tzic_sr3_v3_tt<"gtzc1_tzic_sr3", baseaddress, 0x18>,
-               registers::gtzc_gtzc1_tzic_sr4_v2_tt<"gtzc1_tzic_sr4", baseaddress, 0x1c>,
-               registers::gtzc_gtzc1_tzic_fcr1_v1_tt<"gtzc1_tzic_fcr1", baseaddress, 0x20>,
-               registers::gtzc_gtzc1_tzic_fcr2_v1_tt<"gtzc1_tzic_fcr2", baseaddress, 0x24>,
-               registers::gtzc_gtzc1_tzic_fcr3_v3_tt<"gtzc1_tzic_fcr3", baseaddress, 0x28>,
-               registers::gtzc_gtzc1_tzic_fcr4_v2_tt<"gtzc1_tzic_fcr4", baseaddress, 0x2c>>;
+               registers::gtzc_gtzc1_tzic_ier1_v2_tt<"gtzc1_tzic_ier1", baseaddress, 0x0>,
+               registers::gtzc_gtzc1_tzic_ier2_v3_tt<"gtzc1_tzic_ier2", baseaddress, 0x4>,
+               registers::gtzc_gtzc1_tzic_ier3_v5_tt<"gtzc1_tzic_ier3", baseaddress, 0x8>,
+               registers::gtzc_gtzc1_tzic_ier4_v3_tt<"gtzc1_tzic_ier4", baseaddress, 0xc>,
+               registers::gtzc_gtzc1_tzic_sr1_v3_tt<"gtzc1_tzic_sr1", baseaddress, 0x10>,
+               registers::gtzc_gtzc1_tzic_sr2_v3_tt<"gtzc1_tzic_sr2", baseaddress, 0x14>,
+               registers::gtzc_gtzc1_tzic_sr3_v5_tt<"gtzc1_tzic_sr3", baseaddress, 0x18>,
+               registers::gtzc_gtzc1_tzic_sr4_v4_tt<"gtzc1_tzic_sr4", baseaddress, 0x1c>,
+               registers::gtzc_gtzc1_tzic_fcr1_v2_tt<"gtzc1_tzic_fcr1", baseaddress, 0x20>,
+               registers::gtzc_gtzc1_tzic_fcr2_v3_tt<"gtzc1_tzic_fcr2", baseaddress, 0x24>,
+               registers::gtzc_gtzc1_tzic_fcr3_v5_tt<"gtzc1_tzic_fcr3", baseaddress, 0x28>,
+               registers::gtzc_gtzc1_tzic_fcr4_v4_tt<"gtzc1_tzic_fcr4", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v10_t =
+using gtzc_v15_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_gtzc1_mpcbb1_cr_v0_tt<"gtzc1_mpcbb1_cr", baseaddress, 0x0>,
@@ -701,7 +819,7 @@ using gtzc_v10_t =
                registers::gtzc_gtzc1_mpcbb1_privcfgr0_v0_tt<"gtzc1_mpcbb1_privcfgr31", baseaddress, 0x27c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v11_t =
+using gtzc_v16_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_gtzc1_mpcbb1_cr_v0_tt<"gtzc1_mpcbb2_cr", baseaddress, 0x0>,
@@ -772,7 +890,7 @@ using gtzc_v11_t =
                registers::gtzc_gtzc1_mpcbb1_privcfgr0_v0_tt<"gtzc1_mpcbb2_privcfgr31", baseaddress, 0x27c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v12_t =
+using gtzc_v17_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_mpcbb1_cr_v1_tt<"mpcbb1_cr", baseaddress, 0x0>,
@@ -884,7 +1002,7 @@ using gtzc_v12_t =
                registers::gtzc_mpcbb1_privcfgr0_v0_tt<"mpcbb1_privcfgr51", baseaddress, 0x2cc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v13_t =
+using gtzc_v18_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_mpcbb1_cr_v1_tt<"mpcbb2_cr", baseaddress, 0x0>,
@@ -996,7 +1114,7 @@ using gtzc_v13_t =
                registers::gtzc_mpcbb1_privcfgr0_v0_tt<"mpcbb2_privcfgr51", baseaddress, 0x2cc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v14_t =
+using gtzc_v19_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_ier1_v1_tt<"ier1", baseaddress, 0x0>,
@@ -1013,7 +1131,7 @@ using gtzc_v14_t =
                registers::gtzc_fcr4_v0_tt<"fcr4", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v15_t =
+using gtzc_v1a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_tzsc_cr_v0_tt<"tzsc_cr", baseaddress, 0x0>,
@@ -1045,7 +1163,7 @@ using gtzc_v15_t =
                registers::gtzc_tzsc_mpcwm1br_v0_tt<"tzsc_mpcwm6br", baseaddress, 0x9c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v16_t =
+using gtzc_v1b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_mpcbb1_cr_v1_tt<"mpcbb4_cr", baseaddress, 0x0>,
@@ -1054,7 +1172,7 @@ using gtzc_v16_t =
                registers::gtzc_mpcbb1_privcfgr0_v0_tt<"mpcbb4_privcfgr0", baseaddress, 0x200>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v17_t =
+using gtzc_v1c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_ier1_v2_tt<"ier1", baseaddress, 0x0>,
@@ -1065,7 +1183,7 @@ using gtzc_v17_t =
                registers::gtzc_fcr2_v2_tt<"fcr2", baseaddress, 0x24>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v18_t =
+using gtzc_v1d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_tzsc_cr_v0_tt<"tzsc_cr", baseaddress, 0x0>,
@@ -1073,7 +1191,7 @@ using gtzc_v18_t =
                registers::gtzc_tzsc_privcfgr1_v2_tt<"tzsc_privcfgr1", baseaddress, 0x20>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v19_t =
+using gtzc_v1e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_ier1_v1_tt<"ier1", baseaddress, 0x0>,
@@ -1090,7 +1208,7 @@ using gtzc_v19_t =
                registers::gtzc_fcr4_v1_tt<"fcr4", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v1a_t =
+using gtzc_v1f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_tzsc_cr_v0_tt<"tzsc_cr", baseaddress, 0x0>,
@@ -1122,7 +1240,7 @@ using gtzc_v1a_t =
                registers::gtzc_tzsc_mpcwm1br_v0_tt<"tzsc_mpcwm6br", baseaddress, 0x9c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v1b_t =
+using gtzc_v20_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_ier1_v3_tt<"ier1", baseaddress, 0x0>,
@@ -1133,7 +1251,7 @@ using gtzc_v1b_t =
                registers::gtzc_fcr2_v2_tt<"fcr2", baseaddress, 0x24>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v1c_t =
+using gtzc_v21_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_tzsc_cr_v0_tt<"tzsc_cr", baseaddress, 0x0>,
@@ -1141,7 +1259,7 @@ using gtzc_v1c_t =
                registers::gtzc_tzsc_privcfgr1_v3_tt<"tzsc_privcfgr1", baseaddress, 0x20>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v1d_t =
+using gtzc_v22_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_mpcbb1_cr_v1_tt<"mpcbb1_cr", baseaddress, 0x0>,
@@ -1212,7 +1330,7 @@ using gtzc_v1d_t =
                registers::gtzc_mpcbb1_privcfgr0_v0_tt<"mpcbb1_privcfgr31", baseaddress, 0x27c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v1e_t =
+using gtzc_v23_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_mpcbb1_cr_v1_tt<"mpcbb2_cr", baseaddress, 0x0>,
@@ -1283,7 +1401,7 @@ using gtzc_v1e_t =
                registers::gtzc_mpcbb1_privcfgr0_v0_tt<"mpcbb2_privcfgr31", baseaddress, 0x27c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v1f_t =
+using gtzc_v24_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_mpcbb1_cr_v1_tt<"mpcbb3_cr", baseaddress, 0x0>,
@@ -1354,7 +1472,7 @@ using gtzc_v1f_t =
                registers::gtzc_mpcbb1_privcfgr0_v0_tt<"mpcbb3_privcfgr31", baseaddress, 0x27c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v20_t =
+using gtzc_v25_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_ier1_v4_tt<"ier1", baseaddress, 0x0>,
@@ -1371,7 +1489,7 @@ using gtzc_v20_t =
                registers::gtzc_fcr4_v2_tt<"fcr4", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v21_t =
+using gtzc_v26_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_tzsc_cr_v0_tt<"tzsc_cr", baseaddress, 0x0>,
@@ -1399,7 +1517,7 @@ using gtzc_v21_t =
                registers::gtzc_tzsc_mpcwm1br_v0_tt<"tzsc_mpcwm5br", baseaddress, 0x8c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v22_t =
+using gtzc_v27_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_ier1_v5_tt<"ier1", baseaddress, 0x0>,
@@ -1410,7 +1528,7 @@ using gtzc_v22_t =
                registers::gtzc_fcr2_v2_tt<"fcr2", baseaddress, 0x24>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v23_t =
+using gtzc_v28_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_tzsc_cr_v0_tt<"tzsc_cr", baseaddress, 0x0>,
@@ -1418,7 +1536,7 @@ using gtzc_v23_t =
                registers::gtzc_tzsc_privcfgr1_v5_tt<"tzsc_privcfgr1", baseaddress, 0x20>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v24_t =
+using gtzc_v29_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_mpcbb1_cr_v1_tt<"mpcbb3_cr", baseaddress, 0x0>,
@@ -1530,7 +1648,7 @@ using gtzc_v24_t =
                registers::gtzc_mpcbb1_privcfgr0_v0_tt<"mpcbb3_privcfgr51", baseaddress, 0x2cc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v25_t =
+using gtzc_v2a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_mpcbb1_cr_v1_tt<"mpcbb5_cr", baseaddress, 0x0>,
@@ -1642,7 +1760,7 @@ using gtzc_v25_t =
                registers::gtzc_mpcbb1_privcfgr0_v0_tt<"mpcbb5_privcfgr51", baseaddress, 0x2cc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v26_t =
+using gtzc_v2b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_ier1_v6_tt<"ier1", baseaddress, 0x0>,
@@ -1659,7 +1777,7 @@ using gtzc_v26_t =
                registers::gtzc_fcr4_v3_tt<"fcr4", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v27_t =
+using gtzc_v2c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_tzsc_cr_v0_tt<"tzsc_cr", baseaddress, 0x0>,
@@ -1691,7 +1809,7 @@ using gtzc_v27_t =
                registers::gtzc_tzsc_mpcwm1br_v0_tt<"tzsc_mpcwm6br", baseaddress, 0x9c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v28_t =
+using gtzc_v2d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_ier1_v6_tt<"ier1", baseaddress, 0x0>,
@@ -1708,7 +1826,7 @@ using gtzc_v28_t =
                registers::gtzc_fcr4_v3_tt<"fcr4", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v29_t =
+using gtzc_v2e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_tzsc_cr_v0_tt<"tzsc_cr", baseaddress, 0x0>,
@@ -1740,7 +1858,7 @@ using gtzc_v29_t =
                registers::gtzc_tzsc_mpcwm1br_v0_tt<"tzsc_mpcwm6br", baseaddress, 0x9c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v2a_t =
+using gtzc_v2f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_ier1_v6_tt<"ier1", baseaddress, 0x0>,
@@ -1757,7 +1875,7 @@ using gtzc_v2a_t =
                registers::gtzc_fcr4_v4_tt<"fcr4", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v2b_t =
+using gtzc_v30_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_tzsc_cr_v0_tt<"tzsc_cr", baseaddress, 0x0>,
@@ -1789,7 +1907,7 @@ using gtzc_v2b_t =
                registers::gtzc_tzsc_mpcwm1br_v0_tt<"tzsc_mpcwm6br", baseaddress, 0x9c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v2c_t =
+using gtzc_v31_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_ier1_v6_tt<"ier1", baseaddress, 0x0>,
@@ -1806,7 +1924,7 @@ using gtzc_v2c_t =
                registers::gtzc_fcr4_v4_tt<"fcr4", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v2d_t =
+using gtzc_v32_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_tzsc_cr_v0_tt<"tzsc_cr", baseaddress, 0x0>,
@@ -1838,7 +1956,7 @@ using gtzc_v2d_t =
                registers::gtzc_tzsc_mpcwm1br_v0_tt<"tzsc_mpcwm6br", baseaddress, 0x9c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v2e_t =
+using gtzc_v33_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_mpcbb1_cr_v1_tt<"mpcbb6_cr", baseaddress, 0x0>,
@@ -1950,36 +2068,36 @@ using gtzc_v2e_t =
                registers::gtzc_mpcbb1_privcfgr0_v0_tt<"mpcbb6_privcfgr51", baseaddress, 0x2cc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v2f_t =
+using gtzc_v34_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_gtzc1_tzsc_cr_v0_tt<"gtzc1_tzsc_cr", baseaddress, 0x0>,
-               registers::gtzc_gtzc1_tzsc_seccfgr1_v2_tt<"gtzc1_tzsc_seccfgr1", baseaddress, 0x10>,
-               registers::gtzc_gtzc1_tzsc_seccfgr2_v2_tt<"gtzc1_tzsc_seccfgr2", baseaddress, 0x14>,
-               registers::gtzc_gtzc1_tzsc_seccfgr3_v3_tt<"gtzc1_tzsc_seccfgr3", baseaddress, 0x18>,
-               registers::gtzc_gtzc1_tzsc_privcfgr1_v3_tt<"gtzc1_tzsc_privcfgr1", baseaddress, 0x20>,
-               registers::gtzc_gtzc1_tzsc_privcfgr2_v3_tt<"gtzc1_tzsc_privcfgr2", baseaddress, 0x24>,
-               registers::gtzc_gtzc1_tzsc_privcfgr3_v5_tt<"gtzc1_tzsc_privcfgr3", baseaddress, 0x28>>;
+               registers::gtzc_gtzc1_tzsc_seccfgr1_v3_tt<"gtzc1_tzsc_seccfgr1", baseaddress, 0x10>,
+               registers::gtzc_gtzc1_tzsc_seccfgr2_v4_tt<"gtzc1_tzsc_seccfgr2", baseaddress, 0x14>,
+               registers::gtzc_gtzc1_tzsc_seccfgr3_v5_tt<"gtzc1_tzsc_seccfgr3", baseaddress, 0x18>,
+               registers::gtzc_gtzc1_tzsc_privcfgr1_v5_tt<"gtzc1_tzsc_privcfgr1", baseaddress, 0x20>,
+               registers::gtzc_gtzc1_tzsc_privcfgr2_v6_tt<"gtzc1_tzsc_privcfgr2", baseaddress, 0x24>,
+               registers::gtzc_gtzc1_tzsc_privcfgr3_v7_tt<"gtzc1_tzsc_privcfgr3", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v30_t =
+using gtzc_v35_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::gtzc_gtzc1_tzic_ier1_v2_tt<"gtzc1_tzic_ier1", baseaddress, 0x0>,
-               registers::gtzc_gtzc1_tzic_ier2_v2_tt<"gtzc1_tzic_ier2", baseaddress, 0x4>,
-               registers::gtzc_gtzc1_tzic_ier3_v4_tt<"gtzc1_tzic_ier3", baseaddress, 0x8>,
-               registers::gtzc_gtzc1_tzic_ier4_v3_tt<"gtzc1_tzic_ier4", baseaddress, 0xc>,
-               registers::gtzc_gtzc1_tzic_sr1_v2_tt<"gtzc1_tzic_sr1", baseaddress, 0x10>,
-               registers::gtzc_gtzc1_tzic_sr2_v2_tt<"gtzc1_tzic_sr2", baseaddress, 0x14>,
-               registers::gtzc_gtzc1_tzic_sr3_v4_tt<"gtzc1_tzic_sr3", baseaddress, 0x18>,
-               registers::gtzc_gtzc1_tzic_sr4_v3_tt<"gtzc1_tzic_sr4", baseaddress, 0x1c>,
-               registers::gtzc_gtzc1_tzic_fcr1_v2_tt<"gtzc1_tzic_fcr1", baseaddress, 0x20>,
-               registers::gtzc_gtzc1_tzic_fcr2_v2_tt<"gtzc1_tzic_fcr2", baseaddress, 0x24>,
-               registers::gtzc_gtzc1_tzic_fcr3_v4_tt<"gtzc1_tzic_fcr3", baseaddress, 0x28>,
-               registers::gtzc_gtzc1_tzic_fcr4_v3_tt<"gtzc1_tzic_fcr4", baseaddress, 0x2c>>;
+               registers::gtzc_gtzc1_tzic_ier1_v3_tt<"gtzc1_tzic_ier1", baseaddress, 0x0>,
+               registers::gtzc_gtzc1_tzic_ier2_v4_tt<"gtzc1_tzic_ier2", baseaddress, 0x4>,
+               registers::gtzc_gtzc1_tzic_ier3_v6_tt<"gtzc1_tzic_ier3", baseaddress, 0x8>,
+               registers::gtzc_gtzc1_tzic_ier4_v4_tt<"gtzc1_tzic_ier4", baseaddress, 0xc>,
+               registers::gtzc_gtzc1_tzic_sr1_v4_tt<"gtzc1_tzic_sr1", baseaddress, 0x10>,
+               registers::gtzc_gtzc1_tzic_sr2_v4_tt<"gtzc1_tzic_sr2", baseaddress, 0x14>,
+               registers::gtzc_gtzc1_tzic_sr3_v6_tt<"gtzc1_tzic_sr3", baseaddress, 0x18>,
+               registers::gtzc_gtzc1_tzic_sr4_v5_tt<"gtzc1_tzic_sr4", baseaddress, 0x1c>,
+               registers::gtzc_gtzc1_tzic_fcr1_v3_tt<"gtzc1_tzic_fcr1", baseaddress, 0x20>,
+               registers::gtzc_gtzc1_tzic_fcr2_v4_tt<"gtzc1_tzic_fcr2", baseaddress, 0x24>,
+               registers::gtzc_gtzc1_tzic_fcr3_v6_tt<"gtzc1_tzic_fcr3", baseaddress, 0x28>,
+               registers::gtzc_gtzc1_tzic_fcr4_v5_tt<"gtzc1_tzic_fcr4", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v31_t =
+using gtzc_v36_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_gtzc1_mpcbb1_cr_v0_tt<"gtzc1_mpcbb_cr", baseaddress, 0x0>,
@@ -1994,7 +2112,7 @@ using gtzc_v31_t =
                registers::gtzc_gtzc1_mpcbb1_privcfgr0_v0_tt<"gtzc1_mpcbb_privcfgr3", baseaddress, 0x20c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gtzc_v32_t =
+using gtzc_v37_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::gtzc_gtzc1_mpcbb1_cr_v0_tt<"gtzc1_mpcbb_cr", baseaddress, 0x0>,

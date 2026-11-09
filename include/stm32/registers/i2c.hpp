@@ -410,6 +410,55 @@ using i2c_fltr_v0_tt =
                groov::field<"anoff", bool, 4, 4>,
                groov::field<"dnf", std::uint8_t, 3, 0>>;
 
+// I2C2_CR1: stm32wb06::I2C2, stm32wb07::I2C2, stm32wl33::I2C1 and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using i2c_i2c2_cr1_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
+               groov::field<"pecen", common::bit_enable, 23, 23>,
+               groov::field<"alerten", common::bit_enable, 22, 22>,
+               groov::field<"smbden", common::bit_enable, 21, 21>,
+               groov::field<"smbhen", common::bit_enable, 20, 20>,
+               groov::field<"gcen", common::bit_enable, 19, 19>,
+               groov::field<"reserved1", bool, 18, 18, common::access::ro>,
+               groov::field<"nostretch", bool, 17, 17>,
+               groov::field<"sbc", bool, 16, 16>,
+               groov::field<"rxdmaen", common::bit_enable, 15, 15, common::access::ro>,
+               groov::field<"txdmaen", common::bit_enable, 14, 14>,
+               groov::field<"reserved0", bool, 13, 13, common::access::ro>,
+               groov::field<"anfoff", bool, 12, 12>,
+               groov::field<"dnf", std::uint8_t, 11, 8>,
+               groov::field<"errie", common::bit_enable, 7, 7>,
+               groov::field<"tcie", common::bit_enable, 6, 6>,
+               groov::field<"stopie", common::bit_enable, 5, 5>,
+               groov::field<"nackie", common::bit_enable, 4, 4>,
+               groov::field<"addrie", common::bit_enable, 3, 3>,
+               groov::field<"rxie", common::bit_enable, 2, 2>,
+               groov::field<"txie", common::bit_enable, 1, 1>,
+               groov::field<"pe", common::bit_enable, 0, 0>>;
+
+// I2C2_TIMEOUT: stm32wb06::I2C2, stm32wb07::I2C2, stm32wl33::I2C1 and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using i2c_i2c2_timeout_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"texten", common::bit_enable, 31, 31>,
+               groov::field<"reserved1", std::uint8_t, 30, 28, common::access::ro>,
+               groov::field<"timeoutb", std::uint16_t, 27, 16>,
+               groov::field<"timeouten", common::bit_enable, 15, 15>,
+               groov::field<"reserved0", std::uint8_t, 14, 13, common::access::ro>,
+               groov::field<"tidle", bool, 12, 12>,
+               groov::field<"timeouta", std::uint16_t, 11, 0>>;
+
 // I2C_AUTOCR: stm32u375::I2C1, stm32u375::SEC_I2C1, stm32u375::I2C2 and 22 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -478,7 +527,7 @@ using i2c_i2c_cr1_v0_tt =
                groov::field<"txie", common::bit_enable, 1, 1>,
                groov::field<"pe", common::bit_enable, 0, 0>>;
 
-// I2C_CR1: stm32h503::I2C1, stm32h503::I2C2, stm32h523::I2C and 86 more
+// I2C_CR1: stm32h503::I2C1, stm32h503::I2C2, stm32h523::I2C and 118 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -580,7 +629,7 @@ using i2c_i2c_cr1_v3_tt =
                groov::field<"txie", common::bit_enable, 1, 1>,
                groov::field<"pe", common::bit_enable, 0, 0>>;
 
-// I2C_CR2: stm32c011::I2C1, stm32c031::I2C, stm32c051::I2C1 and 127 more
+// I2C_CR2: stm32c011::I2C1, stm32c031::I2C, stm32c051::I2C1 and 163 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -623,7 +672,7 @@ using i2c_i2c_cr2_v1_tt =
                groov::field<"rd_wrn", bool, 10, 10>,
                groov::field<"sadd", std::uint16_t, 9, 0>>;
 
-// I2C_ICR: stm32c011::I2C1, stm32c031::I2C, stm32h503::I2C1 and 76 more
+// I2C_ICR: stm32c011::I2C1, stm32c031::I2C, stm32h503::I2C1 and 80 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -645,7 +694,7 @@ using i2c_i2c_icr_v0_tt =
                groov::field<"addrcf", bool, 3, 3, common::access::wo>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
-// I2C_ICR: stm32c051::I2C1, stm32c051::I2C2, stm32c071::I2C1 and 33 more
+// I2C_ICR: stm32c051::I2C1, stm32c051::I2C2, stm32c071::I2C1 and 65 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -686,7 +735,7 @@ using i2c_i2c_icr_v2_tt =
                groov::field<"addrcf", bool, 3, 3, common::access::wo>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
-// I2C_ISR: stm32c011::I2C1, stm32c031::I2C, stm32c051::I2C1 and 588 more
+// I2C_ISR: stm32c011::I2C1, stm32c031::I2C, stm32c051::I2C1 and 624 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -770,7 +819,7 @@ using i2c_i2c_isr_v2_tt =
                groov::field<"txis", bool, 1, 1>,
                groov::field<"txe", bool, 0, 0>>;
 
-// I2C_OAR1: stm32c011::I2C1, stm32c031::I2C, stm32c051::I2C1 and 136 more
+// I2C_OAR1: stm32c011::I2C1, stm32c031::I2C, stm32c051::I2C1 and 172 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -785,7 +834,7 @@ using i2c_i2c_oar1_v0_tt =
                groov::field<"oa1mode", common::bit_enable, 10, 10>,
                groov::field<"oa1", std::uint16_t, 9, 0>>;
 
-// I2C_OAR2: stm32c011::I2C1, stm32c031::I2C, stm32c051::I2C1 and 136 more
+// I2C_OAR2: stm32c011::I2C1, stm32c031::I2C, stm32c051::I2C1 and 172 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -813,7 +862,7 @@ using i2c_i2c_pecr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"pec", std::uint8_t, 7, 0, common::access::ro>>;
 
-// I2C_PECR: stm32c051::I2C1, stm32c051::I2C2, stm32c071::I2C1 and 33 more
+// I2C_PECR: stm32c051::I2C1, stm32c051::I2C2, stm32c071::I2C1 and 69 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -837,7 +886,7 @@ using i2c_i2c_rxdr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"rxdata", std::uint8_t, 7, 0, common::access::ro>>;
 
-// I2C_RXDR: stm32c051::I2C1, stm32c051::I2C2, stm32c071::I2C1 and 21 more
+// I2C_RXDR: stm32c051::I2C1, stm32c051::I2C2, stm32c071::I2C1 and 57 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -861,7 +910,7 @@ using i2c_i2c_rxdr_v2_tt =
                groov::field<"reserved0", std::uint32_t, 31, 8>,
                groov::field<"rxdata", std::uint8_t, 7, 0>>;
 
-// I2C_TIMEOUTR: stm32c011::I2C1, stm32c031::I2C, stm32c051::I2C1 and 124 more
+// I2C_TIMEOUTR: stm32c011::I2C1, stm32c031::I2C, stm32c051::I2C1 and 156 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -895,7 +944,7 @@ using i2c_i2c_timeoutr_v1_tt =
                groov::field<"tidle", bool, 12, 12>,
                groov::field<"timeouta", std::uint16_t, 11, 0>>;
 
-// I2C_TIMINGR: stm32c011::I2C1, stm32c031::I2C, stm32c051::I2C1 and 121 more
+// I2C_TIMINGR: stm32c011::I2C1, stm32c031::I2C, stm32c051::I2C1 and 157 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -911,7 +960,7 @@ using i2c_i2c_timingr_v0_tt =
                groov::field<"sclh", std::uint8_t, 15, 8>,
                groov::field<"scll", std::uint8_t, 7, 0>>;
 
-// I2C_TXDR: stm32c011::I2C1, stm32c031::I2C, stm32c051::I2C1 and 109 more
+// I2C_TXDR: stm32c011::I2C1, stm32c031::I2C, stm32c051::I2C1 and 145 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

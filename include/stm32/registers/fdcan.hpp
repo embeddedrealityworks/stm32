@@ -131,7 +131,7 @@ using fdcan_endn_v0_tt =
              common::access::ro,
                groov::field<"etv", std::uint32_t, 31, 0>>;
 
-// FDCAN_CCCR: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 80 more
+// FDCAN_CCCR: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 104 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -305,7 +305,7 @@ using fdcan_fdcan_ccu_ir_v0_tt =
                groov::field<"csc", bool, 1, 1>,
                groov::field<"cwe", bool, 0, 0>>;
 
-// FDCAN_CKDIV: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 57 more
+// FDCAN_CKDIV: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -317,7 +317,7 @@ using fdcan_fdcan_ckdiv_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"pdiv", std::uint8_t, 3, 0>>;
 
-// FDCAN_CREL: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 10 more
+// FDCAN_CREL: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 34 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -349,7 +349,7 @@ using fdcan_fdcan_crel_v1_tt =
                groov::field<"mon", std::uint8_t, 15, 8, common::access::ro>,
                groov::field<"day", std::uint8_t, 7, 0, common::access::ro>>;
 
-// FDCAN_DBTP: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 84 more
+// FDCAN_DBTP: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 108 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -403,7 +403,7 @@ using fdcan_fdcan_dbtp_v2_tt =
                groov::field<"dtseg2", std::uint8_t, 7, 4>,
                groov::field<"dsjw", std::uint8_t, 3, 0>>;
 
-// FDCAN_ECR: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 121 more
+// FDCAN_ECR: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 145 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -448,7 +448,7 @@ using fdcan_fdcan_ecr_v2_tt =
                groov::field<"rec", std::uint8_t, 14, 8, common::access::ro>,
                groov::field<"tec", std::uint8_t, 7, 0, common::access::ro>>;
 
-// FDCAN_ENDN: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 10 more
+// FDCAN_ENDN: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 34 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -500,7 +500,7 @@ using fdcan_fdcan_gfc_v1_tt =
                groov::field<"rrfs", bool, 1, 1>,
                groov::field<"rrfe", common::bit_enable, 0, 0>>;
 
-// FDCAN_HPMS: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 6 more
+// FDCAN_HPMS: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 30 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -581,7 +581,7 @@ using fdcan_fdcan_hpms_v4_tt =
                groov::field<"reserved0", std::uint8_t, 5, 3>,
                groov::field<"bidx", std::uint8_t, 2, 0>>;
 
-// FDCAN_IE: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 57 more
+// FDCAN_IE: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -807,7 +807,7 @@ using fdcan_fdcan_ie_v5_tt =
                groov::field<"rf0fe", common::bit_enable, 1, 1>,
                groov::field<"rf0ne", bool, 0, 0>>;
 
-// FDCAN_ILE: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
+// FDCAN_ILE: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 105 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -820,7 +820,7 @@ using fdcan_fdcan_ile_v0_tt =
                groov::field<"eint1", bool, 1, 1>,
                groov::field<"eint0", bool, 0, 0>>;
 
-// FDCAN_ILS: stm32c092::FDCAN, stm32g431::FDCAN, stm32g431::FDCAN1 and 36 more
+// FDCAN_ILS: stm32c092::FDCAN, stm32g431::FDCAN, stm32g431::FDCAN1 and 60 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -937,7 +937,7 @@ using fdcan_fdcan_ils_v3_tt =
                groov::field<"rf0wl", bool, 1, 1>,
                groov::field<"rf0nl", bool, 0, 0>>;
 
-// FDCAN_IR: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 57 more
+// FDCAN_IR: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1052,7 +1052,7 @@ using fdcan_fdcan_ir_v2_tt =
                groov::field<"rf0w", bool, 1, 1>,
                groov::field<"rf0n", bool, 0, 0>>;
 
-// FDCAN_NBTP: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
+// FDCAN_NBTP: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 105 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1250,7 +1250,7 @@ using fdcan_fdcan_ndat2_v1_tt =
                groov::field<"nd33", bool, 1, 1>,
                groov::field<"nd32", bool, 0, 0>>;
 
-// FDCAN_PSR: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 97 more
+// FDCAN_PSR: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 121 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1342,7 +1342,7 @@ using fdcan_fdcan_psr_v3_tt =
                groov::field<"act", std::uint8_t, 4, 3, common::access::ro>,
                groov::field<"lec", std::uint8_t, 2, 0>>;
 
-// FDCAN_RWD: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 128 more
+// FDCAN_RWD: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 152 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1426,7 +1426,7 @@ using fdcan_fdcan_rxesc_v1_tt =
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"f0ds", std::uint8_t, 2, 0, common::access::ro>>;
 
-// FDCAN_RXF0A: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 57 more
+// FDCAN_RXF0A: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1492,7 +1492,7 @@ using fdcan_fdcan_rxf0c_v1_tt =
                groov::field<"f0sa", std::uint16_t, 15, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
-// FDCAN_RXF0S: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 10 more
+// FDCAN_RXF0S: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 34 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1587,7 +1587,7 @@ using fdcan_fdcan_rxf0s_v4_tt =
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"f0fl", std::uint8_t, 6, 0>>;
 
-// FDCAN_RXF1A: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 57 more
+// FDCAN_RXF1A: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1655,7 +1655,7 @@ using fdcan_fdcan_rxf1c_v1_tt =
                groov::field<"f1sa", std::uint16_t, 15, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
-// FDCAN_RXF1S: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 10 more
+// FDCAN_RXF1S: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 34 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1752,7 +1752,7 @@ using fdcan_fdcan_rxf1s_v4_tt =
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"f1fl", std::uint8_t, 6, 0, common::access::ro>>;
 
-// FDCAN_RXGFC: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 60 more
+// FDCAN_RXGFC: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 84 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1824,7 +1824,7 @@ using fdcan_fdcan_sidfc_v1_tt =
                groov::field<"flssa", std::uint16_t, 15, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
-// FDCAN_TDCR: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
+// FDCAN_TDCR: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 105 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1852,7 +1852,7 @@ using fdcan_fdcan_tdcr_v1_tt =
                groov::field<"reserved0", bool, 7, 7>,
                groov::field<"tdcf", std::uint8_t, 6, 0>>;
 
-// FDCAN_TEST: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 124 more
+// FDCAN_TEST: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 148 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1897,7 +1897,7 @@ using fdcan_fdcan_test_v2_tt =
                groov::field<"lbck", bool, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 0, common::access::ro>>;
 
-// FDCAN_TOCC: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 84 more
+// FDCAN_TOCC: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 108 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1925,7 +1925,7 @@ using fdcan_fdcan_tocc_v1_tt =
                groov::field<"tos", std::uint8_t, 2, 1>,
                groov::field<"etoc", bool, 0, 0>>;
 
-// FDCAN_TOCV: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
+// FDCAN_TOCV: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 105 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1949,7 +1949,7 @@ using fdcan_fdcan_tocv_v1_tt =
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"toc", std::uint16_t, 15, 0>>;
 
-// FDCAN_TSCC: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
+// FDCAN_TSCC: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 105 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1963,7 +1963,7 @@ using fdcan_fdcan_tscc_v0_tt =
                groov::field<"reserved0", std::uint16_t, 15, 2, common::access::ro>,
                groov::field<"tss", std::uint8_t, 1, 0>>;
 
-// FDCAN_TSCV: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
+// FDCAN_TSCV: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 105 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2644,7 +2644,7 @@ using fdcan_fdcan_turna_v1_tt =
                groov::field<"reserved0", std::uint16_t, 31, 18, common::access::ro>,
                groov::field<"nav", std::uint32_t, 17, 0, common::access::ro>>;
 
-// FDCAN_TXBAR: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 57 more
+// FDCAN_TXBAR: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2678,7 +2678,7 @@ using fdcan_fdcan_txbar_v2_tt =
              common::access::rw,
                groov::field<"ar", std::uint32_t, 31, 0>>;
 
-// FDCAN_TXBC: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 57 more
+// FDCAN_TXBC: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2725,7 +2725,7 @@ using fdcan_fdcan_txbc_v2_tt =
                groov::field<"tbsa", std::uint16_t, 15, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
-// FDCAN_TXBCF: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 10 more
+// FDCAN_TXBCF: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 34 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2771,7 +2771,7 @@ using fdcan_fdcan_txbcf_v3_tt =
              common::access::rw,
                groov::field<"cf", std::uint32_t, 31, 0, common::access::ro>>;
 
-// FDCAN_TXBCIE: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 57 more
+// FDCAN_TXBCIE: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2817,7 +2817,7 @@ using fdcan_fdcan_txbcie_v3_tt =
              common::access::rw,
                groov::field<"cfie", std::uint32_t, 31, 0>>;
 
-// FDCAN_TXBCR: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 57 more
+// FDCAN_TXBCR: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2851,7 +2851,7 @@ using fdcan_fdcan_txbcr_v2_tt =
              common::access::rw,
                groov::field<"cr", std::uint32_t, 31, 0>>;
 
-// FDCAN_TXBRP: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 10 more
+// FDCAN_TXBRP: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 34 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2897,7 +2897,7 @@ using fdcan_fdcan_txbrp_v3_tt =
              common::access::rw,
                groov::field<"trp", std::uint32_t, 31, 0, common::access::ro>>;
 
-// FDCAN_TXBTIE: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 57 more
+// FDCAN_TXBTIE: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2931,7 +2931,7 @@ using fdcan_fdcan_txbtie_v2_tt =
              common::access::rw,
                groov::field<"tie", std::uint32_t, 31, 0>>;
 
-// FDCAN_TXBTO: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 10 more
+// FDCAN_TXBTO: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 34 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2977,7 +2977,7 @@ using fdcan_fdcan_txbto_v3_tt =
              common::access::rw,
                groov::field<"to", std::uint32_t, 31, 0, common::access::ro>>;
 
-// FDCAN_TXEFA: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 57 more
+// FDCAN_TXEFA: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3045,7 +3045,7 @@ using fdcan_fdcan_txefc_v1_tt =
                groov::field<"efsa", std::uint16_t, 15, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
-// FDCAN_TXEFS: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 10 more
+// FDCAN_TXEFS: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 34 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3162,7 +3162,7 @@ using fdcan_fdcan_txesc_v1_tt =
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"tbds", std::uint8_t, 2, 0, common::access::ro>>;
 
-// FDCAN_TXFQS: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 10 more
+// FDCAN_TXFQS: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 34 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3232,7 +3232,7 @@ using fdcan_fdcan_txfqs_v3_tt =
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
                groov::field<"tffl", std::uint8_t, 5, 0, common::access::ro>>;
 
-// FDCAN_XIDAM: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 81 more
+// FDCAN_XIDAM: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 105 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

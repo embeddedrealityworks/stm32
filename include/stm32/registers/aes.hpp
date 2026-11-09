@@ -471,7 +471,7 @@ using aes_cr_v1_tt =
                groov::field<"datatype", std::uint8_t, 2, 1>,
                groov::field<"en", common::bit_enable, 0, 0>>;
 
-// CR: stm32g041::AES, stm32g081::AES, stm32wl5x_cm0p::AES and 2 more
+// CR: stm32g041::AES, stm32g081::AES, stm32wb15_cm4::AES2 and 11 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -582,7 +582,7 @@ using aes_cr_v5_tt =
                groov::field<"datatype", std::uint8_t, 2, 1>,
                groov::field<"en", common::bit_enable, 0, 0>>;
 
-// DINR: stm32f413::AES, stm32f423::AES, stm32f730::AES and 40 more
+// DINR: stm32f413::AES, stm32f423::AES, stm32f730::AES and 49 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -626,7 +626,7 @@ using aes_dinr_v3_tt =
              common::access::wo,
                groov::field<"din", std::uint32_t, 31, 0>>;
 
-// DOUTR: stm32f413::AES, stm32f423::AES, stm32f730::AES and 40 more
+// DOUTR: stm32f413::AES, stm32f423::AES, stm32f730::AES and 48 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -659,7 +659,18 @@ using aes_doutr_v2_tt =
              common::access::ro,
                groov::field<"dout", std::uint32_t, 31, 0>>;
 
-// HWCFR: stm32g081::AES
+// DOUTR: stm32wb15_cm4::AES2
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using aes_doutr_v3_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"aes_dout", std::uint32_t, 31, 0>>;
+
+// HWCFR: stm32g081::AES, stm32wb30_cm4::AES2, stm32wb35_cm4::AES1 and 6 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -717,7 +728,7 @@ using aes_ier_v1_tt =
                groov::field<"rweie", common::bit_enable, 1, 1>,
                groov::field<"ccfie", common::bit_enable, 0, 0>>;
 
-// IPIDR: stm32g081::AES
+// IPIDR: stm32g081::AES, stm32wb30_cm4::AES2, stm32wb35_cm4::AES1 and 6 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -757,7 +768,7 @@ using aes_isr_v1_tt =
                groov::field<"rweif", bool, 1, 1>,
                groov::field<"ccf", bool, 0, 0>>;
 
-// IVR0: stm32f413::AES, stm32f423::AES, stm32f730::AES and 40 more
+// IVR0: stm32f413::AES, stm32f423::AES, stm32f730::AES and 48 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -779,7 +790,7 @@ using aes_ivr0_v1_tt =
              common::access::rw,
                groov::field<"ivr0", std::uint32_t, 31, 0>>;
 
-// IVR0: stm32l562::AES, stm32l562::SEC_AES, stm32u545::AES and 9 more
+// IVR0: stm32l562::AES, stm32l562::SEC_AES, stm32u545::AES and 10 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -790,7 +801,7 @@ using aes_ivr0_v2_tt =
              common::access::rw,
                groov::field<"ivi", std::uint32_t, 31, 0>>;
 
-// IVR1: stm32f413::AES, stm32f423::AES, stm32f730::AES and 40 more
+// IVR1: stm32f413::AES, stm32f423::AES, stm32f730::AES and 48 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -812,7 +823,7 @@ using aes_ivr1_v1_tt =
              common::access::rw,
                groov::field<"ivr1", std::uint32_t, 31, 0>>;
 
-// IVR2: stm32f413::AES, stm32f423::AES, stm32f730::AES and 40 more
+// IVR2: stm32f413::AES, stm32f423::AES, stm32f730::AES and 48 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -834,7 +845,7 @@ using aes_ivr2_v1_tt =
              common::access::rw,
                groov::field<"ivr2", std::uint32_t, 31, 0>>;
 
-// IVR3: stm32f413::AES, stm32f423::AES, stm32f730::AES and 40 more
+// IVR3: stm32f413::AES, stm32f423::AES, stm32f730::AES and 48 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -856,7 +867,7 @@ using aes_ivr3_v1_tt =
              common::access::rw,
                groov::field<"ivr3", std::uint32_t, 31, 0>>;
 
-// KEYR0: stm32f413::AES, stm32f423::AES, stm32f730::AES and 37 more
+// KEYR0: stm32f413::AES, stm32f423::AES, stm32f730::AES and 45 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -900,7 +911,7 @@ using aes_keyr0_v3_tt =
              common::access::wo,
                groov::field<"aes_keyr0", std::uint32_t, 31, 0>>;
 
-// KEYR1: stm32f413::AES, stm32f423::AES, stm32f730::AES and 37 more
+// KEYR1: stm32f413::AES, stm32f423::AES, stm32f730::AES and 45 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -933,7 +944,7 @@ using aes_keyr1_v2_tt =
              common::access::wo,
                groov::field<"aes_keyr1", std::uint32_t, 31, 0>>;
 
-// KEYR2: stm32f413::AES, stm32f423::AES, stm32f730::AES and 37 more
+// KEYR2: stm32f413::AES, stm32f423::AES, stm32f730::AES and 45 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -977,7 +988,7 @@ using aes_keyr2_v3_tt =
              common::access::wo,
                groov::field<"aes_keyr2", std::uint32_t, 31, 0>>;
 
-// KEYR3: stm32f413::AES, stm32f423::AES, stm32f730::AES and 37 more
+// KEYR3: stm32f413::AES, stm32f423::AES, stm32f730::AES and 45 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1010,7 +1021,7 @@ using aes_keyr3_v2_tt =
              common::access::wo,
                groov::field<"aes_keyr3", std::uint32_t, 31, 0>>;
 
-// KEYR4: stm32f730::AES, stm32g041::AES, stm32g081::AES
+// KEYR4: stm32f730::AES, stm32g041::AES, stm32g081::AES and 8 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1021,7 +1032,7 @@ using aes_keyr4_v0_tt =
              common::access::rw,
                groov::field<"aes_keyr4", std::uint32_t, 31, 0>>;
 
-// KEYR4: stm32g431::AES, stm32g441::AES, stm32g471::AES and 5 more
+// KEYR4: stm32g431::AES, stm32g441::AES, stm32g471::AES and 6 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1043,7 +1054,7 @@ using aes_keyr4_v2_tt =
              common::access::wo,
                groov::field<"aes_keyr4", std::uint32_t, 31, 0>>;
 
-// KEYR5: stm32f730::AES, stm32g041::AES, stm32g081::AES
+// KEYR5: stm32f730::AES, stm32g041::AES, stm32g081::AES and 8 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1065,7 +1076,7 @@ using aes_keyr5_v1_tt =
              common::access::wo,
                groov::field<"aes_keyr5", std::uint32_t, 31, 0>>;
 
-// KEYR6: stm32f730::AES, stm32g041::AES, stm32g081::AES
+// KEYR6: stm32f730::AES, stm32g041::AES, stm32g081::AES and 8 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1087,7 +1098,7 @@ using aes_keyr6_v1_tt =
              common::access::wo,
                groov::field<"aes_keyr6", std::uint32_t, 31, 0>>;
 
-// KEYR7: stm32f730::AES, stm32g041::AES, stm32g081::AES
+// KEYR7: stm32f730::AES, stm32g041::AES, stm32g081::AES and 8 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1123,7 +1134,7 @@ using aes_sr_v0_tt =
                groov::field<"rderr", bool, 1, 1>,
                groov::field<"ccf", bool, 0, 0>>;
 
-// SR: stm32f730::AES, stm32g041::AES, stm32g081::AES and 13 more
+// SR: stm32f730::AES, stm32g041::AES, stm32g081::AES and 22 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1155,7 +1166,7 @@ using aes_sr_v2_tt =
                groov::field<"rderr", bool, 1, 1>,
                groov::field<"ccf", bool, 0, 0>>;
 
-// SUSP0R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 5 more
+// SUSP0R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 13 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1188,7 +1199,18 @@ using aes_susp0r_v2_tt =
              common::access::wo,
                groov::field<"susp0", std::uint32_t, 31, 0>>;
 
-// SUSP1R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 5 more
+// SUSP0R: stm32wb15_cm4::AES2
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using aes_susp0r_v3_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"susp0", std::uint32_t, 31, 0>>;
+
+// SUSP1R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 13 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1210,7 +1232,18 @@ using aes_susp1r_v1_tt =
              common::access::wo,
                groov::field<"susp1", std::uint32_t, 31, 0>>;
 
-// SUSP2R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 5 more
+// SUSP1R: stm32wb15_cm4::AES2
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using aes_susp1r_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"susp1", std::uint32_t, 31, 0>>;
+
+// SUSP2R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 13 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1232,7 +1265,18 @@ using aes_susp2r_v1_tt =
              common::access::wo,
                groov::field<"susp2", std::uint32_t, 31, 0>>;
 
-// SUSP3R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 5 more
+// SUSP2R: stm32wb15_cm4::AES2
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using aes_susp2r_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"susp2", std::uint32_t, 31, 0>>;
+
+// SUSP3R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 13 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1254,7 +1298,18 @@ using aes_susp3r_v1_tt =
              common::access::wo,
                groov::field<"susp3", std::uint32_t, 31, 0>>;
 
-// SUSP4R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 5 more
+// SUSP3R: stm32wb15_cm4::AES2
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using aes_susp3r_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"susp3", std::uint32_t, 31, 0>>;
+
+// SUSP4R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 13 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1276,7 +1331,18 @@ using aes_susp4r_v1_tt =
              common::access::wo,
                groov::field<"susp4", std::uint32_t, 31, 0>>;
 
-// SUSP5R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 5 more
+// SUSP4R: stm32wb15_cm4::AES2
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using aes_susp4r_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"susp4", std::uint32_t, 31, 0>>;
+
+// SUSP5R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 13 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1298,7 +1364,18 @@ using aes_susp5r_v1_tt =
              common::access::wo,
                groov::field<"susp5", std::uint32_t, 31, 0>>;
 
-// SUSP6R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 5 more
+// SUSP5R: stm32wb15_cm4::AES2
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using aes_susp5r_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"susp5", std::uint32_t, 31, 0>>;
+
+// SUSP6R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 13 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1320,7 +1397,18 @@ using aes_susp6r_v1_tt =
              common::access::wo,
                groov::field<"susp6", std::uint32_t, 31, 0>>;
 
-// SUSP7R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 5 more
+// SUSP6R: stm32wb15_cm4::AES2
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using aes_susp6r_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"susp6", std::uint32_t, 31, 0>>;
+
+// SUSP7R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 13 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1342,7 +1430,18 @@ using aes_susp7r_v1_tt =
              common::access::wo,
                groov::field<"susp7", std::uint32_t, 31, 0>>;
 
-// VERR: stm32g081::AES
+// SUSP7R: stm32wb15_cm4::AES2
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using aes_susp7r_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"susp7", std::uint32_t, 31, 0>>;
+
+// VERR: stm32g081::AES, stm32wb30_cm4::AES2, stm32wb35_cm4::AES1 and 6 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

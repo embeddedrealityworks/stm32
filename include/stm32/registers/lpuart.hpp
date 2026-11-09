@@ -608,7 +608,7 @@ using lpuart_lpuart_autocr_v0_tt =
                groov::field<"trigpol", bool, 16, 16>,
                groov::field<"tdn", std::uint16_t, 15, 0>>;
 
-// LPUART_BRR: stm32g051::LPUART1, stm32g061::LPUART1, stm32g0b1::LPUART1 and 48 more
+// LPUART_BRR: stm32g051::LPUART1, stm32g061::LPUART1, stm32g0b1::LPUART1 and 56 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -750,7 +750,7 @@ using lpuart_lpuart_cr1_disabled_v1_tt =
                groov::field<"uesm", bool, 1, 1>,
                groov::field<"ue", bool, 0, 0>>;
 
-// LPUART_CR1_DISABLED: stm32h503::LPUART, stm32h523::LPUART, stm32h523::LPUART_S and 33 more
+// LPUART_CR1_DISABLED: stm32h503::LPUART, stm32h523::LPUART, stm32h523::LPUART_S and 41 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -816,7 +816,7 @@ using lpuart_lpuart_cr1_enabled_v0_tt =
                groov::field<"uesm", bool, 1, 1>,
                groov::field<"ue", bool, 0, 0>>;
 
-// LPUART_CR1_ENABLED: stm32g0b1::LPUART1, stm32g0b1::LPUART2, stm32g0c1::LPUART1 and 37 more
+// LPUART_CR1_ENABLED: stm32g0b1::LPUART1, stm32g0b1::LPUART2, stm32g0c1::LPUART1 and 45 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -849,7 +849,7 @@ using lpuart_lpuart_cr1_enabled_v1_tt =
                groov::field<"uesm", bool, 1, 1>,
                groov::field<"ue", bool, 0, 0>>;
 
-// LPUART_CR2: stm32g051::LPUART1, stm32g061::LPUART1, stm32g0b1::LPUART1 and 44 more
+// LPUART_CR2: stm32g051::LPUART1, stm32g061::LPUART1, stm32g0b1::LPUART1 and 52 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -925,7 +925,7 @@ using lpuart_lpuart_cr3_v0_tt =
                groov::field<"reserved0", std::uint8_t, 2, 1, common::access::ro>,
                groov::field<"eie", common::bit_enable, 0, 0>>;
 
-// LPUART_CR3: stm32h503::LPUART, stm32h523::LPUART, stm32h523::LPUART_S and 26 more
+// LPUART_CR3: stm32h503::LPUART, stm32h523::LPUART, stm32h523::LPUART_S and 34 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -988,7 +988,7 @@ using lpuart_lpuart_cr3_v2_tt =
                groov::field<"reserved0", std::uint8_t, 2, 1, common::access::ro>,
                groov::field<"eie", common::bit_enable, 0, 0>>;
 
-// LPUART_CR3_ALTERNATE1: stm32h523::LPUART, stm32h523::LPUART_S, stm32h533::LPUART and 1 more
+// LPUART_CR3_ALTERNATE1: stm32h523::LPUART, stm32h523::LPUART_S, stm32h533::LPUART and 9 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1066,7 +1066,7 @@ using lpuart_lpuart_icr_v0_tt =
                groov::field<"fecf", bool, 1, 1, common::access::wo>,
                groov::field<"pecf", bool, 0, 0, common::access::wo>>;
 
-// LPUART_ICR: stm32h523::LPUART, stm32h523::LPUART_S, stm32h533::LPUART and 1 more
+// LPUART_ICR: stm32h523::LPUART, stm32h523::LPUART_S, stm32h533::LPUART and 9 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1112,7 +1112,7 @@ using lpuart_lpuart_icr_v2_tt =
                groov::field<"fecf", bool, 1, 1>,
                groov::field<"pecf", bool, 0, 0>>;
 
-// LPUART_ISR: stm32h523::LPUART, stm32h523::LPUART_S, stm32h533::LPUART and 1 more
+// LPUART_ISR: stm32h523::LPUART, stm32h523::LPUART_S, stm32h533::LPUART and 9 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1217,7 +1217,7 @@ using lpuart_lpuart_isr_v2_tt =
                groov::field<"fe", common::bit_enable, 1, 1>,
                groov::field<"pe", common::bit_enable, 0, 0>>;
 
-// LPUART_ISR_ALTERNATE1: stm32h523::LPUART, stm32h523::LPUART_S, stm32h533::LPUART and 1 more
+// LPUART_ISR_ALTERNATE1: stm32h523::LPUART, stm32h523::LPUART_S, stm32h533::LPUART and 9 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1477,7 +1477,7 @@ using lpuart_lpuart_isr_enabled_v1_tt =
                groov::field<"fe", common::bit_enable, 1, 1, common::access::ro>,
                groov::field<"pe", common::bit_enable, 0, 0, common::access::ro>>;
 
-// LPUART_PRESC: stm32g051::LPUART1, stm32g061::LPUART1, stm32g0b1::LPUART1 and 48 more
+// LPUART_PRESC: stm32g051::LPUART1, stm32g061::LPUART1, stm32g0b1::LPUART1 and 56 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1501,7 +1501,7 @@ using lpuart_lpuart_rdr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 9, common::access::ro>,
                groov::field<"rdr", std::uint16_t, 8, 0, common::access::ro>>;
 
-// LPUART_RDR: stm32h523::LPUART, stm32h523::LPUART_S, stm32h533::LPUART and 17 more
+// LPUART_RDR: stm32h523::LPUART, stm32h523::LPUART_S, stm32h533::LPUART and 25 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1529,7 +1529,7 @@ using lpuart_lpuart_rqr_v0_tt =
                groov::field<"sbkrq", bool, 1, 1, common::access::wo>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
-// LPUART_RQR: stm32h523::LPUART, stm32h523::LPUART_S, stm32h533::LPUART and 8 more
+// LPUART_RQR: stm32h523::LPUART, stm32h523::LPUART_S, stm32h533::LPUART and 16 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1561,7 +1561,7 @@ using lpuart_lpuart_rqr_v2_tt =
                groov::field<"sbkrq", bool, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
-// LPUART_TDR: stm32g051::LPUART1, stm32g061::LPUART1, stm32g0b1::LPUART1 and 48 more
+// LPUART_TDR: stm32g051::LPUART1, stm32g061::LPUART1, stm32g0b1::LPUART1 and 56 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

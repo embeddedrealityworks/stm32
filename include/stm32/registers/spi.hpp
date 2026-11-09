@@ -603,6 +603,27 @@ using spi_sidr_v0_tt =
              common::access::ro,
                groov::field<"sid", std::uint32_t, 31, 0>>;
 
+// SPI2_I2SCFGR: stm32wb06::SPI2, stm32wb06::SPI1, stm32wb07::SPI2 and 2 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using spi_spi2_i2scfgr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint32_t, 31, 13, common::access::ro>,
+               groov::field<"astren", common::bit_enable, 12, 12>,
+               groov::field<"i2smod", bool, 11, 11>,
+               groov::field<"i2se", bool, 10, 10>,
+               groov::field<"i2scfg", std::uint8_t, 9, 8>,
+               groov::field<"pcmsync", bool, 7, 7>,
+               groov::field<"reserved0", bool, 6, 6, common::access::ro>,
+               groov::field<"i2sstd", std::uint8_t, 5, 4>,
+               groov::field<"ckpol", bool, 3, 3>,
+               groov::field<"datlen", std::uint8_t, 2, 1>,
+               groov::field<"chlen", common::bit_enable, 0, 0>>;
+
 // SPI_AUTOCR: stm32u375::SPI1, stm32u375::SEC_SPI1, stm32u375::SPI2 and 34 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -715,7 +736,7 @@ using spi_spi_cfg2_v0_tt =
                groov::field<"midi", std::uint8_t, 7, 4>,
                groov::field<"mssi", std::uint8_t, 3, 0>>;
 
-// SPI_CR1: stm32c011::SPI1, stm32c031::SPI1, stm32c051::SPI1 and 33 more
+// SPI_CR1: stm32c011::SPI1, stm32c031::SPI1, stm32c051::SPI1 and 38 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -784,7 +805,7 @@ using spi_spi_cr1_v2_tt =
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
                groov::field<"spe", common::bit_enable, 0, 0>>;
 
-// SPI_CR2: stm32c011::SPI1, stm32c031::SPI1, stm32c051::SPI1 and 33 more
+// SPI_CR2: stm32c011::SPI1, stm32c031::SPI1, stm32c051::SPI1 and 38 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -830,7 +851,7 @@ using spi_spi_crcpoly_v0_tt =
              common::access::rw,
                groov::field<"crcpoly", std::uint32_t, 31, 0>>;
 
-// SPI_CRCPR: stm32c011::SPI1, stm32c031::SPI1, stm32c051::SPI1 and 33 more
+// SPI_CRCPR: stm32c011::SPI1, stm32c031::SPI1, stm32c051::SPI1 and 38 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -842,7 +863,7 @@ using spi_spi_crcpr_v0_tt =
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"crcpoly", std::uint16_t, 15, 0>>;
 
-// SPI_DR: stm32c011::SPI1, stm32c031::SPI1, stm32c051::SPI1 and 33 more
+// SPI_DR: stm32c011::SPI1, stm32c031::SPI1, stm32c051::SPI1 and 38 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -901,7 +922,7 @@ using spi_spi_i2scfgr_v1_tt =
                groov::field<"i2scfg", std::uint8_t, 3, 1>,
                groov::field<"i2smod", bool, 0, 0>>;
 
-// SPI_I2SPR: stm32c011::SPI1, stm32c031::SPI1, stm32c051::SPI1 and 24 more
+// SPI_I2SPR: stm32c011::SPI1, stm32c031::SPI1, stm32c051::SPI1 and 29 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1065,7 +1086,7 @@ using spi_spi_rxcrcr_v0_tt =
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"rxcrc", std::uint16_t, 15, 0, common::access::ro>>;
 
-// SPI_RXCRCR: stm32c051::SPI1, stm32c051::SPI2, stm32c071::SPI1 and 10 more
+// SPI_RXCRCR: stm32c051::SPI1, stm32c051::SPI2, stm32c071::SPI1 and 15 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1110,7 +1131,7 @@ using spi_spi_rxdr_v2_tt =
              common::access::ro,
                groov::field<"rxdr", std::uint32_t, 31, 0>>;
 
-// SPI_SR: stm32c011::SPI1, stm32c031::SPI1, stm32c051::SPI1 and 114 more
+// SPI_SR: stm32c011::SPI1, stm32c031::SPI1, stm32c051::SPI1 and 119 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1231,7 +1252,7 @@ using spi_spi_sr_v4_tt =
                groov::field<"txp", bool, 1, 1>,
                groov::field<"rxp", bool, 0, 0>>;
 
-// SPI_SSPTXCRCR: stm32wl33::SPI
+// SPI_SSPTXCRCR: stm32wl33::SPI, stm32wl33::SPI3
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1288,7 +1309,7 @@ using spi_spi_txcrcr_v0_tt =
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"txcrc", std::uint16_t, 15, 0, common::access::ro>>;
 
-// SPI_TXCRCR: stm32c051::SPI1, stm32c051::SPI2, stm32c071::SPI1 and 9 more
+// SPI_TXCRCR: stm32c051::SPI1, stm32c051::SPI2, stm32c071::SPI1 and 13 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

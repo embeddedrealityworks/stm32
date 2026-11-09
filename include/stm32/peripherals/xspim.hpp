@@ -9,4 +9,10 @@ using xspim_v0_t =
                groov::mmio_bus<>,
                registers::xspim_xspim_cr_v0_tt<"xspim_cr", baseaddress, 0x0>>;
 
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using xspim_v1_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::xspim_xspim_cr_v1_tt<"xspim_cr", baseaddress, 0x0>>;
+
 } // namespace erworks::stm32::peripherals

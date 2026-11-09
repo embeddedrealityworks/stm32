@@ -5,11 +5,36 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
-// CR: stm32h723::SPDIFRX, stm32h725::SPDIFRX, stm32h730::SPDIFRX and 18 more
+// CR: stm32f446::SPDIF_RX, stm32f745::SPDIF_RX, stm32f746::SPDIF_RX and 9 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using spdifrx_cr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved1", std::uint16_t, 31, 19, common::access::ro>,
+               groov::field<"insel", std::uint8_t, 18, 16>,
+               groov::field<"reserved0", bool, 15, 15, common::access::ro>,
+               groov::field<"wfa", bool, 14, 14>,
+               groov::field<"nbtr", std::uint8_t, 13, 12>,
+               groov::field<"chsel", bool, 11, 11>,
+               groov::field<"cbdmaen", common::bit_enable, 10, 10>,
+               groov::field<"ptmsk", bool, 9, 9>,
+               groov::field<"cumsk", bool, 8, 8>,
+               groov::field<"vmsk", bool, 7, 7>,
+               groov::field<"pmsk", bool, 6, 6>,
+               groov::field<"drfmt", std::uint8_t, 5, 4>,
+               groov::field<"rxsteo", bool, 3, 3>,
+               groov::field<"rxdmaen", common::bit_enable, 2, 2>,
+               groov::field<"spdifen", std::uint8_t, 1, 0>>;
+
+// CR: stm32h723::SPDIFRX, stm32h725::SPDIFRX, stm32h730::SPDIFRX and 18 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using spdifrx_cr_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -33,7 +58,7 @@ using spdifrx_cr_v0_tt =
                groov::field<"rxdmaen", common::bit_enable, 2, 2>,
                groov::field<"spdifrxen", std::uint8_t, 1, 0>>;
 
-// CSR: stm32h723::SPDIFRX, stm32h725::SPDIFRX, stm32h730::SPDIFRX and 18 more
+// CSR: stm32f446::SPDIF_RX, stm32f745::SPDIF_RX, stm32f746::SPDIF_RX and 30 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -47,7 +72,7 @@ using spdifrx_csr_v0_tt =
                groov::field<"cs", std::uint8_t, 23, 16>,
                groov::field<"usr", std::uint16_t, 15, 0>>;
 
-// DIR: stm32h723::SPDIFRX, stm32h725::SPDIFRX, stm32h730::SPDIFRX and 18 more
+// DIR: stm32f446::SPDIF_RX, stm32f745::SPDIF_RX, stm32f746::SPDIF_RX and 30 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -60,6 +85,23 @@ using spdifrx_dir_v0_tt =
                groov::field<"tlo", std::uint16_t, 28, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 13>,
                groov::field<"thi", std::uint16_t, 12, 0>>;
+
+// DR: stm32f446::SPDIF_RX, stm32f745::SPDIF_RX, stm32f746::SPDIF_RX and 30 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using spdifrx_dr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved0", std::uint8_t, 31, 30>,
+               groov::field<"pt", std::uint8_t, 29, 28>,
+               groov::field<"c", bool, 27, 27>,
+               groov::field<"u", bool, 26, 26>,
+               groov::field<"v", bool, 25, 25>,
+               groov::field<"pe", common::bit_enable, 24, 24>,
+               groov::field<"dr", std::uint32_t, 23, 0>>;
 
 // DR_01: stm32h742::SPDIFRX, stm32h743::SPDIFRX, stm32h745_cm4::SPDIFRX and 12 more
 template <stdx::ct_string name,
@@ -90,23 +132,6 @@ using spdifrx_dr_10_v0_tt =
                groov::field<"drnl2", std::uint16_t, 31, 16>,
                groov::field<"drnl1", std::uint16_t, 15, 0>>;
 
-// FMT0_DR: stm32h723::SPDIFRX, stm32h725::SPDIFRX, stm32h730::SPDIFRX and 18 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using spdifrx_fmt0_dr_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             baseaddress + offset,
-             common::access::ro,
-               groov::field<"reserved0", std::uint8_t, 31, 30>,
-               groov::field<"pt", std::uint8_t, 29, 28>,
-               groov::field<"c", bool, 27, 27>,
-               groov::field<"u", bool, 26, 26>,
-               groov::field<"v", bool, 25, 25>,
-               groov::field<"pe", common::bit_enable, 24, 24>,
-               groov::field<"dr", std::uint32_t, 23, 0>>;
-
 // IDR: stm32h742::SPDIFRX, stm32h743::SPDIFRX, stm32h745_cm4::SPDIFRX and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -118,7 +143,7 @@ using spdifrx_idr_v0_tt =
              common::access::ro,
                groov::field<"id", std::uint32_t, 31, 0>>;
 
-// IFCR: stm32h723::SPDIFRX, stm32h725::SPDIFRX, stm32h730::SPDIFRX and 18 more
+// IFCR: stm32f446::SPDIF_RX, stm32f745::SPDIF_RX, stm32f746::SPDIF_RX and 30 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -134,7 +159,7 @@ using spdifrx_ifcr_v0_tt =
                groov::field<"perrcf", bool, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
-// IMR: stm32h723::SPDIFRX, stm32h725::SPDIFRX, stm32h730::SPDIFRX and 18 more
+// IMR: stm32f446::SPDIF_RX, stm32f745::SPDIF_RX, stm32f746::SPDIF_RX and 30 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -321,7 +346,7 @@ using spdifrx_spdifrx_sr_v0_tt =
                groov::field<"csrne", bool, 1, 1, common::access::ro>,
                groov::field<"rxne", bool, 0, 0, common::access::ro>>;
 
-// SR: stm32h723::SPDIFRX, stm32h725::SPDIFRX, stm32h730::SPDIFRX and 18 more
+// SR: stm32f446::SPDIF_RX, stm32f745::SPDIF_RX, stm32f746::SPDIF_RX and 30 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

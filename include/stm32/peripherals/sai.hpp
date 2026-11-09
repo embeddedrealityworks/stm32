@@ -163,6 +163,30 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using sai_v7_t =
   groov::group<name,
                groov::mmio_bus<>,
+               registers::sai_sai_gcr_v0_tt<"sai1_gcr", baseaddress, 0x0>,
+               registers::sai_sai_acr1_v0_tt<"sai1_acr1", baseaddress, 0x4>,
+               registers::sai_sai_acr2_v0_tt<"sai1_acr2", baseaddress, 0x8>,
+               registers::sai_sai_afrcr_v0_tt<"sai1_afrcr", baseaddress, 0xc>,
+               registers::sai_sai_aslotr_v0_tt<"sai1_aslotr", baseaddress, 0x10>,
+               registers::sai_sai_aim_v0_tt<"sai1_aim", baseaddress, 0x14>,
+               registers::sai_sai1_asr_v0_tt<"sai1_asr", baseaddress, 0x18>,
+               registers::sai_sai1_aclrfr_v0_tt<"sai1_aclrfr", baseaddress, 0x1c>,
+               registers::sai_sai_adr_v0_tt<"sai1_adr", baseaddress, 0x20>,
+               registers::sai_sai_acr1_v0_tt<"sai1_bcr1", baseaddress, 0x24>,
+               registers::sai_sai_acr2_v0_tt<"sai1_bcr2", baseaddress, 0x28>,
+               registers::sai_sai_afrcr_v0_tt<"sai1_bfrcr", baseaddress, 0x2c>,
+               registers::sai_sai_aslotr_v0_tt<"sai1_bslotr", baseaddress, 0x30>,
+               registers::sai_sai_aim_v0_tt<"sai1_bim", baseaddress, 0x34>,
+               registers::sai_sai1_asr_v0_tt<"sai1_bsr", baseaddress, 0x38>,
+               registers::sai_sai1_aclrfr_v0_tt<"sai1_bclrfr", baseaddress, 0x3c>,
+               registers::sai_sai_adr_v0_tt<"sai1_bdr", baseaddress, 0x40>,
+               registers::sai_sai_pdmcr_v0_tt<"sai1_pdmcr", baseaddress, 0x44>,
+               registers::sai_sai_pdmdly_v0_tt<"sai1_pdmdly", baseaddress, 0x48>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using sai_v8_t =
+  groov::group<name,
+               groov::mmio_bus<>,
                registers::sai_gcr_v0_tt<"sai_gcr", baseaddress, 0x0>,
                registers::sai_sai_acr1_v1_tt<"sai_acr1", baseaddress, 0x4>,
                registers::sai_sai_acr2_v0_tt<"sai_acr2", baseaddress, 0x8>,
@@ -184,7 +208,7 @@ using sai_v7_t =
                registers::sai_pdmdly_v0_tt<"sai_pdmdly", baseaddress, 0x48>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using sai_v8_t =
+using sai_v9_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::sai_bcr1_v1_tt<"bcr1", baseaddress, 0x24>,
@@ -205,7 +229,7 @@ using sai_v8_t =
                registers::sai_bdr_v0_tt<"adr", baseaddress, 0x20>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using sai_v9_t =
+using sai_va_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::sai_bcr1_v4_tt<"bcr1", baseaddress, 0x24>,
@@ -229,7 +253,7 @@ using sai_v9_t =
                registers::sai_pdmdly_v0_tt<"pdmdly", baseaddress, 0x48>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using sai_va_t =
+using sai_vb_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::sai_sai_acr1_v0_tt<"sai_acr1", baseaddress, 0x4>,
@@ -237,22 +261,22 @@ using sai_va_t =
                registers::sai_sai_afrcr_v0_tt<"sai_afrcr", baseaddress, 0xc>,
                registers::sai_sai_aslotr_v0_tt<"sai_aslotr", baseaddress, 0x10>,
                registers::sai_sai_aim_v0_tt<"sai_aim", baseaddress, 0x14>,
-               registers::sai_sai_asr_v1_tt<"sai_asr", baseaddress, 0x18>,
-               registers::sai_sai_aclrfr_v1_tt<"sai_aclrfr", baseaddress, 0x1c>,
+               registers::sai_sai1_asr_v0_tt<"sai_asr", baseaddress, 0x18>,
+               registers::sai_sai1_aclrfr_v0_tt<"sai_aclrfr", baseaddress, 0x1c>,
                registers::sai_sai_adr_v0_tt<"sai_adr", baseaddress, 0x20>,
                registers::sai_sai_acr1_v0_tt<"sai_bcr1", baseaddress, 0x24>,
                registers::sai_sai_acr2_v0_tt<"sai_bcr2", baseaddress, 0x28>,
                registers::sai_sai_afrcr_v0_tt<"sai_bfrcr", baseaddress, 0x2c>,
                registers::sai_sai_aslotr_v0_tt<"sai_bslotr", baseaddress, 0x30>,
                registers::sai_sai_aim_v0_tt<"sai_bim", baseaddress, 0x34>,
-               registers::sai_sai_asr_v1_tt<"sai_bsr", baseaddress, 0x38>,
-               registers::sai_sai_aclrfr_v1_tt<"sai_bclrfr", baseaddress, 0x3c>,
+               registers::sai_sai1_asr_v0_tt<"sai_bsr", baseaddress, 0x38>,
+               registers::sai_sai1_aclrfr_v0_tt<"sai_bclrfr", baseaddress, 0x3c>,
                registers::sai_sai_adr_v0_tt<"sai_bdr", baseaddress, 0x40>,
                registers::sai_sai_pdmcr_v1_tt<"sai_pdmcr", baseaddress, 0x44>,
                registers::sai_sai_pdmdly_v0_tt<"sai_pdmdly", baseaddress, 0x48>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using sai_vb_t =
+using sai_vc_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::sai_gcr_v0_tt<"gcr", baseaddress, 0x0>,
@@ -276,7 +300,7 @@ using sai_vb_t =
                registers::sai_pdmdly_v0_tt<"pdmdly", baseaddress, 0x48>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using sai_vc_t =
+using sai_vd_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::sai_bcr1_v5_tt<"bcr1", baseaddress, 0x24>,
@@ -299,7 +323,7 @@ using sai_vc_t =
                registers::sai_pdmdly_v0_tt<"pdmdly", baseaddress, 0x48>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using sai_vd_t =
+using sai_ve_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::sai_gcr_v0_tt<"gcr", baseaddress, 0x0>,

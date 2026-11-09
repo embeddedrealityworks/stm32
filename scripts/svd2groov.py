@@ -463,21 +463,30 @@ def compute_signature(reg: Register) -> str:
 
 _PERIPH_STRIP_RE = re.compile(r'^(.*?)[0-9]+[A-Z]?$')
 
-_PERIPH_GROUP_MAP = {
-    'OTG_FS': 'otg_fs', 'OTG_HS': 'otg_hs',
-    'USB_OTG_FS': 'usb_otg_fs', 'USB_OTG_HS': 'usb_otg_hs',
+# One file per peripheral kind: SVDs spell the same block differently.
+_PERIPH_TYPE_MAP = {
+    'adavancetim': 'tim', 'gptim': 'tim', 'timx': 'tim', 'tims': 'tim',
+    'adc_common': 'adc', 'adcc': 'adc', 'dbg': 'dbgmcu', 'dsihost': 'dsi',
+    'ethernet': 'eth', 'flash_ctrl': 'flash', 'hardware_semaphore': 'hsem',
+    'hdmi_cec': 'cec', 'octospii_o_manager': 'octospim', 'sec_gtzc': 'gtzc',
+    'spdif_rx': 'spdifrx', 'usb_fs': 'usb', 'vref': 'vrefbuf',
+    'otg_fs': 'otg', 'otg_hs': 'otg', 'usb_otg': 'otg', 'usb_otg_fs': 'otg',
+    'usb_otg_hs': 'otg',
 }
+_PERIPH_TYPE_PREFIXES = ('dlyb', 'gtzc', 'syscfg')
 
 
 def normalize_periph_type(peripheral: Peripheral) -> str:
-    if peripheral.name in _PERIPH_GROUP_MAP:
-        return _PERIPH_GROUP_MAP[peripheral.name]
+    """File stem for a peripheral: tim1, timx, tim12_s and adavancetim are all 'tim'."""
     if peripheral.group_name:
-        return peripheral.group_name.lower()
-    m = _PERIPH_STRIP_RE.match(peripheral.name)
-    if m and m.group(1):
-        return m.group(1).lower()
-    return peripheral.name.lower()
+        name = peripheral.group_name.lower()
+    else:
+        m = _PERIPH_STRIP_RE.match(peripheral.name)
+        name = (m.group(1) if m and m.group(1) else peripheral.name).lower()
+    name = re.sub(r'(_s|_reg_block)$', '', name)
+    name = re.sub(r'^(gpio)[a-z]$', r'\1', re.sub(r'\d+$', '', name)) or name
+    name = next((p for p in _PERIPH_TYPE_PREFIXES if name.startswith(p)), name)
+    return _PERIPH_TYPE_MAP.get(name, name)
 
 
 # ---------------------------------------------------------------------------

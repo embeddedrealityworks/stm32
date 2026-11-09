@@ -730,7 +730,7 @@ using gtzc_fcr4_v4_tt =
                groov::field<"cflash_regf", bool, 1, 1>,
                groov::field<"cgpdma1f", bool, 0, 0>>;
 
-// GTZC1_MPCBB1_CFGLOCK1: stm32h562::GTZC1_MPCBB1, stm32h562::GTZC1_MPCBB2, stm32h562::GTZC1_MPCBB3 and 23 more
+// GTZC1_MPCBB1_CFGLOCK1: stm32h562::GTZC1_MPCBB1, stm32h562::GTZC1_MPCBB2, stm32h562::GTZC1_MPCBB3 and 47 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -772,7 +772,7 @@ using gtzc_gtzc1_mpcbb1_cfglock1_v0_tt =
                groov::field<"splck1", bool, 1, 1>,
                groov::field<"splck0", bool, 0, 0>>;
 
-// GTZC1_MPCBB1_CR: stm32h562::GTZC1_MPCBB1, stm32h562::GTZC1_MPCBB2, stm32h562::GTZC1_MPCBB3 and 41 more
+// GTZC1_MPCBB1_CR: stm32h562::GTZC1_MPCBB1, stm32h562::GTZC1_MPCBB2, stm32h562::GTZC1_MPCBB3 and 65 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -786,7 +786,7 @@ using gtzc_gtzc1_mpcbb1_cr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 29, 1, common::access::ro>,
                groov::field<"glock", common::bit_locked, 0, 0>>;
 
-// GTZC1_MPCBB1_PRIVCFGR0: stm32h503::GTZC1, stm32h562::GTZC1_MPCBB1, stm32h562::GTZC1_MPCBB2 and 42 more
+// GTZC1_MPCBB1_PRIVCFGR0: stm32h503::GTZC1, stm32h562::GTZC1_MPCBB1, stm32h562::GTZC1_MPCBB2 and 66 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -828,7 +828,7 @@ using gtzc_gtzc1_mpcbb1_privcfgr0_v0_tt =
                groov::field<"priv1", bool, 1, 1>,
                groov::field<"priv0", bool, 0, 0>>;
 
-// GTZC1_MPCBB1_SECCFGR0: stm32h562::GTZC1_MPCBB1, stm32h562::GTZC1_MPCBB2, stm32h562::GTZC1_MPCBB3 and 41 more
+// GTZC1_MPCBB1_SECCFGR0: stm32h562::GTZC1_MPCBB1, stm32h562::GTZC1_MPCBB2, stm32h562::GTZC1_MPCBB3 and 65 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -897,11 +897,53 @@ using gtzc_gtzc1_mpcbb_cfglock_v1_tt =
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
                groov::field<"splck0", bool, 0, 0>>;
 
-// GTZC1_TZIC_FCR1: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 3 more
+// GTZC1_TZIC_FCR1: stm32h523::GTZC1_TZIC, stm32h523::GTZC1_TZIC_S, stm32h533::GTZC1_TZIC and 9 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzic_fcr1_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::wo,
+               groov::field<"clptim2f", bool, 31, 31>,
+               groov::field<"cdtsf", bool, 30, 30>,
+               groov::field<"cuart12f", bool, 29, 29>,
+               groov::field<"cuart9f", bool, 28, 28>,
+               groov::field<"cuart8f", bool, 27, 27>,
+               groov::field<"cuart7f", bool, 26, 26>,
+               groov::field<"cdac1f", bool, 25, 25>,
+               groov::field<"chdmicecf", bool, 24, 24>,
+               groov::field<"cusart11f", bool, 23, 23>,
+               groov::field<"cusart10f", bool, 22, 22>,
+               groov::field<"cusart6f", bool, 21, 21>,
+               groov::field<"ccrsf", bool, 20, 20>,
+               groov::field<"ci3c1f", bool, 19, 19>,
+               groov::field<"ci2c2f", bool, 18, 18>,
+               groov::field<"ci2c1f", bool, 17, 17>,
+               groov::field<"cuart5f", bool, 16, 16>,
+               groov::field<"cuart4f", bool, 15, 15>,
+               groov::field<"cusart3f", bool, 14, 14>,
+               groov::field<"cusart2f", bool, 13, 13>,
+               groov::field<"cspi3f", bool, 12, 12>,
+               groov::field<"cspi2f", bool, 11, 11>,
+               groov::field<"ciwdgf", bool, 10, 10>,
+               groov::field<"cwwdgf", bool, 9, 9>,
+               groov::field<"ctim14f", bool, 8, 8>,
+               groov::field<"ctim13f", bool, 7, 7>,
+               groov::field<"ctim12f", bool, 6, 6>,
+               groov::field<"ctim7f", bool, 5, 5>,
+               groov::field<"ctim6f", bool, 4, 4>,
+               groov::field<"ctim5f", bool, 3, 3>,
+               groov::field<"ctim4f", bool, 2, 2>,
+               groov::field<"ctim3f", bool, 1, 1>,
+               groov::field<"ctim2f", bool, 0, 0>>;
+
+// GTZC1_TZIC_FCR1: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 3 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_fcr1_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -943,7 +985,7 @@ using gtzc_gtzc1_tzic_fcr1_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_fcr1_v1_tt =
+using gtzc_gtzc1_tzic_fcr1_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -978,7 +1020,7 @@ using gtzc_gtzc1_tzic_fcr1_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_fcr1_v2_tt =
+using gtzc_gtzc1_tzic_fcr1_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -996,11 +1038,46 @@ using gtzc_gtzc1_tzic_fcr1_v2_tt =
                groov::field<"ctim3f", bool, 1, 1>,
                groov::field<"ctim2f", bool, 0, 0>>;
 
-// GTZC1_TZIC_FCR2: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 3 more
+// GTZC1_TZIC_FCR2: stm32h523::GTZC1_TZIC, stm32h523::GTZC1_TZIC_S, stm32h533::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzic_fcr2_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::wo,
+               groov::field<"clptim5f", bool, 31, 31>,
+               groov::field<"clptim4f", bool, 30, 30>,
+               groov::field<"clptim3f", bool, 29, 29>,
+               groov::field<"clptim1f", bool, 28, 28>,
+               groov::field<"ci2c4f", bool, 27, 27>,
+               groov::field<"ci2c3f", bool, 26, 26>,
+               groov::field<"clpuart1f", bool, 25, 25>,
+               groov::field<"cspi5f", bool, 24, 24>,
+               groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
+               groov::field<"cusbf", bool, 19, 19>,
+               groov::field<"csai2f", bool, 18, 18>,
+               groov::field<"csai1f", bool, 17, 17>,
+               groov::field<"cspi6f", bool, 16, 16>,
+               groov::field<"cspi4f", bool, 15, 15>,
+               groov::field<"ctim17f", bool, 14, 14>,
+               groov::field<"ctim16f", bool, 13, 13>,
+               groov::field<"ctim15f", bool, 12, 12>,
+               groov::field<"cusart1f", bool, 11, 11>,
+               groov::field<"ctim8f", bool, 10, 10>,
+               groov::field<"cspi1f", bool, 9, 9>,
+               groov::field<"ctim1f", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
+               groov::field<"cucpdf", bool, 2, 2>,
+               groov::field<"cfdcan2f", bool, 1, 1>,
+               groov::field<"cfdcan1f", bool, 0, 0>>;
+
+// GTZC1_TZIC_FCR2: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 3 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_fcr2_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1031,11 +1108,51 @@ using gtzc_gtzc1_tzic_fcr2_v0_tt =
                groov::field<"cfdcan2f", bool, 1, 1, common::access::wo>,
                groov::field<"cfdcan1f", bool, 0, 0, common::access::wo>>;
 
+// GTZC1_TZIC_FCR2: stm32h5e4::GTZC1_TZIC, stm32h5e4::GTZC1_TZIC_S, stm32h5e5::GTZC1_TZIC and 5 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_fcr2_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::wo,
+               groov::field<"clptim5f", bool, 31, 31>,
+               groov::field<"clptim4f", bool, 30, 30>,
+               groov::field<"clptim3f", bool, 29, 29>,
+               groov::field<"clptim1f", bool, 28, 28>,
+               groov::field<"ci2c4f", bool, 27, 27>,
+               groov::field<"ci2c3f", bool, 26, 26>,
+               groov::field<"clpuart1f", bool, 25, 25>,
+               groov::field<"cspi5f", bool, 24, 24>,
+               groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
+               groov::field<"cgfxtimf", bool, 21, 21>,
+               groov::field<"cltdcf", bool, 20, 20>,
+               groov::field<"reserved1", bool, 19, 19, common::access::ro>,
+               groov::field<"csai2f", bool, 18, 18>,
+               groov::field<"csai1f", bool, 17, 17>,
+               groov::field<"cspi6f", bool, 16, 16>,
+               groov::field<"cspi4f", bool, 15, 15>,
+               groov::field<"ctim17f", bool, 14, 14>,
+               groov::field<"ctim16f", bool, 13, 13>,
+               groov::field<"ctim15f", bool, 12, 12>,
+               groov::field<"cusart1f", bool, 11, 11>,
+               groov::field<"ctim8f", bool, 10, 10>,
+               groov::field<"cspi1f", bool, 9, 9>,
+               groov::field<"ctim1f", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
+               groov::field<"cfdcan3f", bool, 5, 5>,
+               groov::field<"ccompf", bool, 4, 4>,
+               groov::field<"copampf", bool, 3, 3>,
+               groov::field<"cucpdf", bool, 2, 2>,
+               groov::field<"cfdcan2f", bool, 1, 1>,
+               groov::field<"cfdcan1f", bool, 0, 0>>;
+
 // GTZC1_TZIC_FCR2: stm32u375::GTZC1_TZIC, stm32u375::SEC_GTZC1_TZIC, stm32u385::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_fcr2_v1_tt =
+using gtzc_gtzc1_tzic_fcr2_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1063,7 +1180,7 @@ using gtzc_gtzc1_tzic_fcr2_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_fcr2_v2_tt =
+using gtzc_gtzc1_tzic_fcr2_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1085,11 +1202,45 @@ using gtzc_gtzc1_tzic_fcr2_v2_tt =
                groov::field<"cspi1f", bool, 1, 1>,
                groov::field<"ctim1f", bool, 0, 0>>;
 
-// GTZC1_TZIC_FCR3: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC
+// GTZC1_TZIC_FCR3: stm32h523::GTZC1_TZIC, stm32h523::GTZC1_TZIC_S, stm32h533::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzic_fcr3_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::wo,
+               groov::field<"reserved2", std::uint8_t, 31, 27, common::access::ro>,
+               groov::field<"cramcfgf", bool, 26, 26>,
+               groov::field<"reserved1", bool, 25, 25, common::access::ro>,
+               groov::field<"coctospi1f", bool, 24, 24>,
+               groov::field<"cfmcf", bool, 23, 23>,
+               groov::field<"csdmmc2f", bool, 22, 22>,
+               groov::field<"csdmmc1f", bool, 21, 21>,
+               groov::field<"cpkaf", bool, 20, 20>,
+               groov::field<"csaesf", bool, 19, 19>,
+               groov::field<"crngf", bool, 18, 18>,
+               groov::field<"chashf", bool, 17, 17>,
+               groov::field<"caesf", bool, 16, 16>,
+               groov::field<"cdcmif", bool, 15, 15>,
+               groov::field<"cadc12f", bool, 14, 14>,
+               groov::field<"cdcachef", bool, 13, 13>,
+               groov::field<"cicachef", bool, 12, 12>,
+               groov::field<"cethf", bool, 11, 11>,
+               groov::field<"cfmacf", bool, 10, 10>,
+               groov::field<"ccordicf", bool, 9, 9>,
+               groov::field<"ccrcf", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
+               groov::field<"ci3c2f", bool, 2, 2>,
+               groov::field<"cvrefbuff", bool, 1, 1>,
+               groov::field<"clptim6f", bool, 0, 0>>;
+
+// GTZC1_TZIC_FCR3: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_fcr3_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1120,7 +1271,7 @@ using gtzc_gtzc1_tzic_fcr3_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_fcr3_v1_tt =
+using gtzc_gtzc1_tzic_fcr3_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1152,7 +1303,7 @@ using gtzc_gtzc1_tzic_fcr3_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_fcr3_v2_tt =
+using gtzc_gtzc1_tzic_fcr3_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1181,11 +1332,53 @@ using gtzc_gtzc1_tzic_fcr3_v2_tt =
                groov::field<"cvrefbuff", bool, 1, 1, common::access::wo>,
                groov::field<"clptim6f", bool, 0, 0, common::access::wo>>;
 
+// GTZC1_TZIC_FCR3: stm32h5e4::GTZC1_TZIC, stm32h5e4::GTZC1_TZIC_S, stm32h5e5::GTZC1_TZIC and 5 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_fcr3_v4_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::wo,
+               groov::field<"cotgfsf", bool, 31, 31>,
+               groov::field<"cotghsf", bool, 30, 30>,
+               groov::field<"cjpegf", bool, 29, 29>,
+               groov::field<"cdma2df", bool, 28, 28>,
+               groov::field<"cmdf1f", bool, 27, 27>,
+               groov::field<"cramcfgf", bool, 26, 26>,
+               groov::field<"coctospi2f", bool, 25, 25>,
+               groov::field<"coctospi1f", bool, 24, 24>,
+               groov::field<"cfmcf", bool, 23, 23>,
+               groov::field<"csdmmc2f", bool, 22, 22>,
+               groov::field<"csdmmc1f", bool, 21, 21>,
+               groov::field<"cpkaf", bool, 20, 20>,
+               groov::field<"csaesf", bool, 19, 19>,
+               groov::field<"crngf", bool, 18, 18>,
+               groov::field<"chashf", bool, 17, 17>,
+               groov::field<"caesf", bool, 16, 16>,
+               groov::field<"cdcmif", bool, 15, 15>,
+               groov::field<"cadc12f", bool, 14, 14>,
+               groov::field<"cdcachef", bool, 13, 13>,
+               groov::field<"cicachef", bool, 12, 12>,
+               groov::field<"cethf", bool, 11, 11>,
+               groov::field<"cfmacf", bool, 10, 10>,
+               groov::field<"ccordicf", bool, 9, 9>,
+               groov::field<"ccrcf", bool, 8, 8>,
+               groov::field<"cadf1f", bool, 7, 7>,
+               groov::field<"cadc3f", bool, 6, 6>,
+               groov::field<"coctospimf", bool, 5, 5>,
+               groov::field<"cccbf", bool, 4, 4>,
+               groov::field<"reserved0", bool, 3, 3, common::access::ro>,
+               groov::field<"ci3c2f", bool, 2, 2>,
+               groov::field<"cvrefbuff", bool, 1, 1>,
+               groov::field<"clptim6f", bool, 0, 0>>;
+
 // GTZC1_TZIC_FCR3: stm32u375::GTZC1_TZIC, stm32u375::SEC_GTZC1_TZIC, stm32u385::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_fcr3_v3_tt =
+using gtzc_gtzc1_tzic_fcr3_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1217,7 +1410,7 @@ using gtzc_gtzc1_tzic_fcr3_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_fcr3_v4_tt =
+using gtzc_gtzc1_tzic_fcr3_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1239,11 +1432,47 @@ using gtzc_gtzc1_tzic_fcr3_v4_tt =
                groov::field<"ccrcf", bool, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
-// GTZC1_TZIC_FCR4: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 1 more
+// GTZC1_TZIC_FCR4: stm32h523::GTZC1_TZIC, stm32h523::GTZC1_TZIC_S, stm32h533::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzic_fcr4_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::wo,
+               groov::field<"reserved3", std::uint8_t, 31, 30, common::access::ro>,
+               groov::field<"cmpcbb3_regf", bool, 29, 29>,
+               groov::field<"csram3f", bool, 28, 28>,
+               groov::field<"cmpcbb2_regf", bool, 27, 27>,
+               groov::field<"csram2f", bool, 26, 26>,
+               groov::field<"cmpcbb1_regf", bool, 25, 25>,
+               groov::field<"csram1f", bool, 24, 24>,
+               groov::field<"reserved2", std::uint8_t, 23, 21, common::access::ro>,
+               groov::field<"cbkpsramf", bool, 20, 20>,
+               groov::field<"cfmc_memf", bool, 19, 19>,
+               groov::field<"coctospi1_memf", bool, 18, 18>,
+               groov::field<"ctzic1f", bool, 17, 17>,
+               groov::field<"ctzsc1f", bool, 16, 16>,
+               groov::field<"reserved1", std::uint8_t, 15, 12, common::access::ro>,
+               groov::field<"cextif", bool, 11, 11>,
+               groov::field<"crccf", bool, 10, 10>,
+               groov::field<"cpwrf", bool, 9, 9>,
+               groov::field<"ctampf", bool, 8, 8>,
+               groov::field<"crtcf", bool, 7, 7>,
+               groov::field<"csbsf", bool, 6, 6>,
+               groov::field<"reserved0", bool, 5, 5, common::access::ro>,
+               groov::field<"cotfdec1f", bool, 4, 4>,
+               groov::field<"cflashf", bool, 3, 3>,
+               groov::field<"cflash_regf", bool, 2, 2>,
+               groov::field<"cgpdma2f", bool, 1, 1>,
+               groov::field<"cgpdma1f", bool, 0, 0>>;
+
+// GTZC1_TZIC_FCR4: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_fcr4_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1278,7 +1507,7 @@ using gtzc_gtzc1_tzic_fcr4_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_fcr4_v1_tt =
+using gtzc_gtzc1_tzic_fcr4_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1310,11 +1539,51 @@ using gtzc_gtzc1_tzic_fcr4_v1_tt =
                groov::field<"cgpdma2f", bool, 1, 1, common::access::wo>,
                groov::field<"cgpdma1f", bool, 0, 0, common::access::wo>>;
 
+// GTZC1_TZIC_FCR4: stm32h5e4::GTZC1_TZIC, stm32h5e4::GTZC1_TZIC_S, stm32h5e5::GTZC1_TZIC and 5 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_fcr4_v3_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::wo,
+               groov::field<"cmpcbb5_regf", bool, 31, 31>,
+               groov::field<"csram5f", bool, 30, 30>,
+               groov::field<"cmpcbb3_regf", bool, 29, 29>,
+               groov::field<"csram3f", bool, 28, 28>,
+               groov::field<"cmpcbb2_regf", bool, 27, 27>,
+               groov::field<"csram2f", bool, 26, 26>,
+               groov::field<"cmpcbb1_regf", bool, 25, 25>,
+               groov::field<"csram1f", bool, 24, 24>,
+               groov::field<"cmpcbb4_regf", bool, 23, 23>,
+               groov::field<"csram4f", bool, 22, 22>,
+               groov::field<"coctospi2_memf", bool, 21, 21>,
+               groov::field<"cbkpsramf", bool, 20, 20>,
+               groov::field<"cfmc_memf", bool, 19, 19>,
+               groov::field<"coctospi1_memf", bool, 18, 18>,
+               groov::field<"ctzic1f", bool, 17, 17>,
+               groov::field<"ctzsc1f", bool, 16, 16>,
+               groov::field<"reserved0", std::uint8_t, 15, 13, common::access::ro>,
+               groov::field<"cplay1f", bool, 12, 12>,
+               groov::field<"cextif", bool, 11, 11>,
+               groov::field<"crccf", bool, 10, 10>,
+               groov::field<"cpwrf", bool, 9, 9>,
+               groov::field<"ctampf", bool, 8, 8>,
+               groov::field<"crtcf", bool, 7, 7>,
+               groov::field<"csbsf", bool, 6, 6>,
+               groov::field<"cotfdec2f", bool, 5, 5>,
+               groov::field<"cotfdec1f", bool, 4, 4>,
+               groov::field<"cflashf", bool, 3, 3>,
+               groov::field<"cflash_regf", bool, 2, 2>,
+               groov::field<"cgpdma2f", bool, 1, 1>,
+               groov::field<"cgpdma1f", bool, 0, 0>>;
+
 // GTZC1_TZIC_FCR4: stm32u375::GTZC1_TZIC, stm32u375::SEC_GTZC1_TZIC, stm32u385::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_fcr4_v2_tt =
+using gtzc_gtzc1_tzic_fcr4_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1342,7 +1611,7 @@ using gtzc_gtzc1_tzic_fcr4_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_fcr4_v3_tt =
+using gtzc_gtzc1_tzic_fcr4_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1369,11 +1638,52 @@ using gtzc_gtzc1_tzic_fcr4_v3_tt =
                groov::field<"cflashf", bool, 1, 1, common::access::wo>,
                groov::field<"cgpdma1f", bool, 0, 0, common::access::wo>>;
 
-// GTZC1_TZIC_IER1: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 3 more
+// GTZC1_TZIC_IER1: stm32h523::GTZC1_TZIC, stm32h523::GTZC1_TZIC_S, stm32h533::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzic_ier1_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"lptim2ie", common::bit_enable, 31, 31>,
+               groov::field<"dtsie", common::bit_enable, 30, 30>,
+               groov::field<"uart12ie", common::bit_enable, 29, 29>,
+               groov::field<"uart9ie", common::bit_enable, 28, 28>,
+               groov::field<"uart8ie", common::bit_enable, 27, 27>,
+               groov::field<"uart7ie", common::bit_enable, 26, 26>,
+               groov::field<"dac1ie", common::bit_enable, 25, 25>,
+               groov::field<"hdmicecie", common::bit_enable, 24, 24>,
+               groov::field<"usart11ie", common::bit_enable, 23, 23>,
+               groov::field<"usart10ie", common::bit_enable, 22, 22>,
+               groov::field<"usart6ie", common::bit_enable, 21, 21>,
+               groov::field<"crsie", common::bit_enable, 20, 20>,
+               groov::field<"i3c1ie", common::bit_enable, 19, 19>,
+               groov::field<"i2c2ie", common::bit_enable, 18, 18>,
+               groov::field<"i2c1ie", common::bit_enable, 17, 17>,
+               groov::field<"uart5ie", common::bit_enable, 16, 16>,
+               groov::field<"uart4ie", common::bit_enable, 15, 15>,
+               groov::field<"usart3ie", common::bit_enable, 14, 14>,
+               groov::field<"usart2ie", common::bit_enable, 13, 13>,
+               groov::field<"spi3ie", common::bit_enable, 12, 12>,
+               groov::field<"spi2ie", common::bit_enable, 11, 11>,
+               groov::field<"iwdgie", common::bit_enable, 10, 10>,
+               groov::field<"wwdgie", common::bit_enable, 9, 9>,
+               groov::field<"reserved0", std::uint8_t, 8, 7, common::access::ro>,
+               groov::field<"tim12ie", common::bit_enable, 6, 6>,
+               groov::field<"tim7ie", common::bit_enable, 5, 5>,
+               groov::field<"tim6ie", common::bit_enable, 4, 4>,
+               groov::field<"tim5ie", common::bit_enable, 3, 3>,
+               groov::field<"tim4ie", common::bit_enable, 2, 2>,
+               groov::field<"tim3ie", common::bit_enable, 1, 1>,
+               groov::field<"tim2ie", common::bit_enable, 0, 0>>;
+
+// GTZC1_TZIC_IER1: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 11 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_ier1_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1415,7 +1725,7 @@ using gtzc_gtzc1_tzic_ier1_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_ier1_v1_tt =
+using gtzc_gtzc1_tzic_ier1_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1450,7 +1760,7 @@ using gtzc_gtzc1_tzic_ier1_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_ier1_v2_tt =
+using gtzc_gtzc1_tzic_ier1_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1468,11 +1778,44 @@ using gtzc_gtzc1_tzic_ier1_v2_tt =
                groov::field<"tim3ie", common::bit_enable, 1, 1>,
                groov::field<"tim2ie", common::bit_enable, 0, 0>>;
 
-// GTZC1_TZIC_IER2: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 3 more
+// GTZC1_TZIC_IER2: stm32h523::GTZC1_TZIC, stm32h523::GTZC1_TZIC_S, stm32h533::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzic_ier2_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"lptim5ie", common::bit_enable, 31, 31>,
+               groov::field<"lptim4ie", common::bit_enable, 30, 30>,
+               groov::field<"lptim3ie", common::bit_enable, 29, 29>,
+               groov::field<"lptim1ie", common::bit_enable, 28, 28>,
+               groov::field<"reserved3", bool, 27, 27, common::access::ro>,
+               groov::field<"i2c3ie", common::bit_enable, 26, 26>,
+               groov::field<"lpuart1ie", common::bit_enable, 25, 25>,
+               groov::field<"reserved2", std::uint8_t, 24, 20, common::access::ro>,
+               groov::field<"usbie", common::bit_enable, 19, 19>,
+               groov::field<"sai2ie", common::bit_enable, 18, 18>,
+               groov::field<"sai1ie", common::bit_enable, 17, 17>,
+               groov::field<"spi6ie", common::bit_enable, 16, 16>,
+               groov::field<"spi4ie", common::bit_enable, 15, 15>,
+               groov::field<"reserved1", std::uint8_t, 14, 13, common::access::ro>,
+               groov::field<"tim15ie", common::bit_enable, 12, 12>,
+               groov::field<"usart1ie", common::bit_enable, 11, 11>,
+               groov::field<"tim8ie", common::bit_enable, 10, 10>,
+               groov::field<"spi1ie", common::bit_enable, 9, 9>,
+               groov::field<"tim1ie", common::bit_enable, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
+               groov::field<"ucpdie", common::bit_enable, 2, 2>,
+               groov::field<"fdcan2ie", common::bit_enable, 1, 1>,
+               groov::field<"fdcan1ie", common::bit_enable, 0, 0>>;
+
+// GTZC1_TZIC_IER2: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 3 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_ier2_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1503,11 +1846,51 @@ using gtzc_gtzc1_tzic_ier2_v0_tt =
                groov::field<"fdcan2ie", common::bit_enable, 1, 1>,
                groov::field<"fdcan1ie", common::bit_enable, 0, 0>>;
 
+// GTZC1_TZIC_IER2: stm32h5e4::GTZC1_TZIC, stm32h5e4::GTZC1_TZIC_S, stm32h5e5::GTZC1_TZIC and 5 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_ier2_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"lptim5ie", common::bit_enable, 31, 31>,
+               groov::field<"lptim4ie", common::bit_enable, 30, 30>,
+               groov::field<"lptim3ie", common::bit_enable, 29, 29>,
+               groov::field<"lptim1ie", common::bit_enable, 28, 28>,
+               groov::field<"i2c4ie", common::bit_enable, 27, 27>,
+               groov::field<"i2c3ie", common::bit_enable, 26, 26>,
+               groov::field<"lpuart1ie", common::bit_enable, 25, 25>,
+               groov::field<"spi5ie", common::bit_enable, 24, 24>,
+               groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
+               groov::field<"gfxtimie", common::bit_enable, 21, 21>,
+               groov::field<"ltdcie", common::bit_enable, 20, 20>,
+               groov::field<"reserved1", bool, 19, 19, common::access::ro>,
+               groov::field<"sai2ie", common::bit_enable, 18, 18>,
+               groov::field<"sai1ie", common::bit_enable, 17, 17>,
+               groov::field<"spi6ie", common::bit_enable, 16, 16>,
+               groov::field<"spi4ie", common::bit_enable, 15, 15>,
+               groov::field<"tim17ie", common::bit_enable, 14, 14>,
+               groov::field<"tim16ie", common::bit_enable, 13, 13>,
+               groov::field<"tim15ie", common::bit_enable, 12, 12>,
+               groov::field<"usart1ie", common::bit_enable, 11, 11>,
+               groov::field<"tim8ie", common::bit_enable, 10, 10>,
+               groov::field<"spi1ie", common::bit_enable, 9, 9>,
+               groov::field<"tim1ie", common::bit_enable, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
+               groov::field<"fdcan3ie", common::bit_enable, 5, 5>,
+               groov::field<"compie", common::bit_enable, 4, 4>,
+               groov::field<"opampie", common::bit_enable, 3, 3>,
+               groov::field<"ucpdie", common::bit_enable, 2, 2>,
+               groov::field<"fdcan2ie", common::bit_enable, 1, 1>,
+               groov::field<"fdcan1ie", common::bit_enable, 0, 0>>;
+
 // GTZC1_TZIC_IER2: stm32u375::GTZC1_TZIC, stm32u375::SEC_GTZC1_TZIC, stm32u385::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_ier2_v1_tt =
+using gtzc_gtzc1_tzic_ier2_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1535,7 +1918,7 @@ using gtzc_gtzc1_tzic_ier2_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_ier2_v2_tt =
+using gtzc_gtzc1_tzic_ier2_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1557,11 +1940,45 @@ using gtzc_gtzc1_tzic_ier2_v2_tt =
                groov::field<"spi1ie", common::bit_enable, 1, 1>,
                groov::field<"tim1ie", common::bit_enable, 0, 0>>;
 
-// GTZC1_TZIC_IER3: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC
+// GTZC1_TZIC_IER3: stm32h523::GTZC1_TZIC, stm32h523::GTZC1_TZIC_S, stm32h533::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzic_ier3_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint8_t, 31, 27, common::access::ro>,
+               groov::field<"ramcfgie", common::bit_enable, 26, 26>,
+               groov::field<"reserved2", bool, 25, 25, common::access::ro>,
+               groov::field<"octospi1ie", common::bit_enable, 24, 24>,
+               groov::field<"fmcie", common::bit_enable, 23, 23>,
+               groov::field<"reserved1", bool, 22, 22, common::access::ro>,
+               groov::field<"sdmmc1ie", common::bit_enable, 21, 21>,
+               groov::field<"pkaie", common::bit_enable, 20, 20>,
+               groov::field<"saesie", common::bit_enable, 19, 19>,
+               groov::field<"rngie", common::bit_enable, 18, 18>,
+               groov::field<"hashie", common::bit_enable, 17, 17>,
+               groov::field<"aesie", common::bit_enable, 16, 16>,
+               groov::field<"dcmiie", common::bit_enable, 15, 15>,
+               groov::field<"adc12ie", common::bit_enable, 14, 14>,
+               groov::field<"dcacheie", common::bit_enable, 13, 13>,
+               groov::field<"icacheie", common::bit_enable, 12, 12>,
+               groov::field<"ethie", common::bit_enable, 11, 11>,
+               groov::field<"fmacie", common::bit_enable, 10, 10>,
+               groov::field<"cordicie", common::bit_enable, 9, 9>,
+               groov::field<"crcie", common::bit_enable, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
+               groov::field<"i3c2ie", common::bit_enable, 2, 2>,
+               groov::field<"vrefbufie", common::bit_enable, 1, 1>,
+               groov::field<"lptim6ie", common::bit_enable, 0, 0>>;
+
+// GTZC1_TZIC_IER3: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_ier3_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1592,7 +2009,7 @@ using gtzc_gtzc1_tzic_ier3_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_ier3_v1_tt =
+using gtzc_gtzc1_tzic_ier3_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1624,7 +2041,7 @@ using gtzc_gtzc1_tzic_ier3_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_ier3_v2_tt =
+using gtzc_gtzc1_tzic_ier3_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1653,11 +2070,53 @@ using gtzc_gtzc1_tzic_ier3_v2_tt =
                groov::field<"vrefbufie", common::bit_enable, 1, 1>,
                groov::field<"lptim6ie", common::bit_enable, 0, 0>>;
 
+// GTZC1_TZIC_IER3: stm32h5e4::GTZC1_TZIC, stm32h5e4::GTZC1_TZIC_S, stm32h5e5::GTZC1_TZIC and 5 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_ier3_v4_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"otgfsie", common::bit_enable, 31, 31>,
+               groov::field<"otghsie", common::bit_enable, 30, 30>,
+               groov::field<"jpegie", common::bit_enable, 29, 29>,
+               groov::field<"dma2die", common::bit_enable, 28, 28>,
+               groov::field<"mdf1ie", common::bit_enable, 27, 27>,
+               groov::field<"ramcfgie", common::bit_enable, 26, 26>,
+               groov::field<"octospi2ie", common::bit_enable, 25, 25>,
+               groov::field<"octospi1ie", common::bit_enable, 24, 24>,
+               groov::field<"fmcie", common::bit_enable, 23, 23>,
+               groov::field<"sdmmc2ie", common::bit_enable, 22, 22>,
+               groov::field<"sdmmc1ie", common::bit_enable, 21, 21>,
+               groov::field<"pkaie", common::bit_enable, 20, 20>,
+               groov::field<"saesie", common::bit_enable, 19, 19>,
+               groov::field<"rngie", common::bit_enable, 18, 18>,
+               groov::field<"hashie", common::bit_enable, 17, 17>,
+               groov::field<"aesie", common::bit_enable, 16, 16>,
+               groov::field<"dcmiie", common::bit_enable, 15, 15>,
+               groov::field<"adc12ie", common::bit_enable, 14, 14>,
+               groov::field<"dcacheie", common::bit_enable, 13, 13>,
+               groov::field<"icacheie", common::bit_enable, 12, 12>,
+               groov::field<"ethie", common::bit_enable, 11, 11>,
+               groov::field<"fmacie", common::bit_enable, 10, 10>,
+               groov::field<"cordicie", common::bit_enable, 9, 9>,
+               groov::field<"crcie", common::bit_enable, 8, 8>,
+               groov::field<"adf1ie", common::bit_enable, 7, 7>,
+               groov::field<"adc3ie", common::bit_enable, 6, 6>,
+               groov::field<"octospimie", common::bit_enable, 5, 5>,
+               groov::field<"ccbie", common::bit_enable, 4, 4>,
+               groov::field<"reserved0", bool, 3, 3, common::access::ro>,
+               groov::field<"i3c2ie", common::bit_enable, 2, 2>,
+               groov::field<"vrefbufie", common::bit_enable, 1, 1>,
+               groov::field<"lptim6ie", common::bit_enable, 0, 0>>;
+
 // GTZC1_TZIC_IER3: stm32u375::GTZC1_TZIC, stm32u375::SEC_GTZC1_TZIC, stm32u385::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_ier3_v3_tt =
+using gtzc_gtzc1_tzic_ier3_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1689,7 +2148,7 @@ using gtzc_gtzc1_tzic_ier3_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_ier3_v4_tt =
+using gtzc_gtzc1_tzic_ier3_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1711,46 +2170,11 @@ using gtzc_gtzc1_tzic_ier3_v4_tt =
                groov::field<"crcie", common::bit_enable, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
-// GTZC1_TZIC_IER4: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 1 more
+// GTZC1_TZIC_IER4: stm32h523::GTZC1_TZIC, stm32h523::GTZC1_TZIC_S, stm32h533::GTZC1_TZIC and 3 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzic_ier4_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             baseaddress + offset,
-             common::access::rw,
-               groov::field<"reserved3", std::uint8_t, 31, 30, common::access::ro>,
-               groov::field<"mpcbb3_regie", common::bit_enable, 29, 29>,
-               groov::field<"sram3ie", common::bit_enable, 28, 28>,
-               groov::field<"mpcbb2_regie", common::bit_enable, 27, 27>,
-               groov::field<"sram2ie", common::bit_enable, 26, 26>,
-               groov::field<"mpcbb1_regie", common::bit_enable, 25, 25>,
-               groov::field<"sram1ie", common::bit_enable, 24, 24>,
-               groov::field<"reserved2", std::uint8_t, 23, 21, common::access::ro>,
-               groov::field<"bkpsramie", common::bit_enable, 20, 20>,
-               groov::field<"fmc_memie", common::bit_enable, 19, 19>,
-               groov::field<"octospi1_memie", common::bit_enable, 18, 18>,
-               groov::field<"tzic1ie", common::bit_enable, 17, 17>,
-               groov::field<"tzsc1ie", common::bit_enable, 16, 16>,
-               groov::field<"reserved1", std::uint8_t, 15, 12, common::access::ro>,
-               groov::field<"extiie", common::bit_enable, 11, 11>,
-               groov::field<"rccie", common::bit_enable, 10, 10>,
-               groov::field<"pwrie", common::bit_enable, 9, 9>,
-               groov::field<"tampie", common::bit_enable, 8, 8>,
-               groov::field<"rtcie", common::bit_enable, 7, 7>,
-               groov::field<"sbsie", common::bit_enable, 6, 6>,
-               groov::field<"reserved0", std::uint8_t, 5, 4, common::access::ro>,
-               groov::field<"flashie", common::bit_enable, 3, 3>,
-               groov::field<"flash_regie", common::bit_enable, 2, 2>,
-               groov::field<"gpdma2ie", common::bit_enable, 1, 1>,
-               groov::field<"gpdma1ie", common::bit_enable, 0, 0>>;
-
-// GTZC1_TZIC_IER4: stm32h573::GTZC1_TZIC, stm32h573::SEC_GTZC1_TZIC
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using gtzc_gtzc1_tzic_ier4_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1782,11 +2206,86 @@ using gtzc_gtzc1_tzic_ier4_v1_tt =
                groov::field<"gpdma2ie", common::bit_enable, 1, 1>,
                groov::field<"gpdma1ie", common::bit_enable, 0, 0>>;
 
-// GTZC1_TZIC_IER4: stm32u375::GTZC1_TZIC, stm32u375::SEC_GTZC1_TZIC, stm32u385::GTZC1_TZIC and 1 more
+// GTZC1_TZIC_IER4: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_ier4_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint8_t, 31, 30, common::access::ro>,
+               groov::field<"mpcbb3_regie", common::bit_enable, 29, 29>,
+               groov::field<"sram3ie", common::bit_enable, 28, 28>,
+               groov::field<"mpcbb2_regie", common::bit_enable, 27, 27>,
+               groov::field<"sram2ie", common::bit_enable, 26, 26>,
+               groov::field<"mpcbb1_regie", common::bit_enable, 25, 25>,
+               groov::field<"sram1ie", common::bit_enable, 24, 24>,
+               groov::field<"reserved2", std::uint8_t, 23, 21, common::access::ro>,
+               groov::field<"bkpsramie", common::bit_enable, 20, 20>,
+               groov::field<"fmc_memie", common::bit_enable, 19, 19>,
+               groov::field<"octospi1_memie", common::bit_enable, 18, 18>,
+               groov::field<"tzic1ie", common::bit_enable, 17, 17>,
+               groov::field<"tzsc1ie", common::bit_enable, 16, 16>,
+               groov::field<"reserved1", std::uint8_t, 15, 12, common::access::ro>,
+               groov::field<"extiie", common::bit_enable, 11, 11>,
+               groov::field<"rccie", common::bit_enable, 10, 10>,
+               groov::field<"pwrie", common::bit_enable, 9, 9>,
+               groov::field<"tampie", common::bit_enable, 8, 8>,
+               groov::field<"rtcie", common::bit_enable, 7, 7>,
+               groov::field<"sbsie", common::bit_enable, 6, 6>,
+               groov::field<"reserved0", std::uint8_t, 5, 4, common::access::ro>,
+               groov::field<"flashie", common::bit_enable, 3, 3>,
+               groov::field<"flash_regie", common::bit_enable, 2, 2>,
+               groov::field<"gpdma2ie", common::bit_enable, 1, 1>,
+               groov::field<"gpdma1ie", common::bit_enable, 0, 0>>;
+
+// GTZC1_TZIC_IER4: stm32h5e4::GTZC1_TZIC, stm32h5e4::GTZC1_TZIC_S, stm32h5e5::GTZC1_TZIC and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzic_ier4_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"mpcbb5_regie", common::bit_enable, 31, 31>,
+               groov::field<"sram5ie", common::bit_enable, 30, 30>,
+               groov::field<"mpcbb3_regie", common::bit_enable, 29, 29>,
+               groov::field<"sram3ie", common::bit_enable, 28, 28>,
+               groov::field<"mpcbb2_regie", common::bit_enable, 27, 27>,
+               groov::field<"sram2ie", common::bit_enable, 26, 26>,
+               groov::field<"mpcbb1_regie", common::bit_enable, 25, 25>,
+               groov::field<"sram1ie", common::bit_enable, 24, 24>,
+               groov::field<"mpcbb4_regie", common::bit_enable, 23, 23>,
+               groov::field<"sram4ie", common::bit_enable, 22, 22>,
+               groov::field<"octospi2_memie", common::bit_enable, 21, 21>,
+               groov::field<"bkpsramie", common::bit_enable, 20, 20>,
+               groov::field<"fmc_memie", common::bit_enable, 19, 19>,
+               groov::field<"octospi1_memie", common::bit_enable, 18, 18>,
+               groov::field<"tzic1ie", common::bit_enable, 17, 17>,
+               groov::field<"tzsc1ie", common::bit_enable, 16, 16>,
+               groov::field<"reserved0", std::uint8_t, 15, 13, common::access::ro>,
+               groov::field<"play1ie", common::bit_enable, 12, 12>,
+               groov::field<"extiie", common::bit_enable, 11, 11>,
+               groov::field<"rccie", common::bit_enable, 10, 10>,
+               groov::field<"pwrie", common::bit_enable, 9, 9>,
+               groov::field<"tampie", common::bit_enable, 8, 8>,
+               groov::field<"rtcie", common::bit_enable, 7, 7>,
+               groov::field<"sbsie", common::bit_enable, 6, 6>,
+               groov::field<"otfdec2ie", common::bit_enable, 5, 5>,
+               groov::field<"otfdec1ie", common::bit_enable, 4, 4>,
+               groov::field<"flashie", common::bit_enable, 3, 3>,
+               groov::field<"flash_regie", common::bit_enable, 2, 2>,
+               groov::field<"gpdma2ie", common::bit_enable, 1, 1>,
+               groov::field<"gpdma1ie", common::bit_enable, 0, 0>>;
+
+// GTZC1_TZIC_IER4: stm32u375::GTZC1_TZIC, stm32u375::SEC_GTZC1_TZIC, stm32u385::GTZC1_TZIC and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_ier4_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1814,7 +2313,7 @@ using gtzc_gtzc1_tzic_ier4_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_ier4_v3_tt =
+using gtzc_gtzc1_tzic_ier4_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1841,11 +2340,52 @@ using gtzc_gtzc1_tzic_ier4_v3_tt =
                groov::field<"flashie", common::bit_enable, 1, 1>,
                groov::field<"gpdma1ie", common::bit_enable, 0, 0>>;
 
-// GTZC1_TZIC_SR1: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 3 more
+// GTZC1_TZIC_SR1: stm32h523::GTZC1_TZIC, stm32h523::GTZC1_TZIC_S, stm32h533::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzic_sr1_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"lptim2f", bool, 31, 31>,
+               groov::field<"dtsf", bool, 30, 30>,
+               groov::field<"uart12f", bool, 29, 29>,
+               groov::field<"uart9f", bool, 28, 28>,
+               groov::field<"uart8f", bool, 27, 27>,
+               groov::field<"uart7f", bool, 26, 26>,
+               groov::field<"dac1f", bool, 25, 25>,
+               groov::field<"hdmicecf", bool, 24, 24>,
+               groov::field<"usart11f", bool, 23, 23>,
+               groov::field<"usart10f", bool, 22, 22>,
+               groov::field<"usart6f", bool, 21, 21>,
+               groov::field<"crsf", bool, 20, 20>,
+               groov::field<"i3c1f", bool, 19, 19>,
+               groov::field<"i2c2f", bool, 18, 18>,
+               groov::field<"i2c1f", bool, 17, 17>,
+               groov::field<"uart5f", bool, 16, 16>,
+               groov::field<"uart4f", bool, 15, 15>,
+               groov::field<"usart3f", bool, 14, 14>,
+               groov::field<"usart2f", bool, 13, 13>,
+               groov::field<"spi3f", bool, 12, 12>,
+               groov::field<"spi2f", bool, 11, 11>,
+               groov::field<"iwdgf", bool, 10, 10>,
+               groov::field<"wwdgf", bool, 9, 9>,
+               groov::field<"reserved0", std::uint8_t, 8, 7>,
+               groov::field<"tim12f", bool, 6, 6>,
+               groov::field<"tim7f", bool, 5, 5>,
+               groov::field<"tim6f", bool, 4, 4>,
+               groov::field<"tim5f", bool, 3, 3>,
+               groov::field<"tim4f", bool, 2, 2>,
+               groov::field<"tim3f", bool, 1, 1>,
+               groov::field<"tim2f", bool, 0, 0>>;
+
+// GTZC1_TZIC_SR1: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 3 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_sr1_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1883,11 +2423,53 @@ using gtzc_gtzc1_tzic_sr1_v0_tt =
                groov::field<"tim3f", bool, 1, 1, common::access::ro>,
                groov::field<"tim2f", bool, 0, 0, common::access::ro>>;
 
+// GTZC1_TZIC_SR1: stm32h5e4::GTZC1_TZIC, stm32h5e4::GTZC1_TZIC_S, stm32h5e5::GTZC1_TZIC and 5 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_sr1_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"lptim2f", bool, 31, 31>,
+               groov::field<"dtsf", bool, 30, 30>,
+               groov::field<"uart12f", bool, 29, 29>,
+               groov::field<"uart9f", bool, 28, 28>,
+               groov::field<"uart8f", bool, 27, 27>,
+               groov::field<"uart7f", bool, 26, 26>,
+               groov::field<"dac1f", bool, 25, 25>,
+               groov::field<"hdmicecf", bool, 24, 24>,
+               groov::field<"usart11f", bool, 23, 23>,
+               groov::field<"usart10f", bool, 22, 22>,
+               groov::field<"usart6f", bool, 21, 21>,
+               groov::field<"crsf", bool, 20, 20>,
+               groov::field<"i3c1f", bool, 19, 19>,
+               groov::field<"i2c2f", bool, 18, 18>,
+               groov::field<"i2c1f", bool, 17, 17>,
+               groov::field<"uart5f", bool, 16, 16>,
+               groov::field<"uart4f", bool, 15, 15>,
+               groov::field<"usart3f", bool, 14, 14>,
+               groov::field<"usart2f", bool, 13, 13>,
+               groov::field<"spi3f", bool, 12, 12>,
+               groov::field<"spi2f", bool, 11, 11>,
+               groov::field<"iwdgf", bool, 10, 10>,
+               groov::field<"wwdgf", bool, 9, 9>,
+               groov::field<"tim14f", bool, 8, 8>,
+               groov::field<"tim13f", bool, 7, 7>,
+               groov::field<"tim12f", bool, 6, 6>,
+               groov::field<"tim7f", bool, 5, 5>,
+               groov::field<"tim6f", bool, 4, 4>,
+               groov::field<"tim5f", bool, 3, 3>,
+               groov::field<"tim4f", bool, 2, 2>,
+               groov::field<"tim3f", bool, 1, 1>,
+               groov::field<"tim2f", bool, 0, 0>>;
+
 // GTZC1_TZIC_SR1: stm32u375::GTZC1_TZIC, stm32u375::SEC_GTZC1_TZIC, stm32u385::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_sr1_v1_tt =
+using gtzc_gtzc1_tzic_sr1_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1922,7 +2504,7 @@ using gtzc_gtzc1_tzic_sr1_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_sr1_v2_tt =
+using gtzc_gtzc1_tzic_sr1_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1940,11 +2522,44 @@ using gtzc_gtzc1_tzic_sr1_v2_tt =
                groov::field<"tim3f", bool, 1, 1>,
                groov::field<"tim2f", bool, 0, 0>>;
 
-// GTZC1_TZIC_SR2: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 3 more
+// GTZC1_TZIC_SR2: stm32h523::GTZC1_TZIC, stm32h523::GTZC1_TZIC_S, stm32h533::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzic_sr2_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"lptim5f", bool, 31, 31>,
+               groov::field<"lptim4f", bool, 30, 30>,
+               groov::field<"lptim3f", bool, 29, 29>,
+               groov::field<"lptim1f", bool, 28, 28>,
+               groov::field<"reserved3", bool, 27, 27>,
+               groov::field<"i2c3f", bool, 26, 26>,
+               groov::field<"lpuart1f", bool, 25, 25>,
+               groov::field<"reserved2", std::uint8_t, 24, 20>,
+               groov::field<"usbf", bool, 19, 19>,
+               groov::field<"sai2f", bool, 18, 18>,
+               groov::field<"sai1f", bool, 17, 17>,
+               groov::field<"spi6f", bool, 16, 16>,
+               groov::field<"spi4f", bool, 15, 15>,
+               groov::field<"reserved1", std::uint8_t, 14, 13>,
+               groov::field<"tim15f", bool, 12, 12>,
+               groov::field<"usart1f", bool, 11, 11>,
+               groov::field<"tim8f", bool, 10, 10>,
+               groov::field<"spi1f", bool, 9, 9>,
+               groov::field<"tim1f", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 3>,
+               groov::field<"ucpdf", bool, 2, 2>,
+               groov::field<"fdcan2f", bool, 1, 1>,
+               groov::field<"fdcan1f", bool, 0, 0>>;
+
+// GTZC1_TZIC_SR2: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 3 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_sr2_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -1975,11 +2590,51 @@ using gtzc_gtzc1_tzic_sr2_v0_tt =
                groov::field<"fdcan2f", bool, 1, 1, common::access::ro>,
                groov::field<"fdcan1f", bool, 0, 0, common::access::ro>>;
 
+// GTZC1_TZIC_SR2: stm32h5e4::GTZC1_TZIC, stm32h5e4::GTZC1_TZIC_S, stm32h5e5::GTZC1_TZIC and 5 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_sr2_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"lptim5f", bool, 31, 31>,
+               groov::field<"lptim4f", bool, 30, 30>,
+               groov::field<"lptim3f", bool, 29, 29>,
+               groov::field<"lptim1f", bool, 28, 28>,
+               groov::field<"i2c4f", bool, 27, 27>,
+               groov::field<"i2c3f", bool, 26, 26>,
+               groov::field<"lpuart1f", bool, 25, 25>,
+               groov::field<"spi5f", bool, 24, 24>,
+               groov::field<"reserved2", std::uint8_t, 23, 22>,
+               groov::field<"gfxtimf", bool, 21, 21>,
+               groov::field<"ltdcf", bool, 20, 20>,
+               groov::field<"reserved1", bool, 19, 19>,
+               groov::field<"sai2f", bool, 18, 18>,
+               groov::field<"sai1f", bool, 17, 17>,
+               groov::field<"spi6f", bool, 16, 16>,
+               groov::field<"spi4f", bool, 15, 15>,
+               groov::field<"tim17f", bool, 14, 14>,
+               groov::field<"tim16f", bool, 13, 13>,
+               groov::field<"tim15f", bool, 12, 12>,
+               groov::field<"usart1f", bool, 11, 11>,
+               groov::field<"tim8f", bool, 10, 10>,
+               groov::field<"spi1f", bool, 9, 9>,
+               groov::field<"tim1f", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 6>,
+               groov::field<"fdcan3f", bool, 5, 5>,
+               groov::field<"compf", bool, 4, 4>,
+               groov::field<"opampf", bool, 3, 3>,
+               groov::field<"ucpdf", bool, 2, 2>,
+               groov::field<"fdcan2f", bool, 1, 1>,
+               groov::field<"fdcan1f", bool, 0, 0>>;
+
 // GTZC1_TZIC_SR2: stm32u375::GTZC1_TZIC, stm32u375::SEC_GTZC1_TZIC, stm32u385::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_sr2_v1_tt =
+using gtzc_gtzc1_tzic_sr2_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2007,7 +2662,7 @@ using gtzc_gtzc1_tzic_sr2_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_sr2_v2_tt =
+using gtzc_gtzc1_tzic_sr2_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2029,11 +2684,45 @@ using gtzc_gtzc1_tzic_sr2_v2_tt =
                groov::field<"spi1f", bool, 1, 1>,
                groov::field<"tim1f", bool, 0, 0>>;
 
-// GTZC1_TZIC_SR3: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC
+// GTZC1_TZIC_SR3: stm32h523::GTZC1_TZIC, stm32h523::GTZC1_TZIC_S, stm32h533::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzic_sr3_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved3", std::uint8_t, 31, 27>,
+               groov::field<"ramcfgf", bool, 26, 26>,
+               groov::field<"reserved2", bool, 25, 25>,
+               groov::field<"octospi1f", bool, 24, 24>,
+               groov::field<"fmcf", bool, 23, 23>,
+               groov::field<"reserved1", bool, 22, 22>,
+               groov::field<"sdmmc1f", bool, 21, 21>,
+               groov::field<"pkaf", bool, 20, 20>,
+               groov::field<"saesf", bool, 19, 19>,
+               groov::field<"rngf", bool, 18, 18>,
+               groov::field<"hashf", bool, 17, 17>,
+               groov::field<"aesf", bool, 16, 16>,
+               groov::field<"dcmif", bool, 15, 15>,
+               groov::field<"adc12f", bool, 14, 14>,
+               groov::field<"dcachef", bool, 13, 13>,
+               groov::field<"icachef", bool, 12, 12>,
+               groov::field<"ethf", bool, 11, 11>,
+               groov::field<"fmacf", bool, 10, 10>,
+               groov::field<"cordicf", bool, 9, 9>,
+               groov::field<"crcf", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 3>,
+               groov::field<"i3c2f", bool, 2, 2>,
+               groov::field<"vrefbuff", bool, 1, 1>,
+               groov::field<"lptim6f", bool, 0, 0>>;
+
+// GTZC1_TZIC_SR3: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_sr3_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2064,7 +2753,7 @@ using gtzc_gtzc1_tzic_sr3_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_sr3_v1_tt =
+using gtzc_gtzc1_tzic_sr3_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2096,7 +2785,7 @@ using gtzc_gtzc1_tzic_sr3_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_sr3_v2_tt =
+using gtzc_gtzc1_tzic_sr3_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2125,11 +2814,53 @@ using gtzc_gtzc1_tzic_sr3_v2_tt =
                groov::field<"vrefbuff", bool, 1, 1, common::access::ro>,
                groov::field<"lptim6f", bool, 0, 0, common::access::ro>>;
 
+// GTZC1_TZIC_SR3: stm32h5e4::GTZC1_TZIC, stm32h5e4::GTZC1_TZIC_S, stm32h5e5::GTZC1_TZIC and 5 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_sr3_v4_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"otgfsf", bool, 31, 31>,
+               groov::field<"otghsf", bool, 30, 30>,
+               groov::field<"jpegf", bool, 29, 29>,
+               groov::field<"dma2df", bool, 28, 28>,
+               groov::field<"mdf1f", bool, 27, 27>,
+               groov::field<"ramcfgf", bool, 26, 26>,
+               groov::field<"octospi2f", bool, 25, 25>,
+               groov::field<"octospi1f", bool, 24, 24>,
+               groov::field<"fmcf", bool, 23, 23>,
+               groov::field<"sdmmc2f", bool, 22, 22>,
+               groov::field<"sdmmc1f", bool, 21, 21>,
+               groov::field<"pkaf", bool, 20, 20>,
+               groov::field<"saesf", bool, 19, 19>,
+               groov::field<"rngf", bool, 18, 18>,
+               groov::field<"hashf", bool, 17, 17>,
+               groov::field<"aesf", bool, 16, 16>,
+               groov::field<"dcmif", bool, 15, 15>,
+               groov::field<"adc12f", bool, 14, 14>,
+               groov::field<"dcachef", bool, 13, 13>,
+               groov::field<"icachef", bool, 12, 12>,
+               groov::field<"ethf", bool, 11, 11>,
+               groov::field<"fmacf", bool, 10, 10>,
+               groov::field<"cordicf", bool, 9, 9>,
+               groov::field<"crcf", bool, 8, 8>,
+               groov::field<"adf1f", bool, 7, 7>,
+               groov::field<"adc3f", bool, 6, 6>,
+               groov::field<"octospimf", bool, 5, 5>,
+               groov::field<"ccbf", bool, 4, 4>,
+               groov::field<"reserved0", bool, 3, 3>,
+               groov::field<"i3c2f", bool, 2, 2>,
+               groov::field<"vrefbuff", bool, 1, 1>,
+               groov::field<"lptim6f", bool, 0, 0>>;
+
 // GTZC1_TZIC_SR3: stm32u375::GTZC1_TZIC, stm32u375::SEC_GTZC1_TZIC, stm32u385::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_sr3_v3_tt =
+using gtzc_gtzc1_tzic_sr3_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2161,7 +2892,7 @@ using gtzc_gtzc1_tzic_sr3_v3_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_sr3_v4_tt =
+using gtzc_gtzc1_tzic_sr3_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2183,11 +2914,47 @@ using gtzc_gtzc1_tzic_sr3_v4_tt =
                groov::field<"crcf", bool, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 0>>;
 
-// GTZC1_TZIC_SR4: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 1 more
+// GTZC1_TZIC_SR4: stm32h523::GTZC1_TZIC, stm32h523::GTZC1_TZIC_S, stm32h533::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzic_sr4_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"reserved3", std::uint8_t, 31, 30>,
+               groov::field<"mpcbb3_regf", bool, 29, 29>,
+               groov::field<"sram3f", bool, 28, 28>,
+               groov::field<"mpcbb2_regf", bool, 27, 27>,
+               groov::field<"sram2f", bool, 26, 26>,
+               groov::field<"mpcbb1_regf", bool, 25, 25>,
+               groov::field<"sram1f", bool, 24, 24>,
+               groov::field<"reserved2", std::uint8_t, 23, 21>,
+               groov::field<"bkpsramf", bool, 20, 20>,
+               groov::field<"fmc_memf", bool, 19, 19>,
+               groov::field<"octospi1_memf", bool, 18, 18>,
+               groov::field<"tzic1f", bool, 17, 17>,
+               groov::field<"tzsc1f", bool, 16, 16>,
+               groov::field<"reserved1", std::uint8_t, 15, 12>,
+               groov::field<"extif", bool, 11, 11>,
+               groov::field<"rccf", bool, 10, 10>,
+               groov::field<"pwrf", bool, 9, 9>,
+               groov::field<"tampf", bool, 8, 8>,
+               groov::field<"rtcf", bool, 7, 7>,
+               groov::field<"sbsf", bool, 6, 6>,
+               groov::field<"reserved0", bool, 5, 5>,
+               groov::field<"otfdec1f", bool, 4, 4>,
+               groov::field<"flashf", bool, 3, 3>,
+               groov::field<"flash_regf", bool, 2, 2>,
+               groov::field<"gpdma2f", bool, 1, 1>,
+               groov::field<"gpdma1f", bool, 0, 0>>;
+
+// GTZC1_TZIC_SR4: stm32h562::GTZC1_TZIC, stm32h562::SEC_GTZC1_TZIC, stm32h563::GTZC1_TZIC and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_sr4_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2222,7 +2989,7 @@ using gtzc_gtzc1_tzic_sr4_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_sr4_v1_tt =
+using gtzc_gtzc1_tzic_sr4_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2254,11 +3021,51 @@ using gtzc_gtzc1_tzic_sr4_v1_tt =
                groov::field<"gpdma2f", bool, 1, 1, common::access::ro>,
                groov::field<"gpdma1f", bool, 0, 0, common::access::ro>>;
 
+// GTZC1_TZIC_SR4: stm32h5e4::GTZC1_TZIC, stm32h5e4::GTZC1_TZIC_S, stm32h5e5::GTZC1_TZIC and 5 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzic_sr4_v3_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::ro,
+               groov::field<"mpcbb5_regf", bool, 31, 31>,
+               groov::field<"sram5f", bool, 30, 30>,
+               groov::field<"mpcbb3_regf", bool, 29, 29>,
+               groov::field<"sram3f", bool, 28, 28>,
+               groov::field<"mpcbb2_regf", bool, 27, 27>,
+               groov::field<"sram2f", bool, 26, 26>,
+               groov::field<"mpcbb1_regf", bool, 25, 25>,
+               groov::field<"sram1f", bool, 24, 24>,
+               groov::field<"mpcbb4_regf", bool, 23, 23>,
+               groov::field<"sram4f", bool, 22, 22>,
+               groov::field<"octospi2_memf", bool, 21, 21>,
+               groov::field<"bkpsramf", bool, 20, 20>,
+               groov::field<"fmc_memf", bool, 19, 19>,
+               groov::field<"octospi1_memf", bool, 18, 18>,
+               groov::field<"tzic1f", bool, 17, 17>,
+               groov::field<"tzsc1f", bool, 16, 16>,
+               groov::field<"reserved0", std::uint8_t, 15, 13>,
+               groov::field<"play1f", bool, 12, 12>,
+               groov::field<"extif", bool, 11, 11>,
+               groov::field<"rccf", bool, 10, 10>,
+               groov::field<"pwrf", bool, 9, 9>,
+               groov::field<"tampf", bool, 8, 8>,
+               groov::field<"rtcf", bool, 7, 7>,
+               groov::field<"sbsf", bool, 6, 6>,
+               groov::field<"otfdec2f", bool, 5, 5>,
+               groov::field<"otfdec1f", bool, 4, 4>,
+               groov::field<"flashf", bool, 3, 3>,
+               groov::field<"flash_regf", bool, 2, 2>,
+               groov::field<"gpdma2f", bool, 1, 1>,
+               groov::field<"gpdma1f", bool, 0, 0>>;
+
 // GTZC1_TZIC_SR4: stm32u375::GTZC1_TZIC, stm32u375::SEC_GTZC1_TZIC, stm32u385::GTZC1_TZIC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_sr4_v2_tt =
+using gtzc_gtzc1_tzic_sr4_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2286,7 +3093,7 @@ using gtzc_gtzc1_tzic_sr4_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzic_sr4_v3_tt =
+using gtzc_gtzc1_tzic_sr4_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2313,7 +3120,7 @@ using gtzc_gtzc1_tzic_sr4_v3_tt =
                groov::field<"flashf", bool, 1, 1, common::access::ro>,
                groov::field<"gpdma1f", bool, 0, 0, common::access::ro>>;
 
-// GTZC1_TZSC_CR: stm32h562::GTZC1_TZSC, stm32h562::SEC_GTZC1_TZSC, stm32h563::GTZC1_TZSC and 13 more
+// GTZC1_TZSC_CR: stm32h523::GTZC1_TZSC, stm32h523::GTZC1_TZSC_S, stm32h533::GTZC1_TZSC and 25 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2325,7 +3132,7 @@ using gtzc_gtzc1_tzsc_cr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
                groov::field<"lck", common::bit_locked, 0, 0>>;
 
-// GTZC1_TZSC_MPCWM1ACFGR: stm32h562::GTZC1_TZSC, stm32h562::SEC_GTZC1_TZSC, stm32h563::GTZC1_TZSC and 3 more
+// GTZC1_TZSC_MPCWM1ACFGR: stm32h523::GTZC1_TZSC, stm32h523::GTZC1_TZSC_S, stm32h533::GTZC1_TZSC and 15 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2356,7 +3163,7 @@ using gtzc_gtzc1_tzsc_mpcwm4acfgr_v0_tt =
                groov::field<"srlock", common::bit_locked, 1, 1>,
                groov::field<"sren", common::bit_enable, 0, 0>>;
 
-// GTZC1_TZSC_MPCWM4AR: stm32h503::GTZC1, stm32h562::GTZC1_TZSC, stm32h562::SEC_GTZC1_TZSC and 4 more
+// GTZC1_TZSC_MPCWM4AR: stm32h503::GTZC1, stm32h523::GTZC1_TZSC, stm32h523::GTZC1_TZSC_S and 16 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2370,7 +3177,7 @@ using gtzc_gtzc1_tzsc_mpcwm4ar_v0_tt =
                groov::field<"reserved0", std::uint8_t, 15, 11, common::access::ro>,
                groov::field<"suba_start", std::uint16_t, 10, 0>>;
 
-// GTZC1_TZSC_MPCWM4BR: stm32h503::GTZC1, stm32h562::GTZC1_TZSC, stm32h562::SEC_GTZC1_TZSC and 4 more
+// GTZC1_TZSC_MPCWM4BR: stm32h503::GTZC1, stm32h523::GTZC1_TZSC, stm32h523::GTZC1_TZSC_S and 16 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2416,11 +3223,92 @@ using gtzc_gtzc1_tzsc_privcfgr1_v0_tt =
                groov::field<"tim3priv", bool, 1, 1>,
                groov::field<"tim2priv", bool, 0, 0>>;
 
-// GTZC1_TZSC_PRIVCFGR1: stm32h562::GTZC1_TZSC, stm32h562::SEC_GTZC1_TZSC, stm32h563::GTZC1_TZSC and 3 more
+// GTZC1_TZSC_PRIVCFGR1: stm32h523::GTZC1_TZSC, stm32h523::GTZC1_TZSC_S
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzsc_privcfgr1_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"lptim2priv", bool, 31, 31>,
+               groov::field<"dtspriv", bool, 30, 30>,
+               groov::field<"uart12priv", bool, 29, 29>,
+               groov::field<"uart9priv", bool, 28, 28>,
+               groov::field<"uart8priv", bool, 27, 27>,
+               groov::field<"uart7priv", bool, 26, 26>,
+               groov::field<"dac1priv", bool, 25, 25>,
+               groov::field<"hdmicecpriv", bool, 24, 24>,
+               groov::field<"usart11priv", bool, 23, 23>,
+               groov::field<"usart10priv", bool, 22, 22>,
+               groov::field<"usart6priv", bool, 21, 21>,
+               groov::field<"crspriv", bool, 20, 20>,
+               groov::field<"i3c1priv", bool, 19, 19>,
+               groov::field<"i2c2priv", bool, 18, 18>,
+               groov::field<"i2c1priv", bool, 17, 17>,
+               groov::field<"uart5priv", bool, 16, 16>,
+               groov::field<"uart4priv", bool, 15, 15>,
+               groov::field<"usart3priv", bool, 14, 14>,
+               groov::field<"usart2priv", bool, 13, 13>,
+               groov::field<"spi3priv", bool, 12, 12>,
+               groov::field<"spi2priv", bool, 11, 11>,
+               groov::field<"iwdgpriv", bool, 10, 10>,
+               groov::field<"wwdgpriv", bool, 9, 9>,
+               groov::field<"reserved0", std::uint8_t, 8, 7, common::access::ro>,
+               groov::field<"tim12priv", bool, 6, 6>,
+               groov::field<"tim7priv", bool, 5, 5>,
+               groov::field<"tim6priv", bool, 4, 4>,
+               groov::field<"tim5priv", bool, 3, 3>,
+               groov::field<"tim4priv", bool, 2, 2>,
+               groov::field<"tim3priv", bool, 1, 1>,
+               groov::field<"tim2priv", bool, 0, 0>>;
+
+// GTZC1_TZSC_PRIVCFGR1: stm32h533::GTZC1_TZSC, stm32h533::GTZC1_TZSC_S
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzsc_privcfgr1_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"lptim2priv", bool, 31, 31>,
+               groov::field<"dtspriv", bool, 30, 30>,
+               groov::field<"uart12priv", bool, 29, 29>,
+               groov::field<"uart9priv", bool, 28, 28>,
+               groov::field<"uart8priv", bool, 27, 27>,
+               groov::field<"uart7priv", bool, 26, 26>,
+               groov::field<"dac1priv", bool, 25, 25>,
+               groov::field<"hdmicecpriv", bool, 24, 24>,
+               groov::field<"usart11priv", bool, 23, 23>,
+               groov::field<"usart10priv", bool, 22, 22>,
+               groov::field<"usart6priv", bool, 21, 21>,
+               groov::field<"crspriv", bool, 20, 20>,
+               groov::field<"i3c1priv", bool, 19, 19>,
+               groov::field<"i2c2priv", bool, 18, 18>,
+               groov::field<"i2c1priv", bool, 17, 17>,
+               groov::field<"uart5priv", bool, 16, 16>,
+               groov::field<"uart4priv", bool, 15, 15>,
+               groov::field<"usart3priv", bool, 14, 14>,
+               groov::field<"usart2priv", bool, 13, 13>,
+               groov::field<"spi3priv", bool, 12, 12>,
+               groov::field<"spi2priv", bool, 11, 11>,
+               groov::field<"iwdgpriv", bool, 10, 10>,
+               groov::field<"wwdgpriv", bool, 9, 9>,
+               groov::field<"reserved0", std::uint8_t, 8, 6, common::access::ro>,
+               groov::field<"tim7priv", bool, 5, 5>,
+               groov::field<"tim6priv", bool, 4, 4>,
+               groov::field<"tim5priv", bool, 3, 3>,
+               groov::field<"tim4priv", bool, 2, 2>,
+               groov::field<"tim3priv", bool, 1, 1>,
+               groov::field<"tim2priv", bool, 0, 0>>;
+
+// GTZC1_TZSC_PRIVCFGR1: stm32h562::GTZC1_TZSC, stm32h562::SEC_GTZC1_TZSC, stm32h563::GTZC1_TZSC and 11 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzsc_privcfgr1_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2462,7 +3350,7 @@ using gtzc_gtzc1_tzsc_privcfgr1_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzsc_privcfgr1_v2_tt =
+using gtzc_gtzc1_tzsc_privcfgr1_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2497,7 +3385,7 @@ using gtzc_gtzc1_tzsc_privcfgr1_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzsc_privcfgr1_v3_tt =
+using gtzc_gtzc1_tzsc_privcfgr1_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2541,11 +3429,78 @@ using gtzc_gtzc1_tzsc_privcfgr2_v0_tt =
                groov::field<"reserved0", std::uint8_t, 2, 1, common::access::ro>,
                groov::field<"fdcan1priv", bool, 0, 0>>;
 
-// GTZC1_TZSC_PRIVCFGR2: stm32h562::GTZC1_TZSC, stm32h562::SEC_GTZC1_TZSC, stm32h563::GTZC1_TZSC and 3 more
+// GTZC1_TZSC_PRIVCFGR2: stm32h523::GTZC1_TZSC, stm32h523::GTZC1_TZSC_S
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzsc_privcfgr2_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"lptim5priv", bool, 31, 31>,
+               groov::field<"lptim4priv", bool, 30, 30>,
+               groov::field<"lptim3priv", bool, 29, 29>,
+               groov::field<"lptim1priv", bool, 28, 28>,
+               groov::field<"reserved3", bool, 27, 27, common::access::ro>,
+               groov::field<"i2c3priv", bool, 26, 26>,
+               groov::field<"lpuart1priv", bool, 25, 25>,
+               groov::field<"reserved2", std::uint8_t, 24, 20, common::access::ro>,
+               groov::field<"usbpriv", bool, 19, 19>,
+               groov::field<"sai2priv", bool, 18, 18>,
+               groov::field<"sai1priv", bool, 17, 17>,
+               groov::field<"spi6priv", bool, 16, 16>,
+               groov::field<"spi4priv", bool, 15, 15>,
+               groov::field<"reserved1", std::uint8_t, 14, 13, common::access::ro>,
+               groov::field<"tim15priv", bool, 12, 12>,
+               groov::field<"usart1priv", bool, 11, 11>,
+               groov::field<"tim8priv", bool, 10, 10>,
+               groov::field<"spi1priv", bool, 9, 9>,
+               groov::field<"tim1priv", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
+               groov::field<"ucpdpriv", bool, 2, 2>,
+               groov::field<"fdcan2priv", bool, 1, 1>,
+               groov::field<"fdcan1priv", bool, 0, 0>>;
+
+// GTZC1_TZSC_PRIVCFGR2: stm32h533::GTZC1_TZSC, stm32h533::GTZC1_TZSC_S
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzsc_privcfgr2_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"lptim5priv", bool, 31, 31>,
+               groov::field<"lptim4priv", bool, 30, 30>,
+               groov::field<"lptim3priv", bool, 29, 29>,
+               groov::field<"lptim1priv", bool, 28, 28>,
+               groov::field<"reserved3", bool, 27, 27, common::access::ro>,
+               groov::field<"i2c3priv", bool, 26, 26>,
+               groov::field<"lpuart1priv", bool, 25, 25>,
+               groov::field<"reserved2", std::uint8_t, 24, 20, common::access::ro>,
+               groov::field<"usbpriv", bool, 19, 19>,
+               groov::field<"sai2priv", bool, 18, 18>,
+               groov::field<"sai1priv", bool, 17, 17>,
+               groov::field<"spi6priv", bool, 16, 16>,
+               groov::field<"spi4priv", bool, 15, 15>,
+               groov::field<"reserved1", bool, 14, 14, common::access::ro>,
+               groov::field<"tim16priv", bool, 13, 13>,
+               groov::field<"tim15priv", bool, 12, 12>,
+               groov::field<"usart1priv", bool, 11, 11>,
+               groov::field<"tim8priv", bool, 10, 10>,
+               groov::field<"spi1priv", bool, 9, 9>,
+               groov::field<"tim1priv", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
+               groov::field<"ucpdpriv", bool, 2, 2>,
+               groov::field<"fdcan2priv", bool, 1, 1>,
+               groov::field<"fdcan1priv", bool, 0, 0>>;
+
+// GTZC1_TZSC_PRIVCFGR2: stm32h562::GTZC1_TZSC, stm32h562::SEC_GTZC1_TZSC, stm32h563::GTZC1_TZSC and 3 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzsc_privcfgr2_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2576,11 +3531,51 @@ using gtzc_gtzc1_tzsc_privcfgr2_v1_tt =
                groov::field<"fdcan2priv", bool, 1, 1>,
                groov::field<"fdcan1priv", bool, 0, 0>>;
 
+// GTZC1_TZSC_PRIVCFGR2: stm32h5e4::GTZC1_TZSC, stm32h5e4::GTZC1_TZSC_S, stm32h5e5::GTZC1_TZSC and 5 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzsc_privcfgr2_v4_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"lptim5priv", bool, 31, 31>,
+               groov::field<"lptim4priv", bool, 30, 30>,
+               groov::field<"lptim3priv", bool, 29, 29>,
+               groov::field<"lptim1priv", bool, 28, 28>,
+               groov::field<"i2c4priv", bool, 27, 27>,
+               groov::field<"i2c3priv", bool, 26, 26>,
+               groov::field<"lpuart1priv", bool, 25, 25>,
+               groov::field<"spi5priv", bool, 24, 24>,
+               groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
+               groov::field<"gfxtimpriv", bool, 21, 21>,
+               groov::field<"ltdcpriv", bool, 20, 20>,
+               groov::field<"reserved1", bool, 19, 19, common::access::ro>,
+               groov::field<"sai2priv", bool, 18, 18>,
+               groov::field<"sai1priv", bool, 17, 17>,
+               groov::field<"spi6priv", bool, 16, 16>,
+               groov::field<"spi4priv", bool, 15, 15>,
+               groov::field<"tim17priv", bool, 14, 14>,
+               groov::field<"tim16priv", bool, 13, 13>,
+               groov::field<"tim15priv", bool, 12, 12>,
+               groov::field<"usart1priv", bool, 11, 11>,
+               groov::field<"tim8priv", bool, 10, 10>,
+               groov::field<"spi1priv", bool, 9, 9>,
+               groov::field<"tim1priv", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
+               groov::field<"fdcan3priv", bool, 5, 5>,
+               groov::field<"comppriv", bool, 4, 4>,
+               groov::field<"opamppriv", bool, 3, 3>,
+               groov::field<"ucpdpriv", bool, 2, 2>,
+               groov::field<"fdcan2priv", bool, 1, 1>,
+               groov::field<"fdcan1priv", bool, 0, 0>>;
+
 // GTZC1_TZSC_PRIVCFGR2: stm32u375::GTZC1_TZSC, stm32u375::SEC_GTZC1_TZSC, stm32u385::GTZC1_TZSC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzsc_privcfgr2_v2_tt =
+using gtzc_gtzc1_tzsc_privcfgr2_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2608,7 +3603,7 @@ using gtzc_gtzc1_tzsc_privcfgr2_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzsc_privcfgr2_v3_tt =
+using gtzc_gtzc1_tzsc_privcfgr2_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2654,11 +3649,45 @@ using gtzc_gtzc1_tzsc_privcfgr3_v0_tt =
                groov::field<"i3c2priv", bool, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
-// GTZC1_TZSC_PRIVCFGR3: stm32h562::GTZC1_TZSC, stm32h562::SEC_GTZC1_TZSC
+// GTZC1_TZSC_PRIVCFGR3: stm32h523::GTZC1_TZSC, stm32h523::GTZC1_TZSC_S, stm32h533::GTZC1_TZSC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzsc_privcfgr3_v1_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint8_t, 31, 27, common::access::ro>,
+               groov::field<"ramcfgpriv", bool, 26, 26>,
+               groov::field<"reserved2", bool, 25, 25, common::access::ro>,
+               groov::field<"octospi1priv", bool, 24, 24>,
+               groov::field<"fmcpriv", bool, 23, 23>,
+               groov::field<"reserved1", bool, 22, 22, common::access::ro>,
+               groov::field<"sdmmc1priv", bool, 21, 21>,
+               groov::field<"pkapriv", bool, 20, 20>,
+               groov::field<"saespriv", bool, 19, 19>,
+               groov::field<"rngpriv", bool, 18, 18>,
+               groov::field<"hashpriv", bool, 17, 17>,
+               groov::field<"aespriv", bool, 16, 16>,
+               groov::field<"dcmipriv", bool, 15, 15>,
+               groov::field<"adc12priv", bool, 14, 14>,
+               groov::field<"dcachepriv", bool, 13, 13>,
+               groov::field<"icachepriv", bool, 12, 12>,
+               groov::field<"ethpriv", bool, 11, 11>,
+               groov::field<"fmacpriv", bool, 10, 10>,
+               groov::field<"cordicpriv", bool, 9, 9>,
+               groov::field<"crcpriv", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
+               groov::field<"i3c2priv", bool, 2, 2>,
+               groov::field<"vrefbufpriv", bool, 1, 1>,
+               groov::field<"lptim6priv", bool, 0, 0>>;
+
+// GTZC1_TZSC_PRIVCFGR3: stm32h562::GTZC1_TZSC, stm32h562::SEC_GTZC1_TZSC
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzsc_privcfgr3_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2689,7 +3718,7 @@ using gtzc_gtzc1_tzsc_privcfgr3_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzsc_privcfgr3_v2_tt =
+using gtzc_gtzc1_tzsc_privcfgr3_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2721,7 +3750,7 @@ using gtzc_gtzc1_tzsc_privcfgr3_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzsc_privcfgr3_v3_tt =
+using gtzc_gtzc1_tzsc_privcfgr3_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2750,11 +3779,53 @@ using gtzc_gtzc1_tzsc_privcfgr3_v3_tt =
                groov::field<"vrefbufpriv", bool, 1, 1>,
                groov::field<"lptim6priv", bool, 0, 0>>;
 
+// GTZC1_TZSC_PRIVCFGR3: stm32h5e4::GTZC1_TZSC, stm32h5e4::GTZC1_TZSC_S, stm32h5e5::GTZC1_TZSC and 5 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzsc_privcfgr3_v5_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"otgfspriv", bool, 31, 31>,
+               groov::field<"otghspriv", bool, 30, 30>,
+               groov::field<"jpegpriv", bool, 29, 29>,
+               groov::field<"dma2dpriv", bool, 28, 28>,
+               groov::field<"mdf1priv", bool, 27, 27>,
+               groov::field<"ramcfgpriv", bool, 26, 26>,
+               groov::field<"octospi2priv", bool, 25, 25>,
+               groov::field<"octospi1priv", bool, 24, 24>,
+               groov::field<"fmcpriv", bool, 23, 23>,
+               groov::field<"sdmmc2priv", bool, 22, 22>,
+               groov::field<"sdmmc1priv", bool, 21, 21>,
+               groov::field<"pkapriv", bool, 20, 20>,
+               groov::field<"saespriv", bool, 19, 19>,
+               groov::field<"rngpriv", bool, 18, 18>,
+               groov::field<"hashpriv", bool, 17, 17>,
+               groov::field<"aespriv", bool, 16, 16>,
+               groov::field<"dcmipriv", bool, 15, 15>,
+               groov::field<"adc12priv", bool, 14, 14>,
+               groov::field<"dcachepriv", bool, 13, 13>,
+               groov::field<"icachepriv", bool, 12, 12>,
+               groov::field<"ethpriv", bool, 11, 11>,
+               groov::field<"fmacpriv", bool, 10, 10>,
+               groov::field<"cordicpriv", bool, 9, 9>,
+               groov::field<"crcpriv", bool, 8, 8>,
+               groov::field<"adf1priv", bool, 7, 7>,
+               groov::field<"adc3priv", bool, 6, 6>,
+               groov::field<"octospimpriv", bool, 5, 5>,
+               groov::field<"ccbpriv", bool, 4, 4>,
+               groov::field<"reserved0", bool, 3, 3, common::access::ro>,
+               groov::field<"i3c2priv", bool, 2, 2>,
+               groov::field<"vrefbufpriv", bool, 1, 1>,
+               groov::field<"lptim6priv", bool, 0, 0>>;
+
 // GTZC1_TZSC_PRIVCFGR3: stm32u375::GTZC1_TZSC, stm32u375::SEC_GTZC1_TZSC, stm32u385::GTZC1_TZSC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzsc_privcfgr3_v4_tt =
+using gtzc_gtzc1_tzsc_privcfgr3_v6_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2786,7 +3857,7 @@ using gtzc_gtzc1_tzsc_privcfgr3_v4_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzsc_privcfgr3_v5_tt =
+using gtzc_gtzc1_tzsc_privcfgr3_v7_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2808,11 +3879,52 @@ using gtzc_gtzc1_tzsc_privcfgr3_v5_tt =
                groov::field<"crcpriv", bool, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
-// GTZC1_TZSC_SECCFGR1: stm32h562::GTZC1_TZSC, stm32h562::SEC_GTZC1_TZSC, stm32h563::GTZC1_TZSC and 3 more
+// GTZC1_TZSC_SECCFGR1: stm32h523::GTZC1_TZSC, stm32h523::GTZC1_TZSC_S, stm32h533::GTZC1_TZSC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzsc_seccfgr1_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"lptim2sec", bool, 31, 31>,
+               groov::field<"dtssec", bool, 30, 30>,
+               groov::field<"uart12sec", bool, 29, 29>,
+               groov::field<"uart9sec", bool, 28, 28>,
+               groov::field<"uart8sec", bool, 27, 27>,
+               groov::field<"uart7sec", bool, 26, 26>,
+               groov::field<"dac1sec", bool, 25, 25>,
+               groov::field<"hdmicecsec", bool, 24, 24>,
+               groov::field<"usart11sec", bool, 23, 23>,
+               groov::field<"usart10sec", bool, 22, 22>,
+               groov::field<"usart6sec", bool, 21, 21>,
+               groov::field<"crssec", bool, 20, 20>,
+               groov::field<"i3c1sec", bool, 19, 19>,
+               groov::field<"i2c2sec", bool, 18, 18>,
+               groov::field<"i2c1sec", bool, 17, 17>,
+               groov::field<"uart5sec", bool, 16, 16>,
+               groov::field<"uart4sec", bool, 15, 15>,
+               groov::field<"usart3sec", bool, 14, 14>,
+               groov::field<"usart2sec", bool, 13, 13>,
+               groov::field<"spi3sec", bool, 12, 12>,
+               groov::field<"spi2sec", bool, 11, 11>,
+               groov::field<"iwdgsec", bool, 10, 10>,
+               groov::field<"wwdgsec", bool, 9, 9>,
+               groov::field<"reserved0", std::uint8_t, 8, 7, common::access::ro>,
+               groov::field<"tim12sec", bool, 6, 6>,
+               groov::field<"tim7sec", bool, 5, 5>,
+               groov::field<"tim6sec", bool, 4, 4>,
+               groov::field<"tim5sec", bool, 3, 3>,
+               groov::field<"tim4sec", bool, 2, 2>,
+               groov::field<"tim3sec", bool, 1, 1>,
+               groov::field<"tim2sec", bool, 0, 0>>;
+
+// GTZC1_TZSC_SECCFGR1: stm32h562::GTZC1_TZSC, stm32h562::SEC_GTZC1_TZSC, stm32h563::GTZC1_TZSC and 11 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzsc_seccfgr1_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2854,7 +3966,7 @@ using gtzc_gtzc1_tzsc_seccfgr1_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzsc_seccfgr1_v1_tt =
+using gtzc_gtzc1_tzsc_seccfgr1_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2889,7 +4001,7 @@ using gtzc_gtzc1_tzsc_seccfgr1_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzsc_seccfgr1_v2_tt =
+using gtzc_gtzc1_tzsc_seccfgr1_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2907,11 +4019,44 @@ using gtzc_gtzc1_tzsc_seccfgr1_v2_tt =
                groov::field<"tim3sec", bool, 1, 1>,
                groov::field<"tim2sec", bool, 0, 0>>;
 
-// GTZC1_TZSC_SECCFGR2: stm32h562::GTZC1_TZSC, stm32h562::SEC_GTZC1_TZSC, stm32h563::GTZC1_TZSC and 3 more
+// GTZC1_TZSC_SECCFGR2: stm32h523::GTZC1_TZSC, stm32h523::GTZC1_TZSC_S, stm32h533::GTZC1_TZSC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzsc_seccfgr2_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"lptim5sec", bool, 31, 31>,
+               groov::field<"lptim4sec", bool, 30, 30>,
+               groov::field<"lptim3sec", bool, 29, 29>,
+               groov::field<"lptim1sec", bool, 28, 28>,
+               groov::field<"reserved3", bool, 27, 27, common::access::ro>,
+               groov::field<"i2c3sec", bool, 26, 26>,
+               groov::field<"lpuart1sec", bool, 25, 25>,
+               groov::field<"reserved2", std::uint8_t, 24, 20, common::access::ro>,
+               groov::field<"usbsec", bool, 19, 19>,
+               groov::field<"sai2sec", bool, 18, 18>,
+               groov::field<"sai1sec", bool, 17, 17>,
+               groov::field<"spi6sec", bool, 16, 16>,
+               groov::field<"spi4sec", bool, 15, 15>,
+               groov::field<"reserved1", std::uint8_t, 14, 13, common::access::ro>,
+               groov::field<"tim15sec", bool, 12, 12>,
+               groov::field<"usart1sec", bool, 11, 11>,
+               groov::field<"tim8sec", bool, 10, 10>,
+               groov::field<"spi1sec", bool, 9, 9>,
+               groov::field<"tim1sec", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
+               groov::field<"ucpdsec", bool, 2, 2>,
+               groov::field<"fdcan2sec", bool, 1, 1>,
+               groov::field<"fdcan1sec", bool, 0, 0>>;
+
+// GTZC1_TZSC_SECCFGR2: stm32h562::GTZC1_TZSC, stm32h562::SEC_GTZC1_TZSC, stm32h563::GTZC1_TZSC and 3 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzsc_seccfgr2_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2942,11 +4087,51 @@ using gtzc_gtzc1_tzsc_seccfgr2_v0_tt =
                groov::field<"fdcan2sec", bool, 1, 1>,
                groov::field<"fdcan1sec", bool, 0, 0>>;
 
+// GTZC1_TZSC_SECCFGR2: stm32h5e4::GTZC1_TZSC, stm32h5e4::GTZC1_TZSC_S, stm32h5e5::GTZC1_TZSC and 5 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzsc_seccfgr2_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"lptim5sec", bool, 31, 31>,
+               groov::field<"lptim4sec", bool, 30, 30>,
+               groov::field<"lptim3sec", bool, 29, 29>,
+               groov::field<"lptim1sec", bool, 28, 28>,
+               groov::field<"i2c4sec", bool, 27, 27>,
+               groov::field<"i2c3sec", bool, 26, 26>,
+               groov::field<"lpuart1sec", bool, 25, 25>,
+               groov::field<"spi5sec", bool, 24, 24>,
+               groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
+               groov::field<"gfxtimsec", bool, 21, 21>,
+               groov::field<"ltdcsec", bool, 20, 20>,
+               groov::field<"reserved1", bool, 19, 19, common::access::ro>,
+               groov::field<"sai2sec", bool, 18, 18>,
+               groov::field<"sai1sec", bool, 17, 17>,
+               groov::field<"spi6sec", bool, 16, 16>,
+               groov::field<"spi4sec", bool, 15, 15>,
+               groov::field<"tim17sec", bool, 14, 14>,
+               groov::field<"tim16sec", bool, 13, 13>,
+               groov::field<"tim15sec", bool, 12, 12>,
+               groov::field<"usart1sec", bool, 11, 11>,
+               groov::field<"tim8sec", bool, 10, 10>,
+               groov::field<"spi1sec", bool, 9, 9>,
+               groov::field<"tim1sec", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
+               groov::field<"fdcan3sec", bool, 5, 5>,
+               groov::field<"compsec", bool, 4, 4>,
+               groov::field<"opampsec", bool, 3, 3>,
+               groov::field<"ucpdsec", bool, 2, 2>,
+               groov::field<"fdcan2sec", bool, 1, 1>,
+               groov::field<"fdcan1sec", bool, 0, 0>>;
+
 // GTZC1_TZSC_SECCFGR2: stm32u375::GTZC1_TZSC, stm32u375::SEC_GTZC1_TZSC, stm32u385::GTZC1_TZSC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzsc_seccfgr2_v1_tt =
+using gtzc_gtzc1_tzsc_seccfgr2_v3_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2974,7 +4159,7 @@ using gtzc_gtzc1_tzsc_seccfgr2_v1_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzsc_seccfgr2_v2_tt =
+using gtzc_gtzc1_tzsc_seccfgr2_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -2996,11 +4181,45 @@ using gtzc_gtzc1_tzsc_seccfgr2_v2_tt =
                groov::field<"spi1sec", bool, 1, 1>,
                groov::field<"tim1sec", bool, 0, 0>>;
 
-// GTZC1_TZSC_SECCFGR3: stm32h562::GTZC1_TZSC, stm32h562::SEC_GTZC1_TZSC, stm32h573::GTZC1_TZSC and 1 more
+// GTZC1_TZSC_SECCFGR3: stm32h523::GTZC1_TZSC, stm32h523::GTZC1_TZSC_S, stm32h533::GTZC1_TZSC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
 using gtzc_gtzc1_tzsc_seccfgr3_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"reserved3", std::uint8_t, 31, 27, common::access::ro>,
+               groov::field<"ramcfgsec", bool, 26, 26>,
+               groov::field<"reserved2", bool, 25, 25, common::access::ro>,
+               groov::field<"octospi1sec", bool, 24, 24>,
+               groov::field<"fmcsec", bool, 23, 23>,
+               groov::field<"reserved1", bool, 22, 22, common::access::ro>,
+               groov::field<"sdmmc1sec", bool, 21, 21>,
+               groov::field<"pkasec", bool, 20, 20>,
+               groov::field<"saessec", bool, 19, 19>,
+               groov::field<"rngsec", bool, 18, 18>,
+               groov::field<"hashsec", bool, 17, 17>,
+               groov::field<"aessec", bool, 16, 16>,
+               groov::field<"dcmisec", bool, 15, 15>,
+               groov::field<"adc12sec", bool, 14, 14>,
+               groov::field<"dcachesec", bool, 13, 13>,
+               groov::field<"icachesec", bool, 12, 12>,
+               groov::field<"ethsec", bool, 11, 11>,
+               groov::field<"fmacsec", bool, 10, 10>,
+               groov::field<"cordicsec", bool, 9, 9>,
+               groov::field<"crcsec", bool, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
+               groov::field<"i3c2sec", bool, 2, 2>,
+               groov::field<"vrefbufsec", bool, 1, 1>,
+               groov::field<"lptim6sec", bool, 0, 0>>;
+
+// GTZC1_TZSC_SECCFGR3: stm32h562::GTZC1_TZSC, stm32h562::SEC_GTZC1_TZSC, stm32h573::GTZC1_TZSC and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzsc_seccfgr3_v1_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -3033,7 +4252,7 @@ using gtzc_gtzc1_tzsc_seccfgr3_v0_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzsc_seccfgr3_v1_tt =
+using gtzc_gtzc1_tzsc_seccfgr3_v2_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -3062,11 +4281,53 @@ using gtzc_gtzc1_tzsc_seccfgr3_v1_tt =
                groov::field<"vrefbufsec", bool, 1, 1>,
                groov::field<"lptim6sec", bool, 0, 0>>;
 
+// GTZC1_TZSC_SECCFGR3: stm32h5e4::GTZC1_TZSC, stm32h5e4::GTZC1_TZSC_S, stm32h5e5::GTZC1_TZSC and 5 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using gtzc_gtzc1_tzsc_seccfgr3_v3_tt =
+  groov::reg<name,
+             std::uint32_t,
+             baseaddress + offset,
+             common::access::rw,
+               groov::field<"otgfssec", bool, 31, 31>,
+               groov::field<"otghssec", bool, 30, 30>,
+               groov::field<"jpegsec", bool, 29, 29>,
+               groov::field<"dma2dsec", bool, 28, 28>,
+               groov::field<"mdf1sec", bool, 27, 27>,
+               groov::field<"ramcfgsec", bool, 26, 26>,
+               groov::field<"octospi2sec", bool, 25, 25>,
+               groov::field<"octospi1sec", bool, 24, 24>,
+               groov::field<"fmcsec", bool, 23, 23>,
+               groov::field<"sdmmc2sec", bool, 22, 22>,
+               groov::field<"sdmmc1sec", bool, 21, 21>,
+               groov::field<"pkasec", bool, 20, 20>,
+               groov::field<"saessec", bool, 19, 19>,
+               groov::field<"rngsec", bool, 18, 18>,
+               groov::field<"hashsec", bool, 17, 17>,
+               groov::field<"aessec", bool, 16, 16>,
+               groov::field<"dcmisec", bool, 15, 15>,
+               groov::field<"adc12sec", bool, 14, 14>,
+               groov::field<"dcachesec", bool, 13, 13>,
+               groov::field<"icachesec", bool, 12, 12>,
+               groov::field<"ethsec", bool, 11, 11>,
+               groov::field<"fmacsec", bool, 10, 10>,
+               groov::field<"cordicsec", bool, 9, 9>,
+               groov::field<"crcsec", bool, 8, 8>,
+               groov::field<"adf1sec", bool, 7, 7>,
+               groov::field<"adc3sec", bool, 6, 6>,
+               groov::field<"octospimsec", bool, 5, 5>,
+               groov::field<"ccbsec", bool, 4, 4>,
+               groov::field<"reserved0", bool, 3, 3, common::access::ro>,
+               groov::field<"i3c2sec", bool, 2, 2>,
+               groov::field<"vrefbufsec", bool, 1, 1>,
+               groov::field<"lptim6sec", bool, 0, 0>>;
+
 // GTZC1_TZSC_SECCFGR3: stm32u375::GTZC1_TZSC, stm32u375::SEC_GTZC1_TZSC, stm32u385::GTZC1_TZSC and 1 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzsc_seccfgr3_v2_tt =
+using gtzc_gtzc1_tzsc_seccfgr3_v4_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -3098,7 +4359,7 @@ using gtzc_gtzc1_tzsc_seccfgr3_v2_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using gtzc_gtzc1_tzsc_seccfgr3_v3_tt =
+using gtzc_gtzc1_tzsc_seccfgr3_v5_tt =
   groov::reg<name,
              std::uint32_t,
              baseaddress + offset,
@@ -3950,7 +5211,7 @@ using gtzc_mpcbb1_cfglock2_v0_tt =
                groov::field<"splck33", bool, 1, 1>,
                groov::field<"splck32", bool, 0, 0>>;
 
-// MPCBB1_CR: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_CR: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -3978,7 +5239,7 @@ using gtzc_mpcbb1_cr_v1_tt =
                groov::field<"reserved0", std::uint32_t, 29, 1, common::access::ro>,
                groov::field<"glock", common::bit_locked, 0, 0>>;
 
-// MPCBB1_LCKVTR1: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_LCKVTR1: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4020,7 +5281,7 @@ using gtzc_mpcbb1_lckvtr1_v0_tt =
                groov::field<"lcksb1", bool, 1, 1>,
                groov::field<"lcksb0", bool, 0, 0>>;
 
-// MPCBB1_LCKVTR2: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_LCKVTR2: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4146,7 +5407,7 @@ using gtzc_mpcbb1_seccfgr0_v0_tt =
                groov::field<"sec1", bool, 1, 1>,
                groov::field<"sec0", bool, 0, 0>>;
 
-// MPCBB1_VCTR0: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR0: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4188,7 +5449,7 @@ using gtzc_mpcbb1_vctr0_v0_tt =
                groov::field<"b1", bool, 1, 1>,
                groov::field<"b0", bool, 0, 0>>;
 
-// MPCBB1_VCTR1: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR1: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4230,7 +5491,7 @@ using gtzc_mpcbb1_vctr1_v0_tt =
                groov::field<"b33", bool, 1, 1>,
                groov::field<"b32", bool, 0, 0>>;
 
-// MPCBB1_VCTR10: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR10: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4272,7 +5533,7 @@ using gtzc_mpcbb1_vctr10_v0_tt =
                groov::field<"b321", bool, 1, 1>,
                groov::field<"b320", bool, 0, 0>>;
 
-// MPCBB1_VCTR11: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR11: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4314,7 +5575,7 @@ using gtzc_mpcbb1_vctr11_v0_tt =
                groov::field<"b353", bool, 1, 1>,
                groov::field<"b352", bool, 0, 0>>;
 
-// MPCBB1_VCTR12: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR12: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4356,7 +5617,7 @@ using gtzc_mpcbb1_vctr12_v0_tt =
                groov::field<"b385", bool, 1, 1>,
                groov::field<"b384", bool, 0, 0>>;
 
-// MPCBB1_VCTR13: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR13: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4398,7 +5659,7 @@ using gtzc_mpcbb1_vctr13_v0_tt =
                groov::field<"b417", bool, 1, 1>,
                groov::field<"b416", bool, 0, 0>>;
 
-// MPCBB1_VCTR14: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR14: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4440,7 +5701,7 @@ using gtzc_mpcbb1_vctr14_v0_tt =
                groov::field<"b449", bool, 1, 1>,
                groov::field<"b448", bool, 0, 0>>;
 
-// MPCBB1_VCTR15: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR15: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4482,7 +5743,7 @@ using gtzc_mpcbb1_vctr15_v0_tt =
                groov::field<"b481", bool, 1, 1>,
                groov::field<"b480", bool, 0, 0>>;
 
-// MPCBB1_VCTR16: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR16: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4524,7 +5785,7 @@ using gtzc_mpcbb1_vctr16_v0_tt =
                groov::field<"b513", bool, 1, 1>,
                groov::field<"b512", bool, 0, 0>>;
 
-// MPCBB1_VCTR17: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR17: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4566,7 +5827,7 @@ using gtzc_mpcbb1_vctr17_v0_tt =
                groov::field<"b545", bool, 1, 1>,
                groov::field<"b544", bool, 0, 0>>;
 
-// MPCBB1_VCTR18: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR18: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4608,7 +5869,7 @@ using gtzc_mpcbb1_vctr18_v0_tt =
                groov::field<"b577", bool, 1, 1>,
                groov::field<"b576", bool, 0, 0>>;
 
-// MPCBB1_VCTR19: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR19: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4650,7 +5911,7 @@ using gtzc_mpcbb1_vctr19_v0_tt =
                groov::field<"b609", bool, 1, 1>,
                groov::field<"b608", bool, 0, 0>>;
 
-// MPCBB1_VCTR2: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR2: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4692,7 +5953,7 @@ using gtzc_mpcbb1_vctr2_v0_tt =
                groov::field<"b65", bool, 1, 1>,
                groov::field<"b64", bool, 0, 0>>;
 
-// MPCBB1_VCTR20: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR20: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4734,7 +5995,7 @@ using gtzc_mpcbb1_vctr20_v0_tt =
                groov::field<"b641", bool, 1, 1>,
                groov::field<"b640", bool, 0, 0>>;
 
-// MPCBB1_VCTR21: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR21: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4776,7 +6037,7 @@ using gtzc_mpcbb1_vctr21_v0_tt =
                groov::field<"b673", bool, 1, 1>,
                groov::field<"b672", bool, 0, 0>>;
 
-// MPCBB1_VCTR22: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR22: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4818,7 +6079,7 @@ using gtzc_mpcbb1_vctr22_v0_tt =
                groov::field<"b705", bool, 1, 1>,
                groov::field<"b704", bool, 0, 0>>;
 
-// MPCBB1_VCTR23: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR23: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4860,7 +6121,7 @@ using gtzc_mpcbb1_vctr23_v0_tt =
                groov::field<"b737", bool, 1, 1>,
                groov::field<"b736", bool, 0, 0>>;
 
-// MPCBB1_VCTR24: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR24: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4902,7 +6163,7 @@ using gtzc_mpcbb1_vctr24_v0_tt =
                groov::field<"b769", bool, 1, 1>,
                groov::field<"b768", bool, 0, 0>>;
 
-// MPCBB1_VCTR25: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR25: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4944,7 +6205,7 @@ using gtzc_mpcbb1_vctr25_v0_tt =
                groov::field<"b801", bool, 1, 1>,
                groov::field<"b800", bool, 0, 0>>;
 
-// MPCBB1_VCTR26: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR26: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -4986,7 +6247,7 @@ using gtzc_mpcbb1_vctr26_v0_tt =
                groov::field<"b833", bool, 1, 1>,
                groov::field<"b832", bool, 0, 0>>;
 
-// MPCBB1_VCTR27: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR27: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5028,7 +6289,7 @@ using gtzc_mpcbb1_vctr27_v0_tt =
                groov::field<"b865", bool, 1, 1>,
                groov::field<"b864", bool, 0, 0>>;
 
-// MPCBB1_VCTR28: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR28: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5070,7 +6331,7 @@ using gtzc_mpcbb1_vctr28_v0_tt =
                groov::field<"b897", bool, 1, 1>,
                groov::field<"b896", bool, 0, 0>>;
 
-// MPCBB1_VCTR29: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR29: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5112,7 +6373,7 @@ using gtzc_mpcbb1_vctr29_v0_tt =
                groov::field<"b929", bool, 1, 1>,
                groov::field<"b928", bool, 0, 0>>;
 
-// MPCBB1_VCTR3: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR3: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5154,7 +6415,7 @@ using gtzc_mpcbb1_vctr3_v0_tt =
                groov::field<"b97", bool, 1, 1>,
                groov::field<"b96", bool, 0, 0>>;
 
-// MPCBB1_VCTR30: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR30: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5196,7 +6457,7 @@ using gtzc_mpcbb1_vctr30_v0_tt =
                groov::field<"b961", bool, 1, 1>,
                groov::field<"b960", bool, 0, 0>>;
 
-// MPCBB1_VCTR31: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR31: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5238,7 +6499,7 @@ using gtzc_mpcbb1_vctr31_v0_tt =
                groov::field<"b993", bool, 1, 1>,
                groov::field<"b992", bool, 0, 0>>;
 
-// MPCBB1_VCTR32: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR32: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5280,7 +6541,7 @@ using gtzc_mpcbb1_vctr32_v0_tt =
                groov::field<"b1025", bool, 1, 1>,
                groov::field<"b1024", bool, 0, 0>>;
 
-// MPCBB1_VCTR33: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR33: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5322,7 +6583,7 @@ using gtzc_mpcbb1_vctr33_v0_tt =
                groov::field<"b1057", bool, 1, 1>,
                groov::field<"b1056", bool, 0, 0>>;
 
-// MPCBB1_VCTR34: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR34: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5364,7 +6625,7 @@ using gtzc_mpcbb1_vctr34_v0_tt =
                groov::field<"b1089", bool, 1, 1>,
                groov::field<"b1088", bool, 0, 0>>;
 
-// MPCBB1_VCTR35: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR35: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5406,7 +6667,7 @@ using gtzc_mpcbb1_vctr35_v0_tt =
                groov::field<"b1121", bool, 1, 1>,
                groov::field<"b1120", bool, 0, 0>>;
 
-// MPCBB1_VCTR36: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR36: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5448,7 +6709,7 @@ using gtzc_mpcbb1_vctr36_v0_tt =
                groov::field<"b1153", bool, 1, 1>,
                groov::field<"b1152", bool, 0, 0>>;
 
-// MPCBB1_VCTR37: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR37: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5490,7 +6751,7 @@ using gtzc_mpcbb1_vctr37_v0_tt =
                groov::field<"b1185", bool, 1, 1>,
                groov::field<"b1184", bool, 0, 0>>;
 
-// MPCBB1_VCTR38: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR38: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5532,7 +6793,7 @@ using gtzc_mpcbb1_vctr38_v0_tt =
                groov::field<"b1217", bool, 1, 1>,
                groov::field<"b1216", bool, 0, 0>>;
 
-// MPCBB1_VCTR39: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR39: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5574,7 +6835,7 @@ using gtzc_mpcbb1_vctr39_v0_tt =
                groov::field<"b1249", bool, 1, 1>,
                groov::field<"b1248", bool, 0, 0>>;
 
-// MPCBB1_VCTR4: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR4: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5616,7 +6877,7 @@ using gtzc_mpcbb1_vctr4_v0_tt =
                groov::field<"b129", bool, 1, 1>,
                groov::field<"b128", bool, 0, 0>>;
 
-// MPCBB1_VCTR40: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR40: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5658,7 +6919,7 @@ using gtzc_mpcbb1_vctr40_v0_tt =
                groov::field<"b1281", bool, 1, 1>,
                groov::field<"b1280", bool, 0, 0>>;
 
-// MPCBB1_VCTR41: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR41: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5700,7 +6961,7 @@ using gtzc_mpcbb1_vctr41_v0_tt =
                groov::field<"b1313", bool, 1, 1>,
                groov::field<"b1312", bool, 0, 0>>;
 
-// MPCBB1_VCTR42: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR42: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5742,7 +7003,7 @@ using gtzc_mpcbb1_vctr42_v0_tt =
                groov::field<"b1345", bool, 1, 1>,
                groov::field<"b1344", bool, 0, 0>>;
 
-// MPCBB1_VCTR43: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR43: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5784,7 +7045,7 @@ using gtzc_mpcbb1_vctr43_v0_tt =
                groov::field<"b1377", bool, 1, 1>,
                groov::field<"b1376", bool, 0, 0>>;
 
-// MPCBB1_VCTR44: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR44: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5826,7 +7087,7 @@ using gtzc_mpcbb1_vctr44_v0_tt =
                groov::field<"b1409", bool, 1, 1>,
                groov::field<"b1408", bool, 0, 0>>;
 
-// MPCBB1_VCTR45: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR45: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5868,7 +7129,7 @@ using gtzc_mpcbb1_vctr45_v0_tt =
                groov::field<"b1441", bool, 1, 1>,
                groov::field<"b1440", bool, 0, 0>>;
 
-// MPCBB1_VCTR46: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR46: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5910,7 +7171,7 @@ using gtzc_mpcbb1_vctr46_v0_tt =
                groov::field<"b1473", bool, 1, 1>,
                groov::field<"b1472", bool, 0, 0>>;
 
-// MPCBB1_VCTR47: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR47: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5952,7 +7213,7 @@ using gtzc_mpcbb1_vctr47_v0_tt =
                groov::field<"b1505", bool, 1, 1>,
                groov::field<"b1504", bool, 0, 0>>;
 
-// MPCBB1_VCTR48: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR48: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5994,7 +7255,7 @@ using gtzc_mpcbb1_vctr48_v0_tt =
                groov::field<"b1537", bool, 1, 1>,
                groov::field<"b1536", bool, 0, 0>>;
 
-// MPCBB1_VCTR49: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR49: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6036,7 +7297,7 @@ using gtzc_mpcbb1_vctr49_v0_tt =
                groov::field<"b1569", bool, 1, 1>,
                groov::field<"b1568", bool, 0, 0>>;
 
-// MPCBB1_VCTR5: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR5: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6078,7 +7339,7 @@ using gtzc_mpcbb1_vctr5_v0_tt =
                groov::field<"b161", bool, 1, 1>,
                groov::field<"b160", bool, 0, 0>>;
 
-// MPCBB1_VCTR50: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR50: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6120,7 +7381,7 @@ using gtzc_mpcbb1_vctr50_v0_tt =
                groov::field<"b1601", bool, 1, 1>,
                groov::field<"b1600", bool, 0, 0>>;
 
-// MPCBB1_VCTR51: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR51: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6162,7 +7423,7 @@ using gtzc_mpcbb1_vctr51_v0_tt =
                groov::field<"b1633", bool, 1, 1>,
                groov::field<"b1632", bool, 0, 0>>;
 
-// MPCBB1_VCTR52: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR52: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6204,7 +7465,7 @@ using gtzc_mpcbb1_vctr52_v0_tt =
                groov::field<"b1665", bool, 1, 1>,
                groov::field<"b1664", bool, 0, 0>>;
 
-// MPCBB1_VCTR53: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR53: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6246,7 +7507,7 @@ using gtzc_mpcbb1_vctr53_v0_tt =
                groov::field<"b1697", bool, 1, 1>,
                groov::field<"b1696", bool, 0, 0>>;
 
-// MPCBB1_VCTR54: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR54: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6288,7 +7549,7 @@ using gtzc_mpcbb1_vctr54_v0_tt =
                groov::field<"b1729", bool, 1, 1>,
                groov::field<"b1728", bool, 0, 0>>;
 
-// MPCBB1_VCTR55: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR55: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6330,7 +7591,7 @@ using gtzc_mpcbb1_vctr55_v0_tt =
                groov::field<"b1761", bool, 1, 1>,
                groov::field<"b1760", bool, 0, 0>>;
 
-// MPCBB1_VCTR56: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR56: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6372,7 +7633,7 @@ using gtzc_mpcbb1_vctr56_v0_tt =
                groov::field<"b1793", bool, 1, 1>,
                groov::field<"b1792", bool, 0, 0>>;
 
-// MPCBB1_VCTR57: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR57: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6414,7 +7675,7 @@ using gtzc_mpcbb1_vctr57_v0_tt =
                groov::field<"b1825", bool, 1, 1>,
                groov::field<"b1824", bool, 0, 0>>;
 
-// MPCBB1_VCTR58: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR58: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6456,7 +7717,7 @@ using gtzc_mpcbb1_vctr58_v0_tt =
                groov::field<"b1857", bool, 1, 1>,
                groov::field<"b1856", bool, 0, 0>>;
 
-// MPCBB1_VCTR59: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR59: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6498,7 +7759,7 @@ using gtzc_mpcbb1_vctr59_v0_tt =
                groov::field<"b1889", bool, 1, 1>,
                groov::field<"b1888", bool, 0, 0>>;
 
-// MPCBB1_VCTR6: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR6: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6540,7 +7801,7 @@ using gtzc_mpcbb1_vctr6_v0_tt =
                groov::field<"b193", bool, 1, 1>,
                groov::field<"b192", bool, 0, 0>>;
 
-// MPCBB1_VCTR60: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR60: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6582,7 +7843,7 @@ using gtzc_mpcbb1_vctr60_v0_tt =
                groov::field<"b1921", bool, 1, 1>,
                groov::field<"b1920", bool, 0, 0>>;
 
-// MPCBB1_VCTR61: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR61: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6624,7 +7885,7 @@ using gtzc_mpcbb1_vctr61_v0_tt =
                groov::field<"b1953", bool, 1, 1>,
                groov::field<"b1952", bool, 0, 0>>;
 
-// MPCBB1_VCTR62: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR62: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6666,7 +7927,7 @@ using gtzc_mpcbb1_vctr62_v0_tt =
                groov::field<"b1985", bool, 1, 1>,
                groov::field<"b1984", bool, 0, 0>>;
 
-// MPCBB1_VCTR63: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR63: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6708,7 +7969,7 @@ using gtzc_mpcbb1_vctr63_v0_tt =
                groov::field<"b2017", bool, 1, 1>,
                groov::field<"b2016", bool, 0, 0>>;
 
-// MPCBB1_VCTR7: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR7: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6750,7 +8011,7 @@ using gtzc_mpcbb1_vctr7_v0_tt =
                groov::field<"b225", bool, 1, 1>,
                groov::field<"b224", bool, 0, 0>>;
 
-// MPCBB1_VCTR8: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR8: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6792,7 +8053,7 @@ using gtzc_mpcbb1_vctr8_v0_tt =
                groov::field<"b257", bool, 1, 1>,
                groov::field<"b256", bool, 0, 0>>;
 
-// MPCBB1_VCTR9: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l562::GTZC_MPCBB1 and 1 more
+// MPCBB1_VCTR9: stm32l552::GTZC_MPCBB1, stm32l552::GTZC_MPCBB2, stm32l552::SEC_GTZC_MPCBB1 and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

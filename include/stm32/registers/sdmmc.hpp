@@ -346,7 +346,7 @@ using sdmmc_respcmd_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 6>,
                groov::field<"respcmd", std::uint8_t, 5, 0>>;
 
-// SDMMC_ACKTIMER: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 35 more
+// SDMMC_ACKTIMER: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 51 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -370,7 +370,7 @@ using sdmmc_sdmmc_acktimer_v1_tt =
                groov::field<"reserved0", std::uint8_t, 31, 25, common::access::ro>,
                groov::field<"acktime", std::uint32_t, 24, 0>>;
 
-// SDMMC_ARGR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 35 more
+// SDMMC_ARGR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 51 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -381,7 +381,7 @@ using sdmmc_sdmmc_argr_v0_tt =
              common::access::rw,
                groov::field<"cmdarg", std::uint32_t, 31, 0>>;
 
-// SDMMC_CLKCR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 31 more
+// SDMMC_CLKCR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 47 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -444,7 +444,7 @@ using sdmmc_sdmmc_clkcr_v2_tt =
                groov::field<"reserved0", std::uint8_t, 11, 10, common::access::ro>,
                groov::field<"clkdiv", std::uint16_t, 9, 0>>;
 
-// SDMMC_CMDR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 31 more
+// SDMMC_CMDR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 47 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -510,7 +510,7 @@ using sdmmc_sdmmc_cmdr_v2_tt =
                groov::field<"cmdtrans", bool, 6, 6>,
                groov::field<"cmdindex", std::uint8_t, 5, 0>>;
 
-// SDMMC_DCNTR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 5 more
+// SDMMC_DCNTR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 21 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -534,7 +534,7 @@ using sdmmc_sdmmc_dcntr_v1_tt =
                groov::field<"reserved0", std::uint8_t, 31, 25, common::access::ro>,
                groov::field<"datacount", std::uint32_t, 24, 0, common::access::ro>>;
 
-// SDMMC_DCTRL: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 35 more
+// SDMMC_DCTRL: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 51 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -576,7 +576,7 @@ using sdmmc_sdmmc_dctrl_v1_tt =
                groov::field<"dtdir", bool, 1, 1>,
                groov::field<"dten", common::bit_enable, 0, 0>>;
 
-// SDMMC_DLENR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 35 more
+// SDMMC_DLENR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 51 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -588,7 +588,7 @@ using sdmmc_sdmmc_dlenr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 31, 25, common::access::ro>,
                groov::field<"datalength", std::uint32_t, 24, 0>>;
 
-// SDMMC_DTIMER: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 35 more
+// SDMMC_DTIMER: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 51 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -610,7 +610,7 @@ using sdmmc_sdmmc_fifor_v0_tt =
              common::access::rw,
                groov::field<"fifodata", std::uint32_t, 31, 0>>;
 
-// SDMMC_FIFOR0: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 35 more
+// SDMMC_FIFOR0: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 51 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -633,7 +633,7 @@ using sdmmc_sdmmc_fifothrr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"thr", std::uint8_t, 3, 0>>;
 
-// SDMMC_ICR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 31 more
+// SDMMC_ICR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 47 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -729,7 +729,7 @@ using sdmmc_sdmmc_icr_v2_tt =
                groov::field<"dcrcfailc", bool, 1, 1>,
                groov::field<"ccrcfailc", bool, 0, 0>>;
 
-// SDMMC_IDMABAR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 35 more
+// SDMMC_IDMABAR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 51 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -775,7 +775,7 @@ using sdmmc_sdmmc_idmabase1r_v0_tt =
              common::access::rw,
                groov::field<"idmabase1", std::uint32_t, 31, 0>>;
 
-// SDMMC_IDMABASER: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 35 more
+// SDMMC_IDMABASER: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 51 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -797,7 +797,7 @@ using sdmmc_sdmmc_idmabaser_v1_tt =
              common::access::rw,
                groov::field<"idmabase", std::uint32_t, 31, 0>>;
 
-// SDMMC_IDMABSIZER: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 19 more
+// SDMMC_IDMABSIZER: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 35 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -849,7 +849,7 @@ using sdmmc_sdmmc_idmabsizer_v3_tt =
                groov::field<"idmabndt", std::uint16_t, 16, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
 
-// SDMMC_IDMACTRLR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 35 more
+// SDMMC_IDMACTRLR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 51 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -889,7 +889,7 @@ using sdmmc_sdmmc_idmactrlr_v2_tt =
                groov::field<"idmabmode", common::bit_enable, 1, 1>,
                groov::field<"idmaen", common::bit_enable, 0, 0>>;
 
-// SDMMC_IDMALAR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 35 more
+// SDMMC_IDMALAR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 51 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -921,7 +921,7 @@ using sdmmc_sdmmc_idmalar_v1_tt =
                groov::field<"idmala", std::uint16_t, 15, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
-// SDMMC_MASKR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 31 more
+// SDMMC_MASKR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 47 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1035,7 +1035,7 @@ using sdmmc_sdmmc_maskr_v2_tt =
                groov::field<"dcrcfailie", common::bit_enable, 1, 1>,
                groov::field<"ccrcfailie", common::bit_enable, 0, 0>>;
 
-// SDMMC_POWER: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 35 more
+// SDMMC_POWER: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 51 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1065,7 +1065,7 @@ using sdmmc_sdmmc_power_v1_tt =
                groov::field<"vswitch", bool, 2, 2>,
                groov::field<"pwrctrl", std::uint8_t, 1, 0>>;
 
-// SDMMC_RESP1R: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 5 more
+// SDMMC_RESP1R: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 21 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1098,7 +1098,7 @@ using sdmmc_sdmmc_resp1r_v2_tt =
              common::access::rw,
                groov::field<"cardstatus", std::uint32_t, 31, 0, common::access::ro>>;
 
-// SDMMC_RESPCMDR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 5 more
+// SDMMC_RESPCMDR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 21 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1122,7 +1122,7 @@ using sdmmc_sdmmc_respcmdr_v1_tt =
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"respcmd", std::uint8_t, 5, 0, common::access::ro>>;
 
-// SDMMC_STAR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 1 more
+// SDMMC_STAR: stm32h523::SDMMC, stm32h523::SDMMC_S, stm32h533::SDMMC and 17 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

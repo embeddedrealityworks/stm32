@@ -10,11 +10,9 @@
 #include "../peripherals/dma.hpp"
 #include "../peripherals/dmamux.hpp"
 #include "../peripherals/dynamic_reg.hpp"
-#include "../peripherals/flash_ctrl.hpp"
-#include "../peripherals/gpioa.hpp"
-#include "../peripherals/gpiob.hpp"
-#include "../peripherals/i2c1.hpp"
-#include "../peripherals/i2c2.hpp"
+#include "../peripherals/flash.hpp"
+#include "../peripherals/gpio.hpp"
+#include "../peripherals/i2c.hpp"
 #include "../peripherals/iwdg.hpp"
 #include "../peripherals/lcd.hpp"
 #include "../peripherals/lcsc.hpp"
@@ -28,13 +26,11 @@
 #include "../peripherals/rng.hpp"
 #include "../peripherals/rtc.hpp"
 #include "../peripherals/spi.hpp"
-#include "../peripherals/spi3.hpp"
 #include "../peripherals/static_.hpp"
 #include "../peripherals/status.hpp"
 #include "../peripherals/switchable.hpp"
 #include "../peripherals/system_ctrl.hpp"
-#include "../peripherals/tim16.hpp"
-#include "../peripherals/tim2.hpp"
+#include "../peripherals/tim.hpp"
 #include "../peripherals/usart.hpp"
 
 #include "stm32wl33/addresses.hpp"
@@ -43,17 +39,17 @@
 
 namespace erworks::stm32 {
 
-inline constexpr auto adc = instance_t<config::enabled("adc"), "adc", stm32wl33::adc::ADC_BASE, peripherals::adc_v42_t>{};
+inline constexpr auto adc = instance_t<config::enabled("adc"), "adc", stm32wl33::adc::ADC_BASE, peripherals::adc_v45_t>{};
 
-inline constexpr auto aes = instance_t<config::enabled("aes"), "aes", stm32wl33::aes::AES_BASE, peripherals::aes_ve_t>{};
+inline constexpr auto aes = instance_t<config::enabled("aes"), "aes", stm32wl33::aes::AES_BASE, peripherals::aes_v10_t>{};
 
-inline constexpr auto comp = instance_t<config::enabled("comp"), "comp", stm32wl33::comp::COMP_BASE, peripherals::comp_vd_t>{};
+inline constexpr auto comp = instance_t<config::enabled("comp"), "comp", stm32wl33::comp::COMP_BASE, peripherals::comp_v10_t>{};
 
 inline constexpr auto crc = instance_t<config::enabled("crc"), "crc", stm32wl33::crc::CRC_BASE, peripherals::crc_vf_t>{};
 
-inline constexpr auto dac = instance_t<config::enabled("dac"), "dac", stm32wl33::dac::DAC_BASE, peripherals::dac_v11_t>{};
+inline constexpr auto dac = instance_t<config::enabled("dac"), "dac", stm32wl33::dac::DAC_BASE, peripherals::dac_v12_t>{};
 
-inline constexpr auto dbgmcu = instance_t<config::enabled("dbgmcu"), "dbgmcu", stm32wl33::dbgmcu::DBGMCU_BASE, peripherals::dbgmcu_v1c_t>{};
+inline constexpr auto dbgmcu = instance_t<config::enabled("dbgmcu"), "dbgmcu", stm32wl33::dbgmcu::DBGMCU_BASE, peripherals::dbgmcu_v2f_t>{};
 
 inline constexpr auto dma = instance_t<config::enabled("dma"), "dma", stm32wl33::dma::DMA_BASE, peripherals::dma_v0f_t>{};
 
@@ -61,15 +57,15 @@ inline constexpr auto dmamux = instance_t<config::enabled("dmamux"), "dmamux", s
 
 inline constexpr auto dynamic_reg = instance_t<config::enabled("dynamic_reg"), "dynamic_reg", stm32wl33::dynamic_reg::DYNAMIC_REG_BASE, peripherals::dynamic_reg_v0_t>{};
 
-inline constexpr auto flash_ctrl = instance_t<config::enabled("flash_ctrl"), "flash_ctrl", stm32wl33::flash_ctrl::FLASH_CTRL_BASE, peripherals::flash_ctrl_v2_t>{};
+inline constexpr auto flash_ctrl = instance_t<config::enabled("flash_ctrl"), "flash_ctrl", stm32wl33::flash_ctrl::FLASH_CTRL_BASE, peripherals::flash_v39_t>{};
 
-inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32wl33::gpioa::GPIOA_BASE, peripherals::gpioa_v4_t>{};
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32wl33::gpioa::GPIOA_BASE, peripherals::gpio_v48_t>{};
 
-inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32wl33::gpiob::GPIOB_BASE, peripherals::gpiob_v5_t>{};
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32wl33::gpiob::GPIOB_BASE, peripherals::gpio_v48_t>{};
 
-inline constexpr auto i2c1 = instance_t<config::enabled("i2c1"), "i2c1", stm32wl33::i2c1::I2C1_BASE, peripherals::i2c1_v1_t>{};
+inline constexpr auto i2c1 = instance_t<config::enabled("i2c1"), "i2c1", stm32wl33::i2c1::I2C1_BASE, peripherals::i2c_v17_t>{};
 
-inline constexpr auto i2c2 = instance_t<config::enabled("i2c2"), "i2c2", stm32wl33::i2c2::I2C2_BASE, peripherals::i2c2_v1_t>{};
+inline constexpr auto i2c2 = instance_t<config::enabled("i2c2"), "i2c2", stm32wl33::i2c2::I2C2_BASE, peripherals::i2c_v17_t>{};
 
 inline constexpr auto iwdg = instance_t<config::enabled("iwdg"), "iwdg", stm32wl33::iwdg::IWDG_BASE, peripherals::iwdg_ve_t>{};
 
@@ -79,7 +75,7 @@ inline constexpr auto lcsc = instance_t<config::enabled("lcsc"), "lcsc", stm32wl
 
 inline constexpr auto lpawur = instance_t<config::enabled("lpawur"), "lpawur", stm32wl33::lpawur::LPAWUR_BASE, peripherals::lpawur_v0_t>{};
 
-inline constexpr auto lpuart = instance_t<config::enabled("lpuart"), "lpuart", stm32wl33::lpuart::LPUART_BASE, peripherals::lpuart_v9_t>{};
+inline constexpr auto lpuart = instance_t<config::enabled("lpuart"), "lpuart", stm32wl33::lpuart::LPUART_BASE, peripherals::lpuart_va_t>{};
 
 inline constexpr auto misc = instance_t<config::enabled("misc"), "misc", stm32wl33::misc::MISC_BASE, peripherals::misc_v0_t>{};
 
@@ -95,9 +91,9 @@ inline constexpr auto rng = instance_t<config::enabled("rng"), "rng", stm32wl33:
 
 inline constexpr auto rtc = instance_t<config::enabled("rtc"), "rtc", stm32wl33::rtc::RTC_BASE, peripherals::rtc_v22_t>{};
 
-inline constexpr auto spi = instance_t<config::enabled("spi"), "spi", stm32wl33::spi::SPI_BASE, peripherals::spi_v1a_t>{};
+inline constexpr auto spi = instance_t<config::enabled("spi"), "spi", stm32wl33::spi::SPI_BASE, peripherals::spi_v1c_t>{};
 
-inline constexpr auto spi3 = instance_t<config::enabled("spi3"), "spi3", stm32wl33::spi3::SPI3_BASE, peripherals::spi3_v0_t>{};
+inline constexpr auto spi3 = instance_t<config::enabled("spi3"), "spi3", stm32wl33::spi3::SPI3_BASE, peripherals::spi_v1d_t>{};
 
 inline constexpr auto static_ = instance_t<config::enabled("static_"), "static_", stm32wl33::static_::STATIC__BASE, peripherals::static__v0_t>{};
 
@@ -107,10 +103,10 @@ inline constexpr auto switchable = instance_t<config::enabled("switchable"), "sw
 
 inline constexpr auto system_ctrl = instance_t<config::enabled("system_ctrl"), "system_ctrl", stm32wl33::system_ctrl::SYSTEM_CTRL_BASE, peripherals::system_ctrl_v2_t>{};
 
-inline constexpr auto tim16 = instance_t<config::enabled("tim16"), "tim16", stm32wl33::tim16::TIM16_BASE, peripherals::tim16_v6_t>{};
+inline constexpr auto tim16 = instance_t<config::enabled("tim16"), "tim16", stm32wl33::tim16::TIM16_BASE, peripherals::tim_v0fb_t>{};
 
-inline constexpr auto tim2 = instance_t<config::enabled("tim2"), "tim2", stm32wl33::tim2::TIM2_BASE, peripherals::tim2_v7_t>{};
+inline constexpr auto tim2 = instance_t<config::enabled("tim2"), "tim2", stm32wl33::tim2::TIM2_BASE, peripherals::tim_v0fc_t>{};
 
-inline constexpr auto usart = instance_t<config::enabled("usart"), "usart", stm32wl33::usart::USART_BASE, peripherals::usart_v28_t>{};
+inline constexpr auto usart = instance_t<config::enabled("usart"), "usart", stm32wl33::usart::USART_BASE, peripherals::usart_v29_t>{};
 
 } // namespace erworks::stm32

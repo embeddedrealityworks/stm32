@@ -7,13 +7,31 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using dbgmcu_v00_t =
   groov::group<name,
                groov::mmio_bus<>,
+               registers::dbgmcu_dbg_idcode_v0_tt<"dbg_idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbg_cr_v0_tt<"dbg_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbg_apb_fz1_v0_tt<"dbg_apb_fz1", baseaddress, 0x8>,
+               registers::dbgmcu_dbg_apb_fz2_v0_tt<"dbg_apb_fz2", baseaddress, 0xc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v01_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_dbg_idcode_v1_tt<"dbg_idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbg_cr_v0_tt<"dbg_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbg_apb_fz1_v1_tt<"dbg_apb_fz1", baseaddress, 0x8>,
+               registers::dbgmcu_dbg_apb_fz2_v0_tt<"dbg_apb_fz2", baseaddress, 0xc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v02_t =
+  groov::group<name,
+               groov::mmio_bus<>,
                registers::dbgmcu_idcode_v0_tt<"idcode", baseaddress, 0x0>,
                registers::dbgmcu_cr_v0_tt<"cr", baseaddress, 0x4>,
                registers::dbgmcu_apb1_fz_v0_tt<"apb1_fz", baseaddress, 0x8>,
                registers::dbgmcu_apb2_fz_v0_tt<"apb2_fz", baseaddress, 0xc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v01_t =
+using dbgmcu_v03_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v0_tt<"idcode", baseaddress, 0x0>,
@@ -22,7 +40,7 @@ using dbgmcu_v01_t =
                registers::dbgmcu_apb2_fz_v0_tt<"apb2_fz", baseaddress, 0xc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v02_t =
+using dbgmcu_v04_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v0_tt<"idcode", baseaddress, 0x0>,
@@ -31,36 +49,163 @@ using dbgmcu_v02_t =
                registers::dbgmcu_apb2_fz_v0_tt<"apb2_fz", baseaddress, 0xc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v03_t =
-  groov::group<name,
-               groov::mmio_bus<>,
-               registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v1_tt<"cr", baseaddress, 0x4>,
-               registers::dbgmcu_apb1fz_v0_tt<"apb1fz", baseaddress, 0x8>,
-               registers::dbgmcu_apb2fz_v0_tt<"apb2fz", baseaddress, 0xc>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v04_t =
-  groov::group<name,
-               groov::mmio_bus<>,
-               registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
 using dbgmcu_v05_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::dbgmcu_idcode_v2_tt<"idcode", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v1_tt<"cr", baseaddress, 0x4>,
-               registers::dbgmcu_apb1l_fz_v0_tt<"apb1l_fz", baseaddress, 0x8>,
-               registers::dbgmcu_apb1h_fz_v0_tt<"apb1h_fz", baseaddress, 0xc>,
-               registers::dbgmcu_apb2_fz_v1_tt<"apb2_fz", baseaddress, 0x10>>;
+               registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
+               registers::dbgmcu_cr_v1_tt<"cr", baseaddress, 0x4>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using dbgmcu_v06_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::dbgmcu_dbgmcu_idcode_v0_tt<"dbgmcu_idcode", baseaddress, 0x0>,
+               registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
+               registers::dbgmcu_cr_v2_tt<"cr", baseaddress, 0x4>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v07_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
+               registers::dbgmcu_cr_v3_tt<"cr", baseaddress, 0x4>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v08_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
+               registers::dbgmcu_cr_v4_tt<"cr", baseaddress, 0x4>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v09_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_idcode_v1_tt<"dbgmcu_idcode", baseaddress, 0x0>,
                registers::dbgmcu_dbgmcu_cr_v0_tt<"dbgmcu_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbgmcu_apb1_fz_v0_tt<"dbgmcu_apb1_fz", baseaddress, 0x8>,
+               registers::dbgmcu_dbgmcu_apb2_fz_v0_tt<"dbgmcu_apb2_fz", baseaddress, 0xc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v0a_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_idcode_v1_tt<"dbgmcu_idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbgmcu_cr_v0_tt<"dbgmcu_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbgmcu_apb1_fz_v1_tt<"dbgmcu_apb1_fz", baseaddress, 0x8>,
+               registers::dbgmcu_dbgmcu_apb2_fz_v0_tt<"dbgmcu_apb2_fz", baseaddress, 0xc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v0b_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbgmcu_cr_v0_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_apb1fz_v0_tt<"apb1fz", baseaddress, 0x8>,
+               registers::dbgmcu_apb2fz_v0_tt<"apb2fz", baseaddress, 0xc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v0c_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_idcode_v1_tt<"dbgmcu_idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbgmcu_cr_v0_tt<"dbgmcu_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbgmcu_apb1_fz_v2_tt<"dbgmcu_apb1_fz", baseaddress, 0x8>,
+               registers::dbgmcu_dbgmcu_apb2_fz_v1_tt<"dbgmcu_apb2_fz", baseaddress, 0xc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v0d_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_idcode_v1_tt<"dbgmcu_idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbgmcu_cr_v1_tt<"dbgmcu_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbgmcu_apb1_fz_v1_tt<"dbgmcu_apb1_fz", baseaddress, 0x8>,
+               registers::dbgmcu_dbgmcu_apb2_fz_v0_tt<"dbgmcu_apb2_fz", baseaddress, 0xc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v0e_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_idcode_v1_tt<"dbgmcu_idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbgmcu_cr_v0_tt<"dbgmcu_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbgmcu_apb1_fz_v3_tt<"dbgmcu_apb1_fz", baseaddress, 0x8>,
+               registers::dbgmcu_dbgmcu_apb2_fz_v0_tt<"dbgmcu_apb2_fz", baseaddress, 0xc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v0f_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v10_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_idcode_v1_tt<"dbgmcu_idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbgmcu_cr_v2_tt<"dbgmcu_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbgmcu_apb1_fz_v4_tt<"dbgmcu_apb1_fz", baseaddress, 0x8>,
+               registers::dbgmcu_dbgmcu_apb2_fz_v0_tt<"dbgmcu_apb2_fz", baseaddress, 0xc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v11_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
+               registers::dbgmcu_cr_v0_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_apb_fz1_v0_tt<"apb_fz1", baseaddress, 0x8>,
+               registers::dbgmcu_apb_fz2_v0_tt<"apb_fz2", baseaddress, 0xc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v12_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
+               registers::dbgmcu_cr_v0_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_apb_fz1_v1_tt<"apb_fz1", baseaddress, 0x8>,
+               registers::dbgmcu_apb_fz2_v0_tt<"apb_fz2", baseaddress, 0xc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v13_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbg_cr_v0_tt<"dbg_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbg_apb_fz1_v2_tt<"dbg_apb_fz1", baseaddress, 0x8>,
+               registers::dbgmcu_dbg_apb_fz2_v1_tt<"dbg_apb_fz2", baseaddress, 0xc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v14_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbg_cr_v0_tt<"dbg_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbg_apb_fz1_v3_tt<"dbg_apb_fz1", baseaddress, 0x8>,
+               registers::dbgmcu_dbg_apb_fz2_v1_tt<"dbg_apb_fz2", baseaddress, 0xc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v15_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_idcode_v2_tt<"idcode", baseaddress, 0x0>,
+               registers::dbgmcu_cr_v0_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_apb_fz1_v2_tt<"apb_fz1", baseaddress, 0x8>,
+               registers::dbgmcu_apb_fz2_v1_tt<"apb_fz2", baseaddress, 0xc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v16_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_idcode_v2_tt<"idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbgmcu_cr_v0_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_apb1l_fz_v0_tt<"apb1l_fz", baseaddress, 0x8>,
+               registers::dbgmcu_apb1h_fz_v0_tt<"apb1h_fz", baseaddress, 0xc>,
+               registers::dbgmcu_apb2_fz_v1_tt<"apb2_fz", baseaddress, 0x10>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v17_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_dbg_idcode_v0_tt<"dbgmcu_idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbgmcu_cr_v3_tt<"dbgmcu_cr", baseaddress, 0x4>,
                registers::dbgmcu_dbgmcu_apb1lfzr_v0_tt<"dbgmcu_apb1lfzr", baseaddress, 0x8>,
                registers::dbgmcu_dbgmcu_apb1hfzr_v0_tt<"dbgmcu_apb1hfzr", baseaddress, 0xc>,
                registers::dbgmcu_dbgmcu_apb2fzr_v0_tt<"dbgmcu_apb2fzr", baseaddress, 0x10>,
@@ -68,7 +213,7 @@ using dbgmcu_v06_t =
                registers::dbgmcu_dbgmcu_ahb1fzr_v0_tt<"dbgmcu_ahb1fzr", baseaddress, 0x20>,
                registers::dbgmcu_dbgmcu_sr_v0_tt<"dbgmcu_sr", baseaddress, 0xfc>,
                registers::dbgmcu_dbgmcu_dbg_auth_host_v0_tt<"dbgmcu_dbg_auth_host", baseaddress, 0x100>,
-               registers::dbgmcu_dbgmcu_dbg_auth_host_v0_tt<"dbgmcu_dbg_auth_device", baseaddress, 0x104>,
+               registers::dbgmcu_dbgmcu_dbg_auth_device_v0_tt<"dbgmcu_dbg_auth_device", baseaddress, 0x104>,
                registers::dbgmcu_dbgmcu_dbg_auth_ack_v0_tt<"dbgmcu_dbg_auth_ack", baseaddress, 0x108>,
                registers::dbgmcu_dbgmcu_pidr4_v0_tt<"dbgmcu_pidr4", baseaddress, 0xfd0>,
                registers::dbgmcu_dbgmcu_pidr0_v0_tt<"dbgmcu_pidr0", baseaddress, 0xfe0>,
@@ -81,20 +226,44 @@ using dbgmcu_v06_t =
                registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr3", baseaddress, 0xffc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v07_t =
+using dbgmcu_v18_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::dbgmcu_dbgmcu_idcode_v0_tt<"dbgmcu_idcode", baseaddress, 0x0>,
-               registers::dbgmcu_dbgmcu_cr_v0_tt<"dbgmcu_cr", baseaddress, 0x4>,
-               registers::dbgmcu_dbgmcu_apb1lfzr_v0_tt<"dbgmcu_apb1lfzr", baseaddress, 0x8>,
+               registers::dbgmcu_dbg_idcode_v1_tt<"dbgmcu_idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbgmcu_cr_v3_tt<"dbgmcu_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbgmcu_apb1lfzr_v1_tt<"dbgmcu_apb1lfzr", baseaddress, 0x8>,
                registers::dbgmcu_dbgmcu_apb1hfzr_v0_tt<"dbgmcu_apb1hfzr", baseaddress, 0xc>,
-               registers::dbgmcu_dbgmcu_apb2fzr_v0_tt<"dbgmcu_apb2fzr", baseaddress, 0x10>,
+               registers::dbgmcu_dbgmcu_apb2fzr_v1_tt<"dbgmcu_apb2fzr", baseaddress, 0x10>,
                registers::dbgmcu_dbgmcu_apb3fzr_v1_tt<"dbgmcu_apb3fzr", baseaddress, 0x14>,
-               registers::dbgmcu_dbgmcu_ahb1fzr_v1_tt<"dbgmcu_ahb1fzr", baseaddress, 0x20>,
-               registers::dbgmcu_dbgmcu_edbgrq_v0_tt<"dbgmcu_edbgrq", baseaddress, 0x80>,
-               registers::dbgmcu_dbgmcu_sr_v0_tt<"dbgmcu_sr", baseaddress, 0xfc>,
+               registers::dbgmcu_dbgmcu_ahb1fzr_v0_tt<"dbgmcu_ahb1fzr", baseaddress, 0x20>,
+               registers::dbgmcu_dbgmcu_sr_v1_tt<"dbgmcu_sr", baseaddress, 0xfc>,
                registers::dbgmcu_dbgmcu_dbg_auth_host_v0_tt<"dbgmcu_dbg_auth_host", baseaddress, 0x100>,
                registers::dbgmcu_dbgmcu_dbg_auth_host_v0_tt<"dbgmcu_dbg_auth_device", baseaddress, 0x104>,
+               registers::dbgmcu_dbgmcu_dbg_auth_ack_v1_tt<"dbgmcu_dbg_auth_ack", baseaddress, 0x108>,
+               registers::dbgmcu_dbgmcu_pidr4_v1_tt<"dbgmcu_pidr4", baseaddress, 0xfd0>,
+               registers::dbgmcu_dbgmcu_pidr0_v1_tt<"dbgmcu_pidr0", baseaddress, 0xfe0>,
+               registers::dbgmcu_dbgmcu_pidr1_v1_tt<"dbgmcu_pidr1", baseaddress, 0xfe4>,
+               registers::dbgmcu_dbgmcu_pidr2_v1_tt<"dbgmcu_pidr2", baseaddress, 0xfe8>,
+               registers::dbgmcu_dbgmcu_pidr3_v1_tt<"dbgmcu_pidr3", baseaddress, 0xfec>,
+               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr0", baseaddress, 0xff0>,
+               registers::dbgmcu_dbgmcu_cidr1_v1_tt<"dbgmcu_cidr1", baseaddress, 0xff4>,
+               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr2", baseaddress, 0xff8>,
+               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr3", baseaddress, 0xffc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v19_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_dbg_idcode_v0_tt<"dbgmcu_idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbgmcu_cr_v3_tt<"dbgmcu_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbgmcu_apb1lfzr_v1_tt<"dbgmcu_apb1lfzr", baseaddress, 0x8>,
+               registers::dbgmcu_dbgmcu_apb1hfzr_v0_tt<"dbgmcu_apb1hfzr", baseaddress, 0xc>,
+               registers::dbgmcu_dbgmcu_apb2fzr_v1_tt<"dbgmcu_apb2fzr", baseaddress, 0x10>,
+               registers::dbgmcu_dbgmcu_apb3fzr_v1_tt<"dbgmcu_apb3fzr", baseaddress, 0x14>,
+               registers::dbgmcu_dbgmcu_ahb1fzr_v1_tt<"dbgmcu_ahb1fzr", baseaddress, 0x20>,
+               registers::dbgmcu_dbgmcu_sr_v0_tt<"dbgmcu_sr", baseaddress, 0xfc>,
+               registers::dbgmcu_dbgmcu_dbg_auth_host_v0_tt<"dbgmcu_dbg_auth_host", baseaddress, 0x100>,
+               registers::dbgmcu_dbgmcu_dbg_auth_device_v0_tt<"dbgmcu_dbg_auth_device", baseaddress, 0x104>,
                registers::dbgmcu_dbgmcu_dbg_auth_ack_v0_tt<"dbgmcu_dbg_auth_ack", baseaddress, 0x108>,
                registers::dbgmcu_dbgmcu_pidr4_v0_tt<"dbgmcu_pidr4", baseaddress, 0xfd0>,
                registers::dbgmcu_dbgmcu_pidr0_v0_tt<"dbgmcu_pidr0", baseaddress, 0xfe0>,
@@ -107,54 +276,80 @@ using dbgmcu_v07_t =
                registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr3", baseaddress, 0xffc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v08_t =
+using dbgmcu_v1a_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::dbgmcu_dbgmcu_idcode_v0_tt<"dbgmcu_idc", baseaddress, 0x0>,
-               registers::dbgmcu_dbgmcu_cr_v1_tt<"dbgmcu_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbg_idcode_v1_tt<"dbgmcu_idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbgmcu_cr_v3_tt<"dbgmcu_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbgmcu_apb1lfzr_v1_tt<"dbgmcu_apb1lfzr", baseaddress, 0x8>,
+               registers::dbgmcu_dbgmcu_apb1hfzr_v0_tt<"dbgmcu_apb1hfzr", baseaddress, 0xc>,
+               registers::dbgmcu_dbgmcu_apb2fzr_v1_tt<"dbgmcu_apb2fzr", baseaddress, 0x10>,
+               registers::dbgmcu_dbgmcu_apb3fzr_v2_tt<"dbgmcu_apb3fzr", baseaddress, 0x14>,
+               registers::dbgmcu_dbgmcu_ahb1fzr_v2_tt<"dbgmcu_ahb1fzr", baseaddress, 0x20>,
+               registers::dbgmcu_dbgmcu_edbgrq_v0_tt<"dbgmcu_edbgrq", baseaddress, 0x80>,
+               registers::dbgmcu_dbgmcu_sr_v1_tt<"dbgmcu_sr", baseaddress, 0xfc>,
+               registers::dbgmcu_dbgmcu_dbg_auth_host_v0_tt<"dbgmcu_dbg_auth_host", baseaddress, 0x100>,
+               registers::dbgmcu_dbgmcu_dbg_auth_host_v0_tt<"dbgmcu_dbg_auth_device", baseaddress, 0x104>,
+               registers::dbgmcu_dbgmcu_dbg_auth_ack_v1_tt<"dbgmcu_dbg_auth_ack", baseaddress, 0x108>,
+               registers::dbgmcu_dbgmcu_pidr4_v1_tt<"dbgmcu_pidr4", baseaddress, 0xfd0>,
+               registers::dbgmcu_dbgmcu_pidr0_v1_tt<"dbgmcu_pidr0", baseaddress, 0xfe0>,
+               registers::dbgmcu_dbgmcu_pidr1_v1_tt<"dbgmcu_pidr1", baseaddress, 0xfe4>,
+               registers::dbgmcu_dbgmcu_pidr2_v1_tt<"dbgmcu_pidr2", baseaddress, 0xfe8>,
+               registers::dbgmcu_dbgmcu_pidr3_v1_tt<"dbgmcu_pidr3", baseaddress, 0xfec>,
+               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr0", baseaddress, 0xff0>,
+               registers::dbgmcu_dbgmcu_cidr1_v1_tt<"dbgmcu_cidr1", baseaddress, 0xff4>,
+               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr2", baseaddress, 0xff8>,
+               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr3", baseaddress, 0xffc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v1b_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_dbg_idcode_v1_tt<"dbgmcu_idc", baseaddress, 0x0>,
+               registers::dbgmcu_dbgmcu_cr_v4_tt<"dbgmcu_cr", baseaddress, 0x4>,
                registers::dbgmcu_dbgmcu_apb3fz1_v0_tt<"dbgmcu_apb3fz1", baseaddress, 0x34>,
                registers::dbgmcu_dbgmcu_apb1lfz1_v0_tt<"dbgmcu_apb1lfz1", baseaddress, 0x3c>,
                registers::dbgmcu_dbgmcu_apb1hfz1_v0_tt<"dbgmcu_apb1hfz1", baseaddress, 0x44>,
                registers::dbgmcu_dbgmcu_apb2fz1_v0_tt<"dbgmcu_apb2fz1", baseaddress, 0x4c>,
                registers::dbgmcu_dbgmcu_apb4fz1_v0_tt<"dbgmcu_apb4fz1", baseaddress, 0x54>,
-               registers::dbgmcu_dbgmcu_pidr4_v1_tt<"dbgmcu_pidr4", baseaddress, 0xfd0>,
-               registers::dbgmcu_dbgmcu_pidr0_v0_tt<"dbgmcu_pidr0", baseaddress, 0xfe0>,
-               registers::dbgmcu_dbgmcu_pidr1_v0_tt<"dbgmcu_pidr1", baseaddress, 0xfe4>,
-               registers::dbgmcu_dbgmcu_pidr2_v0_tt<"dbgmcu_pidr2", baseaddress, 0xfe8>,
-               registers::dbgmcu_dbgmcu_pidr3_v0_tt<"dbgmcu_pidr3", baseaddress, 0xfec>,
-               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr0", baseaddress, 0xff0>,
-               registers::dbgmcu_dbgmcu_cidr1_v0_tt<"dbgmcu_cidr1", baseaddress, 0xff4>,
-               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr2", baseaddress, 0xff8>,
-               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr3", baseaddress, 0xffc>>;
+               registers::dbgmcu_dbgmcu_pidr4_v2_tt<"dbgmcu_pidr4", baseaddress, 0xfd0>,
+               registers::dbgmcu_dbgmcu_pidr0_v1_tt<"dbgmcu_pidr0", baseaddress, 0xfe0>,
+               registers::dbgmcu_dbgmcu_pidr1_v1_tt<"dbgmcu_pidr1", baseaddress, 0xfe4>,
+               registers::dbgmcu_dbgmcu_pidr2_v1_tt<"dbgmcu_pidr2", baseaddress, 0xfe8>,
+               registers::dbgmcu_dbgmcu_pidr3_v1_tt<"dbgmcu_pidr3", baseaddress, 0xfec>,
+               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr0", baseaddress, 0xff0>,
+               registers::dbgmcu_dbgmcu_cidr1_v1_tt<"dbgmcu_cidr1", baseaddress, 0xff4>,
+               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr2", baseaddress, 0xff8>,
+               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr3", baseaddress, 0xffc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v09_t =
+using dbgmcu_v1c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v1_tt<"idc", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v2_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_cr_v5_tt<"cr", baseaddress, 0x4>,
                registers::dbgmcu_apb3fz1_v0_tt<"apb3fz1", baseaddress, 0x34>,
                registers::dbgmcu_apb1lfz1_v0_tt<"apb1lfz1", baseaddress, 0x3c>,
                registers::dbgmcu_apb2fz1_v0_tt<"apb2fz1", baseaddress, 0x4c>,
                registers::dbgmcu_apb4fz1_v0_tt<"apb4fz1", baseaddress, 0x54>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v0a_t =
+using dbgmcu_v1d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v1_tt<"idc", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v2_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_cr_v5_tt<"cr", baseaddress, 0x4>,
                registers::dbgmcu_apb3fz1_v0_tt<"apb3fz1", baseaddress, 0x34>,
                registers::dbgmcu_apb1lfz1_v0_tt<"apb1lfz1", baseaddress, 0x3c>,
                registers::dbgmcu_apb2fz1_v0_tt<"apb2fz1", baseaddress, 0x4c>,
                registers::dbgmcu_apb4fz1_v1_tt<"apb4fz1", baseaddress, 0x54>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v0b_t =
+using dbgmcu_v1e_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v1_tt<"idc", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v3_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_cr_v6_tt<"cr", baseaddress, 0x4>,
                registers::dbgmcu_apb3fz1_v0_tt<"apb3fz1", baseaddress, 0x34>,
                registers::dbgmcu_apb3fz1_v0_tt<"apb3fz2", baseaddress, 0x38>,
                registers::dbgmcu_apb1lfz1_v1_tt<"apb1lfz1", baseaddress, 0x3c>,
@@ -165,95 +360,95 @@ using dbgmcu_v0b_t =
                registers::dbgmcu_apb4fz1_v2_tt<"apb4fz2", baseaddress, 0x58>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v0c_t =
+using dbgmcu_v1f_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v1_tt<"idc", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v4_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_cr_v7_tt<"cr", baseaddress, 0x4>,
                registers::dbgmcu_apb3fz1_v1_tt<"apb3fz1", baseaddress, 0x34>,
                registers::dbgmcu_apb1lfz1_v2_tt<"apb1lfz1", baseaddress, 0x3c>,
                registers::dbgmcu_apb2fz1_v1_tt<"apb2fz1", baseaddress, 0x4c>,
                registers::dbgmcu_apb4fz1_v3_tt<"apb4fz1", baseaddress, 0x54>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v0d_t =
+using dbgmcu_v20_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::dbgmcu_dbgmcu_idc_v0_tt<"dbgmcu_idc", baseaddress, 0x0>,
-               registers::dbgmcu_dbgmcu_cr_v2_tt<"dbgmcu_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbg_idcode_v0_tt<"dbgmcu_idc", baseaddress, 0x0>,
+               registers::dbgmcu_dbgmcu_cr_v5_tt<"dbgmcu_cr", baseaddress, 0x4>,
                registers::dbgmcu_dbgmcu_ahb5fzr_v0_tt<"dbgmcu_ahb5fzr", baseaddress, 0x20>,
-               registers::dbgmcu_dbgmcu_ahb1fzr_v2_tt<"dbgmcu_ahb1fzr", baseaddress, 0x24>,
+               registers::dbgmcu_dbgmcu_ahb1fzr_v3_tt<"dbgmcu_ahb1fzr", baseaddress, 0x24>,
                registers::dbgmcu_dbgmcu_apb1fzr_v0_tt<"dbgmcu_apb1fzr", baseaddress, 0x3c>,
                registers::dbgmcu_dbgmcu_apb2fz_v0_tt<"dbgmcu_apb2fz", baseaddress, 0x4c>,
                registers::dbgmcu_dbgmcu_apb4fzr_v0_tt<"dbgmcu_apb4fzr", baseaddress, 0x54>,
-               registers::dbgmcu_dbgmcu_sr_v1_tt<"dbgmcu_sr", baseaddress, 0xfc>,
+               registers::dbgmcu_dbgmcu_sr_v2_tt<"dbgmcu_sr", baseaddress, 0xfc>,
                registers::dbgmcu_dbgmcu_dbg_auth_host_v0_tt<"dbgmcu_dbg_auth_host", baseaddress, 0x100>,
                registers::dbgmcu_dbgmcu_dbg_auth_host_v0_tt<"dbgmcu_dbg_auth_device", baseaddress, 0x104>,
-               registers::dbgmcu_dbgmcu_dbg_auth_ack_v1_tt<"dbgmcu_dbg_auth_ack", baseaddress, 0x108>,
-               registers::dbgmcu_dbgmcu_pidr4_v2_tt<"dbgmcu_pidr4", baseaddress, 0xfd0>,
-               registers::dbgmcu_dbgmcu_pidr0_v1_tt<"dbgmcu_pidr0", baseaddress, 0xfe0>,
-               registers::dbgmcu_dbgmcu_pidr1_v1_tt<"dbgmcu_pidr1", baseaddress, 0xfe4>,
-               registers::dbgmcu_dbgmcu_pidr2_v1_tt<"dbgmcu_pidr2", baseaddress, 0xfe8>,
-               registers::dbgmcu_dbgmcu_pidr3_v1_tt<"dbgmcu_pidr3", baseaddress, 0xfec>,
-               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr0", baseaddress, 0xff0>,
-               registers::dbgmcu_dbgmcu_cidr1_v1_tt<"dbgmcu_cidr1", baseaddress, 0xff4>,
-               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr2", baseaddress, 0xff8>,
-               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr3", baseaddress, 0xffc>>;
+               registers::dbgmcu_dbgmcu_dbg_auth_ack_v0_tt<"dbgmcu_dbg_auth_ack", baseaddress, 0x108>,
+               registers::dbgmcu_dbgmcu_pidr4_v0_tt<"dbgmcu_pidr4", baseaddress, 0xfd0>,
+               registers::dbgmcu_dbgmcu_pidr0_v0_tt<"dbgmcu_pidr0", baseaddress, 0xfe0>,
+               registers::dbgmcu_dbgmcu_pidr1_v0_tt<"dbgmcu_pidr1", baseaddress, 0xfe4>,
+               registers::dbgmcu_dbgmcu_pidr2_v0_tt<"dbgmcu_pidr2", baseaddress, 0xfe8>,
+               registers::dbgmcu_dbgmcu_pidr3_v0_tt<"dbgmcu_pidr3", baseaddress, 0xfec>,
+               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr0", baseaddress, 0xff0>,
+               registers::dbgmcu_dbgmcu_cidr1_v0_tt<"dbgmcu_cidr1", baseaddress, 0xff4>,
+               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr2", baseaddress, 0xff8>,
+               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr3", baseaddress, 0xffc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v0e_t =
+using dbgmcu_v21_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v5_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_cr_v8_tt<"cr", baseaddress, 0x4>,
                registers::dbgmcu_apb1_fz_v3_tt<"apb1_fz", baseaddress, 0x8>,
                registers::dbgmcu_apb2_fz_v2_tt<"apb2_fz", baseaddress, 0xc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v0f_t =
+using dbgmcu_v22_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v1_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbgmcu_cr_v0_tt<"cr", baseaddress, 0x4>,
                registers::dbgmcu_apb1_fz_v4_tt<"apb1_fz", baseaddress, 0x8>,
                registers::dbgmcu_apb2_fz_v3_tt<"apb2_fz", baseaddress, 0xc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v10_t =
+using dbgmcu_v23_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v1_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbgmcu_cr_v0_tt<"cr", baseaddress, 0x4>,
                registers::dbgmcu_apb1fzr1_v0_tt<"apb1fzr1", baseaddress, 0x8>,
                registers::dbgmcu_apb1fzr2_v0_tt<"apb1fzr2", baseaddress, 0xc>,
                registers::dbgmcu_apb2fzr_v0_tt<"apb2fzr", baseaddress, 0x10>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v11_t =
+using dbgmcu_v24_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v2_tt<"idcode", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v1_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbgmcu_cr_v0_tt<"cr", baseaddress, 0x4>,
                registers::dbgmcu_apb1_fzr1_v0_tt<"apb1_fzr1", baseaddress, 0x8>,
                registers::dbgmcu_apb1fzr2_v0_tt<"apb1_fzr2", baseaddress, 0xc>,
                registers::dbgmcu_apb2_fzr_v0_tt<"apb2_fzr", baseaddress, 0x10>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v12_t =
+using dbgmcu_v25_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v6_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_cr_v9_tt<"cr", baseaddress, 0x4>,
                registers::dbgmcu_apb1lfzr_v0_tt<"apb1lfzr", baseaddress, 0x8>,
                registers::dbgmcu_apb1hfzr_v0_tt<"apb1hfzr", baseaddress, 0xc>,
                registers::dbgmcu_apb2_fzr_v0_tt<"apb2fzr", baseaddress, 0x10>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v13_t =
+using dbgmcu_v26_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::dbgmcu_dbgmcu_idc_v0_tt<"dbgmcu_idcode", baseaddress, 0x0>,
-               registers::dbgmcu_dbgmcu_cr_v3_tt<"dbgmcu_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbg_idcode_v0_tt<"dbgmcu_idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbgmcu_cr_v6_tt<"dbgmcu_cr", baseaddress, 0x4>,
                registers::dbgmcu_dbgmcu_apb1lfz1_v1_tt<"dbgmcu_apb1lfz1", baseaddress, 0x10>,
                registers::dbgmcu_dbgmcu_apb1hfz1_v1_tt<"dbgmcu_apb1hfz1", baseaddress, 0x14>,
                registers::dbgmcu_dbgmcu_apb2fz1_v1_tt<"dbgmcu_apb2fz1", baseaddress, 0x18>,
@@ -261,83 +456,83 @@ using dbgmcu_v13_t =
                registers::dbgmcu_dbgmcu_apb5fz1_v0_tt<"dbgmcu_apb5fz1", baseaddress, 0x20>,
                registers::dbgmcu_dbgmcu_ahb1fz1_v0_tt<"dbgmcu_ahb1fz1", baseaddress, 0x24>,
                registers::dbgmcu_dbgmcu_ahb5fz1_v0_tt<"dbgmcu_ahb5fz1", baseaddress, 0x28>,
-               registers::dbgmcu_dbgmcu_sr_v2_tt<"dbgmcu_sr", baseaddress, 0xfc>,
+               registers::dbgmcu_dbgmcu_sr_v3_tt<"dbgmcu_sr", baseaddress, 0xfc>,
                registers::dbgmcu_dbgmcu_dbg_auth_host_v0_tt<"dbgmcu_dbg_auth_host", baseaddress, 0x100>,
                registers::dbgmcu_dbgmcu_dbg_auth_host_v0_tt<"dbgmcu_dbg_auth_dev", baseaddress, 0x104>,
                registers::dbgmcu_dbgmcu_dbg_auth_ack_v2_tt<"dbgmcu_dbg_auth_ack", baseaddress, 0x108>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v14_t =
+using dbgmcu_v27_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::dbgmcu_dbgmcu_idc_v0_tt<"dbgmcu_idcode", baseaddress, 0x0>,
-               registers::dbgmcu_dbgmcu_cr_v4_tt<"dbgmcu_cr", baseaddress, 0x4>,
-               registers::dbgmcu_dbgmcu_apb1fzr_v1_tt<"dbgmcu_apb1fzr", baseaddress, 0x8>,
-               registers::dbgmcu_dbgmcu_apb2fzr_v1_tt<"dbgmcu_apb2fzr", baseaddress, 0xc>,
-               registers::dbgmcu_dbgmcu_sr_v3_tt<"dbgmcu_sr", baseaddress, 0xfc>,
-               registers::dbgmcu_dbgmcu_dbg_auth_host_v0_tt<"dbgmcu_dbg_auth_host", baseaddress, 0x100>,
-               registers::dbgmcu_dbgmcu_dbg_auth_device_v0_tt<"dbgmcu_dbg_auth_device", baseaddress, 0x104>,
-               registers::dbgmcu_dbgmcu_pidr4_v2_tt<"dbgmcu_pidr4", baseaddress, 0xfd0>,
-               registers::dbgmcu_dbgmcu_pidr0_v1_tt<"dbgmcu_pidr0", baseaddress, 0xfe0>,
-               registers::dbgmcu_dbgmcu_pidr1_v1_tt<"dbgmcu_pidr1", baseaddress, 0xfe4>,
-               registers::dbgmcu_dbgmcu_pidr2_v1_tt<"dbgmcu_pidr2", baseaddress, 0xfe8>,
-               registers::dbgmcu_dbgmcu_pidr3_v1_tt<"dbgmcu_pidr3", baseaddress, 0xfec>,
-               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr0", baseaddress, 0xff0>,
-               registers::dbgmcu_dbgmcu_cidr1_v1_tt<"dbgmcu_cidr1", baseaddress, 0xff4>,
-               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr2", baseaddress, 0xff8>,
-               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr3", baseaddress, 0xffc>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v15_t =
-  groov::group<name,
-               groov::mmio_bus<>,
-               registers::dbgmcu_dbgmcu_idc_v0_tt<"dbgmcu_idcode", baseaddress, 0x0>,
-               registers::dbgmcu_dbgmcu_cr_v4_tt<"dbgmcu_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbg_idcode_v0_tt<"dbgmcu_idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbg_cr_v0_tt<"dbgmcu_cr", baseaddress, 0x4>,
                registers::dbgmcu_dbgmcu_apb1fzr_v1_tt<"dbgmcu_apb1fzr", baseaddress, 0x8>,
                registers::dbgmcu_dbgmcu_apb2fzr_v2_tt<"dbgmcu_apb2fzr", baseaddress, 0xc>,
-               registers::dbgmcu_dbgmcu_sr_v3_tt<"dbgmcu_sr", baseaddress, 0xfc>,
+               registers::dbgmcu_dbgmcu_sr_v4_tt<"dbgmcu_sr", baseaddress, 0xfc>,
                registers::dbgmcu_dbgmcu_dbg_auth_host_v0_tt<"dbgmcu_dbg_auth_host", baseaddress, 0x100>,
                registers::dbgmcu_dbgmcu_dbg_auth_device_v0_tt<"dbgmcu_dbg_auth_device", baseaddress, 0x104>,
-               registers::dbgmcu_dbgmcu_pidr4_v2_tt<"dbgmcu_pidr4", baseaddress, 0xfd0>,
-               registers::dbgmcu_dbgmcu_pidr0_v1_tt<"dbgmcu_pidr0", baseaddress, 0xfe0>,
-               registers::dbgmcu_dbgmcu_pidr1_v1_tt<"dbgmcu_pidr1", baseaddress, 0xfe4>,
-               registers::dbgmcu_dbgmcu_pidr2_v1_tt<"dbgmcu_pidr2", baseaddress, 0xfe8>,
-               registers::dbgmcu_dbgmcu_pidr3_v1_tt<"dbgmcu_pidr3", baseaddress, 0xfec>,
-               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr0", baseaddress, 0xff0>,
-               registers::dbgmcu_dbgmcu_cidr1_v1_tt<"dbgmcu_cidr1", baseaddress, 0xff4>,
-               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr2", baseaddress, 0xff8>,
-               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr3", baseaddress, 0xffc>>;
+               registers::dbgmcu_dbgmcu_pidr4_v0_tt<"dbgmcu_pidr4", baseaddress, 0xfd0>,
+               registers::dbgmcu_dbgmcu_pidr0_v0_tt<"dbgmcu_pidr0", baseaddress, 0xfe0>,
+               registers::dbgmcu_dbgmcu_pidr1_v0_tt<"dbgmcu_pidr1", baseaddress, 0xfe4>,
+               registers::dbgmcu_dbgmcu_pidr2_v0_tt<"dbgmcu_pidr2", baseaddress, 0xfe8>,
+               registers::dbgmcu_dbgmcu_pidr3_v0_tt<"dbgmcu_pidr3", baseaddress, 0xfec>,
+               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr0", baseaddress, 0xff0>,
+               registers::dbgmcu_dbgmcu_cidr1_v0_tt<"dbgmcu_cidr1", baseaddress, 0xff4>,
+               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr2", baseaddress, 0xff8>,
+               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr3", baseaddress, 0xffc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v16_t =
+using dbgmcu_v28_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::dbgmcu_dbgmcu_idc_v0_tt<"dbgmcu_idcode", baseaddress, 0x0>,
-               registers::dbgmcu_dbgmcu_cr_v5_tt<"dbgmcu_cr", baseaddress, 0x4>,
-               registers::dbgmcu_dbgmcu_apb1lfzr_v1_tt<"dbgmcu_apb1lfzr", baseaddress, 0x8>,
-               registers::dbgmcu_dbgmcu_apb1hfzr_v0_tt<"dbgmcu_apb1hfzr", baseaddress, 0xc>,
-               registers::dbgmcu_dbgmcu_apb2fzr_v3_tt<"dbgmcu_apb2fzr", baseaddress, 0x10>,
-               registers::dbgmcu_dbgmcu_apb3fzr_v2_tt<"dbgmcu_apb3fzr", baseaddress, 0x14>,
-               registers::dbgmcu_dbgmcu_ahb1fzr_v3_tt<"dbgmcu_ahb1fzr", baseaddress, 0x20>,
+               registers::dbgmcu_dbg_idcode_v0_tt<"dbgmcu_idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbg_cr_v0_tt<"dbgmcu_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbgmcu_apb1fzr_v1_tt<"dbgmcu_apb1fzr", baseaddress, 0x8>,
+               registers::dbgmcu_dbgmcu_apb2fzr_v3_tt<"dbgmcu_apb2fzr", baseaddress, 0xc>,
                registers::dbgmcu_dbgmcu_sr_v4_tt<"dbgmcu_sr", baseaddress, 0xfc>,
-               registers::dbgmcu_dbgmcu_dbg_auth_host_v1_tt<"dbgmcu_dbg_auth_host", baseaddress, 0x100>,
-               registers::dbgmcu_dbgmcu_dbg_auth_device_v1_tt<"dbgmcu_dbg_auth_device", baseaddress, 0x104>,
-               registers::dbgmcu_dbgmcu_pidr4_v2_tt<"dbgmcu_pidr4", baseaddress, 0xfd0>,
-               registers::dbgmcu_dbgmcu_pidr0_v1_tt<"dbgmcu_pidr0", baseaddress, 0xfe0>,
-               registers::dbgmcu_dbgmcu_pidr1_v1_tt<"dbgmcu_pidr1", baseaddress, 0xfe4>,
-               registers::dbgmcu_dbgmcu_pidr2_v1_tt<"dbgmcu_pidr2", baseaddress, 0xfe8>,
-               registers::dbgmcu_dbgmcu_pidr3_v1_tt<"dbgmcu_pidr3", baseaddress, 0xfec>,
-               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr0", baseaddress, 0xff0>,
-               registers::dbgmcu_dbgmcu_cidr1_v1_tt<"dbgmcu_cidr1", baseaddress, 0xff4>,
-               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr2", baseaddress, 0xff8>,
-               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr3", baseaddress, 0xffc>>;
+               registers::dbgmcu_dbgmcu_dbg_auth_host_v0_tt<"dbgmcu_dbg_auth_host", baseaddress, 0x100>,
+               registers::dbgmcu_dbgmcu_dbg_auth_device_v0_tt<"dbgmcu_dbg_auth_device", baseaddress, 0x104>,
+               registers::dbgmcu_dbgmcu_pidr4_v0_tt<"dbgmcu_pidr4", baseaddress, 0xfd0>,
+               registers::dbgmcu_dbgmcu_pidr0_v0_tt<"dbgmcu_pidr0", baseaddress, 0xfe0>,
+               registers::dbgmcu_dbgmcu_pidr1_v0_tt<"dbgmcu_pidr1", baseaddress, 0xfe4>,
+               registers::dbgmcu_dbgmcu_pidr2_v0_tt<"dbgmcu_pidr2", baseaddress, 0xfe8>,
+               registers::dbgmcu_dbgmcu_pidr3_v0_tt<"dbgmcu_pidr3", baseaddress, 0xfec>,
+               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr0", baseaddress, 0xff0>,
+               registers::dbgmcu_dbgmcu_cidr1_v0_tt<"dbgmcu_cidr1", baseaddress, 0xff4>,
+               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr2", baseaddress, 0xff8>,
+               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr3", baseaddress, 0xffc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v17_t =
+using dbgmcu_v29_t =
+  groov::group<name,
+               groov::mmio_bus<>,
+               registers::dbgmcu_dbg_idcode_v0_tt<"dbgmcu_idcode", baseaddress, 0x0>,
+               registers::dbgmcu_dbgmcu_cr_v7_tt<"dbgmcu_cr", baseaddress, 0x4>,
+               registers::dbgmcu_dbgmcu_apb1lfzr_v2_tt<"dbgmcu_apb1lfzr", baseaddress, 0x8>,
+               registers::dbgmcu_dbgmcu_apb1hfzr_v0_tt<"dbgmcu_apb1hfzr", baseaddress, 0xc>,
+               registers::dbgmcu_dbgmcu_apb2fzr_v4_tt<"dbgmcu_apb2fzr", baseaddress, 0x10>,
+               registers::dbgmcu_dbgmcu_apb3fzr_v3_tt<"dbgmcu_apb3fzr", baseaddress, 0x14>,
+               registers::dbgmcu_dbgmcu_ahb1fzr_v4_tt<"dbgmcu_ahb1fzr", baseaddress, 0x20>,
+               registers::dbgmcu_dbgmcu_sr_v0_tt<"dbgmcu_sr", baseaddress, 0xfc>,
+               registers::dbgmcu_dbgmcu_dbg_auth_host_v1_tt<"dbgmcu_dbg_auth_host", baseaddress, 0x100>,
+               registers::dbgmcu_dbgmcu_dbg_auth_device_v1_tt<"dbgmcu_dbg_auth_device", baseaddress, 0x104>,
+               registers::dbgmcu_dbgmcu_pidr4_v0_tt<"dbgmcu_pidr4", baseaddress, 0xfd0>,
+               registers::dbgmcu_dbgmcu_pidr0_v0_tt<"dbgmcu_pidr0", baseaddress, 0xfe0>,
+               registers::dbgmcu_dbgmcu_pidr1_v0_tt<"dbgmcu_pidr1", baseaddress, 0xfe4>,
+               registers::dbgmcu_dbgmcu_pidr2_v0_tt<"dbgmcu_pidr2", baseaddress, 0xfe8>,
+               registers::dbgmcu_dbgmcu_pidr3_v0_tt<"dbgmcu_pidr3", baseaddress, 0xfec>,
+               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr0", baseaddress, 0xff0>,
+               registers::dbgmcu_dbgmcu_cidr1_v0_tt<"dbgmcu_cidr1", baseaddress, 0xff4>,
+               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr2", baseaddress, 0xff8>,
+               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr3", baseaddress, 0xffc>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using dbgmcu_v2a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v6_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_cr_v9_tt<"cr", baseaddress, 0x4>,
                registers::dbgmcu_apb1lfzr_v1_tt<"apb1lfzr", baseaddress, 0x8>,
                registers::dbgmcu_apb1hfzr_v1_tt<"apb1hfzr", baseaddress, 0xc>,
                registers::dbgmcu_apb2_fzr_v0_tt<"apb2fzr", baseaddress, 0x10>,
@@ -358,11 +553,11 @@ using dbgmcu_v17_t =
                registers::dbgmcu_cidr0_v0_tt<"cidr3", baseaddress, 0xffc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v18_t =
+using dbgmcu_v2b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v6_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_cr_v9_tt<"cr", baseaddress, 0x4>,
                registers::dbgmcu_apb1lfzr_v1_tt<"apb1lfzr", baseaddress, 0x8>,
                registers::dbgmcu_apb1hfzr_v1_tt<"apb1hfzr", baseaddress, 0xc>,
                registers::dbgmcu_apb2_fzr_v0_tt<"apb2fzr", baseaddress, 0x10>,
@@ -383,11 +578,11 @@ using dbgmcu_v18_t =
                registers::dbgmcu_cidr0_v0_tt<"cidr3", baseaddress, 0xffc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v19_t =
+using dbgmcu_v2c_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v7_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_cr_va_tt<"cr", baseaddress, 0x4>,
                registers::dbgmcu_apb1fzr1_v1_tt<"apb1fzr1", baseaddress, 0x3c>,
                registers::dbgmcu_c2apb1fzr1_v0_tt<"c2apb1fzr1", baseaddress, 0x40>,
                registers::dbgmcu_apb1fzr2_v0_tt<"apb1fzr2", baseaddress, 0x44>,
@@ -396,11 +591,11 @@ using dbgmcu_v19_t =
                registers::dbgmcu_apb2fzr_v1_tt<"c2apb2fzr", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v1a_t =
+using dbgmcu_v2d_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v1_tt<"idcode", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v7_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_cr_va_tt<"cr", baseaddress, 0x4>,
                registers::dbgmcu_apb1fzr1_v2_tt<"apb1fzr1", baseaddress, 0x3c>,
                registers::dbgmcu_c2ap_b1fzr1_v0_tt<"c2ap_b1fzr1", baseaddress, 0x40>,
                registers::dbgmcu_apb1fzr2_v0_tt<"apb1fzr2", baseaddress, 0x44>,
@@ -409,44 +604,44 @@ using dbgmcu_v1a_t =
                registers::dbgmcu_apb2fzr_v2_tt<"c2apb2fzr", baseaddress, 0x48>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v1b_t =
+using dbgmcu_v2e_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::dbgmcu_dbgmcu_idcode_v0_tt<"dbgmcu_idcoder", baseaddress, 0x0>,
+               registers::dbgmcu_dbg_idcode_v1_tt<"dbgmcu_idcoder", baseaddress, 0x0>,
                registers::dbgmcu_dbgmcu_scr_v0_tt<"dbgmcu_scr", baseaddress, 0x4>,
-               registers::dbgmcu_dbgmcu_apb1lfzr_v2_tt<"dbgmcu_apb1lfzr", baseaddress, 0x8>,
+               registers::dbgmcu_dbgmcu_apb1lfzr_v3_tt<"dbgmcu_apb1lfzr", baseaddress, 0x8>,
                registers::dbgmcu_dbgmcu_apb1hfzr_v0_tt<"dbgmcu_apb1hfzr", baseaddress, 0xc>,
-               registers::dbgmcu_dbgmcu_apb2fzr_v4_tt<"dbgmcu_apb2fzr", baseaddress, 0x10>,
+               registers::dbgmcu_dbgmcu_apb2fzr_v5_tt<"dbgmcu_apb2fzr", baseaddress, 0x10>,
                registers::dbgmcu_dbgmcu_apb7fzr_v0_tt<"dbgmcu_apb7fzr", baseaddress, 0x24>,
-               registers::dbgmcu_dbgmcu_ahb1fzr_v4_tt<"dbgmcu_ahb1fzr", baseaddress, 0x28>,
-               registers::dbgmcu_dbgmcu_sr_v0_tt<"dbgmcu_sr", baseaddress, 0xfc>,
+               registers::dbgmcu_dbgmcu_ahb1fzr_v5_tt<"dbgmcu_ahb1fzr", baseaddress, 0x28>,
+               registers::dbgmcu_dbgmcu_sr_v1_tt<"dbgmcu_sr", baseaddress, 0xfc>,
                registers::dbgmcu_dbgmcu_dbg_auth_host_v3_tt<"dbgmcu_dbg_auth_host", baseaddress, 0x100>,
                registers::dbgmcu_dbgmcu_dbg_auth_device_v3_tt<"dbgmcu_dbg_auth_device", baseaddress, 0x104>,
                registers::dbgmcu_dbgmcu_pncr_v0_tt<"dbgmcu_pncr", baseaddress, 0x7dc>,
                registers::dbgmcu_dbgmcu_pidr4_v3_tt<"dbgmcu_pidr4", baseaddress, 0xfd0>,
-               registers::dbgmcu_dbgmcu_pidr0_v0_tt<"dbgmcu_pidr0", baseaddress, 0xfe0>,
-               registers::dbgmcu_dbgmcu_pidr1_v0_tt<"dbgmcu_pidr1", baseaddress, 0xfe4>,
-               registers::dbgmcu_dbgmcu_pidr2_v0_tt<"dbgmcu_pidr2", baseaddress, 0xfe8>,
-               registers::dbgmcu_dbgmcu_pidr3_v0_tt<"dbgmcu_pidr3", baseaddress, 0xfec>,
-               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr0", baseaddress, 0xff0>,
-               registers::dbgmcu_dbgmcu_cidr1_v0_tt<"dbgmcu_cidr1", baseaddress, 0xff4>,
-               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr2", baseaddress, 0xff8>,
-               registers::dbgmcu_dbgmcu_cidr0_v0_tt<"dbgmcu_cidr3", baseaddress, 0xffc>>;
+               registers::dbgmcu_dbgmcu_pidr0_v1_tt<"dbgmcu_pidr0", baseaddress, 0xfe0>,
+               registers::dbgmcu_dbgmcu_pidr1_v1_tt<"dbgmcu_pidr1", baseaddress, 0xfe4>,
+               registers::dbgmcu_dbgmcu_pidr2_v1_tt<"dbgmcu_pidr2", baseaddress, 0xfe8>,
+               registers::dbgmcu_dbgmcu_pidr3_v1_tt<"dbgmcu_pidr3", baseaddress, 0xfec>,
+               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr0", baseaddress, 0xff0>,
+               registers::dbgmcu_dbgmcu_cidr1_v1_tt<"dbgmcu_cidr1", baseaddress, 0xff4>,
+               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr2", baseaddress, 0xff8>,
+               registers::dbgmcu_dbgmcu_cidr0_v1_tt<"dbgmcu_cidr3", baseaddress, 0xffc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v1c_t =
+using dbgmcu_v2f_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::dbgmcu_cr_v8_tt<"cr", baseaddress, 0x0>,
+               registers::dbgmcu_cr_vb_tt<"cr", baseaddress, 0x0>,
                registers::dbgmcu_dbg_apb0_fz_v0_tt<"dbg_apb0_fz", baseaddress, 0x4>,
                registers::dbgmcu_dbg_apb1_fz_v0_tt<"dbg_apb1_fz", baseaddress, 0x8>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v1d_t =
+using dbgmcu_v30_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v1_tt<"idcoder", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v5_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_cr_v8_tt<"cr", baseaddress, 0x4>,
                registers::dbgmcu_apb1fzr1_v3_tt<"apb1fzr1", baseaddress, 0x3c>,
                registers::dbgmcu_c2apb1fzr1_v1_tt<"c2apb1fzr1", baseaddress, 0x40>,
                registers::dbgmcu_apb1fzr2_v1_tt<"apb1fzr2", baseaddress, 0x44>,
@@ -455,11 +650,11 @@ using dbgmcu_v1d_t =
                registers::dbgmcu_apb2fzr_v2_tt<"c2apb2fzr", baseaddress, 0x50>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using dbgmcu_v1e_t =
+using dbgmcu_v31_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::dbgmcu_idcode_v1_tt<"idcoder", baseaddress, 0x0>,
-               registers::dbgmcu_cr_v5_tt<"cr", baseaddress, 0x4>,
+               registers::dbgmcu_cr_v8_tt<"cr", baseaddress, 0x4>,
                registers::dbgmcu_apb1fzr1_v3_tt<"apb1fzr1", baseaddress, 0x3c>,
                registers::dbgmcu_apb1fzr2_v1_tt<"apb1fzr2", baseaddress, 0x44>,
                registers::dbgmcu_apb2fzr_v2_tt<"apb2fzr", baseaddress, 0x4c>>;
