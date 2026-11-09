@@ -32,10 +32,9 @@ on the headers committed to `include/stm32`.
 . Maps SVD access to `common::access::{rw,ro,wo}`.
 . Emits `<family>/<mcu>/<type>.hpp`, `addresses.hpp` and the aggregate
   `<family>/<mcu>.hpp` under `-o` (`include/stm32/`), and
-  `<family>/<mcu>/irq_vector.cpp` under `--src-output` (`src/`). Each type header
-  holds one `inline constexpr` group per instance of that type, skipping names the
-  core header already defines. The aggregate includes every type header and
-  `core/<cpu>.hpp`.
+  `<family>/<mcu>/irq_vector.cpp` under `--src-output` (`src/`). The aggregate holds one `inline constexpr`
+  group per instance and includes `core/<cpu>.hpp`, skipping names the core
+  header already defines.
 
 .Baseline
 [cols="3,2"]
@@ -138,8 +137,9 @@ status flags `PE` and `FE` are `bit_enable`.
 |SVD audit
 
 |Scaling
-|Including `mcu.hpp` instantiates every group on the part, so a single source
-file can need 775 s and 6.8 GB on LLVM (`stm32n657`). GFXMMU's 2,048-register
+|Including `mcu.hpp` with `STM32_ALL_PERIPHERALS` (or without a generated
+`config.hpp`) instantiates every group on the part, so a single source file can
+need 775 s and 6.8 GB on LLVM (`stm32n657`). GFXMMU's 2,048-register
 LUT, instantiated twice on parts with a secure alias, causes most of this, but not
 all of it: `stm32h5f5` has none and still needs 136 s and 3.4 GB.
 |Target compile table
@@ -216,11 +216,13 @@ takes 745 s and 6.7 GB, but all 94 type headers without instances take 2.3 s.
 The cost is the instances: naming a `groov::group` checks its constraints, which
 instantiates every register and its bus senders, and register types include the
 base address, so every instance pays in full. GFXMMU's LUT is about half of it.
-Instances therefore live in their per-type headers, and meson generates
-`<stm32/mcu/<type>.hpp>` and `<stm32/mcu/core.hpp>` for the configured part, so a
-file that uses RCC compiles in 2 s. `<stm32/mcu.hpp>` includes only the types
-the `.ioc` configures, plus RCC, FLASH, PWR, GPIO and the core (F103 test part:
-1.9 s instead of 4.6 s); `<stm32/<family>/<mcu>.hpp>` includes everything.
+Instances stay in the aggregate, each guarded by `config::enabled("<name>")`
+from the meson-generated `<stm32/config.hpp>`: only the instances the `.ioc`
+configures, plus RCC, FLASH, PWR and GPIO, form their group type
+(`common/instances.hpp`). `stm32n657` with six enabled compiles in 4.6 s and
+0.76 GB; the F103 test part in 1.7 s instead of 4.9 s. `STM32_ALL_PERIPHERALS`
+enables all, as `check-headers.py` does. (Instances in per-type headers, built in
+`56836177`, were reverted to keep them in one place.)
 C++20 modules were tried on F103 and rejected for now: building the module costs
 as much as the aggregate, and the header-only Groov, stdx and async libraries
 fail when mixed with `import` (redefined concepts, `make_spec` not found).
@@ -233,10 +235,10 @@ fail when mixed with `import` (redefined concepts, `make_spec` not found).
   `include/stm32` or `src`. H5, H7, L4, N6 and U5 are left out of the matrix
   until compile cost is reduced: they have parts over 2.5 GB per TU, and N6 needs
   6.8 GB.
-* Check the heavy families (H5, H7, L4, N6, U5) per type header instead of per
-  aggregate, and add them back to the CI matrix. Compile cost grows faster than
-  the number of instances in a TU: `gfxmmu_lut.hpp` alone takes 43 s and 1.75 GB
-  on `stm32n657`, but adds about 380 s to the aggregate.
+* Add the heavy families (H5, H7, L4, N6, U5) back to the CI matrix. Checking
+  every instance at once, `stm32n657` needs 6.8 GB per TU, so this needs a larger
+  runner, a lower cost per instance, or checking instances in batches. GFXMMU's LUT is about half of it:
+  alone it takes 43 s and 1.75 GB, but adds about 380 s to the aggregate.
 
 *Exit:* 187 of 187 compile in CI with a stated per-TU memory budget.
 
@@ -330,8 +332,8 @@ on each core.
 ==== Decisions to confirm
 
 Decided: generated headers are committed under `include/stm32`, and the build does
-not run `svd2groov.py`. Per-peripheral includes (`<stm32/mcu/<type>.hpp>`) are the
-main API, and `<stm32/mcu.hpp>` includes what the `.ioc` configures. That is 177 MB and 7,479 headers in git, so generator
+not run `svd2groov.py`. All instances live in the aggregate, guarded per instance
+by what the `.ioc` configures (`<stm32/config.hpp>`). That is 177 MB and 7,479 headers in git, so generator
 changes show up as large diffs.
 
 . *Source of the overlay data.* Options are transcribing from ST reference manuals,

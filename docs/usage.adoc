@@ -31,3 +31,13 @@ Then in your C++ code, include the header file:
 ----
 #include <stm32/mcu.hpp>
 ----
+
+Meson also generates `<stm32/config.hpp>` from the `.ioc`: the part, memory and
+clock tree as `inline constexpr` values in `erworks::stm32::config`. Its
+`config::instances` lists the peripherals the `.ioc` configures (`Mcu.IP0` to
+`Mcu.IP<n>`), plus RCC, FLASH, PWR and the GPIO ports. Only those are
+instantiated as `mcu::<name>`, which keeps compile time low; any other instance
+is a placeholder that fails to compile when used, with
+`peripheral not enabled in the .ioc`. `.ioc` names that match no instance are
+listed when meson configures. Define `STM32_ALL_PERIPHERALS` to instantiate
+every peripheral on the part, at a much higher compile cost.
