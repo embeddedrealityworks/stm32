@@ -26,22 +26,8 @@ Configure with `tests/data/toolchain.txt`. It holds only the toolchain;
 meson setup build --cross-file toolchain.txt
 ----
 
-Then in your C++ code, include the peripherals a file uses. Each header defines
-`mcu::<instance>` for every instance of that type on the configured part, so
-`<stm32/mcu/usart.hpp>` gives `mcu::usart1`, `mcu::usart2` and so on, and
-`<stm32/mcu/core.hpp>` gives the core blocks (`mcu::scb`, `mcu::systick`, ...):
+Then in your C++ code, include the header file:
 [source,cpp]
 ----
-#include <stm32/mcu/core.hpp>
-#include <stm32/mcu/rcc.hpp>
+#include <stm32/mcu.hpp>
 ----
-
-`<stm32/mcu.hpp>` includes the peripherals configured in the `.ioc`
-(`Mcu.IP0` to `Mcu.IP<n>`), plus RCC, FLASH, PWR, the GPIO ports and the core.
-A peripheral set up only in code, such as DMA, needs its own
-`<stm32/mcu/<type>.hpp>`. `.ioc` names that match no header are listed when
-meson configures.
-
-`<stm32/<family>/<mcu>.hpp>` includes everything on the part, but is costly to
-compile: on the largest parts it needs minutes and several GB per file
-(`stm32n657`: 745 s and 6.7 GB, against 2 s for `<stm32/mcu/rcc.hpp>`).
