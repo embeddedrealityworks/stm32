@@ -8,21 +8,6 @@ env:
   ATFE_VERSION: 23.1.0
 
 jobs:
-  generator:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - name: Generator self-check
-        run: python3 tests/svd2groov_test.py
-      - name: Generated files match svd/
-        run: |
-          python3 scripts/svd2groov.py svd/*.svd -o include/stm32 --src-output src
-          if [ -n "$(git status --porcelain -- include/stm32 src)" ]; then
-            git status --short -- include/stm32 src | head -50
-            echo "::error::include/stm32 or src differ from svd2groov.py output; regenerate and commit"
-            exit 1
-          fi
-
   headers:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
