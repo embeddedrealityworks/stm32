@@ -289,9 +289,10 @@ compile tests assert each core's instance list.
 This is the milestone that makes registers safe to use, and should finish before
 anyone relies on the API.
 
-* Add the missing access types in `common/access.hpp`, mapped to Groov's
-  `w::one_to_clear`, `w::zero_to_clear`, `w::one_to_set` and similar. The existing
-  `wr1` is an unused alias of `w::replace` and should go.
+* (done) Access types in `common/access.hpp`, named as in the ST manuals: `rw`,
+  `ro`, `wo`, `rs`, `rc_w1`, `rc_w0`, `w1s`, `w1c` and `t` (toggle). `wr1` is gone.
+  `tests/access.cpp` checks their write masks at compile time. Read-to-clear
+  (`rc_r`) has no Groov write function; it belongs to the `readAction` item.
 * Add a hand-maintained overlay read by the generator, keyed by type, register and
   field, with family-level overrides. It supplies what SVDs lack: `rc_w1`, `rc_w0`,
   `w1s`, `BSRR`-style registers and read-to-clear. Start with the types where a
