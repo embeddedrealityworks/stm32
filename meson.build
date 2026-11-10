@@ -4,6 +4,8 @@ project(
     version: '0.1.0',
     default_options: [
         'cpp_std=c++23',
+        'buildtype=minsize',
+        'debug=false',
         'warning_level=3',
         'cpp_eh=none',
         'cpp_rtti=false',
@@ -83,6 +85,8 @@ inc = include_directories('include')
 stm32_lib = library(
     'stm32_lib',
     stm32_src,
+    include_directories: inc,
+    dependencies: groov_dep,
 )
 
 stm32_dep = declare_dependency(

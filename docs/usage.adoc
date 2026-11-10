@@ -42,3 +42,12 @@ is a placeholder that fails to compile when used, with
 `peripheral not enabled in the .ioc`. `.ioc` names that match no instance are
 listed when meson configures. Define `STM32_ALL_PERIPHERALS` to instantiate
 every peripheral on the part, at a much higher compile cost.
+
+The startup code calls `erworks::stm32::clockconfig()` (`src/<family>/clockconfig.cpp`)
+before constructors and `main()`. It sets up the clock tree from `config.hpp`:
+flash wait states (computed from `hclk_hz` for 2.7 to 3.6 V), HSE (crystal or
+bypass, from the `.ioc` pin mode) when the system clock or PLL uses it, the PLL,
+the AHB and APB dividers, and the system clock switch. Settings CubeMX leaves out
+of the `.ioc` take the family's reset or CubeMX default. F1 and F4 are supported;
+other families keep the reset clock (HSI) for now. Peripheral clock dividers
+(ADC, USB), the RTC and MCO sources, and F4 voltage scaling are not set.

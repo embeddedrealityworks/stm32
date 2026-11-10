@@ -4,10 +4,11 @@
 
 #include <async/just.hpp>
 
-using namespace groov::literals;
+using groov::literals::operator""_f;
 
 auto main() -> int {
-  async::just(mcu::systick("ctrl.enable"_f = erworks::stm32::common::bit_enable::ON)) |
+  async::just(
+    mcu::systick("ctrl.enable"_f = erworks::stm32::common::bit_enable::ON)) |
     groov::sync_write();
   return 0;
 }

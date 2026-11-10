@@ -263,6 +263,11 @@ def extract_clocks(raw: dict[str, str]) -> dict[str, str]:
             if name and name not in clocks:
                 clocks[name] = raw[rcc_key]
 
+    # HSE pin mode: bypass (external clock, e.g. ST-LINK MCO on Nucleo) or crystal.
+    hse = {v for k, v in raw.items() if k.endswith(".Mode") and v.startswith("HSE-")}
+    if hse:
+        clocks["hse_mode"] = "bypass" if "HSE-External-Clock-Source" in hse else "crystal"
+
     return clocks
 
 

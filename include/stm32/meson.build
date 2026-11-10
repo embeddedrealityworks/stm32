@@ -8,10 +8,30 @@ configure_file(
     configuration: conf,
 )
 
-# <stm32/config.hpp>: every ioc-parse.py value as an inline constexpr. Decimal and
-# hex numbers become unsigned literals, everything else a std::string_view.
+# Clock settings CubeMX leaves out of the .ioc while they keep their default.
+# src/<family>/clockconfig.cpp reads '' or 0 as "this family's default".
+clock_defaults = {
+    'sysclk_source': '',
+    'pll_source': '',
+    'hse_prediv': '',
+    'hse_mode': '',
+    'pll_mul': '',
+    'pll_p': '',
+    'ahb_div': '',
+    'apb1_div': '',
+    'apb2_div': '',
+    'pll_m': '0',
+    'pll_n': '0',
+    'pll_q': '0',
+    'pll_r': '0',
+    'hclk_hz': '0',
+}
+
+# <stm32/config.hpp>: every ioc-parse.py value (over the defaults above) as an
+# inline constexpr. Decimal and hex numbers become unsigned literals, everything
+# else a std::string_view.
 config_lines = []
-foreach key, value : ioc
+foreach key, value : clock_defaults + ioc
     low = value.to_lower()
     decimal = value != '' and value.strip('0123456789') == '' and (
         value == '0'
