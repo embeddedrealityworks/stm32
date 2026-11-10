@@ -205,7 +205,7 @@ using bdma_cm1ar0_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 0, common::access::ro>>;
+               groov::field<"value", std::uint32_t, 31, 0>>;
 
 // CMAR1: stm32h745_cm4::BDMA, stm32h745_cm7::BDMA, stm32h747_cm4::BDMA and 11 more
 template <stdx::ct_string name,

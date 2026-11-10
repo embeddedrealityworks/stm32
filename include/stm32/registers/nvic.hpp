@@ -317,7 +317,7 @@ using nvic_ipr8_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 0, common::access::ro>>;
+               groov::field<"value", std::uint32_t, 31, 0>>;
 
 // ISER: stm32f0x0::NVIC, stm32f0x1::NVIC, stm32f0x2::NVIC and 16 more
 template <stdx::ct_string name,

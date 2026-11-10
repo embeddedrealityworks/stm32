@@ -5943,7 +5943,7 @@ using eth_macrwuffr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 0, common::access::ro>>;
+               groov::field<"value", std::uint32_t, 31, 0>>;
 
 // MACRXFCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,

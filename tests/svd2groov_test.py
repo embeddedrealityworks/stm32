@@ -86,4 +86,11 @@ fields = svd2groov.parse_fields(svd2groov.ET.fromstring('''<register><fields>
 </fields></register>'''))
 assert [f.access for f in fields] == ['rc_r', None], fields
 
+# A field-less register gets one value field with the register's access.
+reg = svd2groov.parse_register(svd2groov.ET.fromstring(
+    '<register><name>DR</name><addressOffset>4</addressOffset>'
+    '<size>16</size><access>write-only</access></register>'))
+assert [(f.name, f.msb, f.lsb, f.access) for f in reg.fields] == [
+    ('VALUE', 15, 0, None)], reg.fields
+
 print('svd2groov: ok')

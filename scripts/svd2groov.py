@@ -228,8 +228,11 @@ def parse_register(register_elem: ET.Element) -> Register:
     offset = parse_int(register_elem.find('addressOffset').text)
     access_elem = register_elem.find('access')
     access = access_elem.text if access_elem is not None else 'read-write'
-    return Register(name=name, offset=offset, access=access,
-                     fields=parse_fields(register_elem))
+    fields = parse_fields(register_elem)
+    if not fields:  # field-less register: one field over its <size> bits
+        size = parse_int(register_elem.findtext('size')) or 32
+        fields = [Field('VALUE', size - 1, 0)]
+    return Register(name=name, offset=offset, access=access, fields=fields)
 
 
 def parse_interrupts(node: ET.Element) -> list[Interrupt]:

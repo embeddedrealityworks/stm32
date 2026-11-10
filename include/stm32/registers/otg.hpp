@@ -671,7 +671,7 @@ using otg_fs_dieptxf4_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 0, common::access::ro>>;
+               groov::field<"value", std::uint32_t, 31, 0>>;
 
 // FS_DOEPMSK: stm32f101::OTG_FS_DEVICE, stm32f102::OTG_FS_DEVICE, stm32f103::OTG_FS_DEVICE and 49 more
 template <stdx::ct_string name,

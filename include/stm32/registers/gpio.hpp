@@ -202,7 +202,7 @@ using gpio_brr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 0, common::access::ro>>;
+               groov::field<"value", std::uint32_t, 31, 0, common::access::w1c>>;
 
 // BRR: stm32wb05::GPIOA, stm32wb09::GPIOA
 template <stdx::ct_string name,

@@ -44,7 +44,7 @@ access = "w1s"
 [[rule]]
 kinds = ["gpio"]
 registers = 'bsrr|brr'
-fields = 'br\d+'
+fields = 'br\d+|value'  # value: L412 BRR has no fields in its SVD
 access = "w1c"
 
 # --- Interrupt clear registers (ICR): writing 1 clears the flag. Not ri: its

@@ -431,7 +431,7 @@ using opamp_opamp_or_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 0, common::access::ro>>;
+               groov::field<"value", std::uint32_t, 31, 0>>;
 
 // OTR: stm32l100::OPAMP, stm32l151::OPAMP, stm32l152::OPAMP and 1 more
 template <stdx::ct_string name,

@@ -137,7 +137,8 @@ status flags `PE` and `FE` are `bit_enable`.
 |4,918 `bit_enable` fields sit in status-like registers
 
 |Wrong API
-|194 registers with no SVD fields expose only a read-only `reserved0`.
+|194 registers with no SVD fields exposed only a read-only `reserved0`; they
+now get a `value` field (see milestone 3).
 |35 SVDs, such as `ETHERNET_MAC.MACRWUFFR`
 
 |Missing data
@@ -316,7 +317,10 @@ anyone relies on the API.
 * Honour `<size>`, and control access width per register. `mmio_bus<>` is
   templated on its hardware interface, so a project-owned word-only path is
   possible. Keep 8- and 16-bit access to data registers where it has meaning.
-* Expose field-less registers as a real read-write value field.
+* (done) Field-less registers get one `value` field over their `<size>` bits
+  with the register's access (7 shared templates: BDMA `CM1AR0`, ETH
+  `MACRWUFFR`, GPIO `BRR` on L4 (`w1c` by the overlay), NVIC `IPR8`, OPAMP
+  `OR`, OTG `DIEPTXF4`, TIM `OR`).
 
 *Exit:* test-bus cases for each overlay type prove that a one-field write leaves
 other flags untouched, and partial writes to `IFCR` and `BSRR` compile.

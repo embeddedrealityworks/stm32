@@ -3884,7 +3884,7 @@ using tim_or_v3_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 0, common::access::ro>>;
+               groov::field<"value", std::uint32_t, 31, 0>>;
 
 // OR: stm32f302::TIM1, stm32f302::TIM20, stm32f303::TIM1 and 4 more
 template <stdx::ct_string name,
