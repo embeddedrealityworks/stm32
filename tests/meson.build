@@ -1,6 +1,9 @@
 ut_sub = subproject('ut')
 ut_dep = ut_sub.get_variable('boostut_dep')
 
+# Compile-time test: building it checks the access types' write masks.
+static_library('access_test', 'access.cpp', dependencies: stm32_dep)
+
 executable('smoke', 'smoke.cpp', dependencies: stm32_dep, name_suffix: 'elf')
 
 # shortcut: blinky knows the F1 and F4 RCC/GPIO only, add families as boards need them.
