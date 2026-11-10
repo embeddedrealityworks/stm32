@@ -56,3 +56,11 @@ jobs:
           meson setup build --cross-file tests/data/${{ matrix.cross }} -Dioc="$PWD/tests/data/ioc/${{ matrix.ioc }}"
           meson compile -C build
           meson test -C build --print-errorlogs
+
+      # Raw image from flash start: copy to the Nucleo's ST-LINK drive or flash it.
+      - name: Upload blinky.bin
+        uses: actions/upload-artifact@v7
+        with:
+          name: blinky-${{ matrix.board }}-${{ matrix.toolchain }}
+          path: build/tests/blinky.bin
+          if-no-files-found: error
