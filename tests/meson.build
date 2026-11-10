@@ -2,12 +2,13 @@ ut_sub = subproject('ut')
 ut_dep = ut_sub.get_variable('boostut_dep')
 
 # Compile-time tests: building them checks the write masks of the access
-# types and of the overlay on real F103/F411 registers.
+# types and of the overlay on real F103/F411 registers, and the word bus.
 static_library(
     'access_test',
     'access.cpp',
     'access_f103.cpp',
     'access_f411.cpp',
+    'bus.cpp',
     dependencies: stm32_dep,
 )
 

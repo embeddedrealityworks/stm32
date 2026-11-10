@@ -60,9 +60,9 @@ auto main() -> int {
   // BSRR is write-only, so it is written whole: bit 5 sets PA5, bit 21 resets
   // it.
   while (true) {
-    write_now(mcu::gpioa("bsrr"_r = std::uint32_t{1} << 5));
+    write_now(mcu::gpioa("bsrr.bs5"_f = bit_enable::ON));
     wait_half_second();
-    write_now(mcu::gpioa("bsrr"_r = std::uint32_t{1} << 21));
+    write_now(mcu::gpioa("bsrr.br5"_f = bit_enable::ON));
     wait_half_second();
   }
 }

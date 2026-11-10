@@ -314,9 +314,16 @@ anyone relies on the API.
   write needs a read-modify-write; only ETH `MACPCSR` and `MACFPECSR` mix
   `rc_r` with writable fields. Fields that clear on a read sequence (F1 USART
   `SR`, I2C `SR1`/`SR2`) or on a data register read are not marked.
-* Honour `<size>`, and control access width per register. `mmio_bus<>` is
-  templated on its hardware interface, so a project-owned word-only path is
-  possible. Keep 8- and 16-bit access to data registers where it has meaning.
+* (done) Peripheral groups use `common::word_bus` (`common/bus.hpp`) instead
+  of `groov::mmio_bus<>`: every write is a full 32-bit store, with no read back
+  when the other bits have identities. `mmio_bus` narrowed one-flag writes to a
+  byte (`BSRR.BR5`, `EXTI PR`), and STM32 APB bridges replicate a byte on every
+  lane, so on F1 `BSRR.BR5` would also have set BS5. `tests/bus.cpp` checks
+  it. Core peripherals (`core/cm*`) keep `mmio_bus`: the PPB supports byte
+  access (NVIC `IPR`, SCB `SHPR`).
+  Left: `<size>` is still ignored and there is no 8/16-bit access, so FIFO
+  SPI `DR` cannot push a single 8-bit frame; add a per-register width when a
+  driver needs it.
 * (done) Field-less registers get one `value` field over their `<size>` bits
   with the register's access (7 shared templates: BDMA `CM1AR0`, ETH
   `MACRWUFFR`, GPIO `BRR` on L4 (`w1c` by the overlay), NVIC `IPR8`, OPAMP

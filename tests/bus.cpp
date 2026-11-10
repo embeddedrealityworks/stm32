@@ -1,0 +1,42 @@
+// Compile-time test of common/bus.hpp: writes are full words, and a write
+// whose other bits all have identities does not read. Building this file is
+// the test.
+#include <stm32/common/bus.hpp>
+#include <stm32/common/concurrency.hpp>
+
+#include <async/just.hpp>
+#include <async/then.hpp>
+
+#include <cstdint>
+#include <type_traits>
+
+namespace {
+struct iface {
+  template <std::unsigned_integral T>
+  static auto store(std::uintptr_t) {
+    static_assert(sizeof(T) == 4, "narrow store");
+    return async::then([](T) {});
+  }
+
+  template <std::unsigned_integral T>
+  static auto load(std::uintptr_t) -> async::sender auto {
+    return async::just(T{});
+  }
+};
+
+using bus = erworks::stm32::common::word_bus<iface>;
+
+template <std::uint32_t Mask, std::uint32_t IdMask>
+using write_t = decltype(bus::write<"r", Mask, IdMask, std::uint32_t{}>(
+  std::uintptr_t{}, std::uint32_t{}));
+
+// A store with no load in front of it.
+using store_only_t =
+  decltype(async::just(std::uint32_t{}) | iface::store<std::uint32_t>(0));
+
+// GPIO BSRR.BR5: byte 2 alone would do for groov::mmio_bus; word_bus stores
+// the word and does not read.
+static_assert(std::is_same_v<write_t<1u << 21, ~(1u << 21)>, store_only_t>);
+// A field with no identities around it is a read-modify-write.
+static_assert(not std::is_same_v<write_t<0xffu, 0u>, store_only_t>);
+} // namespace
