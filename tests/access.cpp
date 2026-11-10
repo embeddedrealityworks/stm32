@@ -46,7 +46,12 @@ using test_group =
                    reserved<"res", 31, 7>,
                    groov::field<"dtog", bool, 6, 6, access::t>,
                    groov::field<"stat", std::uint8_t, 5, 4, access::t>,
-                   groov::field<"ea", std::uint8_t, 3, 0>>>;
+                   groov::field<"ea", std::uint8_t, 3, 0>>,
+               reg<"mfcr",
+                   0x10,
+                   reserved<"res", 31, 9>,
+                   groov::field<"ovf", bool, 8, 8, access::rc_w1>,
+                   groov::field<"cnt", std::uint8_t, 7, 0, access::rc_r>>>;
 
 template <expect::write E>
 constexpr auto g = test_group<E>{};
@@ -65,4 +70,7 @@ void access_test() {
   // toggle bits written as 0 while ea is read back
   [[maybe_unused]] auto epr =
     groov::write(g<{1u << 6, 0xffff'ffffu & ~0x4fu, 0x0}>("epr.dtog"_f = true));
+  // read-to-clear counter never forces the read that would clear it
+  [[maybe_unused]] auto mfcr =
+    groov::write(g<{1u << 8, ~(1u << 8), 0x0}>("mfcr.ovf"_f = true));
 }

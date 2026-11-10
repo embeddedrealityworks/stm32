@@ -78,4 +78,12 @@ assert overlaid('ISR', 'f1')['TC'] is None  # full match: isr is not sr
 assert svd2groov.map_access('rc_w0') == 'rc_w0'
 assert len(svd2groov.load_overlay()) > 0  # the real overlay parses
 
+# readAction "clear" makes the field rc_r whatever its access says.
+fields = svd2groov.parse_fields(svd2groov.ET.fromstring('''<register><fields>
+<field><name>CNT</name><bitOffset>0</bitOffset><bitWidth>8</bitWidth>
+<access>read-write</access><readAction>clear</readAction></field>
+<field><name>EN</name><bitOffset>8</bitOffset><bitWidth>1</bitWidth></field>
+</fields></register>'''))
+assert [f.access for f in fields] == ['rc_r', None], fields
+
 print('svd2groov: ok')

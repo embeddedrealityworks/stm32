@@ -36,8 +36,13 @@ struct toggle_w1 {
 
 using t = toggle_w1;
 
-// shortcut: read-to-clear ("rc_r", e.g. USART DR, SPI DR) is not expressible
-// in Groov; a read-modify-write of such a register clears it. Handled by the
-// readAction checks in milestone 3.
+// Read, cleared by reading; writing has no effect (counters and flags, SVD
+// readAction "clear"). Its identity is any value, so it never forces a read
+// back itself.
+// shortcut: Groov still reads the whole register when another field of a
+// partial write needs a read-modify-write, and that read clears rc_r fields;
+// write such registers in full (groov::write with every writable field) if the
+// flags matter.
+using rc_r = groov::read_only<groov::w::ignore>;
 
 } // namespace erworks::stm32::common::access

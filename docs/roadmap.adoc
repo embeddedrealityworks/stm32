@@ -142,7 +142,7 @@ status flags `PE` and `FE` are `bit_enable`.
 
 |Missing data
 |`enumeratedValues` (314,059 fields in 113 SVDs), `resetValue` and `readAction`
-(451 fields) are parsed by nothing. Read-to-clear fields are therefore invisible.
+(451 fields) were parsed by nothing; `readAction` is now read (see milestone 3).
 |SVD audit
 
 |Scaling
@@ -291,8 +291,7 @@ anyone relies on the API.
 
 * (done) Access types in `common/access.hpp`, named as in the ST manuals: `rw`,
   `ro`, `wo`, `rs`, `rc_w1`, `rc_w0`, `w1s`, `w1c` and `t` (toggle). `wr1` is gone.
-  `tests/access.cpp` checks their write masks at compile time. Read-to-clear
-  (`rc_r`) has no Groov write function; it belongs to the `readAction` item.
+  `tests/access.cpp` checks their write masks at compile time.
 * (done) Hand-maintained overlay `scripts/access-overlay.toml`, read by the
   generator: rules keyed by peripheral kind, register and field regex, with
   optional families (later rules win). Covered: flag and status clear
@@ -307,8 +306,13 @@ anyone relies on the API.
   Left: SVD fields the rules do not reach (per-family spellings not seen yet),
   and registers not listed above, such as ETH MMC and the radio blocks; add
   rules when a peripheral is used.
-* Carry `readAction` from the SVD into the overlay's checks. Read-to-clear fields
-  should not be silently read back by a read-modify-write.
+* (done) SVD `readAction` "clear" fields (ETH on H5/H7/N6, DFSDM `EXMIN` on
+  H7, FDCAN `ECR.CEL` on G0) become `rc_r`: read-only with a write identity,
+  so they never force a read back. The overlay adds FDCAN `ECR` on the other
+  families. Left: Groov cannot skip the read when another field of a partial
+  write needs a read-modify-write; only ETH `MACPCSR` and `MACFPECSR` mix
+  `rc_r` with writable fields. Fields that clear on a read sequence (F1 USART
+  `SR`, I2C `SR1`/`SR2`) or on a data register read are not marked.
 * Honour `<size>`, and control access width per register. `mmio_bus<>` is
   templated on its hardware interface, so a project-owned word-only path is
   possible. Keep 8- and 16-bit access to data registers where it has meaning.

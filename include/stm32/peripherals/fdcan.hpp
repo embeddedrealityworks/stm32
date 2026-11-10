@@ -584,7 +584,7 @@ using fdcan_vb_t =
                registers::fdcan_fdcan_tscv_v1_tt<"fdcan_tscv", baseaddress, 0x24>,
                registers::fdcan_fdcan_tocc_v1_tt<"fdcan_tocc", baseaddress, 0x28>,
                registers::fdcan_fdcan_tocv_v1_tt<"fdcan_tocv", baseaddress, 0x2c>,
-               registers::fdcan_fdcan_ecr_v2_tt<"fdcan_ecr", baseaddress, 0x40>,
+               registers::fdcan_fdcan_ecr_v0_tt<"fdcan_ecr", baseaddress, 0x40>,
                registers::fdcan_fdcan_psr_v0_tt<"fdcan_psr", baseaddress, 0x44>,
                registers::fdcan_tdcr_v0_tt<"fdcan_tdcr", baseaddress, 0x48>,
                registers::fdcan_fdcan_ir_v0_tt<"fdcan_ir", baseaddress, 0x50>,

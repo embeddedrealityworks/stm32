@@ -353,3 +353,16 @@ kinds = ["i2c"]
 registers = 'isr'
 fields = 'txe|txis'
 access = "rs"
+
+# --- FDCAN ECR: error counters are read-only (some SVDs say read-write) and
+# CEL clears on reading (only the G0 SVD has its readAction).
+[[rule]]
+kinds = ["fdcan"]
+registers = 'ecr'
+access = "ro"
+
+[[rule]]
+kinds = ["fdcan"]
+registers = 'ecr'
+fields = 'cel'
+access = "rc_r"

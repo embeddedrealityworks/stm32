@@ -115,7 +115,7 @@ using fdcan_ecr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint8_t, 31, 24>,
-               groov::field<"cel", std::uint8_t, 23, 16>,
+               groov::field<"cel", std::uint8_t, 23, 16, common::access::rc_r>,
                groov::field<"rp", bool, 15, 15>,
                groov::field<"rec", std::uint8_t, 14, 8>,
                groov::field<"tec", std::uint8_t, 7, 0>>;
@@ -390,7 +390,7 @@ using fdcan_fdcan_dbtp_v2_tt =
                groov::field<"dtseg2", std::uint8_t, 7, 4>,
                groov::field<"dsjw", std::uint8_t, 3, 0>>;
 
-// FDCAN_ECR: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 145 more
+// FDCAN_ECR: stm32c092::FDCAN, stm32g0b1::FDCAN1, stm32g0b1::FDCAN2 and 149 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -400,7 +400,7 @@ using fdcan_fdcan_ecr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"cel", std::uint8_t, 23, 16>,
+               groov::field<"cel", std::uint8_t, 23, 16, common::access::rc_r>,
                groov::field<"rp", bool, 15, 15, common::access::ro>,
                groov::field<"rec", std::uint8_t, 14, 8, common::access::ro>,
                groov::field<"tec", std::uint8_t, 7, 0, common::access::ro>>;
@@ -415,24 +415,9 @@ using fdcan_fdcan_ecr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"cel", std::uint8_t, 23, 16>,
-               groov::field<"rp", bool, 15, 15>,
-               groov::field<"trec", std::uint8_t, 14, 8>,
-               groov::field<"tec", std::uint8_t, 7, 0>>;
-
-// FDCAN_ECR: stm32l552::FDCAN1, stm32l552::SEC_FDCAN1, stm32l562::FDCAN1 and 1 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using fdcan_fdcan_ecr_v2_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved0", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"cel", std::uint8_t, 23, 16>,
-               groov::field<"rp", bool, 15, 15>,
-               groov::field<"rec", std::uint8_t, 14, 8, common::access::ro>,
+               groov::field<"cel", std::uint8_t, 23, 16, common::access::rc_r>,
+               groov::field<"rp", bool, 15, 15, common::access::ro>,
+               groov::field<"trec", std::uint8_t, 14, 8, common::access::ro>,
                groov::field<"tec", std::uint8_t, 7, 0, common::access::ro>>;
 
 // FDCAN_ENDN: stm32c092::FDCAN, stm32h523::FDCAN, stm32h523::FDCAN_S and 34 more

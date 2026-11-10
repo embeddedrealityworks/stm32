@@ -622,7 +622,7 @@ using dfsdm_dfsdm_flt0exmin_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"exmin", std::uint32_t, 31, 8>,
+               groov::field<"exmin", std::uint32_t, 31, 8, common::access::rc_r>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
                groov::field<"exminch", std::uint8_t, 2, 0, common::access::ro>>;
 

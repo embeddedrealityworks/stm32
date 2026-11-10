@@ -168,7 +168,8 @@ def parse_int(value: str | None) -> int:
 
 
 # Aliases from include/stm32/common/access.hpp the overlay can assign.
-OVERLAY_ACCESS = {'rw', 'ro', 'wo', 'rs', 'rc_w1', 'rc_w0', 'w1s', 'w1c', 't'}
+OVERLAY_ACCESS = {'rw', 'ro', 'wo', 'rs', 'rc_w1', 'rc_w0', 'rc_r', 'w1s', 'w1c',
+                  't'}
 
 
 def map_access(svd_access: str | None) -> str:
@@ -214,6 +215,9 @@ def parse_fields(register_elem: ET.Element) -> list[Field]:
 
         access_elem = field_elem.find('access')
         access = access_elem.text if access_elem is not None else None
+        # Cleared by reading; the SVDs mark these read-write.
+        if field_elem.findtext('readAction') == 'clear':
+            access = 'rc_r'
         fields.append(Field(name=name, msb=msb, lsb=lsb, access=access))
 
     return fields
