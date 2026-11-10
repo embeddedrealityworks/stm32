@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using eth_dmabmr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 26, common::access::ro>,
                groov::field<"aab", bool, 25, 25>,
@@ -34,7 +34,7 @@ template <stdx::ct_string name,
 using eth_dmabmr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 27, common::access::ro>,
                groov::field<"mb", bool, 26, 26>,
@@ -57,7 +57,7 @@ template <stdx::ct_string name,
 using eth_dmaccarxbr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"currbufaptr", std::uint32_t, 31, 0>>;
 
@@ -68,7 +68,7 @@ template <stdx::ct_string name,
 using eth_dmaccarxdr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"currdesaptr", std::uint32_t, 31, 0>>;
 
@@ -79,7 +79,7 @@ template <stdx::ct_string name,
 using eth_dmaccatxbr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"curtbufaptr", std::uint32_t, 31, 0>>;
 
@@ -90,7 +90,7 @@ template <stdx::ct_string name,
 using eth_dmaccatxdr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"curtdesaptr", std::uint32_t, 31, 0>>;
 
@@ -101,7 +101,7 @@ template <stdx::ct_string name,
 using eth_dmaccr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"dsl", std::uint8_t, 20, 18>,
@@ -117,7 +117,7 @@ template <stdx::ct_string name,
 using eth_dmachrbar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"hrbap", std::uint32_t, 31, 0>>;
 
@@ -128,7 +128,7 @@ template <stdx::ct_string name,
 using eth_dmachrdr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"hrdap", std::uint32_t, 31, 0>>;
 
@@ -139,7 +139,7 @@ template <stdx::ct_string name,
 using eth_dmachtbar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"htbap", std::uint32_t, 31, 0>>;
 
@@ -150,7 +150,7 @@ template <stdx::ct_string name,
 using eth_dmachtdr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"htdap", std::uint32_t, 31, 0>>;
 
@@ -161,7 +161,7 @@ template <stdx::ct_string name,
 using eth_dmacier_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"nie", common::bit_enable, 15, 15>,
@@ -186,7 +186,7 @@ template <stdx::ct_string name,
 using eth_dmacmfcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint16_t, 31, 16>,
                groov::field<"mfco", bool, 15, 15>,
@@ -200,7 +200,7 @@ template <stdx::ct_string name,
 using eth_dmacrxcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rpf", bool, 31, 31>,
                groov::field<"reserved1", std::uint16_t, 30, 22, common::access::ro>,
@@ -216,7 +216,7 @@ template <stdx::ct_string name,
 using eth_dmacrxdlar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rdesla", std::uint32_t, 31, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
@@ -228,7 +228,7 @@ template <stdx::ct_string name,
 using eth_dmacrxdtpr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rdt", std::uint32_t, 31, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
@@ -240,7 +240,7 @@ template <stdx::ct_string name,
 using eth_dmacrxiwtr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"rwt", std::uint8_t, 7, 0>>;
@@ -252,7 +252,7 @@ template <stdx::ct_string name,
 using eth_dmacrxrlr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"rdrl", std::uint16_t, 9, 0>>;
@@ -264,7 +264,7 @@ template <stdx::ct_string name,
 using eth_dmacsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"reb", std::uint8_t, 21, 19, common::access::ro>,
@@ -291,7 +291,7 @@ template <stdx::ct_string name,
 using eth_dmactxcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"txpbl", std::uint8_t, 21, 16>,
@@ -309,7 +309,7 @@ template <stdx::ct_string name,
 using eth_dmactxdlar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tdesla", std::uint32_t, 31, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
@@ -321,7 +321,7 @@ template <stdx::ct_string name,
 using eth_dmactxdtpr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tdt", std::uint32_t, 31, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
@@ -333,7 +333,7 @@ template <stdx::ct_string name,
 using eth_dmactxrlr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"tdrl", std::uint16_t, 9, 0>>;
@@ -345,7 +345,7 @@ template <stdx::ct_string name,
 using eth_dmadsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint16_t, 31, 16>,
                groov::field<"tps0", std::uint8_t, 15, 12>,
@@ -360,7 +360,7 @@ template <stdx::ct_string name,
 using eth_dmaier_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
                groov::field<"nise", bool, 16, 16>,
@@ -387,7 +387,7 @@ template <stdx::ct_string name,
 using eth_dmaisr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint16_t, 31, 18>,
                groov::field<"macis", bool, 17, 17>,
@@ -402,7 +402,7 @@ template <stdx::ct_string name,
 using eth_dmamfbocr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint8_t, 31, 29>,
                groov::field<"ofoc", bool, 28, 28>,
@@ -417,7 +417,7 @@ template <stdx::ct_string name,
 using eth_dmamfbocr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"ofoc", bool, 28, 28>,
@@ -432,7 +432,7 @@ template <stdx::ct_string name,
 using eth_dmamr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 17, common::access::ro>,
                groov::field<"intm", bool, 16, 16>,
@@ -450,7 +450,7 @@ template <stdx::ct_string name,
 using eth_dmaomr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved5", std::uint8_t, 31, 27, common::access::ro>,
                groov::field<"dtcefd", bool, 26, 26>,
@@ -478,7 +478,7 @@ template <stdx::ct_string name,
 using eth_dmardlar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"srl", std::uint32_t, 31, 0>>;
 
@@ -489,7 +489,7 @@ template <stdx::ct_string name,
 using eth_dmarpdr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rpd", std::uint32_t, 31, 0>>;
 
@@ -500,7 +500,7 @@ template <stdx::ct_string name,
 using eth_dmarswtr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"rswtc", std::uint8_t, 7, 0>>;
@@ -512,7 +512,7 @@ template <stdx::ct_string name,
 using eth_dmasr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"tsts", bool, 29, 29, common::access::ro>,
@@ -546,7 +546,7 @@ template <stdx::ct_string name,
 using eth_dmatdlar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"stl", std::uint32_t, 31, 0>>;
 
@@ -557,7 +557,7 @@ template <stdx::ct_string name,
 using eth_dmatpdr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tpd", std::uint32_t, 31, 0>>;
 
@@ -568,7 +568,7 @@ template <stdx::ct_string name,
 using eth_eth_dmaa4dacr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 12, common::access::ro>,
                groov::field<"rdrc", std::uint8_t, 11, 8>,
@@ -583,7 +583,7 @@ template <stdx::ct_string name,
 using eth_eth_dmaa4rxacr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"rdc", std::uint8_t, 27, 24>,
@@ -601,7 +601,7 @@ template <stdx::ct_string name,
 using eth_eth_dmaa4txacr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"thc", std::uint8_t, 19, 16>,
@@ -617,7 +617,7 @@ template <stdx::ct_string name,
 using eth_eth_dmac0rxcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rpf", bool, 31, 31>,
                groov::field<"reserved2", std::uint8_t, 30, 28, common::access::ro>,
@@ -635,7 +635,7 @@ template <stdx::ct_string name,
 using eth_eth_dmac0rxrlr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"arbs", std::uint8_t, 23, 17>,
@@ -649,7 +649,7 @@ template <stdx::ct_string name,
 using eth_eth_dmac0sfcsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"rsn", std::uint8_t, 19, 16, common::access::ro>,
@@ -665,7 +665,7 @@ template <stdx::ct_string name,
 using eth_eth_dmac0txcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"edse", bool, 28, 28>,
@@ -687,7 +687,7 @@ template <stdx::ct_string name,
 using eth_eth_dmaccarxbr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"currbufaptr", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -698,7 +698,7 @@ template <stdx::ct_string name,
 using eth_eth_dmaccarxbr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"currbufaptr", std::uint32_t, 31, 0>>;
 
@@ -709,7 +709,7 @@ template <stdx::ct_string name,
 using eth_eth_dmaccarxdr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"currdesaptr", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -720,7 +720,7 @@ template <stdx::ct_string name,
 using eth_eth_dmaccarxdr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"currdesaptr", std::uint32_t, 31, 0>>;
 
@@ -731,7 +731,7 @@ template <stdx::ct_string name,
 using eth_eth_dmaccatxbr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"curtbufaptr", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -742,7 +742,7 @@ template <stdx::ct_string name,
 using eth_eth_dmaccatxbr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"curtbufaptr", std::uint32_t, 31, 0>>;
 
@@ -753,7 +753,7 @@ template <stdx::ct_string name,
 using eth_eth_dmaccatxdr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"curtdesaptr", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -764,7 +764,7 @@ template <stdx::ct_string name,
 using eth_eth_dmaccatxdr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"curtdesaptr", std::uint32_t, 31, 0>>;
 
@@ -775,7 +775,7 @@ template <stdx::ct_string name,
 using eth_eth_dmaccr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"dsl", std::uint8_t, 20, 18>,
@@ -791,7 +791,7 @@ template <stdx::ct_string name,
 using eth_eth_dmaccr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 27, common::access::ro>,
                groov::field<"dro", bool, 26, 26>,
@@ -809,7 +809,7 @@ template <stdx::ct_string name,
 using eth_eth_dmacier_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"nie", common::bit_enable, 15, 15>,
@@ -834,7 +834,7 @@ template <stdx::ct_string name,
 using eth_eth_dmacmfcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"mfco", bool, 15, 15>,
@@ -848,7 +848,7 @@ template <stdx::ct_string name,
 using eth_eth_dmacrxcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rpf", bool, 31, 31>,
                groov::field<"reserved1", std::uint16_t, 30, 22, common::access::ro>,
@@ -864,7 +864,7 @@ template <stdx::ct_string name,
 using eth_eth_dmacrxdlar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rdesla", std::uint32_t, 31, 0>>;
 
@@ -875,7 +875,7 @@ template <stdx::ct_string name,
 using eth_eth_dmacrxdtpr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rdt", std::uint32_t, 31, 0>>;
 
@@ -886,7 +886,7 @@ template <stdx::ct_string name,
 using eth_eth_dmacrxiwtr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 18, common::access::ro>,
                groov::field<"rwtu", std::uint8_t, 17, 16>,
@@ -900,7 +900,7 @@ template <stdx::ct_string name,
 using eth_eth_dmacrxiwtr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"psel", bool, 31, 31>,
                groov::field<"reserved1", bool, 30, 30, common::access::ro>,
@@ -918,7 +918,7 @@ template <stdx::ct_string name,
 using eth_eth_dmacrxrlr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"arbs", std::uint8_t, 23, 16>,
@@ -932,7 +932,7 @@ template <stdx::ct_string name,
 using eth_eth_dmacsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"reb", std::uint8_t, 21, 19, common::access::ro>,
@@ -959,7 +959,7 @@ template <stdx::ct_string name,
 using eth_eth_dmactxcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"txpbl", std::uint8_t, 21, 16>,
@@ -977,7 +977,7 @@ template <stdx::ct_string name,
 using eth_eth_dmactxdlar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tdesla", std::uint32_t, 31, 0>>;
 
@@ -988,7 +988,7 @@ template <stdx::ct_string name,
 using eth_eth_dmactxdtpr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tdt", std::uint32_t, 31, 0>>;
 
@@ -999,7 +999,7 @@ template <stdx::ct_string name,
 using eth_eth_dmactxrlr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"tdrl", std::uint16_t, 9, 0>>;
@@ -1011,7 +1011,7 @@ template <stdx::ct_string name,
 using eth_eth_dmadsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"tps0", std::uint8_t, 15, 12, common::access::ro>,
@@ -1026,7 +1026,7 @@ template <stdx::ct_string name,
 using eth_eth_dmadsr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint16_t, 31, 16>,
                groov::field<"tps0", std::uint8_t, 15, 12>,
@@ -1041,7 +1041,7 @@ template <stdx::ct_string name,
 using eth_eth_dmadsr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"tps1", std::uint8_t, 23, 20, common::access::ro>,
@@ -1059,7 +1059,7 @@ template <stdx::ct_string name,
 using eth_eth_dmaisr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 18, common::access::ro>,
                groov::field<"macis", bool, 17, 17, common::access::ro>,
@@ -1074,7 +1074,7 @@ template <stdx::ct_string name,
 using eth_eth_dmaisr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint16_t, 31, 18>,
                groov::field<"macis", bool, 17, 17>,
@@ -1089,7 +1089,7 @@ template <stdx::ct_string name,
 using eth_eth_dmaisr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 18, common::access::ro>,
                groov::field<"macis", bool, 17, 17, common::access::ro>,
@@ -1105,7 +1105,7 @@ template <stdx::ct_string name,
 using eth_eth_dmalpiei_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"lpiei", std::uint8_t, 3, 0>>;
@@ -1117,7 +1117,7 @@ template <stdx::ct_string name,
 using eth_eth_dmamr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 18, common::access::ro>,
                groov::field<"intm", std::uint8_t, 17, 16>,
@@ -1135,7 +1135,7 @@ template <stdx::ct_string name,
 using eth_eth_dmamr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint16_t, 31, 18, common::access::ro>,
                groov::field<"intm", std::uint8_t, 17, 16>,
@@ -1155,7 +1155,7 @@ template <stdx::ct_string name,
 using eth_eth_dmasbmr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"rb", bool, 15, 15, common::access::ro>,
@@ -1172,7 +1172,7 @@ template <stdx::ct_string name,
 using eth_eth_dmasbmr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"en_lpi", bool, 31, 31>,
                groov::field<"lpi_xit_pkt", bool, 30, 30>,
@@ -1202,7 +1202,7 @@ template <stdx::ct_string name,
 using eth_eth_dmatbsctrl0r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ftos", std::uint32_t, 31, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
@@ -1217,7 +1217,7 @@ template <stdx::ct_string name,
 using eth_eth_mac1ustcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
                groov::field<"tic_1us_cntr", std::uint16_t, 11, 0>>;
@@ -1229,7 +1229,7 @@ template <stdx::ct_string name,
 using eth_eth_mac_iacr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"msel", std::uint8_t, 19, 16>,
@@ -1247,7 +1247,7 @@ template <stdx::ct_string name,
 using eth_eth_mac_tmrqr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"pfex", bool, 20, 20>,
@@ -1262,7 +1262,7 @@ template <stdx::ct_string name,
 using eth_eth_maca0hr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ae", bool, 31, 31, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 30, 16, common::access::ro>,
@@ -1275,7 +1275,7 @@ template <stdx::ct_string name,
 using eth_eth_maca0hr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ae", bool, 31, 31, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 30, 17, common::access::ro>,
@@ -1289,7 +1289,7 @@ template <stdx::ct_string name,
 using eth_eth_maca0lr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"addrlo", std::uint32_t, 31, 0>>;
 
@@ -1300,7 +1300,7 @@ template <stdx::ct_string name,
 using eth_eth_maca1hr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ae", bool, 31, 31>,
                groov::field<"sa", bool, 30, 30>,
@@ -1315,7 +1315,7 @@ template <stdx::ct_string name,
 using eth_eth_maca1hr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ae", bool, 31, 31>,
                groov::field<"sa", bool, 30, 30>,
@@ -1331,7 +1331,7 @@ template <stdx::ct_string name,
 using eth_eth_macacr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"atsen3", bool, 7, 7>,
@@ -1348,7 +1348,7 @@ template <stdx::ct_string name,
 using eth_eth_macarpar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"arppa", std::uint32_t, 31, 0>>;
 
@@ -1359,7 +1359,7 @@ template <stdx::ct_string name,
 using eth_eth_macatsnr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", bool, 31, 31, common::access::ro>,
                groov::field<"auxtslo", std::uint32_t, 30, 0, common::access::ro>>;
@@ -1371,7 +1371,7 @@ template <stdx::ct_string name,
 using eth_eth_macatsnr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", bool, 31, 31>,
                groov::field<"auxtslo", std::uint32_t, 30, 0>>;
@@ -1383,7 +1383,7 @@ template <stdx::ct_string name,
 using eth_eth_macatssr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"auxtshi", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -1394,7 +1394,7 @@ template <stdx::ct_string name,
 using eth_eth_macatssr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"auxtshi", std::uint32_t, 31, 0>>;
 
@@ -1405,7 +1405,7 @@ template <stdx::ct_string name,
 using eth_eth_maccr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"arpen", common::bit_enable, 31, 31>,
                groov::field<"sarc", std::uint8_t, 30, 28>,
@@ -1441,7 +1441,7 @@ template <stdx::ct_string name,
 using eth_eth_maccr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"arpen", common::bit_enable, 31, 31>,
                groov::field<"sarc", std::uint8_t, 30, 28>,
@@ -1477,7 +1477,7 @@ template <stdx::ct_string name,
 using eth_eth_maccsrswcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
                groov::field<"seen", common::bit_enable, 8, 8>,
@@ -1491,7 +1491,7 @@ template <stdx::ct_string name,
 using eth_eth_macdr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 19, common::access::ro>,
                groov::field<"tfcsts", std::uint8_t, 18, 17, common::access::ro>,
@@ -1507,7 +1507,7 @@ template <stdx::ct_string name,
 using eth_eth_macdr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint16_t, 31, 19>,
                groov::field<"tfcsts", std::uint8_t, 18, 17>,
@@ -1523,7 +1523,7 @@ template <stdx::ct_string name,
 using eth_eth_macecr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"eipg", std::uint8_t, 29, 25>,
@@ -1542,7 +1542,7 @@ template <stdx::ct_string name,
 using eth_eth_macecr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", bool, 31, 31, common::access::ro>,
                groov::field<"apdim", bool, 30, 30>,
@@ -1562,7 +1562,7 @@ template <stdx::ct_string name,
 using eth_eth_macfpecsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"trsp", bool, 19, 19>,
@@ -1582,7 +1582,7 @@ template <stdx::ct_string name,
 using eth_eth_macfpecsr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"trsp", bool, 19, 19>,
@@ -1601,7 +1601,7 @@ template <stdx::ct_string name,
 using eth_eth_macht0r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ht31t0", std::uint32_t, 31, 0>>;
 
@@ -1612,7 +1612,7 @@ template <stdx::ct_string name,
 using eth_eth_macht1r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ht63t32", std::uint32_t, 31, 0>>;
 
@@ -1623,7 +1623,7 @@ template <stdx::ct_string name,
 using eth_eth_machwf0r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", bool, 31, 31, common::access::ro>,
                groov::field<"actphysel", std::uint8_t, 30, 28, common::access::ro>,
@@ -1657,7 +1657,7 @@ template <stdx::ct_string name,
 using eth_eth_machwf0r_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved3", bool, 31, 31>,
                groov::field<"actphysel", std::uint8_t, 30, 28>,
@@ -1691,7 +1691,7 @@ template <stdx::ct_string name,
 using eth_eth_machwf1r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", bool, 31, 31, common::access::ro>,
                groov::field<"l3l4fnum", std::uint8_t, 30, 27, common::access::ro>,
@@ -1720,7 +1720,7 @@ template <stdx::ct_string name,
 using eth_eth_machwf1r_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", bool, 31, 31>,
                groov::field<"l3l4fnum", std::uint8_t, 30, 27>,
@@ -1749,7 +1749,7 @@ template <stdx::ct_string name,
 using eth_eth_machwf1r_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", bool, 31, 31, common::access::ro>,
                groov::field<"l3l4fnum", std::uint8_t, 30, 27, common::access::ro>,
@@ -1778,7 +1778,7 @@ template <stdx::ct_string name,
 using eth_eth_machwf2r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", bool, 31, 31, common::access::ro>,
                groov::field<"auxsnapnum", std::uint8_t, 30, 28, common::access::ro>,
@@ -1800,7 +1800,7 @@ template <stdx::ct_string name,
 using eth_eth_machwf2r_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved3", bool, 31, 31>,
                groov::field<"auxsnapnum", std::uint8_t, 30, 28>,
@@ -1822,7 +1822,7 @@ template <stdx::ct_string name,
 using eth_eth_machwf3r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"dvlan", bool, 5, 5, common::access::ro>,
@@ -1837,7 +1837,7 @@ template <stdx::ct_string name,
 using eth_eth_machwf3r_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved4", std::uint8_t, 31, 30>,
                groov::field<"asp", std::uint8_t, 29, 28>,
@@ -1865,7 +1865,7 @@ template <stdx::ct_string name,
 using eth_eth_machwf3r_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"asp", std::uint8_t, 29, 28, common::access::ro>,
@@ -1893,7 +1893,7 @@ template <stdx::ct_string name,
 using eth_eth_macier_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 15, common::access::ro>,
                groov::field<"rxstsie", common::bit_enable, 14, 14>,
@@ -1912,7 +1912,7 @@ template <stdx::ct_string name,
 using eth_eth_macier_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 19, common::access::ro>,
                groov::field<"mdioie", common::bit_enable, 18, 18>,
@@ -1934,7 +1934,7 @@ template <stdx::ct_string name,
 using eth_eth_macier_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 19, common::access::ro>,
                groov::field<"mdioie", common::bit_enable, 18, 18>,
@@ -1957,7 +1957,7 @@ template <stdx::ct_string name,
 using eth_eth_macisr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint32_t, 31, 15, common::access::ro>,
                groov::field<"rxstsis", bool, 14, 14>,
@@ -1980,7 +1980,7 @@ template <stdx::ct_string name,
 using eth_eth_macisr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"mfris", bool, 20, 20, common::access::ro>,
@@ -2008,7 +2008,7 @@ template <stdx::ct_string name,
 using eth_eth_macisr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"mfris", bool, 20, 20, common::access::ro>,
@@ -2037,7 +2037,7 @@ template <stdx::ct_string name,
 using eth_eth_macl3a00r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l3a00", std::uint32_t, 31, 0>>;
 
@@ -2048,7 +2048,7 @@ template <stdx::ct_string name,
 using eth_eth_macl3a01r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l3a01", std::uint32_t, 31, 0>>;
 
@@ -2059,7 +2059,7 @@ template <stdx::ct_string name,
 using eth_eth_macl3a10r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l3a10", std::uint32_t, 31, 0>>;
 
@@ -2070,7 +2070,7 @@ template <stdx::ct_string name,
 using eth_eth_macl3a11r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l3a11", std::uint32_t, 31, 0>>;
 
@@ -2081,7 +2081,7 @@ template <stdx::ct_string name,
 using eth_eth_macl3a20r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l3a20", std::uint32_t, 31, 0>>;
 
@@ -2092,7 +2092,7 @@ template <stdx::ct_string name,
 using eth_eth_macl3a21r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l3a21", std::uint32_t, 31, 0>>;
 
@@ -2103,7 +2103,7 @@ template <stdx::ct_string name,
 using eth_eth_macl3a30r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l3a30", std::uint32_t, 31, 0>>;
 
@@ -2114,7 +2114,7 @@ template <stdx::ct_string name,
 using eth_eth_macl3a31r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l3a31", std::uint32_t, 31, 0>>;
 
@@ -2125,7 +2125,7 @@ template <stdx::ct_string name,
 using eth_eth_macl3l4c0r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"l4dpim0", bool, 21, 21>,
@@ -2150,7 +2150,7 @@ template <stdx::ct_string name,
 using eth_eth_macl3l4c0r_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"dmchen0", bool, 28, 28>,
@@ -2179,7 +2179,7 @@ template <stdx::ct_string name,
 using eth_eth_macl3l4c1r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"l4dpim1", bool, 21, 21>,
@@ -2204,7 +2204,7 @@ template <stdx::ct_string name,
 using eth_eth_macl3l4c1r_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"dmchen1", bool, 28, 28>,
@@ -2233,7 +2233,7 @@ template <stdx::ct_string name,
 using eth_eth_macl4a0r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l4dp0", std::uint16_t, 31, 16>,
                groov::field<"l4sp0", std::uint16_t, 15, 0>>;
@@ -2245,7 +2245,7 @@ template <stdx::ct_string name,
 using eth_eth_macl4a1r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l4dp1", std::uint16_t, 31, 16>,
                groov::field<"l4sp1", std::uint16_t, 15, 0>>;
@@ -2257,7 +2257,7 @@ template <stdx::ct_string name,
 using eth_eth_maclcsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"lpitcse", bool, 21, 21>,
@@ -2282,7 +2282,7 @@ template <stdx::ct_string name,
 using eth_eth_macletr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"lpiet", std::uint32_t, 19, 0>>;
@@ -2294,7 +2294,7 @@ template <stdx::ct_string name,
 using eth_eth_maclmir_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"lmpdri", std::uint8_t, 31, 24>,
                groov::field<"reserved0", std::uint16_t, 23, 11, common::access::ro>,
@@ -2308,7 +2308,7 @@ template <stdx::ct_string name,
 using eth_eth_macltcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 26, common::access::ro>,
                groov::field<"lst", std::uint16_t, 25, 16>,
@@ -2321,7 +2321,7 @@ template <stdx::ct_string name,
 using eth_eth_macmdioar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"pse", bool, 27, 27>,
@@ -2344,7 +2344,7 @@ template <stdx::ct_string name,
 using eth_eth_macmdioar_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"pse", bool, 27, 27>,
@@ -2367,7 +2367,7 @@ template <stdx::ct_string name,
 using eth_eth_macmdiodr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ra", std::uint16_t, 31, 16>,
                groov::field<"md", std::uint16_t, 15, 0>>;
@@ -2379,7 +2379,7 @@ template <stdx::ct_string name,
 using eth_eth_macmdiodr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ra", std::uint16_t, 31, 16>,
                groov::field<"gd", std::uint16_t, 15, 0>>;
@@ -2391,7 +2391,7 @@ template <stdx::ct_string name,
 using eth_eth_macpcsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rwkfiltrst", common::bit_reset, 31, 31>,
                groov::field<"reserved3", std::uint8_t, 30, 29, common::access::ro>,
@@ -2414,7 +2414,7 @@ template <stdx::ct_string name,
 using eth_eth_macpfr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ra", bool, 31, 31>,
                groov::field<"reserved2", std::uint16_t, 30, 22, common::access::ro>,
@@ -2441,7 +2441,7 @@ template <stdx::ct_string name,
 using eth_eth_macphycsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"lnksts", bool, 19, 19, common::access::ro>,
@@ -2458,7 +2458,7 @@ template <stdx::ct_string name,
 using eth_eth_macpocr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dn", std::uint8_t, 15, 8>,
@@ -2478,7 +2478,7 @@ template <stdx::ct_string name,
 using eth_eth_macpocr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dn", std::uint8_t, 15, 8>,
@@ -2498,7 +2498,7 @@ template <stdx::ct_string name,
 using eth_eth_macppscr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 7, common::access::ro>,
                groov::field<"trgtmodsel0", std::uint8_t, 6, 5>,
@@ -2512,7 +2512,7 @@ template <stdx::ct_string name,
 using eth_eth_macppscr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"timesel", bool, 28, 28>,
@@ -2529,7 +2529,7 @@ template <stdx::ct_string name,
 using eth_eth_macppscr_alternate_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 7, common::access::ro>,
                groov::field<"trgtmodsel0", std::uint8_t, 6, 5>,
@@ -2543,7 +2543,7 @@ template <stdx::ct_string name,
 using eth_eth_macppscr_alternate_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"timesel", bool, 28, 28>,
@@ -2564,7 +2564,7 @@ template <stdx::ct_string name,
 using eth_eth_macppscr_alternate1_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"timesel", bool, 28, 28>,
@@ -2581,7 +2581,7 @@ template <stdx::ct_string name,
 using eth_eth_macppsir_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ppsint0", std::uint32_t, 31, 0>>;
 
@@ -2592,7 +2592,7 @@ template <stdx::ct_string name,
 using eth_eth_macppsttnr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"trgtbusy0", bool, 31, 31>,
                groov::field<"ttsl0", std::uint32_t, 30, 0>>;
@@ -2604,7 +2604,7 @@ template <stdx::ct_string name,
 using eth_eth_macppsttsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tstrh0", std::uint32_t, 31, 0>>;
 
@@ -2615,7 +2615,7 @@ template <stdx::ct_string name,
 using eth_eth_macppswr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ppswidth0", std::uint32_t, 31, 0>>;
 
@@ -2626,7 +2626,7 @@ template <stdx::ct_string name,
 using eth_eth_macprstimr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"mptn", std::uint32_t, 31, 0>>;
 
@@ -2637,7 +2637,7 @@ template <stdx::ct_string name,
 using eth_eth_macprstimur_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"mptu", std::uint32_t, 31, 0>>;
 
@@ -2648,7 +2648,7 @@ template <stdx::ct_string name,
 using eth_eth_macqtxfcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"pt", std::uint16_t, 31, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 8, common::access::ro>,
@@ -2665,7 +2665,7 @@ template <stdx::ct_string name,
 using eth_eth_macrwkpfr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"macrwkpfr", std::uint32_t, 31, 0>>;
 
@@ -2676,7 +2676,7 @@ template <stdx::ct_string name,
 using eth_eth_macrxdti_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rxns", std::uint16_t, 31, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 0, common::access::ro>>;
@@ -2688,7 +2688,7 @@ template <stdx::ct_string name,
 using eth_eth_macrxfcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"up", bool, 1, 1>,
@@ -2701,7 +2701,7 @@ template <stdx::ct_string name,
 using eth_eth_macrxqc0r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"rxq1en", std::uint8_t, 3, 2>,
@@ -2714,7 +2714,7 @@ template <stdx::ct_string name,
 using eth_eth_macrxqc1r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved5", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"tbrqe", bool, 29, 29>,
@@ -2744,7 +2744,7 @@ template <stdx::ct_string name,
 using eth_eth_macrxqc2r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"psrq1", std::uint8_t, 15, 8>,
@@ -2757,7 +2757,7 @@ template <stdx::ct_string name,
 using eth_eth_macrxqcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 18, common::access::ro>,
                groov::field<"vffq", bool, 17, 17>,
@@ -2776,7 +2776,7 @@ template <stdx::ct_string name,
 using eth_eth_macrxtxsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
                groov::field<"rwt", bool, 8, 8>,
@@ -2795,7 +2795,7 @@ template <stdx::ct_string name,
 using eth_eth_macspi0r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"spi0", std::uint32_t, 31, 0>>;
 
@@ -2806,7 +2806,7 @@ template <stdx::ct_string name,
 using eth_eth_macspi1r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"spi1", std::uint32_t, 31, 0>>;
 
@@ -2817,7 +2817,7 @@ template <stdx::ct_string name,
 using eth_eth_macspi2r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"spi2", std::uint16_t, 15, 0>>;
@@ -2829,7 +2829,7 @@ template <stdx::ct_string name,
 using eth_eth_macssir_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"ssinc", std::uint8_t, 23, 16>,
@@ -2842,7 +2842,7 @@ template <stdx::ct_string name,
 using eth_eth_macstnr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", bool, 31, 31, common::access::ro>,
                groov::field<"tsss", std::uint32_t, 30, 0, common::access::ro>>;
@@ -2854,7 +2854,7 @@ template <stdx::ct_string name,
 using eth_eth_macstnr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", bool, 31, 31>,
                groov::field<"tsss", std::uint32_t, 30, 0>>;
@@ -2866,7 +2866,7 @@ template <stdx::ct_string name,
 using eth_eth_macstnur_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"addsub", bool, 31, 31>,
                groov::field<"tsss", std::uint32_t, 30, 0>>;
@@ -2878,7 +2878,7 @@ template <stdx::ct_string name,
 using eth_eth_macstsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tss", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -2889,7 +2889,7 @@ template <stdx::ct_string name,
 using eth_eth_macstsr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"tss", std::uint32_t, 31, 0>>;
 
@@ -2900,7 +2900,7 @@ template <stdx::ct_string name,
 using eth_eth_macstsur_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tss", std::uint32_t, 31, 0>>;
 
@@ -2911,7 +2911,7 @@ template <stdx::ct_string name,
 using eth_eth_mactsar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tsar", std::uint32_t, 31, 0>>;
 
@@ -2922,7 +2922,7 @@ template <stdx::ct_string name,
 using eth_eth_mactscr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"av8021asmen", common::bit_enable, 28, 28>,
@@ -2954,7 +2954,7 @@ template <stdx::ct_string name,
 using eth_eth_mactscr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"av8021asmen", common::bit_enable, 28, 28>,
@@ -2989,7 +2989,7 @@ template <stdx::ct_string name,
 using eth_eth_mactscr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved5", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"av8021asmen", common::bit_enable, 28, 28>,
@@ -3024,7 +3024,7 @@ template <stdx::ct_string name,
 using eth_eth_mactseacr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"osteac", std::uint32_t, 31, 0>>;
 
@@ -3035,7 +3035,7 @@ template <stdx::ct_string name,
 using eth_eth_mactsecnr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tsec", std::uint32_t, 31, 0>>;
 
@@ -3046,7 +3046,7 @@ template <stdx::ct_string name,
 using eth_eth_mactselr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint8_t, 31, 28>,
                groov::field<"etlns", std::uint16_t, 27, 16>,
@@ -3060,7 +3060,7 @@ template <stdx::ct_string name,
 using eth_eth_mactselr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"etlns", std::uint16_t, 27, 16, common::access::ro>,
@@ -3074,7 +3074,7 @@ template <stdx::ct_string name,
 using eth_eth_mactsiacr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ostiac", std::uint32_t, 31, 0>>;
 
@@ -3085,7 +3085,7 @@ template <stdx::ct_string name,
 using eth_eth_mactsicnr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tsic", std::uint32_t, 31, 0>>;
 
@@ -3096,7 +3096,7 @@ template <stdx::ct_string name,
 using eth_eth_mactsilr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint8_t, 31, 28>,
                groov::field<"itlns", std::uint16_t, 27, 16>,
@@ -3110,7 +3110,7 @@ template <stdx::ct_string name,
 using eth_eth_mactsilr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"itlns", std::uint16_t, 27, 16, common::access::ro>,
@@ -3124,7 +3124,7 @@ template <stdx::ct_string name,
 using eth_eth_mactssr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"atsns", std::uint8_t, 29, 25, common::access::ro>,
@@ -3145,7 +3145,7 @@ template <stdx::ct_string name,
 using eth_eth_mactssr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"atsns", std::uint8_t, 29, 25, common::access::ro>,
@@ -3168,7 +3168,7 @@ template <stdx::ct_string name,
 using eth_eth_mactxdti_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"txns", std::uint16_t, 31, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 0, common::access::ro>>;
@@ -3180,7 +3180,7 @@ template <stdx::ct_string name,
 using eth_eth_mactxtssnr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"txtssmis", bool, 31, 31, common::access::ro>,
                groov::field<"txtsslo", std::uint32_t, 30, 0>>;
@@ -3192,7 +3192,7 @@ template <stdx::ct_string name,
 using eth_eth_mactxtsssr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"txtsshi", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -3203,7 +3203,7 @@ template <stdx::ct_string name,
 using eth_eth_mactxtsssr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"txtsshi", std::uint32_t, 31, 0>>;
 
@@ -3214,7 +3214,7 @@ template <stdx::ct_string name,
 using eth_eth_macvhtr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"vlht", std::uint16_t, 15, 0>>;
@@ -3226,7 +3226,7 @@ template <stdx::ct_string name,
 using eth_eth_macvir_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"vlti", bool, 20, 20>,
@@ -3242,7 +3242,7 @@ template <stdx::ct_string name,
 using eth_eth_macvir_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"busy", bool, 31, 31, common::access::ro>,
                groov::field<"rdwr", bool, 30, 30>,
@@ -3263,7 +3263,7 @@ template <stdx::ct_string name,
 using eth_eth_macviralternate_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"csvl", bool, 19, 19>,
@@ -3277,7 +3277,7 @@ template <stdx::ct_string name,
 using eth_eth_macvr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"userver", std::uint8_t, 15, 8, common::access::ro>,
@@ -3290,7 +3290,7 @@ template <stdx::ct_string name,
 using eth_eth_macvr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"userver", std::uint8_t, 15, 8>,
@@ -3303,7 +3303,7 @@ template <stdx::ct_string name,
 using eth_eth_macvtcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"eivlrxs", bool, 31, 31>,
                groov::field<"reserved2", bool, 30, 30, common::access::ro>,
@@ -3331,7 +3331,7 @@ template <stdx::ct_string name,
 using eth_eth_macvtdr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 26, common::access::ro>,
                groov::field<"dmachn", bool, 25, 25>,
@@ -3351,7 +3351,7 @@ template <stdx::ct_string name,
 using eth_eth_macvtr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"eivlrxs", bool, 31, 31>,
                groov::field<"reserved1", bool, 30, 30, common::access::ro>,
@@ -3376,7 +3376,7 @@ template <stdx::ct_string name,
 using eth_eth_macwjbtr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 25, common::access::ro>,
                groov::field<"pje", bool, 24, 24>,
@@ -3394,7 +3394,7 @@ template <stdx::ct_string name,
 using eth_eth_macwtr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
                groov::field<"pwe", bool, 8, 8>,
@@ -3408,7 +3408,7 @@ template <stdx::ct_string name,
 using eth_eth_mmc_control_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
                groov::field<"ucdbc", bool, 8, 8>,
@@ -3427,7 +3427,7 @@ template <stdx::ct_string name,
 using eth_eth_mmc_fpe_rx_imr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"fcim", bool, 3, 3>,
@@ -3442,7 +3442,7 @@ template <stdx::ct_string name,
 using eth_eth_mmc_fpe_rx_isr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
                groov::field<"fcis", bool, 3, 3>,
@@ -3457,7 +3457,7 @@ template <stdx::ct_string name,
 using eth_eth_mmc_fpe_rx_isr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"fcis", bool, 3, 3, common::access::ro>,
@@ -3472,7 +3472,7 @@ template <stdx::ct_string name,
 using eth_eth_mmc_fpe_tx_fcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"txffc", std::uint32_t, 31, 0>>;
 
@@ -3483,7 +3483,7 @@ template <stdx::ct_string name,
 using eth_eth_mmc_fpe_tx_fcr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"txffc", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -3494,7 +3494,7 @@ template <stdx::ct_string name,
 using eth_eth_mmc_fpe_tx_imr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"hrcim", bool, 1, 1>,
@@ -3507,7 +3507,7 @@ template <stdx::ct_string name,
 using eth_eth_mmc_fpe_tx_isr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"hrcis", bool, 1, 1>,
@@ -3520,7 +3520,7 @@ template <stdx::ct_string name,
 using eth_eth_mmc_rx_interrupt_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"rxlpitrcis", bool, 27, 27>,
@@ -3539,7 +3539,7 @@ template <stdx::ct_string name,
 using eth_eth_mmc_rx_interrupt_mask_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"rxlpitrcim", bool, 27, 27>,
@@ -3558,7 +3558,7 @@ template <stdx::ct_string name,
 using eth_eth_mmc_tx_hrcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"txhrc", std::uint32_t, 31, 0>>;
 
@@ -3569,7 +3569,7 @@ template <stdx::ct_string name,
 using eth_eth_mmc_tx_hrcr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"txhrc", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -3580,7 +3580,7 @@ template <stdx::ct_string name,
 using eth_eth_mmc_tx_interrupt_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"txlpitrcis", bool, 27, 27>,
@@ -3599,7 +3599,7 @@ template <stdx::ct_string name,
 using eth_eth_mmc_tx_interrupt_mask_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"txlpitrcim", bool, 27, 27>,
@@ -3618,7 +3618,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlestcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ptov", std::uint8_t, 31, 24>,
                groov::field<"ctov", std::uint16_t, 23, 12>,
@@ -3638,7 +3638,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlestecr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"ovhd", std::uint8_t, 5, 0>>;
@@ -3650,7 +3650,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlestfscr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
                groov::field<"hbfq", bool, 16, 16, common::access::ro>,
@@ -3664,7 +3664,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlestfser_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"feqn", std::uint8_t, 1, 0>>;
@@ -3676,7 +3676,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlestgclcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 14, common::access::ro>,
                groov::field<"addr", std::uint8_t, 13, 8>,
@@ -3695,7 +3695,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlestgcldr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"gcd", std::uint32_t, 31, 0>>;
 
@@ -3706,7 +3706,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlestier_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
                groov::field<"cgce", bool, 4, 4>,
@@ -3722,7 +3722,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlestscher_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"seqn", std::uint8_t, 1, 0>>;
@@ -3734,7 +3734,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlestsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"cgsn", std::uint8_t, 19, 16, common::access::ro>,
@@ -3754,7 +3754,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlfpear_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"radv", std::uint16_t, 31, 16>,
                groov::field<"hadv", std::uint16_t, 15, 0>>;
@@ -3766,7 +3766,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlfpecsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"hrs", bool, 28, 28>,
@@ -3782,7 +3782,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlisr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
                groov::field<"q0is", bool, 0, 0, common::access::ro>>;
@@ -3794,7 +3794,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlisr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 1>,
                groov::field<"q0is", bool, 0, 0>>;
@@ -3806,7 +3806,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlisr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 19, common::access::ro>,
                groov::field<"estis", bool, 18, 18, common::access::ro>,
@@ -3821,7 +3821,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlomr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"cntclr", bool, 9, 9>,
@@ -3837,7 +3837,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlomr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"cntclr", bool, 9, 9>,
@@ -3856,7 +3856,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlq0icsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 25, common::access::ro>,
                groov::field<"rxoie", common::bit_enable, 24, 24>,
@@ -3876,7 +3876,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlqicsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 25, common::access::ro>,
                groov::field<"rxoie", common::bit_enable, 24, 24>,
@@ -3894,7 +3894,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlrxq0cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"rxq_frm_arbit", bool, 3, 3>,
@@ -3907,7 +3907,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlrxq0omr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"rqs", std::uint8_t, 23, 20>,
@@ -3930,7 +3930,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlrxqdmamr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint32_t, 31, 13, common::access::ro>,
                groov::field<"q1ddmach", bool, 12, 12>,
@@ -3948,7 +3948,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlrxqdr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"prxq", std::uint16_t, 29, 16, common::access::ro>,
@@ -3965,7 +3965,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlrxqdr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint8_t, 31, 30>,
                groov::field<"prxq", std::uint16_t, 29, 16>,
@@ -3982,7 +3982,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlrxqmpocr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"miscntovf", bool, 27, 27>,
@@ -3998,7 +3998,7 @@ template <stdx::ct_string name,
 using eth_eth_mtlrxqomr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 23, common::access::ro>,
                groov::field<"rqs", std::uint8_t, 22, 20, common::access::ro>,
@@ -4017,7 +4017,7 @@ template <stdx::ct_string name,
 using eth_eth_mtltbscr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"leos", std::uint32_t, 31, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
@@ -4033,7 +4033,7 @@ template <stdx::ct_string name,
 using eth_eth_mtltxq0esr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"abs", std::uint32_t, 23, 0, common::access::ro>>;
@@ -4045,7 +4045,7 @@ template <stdx::ct_string name,
 using eth_eth_mtltxq0omr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"tqs", std::uint8_t, 19, 16>,
@@ -4062,7 +4062,7 @@ template <stdx::ct_string name,
 using eth_eth_mtltxq0qwr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 7, common::access::ro>,
                groov::field<"iscqw", std::uint8_t, 6, 0>>;
@@ -4074,7 +4074,7 @@ template <stdx::ct_string name,
 using eth_eth_mtltxq1ecr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
                groov::field<"slc", std::uint8_t, 6, 4>,
@@ -4089,7 +4089,7 @@ template <stdx::ct_string name,
 using eth_eth_mtltxq1hcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"hc", std::uint32_t, 28, 0>>;
@@ -4101,7 +4101,7 @@ template <stdx::ct_string name,
 using eth_eth_mtltxq1lcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"lc", std::uint32_t, 28, 0>>;
@@ -4113,7 +4113,7 @@ template <stdx::ct_string name,
 using eth_eth_mtltxq1qwr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 14, common::access::ro>,
                groov::field<"iscqw", std::uint16_t, 13, 0>>;
@@ -4125,7 +4125,7 @@ template <stdx::ct_string name,
 using eth_eth_mtltxq1sscr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 14, common::access::ro>,
                groov::field<"ssc", std::uint16_t, 13, 0>>;
@@ -4137,7 +4137,7 @@ template <stdx::ct_string name,
 using eth_eth_mtltxqdr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 23, common::access::ro>,
                groov::field<"stxstsf", std::uint8_t, 22, 20, common::access::ro>,
@@ -4157,7 +4157,7 @@ template <stdx::ct_string name,
 using eth_eth_mtltxqdr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint16_t, 31, 23>,
                groov::field<"stxstsf", std::uint8_t, 22, 20>,
@@ -4177,7 +4177,7 @@ template <stdx::ct_string name,
 using eth_eth_mtltxqomr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 19, common::access::ro>,
                groov::field<"tqs", std::uint8_t, 18, 16>,
@@ -4194,7 +4194,7 @@ template <stdx::ct_string name,
 using eth_eth_mtltxqur_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
                groov::field<"ufcntovf", bool, 11, 11>,
@@ -4207,7 +4207,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_alignment_error_packets_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rxalgnerr", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -4218,7 +4218,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_alignment_error_packets_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rxalgnerr", std::uint32_t, 31, 0>>;
 
@@ -4229,7 +4229,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_crc_error_packets_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rxcrcerr", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -4240,7 +4240,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_crc_error_packets_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rxcrcerr", std::uint32_t, 31, 0>>;
 
@@ -4251,7 +4251,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_fpe_frag_cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"ffc", std::uint32_t, 31, 0>>;
 
@@ -4262,7 +4262,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_fpe_frag_cr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ffc", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -4273,7 +4273,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_lpi_tran_cntr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rxlpitrc", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -4284,7 +4284,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_lpi_tran_cntr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rxlpitrc", std::uint32_t, 31, 0>>;
 
@@ -4295,7 +4295,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_lpi_usec_cntr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rxlpiusc", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -4306,7 +4306,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_lpi_usec_cntr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rxlpiusc", std::uint32_t, 31, 0>>;
 
@@ -4317,7 +4317,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_packet_asm_err_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"paec", std::uint32_t, 31, 0>>;
 
@@ -4328,7 +4328,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_packet_asm_err_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"paec", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -4339,7 +4339,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_packet_asm_okr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"paoc", std::uint32_t, 31, 0>>;
 
@@ -4350,7 +4350,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_packet_asm_okr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"paoc", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -4361,7 +4361,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_packet_smd_err_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"psec", std::uint32_t, 31, 0>>;
 
@@ -4372,7 +4372,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_packet_smd_err_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"psec", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -4383,7 +4383,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_unicast_packets_good_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rxucastg", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -4394,7 +4394,7 @@ template <stdx::ct_string name,
 using eth_eth_rx_unicast_packets_good_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rxucastg", std::uint32_t, 31, 0>>;
 
@@ -4405,7 +4405,7 @@ template <stdx::ct_string name,
 using eth_eth_tx_lpi_tran_cntr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"txlpitrc", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -4416,7 +4416,7 @@ template <stdx::ct_string name,
 using eth_eth_tx_lpi_tran_cntr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"txlpitrc", std::uint32_t, 31, 0>>;
 
@@ -4427,7 +4427,7 @@ template <stdx::ct_string name,
 using eth_eth_tx_lpi_usec_cntr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"txlpiusc", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -4438,7 +4438,7 @@ template <stdx::ct_string name,
 using eth_eth_tx_lpi_usec_cntr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"txlpiusc", std::uint32_t, 31, 0>>;
 
@@ -4449,7 +4449,7 @@ template <stdx::ct_string name,
 using eth_eth_tx_multiple_collision_good_packets_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"txmultcolg", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -4460,7 +4460,7 @@ template <stdx::ct_string name,
 using eth_eth_tx_multiple_collision_good_packets_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"txmultcolg", std::uint32_t, 31, 0>>;
 
@@ -4471,7 +4471,7 @@ template <stdx::ct_string name,
 using eth_eth_tx_packet_count_good_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"txpktg", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -4482,7 +4482,7 @@ template <stdx::ct_string name,
 using eth_eth_tx_packet_count_good_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"txpktg", std::uint32_t, 31, 0>>;
 
@@ -4493,7 +4493,7 @@ template <stdx::ct_string name,
 using eth_eth_tx_single_collision_good_packets_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"txsnglcolg", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -4504,7 +4504,7 @@ template <stdx::ct_string name,
 using eth_eth_tx_single_collision_good_packets_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"txsnglcolg", std::uint32_t, 31, 0>>;
 
@@ -4515,7 +4515,7 @@ template <stdx::ct_string name,
 using eth_mac1ustcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
                groov::field<"tic_1us_cntr", std::uint16_t, 11, 0>>;
@@ -4527,7 +4527,7 @@ template <stdx::ct_string name,
 using eth_maca0hr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"mo", bool, 31, 31, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 30, 16, common::access::ro>,
@@ -4540,7 +4540,7 @@ template <stdx::ct_string name,
 using eth_maca0lr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"maca0l", std::uint32_t, 31, 0>>;
 
@@ -4551,7 +4551,7 @@ template <stdx::ct_string name,
 using eth_maca0lr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"addrlo", std::uint32_t, 31, 0>>;
 
@@ -4562,7 +4562,7 @@ template <stdx::ct_string name,
 using eth_maca1hr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ae", bool, 31, 31>,
                groov::field<"sa", bool, 30, 30>,
@@ -4577,7 +4577,7 @@ template <stdx::ct_string name,
 using eth_maca1hr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ae", bool, 31, 31>,
                groov::field<"sa", bool, 30, 30>,
@@ -4592,7 +4592,7 @@ template <stdx::ct_string name,
 using eth_maca1lr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"maca1l", std::uint32_t, 31, 0>>;
 
@@ -4603,7 +4603,7 @@ template <stdx::ct_string name,
 using eth_maca1lr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"maca1lr", std::uint32_t, 31, 0>>;
 
@@ -4614,7 +4614,7 @@ template <stdx::ct_string name,
 using eth_maca2hr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ae", bool, 31, 31>,
                groov::field<"sa", bool, 30, 30>,
@@ -4629,7 +4629,7 @@ template <stdx::ct_string name,
 using eth_maca2hr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ae", bool, 31, 31>,
                groov::field<"sa", bool, 30, 30>,
@@ -4644,7 +4644,7 @@ template <stdx::ct_string name,
 using eth_maca2lr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", bool, 31, 31, common::access::ro>,
                groov::field<"maca2l", std::uint32_t, 30, 0>>;
@@ -4656,7 +4656,7 @@ template <stdx::ct_string name,
 using eth_maca3hr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ae", bool, 31, 31>,
                groov::field<"sa", bool, 30, 30>,
@@ -4671,7 +4671,7 @@ template <stdx::ct_string name,
 using eth_maca3lr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"mbca3l", std::uint32_t, 31, 0>>;
 
@@ -4682,7 +4682,7 @@ template <stdx::ct_string name,
 using eth_maca3lr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"maca3l", std::uint32_t, 31, 0>>;
 
@@ -4693,7 +4693,7 @@ template <stdx::ct_string name,
 using eth_macacr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"atsen3", bool, 7, 7>,
@@ -4710,7 +4710,7 @@ template <stdx::ct_string name,
 using eth_macarpar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"arppa", std::uint32_t, 31, 0>>;
 
@@ -4721,7 +4721,7 @@ template <stdx::ct_string name,
 using eth_macatsnr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", bool, 31, 31>,
                groov::field<"auxtslo", std::uint32_t, 30, 0>>;
@@ -4733,7 +4733,7 @@ template <stdx::ct_string name,
 using eth_macatssr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"auxtshi", std::uint32_t, 31, 0>>;
 
@@ -4744,7 +4744,7 @@ template <stdx::ct_string name,
 using eth_maccr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"wd", bool, 23, 23>,
@@ -4774,7 +4774,7 @@ template <stdx::ct_string name,
 using eth_maccr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved5", std::uint8_t, 31, 26, common::access::ro>,
                groov::field<"cstf", bool, 25, 25>,
@@ -4806,7 +4806,7 @@ template <stdx::ct_string name,
 using eth_maccr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"arpen", common::bit_enable, 31, 31>,
                groov::field<"sarc", std::uint8_t, 30, 28>,
@@ -4842,7 +4842,7 @@ template <stdx::ct_string name,
 using eth_macdbgr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved4", std::uint8_t, 31, 26>,
                groov::field<"tff", bool, 25, 25>,
@@ -4869,7 +4869,7 @@ template <stdx::ct_string name,
 using eth_macdbgr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 6>,
                groov::field<"mcfhp", bool, 5, 5>,
@@ -4886,7 +4886,7 @@ template <stdx::ct_string name,
 using eth_macdbgr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved4", std::uint8_t, 31, 26>,
                groov::field<"tff", bool, 25, 25>,
@@ -4913,7 +4913,7 @@ template <stdx::ct_string name,
 using eth_macdr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint16_t, 31, 19>,
                groov::field<"tfcsts", std::uint8_t, 18, 17>,
@@ -4929,7 +4929,7 @@ template <stdx::ct_string name,
 using eth_macecr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"eipg", std::uint8_t, 29, 25>,
@@ -4948,7 +4948,7 @@ template <stdx::ct_string name,
 using eth_macfcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"pt", std::uint16_t, 31, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 8, common::access::ro>,
@@ -4967,7 +4967,7 @@ template <stdx::ct_string name,
 using eth_macfcr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"pt", std::uint16_t, 31, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 8, common::access::ro>,
@@ -4986,7 +4986,7 @@ template <stdx::ct_string name,
 using eth_macffr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ra", bool, 31, 31>,
                groov::field<"reserved0", std::uint32_t, 30, 11, common::access::ro>,
@@ -5008,7 +5008,7 @@ template <stdx::ct_string name,
 using eth_macffr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ra", bool, 31, 31>,
                groov::field<"reserved1", std::uint32_t, 30, 11, common::access::ro>,
@@ -5031,7 +5031,7 @@ template <stdx::ct_string name,
 using eth_macffr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ra", bool, 31, 31>,
                groov::field<"reserved0", std::uint32_t, 30, 10, common::access::ro>,
@@ -5053,7 +5053,7 @@ template <stdx::ct_string name,
 using eth_macht0r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ht31t0", std::uint32_t, 31, 0>>;
 
@@ -5064,7 +5064,7 @@ template <stdx::ct_string name,
 using eth_macht1r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ht63t32", std::uint32_t, 31, 0>>;
 
@@ -5075,7 +5075,7 @@ template <stdx::ct_string name,
 using eth_machthr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"hth", std::uint32_t, 31, 0>>;
 
@@ -5086,7 +5086,7 @@ template <stdx::ct_string name,
 using eth_machtlr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"htl", std::uint32_t, 31, 0>>;
 
@@ -5097,7 +5097,7 @@ template <stdx::ct_string name,
 using eth_machwf1r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved4", bool, 31, 31>,
                groov::field<"l3l4fnum", std::uint8_t, 30, 27>,
@@ -5124,7 +5124,7 @@ template <stdx::ct_string name,
 using eth_machwf1r_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved3", bool, 31, 31>,
                groov::field<"l3l4fnum", std::uint8_t, 30, 27>,
@@ -5151,7 +5151,7 @@ template <stdx::ct_string name,
 using eth_machwf2r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved5", bool, 31, 31>,
                groov::field<"auxsnapnum", std::uint8_t, 30, 28>,
@@ -5173,7 +5173,7 @@ template <stdx::ct_string name,
 using eth_macier_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 15, common::access::ro>,
                groov::field<"rxstsie", common::bit_enable, 14, 14>,
@@ -5192,7 +5192,7 @@ template <stdx::ct_string name,
 using eth_macimr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"tstim", bool, 9, 9>,
@@ -5207,7 +5207,7 @@ template <stdx::ct_string name,
 using eth_macisr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved3", std::uint32_t, 31, 15>,
                groov::field<"rxstsis", bool, 14, 14>,
@@ -5230,7 +5230,7 @@ template <stdx::ct_string name,
 using eth_macl3a00r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l3a00", std::uint32_t, 31, 0>>;
 
@@ -5241,7 +5241,7 @@ template <stdx::ct_string name,
 using eth_macl3a01r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l3a01", std::uint32_t, 31, 0>>;
 
@@ -5252,7 +5252,7 @@ template <stdx::ct_string name,
 using eth_macl3a10r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l3a10", std::uint32_t, 31, 0>>;
 
@@ -5263,7 +5263,7 @@ template <stdx::ct_string name,
 using eth_macl3a11r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l3a11", std::uint32_t, 31, 0>>;
 
@@ -5274,7 +5274,7 @@ template <stdx::ct_string name,
 using eth_macl3a20_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l3a20", std::uint32_t, 31, 0>>;
 
@@ -5285,7 +5285,7 @@ template <stdx::ct_string name,
 using eth_macl3a21r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l3a21", std::uint32_t, 31, 0>>;
 
@@ -5296,7 +5296,7 @@ template <stdx::ct_string name,
 using eth_macl3a30_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l3a30", std::uint32_t, 31, 0>>;
 
@@ -5307,7 +5307,7 @@ template <stdx::ct_string name,
 using eth_macl3a31r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l3a31", std::uint32_t, 31, 0>>;
 
@@ -5318,7 +5318,7 @@ template <stdx::ct_string name,
 using eth_macl3l4c0r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"l4dpim0", bool, 21, 21>,
@@ -5343,7 +5343,7 @@ template <stdx::ct_string name,
 using eth_macl3l4c1r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"l4dpim1", bool, 21, 21>,
@@ -5368,7 +5368,7 @@ template <stdx::ct_string name,
 using eth_macl4a0r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l4dp0", std::uint16_t, 31, 16>,
                groov::field<"l4sp0", std::uint16_t, 15, 0>>;
@@ -5380,7 +5380,7 @@ template <stdx::ct_string name,
 using eth_macl4a1r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"l4dp1", std::uint16_t, 31, 16>,
                groov::field<"l4sp1", std::uint16_t, 15, 0>>;
@@ -5392,7 +5392,7 @@ template <stdx::ct_string name,
 using eth_maclcsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"lpitcse", bool, 21, 21>,
@@ -5417,7 +5417,7 @@ template <stdx::ct_string name,
 using eth_maclcsr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"lpite", bool, 20, 20>,
@@ -5441,7 +5441,7 @@ template <stdx::ct_string name,
 using eth_macletr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 17, common::access::ro>,
                groov::field<"lpiet", std::uint32_t, 16, 0>>;
@@ -5453,7 +5453,7 @@ template <stdx::ct_string name,
 using eth_maclmir_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"lmpdri", std::uint8_t, 31, 24>,
                groov::field<"reserved0", std::uint16_t, 23, 11, common::access::ro>,
@@ -5467,7 +5467,7 @@ template <stdx::ct_string name,
 using eth_macltcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 26, common::access::ro>,
                groov::field<"lst", std::uint16_t, 25, 16>,
@@ -5480,7 +5480,7 @@ template <stdx::ct_string name,
 using eth_macmdioar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"pse", bool, 27, 27>,
@@ -5503,7 +5503,7 @@ template <stdx::ct_string name,
 using eth_macmdiodr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ra", std::uint16_t, 31, 16>,
                groov::field<"md", std::uint16_t, 15, 0>>;
@@ -5515,7 +5515,7 @@ template <stdx::ct_string name,
 using eth_macmiiar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"pa", std::uint8_t, 15, 11>,
@@ -5532,7 +5532,7 @@ template <stdx::ct_string name,
 using eth_macmiidr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"md", std::uint16_t, 15, 0>>;
@@ -5544,7 +5544,7 @@ template <stdx::ct_string name,
 using eth_macmiidr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"td", std::uint16_t, 15, 0>>;
@@ -5556,7 +5556,7 @@ template <stdx::ct_string name,
 using eth_macpcsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rwkfiltrst", common::bit_reset, 31, 31>,
                groov::field<"reserved3", std::uint8_t, 30, 29, common::access::ro>,
@@ -5579,7 +5579,7 @@ template <stdx::ct_string name,
 using eth_macpfr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ra", bool, 31, 31>,
                groov::field<"reserved2", std::uint16_t, 30, 22, common::access::ro>,
@@ -5606,7 +5606,7 @@ template <stdx::ct_string name,
 using eth_macpmtcsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"wffrpr", bool, 31, 31>,
                groov::field<"reserved2", std::uint32_t, 30, 10, common::access::ro>,
@@ -5626,7 +5626,7 @@ template <stdx::ct_string name,
 using eth_macpocr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dn", std::uint8_t, 15, 8>,
@@ -5646,7 +5646,7 @@ template <stdx::ct_string name,
 using eth_macppscr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 7, common::access::ro>,
                groov::field<"trgtmodsel0", std::uint8_t, 6, 5>,
@@ -5660,7 +5660,7 @@ template <stdx::ct_string name,
 using eth_macppsir_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ppsint0", std::uint32_t, 31, 0>>;
 
@@ -5671,7 +5671,7 @@ template <stdx::ct_string name,
 using eth_macppsttnr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"trgtbusy0", bool, 31, 31>,
                groov::field<"ttsl0", std::uint32_t, 30, 0>>;
@@ -5683,7 +5683,7 @@ template <stdx::ct_string name,
 using eth_macppsttsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", bool, 31, 31, common::access::ro>,
                groov::field<"tstrh0", std::uint32_t, 30, 0>>;
@@ -5695,7 +5695,7 @@ template <stdx::ct_string name,
 using eth_macppswr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ppswidth0", std::uint32_t, 31, 0>>;
 
@@ -5706,7 +5706,7 @@ template <stdx::ct_string name,
 using eth_macqtxfcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"pt", std::uint16_t, 31, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 8, common::access::ro>,
@@ -5723,7 +5723,7 @@ template <stdx::ct_string name,
 using eth_macrwkpfr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"wkupfrmftr", std::uint32_t, 31, 0>>;
 
@@ -5734,7 +5734,7 @@ template <stdx::ct_string name,
 using eth_macrwkpfr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"macrwkpfr", std::uint32_t, 31, 0>>;
 
@@ -5745,7 +5745,7 @@ template <stdx::ct_string name,
 using eth_macrwuffr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -5756,7 +5756,7 @@ template <stdx::ct_string name,
 using eth_macrxfcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"up", bool, 1, 1>,
@@ -5769,7 +5769,7 @@ template <stdx::ct_string name,
 using eth_macrxtxsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 9>,
                groov::field<"rwt", bool, 8, 8>,
@@ -5788,7 +5788,7 @@ template <stdx::ct_string name,
 using eth_macspi0r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"spi0", std::uint32_t, 31, 0>>;
 
@@ -5799,7 +5799,7 @@ template <stdx::ct_string name,
 using eth_macspi1r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"spi1", std::uint32_t, 31, 0>>;
 
@@ -5810,7 +5810,7 @@ template <stdx::ct_string name,
 using eth_macspi2r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"spi2", std::uint16_t, 15, 0>>;
@@ -5822,7 +5822,7 @@ template <stdx::ct_string name,
 using eth_macsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"tsts", bool, 9, 9>,
@@ -5840,7 +5840,7 @@ template <stdx::ct_string name,
 using eth_macsr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"tsts", bool, 9, 9>,
@@ -5858,7 +5858,7 @@ template <stdx::ct_string name,
 using eth_macssir_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"ssinc", std::uint8_t, 23, 16>,
@@ -5872,7 +5872,7 @@ template <stdx::ct_string name,
 using eth_macstnr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", bool, 31, 31>,
                groov::field<"tsss", std::uint32_t, 30, 0>>;
@@ -5884,7 +5884,7 @@ template <stdx::ct_string name,
 using eth_macstnur_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"addsub", bool, 31, 31>,
                groov::field<"tsss", std::uint32_t, 30, 0>>;
@@ -5896,7 +5896,7 @@ template <stdx::ct_string name,
 using eth_macstsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"tss", std::uint32_t, 31, 0>>;
 
@@ -5907,7 +5907,7 @@ template <stdx::ct_string name,
 using eth_macstsur_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tss", std::uint32_t, 31, 0>>;
 
@@ -5918,7 +5918,7 @@ template <stdx::ct_string name,
 using eth_mactsar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tsar", std::uint32_t, 31, 0>>;
 
@@ -5929,7 +5929,7 @@ template <stdx::ct_string name,
 using eth_mactscr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 25, common::access::ro>,
                groov::field<"txtsstsm", bool, 24, 24>,
@@ -5960,7 +5960,7 @@ template <stdx::ct_string name,
 using eth_mactseacr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"osteac", std::uint32_t, 31, 0>>;
 
@@ -5971,7 +5971,7 @@ template <stdx::ct_string name,
 using eth_mactsecnr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tsec", std::uint32_t, 31, 0>>;
 
@@ -5982,7 +5982,7 @@ template <stdx::ct_string name,
 using eth_mactsiacr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ostiac", std::uint32_t, 31, 0>>;
 
@@ -5993,7 +5993,7 @@ template <stdx::ct_string name,
 using eth_mactsicnr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tsic", std::uint32_t, 31, 0>>;
 
@@ -6004,7 +6004,7 @@ template <stdx::ct_string name,
 using eth_mactssr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint8_t, 31, 30>,
                groov::field<"atsns", std::uint8_t, 29, 25>,
@@ -6025,7 +6025,7 @@ template <stdx::ct_string name,
 using eth_mactxtssnr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"txtssmis", bool, 31, 31>,
                groov::field<"txtsslo", std::uint32_t, 30, 0>>;
@@ -6037,7 +6037,7 @@ template <stdx::ct_string name,
 using eth_mactxtsssr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"txtsshi", std::uint32_t, 31, 0>>;
 
@@ -6048,7 +6048,7 @@ template <stdx::ct_string name,
 using eth_macvhtr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"vlht", std::uint16_t, 15, 0>>;
@@ -6060,7 +6060,7 @@ template <stdx::ct_string name,
 using eth_macvir_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"vlti", bool, 20, 20>,
@@ -6076,7 +6076,7 @@ template <stdx::ct_string name,
 using eth_macvlantr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 17, common::access::ro>,
                groov::field<"vlantc", bool, 16, 16>,
@@ -6089,7 +6089,7 @@ template <stdx::ct_string name,
 using eth_macvr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"userver", std::uint8_t, 15, 8>,
@@ -6102,7 +6102,7 @@ template <stdx::ct_string name,
 using eth_macvtr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"eivlrxs", bool, 31, 31>,
                groov::field<"reserved1", bool, 30, 30, common::access::ro>,
@@ -6127,7 +6127,7 @@ template <stdx::ct_string name,
 using eth_macwtr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
                groov::field<"pwe", bool, 8, 8>,
@@ -6141,7 +6141,7 @@ template <stdx::ct_string name,
 using eth_mmc_control_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
                groov::field<"ucdbc", bool, 8, 8>,
@@ -6160,7 +6160,7 @@ template <stdx::ct_string name,
 using eth_mmc_rx_interrupt_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved3", std::uint8_t, 31, 28>,
                groov::field<"rxlpitrcis", bool, 27, 27>,
@@ -6179,7 +6179,7 @@ template <stdx::ct_string name,
 using eth_mmc_rx_interrupt_mask_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"rxlpitrcim", bool, 27, 27, common::access::ro>,
@@ -6198,7 +6198,7 @@ template <stdx::ct_string name,
 using eth_mmc_tx_interrupt_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved3", std::uint8_t, 31, 28>,
                groov::field<"txlpitrcis", bool, 27, 27>,
@@ -6217,7 +6217,7 @@ template <stdx::ct_string name,
 using eth_mmc_tx_interrupt_mask_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"txlpitrcim", bool, 27, 27, common::access::ro>,
@@ -6236,7 +6236,7 @@ template <stdx::ct_string name,
 using eth_mmccr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"mcf", bool, 31, 31>,
                groov::field<"reserved0", std::uint32_t, 30, 3, common::access::ro>,
@@ -6251,7 +6251,7 @@ template <stdx::ct_string name,
 using eth_mmccr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"mcfhp", bool, 5, 5>,
@@ -6268,7 +6268,7 @@ template <stdx::ct_string name,
 using eth_mmcrfaecr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rfaec", std::uint32_t, 31, 0>>;
 
@@ -6279,7 +6279,7 @@ template <stdx::ct_string name,
 using eth_mmcrfcecr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rfcfc", std::uint32_t, 31, 0>>;
 
@@ -6290,7 +6290,7 @@ template <stdx::ct_string name,
 using eth_mmcrgufcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rgufc", std::uint32_t, 31, 0>>;
 
@@ -6301,7 +6301,7 @@ template <stdx::ct_string name,
 using eth_mmcrimr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 18, common::access::ro>,
                groov::field<"rgufm", bool, 17, 17>,
@@ -6317,7 +6317,7 @@ template <stdx::ct_string name,
 using eth_mmcrir_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 18, common::access::ro>,
                groov::field<"rgufs", bool, 17, 17>,
@@ -6333,7 +6333,7 @@ template <stdx::ct_string name,
 using eth_mmctgfcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"tgfc", std::uint32_t, 31, 0>>;
 
@@ -6344,7 +6344,7 @@ template <stdx::ct_string name,
 using eth_mmctgfmsccr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"tgfmscc", std::uint32_t, 31, 0>>;
 
@@ -6355,7 +6355,7 @@ template <stdx::ct_string name,
 using eth_mmctgfsccr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"tgfscc", std::uint32_t, 31, 0>>;
 
@@ -6366,7 +6366,7 @@ template <stdx::ct_string name,
 using eth_mmctimr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"tgfm", bool, 21, 21>,
@@ -6382,7 +6382,7 @@ template <stdx::ct_string name,
 using eth_mmctimr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
                groov::field<"tgfm", bool, 16, 16>,
@@ -6397,7 +6397,7 @@ template <stdx::ct_string name,
 using eth_mmctir_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"tgfs", bool, 21, 21>,
@@ -6413,7 +6413,7 @@ template <stdx::ct_string name,
 using eth_mmctir_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint16_t, 31, 22>,
                groov::field<"tgfs", bool, 21, 21>,
@@ -6429,7 +6429,7 @@ template <stdx::ct_string name,
 using eth_mtlisr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 1>,
                groov::field<"q0is", bool, 0, 0>>;
@@ -6441,7 +6441,7 @@ template <stdx::ct_string name,
 using eth_mtlomr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"cntclr", bool, 9, 9>,
@@ -6457,7 +6457,7 @@ template <stdx::ct_string name,
 using eth_mtlqicsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 25, common::access::ro>,
                groov::field<"rxoie", common::bit_enable, 24, 24>,
@@ -6475,7 +6475,7 @@ template <stdx::ct_string name,
 using eth_mtlrxqdr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint8_t, 31, 30>,
                groov::field<"prxq", std::uint16_t, 29, 16>,
@@ -6492,7 +6492,7 @@ template <stdx::ct_string name,
 using eth_mtlrxqmpocr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint8_t, 31, 28>,
                groov::field<"miscntovf", bool, 27, 27>,
@@ -6508,7 +6508,7 @@ template <stdx::ct_string name,
 using eth_mtlrxqomr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 23, common::access::ro>,
                groov::field<"rqs", std::uint8_t, 22, 20, common::access::ro>,
@@ -6531,7 +6531,7 @@ template <stdx::ct_string name,
 using eth_mtltxqdr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint16_t, 31, 23>,
                groov::field<"stxstsf", std::uint8_t, 22, 20>,
@@ -6551,7 +6551,7 @@ template <stdx::ct_string name,
 using eth_mtltxqomr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 25, common::access::ro>,
                groov::field<"tqs", std::uint16_t, 24, 16>,
@@ -6568,7 +6568,7 @@ template <stdx::ct_string name,
 using eth_mtltxqur_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 12>,
                groov::field<"ufcntovf", bool, 11, 11>,
@@ -6581,7 +6581,7 @@ template <stdx::ct_string name,
 using eth_ptpppscr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
                groov::field<"ppsfreq", std::uint8_t, 3, 0>>;
@@ -6593,7 +6593,7 @@ template <stdx::ct_string name,
 using eth_ptpssir_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"stssi", std::uint8_t, 7, 0>>;
@@ -6605,7 +6605,7 @@ template <stdx::ct_string name,
 using eth_ptptsar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tsa", std::uint32_t, 31, 0>>;
 
@@ -6616,7 +6616,7 @@ template <stdx::ct_string name,
 using eth_ptptscr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"tsaru", bool, 5, 5>,
@@ -6633,7 +6633,7 @@ template <stdx::ct_string name,
 using eth_ptptscr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 19, common::access::ro>,
                groov::field<"tspffmae", bool, 18, 18>,
@@ -6661,7 +6661,7 @@ template <stdx::ct_string name,
 using eth_ptptshr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"sts", std::uint32_t, 31, 0>>;
 
@@ -6672,7 +6672,7 @@ template <stdx::ct_string name,
 using eth_ptptshur_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tsus", std::uint32_t, 31, 0>>;
 
@@ -6683,7 +6683,7 @@ template <stdx::ct_string name,
 using eth_ptptslr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"stpns", bool, 31, 31>,
                groov::field<"stss", std::uint32_t, 30, 0>>;
@@ -6695,7 +6695,7 @@ template <stdx::ct_string name,
 using eth_ptptslur_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"tsupns", bool, 31, 31>,
                groov::field<"tsuss", std::uint32_t, 30, 0>>;
@@ -6707,7 +6707,7 @@ template <stdx::ct_string name,
 using eth_ptptssr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 2>,
                groov::field<"tsttr", bool, 1, 1>,
@@ -6720,7 +6720,7 @@ template <stdx::ct_string name,
 using eth_ptptthr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ttsh", std::uint32_t, 31, 0>>;
 
@@ -6731,7 +6731,7 @@ template <stdx::ct_string name,
 using eth_ptpttlr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ttsl", std::uint32_t, 31, 0>>;
 
@@ -6742,7 +6742,7 @@ template <stdx::ct_string name,
 using eth_rx_alignment_error_packets_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rxalgnerr", std::uint32_t, 31, 0>>;
 
@@ -6753,7 +6753,7 @@ template <stdx::ct_string name,
 using eth_rx_crc_error_packets_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rxcrcerr", std::uint32_t, 31, 0>>;
 
@@ -6764,7 +6764,7 @@ template <stdx::ct_string name,
 using eth_rx_lpi_tran_cntr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rxlpitrc", std::uint32_t, 31, 0>>;
 
@@ -6775,7 +6775,7 @@ template <stdx::ct_string name,
 using eth_rx_lpi_usec_cntr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rxlpiusc", std::uint32_t, 31, 0>>;
 
@@ -6786,7 +6786,7 @@ template <stdx::ct_string name,
 using eth_rx_unicast_packets_good_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rxucastg", std::uint32_t, 31, 0>>;
 
@@ -6797,7 +6797,7 @@ template <stdx::ct_string name,
 using eth_tx_lpi_tran_cntr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"txlpitrc", std::uint32_t, 31, 0>>;
 
@@ -6808,7 +6808,7 @@ template <stdx::ct_string name,
 using eth_tx_lpi_usec_cntr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"txlpiusc", std::uint32_t, 31, 0>>;
 
@@ -6819,7 +6819,7 @@ template <stdx::ct_string name,
 using eth_tx_multiple_collision_good_packets_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"txmultcolg", std::uint32_t, 31, 0>>;
 
@@ -6830,7 +6830,7 @@ template <stdx::ct_string name,
 using eth_tx_packet_count_good_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"txpktg", std::uint32_t, 31, 0>>;
 
@@ -6841,7 +6841,7 @@ template <stdx::ct_string name,
 using eth_tx_single_collision_good_packets_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"txsnglcolg", std::uint32_t, 31, 0>>;
 

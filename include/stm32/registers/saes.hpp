@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using saes_cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"iprst", common::bit_reset, 31, 31>,
                groov::field<"keysel", std::uint8_t, 30, 28>,
@@ -37,7 +37,7 @@ template <stdx::ct_string name,
 using saes_dinr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"din", std::uint32_t, 31, 0>>;
 
@@ -48,7 +48,7 @@ template <stdx::ct_string name,
 using saes_doutr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"dout", std::uint32_t, 31, 0>>;
 
@@ -59,7 +59,7 @@ template <stdx::ct_string name,
 using saes_dpacfgr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"configlock", common::bit_locked, 31, 31, common::access::ro>,
                groov::field<"reserved1", std::uint32_t, 30, 5, common::access::ro>,
@@ -75,7 +75,7 @@ template <stdx::ct_string name,
 using saes_icr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"rngeif", bool, 3, 3>,
@@ -90,7 +90,7 @@ template <stdx::ct_string name,
 using saes_ier_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"rngeie", common::bit_enable, 3, 3>,
@@ -105,7 +105,7 @@ template <stdx::ct_string name,
 using saes_isr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
                groov::field<"rngeif", bool, 3, 3>,
@@ -120,7 +120,7 @@ template <stdx::ct_string name,
 using saes_ivr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ivi", std::uint32_t, 31, 0>>;
 
@@ -131,7 +131,7 @@ template <stdx::ct_string name,
 using saes_keyr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"key", std::uint32_t, 31, 0>>;
 
@@ -142,7 +142,7 @@ template <stdx::ct_string name,
 using saes_keyr2_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"keyr", std::uint32_t, 31, 0>>;
 
@@ -153,7 +153,7 @@ template <stdx::ct_string name,
 using saes_keyr3_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"saes_keyr3", std::uint32_t, 31, 0>>;
 
@@ -164,7 +164,7 @@ template <stdx::ct_string name,
 using saes_saes_cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"iprst", common::bit_reset, 31, 31>,
                groov::field<"keysel", std::uint8_t, 30, 28>,
@@ -192,7 +192,7 @@ template <stdx::ct_string name,
 using saes_saes_cr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"iprst", common::bit_reset, 31, 31>,
                groov::field<"keysel", std::uint8_t, 30, 28>,
@@ -220,7 +220,7 @@ template <stdx::ct_string name,
 using saes_saes_cr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"iprst", common::bit_reset, 31, 31>,
                groov::field<"keysel", std::uint8_t, 30, 28>,
@@ -248,7 +248,7 @@ template <stdx::ct_string name,
 using saes_saes_dinr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"din", std::uint32_t, 31, 0>>;
 
@@ -259,7 +259,7 @@ template <stdx::ct_string name,
 using saes_saes_dinr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"din", std::uint32_t, 31, 0, common::access::wo>>;
 
@@ -270,7 +270,7 @@ template <stdx::ct_string name,
 using saes_saes_doutr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"dout", std::uint32_t, 31, 0>>;
 
@@ -281,7 +281,7 @@ template <stdx::ct_string name,
 using saes_saes_doutr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"dout", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -292,7 +292,7 @@ template <stdx::ct_string name,
 using saes_saes_icr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"rngeif", bool, 3, 3>,
@@ -307,7 +307,7 @@ template <stdx::ct_string name,
 using saes_saes_icr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"rngeif", bool, 3, 3, common::access::wo>,
@@ -322,7 +322,7 @@ template <stdx::ct_string name,
 using saes_saes_ier_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"rngeie", common::bit_enable, 3, 3>,
@@ -337,7 +337,7 @@ template <stdx::ct_string name,
 using saes_saes_isr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
                groov::field<"rngeif", bool, 3, 3>,
@@ -352,7 +352,7 @@ template <stdx::ct_string name,
 using saes_saes_isr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"rngeif", bool, 3, 3, common::access::ro>,
@@ -367,7 +367,7 @@ template <stdx::ct_string name,
 using saes_saes_ivr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ivi", std::uint32_t, 31, 0>>;
 
@@ -378,7 +378,7 @@ template <stdx::ct_string name,
 using saes_saes_keyr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"key", std::uint32_t, 31, 0>>;
 
@@ -389,7 +389,7 @@ template <stdx::ct_string name,
 using saes_saes_keyr0_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"key", std::uint32_t, 31, 0, common::access::wo>>;
 
@@ -400,7 +400,7 @@ template <stdx::ct_string name,
 using saes_saes_sr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint32_t, 31, 8>,
                groov::field<"keyvalid", bool, 7, 7>,
@@ -417,7 +417,7 @@ template <stdx::ct_string name,
 using saes_saes_sr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"keyvalid", bool, 7, 7, common::access::ro>,
@@ -434,7 +434,7 @@ template <stdx::ct_string name,
 using saes_saes_sr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"keyvalid", bool, 7, 7, common::access::ro>,
@@ -451,7 +451,7 @@ template <stdx::ct_string name,
 using saes_saes_suspr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"susp", std::uint32_t, 31, 0>>;
 
@@ -462,7 +462,7 @@ template <stdx::ct_string name,
 using saes_sr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 8>,
                groov::field<"keyvalid", bool, 7, 7>,

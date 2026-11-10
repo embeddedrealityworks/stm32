@@ -15,7 +15,7 @@ template <stdx::ct_string Name,
 using type_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::ro,
                groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"iregion", std::uint8_t, 23, 16>,
@@ -29,7 +29,7 @@ template <stdx::ct_string Name,
 using ctrl_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"privdefena", common::bit_enable, 2, 2>,
@@ -42,7 +42,7 @@ template <stdx::ct_string Name,
 using rnr_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"region", std::uint8_t, 7, 0>>;
@@ -53,7 +53,7 @@ template <stdx::ct_string Name,
 using rbar_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
                groov::field<"base", std::uint32_t, 31, 5>,
                groov::field<"sh", std::uint8_t, 4, 3>,
@@ -66,7 +66,7 @@ template <stdx::ct_string Name,
 using rlar_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
                groov::field<"limit", std::uint32_t, 31, 5>,
                groov::field<"pxn", bool, 4, 4>,
@@ -79,7 +79,7 @@ template <stdx::ct_string Name,
 using rbar_a1_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"rbar_a1", std::uint32_t, 31, 0>>;
 
@@ -89,7 +89,7 @@ template <stdx::ct_string Name,
 using rlar_a1_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"rlar_a1", std::uint32_t, 31, 0>>;
 
@@ -99,7 +99,7 @@ template <stdx::ct_string Name,
 using rbar_a2_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"rbar_a2", std::uint32_t, 31, 0>>;
 
@@ -109,7 +109,7 @@ template <stdx::ct_string Name,
 using rlar_a2_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"rlar_a2", std::uint32_t, 31, 0>>;
 
@@ -119,7 +119,7 @@ template <stdx::ct_string Name,
 using rbar_a3_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"rbar_a3", std::uint32_t, 31, 0>>;
 
@@ -129,7 +129,7 @@ template <stdx::ct_string Name,
 using rlar_a3_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"rlar_a3", std::uint32_t, 31, 0>>;
 
@@ -139,7 +139,7 @@ template <stdx::ct_string Name,
 using mair0_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
                groov::field<"attr3", std::uint8_t, 31, 24>,
                groov::field<"attr2", std::uint8_t, 23, 16>,
@@ -152,7 +152,7 @@ template <stdx::ct_string Name,
 using mair1_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
                groov::field<"attr7", std::uint8_t, 31, 24>,
                groov::field<"attr6", std::uint8_t, 23, 16>,

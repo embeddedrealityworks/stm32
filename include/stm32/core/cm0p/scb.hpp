@@ -12,7 +12,7 @@ namespace erworks::stm32::core::scb {
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using cpuid_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::ro,
                             groov::field<"implementer", std::uint8_t, 31, 24>,
                             groov::field<"variant", std::uint8_t, 23, 20>,
@@ -24,7 +24,7 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using icsr_tt = groov::reg<
   Name,
   std::uint32_t,
-  Baseaddress + Offset,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"nmipendset", common::bit_reset, 31, 31>,
   groov::field<"reserved0", std::uint8_t, 30, 29, common::access::ro>,
@@ -41,7 +41,7 @@ using icsr_tt = groov::reg<
   groov::field<"vectactive", std::uint16_t, 8, 0, common::access::ro>>;
 
 template<stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
-  using vtor_tt = groov::reg<Name, std::uint32_t, Baseaddress + Offset, common::access::rw,
+  using vtor_tt = groov::reg<Name, std::uint32_t, static_cast<std::uintptr_t>(Baseaddress + Offset), common::access::rw,
         groov::field<"tbloff", std::uint32_t, 31, 8>,
         groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
@@ -49,7 +49,7 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using aircr_tt = groov::reg<
   Name,
   std::uint32_t,
-  Baseaddress + Offset,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"vectkey", std::uint16_t, 31, 16>,
   groov::field<"endianess", bool, 15, 15, common::access::ro>,
@@ -62,7 +62,7 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using scr_tt = groov::reg<
   Name,
   std::uint32_t,
-  Baseaddress + Offset,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
   groov::field<"sevonpend", bool, 4, 4>,
@@ -75,7 +75,7 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using ccr_tt = groov::reg<
   Name,
   std::uint32_t,
-  Baseaddress + Offset,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
   groov::field<"stkalign", bool, 9, 9>,
@@ -87,7 +87,7 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using shcsr_tt = groov::reg<
   Name,
   std::uint32_t,
-  Baseaddress + Offset,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
   groov::field<"svcallpended", bool, 15, 15>,
@@ -97,7 +97,7 @@ template<stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using shprii_tt = groov::reg<
 Name,
   std::uint32_t,
-  Baseaddress + Offset,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"pri11", std::uint8_t, 31, 24>,
   groov::field<"reserved0", std::uint32_t, 23, 0, common::access::ro>>;
@@ -105,7 +105,7 @@ Name,
 template<stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
   using shpriii_tt = groov::reg<
   Name, std::uint32_t,
-  Baseaddress + Offset,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"pri15", std::uint8_t, 31, 24>,
   groov::field<"pri14", std::uint8_t, 23, 16>,

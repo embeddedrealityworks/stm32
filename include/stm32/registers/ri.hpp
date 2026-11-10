@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using ri_ascr1_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"scm", bool, 31, 31>,
                groov::field<"ch30gr11_4", bool, 30, 30>,
@@ -54,7 +54,7 @@ template <stdx::ct_string name,
 using ri_ascr2_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"gr5_4", bool, 29, 29>,
@@ -92,7 +92,7 @@ template <stdx::ct_string name,
 using ri_asmr1_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"pa", std::uint16_t, 15, 0>>;
@@ -104,7 +104,7 @@ template <stdx::ct_string name,
 using ri_asmr2_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"pb", std::uint16_t, 15, 0>>;
@@ -116,7 +116,7 @@ template <stdx::ct_string name,
 using ri_asmr3_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"pc", std::uint16_t, 15, 0>>;
@@ -128,7 +128,7 @@ template <stdx::ct_string name,
 using ri_asmr4_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"pf", std::uint16_t, 15, 0>>;
@@ -140,7 +140,7 @@ template <stdx::ct_string name,
 using ri_hyscr1_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"pb", std::uint16_t, 31, 16>,
                groov::field<"pa", std::uint16_t, 15, 0>>;
@@ -152,7 +152,7 @@ template <stdx::ct_string name,
 using ri_hyscr2_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"pd", std::uint16_t, 31, 16>,
                groov::field<"pc", std::uint16_t, 15, 0>>;
@@ -164,7 +164,7 @@ template <stdx::ct_string name,
 using ri_hyscr3_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"pf", std::uint16_t, 31, 16>,
                groov::field<"pe", std::uint16_t, 15, 0>>;
@@ -176,7 +176,7 @@ template <stdx::ct_string name,
 using ri_hyscr4_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"pg", std::uint16_t, 15, 0>>;
@@ -188,7 +188,7 @@ template <stdx::ct_string name,
 using ri_icr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"ic4", bool, 21, 21>,

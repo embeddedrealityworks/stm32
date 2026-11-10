@@ -11,7 +11,7 @@ namespace erworks::stm32::core::dwt {
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using ctrl_tt = groov::reg<Name,
                            std::uint32_t,
-                           Baseaddress + Offset,
+                           static_cast<std::uintptr_t>(Baseaddress + Offset),
                            common::access::rw,
                            groov::field<"numcomp", std::uint8_t, 31, 28>,
                            groov::field<"notrcpkt", bool, 27, 27>,
@@ -37,14 +37,14 @@ using ctrl_tt = groov::reg<Name,
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using cyccnt_tt = groov::reg<Name,
                              std::uint32_t,
-                             Baseaddress + Offset,
+                             static_cast<std::uintptr_t>(Baseaddress + Offset),
                              common::access::rw,
                              groov::field<"cyccnt", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using cpicnt_tt = groov::reg<Name,
                              std::uint32_t,
-                             Baseaddress + Offset,
+                             static_cast<std::uintptr_t>(Baseaddress + Offset),
                              common::access::rw,
                              groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                              groov::field<"cpicnt", std::uint8_t, 7, 0>>;
@@ -52,7 +52,7 @@ using cpicnt_tt = groov::reg<Name,
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using exccnt_tt = groov::reg<Name,
                              std::uint32_t,
-                             Baseaddress + Offset,
+                             static_cast<std::uintptr_t>(Baseaddress + Offset),
                              common::access::rw,
                              groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                              groov::field<"exccnt", std::uint8_t, 7, 0>>;
@@ -60,7 +60,7 @@ using exccnt_tt = groov::reg<Name,
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using sleepcnt_tt = groov::reg<Name,
                                std::uint32_t,
-                               Baseaddress + Offset,
+                               static_cast<std::uintptr_t>(Baseaddress + Offset),
                                common::access::rw,
                                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                                groov::field<"sleepcnt", std::uint8_t, 7, 0>>;
@@ -68,7 +68,7 @@ using sleepcnt_tt = groov::reg<Name,
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using lsucnt_tt = groov::reg<Name,
                              std::uint32_t,
-                             Baseaddress + Offset,
+                             static_cast<std::uintptr_t>(Baseaddress + Offset),
                              common::access::rw,
                              groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                              groov::field<"lsucnt", std::uint8_t, 7, 0>>;
@@ -76,7 +76,7 @@ using lsucnt_tt = groov::reg<Name,
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using foldcnt_tt = groov::reg<Name,
                               std::uint32_t,
-                              Baseaddress + Offset,
+                              static_cast<std::uintptr_t>(Baseaddress + Offset),
                               common::access::rw,
                               groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                               groov::field<"foldcnt", std::uint8_t, 7, 0>>;
@@ -84,14 +84,14 @@ using foldcnt_tt = groov::reg<Name,
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using pcsr_tt = groov::reg<Name,
                            std::uint32_t,
-                           Baseaddress + Offset,
+                           static_cast<std::uintptr_t>(Baseaddress + Offset),
                            common::access::ro,
                            groov::field<"pcsr", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using comp0_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::rw,
                             groov::field<"comp0", std::uint32_t, 31, 0>>;
 
@@ -99,14 +99,14 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using function0_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"function0", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using comp1_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::rw,
                             groov::field<"comp1", std::uint32_t, 31, 0>>;
 
@@ -114,14 +114,14 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using function1_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"function1", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using comp2_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::rw,
                             groov::field<"comp2", std::uint32_t, 31, 0>>;
 
@@ -129,14 +129,14 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using function2_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"function2", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using comp3_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::rw,
                             groov::field<"comp3", std::uint32_t, 31, 0>>;
 
@@ -144,14 +144,14 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using function3_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"function3", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using comp4_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::rw,
                             groov::field<"comp4", std::uint32_t, 31, 0>>;
 
@@ -159,14 +159,14 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using function4_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"function4", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using comp5_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::rw,
                             groov::field<"comp5", std::uint32_t, 31, 0>>;
 
@@ -174,14 +174,14 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using function5_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"function5", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using comp6_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::rw,
                             groov::field<"comp6", std::uint32_t, 31, 0>>;
 
@@ -189,14 +189,14 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using function6_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"function6", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using comp7_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::rw,
                             groov::field<"comp7", std::uint32_t, 31, 0>>;
 
@@ -204,14 +204,14 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using function7_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"function7", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using comp8_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::rw,
                             groov::field<"comp8", std::uint32_t, 31, 0>>;
 
@@ -219,14 +219,14 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using function8_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"function8", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using comp9_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::rw,
                             groov::field<"comp9", std::uint32_t, 31, 0>>;
 
@@ -234,14 +234,14 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using function9_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"function9", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using comp10_tt = groov::reg<Name,
                              std::uint32_t,
-                             Baseaddress + Offset,
+                             static_cast<std::uintptr_t>(Baseaddress + Offset),
                              common::access::rw,
                              groov::field<"comp10", std::uint32_t, 31, 0>>;
 
@@ -249,14 +249,14 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using function10_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"function10", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using comp11_tt = groov::reg<Name,
                              std::uint32_t,
-                             Baseaddress + Offset,
+                             static_cast<std::uintptr_t>(Baseaddress + Offset),
                              common::access::rw,
                              groov::field<"comp11", std::uint32_t, 31, 0>>;
 
@@ -264,14 +264,14 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using function11_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"function11", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using comp12_tt = groov::reg<Name,
                              std::uint32_t,
-                             Baseaddress + Offset,
+                             static_cast<std::uintptr_t>(Baseaddress + Offset),
                              common::access::rw,
                              groov::field<"comp12", std::uint32_t, 31, 0>>;
 
@@ -279,14 +279,14 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using function12_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"function12", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using comp13_tt = groov::reg<Name,
                              std::uint32_t,
-                             Baseaddress + Offset,
+                             static_cast<std::uintptr_t>(Baseaddress + Offset),
                              common::access::rw,
                              groov::field<"comp13", std::uint32_t, 31, 0>>;
 
@@ -294,14 +294,14 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using function13_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"function13", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using comp14_tt = groov::reg<Name,
                              std::uint32_t,
-                             Baseaddress + Offset,
+                             static_cast<std::uintptr_t>(Baseaddress + Offset),
                              common::access::rw,
                              groov::field<"comp14", std::uint32_t, 31, 0>>;
 
@@ -309,14 +309,14 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using function14_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"function14", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using comp15_tt = groov::reg<Name,
                              std::uint32_t,
-                             Baseaddress + Offset,
+                             static_cast<std::uintptr_t>(Baseaddress + Offset),
                              common::access::rw,
                              groov::field<"comp15", std::uint32_t, 31, 0>>;
 
@@ -324,21 +324,21 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using function15_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"function15", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using lsr_tt = groov::reg<Name,
                           std::uint32_t,
-                          Baseaddress + Offset,
+                          static_cast<std::uintptr_t>(Baseaddress + Offset),
                           common::access::ro,
                           groov::field<"lsr", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using devarch_tt = groov::reg<Name,
                               std::uint32_t,
-                              Baseaddress + Offset,
+                              static_cast<std::uintptr_t>(Baseaddress + Offset),
                               common::access::ro,
                               groov::field<"devarch", std::uint32_t, 31, 0>>;
 

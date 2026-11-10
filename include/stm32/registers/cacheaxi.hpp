@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using cacheaxi_cacheaxi_cmdreaddrr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"cmdendaddr", std::uint32_t, 31, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 0, common::access::ro>>;
@@ -24,7 +24,7 @@ template <stdx::ct_string name,
 using cacheaxi_cacheaxi_cmdrsaddrr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"cmdstartaddr", std::uint32_t, 31, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 0, common::access::ro>>;
@@ -36,7 +36,7 @@ template <stdx::ct_string name,
 using cacheaxi_cacheaxi_cr1_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"evimrst", common::bit_reset, 31, 31, common::access::wo>,
                groov::field<"wtmrst", common::bit_reset, 30, 30, common::access::wo>,
@@ -65,7 +65,7 @@ template <stdx::ct_string name,
 using cacheaxi_cacheaxi_cr2_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"cachecmd", std::uint8_t, 2, 1>,
@@ -78,7 +78,7 @@ template <stdx::ct_string name,
 using cacheaxi_cacheaxi_evimonr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"evimon", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -89,7 +89,7 @@ template <stdx::ct_string name,
 using cacheaxi_cacheaxi_fcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 5, common::access::ro>,
                groov::field<"ccmdendf", bool, 4, 4, common::access::wo>,
@@ -105,7 +105,7 @@ template <stdx::ct_string name,
 using cacheaxi_cacheaxi_ier_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 5, common::access::ro>,
                groov::field<"cmdendie", common::bit_enable, 4, 4>,
@@ -121,7 +121,7 @@ template <stdx::ct_string name,
 using cacheaxi_cacheaxi_rammonr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rammon", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -132,7 +132,7 @@ template <stdx::ct_string name,
 using cacheaxi_cacheaxi_rhmonr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rhitmon", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -143,7 +143,7 @@ template <stdx::ct_string name,
 using cacheaxi_cacheaxi_rmmonr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rmissmon", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -154,7 +154,7 @@ template <stdx::ct_string name,
 using cacheaxi_cacheaxi_sr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
                groov::field<"cmdendf", bool, 4, 4, common::access::ro>,
@@ -170,7 +170,7 @@ template <stdx::ct_string name,
 using cacheaxi_cacheaxi_wammonr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"wammon", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -181,7 +181,7 @@ template <stdx::ct_string name,
 using cacheaxi_cacheaxi_whmonr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"whitmon", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -192,7 +192,7 @@ template <stdx::ct_string name,
 using cacheaxi_cacheaxi_wmmonr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"wmissmon", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -203,7 +203,7 @@ template <stdx::ct_string name,
 using cacheaxi_cacheaxi_wtmonr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"wtmon", std::uint32_t, 31, 0, common::access::ro>>;
 

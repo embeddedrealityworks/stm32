@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using dcb_dscsr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
                groov::field<"cds", bool, 16, 16>,

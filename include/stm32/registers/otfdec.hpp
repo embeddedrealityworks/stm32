@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using otfdec_cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
                groov::field<"enc", bool, 0, 0>>;
@@ -24,7 +24,7 @@ template <stdx::ct_string name,
 using otfdec_icr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"keif", bool, 2, 2>,
@@ -38,7 +38,7 @@ template <stdx::ct_string name,
 using otfdec_ier_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"keie", common::bit_enable, 2, 2>,
@@ -52,7 +52,7 @@ template <stdx::ct_string name,
 using otfdec_isr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
                groov::field<"keif", bool, 2, 2>,
@@ -66,7 +66,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
                groov::field<"enc", bool, 0, 0>>;
@@ -78,7 +78,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_icr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"keif", bool, 2, 2>,
@@ -92,7 +92,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_icr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"keif", bool, 2, 2, common::access::wo>,
@@ -106,7 +106,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_ier_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"keie", common::bit_enable, 2, 2>,
@@ -120,7 +120,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_isr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
                groov::field<"keif", bool, 2, 2>,
@@ -134,7 +134,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_isr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"keif", bool, 2, 2, common::access::ro>,
@@ -148,7 +148,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_privcfgr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
                groov::field<"priv", bool, 0, 0>>;
@@ -160,7 +160,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_r1cfgr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg_version", std::uint16_t, 31, 16>,
                groov::field<"keycrc", std::uint8_t, 15, 8, common::access::ro>,
@@ -178,7 +178,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_r1cfgr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"regx_version", std::uint16_t, 31, 16>,
                groov::field<"keycrc", std::uint8_t, 15, 8, common::access::ro>,
@@ -196,7 +196,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_r1endaddr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg_end_addr", std::uint32_t, 31, 0>>;
 
@@ -207,7 +207,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_r1endaddr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"regx_end_addr", std::uint32_t, 31, 0>>;
 
@@ -218,7 +218,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_r1keyr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reg_key", std::uint32_t, 31, 0>>;
 
@@ -229,7 +229,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_r1keyr0_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"regx_key", std::uint32_t, 31, 0, common::access::wo>>;
 
@@ -240,7 +240,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_r1noncer0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg_nonce", std::uint32_t, 31, 0>>;
 
@@ -251,7 +251,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_r1noncer0_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"regx_nonce", std::uint32_t, 31, 0>>;
 
@@ -262,7 +262,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_r1startaddr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg_start_addr", std::uint32_t, 31, 0>>;
 
@@ -273,7 +273,7 @@ template <stdx::ct_string name,
 using otfdec_otfdec_r1startaddr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"regx_start_addr", std::uint32_t, 31, 0>>;
 
@@ -284,7 +284,7 @@ template <stdx::ct_string name,
 using otfdec_privcfgr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
                groov::field<"priv", bool, 0, 0>>;
@@ -296,7 +296,7 @@ template <stdx::ct_string name,
 using otfdec_r1cfgr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg1_version", std::uint16_t, 31, 16>,
                groov::field<"keycrc", std::uint8_t, 15, 8, common::access::ro>,
@@ -314,7 +314,7 @@ template <stdx::ct_string name,
 using otfdec_r1endaddr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"regx_end_addr", std::uint32_t, 31, 0>>;
 
@@ -325,7 +325,7 @@ template <stdx::ct_string name,
 using otfdec_r1endaddr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg1_end_addr", std::uint32_t, 31, 0>>;
 
@@ -336,7 +336,7 @@ template <stdx::ct_string name,
 using otfdec_r1keyr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"regx_key", std::uint32_t, 31, 0>>;
 
@@ -347,7 +347,7 @@ template <stdx::ct_string name,
 using otfdec_r1keyr0_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reg1_key", std::uint32_t, 31, 0>>;
 
@@ -358,7 +358,7 @@ template <stdx::ct_string name,
 using otfdec_r1noncer0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"regx_nonce", std::uint32_t, 31, 0>>;
 
@@ -369,7 +369,7 @@ template <stdx::ct_string name,
 using otfdec_r1noncer0_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg1_nonce", std::uint32_t, 31, 0>>;
 
@@ -380,7 +380,7 @@ template <stdx::ct_string name,
 using otfdec_r1startaddr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"regx_start_addr", std::uint32_t, 31, 0>>;
 
@@ -391,7 +391,7 @@ template <stdx::ct_string name,
 using otfdec_r1startaddr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg1_start_addr", std::uint32_t, 31, 0>>;
 
@@ -402,7 +402,7 @@ template <stdx::ct_string name,
 using otfdec_r2cfgr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg2_version", std::uint16_t, 31, 16>,
                groov::field<"keycrc", std::uint8_t, 15, 8, common::access::ro>,
@@ -420,7 +420,7 @@ template <stdx::ct_string name,
 using otfdec_r2endaddr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg2_end_addr", std::uint32_t, 31, 0>>;
 
@@ -431,7 +431,7 @@ template <stdx::ct_string name,
 using otfdec_r2keyr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reg2_key", std::uint32_t, 31, 0>>;
 
@@ -442,7 +442,7 @@ template <stdx::ct_string name,
 using otfdec_r2keyr2_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"regx_key_", std::uint32_t, 31, 0>>;
 
@@ -453,7 +453,7 @@ template <stdx::ct_string name,
 using otfdec_r2keyr2_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reg2_key_", std::uint32_t, 31, 0>>;
 
@@ -464,7 +464,7 @@ template <stdx::ct_string name,
 using otfdec_r2noncer0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg2_nonce", std::uint32_t, 31, 0>>;
 
@@ -475,7 +475,7 @@ template <stdx::ct_string name,
 using otfdec_r2startaddr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg2_start_addr", std::uint32_t, 31, 0>>;
 
@@ -486,7 +486,7 @@ template <stdx::ct_string name,
 using otfdec_r3cfgr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg3_version", std::uint16_t, 31, 16>,
                groov::field<"keycrc", std::uint8_t, 15, 8, common::access::ro>,
@@ -504,7 +504,7 @@ template <stdx::ct_string name,
 using otfdec_r3endaddr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg3_end_addr", std::uint32_t, 31, 0>>;
 
@@ -515,7 +515,7 @@ template <stdx::ct_string name,
 using otfdec_r3keyr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reg3_key", std::uint32_t, 31, 0>>;
 
@@ -526,7 +526,7 @@ template <stdx::ct_string name,
 using otfdec_r3noncer0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg3_nonce", std::uint32_t, 31, 0>>;
 
@@ -537,7 +537,7 @@ template <stdx::ct_string name,
 using otfdec_r3startaddr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg3_start_addr", std::uint32_t, 31, 0>>;
 
@@ -548,7 +548,7 @@ template <stdx::ct_string name,
 using otfdec_r4cfgr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg4_version", std::uint16_t, 31, 16>,
                groov::field<"keycrc", std::uint8_t, 15, 8, common::access::ro>,
@@ -566,7 +566,7 @@ template <stdx::ct_string name,
 using otfdec_r4endaddr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg4_end_addr", std::uint32_t, 31, 0>>;
 
@@ -577,7 +577,7 @@ template <stdx::ct_string name,
 using otfdec_r4keyr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reg4_key", std::uint32_t, 31, 0>>;
 
@@ -588,7 +588,7 @@ template <stdx::ct_string name,
 using otfdec_r4noncer0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg4_nonce", std::uint32_t, 31, 0>>;
 
@@ -599,7 +599,7 @@ template <stdx::ct_string name,
 using otfdec_r4startaddr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reg4_start_addr", std::uint32_t, 31, 0>>;
 

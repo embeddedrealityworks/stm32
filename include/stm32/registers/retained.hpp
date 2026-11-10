@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using retained_cpu_wakeuptime_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"cpu_wakeuptime", std::uint32_t, 31, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
@@ -24,7 +24,7 @@ template <stdx::ct_string name,
 using retained_rfip_wakeuptime_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rfip_wakeuptime", std::uint32_t, 31, 0>>;
 
@@ -35,7 +35,7 @@ template <stdx::ct_string name,
 using retained_rrm_cmdlist_ptr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"cmdlist_ptr_valid", bool, 31, 31>,
                groov::field<"reserved0", std::uint16_t, 30, 16, common::access::ro>,
@@ -48,7 +48,7 @@ template <stdx::ct_string name,
 using retained_seq_globaltable_ptr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"seq_globaltable_ptr", std::uint16_t, 15, 0>>;
@@ -60,7 +60,7 @@ template <stdx::ct_string name,
 using retained_wakeup_ctrl_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rfip_wakeup_en", common::bit_enable, 31, 31, common::access::ro>,
                groov::field<"cpu_wakeup_en", common::bit_enable, 30, 30>,

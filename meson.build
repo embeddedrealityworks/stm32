@@ -68,6 +68,10 @@ add_project_arguments(mcu_args, language: 'cpp')
 # reaches every TU using atomics. Also on stm32_dep, for code outside this project.
 atomic_cfg = ['-DATOMIC_CFG="stm32/common/atomic.hpp"']
 add_project_arguments(atomic_cfg, language: 'cpp')
+
+# GCC flags lambdas inside stdx's header-defined types (a GCC-only warning).
+gcc_args = meson.get_compiler('cpp').get_id() == 'gcc' ? ['-Wno-subobject-linkage'] : []
+add_project_arguments(gcc_args, language: 'cpp')
 add_project_link_arguments(mcu_args, language: 'cpp')
 
 subdir('include/stm32')
@@ -85,7 +89,7 @@ stm32_dep = declare_dependency(
     include_directories: inc,
     dependencies: [groov_dep],
     link_with: stm32_lib,
-    compile_args: mcu_args + atomic_cfg,
+    compile_args: mcu_args + atomic_cfg + gcc_args,
     link_args: ['-T', ld_script.full_path()] + mcu_args
     # meson applies these only when compiling; clang picks the runtime variant from them at link.
 + (get_option('cpp_eh') == 'none' ? ['-fno-exceptions'] : []) + (

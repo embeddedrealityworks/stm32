@@ -583,7 +583,7 @@ def generate_registers_file(templates: list[RegisterTemplate], registry: Registe
         lines.append(f'using {registry.stem(tmpl)}_tt =')
         lines.append('  groov::reg<name,')
         lines.append(f'{" " * 13}std::uint32_t,')
-        lines.append(f'{" " * 13}baseaddress + offset,')
+        lines.append(f'{" " * 13}static_cast<std::uintptr_t>(baseaddress + offset),')
         lines.append(f'{" " * 13}common::access::{map_access(tmpl.access)},')
         for i, f in enumerate(tmpl.fields):
             is_last = i == len(tmpl.fields) - 1

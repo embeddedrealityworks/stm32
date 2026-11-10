@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using risaf_risaf_cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
                groov::field<"glock", common::bit_locked, 0, 0>>;
@@ -24,7 +24,7 @@ template <stdx::ct_string name,
 using risaf_risaf_iacr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"iaef", bool, 1, 1, common::access::wo>,
@@ -37,7 +37,7 @@ template <stdx::ct_string name,
 using risaf_risaf_iaddr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"iadd", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -48,7 +48,7 @@ template <stdx::ct_string name,
 using risaf_risaf_iaesr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"ianrw", bool, 7, 7, common::access::ro>,
@@ -65,7 +65,7 @@ template <stdx::ct_string name,
 using risaf_risaf_iasr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"iaef", bool, 1, 1, common::access::ro>,
@@ -78,7 +78,7 @@ template <stdx::ct_string name,
 using risaf_risaf_reg1_acfgr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint32_t, 31, 14, common::access::ro>,
                groov::field<"wren", common::bit_enable, 13, 13>,
@@ -99,7 +99,7 @@ template <stdx::ct_string name,
 using risaf_risaf_reg1_aendr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"saddend", std::uint32_t, 31, 0>>;
 
@@ -110,7 +110,7 @@ template <stdx::ct_string name,
 using risaf_risaf_reg1_anestr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"dcen", common::bit_enable, 2, 2>,
@@ -123,7 +123,7 @@ template <stdx::ct_string name,
 using risaf_risaf_reg1_astartr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"saddstart", std::uint32_t, 31, 0>>;
 
@@ -134,7 +134,7 @@ template <stdx::ct_string name,
 using risaf_risaf_reg1_cfgr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"privc7", bool, 23, 23>,
@@ -157,7 +157,7 @@ template <stdx::ct_string name,
 using risaf_risaf_reg1_cidcfgr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"wrenc7", bool, 23, 23>,
@@ -185,7 +185,7 @@ template <stdx::ct_string name,
 using risaf_risaf_reg1_endr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"baddend", std::uint32_t, 31, 0>>;
 
@@ -196,7 +196,7 @@ template <stdx::ct_string name,
 using risaf_risaf_reg1_startr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"baddstart", std::uint32_t, 31, 0>>;
 

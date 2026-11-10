@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using cordic_cordic_csr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rrdy", common::bit_ready, 31, 31, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 30, 23, common::access::ro>,
@@ -35,7 +35,7 @@ template <stdx::ct_string name,
 using cordic_cordic_rdata_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"res", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -46,7 +46,7 @@ template <stdx::ct_string name,
 using cordic_cordic_rdata_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"res", std::uint32_t, 31, 0>>;
 
@@ -57,7 +57,7 @@ template <stdx::ct_string name,
 using cordic_cordic_wdata_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"arg", std::uint32_t, 31, 0, common::access::wo>>;
 
@@ -68,7 +68,7 @@ template <stdx::ct_string name,
 using cordic_cordic_wdata_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"arg", std::uint32_t, 31, 0>>;
 
@@ -79,7 +79,7 @@ template <stdx::ct_string name,
 using cordic_csr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rrdy", common::bit_ready, 31, 31>,
                groov::field<"reserved1", std::uint8_t, 30, 23, common::access::ro>,
@@ -102,7 +102,7 @@ template <stdx::ct_string name,
 using cordic_rdata_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"res", std::uint32_t, 31, 0>>;
 
@@ -113,7 +113,7 @@ template <stdx::ct_string name,
 using cordic_wdata_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"arg", std::uint32_t, 31, 0>>;
 
@@ -124,7 +124,7 @@ template <stdx::ct_string name,
 using cordic_wdata_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"arg", std::uint32_t, 31, 0>>;
 

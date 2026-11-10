@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using status_databuffer_info_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"current_databuffer", bool, 31, 31>,
                groov::field<"nb_databuffer_used", std::uint16_t, 30, 16>,
@@ -25,7 +25,7 @@ template <stdx::ct_string name,
 using status_iqc_correction_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint8_t, 31, 24>,
                groov::field<"iqc_correct_out", std::uint32_t, 23, 0>>;
@@ -37,7 +37,7 @@ template <stdx::ct_string name,
 using status_pa_safeask_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 8>,
                groov::field<"pa_codemax", std::uint8_t, 7, 0>>;
@@ -49,7 +49,7 @@ template <stdx::ct_string name,
 using status_qi_info_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint8_t, 31, 24>,
                groov::field<"afc_correction", std::uint8_t, 23, 16>,
@@ -65,7 +65,7 @@ template <stdx::ct_string name,
 using status_radio_fsm_info_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 5>,
                groov::field<"radio_fsm_state", std::uint8_t, 4, 0>>;
@@ -77,7 +77,7 @@ template <stdx::ct_string name,
 using status_rfseq_irq_status_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"agc_calib_done_f", bool, 31, 31>,
                groov::field<"safeask_calib_done_f", bool, 30, 30>,
@@ -117,7 +117,7 @@ template <stdx::ct_string name,
 using status_rfseq_status_detail_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"seq_complete_f", bool, 15, 15>,
@@ -138,7 +138,7 @@ template <stdx::ct_string name,
 using status_rx_crc_reg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rx_crc_out", std::uint32_t, 31, 0>>;
 
@@ -149,7 +149,7 @@ template <stdx::ct_string name,
 using status_rx_indicator_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"ant_select", bool, 31, 31>,
                groov::field<"reserved2", std::uint8_t, 30, 28>,
@@ -166,7 +166,7 @@ template <stdx::ct_string name,
 using status_rx_info_reg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"rx_pcktlen_out", std::uint16_t, 15, 0>>;
@@ -178,7 +178,7 @@ template <stdx::ct_string name,
 using status_seq_event_status_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"seq_event_status", std::uint32_t, 31, 0>>;
 
@@ -189,7 +189,7 @@ template <stdx::ct_string name,
 using status_seq_info_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 5>,
                groov::field<"seq_fsm_state", std::uint8_t, 4, 0>>;
@@ -201,7 +201,7 @@ template <stdx::ct_string name,
 using status_time_capture_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"time_capture", std::uint32_t, 31, 0>>;
 
@@ -212,7 +212,7 @@ template <stdx::ct_string name,
 using status_vco_calib_out_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint16_t, 31, 22>,
                groov::field<"vco_calamp_out", std::uint16_t, 21, 8>,

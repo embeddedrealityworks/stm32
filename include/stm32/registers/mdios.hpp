@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using mdios_mdios_clrfr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"cterf", bool, 2, 2>,
@@ -26,7 +26,7 @@ template <stdx::ct_string name,
 using mdios_mdios_clrfr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"cterf", bool, 2, 2>,
@@ -40,7 +40,7 @@ template <stdx::ct_string name,
 using mdios_mdios_cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 13, common::access::ro>,
                groov::field<"port_address", std::uint8_t, 12, 8>,
@@ -58,7 +58,7 @@ template <stdx::ct_string name,
 using mdios_mdios_cr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 13, common::access::ro>,
                groov::field<"port_address", std::uint8_t, 12, 8>,
@@ -76,7 +76,7 @@ template <stdx::ct_string name,
 using mdios_mdios_crdfr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"crdf", std::uint32_t, 31, 0>>;
 
@@ -87,7 +87,7 @@ template <stdx::ct_string name,
 using mdios_mdios_crdfr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"crdf", std::uint32_t, 31, 0>>;
 
@@ -98,7 +98,7 @@ template <stdx::ct_string name,
 using mdios_mdios_cwrfr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"cwrf", std::uint32_t, 31, 0>>;
 
@@ -109,7 +109,7 @@ template <stdx::ct_string name,
 using mdios_mdios_cwrfr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"cwrf", std::uint32_t, 31, 0>>;
 
@@ -120,7 +120,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din0", std::uint16_t, 15, 0>>;
@@ -132,7 +132,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr0_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"din", std::uint16_t, 15, 0, common::access::ro>>;
@@ -144,7 +144,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr1_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din1", std::uint16_t, 15, 0>>;
@@ -156,7 +156,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr10_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din10", std::uint16_t, 15, 0>>;
@@ -168,7 +168,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr11_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din11", std::uint16_t, 15, 0>>;
@@ -180,7 +180,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr12_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din12", std::uint16_t, 15, 0>>;
@@ -192,7 +192,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr13_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din13", std::uint16_t, 15, 0>>;
@@ -204,7 +204,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr14_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din14", std::uint16_t, 15, 0>>;
@@ -216,7 +216,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr15_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din15", std::uint16_t, 15, 0>>;
@@ -228,7 +228,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr16_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din16", std::uint16_t, 15, 0>>;
@@ -240,7 +240,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr17_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din17", std::uint16_t, 15, 0>>;
@@ -252,7 +252,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr18_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din18", std::uint16_t, 15, 0>>;
@@ -264,7 +264,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr19_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din19", std::uint16_t, 15, 0>>;
@@ -276,7 +276,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr2_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din2", std::uint16_t, 15, 0>>;
@@ -288,7 +288,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr20_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din20", std::uint16_t, 15, 0>>;
@@ -300,7 +300,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr21_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din21", std::uint16_t, 15, 0>>;
@@ -312,7 +312,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr22_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din22", std::uint16_t, 15, 0>>;
@@ -324,7 +324,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr23_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din23", std::uint16_t, 15, 0>>;
@@ -336,7 +336,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr24_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din24", std::uint16_t, 15, 0>>;
@@ -348,7 +348,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr25_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din25", std::uint16_t, 15, 0>>;
@@ -360,7 +360,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr26_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din26", std::uint16_t, 15, 0>>;
@@ -372,7 +372,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr27_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din27", std::uint16_t, 15, 0>>;
@@ -384,7 +384,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr28_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din28", std::uint16_t, 15, 0>>;
@@ -396,7 +396,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr29_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din29", std::uint16_t, 15, 0>>;
@@ -408,7 +408,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr3_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din3", std::uint16_t, 15, 0>>;
@@ -420,7 +420,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr30_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din30", std::uint16_t, 15, 0>>;
@@ -432,7 +432,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr31_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din31", std::uint16_t, 15, 0>>;
@@ -444,7 +444,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr4_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din4", std::uint16_t, 15, 0>>;
@@ -456,7 +456,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr5_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din5", std::uint16_t, 15, 0>>;
@@ -468,7 +468,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr6_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din6", std::uint16_t, 15, 0>>;
@@ -480,7 +480,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr7_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din7", std::uint16_t, 15, 0>>;
@@ -492,7 +492,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr8_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din8", std::uint16_t, 15, 0>>;
@@ -504,7 +504,7 @@ template <stdx::ct_string name,
 using mdios_mdios_dinr9_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"din9", std::uint16_t, 15, 0>>;
@@ -516,7 +516,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout0", std::uint16_t, 15, 0>>;
@@ -528,7 +528,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr0_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout", std::uint16_t, 15, 0>>;
@@ -540,7 +540,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr1_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout1", std::uint16_t, 15, 0>>;
@@ -552,7 +552,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr10_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout10", std::uint16_t, 15, 0>>;
@@ -564,7 +564,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr11_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout11", std::uint16_t, 15, 0>>;
@@ -576,7 +576,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr12_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout12", std::uint16_t, 15, 0>>;
@@ -588,7 +588,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr13_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout13", std::uint16_t, 15, 0>>;
@@ -600,7 +600,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr14_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout14", std::uint16_t, 15, 0>>;
@@ -612,7 +612,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr15_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout15", std::uint16_t, 15, 0>>;
@@ -624,7 +624,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr16_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout16", std::uint16_t, 15, 0>>;
@@ -636,7 +636,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr17_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout17", std::uint16_t, 15, 0>>;
@@ -648,7 +648,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr18_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout18", std::uint16_t, 15, 0>>;
@@ -660,7 +660,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr19_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout19", std::uint16_t, 15, 0>>;
@@ -672,7 +672,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr2_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout2", std::uint16_t, 15, 0>>;
@@ -684,7 +684,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr20_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout20", std::uint16_t, 15, 0>>;
@@ -696,7 +696,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr21_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout21", std::uint16_t, 15, 0>>;
@@ -708,7 +708,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr22_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout22", std::uint16_t, 15, 0>>;
@@ -720,7 +720,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr23_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout23", std::uint16_t, 15, 0>>;
@@ -732,7 +732,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr24_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout24", std::uint16_t, 15, 0>>;
@@ -744,7 +744,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr25_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout25", std::uint16_t, 15, 0>>;
@@ -756,7 +756,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr26_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout26", std::uint16_t, 15, 0>>;
@@ -768,7 +768,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr27_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout27", std::uint16_t, 15, 0>>;
@@ -780,7 +780,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr28_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout28", std::uint16_t, 15, 0>>;
@@ -792,7 +792,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr29_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout29", std::uint16_t, 15, 0>>;
@@ -804,7 +804,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr3_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout3", std::uint16_t, 15, 0>>;
@@ -816,7 +816,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr30_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout30", std::uint16_t, 15, 0>>;
@@ -828,7 +828,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr31_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout31", std::uint16_t, 15, 0>>;
@@ -840,7 +840,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr4_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout4", std::uint16_t, 15, 0>>;
@@ -852,7 +852,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr5_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout5", std::uint16_t, 15, 0>>;
@@ -864,7 +864,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr6_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout6", std::uint16_t, 15, 0>>;
@@ -876,7 +876,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr7_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout7", std::uint16_t, 15, 0>>;
@@ -888,7 +888,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr8_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout8", std::uint16_t, 15, 0>>;
@@ -900,7 +900,7 @@ template <stdx::ct_string name,
 using mdios_mdios_doutr9_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dout9", std::uint16_t, 15, 0>>;
@@ -912,7 +912,7 @@ template <stdx::ct_string name,
 using mdios_mdios_rdfr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rdf", std::uint32_t, 31, 0>>;
 
@@ -923,7 +923,7 @@ template <stdx::ct_string name,
 using mdios_mdios_rdfr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rdf", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -934,7 +934,7 @@ template <stdx::ct_string name,
 using mdios_mdios_sr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
                groov::field<"terf", bool, 2, 2>,
@@ -948,7 +948,7 @@ template <stdx::ct_string name,
 using mdios_mdios_sr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"terf", bool, 2, 2, common::access::ro>,
@@ -962,7 +962,7 @@ template <stdx::ct_string name,
 using mdios_mdios_wrfr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"wrf", std::uint32_t, 31, 0>>;
 
@@ -973,7 +973,7 @@ template <stdx::ct_string name,
 using mdios_mdios_wrfr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"wrf", std::uint32_t, 31, 0, common::access::ro>>;
 

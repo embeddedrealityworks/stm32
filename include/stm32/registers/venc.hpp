@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using venc_venc_swreg0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"swreg_field", std::uint32_t, 31, 0>>;
 
@@ -23,7 +23,7 @@ template <stdx::ct_string name,
 using venc_venc_swreg63_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"swreg_field", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -34,7 +34,7 @@ template <stdx::ct_string name,
 using venc_venc_swreg96_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"swreg_field", std::uint32_t, 31, 0, common::access::wo>>;
 

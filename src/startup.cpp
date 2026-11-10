@@ -1,5 +1,7 @@
-#include <__verbose_abort>
 #include <algorithm>
+#if __has_include(<__verbose_abort>) // libc++ only
+#include <__verbose_abort>
+#endif
 #include <cstdint>
 
 // Linker-provided symbols
@@ -68,10 +70,12 @@ extern "C" void _reset() {
   std::fill(&_sbss, &_ebss, 0u);
   std::for_each(__init_array_start, __init_array_end,
                 [](auto init_func) { init_func(); });
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wmain"
+  // Calling main: clang warns under -Wmain, GCC under -Wpedantic.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wmain"
+#pragma GCC diagnostic ignored "-Wpedantic"
   _exit(main());
-#pragma clang diagnostic pop
+#pragma GCC diagnostic pop
   while (true) {}
 }
 
@@ -91,9 +95,17 @@ extern "C" void _exit(int) {
 
 // No semihosting: abort() and libc++ assertions trap into the HardFault handler.
 // Weak, so the HAL can replace them with real debug output later.
+#ifdef _LIBCPP_VERSION
 [[noreturn]] void
 std::__libcpp_verbose_abort(char const *, ...) noexcept {
   __builtin_trap();
 }
+#endif
+#ifdef __GLIBCXX__ // libstdc++'s own pulls in fprintf, abort and malloc
+[[noreturn]] void std::__glibcxx_assert_fail(char const *, int, char const *,
+                                             char const *) noexcept {
+  __builtin_trap();
+}
+#endif
 
 // NOLINTEND:(*-identifier-naming)

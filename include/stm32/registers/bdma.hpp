@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using bdma_bdma_ccr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 17, common::access::ro>,
                groov::field<"ct", bool, 16, 16>,
@@ -37,7 +37,7 @@ template <stdx::ct_string name,
 using bdma_bdma_cm0ar0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ma", std::uint32_t, 31, 0>>;
 
@@ -48,7 +48,7 @@ template <stdx::ct_string name,
 using bdma_bdma_cndtr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"ndt", std::uint16_t, 15, 0>>;
@@ -60,7 +60,7 @@ template <stdx::ct_string name,
 using bdma_bdma_cpar0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"pa", std::uint32_t, 31, 0>>;
 
@@ -71,7 +71,7 @@ template <stdx::ct_string name,
 using bdma_bdma_ifcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"cteif7", bool, 31, 31, common::access::wo>,
                groov::field<"chtif7", bool, 30, 30, common::access::wo>,
@@ -113,7 +113,7 @@ template <stdx::ct_string name,
 using bdma_bdma_isr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"teif7", bool, 31, 31, common::access::ro>,
                groov::field<"htif7", bool, 30, 30, common::access::ro>,
@@ -155,7 +155,7 @@ template <stdx::ct_string name,
 using bdma_ccr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 17, common::access::ro>,
                groov::field<"ct", bool, 16, 16>,
@@ -180,7 +180,7 @@ template <stdx::ct_string name,
 using bdma_ccr1_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 15, common::access::ro>,
                groov::field<"mem2mem", bool, 14, 14>,
@@ -203,7 +203,7 @@ template <stdx::ct_string name,
 using bdma_cm1ar0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -214,7 +214,7 @@ template <stdx::ct_string name,
 using bdma_cmar1_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ma", std::uint32_t, 31, 0>>;
 
@@ -225,7 +225,7 @@ template <stdx::ct_string name,
 using bdma_cndtr1_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"ndt", std::uint16_t, 15, 0>>;
@@ -237,7 +237,7 @@ template <stdx::ct_string name,
 using bdma_cpar1_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"pa", std::uint32_t, 31, 0>>;
 
@@ -248,7 +248,7 @@ template <stdx::ct_string name,
 using bdma_ifcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"cteif8", bool, 31, 31>,
                groov::field<"chtif8", bool, 30, 30>,
@@ -290,7 +290,7 @@ template <stdx::ct_string name,
 using bdma_isr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"teif8", bool, 31, 31>,
                groov::field<"htif8", bool, 30, 30>,

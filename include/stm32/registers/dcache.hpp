@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using dcache_dcache_cmdreaddrr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"cmdendaddr", std::uint32_t, 31, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 0, common::access::ro>>;
@@ -24,7 +24,7 @@ template <stdx::ct_string name,
 using dcache_dcache_cmdreaddrr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"cmdendaddr", std::uint32_t, 31, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 0, common::access::ro>>;
@@ -36,7 +36,7 @@ template <stdx::ct_string name,
 using dcache_dcache_cmdreaddrr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"cmdendaddr", std::uint32_t, 31, 0>>;
 
@@ -47,7 +47,7 @@ template <stdx::ct_string name,
 using dcache_dcache_cmdrsaddrr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"cmdstartaddr", std::uint32_t, 31, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 0, common::access::ro>>;
@@ -59,7 +59,7 @@ template <stdx::ct_string name,
 using dcache_dcache_cmdrsaddrr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"cmdstartaddr", std::uint32_t, 31, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 0, common::access::ro>>;
@@ -71,7 +71,7 @@ template <stdx::ct_string name,
 using dcache_dcache_cmdrsaddrr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"cmdstartaddr", std::uint32_t, 31, 0>>;
 
@@ -82,7 +82,7 @@ template <stdx::ct_string name,
 using dcache_dcache_cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"hburst", common::bit_reset, 31, 31>,
                groov::field<"reserved2", std::uint8_t, 30, 24, common::access::ro>,
@@ -108,7 +108,7 @@ template <stdx::ct_string name,
 using dcache_dcache_fcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint32_t, 31, 5, common::access::ro>,
                groov::field<"ccmdendf", bool, 4, 4>,
@@ -124,7 +124,7 @@ template <stdx::ct_string name,
 using dcache_dcache_fcr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 5, common::access::ro>,
                groov::field<"ccmdendf", bool, 4, 4, common::access::wo>,
@@ -140,7 +140,7 @@ template <stdx::ct_string name,
 using dcache_dcache_fcr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint32_t, 31, 5, common::access::ro>,
                groov::field<"ccmdendf", bool, 4, 4>,
@@ -156,7 +156,7 @@ template <stdx::ct_string name,
 using dcache_dcache_ier_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 5, common::access::ro>,
                groov::field<"cmdendie", common::bit_enable, 4, 4>,
@@ -172,7 +172,7 @@ template <stdx::ct_string name,
 using dcache_dcache_ier_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 5, common::access::ro>,
                groov::field<"cmdendie", common::bit_enable, 4, 4>,
@@ -188,7 +188,7 @@ template <stdx::ct_string name,
 using dcache_dcache_rhmonr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rhitmon", std::uint32_t, 31, 0>>;
 
@@ -199,7 +199,7 @@ template <stdx::ct_string name,
 using dcache_dcache_rhmonr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rhitmon", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -210,7 +210,7 @@ template <stdx::ct_string name,
 using dcache_dcache_rhmonr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rhitmon", std::uint32_t, 31, 0>>;
 
@@ -221,7 +221,7 @@ template <stdx::ct_string name,
 using dcache_dcache_rmmonr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"rmissmon", std::uint16_t, 15, 0>>;
@@ -233,7 +233,7 @@ template <stdx::ct_string name,
 using dcache_dcache_rmmonr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"rmissmon", std::uint16_t, 15, 0, common::access::ro>>;
@@ -245,7 +245,7 @@ template <stdx::ct_string name,
 using dcache_dcache_rmmonr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"mrissmon", std::uint16_t, 15, 0>>;
@@ -257,7 +257,7 @@ template <stdx::ct_string name,
 using dcache_dcache_sr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 5>,
                groov::field<"cmdendf", bool, 4, 4>,
@@ -273,7 +273,7 @@ template <stdx::ct_string name,
 using dcache_dcache_sr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
                groov::field<"cmdendf", bool, 4, 4, common::access::ro>,
@@ -289,7 +289,7 @@ template <stdx::ct_string name,
 using dcache_dcache_sr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 5>,
                groov::field<"cmdendf", bool, 4, 4>,
@@ -305,7 +305,7 @@ template <stdx::ct_string name,
 using dcache_dcache_whmonr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"whitmon", std::uint32_t, 31, 0>>;
 
@@ -316,7 +316,7 @@ template <stdx::ct_string name,
 using dcache_dcache_whmonr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"whitmon", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -327,7 +327,7 @@ template <stdx::ct_string name,
 using dcache_dcache_whmonr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"whitmon", std::uint32_t, 31, 0>>;
 
@@ -338,7 +338,7 @@ template <stdx::ct_string name,
 using dcache_dcache_wmmonr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"wmissmon", std::uint16_t, 15, 0>>;
@@ -350,7 +350,7 @@ template <stdx::ct_string name,
 using dcache_dcache_wmmonr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"wmissmon", std::uint16_t, 15, 0, common::access::ro>>;
@@ -362,7 +362,7 @@ template <stdx::ct_string name,
 using dcache_dcache_wmmonr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"wmissmon", std::uint16_t, 15, 0>>;

@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using quadspi_abr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"alternate", std::uint32_t, 31, 0>>;
 
@@ -23,7 +23,7 @@ template <stdx::ct_string name,
 using quadspi_ar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"address", std::uint32_t, 31, 0>>;
 
@@ -34,7 +34,7 @@ template <stdx::ct_string name,
 using quadspi_ccr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ddrm", bool, 31, 31>,
                groov::field<"dhhc", bool, 30, 30>,
@@ -58,7 +58,7 @@ template <stdx::ct_string name,
 using quadspi_ccr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ddrm", bool, 31, 31>,
                groov::field<"reserved1", std::uint8_t, 30, 29, common::access::ro>,
@@ -81,7 +81,7 @@ template <stdx::ct_string name,
 using quadspi_cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"prescaler", std::uint8_t, 31, 24>,
                groov::field<"pmm", bool, 23, 23>,
@@ -110,7 +110,7 @@ template <stdx::ct_string name,
 using quadspi_cr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"prescaler", std::uint8_t, 31, 24>,
                groov::field<"pmm", bool, 23, 23>,
@@ -139,7 +139,7 @@ template <stdx::ct_string name,
 using quadspi_cr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"prescaler", std::uint8_t, 31, 24>,
                groov::field<"pmm", bool, 23, 23>,
@@ -166,7 +166,7 @@ template <stdx::ct_string name,
 using quadspi_dcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"fsize", std::uint8_t, 20, 16>,
@@ -182,7 +182,7 @@ template <stdx::ct_string name,
 using quadspi_dlr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"dl", std::uint32_t, 31, 0>>;
 
@@ -193,7 +193,7 @@ template <stdx::ct_string name,
 using quadspi_dr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"data", std::uint32_t, 31, 0>>;
 
@@ -204,7 +204,7 @@ template <stdx::ct_string name,
 using quadspi_fcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 5, common::access::ro>,
                groov::field<"ctof", bool, 4, 4>,
@@ -220,7 +220,7 @@ template <stdx::ct_string name,
 using quadspi_lptr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"timeout", std::uint16_t, 15, 0>>;
@@ -232,7 +232,7 @@ template <stdx::ct_string name,
 using quadspi_pir_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"interval", std::uint16_t, 15, 0>>;
@@ -244,7 +244,7 @@ template <stdx::ct_string name,
 using quadspi_psmar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"match", std::uint32_t, 31, 0>>;
 
@@ -255,7 +255,7 @@ template <stdx::ct_string name,
 using quadspi_psmkr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"mask", std::uint32_t, 31, 0>>;
 
@@ -266,7 +266,7 @@ template <stdx::ct_string name,
 using quadspi_sr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 15>,
                groov::field<"flevel", std::uint8_t, 14, 8>,
@@ -285,7 +285,7 @@ template <stdx::ct_string name,
 using quadspi_sr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 13>,
                groov::field<"flevel", std::uint8_t, 12, 8>,
@@ -304,7 +304,7 @@ template <stdx::ct_string name,
 using quadspi_sr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 14>,
                groov::field<"flevel", std::uint8_t, 13, 8>,

@@ -12,7 +12,7 @@ namespace erworks::stm32::core::fpu {
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using fpccr_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::rw,
                             groov::field<"aspen", common::bit_enable, 31, 31>,
                             groov::field<"lspen", common::bit_enable, 30, 30>,
@@ -36,7 +36,7 @@ using fpccr_tt = groov::reg<Name,
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using fpcar_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::rw,
                             groov::field<"address", std::uint32_t, 31, 3>,
                             groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
@@ -44,7 +44,7 @@ using fpcar_tt = groov::reg<Name,
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using fpdscr_tt = groov::reg<Name,
                              std::uint32_t,
-                             Baseaddress + Offset,
+                             static_cast<std::uintptr_t>(Baseaddress + Offset),
                              common::access::rw,
                              groov::field<"reserved1", std::uint8_t, 31, 27, common::access::ro>,
                              groov::field<"ahp", bool, 26, 26>,
@@ -57,7 +57,7 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using mvfr0_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::ro,
              groov::field<"fp_rounding_modes", std::uint8_t, 31, 28>,
              groov::field<"short_vectors", std::uint8_t, 27, 24>,
@@ -71,7 +71,7 @@ using mvfr0_tt =
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using mvfr1_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::ro,
                             groov::field<"fp_fused_mac", std::uint8_t, 31, 28>,
                             groov::field<"fp_hpfp", std::uint8_t, 27, 24>,
@@ -82,7 +82,7 @@ using mvfr1_tt = groov::reg<Name,
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using mvfr2_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::ro,
                             groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
                             groov::field<"fpmisc", std::uint8_t, 7, 4>,

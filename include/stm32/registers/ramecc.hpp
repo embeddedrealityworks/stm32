@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using ramecc_ier_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"geccdebwie", common::bit_enable, 3, 3>,
@@ -27,7 +27,7 @@ template <stdx::ct_string name,
 using ramecc_m1cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"eccelen", common::bit_enable, 5, 5>,
@@ -43,7 +43,7 @@ template <stdx::ct_string name,
 using ramecc_m1far_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"fadd", std::uint32_t, 31, 0>>;
 
@@ -54,7 +54,7 @@ template <stdx::ct_string name,
 using ramecc_m1fdrh_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"fdatah", std::uint32_t, 31, 0>>;
 
@@ -65,7 +65,7 @@ template <stdx::ct_string name,
 using ramecc_m1fdrl_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"fdatal", std::uint32_t, 31, 0>>;
 
@@ -76,7 +76,7 @@ template <stdx::ct_string name,
 using ramecc_m1fecr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"fec", std::uint32_t, 31, 0>>;
 
@@ -87,7 +87,7 @@ template <stdx::ct_string name,
 using ramecc_m1sr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"debwdf", bool, 2, 2>,
@@ -101,7 +101,7 @@ template <stdx::ct_string name,
 using ramecc_m2fdrh_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"fdatah", std::uint32_t, 31, 0>>;
 
@@ -112,7 +112,7 @@ template <stdx::ct_string name,
 using ramecc_m2fecr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"fec", std::uint32_t, 31, 0>>;
 
@@ -123,7 +123,7 @@ template <stdx::ct_string name,
 using ramecc_m3cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 6>,
                groov::field<"eccelen", common::bit_enable, 5, 5>,
@@ -139,7 +139,7 @@ template <stdx::ct_string name,
 using ramecc_m3fdrl_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"fdatal", std::uint32_t, 31, 0>>;
 
@@ -150,7 +150,7 @@ template <stdx::ct_string name,
 using ramecc_m3sr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
                groov::field<"debwdf", bool, 2, 2>,
@@ -164,7 +164,7 @@ template <stdx::ct_string name,
 using ramecc_m4far_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"fadd", std::uint32_t, 31, 0>>;
 

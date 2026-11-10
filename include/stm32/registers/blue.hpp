@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using blue_aesleprivcmdreg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"nbkeys", std::uint8_t, 9, 2>,
@@ -26,7 +26,7 @@ template <stdx::ct_string name,
 using blue_aesleprivhashreg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"hash", std::uint32_t, 23, 0>>;
@@ -38,7 +38,7 @@ template <stdx::ct_string name,
 using blue_aesleprivpointerreg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"pointer", std::uint32_t, 23, 0>>;
@@ -50,7 +50,7 @@ template <stdx::ct_string name,
 using blue_aesleprivprandreg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"prand", std::uint32_t, 23, 0>>;
@@ -62,7 +62,7 @@ template <stdx::ct_string name,
 using blue_aesleprivstatreg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 10>,
                groov::field<"keyfndindex", std::uint8_t, 9, 2>,
@@ -76,7 +76,7 @@ template <stdx::ct_string name,
 using blue_cmdreg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"clearsemareq", bool, 3, 3>,
@@ -90,7 +90,7 @@ template <stdx::ct_string name,
 using blue_debugcmdreg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"aesdebugmode", std::uint8_t, 19, 16>,
@@ -106,7 +106,7 @@ template <stdx::ct_string name,
 using blue_debugstatusreg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint16_t, 31, 20>,
                groov::field<"aesdbg_3", bool, 19, 19>,
@@ -123,7 +123,7 @@ template <stdx::ct_string name,
 using blue_interrupt1enablereg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rcvok", bool, 31, 31>,
                groov::field<"rcvcrcerr", bool, 30, 30>,
@@ -162,7 +162,7 @@ template <stdx::ct_string name,
 using blue_interrupt1latencyreg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 8>,
                groov::field<"interrupt1latency", std::uint8_t, 7, 0>>;
@@ -174,7 +174,7 @@ template <stdx::ct_string name,
 using blue_interrupt1reg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"rcvok", bool, 31, 31>,
                groov::field<"rcvcrcerr", bool, 30, 30>,
@@ -213,7 +213,7 @@ template <stdx::ct_string name,
 using blue_interrupt2reg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"aesleprivint", bool, 1, 1>,
@@ -226,7 +226,7 @@ template <stdx::ct_string name,
 using blue_manaesciphertext0reg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"aes", std::uint32_t, 31, 0>>;
 
@@ -237,7 +237,7 @@ template <stdx::ct_string name,
 using blue_manaescleartext0reg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes", std::uint32_t, 31, 0>>;
 
@@ -248,7 +248,7 @@ template <stdx::ct_string name,
 using blue_manaescmdreg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"intena", bool, 1, 1>,
@@ -261,7 +261,7 @@ template <stdx::ct_string name,
 using blue_manaeskey0reg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"manaeskey_31_0", std::uint32_t, 31, 0>>;
 
@@ -272,7 +272,7 @@ template <stdx::ct_string name,
 using blue_manaeskey1reg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"manaeskey_63_32", std::uint32_t, 31, 0>>;
 
@@ -283,7 +283,7 @@ template <stdx::ct_string name,
 using blue_manaeskey2reg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"manaeskey_95_64", std::uint32_t, 31, 0>>;
 
@@ -294,7 +294,7 @@ template <stdx::ct_string name,
 using blue_manaeskey3reg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"manaeskey_127_96", std::uint32_t, 31, 0>>;
 
@@ -305,7 +305,7 @@ template <stdx::ct_string name,
 using blue_manaesstatreg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 1>,
                groov::field<"busy", bool, 0, 0>>;
@@ -317,7 +317,7 @@ template <stdx::ct_string name,
 using blue_status2reg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"antenna_switching_pattern_address_error", bool, 31, 31>,
                groov::field<"antennaswitchingpatternaccesserror", bool, 30, 30>,
@@ -333,7 +333,7 @@ template <stdx::ct_string name,
 using blue_statusreg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"rcvok", bool, 31, 31>,
                groov::field<"rcvcrcerr", bool, 30, 30>,
@@ -374,7 +374,7 @@ template <stdx::ct_string name,
 using blue_timeoutdestreg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"destination", std::uint8_t, 1, 0>>;
@@ -386,7 +386,7 @@ template <stdx::ct_string name,
 using blue_timeoutreg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"timeout", std::uint32_t, 31, 0>>;
 
@@ -397,7 +397,7 @@ template <stdx::ct_string name,
 using blue_timercapturereg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"timercapture", std::uint32_t, 31, 0>>;
 

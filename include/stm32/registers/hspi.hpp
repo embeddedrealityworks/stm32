@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using hspi_hspi_abr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"alternate", std::uint32_t, 31, 0>>;
 
@@ -23,7 +23,7 @@ template <stdx::ct_string name,
 using hspi_hspi_ar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"address", std::uint32_t, 31, 0>>;
 
@@ -34,7 +34,7 @@ template <stdx::ct_string name,
 using hspi_hspi_calfcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"calmax", bool, 31, 31, common::access::ro>,
                groov::field<"reserved1", std::uint16_t, 30, 21, common::access::ro>,
@@ -49,7 +49,7 @@ template <stdx::ct_string name,
 using hspi_hspi_calmr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"coarse", std::uint8_t, 20, 16>,
@@ -63,7 +63,7 @@ template <stdx::ct_string name,
 using hspi_hspi_ccr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"sioo", bool, 31, 31>,
                groov::field<"reserved4", bool, 30, 30, common::access::ro>,
@@ -91,7 +91,7 @@ template <stdx::ct_string name,
 using hspi_hspi_cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"msel", std::uint8_t, 31, 30>,
                groov::field<"fmode", std::uint8_t, 29, 28>,
@@ -121,7 +121,7 @@ template <stdx::ct_string name,
 using hspi_hspi_dcr1_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 27, common::access::ro>,
                groov::field<"mtyp", std::uint8_t, 26, 24>,
@@ -142,7 +142,7 @@ template <stdx::ct_string name,
 using hspi_hspi_dcr2_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 19, common::access::ro>,
                groov::field<"wrapsize", std::uint8_t, 18, 16>,
@@ -156,7 +156,7 @@ template <stdx::ct_string name,
 using hspi_hspi_dcr3_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"csbound", std::uint8_t, 20, 16>,
@@ -170,7 +170,7 @@ template <stdx::ct_string name,
 using hspi_hspi_dcr4_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"refresh", std::uint32_t, 31, 0>>;
 
@@ -181,7 +181,7 @@ template <stdx::ct_string name,
 using hspi_hspi_dlr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"dl", std::uint32_t, 31, 0>>;
 
@@ -192,7 +192,7 @@ template <stdx::ct_string name,
 using hspi_hspi_dr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"data", std::uint32_t, 31, 0>>;
 
@@ -203,7 +203,7 @@ template <stdx::ct_string name,
 using hspi_hspi_fcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 5, common::access::ro>,
                groov::field<"ctof", bool, 4, 4, common::access::wo>,
@@ -219,7 +219,7 @@ template <stdx::ct_string name,
 using hspi_hspi_hlcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"trwr", std::uint8_t, 23, 16>,
@@ -235,7 +235,7 @@ template <stdx::ct_string name,
 using hspi_hspi_ir_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"instruction", std::uint32_t, 31, 0>>;
 
@@ -246,7 +246,7 @@ template <stdx::ct_string name,
 using hspi_hspi_lptr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"timeout", std::uint16_t, 15, 0>>;
@@ -258,7 +258,7 @@ template <stdx::ct_string name,
 using hspi_hspi_pir_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"interval", std::uint16_t, 15, 0>>;
@@ -270,7 +270,7 @@ template <stdx::ct_string name,
 using hspi_hspi_psmar_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"match", std::uint32_t, 31, 0>>;
 
@@ -281,7 +281,7 @@ template <stdx::ct_string name,
 using hspi_hspi_psmkr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"mask", std::uint32_t, 31, 0>>;
 
@@ -292,7 +292,7 @@ template <stdx::ct_string name,
 using hspi_hspi_sr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 15, common::access::ro>,
                groov::field<"flevel", std::uint8_t, 14, 8, common::access::ro>,
@@ -311,7 +311,7 @@ template <stdx::ct_string name,
 using hspi_hspi_tcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", bool, 31, 31, common::access::ro>,
                groov::field<"sshift", bool, 30, 30>,
@@ -327,7 +327,7 @@ template <stdx::ct_string name,
 using hspi_hspi_wpccr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"dqse", bool, 29, 29>,
@@ -354,7 +354,7 @@ template <stdx::ct_string name,
 using hspi_hspi_wtcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
                groov::field<"dcyc", std::uint8_t, 4, 0>>;

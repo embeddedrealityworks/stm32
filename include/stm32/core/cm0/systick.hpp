@@ -12,7 +12,7 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using ctrl_tt = groov::reg<
   Name,
   std::uint32_t,
-  Baseaddress + Offset,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
   groov::field<"countflag", bool, 16, 16>,
@@ -25,7 +25,7 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using load_tt = groov::reg<
   Name,
   std::uint32_t,
-  Baseaddress + Offset,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"reserved0", std::uint32_t, 31, 24, common::access::ro>,
   groov::field<"reload", std::uint32_t, 23, 0>>;
@@ -34,7 +34,7 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using val_tt = groov::reg<
   Name,
   std::uint32_t,
-  Baseaddress + Offset,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"reserved0", std::uint16_t, 31, 24, common::access::ro>,
   groov::field<"current", std::uint32_t, 23, 0>>;
@@ -43,7 +43,7 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using calib_tt = groov::reg<
   Name,
   std::uint32_t,
-  Baseaddress + Offset,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::ro,
   groov::field<"noref", bool, 31, 31>,
   groov::field<"skew", bool, 30, 30>,

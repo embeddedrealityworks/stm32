@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using bkp_cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"tpal", bool, 1, 1>,
@@ -25,7 +25,7 @@ template <stdx::ct_string name,
 using bkp_csr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"tif", bool, 9, 9, common::access::ro>,
@@ -42,7 +42,7 @@ template <stdx::ct_string name,
 using bkp_dr1_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d1", std::uint16_t, 15, 0>>;
@@ -54,7 +54,7 @@ template <stdx::ct_string name,
 using bkp_dr10_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d10", std::uint16_t, 15, 0>>;
@@ -66,7 +66,7 @@ template <stdx::ct_string name,
 using bkp_dr11_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dr11", std::uint16_t, 15, 0>>;
@@ -78,7 +78,7 @@ template <stdx::ct_string name,
 using bkp_dr12_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dr12", std::uint16_t, 15, 0>>;
@@ -90,7 +90,7 @@ template <stdx::ct_string name,
 using bkp_dr13_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"dr13", std::uint16_t, 15, 0>>;
@@ -102,7 +102,7 @@ template <stdx::ct_string name,
 using bkp_dr14_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d14", std::uint16_t, 15, 0>>;
@@ -114,7 +114,7 @@ template <stdx::ct_string name,
 using bkp_dr15_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d15", std::uint16_t, 15, 0>>;
@@ -126,7 +126,7 @@ template <stdx::ct_string name,
 using bkp_dr16_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d16", std::uint16_t, 15, 0>>;
@@ -138,7 +138,7 @@ template <stdx::ct_string name,
 using bkp_dr17_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d17", std::uint16_t, 15, 0>>;
@@ -150,7 +150,7 @@ template <stdx::ct_string name,
 using bkp_dr18_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d18", std::uint16_t, 15, 0>>;
@@ -162,7 +162,7 @@ template <stdx::ct_string name,
 using bkp_dr19_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d19", std::uint16_t, 15, 0>>;
@@ -174,7 +174,7 @@ template <stdx::ct_string name,
 using bkp_dr2_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d2", std::uint16_t, 15, 0>>;
@@ -186,7 +186,7 @@ template <stdx::ct_string name,
 using bkp_dr20_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d20", std::uint16_t, 15, 0>>;
@@ -198,7 +198,7 @@ template <stdx::ct_string name,
 using bkp_dr21_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d21", std::uint16_t, 15, 0>>;
@@ -210,7 +210,7 @@ template <stdx::ct_string name,
 using bkp_dr22_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d22", std::uint16_t, 15, 0>>;
@@ -222,7 +222,7 @@ template <stdx::ct_string name,
 using bkp_dr23_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d23", std::uint16_t, 15, 0>>;
@@ -234,7 +234,7 @@ template <stdx::ct_string name,
 using bkp_dr24_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d24", std::uint16_t, 15, 0>>;
@@ -246,7 +246,7 @@ template <stdx::ct_string name,
 using bkp_dr25_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d25", std::uint16_t, 15, 0>>;
@@ -258,7 +258,7 @@ template <stdx::ct_string name,
 using bkp_dr26_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d26", std::uint16_t, 15, 0>>;
@@ -270,7 +270,7 @@ template <stdx::ct_string name,
 using bkp_dr27_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d27", std::uint16_t, 15, 0>>;
@@ -282,7 +282,7 @@ template <stdx::ct_string name,
 using bkp_dr28_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d28", std::uint16_t, 15, 0>>;
@@ -294,7 +294,7 @@ template <stdx::ct_string name,
 using bkp_dr29_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d29", std::uint16_t, 15, 0>>;
@@ -306,7 +306,7 @@ template <stdx::ct_string name,
 using bkp_dr3_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d3", std::uint16_t, 15, 0>>;
@@ -318,7 +318,7 @@ template <stdx::ct_string name,
 using bkp_dr30_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d30", std::uint16_t, 15, 0>>;
@@ -330,7 +330,7 @@ template <stdx::ct_string name,
 using bkp_dr31_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d31", std::uint16_t, 15, 0>>;
@@ -342,7 +342,7 @@ template <stdx::ct_string name,
 using bkp_dr32_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d32", std::uint16_t, 15, 0>>;
@@ -354,7 +354,7 @@ template <stdx::ct_string name,
 using bkp_dr33_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d33", std::uint16_t, 15, 0>>;
@@ -366,7 +366,7 @@ template <stdx::ct_string name,
 using bkp_dr34_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d34", std::uint16_t, 15, 0>>;
@@ -378,7 +378,7 @@ template <stdx::ct_string name,
 using bkp_dr35_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d35", std::uint16_t, 15, 0>>;
@@ -390,7 +390,7 @@ template <stdx::ct_string name,
 using bkp_dr36_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d36", std::uint16_t, 15, 0>>;
@@ -402,7 +402,7 @@ template <stdx::ct_string name,
 using bkp_dr37_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d37", std::uint16_t, 15, 0>>;
@@ -414,7 +414,7 @@ template <stdx::ct_string name,
 using bkp_dr38_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d38", std::uint16_t, 15, 0>>;
@@ -426,7 +426,7 @@ template <stdx::ct_string name,
 using bkp_dr39_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d39", std::uint16_t, 15, 0>>;
@@ -438,7 +438,7 @@ template <stdx::ct_string name,
 using bkp_dr4_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d4", std::uint16_t, 15, 0>>;
@@ -450,7 +450,7 @@ template <stdx::ct_string name,
 using bkp_dr40_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d40", std::uint16_t, 15, 0>>;
@@ -462,7 +462,7 @@ template <stdx::ct_string name,
 using bkp_dr41_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d41", std::uint16_t, 15, 0>>;
@@ -474,7 +474,7 @@ template <stdx::ct_string name,
 using bkp_dr42_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d42", std::uint16_t, 15, 0>>;
@@ -486,7 +486,7 @@ template <stdx::ct_string name,
 using bkp_dr5_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d5", std::uint16_t, 15, 0>>;
@@ -498,7 +498,7 @@ template <stdx::ct_string name,
 using bkp_dr6_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d6", std::uint16_t, 15, 0>>;
@@ -510,7 +510,7 @@ template <stdx::ct_string name,
 using bkp_dr7_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d7", std::uint16_t, 15, 0>>;
@@ -522,7 +522,7 @@ template <stdx::ct_string name,
 using bkp_dr8_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d8", std::uint16_t, 15, 0>>;
@@ -534,7 +534,7 @@ template <stdx::ct_string name,
 using bkp_dr9_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"d9", std::uint16_t, 15, 0>>;
@@ -546,7 +546,7 @@ template <stdx::ct_string name,
 using bkp_rtccr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"asos", bool, 9, 9>,

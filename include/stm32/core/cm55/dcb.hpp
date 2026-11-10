@@ -13,7 +13,7 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using dhcsr_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"dbgkey", std::uint16_t, 31, 16>,
              groov::field<"s_restart_st", bool, 26, 26>,
@@ -39,7 +39,7 @@ using dhcsr_tt =
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using dcrsr_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::wo,
                             groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
                             groov::field<"regwnr", bool, 16, 16>,
@@ -49,14 +49,14 @@ using dcrsr_tt = groov::reg<Name,
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using dcrdr_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::rw,
                             groov::field<"dbgtmp", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using demcr_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::rw,
                             groov::field<"reserved3", std::uint8_t, 31, 25, common::access::ro>,
                             groov::field<"trcena", common::bit_enable, 24, 24>,
@@ -83,7 +83,7 @@ using demcr_tt = groov::reg<Name,
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using dscemcr_tt = groov::reg<Name,
                               std::uint32_t,
-                              Baseaddress + Offset,
+                              static_cast<std::uintptr_t>(Baseaddress + Offset),
                               common::access::wo,
                               groov::field<"reserved4", std::uint16_t, 31, 20, common::access::ro>,
                               groov::field<"clr_mon_req", common::bit_reset, 19, 19>,
@@ -99,7 +99,7 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using dauthctrl_tt =
   groov::reg<Name,
              std::uint32_t,
-             Baseaddress + Offset,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
              groov::field<"reserved1", std::uint32_t, 31, 11, common::access::ro>,
              groov::field<"uiden", common::bit_enable, 10, 10>,
@@ -114,7 +114,7 @@ using dauthctrl_tt =
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using dscsr_tt = groov::reg<Name,
                             std::uint32_t,
-                            Baseaddress + Offset,
+                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                             common::access::rw,
                             groov::field<"reserved1", std::uint16_t, 31, 18, common::access::ro>,
                             groov::field<"cdskey", bool, 17, 17>,

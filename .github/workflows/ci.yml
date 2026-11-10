@@ -6,6 +6,7 @@ on:
 
 env:
   ATFE_VERSION: 23.1.0
+  GNU_VERSION: 13.3.rel1
 
 jobs:
   headers:
@@ -51,3 +52,35 @@ jobs:
       # Budget: 7 GB per TU, the memory of a private-repo runner.
       - name: Compile ${{ matrix.family }} headers
         run: python3 scripts/check-headers.py build --family ${{ matrix.family }} --budget-gb 7 -j 2
+
+  # Arm GNU Toolchain (GCC 13, newlib-nano): the smoke image for the F103RC.
+  gnu:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install meson and ninja
+        run: pipx install meson==1.12.1 && pipx install ninja
+
+      - name: Prepare toolchain directory
+        run: sudo mkdir -p /opt/toolchain && sudo chown "$USER" /opt/toolchain
+
+      - name: Cache toolchain
+        id: toolchain
+        uses: actions/cache@v4
+        with:
+          path: /opt/toolchain/gnu-13
+          key: arm-gnu-${{ env.GNU_VERSION }}-x86_64
+
+      - name: Download toolchain
+        if: steps.toolchain.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /opt/toolchain/gnu-13
+          curl -fsSL "https://developer.arm.com/-/media/Files/downloads/gnu/${GNU_VERSION}/binrel/arm-gnu-toolchain-${GNU_VERSION}-x86_64-arm-none-eabi.tar.xz" \
+            | tar -xJ --strip-components=1 -C /opt/toolchain/gnu-13
+
+      - name: Configure, build and test
+        run: |
+          meson setup build --cross-file tests/data/toolchain-gnu.txt -Dioc="$PWD/tests/data/stm32F103RCtx.ioc"
+          meson compile -C build
+          meson test -C build --print-errorlogs

@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using sdio_acktimer_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 25, common::access::ro>,
                groov::field<"acktime", std::uint32_t, 24, 0>>;
@@ -24,7 +24,7 @@ template <stdx::ct_string name,
 using sdio_arg_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"cmdarg", std::uint32_t, 31, 0>>;
 
@@ -35,7 +35,7 @@ template <stdx::ct_string name,
 using sdio_clkcr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 15, common::access::ro>,
                groov::field<"hwfc_en", common::bit_enable, 14, 14>,
@@ -53,7 +53,7 @@ template <stdx::ct_string name,
 using sdio_clkcr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"selclkrx", std::uint8_t, 21, 20>,
@@ -74,7 +74,7 @@ template <stdx::ct_string name,
 using sdio_cmd_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 15, common::access::ro>,
                groov::field<"ce_atacmd", bool, 14, 14>,
@@ -94,7 +94,7 @@ template <stdx::ct_string name,
 using sdio_cmdr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 17, common::access::ro>,
                groov::field<"cmdsuspend", bool, 16, 16>,
@@ -116,7 +116,7 @@ template <stdx::ct_string name,
 using sdio_dcount_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint8_t, 31, 25>,
                groov::field<"datacount", std::uint32_t, 24, 0>>;
@@ -128,7 +128,7 @@ template <stdx::ct_string name,
 using sdio_dctrl_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
                groov::field<"sdioen", common::bit_enable, 11, 11>,
@@ -148,7 +148,7 @@ template <stdx::ct_string name,
 using sdio_dctrl_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
                groov::field<"sdioen", common::bit_enable, 11, 11>,
@@ -168,7 +168,7 @@ template <stdx::ct_string name,
 using sdio_dctrl_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 14, common::access::ro>,
                groov::field<"fiforst", common::bit_reset, 13, 13>,
@@ -189,7 +189,7 @@ template <stdx::ct_string name,
 using sdio_dlen_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 25, common::access::ro>,
                groov::field<"datalength", std::uint32_t, 24, 0>>;
@@ -201,7 +201,7 @@ template <stdx::ct_string name,
 using sdio_dtimer_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"datatime", std::uint32_t, 31, 0>>;
 
@@ -212,7 +212,7 @@ template <stdx::ct_string name,
 using sdio_fifo_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"fifodata", std::uint32_t, 31, 0>>;
 
@@ -223,7 +223,7 @@ template <stdx::ct_string name,
 using sdio_fifo_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"fif0data", std::uint32_t, 31, 0>>;
 
@@ -234,7 +234,7 @@ template <stdx::ct_string name,
 using sdio_fifocnt_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint8_t, 31, 24>,
                groov::field<"fif0count", std::uint32_t, 23, 0>>;
@@ -246,7 +246,7 @@ template <stdx::ct_string name,
 using sdio_fifocnt_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint8_t, 31, 24>,
                groov::field<"fifocount", std::uint32_t, 23, 0>>;
@@ -258,7 +258,7 @@ template <stdx::ct_string name,
 using sdio_fifor0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"fifodata", std::uint32_t, 31, 0>>;
 
@@ -269,7 +269,7 @@ template <stdx::ct_string name,
 using sdio_icr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"ceataendc", bool, 23, 23>,
@@ -294,7 +294,7 @@ template <stdx::ct_string name,
 using sdio_icr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"idmabtcc", bool, 28, 28>,
@@ -326,7 +326,7 @@ template <stdx::ct_string name,
 using sdio_idmabase0r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"idmabase0", std::uint32_t, 31, 0>>;
 
@@ -337,7 +337,7 @@ template <stdx::ct_string name,
 using sdio_idmabase1r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"idmabase1", std::uint32_t, 31, 0>>;
 
@@ -348,7 +348,7 @@ template <stdx::ct_string name,
 using sdio_idmabsizer_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 13, common::access::ro>,
                groov::field<"idmabndt", std::uint8_t, 12, 5>,
@@ -361,7 +361,7 @@ template <stdx::ct_string name,
 using sdio_idmactrlr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"idmabact", bool, 2, 2>,
@@ -375,7 +375,7 @@ template <stdx::ct_string name,
 using sdio_mask_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"ceatendie", common::bit_enable, 23, 23>,
@@ -410,7 +410,7 @@ template <stdx::ct_string name,
 using sdio_mask_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"ceataendie", common::bit_enable, 23, 23>,
@@ -445,7 +445,7 @@ template <stdx::ct_string name,
 using sdio_maskr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"idmabtcie", common::bit_enable, 28, 28>,
@@ -483,7 +483,7 @@ template <stdx::ct_string name,
 using sdio_power_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"pwrctrl", std::uint8_t, 1, 0>>;
@@ -495,7 +495,7 @@ template <stdx::ct_string name,
 using sdio_power_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
                groov::field<"dirpol", bool, 4, 4>,
@@ -510,7 +510,7 @@ template <stdx::ct_string name,
 using sdio_resp2_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"cardstatus2", std::uint32_t, 31, 0>>;
 
@@ -521,7 +521,7 @@ template <stdx::ct_string name,
 using sdio_resp3_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"cardstatus3", std::uint32_t, 31, 0>>;
 
@@ -532,7 +532,7 @@ template <stdx::ct_string name,
 using sdio_resp4_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"cardstatus4", std::uint32_t, 31, 0>>;
 
@@ -543,7 +543,7 @@ template <stdx::ct_string name,
 using sdio_respcmd_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 6>,
                groov::field<"respcmd", std::uint8_t, 5, 0>>;
@@ -555,7 +555,7 @@ template <stdx::ct_string name,
 using sdio_respi1_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"cardstatus1", std::uint32_t, 31, 0>>;
 
@@ -566,7 +566,7 @@ template <stdx::ct_string name,
 using sdio_sta_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint8_t, 31, 24>,
                groov::field<"ceataend", bool, 23, 23>,
@@ -601,7 +601,7 @@ template <stdx::ct_string name,
 using sdio_star_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint8_t, 31, 29>,
                groov::field<"idmabtc", bool, 28, 28>,

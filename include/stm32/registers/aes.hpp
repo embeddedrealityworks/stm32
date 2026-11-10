@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using aes_aes_cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
@@ -40,7 +40,7 @@ template <stdx::ct_string name,
 using aes_aes_cr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"iprst", common::bit_reset, 31, 31>,
                groov::field<"reserved4", std::uint8_t, 30, 26, common::access::ro>,
@@ -67,7 +67,7 @@ template <stdx::ct_string name,
 using aes_aes_cr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"iprst", common::bit_reset, 31, 31>,
                groov::field<"reserved4", std::uint8_t, 30, 26, common::access::ro>,
@@ -94,7 +94,7 @@ template <stdx::ct_string name,
 using aes_aes_cr_v3_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"iprst", common::bit_reset, 31, 31>,
                groov::field<"reserved4", std::uint8_t, 30, 24, common::access::ro>,
@@ -120,7 +120,7 @@ template <stdx::ct_string name,
 using aes_aes_cr_v4_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
@@ -148,7 +148,7 @@ template <stdx::ct_string name,
 using aes_aes_dinr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"din", std::uint32_t, 31, 0>>;
 
@@ -159,7 +159,7 @@ template <stdx::ct_string name,
 using aes_aes_dinr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"din", std::uint32_t, 31, 0>>;
 
@@ -170,7 +170,7 @@ template <stdx::ct_string name,
 using aes_aes_dinr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"din", std::uint32_t, 31, 0, common::access::wo>>;
 
@@ -181,7 +181,7 @@ template <stdx::ct_string name,
 using aes_aes_dinr_v3_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"dinr", std::uint32_t, 31, 0>>;
 
@@ -192,7 +192,7 @@ template <stdx::ct_string name,
 using aes_aes_doutr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"dout", std::uint32_t, 31, 0, common::access::ro>>;
 
@@ -203,7 +203,7 @@ template <stdx::ct_string name,
 using aes_aes_doutr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"dout", std::uint32_t, 31, 0>>;
 
@@ -214,7 +214,7 @@ template <stdx::ct_string name,
 using aes_aes_doutr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"doutr", std::uint32_t, 31, 0>>;
 
@@ -225,7 +225,7 @@ template <stdx::ct_string name,
 using aes_aes_icr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"keif", bool, 2, 2>,
@@ -239,7 +239,7 @@ template <stdx::ct_string name,
 using aes_aes_icr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"keif", bool, 2, 2, common::access::wo>,
@@ -253,7 +253,7 @@ template <stdx::ct_string name,
 using aes_aes_ier_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"keie", common::bit_enable, 2, 2>,
@@ -267,7 +267,7 @@ template <stdx::ct_string name,
 using aes_aes_isr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
                groov::field<"keif", bool, 2, 2>,
@@ -281,7 +281,7 @@ template <stdx::ct_string name,
 using aes_aes_isr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"keif", bool, 2, 2, common::access::ro>,
@@ -295,7 +295,7 @@ template <stdx::ct_string name,
 using aes_aes_ivr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ivi", std::uint32_t, 31, 0>>;
 
@@ -306,7 +306,7 @@ template <stdx::ct_string name,
 using aes_aes_keyr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"key", std::uint32_t, 31, 0>>;
 
@@ -317,7 +317,7 @@ template <stdx::ct_string name,
 using aes_aes_keyr0_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"key", std::uint32_t, 31, 0>>;
 
@@ -328,7 +328,7 @@ template <stdx::ct_string name,
 using aes_aes_keyr0_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"key", std::uint32_t, 31, 0, common::access::wo>>;
 
@@ -339,7 +339,7 @@ template <stdx::ct_string name,
 using aes_aes_sr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"busy", bool, 3, 3, common::access::ro>,
@@ -354,7 +354,7 @@ template <stdx::ct_string name,
 using aes_aes_sr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint32_t, 31, 8>,
                groov::field<"keyvalid", bool, 7, 7>,
@@ -371,7 +371,7 @@ template <stdx::ct_string name,
 using aes_aes_sr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"keyvalid", bool, 7, 7, common::access::ro>,
@@ -388,7 +388,7 @@ template <stdx::ct_string name,
 using aes_aes_sr_v3_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"keyvalid", bool, 7, 7, common::access::ro>,
@@ -405,7 +405,7 @@ template <stdx::ct_string name,
 using aes_aes_sr_v4_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
                groov::field<"busy", bool, 3, 3>,
@@ -420,7 +420,7 @@ template <stdx::ct_string name,
 using aes_aes_susp0r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"susp", std::uint32_t, 31, 0>>;
 
@@ -431,7 +431,7 @@ template <stdx::ct_string name,
 using aes_cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 13, common::access::ro>,
                groov::field<"dmaouten", common::bit_enable, 12, 12>,
@@ -452,7 +452,7 @@ template <stdx::ct_string name,
 using aes_cr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 19, common::access::ro>,
                groov::field<"keysize", bool, 18, 18>,
@@ -478,7 +478,7 @@ template <stdx::ct_string name,
 using aes_cr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
@@ -506,7 +506,7 @@ template <stdx::ct_string name,
 using aes_cr_v3_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
@@ -534,7 +534,7 @@ template <stdx::ct_string name,
 using aes_cr_v4_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
@@ -562,7 +562,7 @@ template <stdx::ct_string name,
 using aes_cr_v5_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"iprst", common::bit_reset, 31, 31>,
                groov::field<"reserved4", std::uint8_t, 30, 26, common::access::ro>,
@@ -589,7 +589,7 @@ template <stdx::ct_string name,
 using aes_dinr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_dinr", std::uint32_t, 31, 0>>;
 
@@ -600,7 +600,7 @@ template <stdx::ct_string name,
 using aes_dinr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"dinr", std::uint32_t, 31, 0>>;
 
@@ -611,7 +611,7 @@ template <stdx::ct_string name,
 using aes_dinr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"din", std::uint32_t, 31, 0>>;
 
@@ -622,7 +622,7 @@ template <stdx::ct_string name,
 using aes_dinr_v3_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"din", std::uint32_t, 31, 0>>;
 
@@ -633,7 +633,7 @@ template <stdx::ct_string name,
 using aes_doutr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"aes_doutr", std::uint32_t, 31, 0>>;
 
@@ -644,7 +644,7 @@ template <stdx::ct_string name,
 using aes_doutr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"doutr", std::uint32_t, 31, 0>>;
 
@@ -655,7 +655,7 @@ template <stdx::ct_string name,
 using aes_doutr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"dout", std::uint32_t, 31, 0>>;
 
@@ -666,7 +666,7 @@ template <stdx::ct_string name,
 using aes_doutr_v3_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"aes_dout", std::uint32_t, 31, 0>>;
 
@@ -677,7 +677,7 @@ template <stdx::ct_string name,
 using aes_hwcfr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
                groov::field<"cfg4", std::uint8_t, 15, 12>,
@@ -692,7 +692,7 @@ template <stdx::ct_string name,
 using aes_icr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"keif", bool, 2, 2>,
@@ -706,7 +706,7 @@ template <stdx::ct_string name,
 using aes_ier_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"keie", common::bit_enable, 2, 2>,
@@ -720,7 +720,7 @@ template <stdx::ct_string name,
 using aes_ier_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"rngeie", common::bit_enable, 3, 3>,
@@ -735,7 +735,7 @@ template <stdx::ct_string name,
 using aes_ipidr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"id", std::uint32_t, 31, 0>>;
 
@@ -746,7 +746,7 @@ template <stdx::ct_string name,
 using aes_isr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
                groov::field<"keif", bool, 2, 2>,
@@ -760,7 +760,7 @@ template <stdx::ct_string name,
 using aes_isr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
                groov::field<"rngeif", bool, 3, 3>,
@@ -775,7 +775,7 @@ template <stdx::ct_string name,
 using aes_ivr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_ivr0", std::uint32_t, 31, 0>>;
 
@@ -786,7 +786,7 @@ template <stdx::ct_string name,
 using aes_ivr0_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ivr0", std::uint32_t, 31, 0>>;
 
@@ -797,7 +797,7 @@ template <stdx::ct_string name,
 using aes_ivr0_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ivi", std::uint32_t, 31, 0>>;
 
@@ -808,7 +808,7 @@ template <stdx::ct_string name,
 using aes_ivr1_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_ivr1", std::uint32_t, 31, 0>>;
 
@@ -819,7 +819,7 @@ template <stdx::ct_string name,
 using aes_ivr1_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ivr1", std::uint32_t, 31, 0>>;
 
@@ -830,7 +830,7 @@ template <stdx::ct_string name,
 using aes_ivr2_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_ivr2", std::uint32_t, 31, 0>>;
 
@@ -841,7 +841,7 @@ template <stdx::ct_string name,
 using aes_ivr2_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ivr2", std::uint32_t, 31, 0>>;
 
@@ -852,7 +852,7 @@ template <stdx::ct_string name,
 using aes_ivr3_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_ivr3", std::uint32_t, 31, 0>>;
 
@@ -863,7 +863,7 @@ template <stdx::ct_string name,
 using aes_ivr3_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"ivr3", std::uint32_t, 31, 0>>;
 
@@ -874,7 +874,7 @@ template <stdx::ct_string name,
 using aes_keyr0_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_keyr0", std::uint32_t, 31, 0>>;
 
@@ -885,7 +885,7 @@ template <stdx::ct_string name,
 using aes_keyr0_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"keyr0", std::uint32_t, 31, 0>>;
 
@@ -896,7 +896,7 @@ template <stdx::ct_string name,
 using aes_keyr0_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"key", std::uint32_t, 31, 0>>;
 
@@ -907,7 +907,7 @@ template <stdx::ct_string name,
 using aes_keyr0_v3_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"aes_keyr0", std::uint32_t, 31, 0>>;
 
@@ -918,7 +918,7 @@ template <stdx::ct_string name,
 using aes_keyr1_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_keyr1", std::uint32_t, 31, 0>>;
 
@@ -929,7 +929,7 @@ template <stdx::ct_string name,
 using aes_keyr1_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"keyr1", std::uint32_t, 31, 0>>;
 
@@ -940,7 +940,7 @@ template <stdx::ct_string name,
 using aes_keyr1_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"aes_keyr1", std::uint32_t, 31, 0>>;
 
@@ -951,7 +951,7 @@ template <stdx::ct_string name,
 using aes_keyr2_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_keyr2", std::uint32_t, 31, 0>>;
 
@@ -962,7 +962,7 @@ template <stdx::ct_string name,
 using aes_keyr2_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"keyr2", std::uint32_t, 31, 0>>;
 
@@ -973,7 +973,7 @@ template <stdx::ct_string name,
 using aes_keyr2_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"keyr", std::uint32_t, 31, 0>>;
 
@@ -984,7 +984,7 @@ template <stdx::ct_string name,
 using aes_keyr2_v3_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"aes_keyr2", std::uint32_t, 31, 0>>;
 
@@ -995,7 +995,7 @@ template <stdx::ct_string name,
 using aes_keyr3_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_keyr3", std::uint32_t, 31, 0>>;
 
@@ -1006,7 +1006,7 @@ template <stdx::ct_string name,
 using aes_keyr3_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"keyr3", std::uint32_t, 31, 0>>;
 
@@ -1017,7 +1017,7 @@ template <stdx::ct_string name,
 using aes_keyr3_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"aes_keyr3", std::uint32_t, 31, 0>>;
 
@@ -1028,7 +1028,7 @@ template <stdx::ct_string name,
 using aes_keyr4_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_keyr4", std::uint32_t, 31, 0>>;
 
@@ -1039,7 +1039,7 @@ template <stdx::ct_string name,
 using aes_keyr4_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"key", std::uint32_t, 31, 0>>;
 
@@ -1050,7 +1050,7 @@ template <stdx::ct_string name,
 using aes_keyr4_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"aes_keyr4", std::uint32_t, 31, 0>>;
 
@@ -1061,7 +1061,7 @@ template <stdx::ct_string name,
 using aes_keyr5_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_keyr5", std::uint32_t, 31, 0>>;
 
@@ -1072,7 +1072,7 @@ template <stdx::ct_string name,
 using aes_keyr5_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"aes_keyr5", std::uint32_t, 31, 0>>;
 
@@ -1083,7 +1083,7 @@ template <stdx::ct_string name,
 using aes_keyr6_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_keyr6", std::uint32_t, 31, 0>>;
 
@@ -1094,7 +1094,7 @@ template <stdx::ct_string name,
 using aes_keyr6_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"aes_keyr6", std::uint32_t, 31, 0>>;
 
@@ -1105,7 +1105,7 @@ template <stdx::ct_string name,
 using aes_keyr7_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_keyr7", std::uint32_t, 31, 0>>;
 
@@ -1116,7 +1116,7 @@ template <stdx::ct_string name,
 using aes_keyr7_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"aes_keyr7", std::uint32_t, 31, 0>>;
 
@@ -1127,7 +1127,7 @@ template <stdx::ct_string name,
 using aes_sr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
                groov::field<"wrerr", bool, 2, 2>,
@@ -1141,7 +1141,7 @@ template <stdx::ct_string name,
 using aes_sr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
                groov::field<"busy", bool, 3, 3>,
@@ -1156,7 +1156,7 @@ template <stdx::ct_string name,
 using aes_sr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 8>,
                groov::field<"keyvalid", bool, 7, 7>,
@@ -1173,7 +1173,7 @@ template <stdx::ct_string name,
 using aes_susp0r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_susp0r", std::uint32_t, 31, 0>>;
 
@@ -1184,7 +1184,7 @@ template <stdx::ct_string name,
 using aes_susp0r_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"susp", std::uint32_t, 31, 0>>;
 
@@ -1195,7 +1195,7 @@ template <stdx::ct_string name,
 using aes_susp0r_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"susp0", std::uint32_t, 31, 0>>;
 
@@ -1206,7 +1206,7 @@ template <stdx::ct_string name,
 using aes_susp0r_v3_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"susp0", std::uint32_t, 31, 0>>;
 
@@ -1217,7 +1217,7 @@ template <stdx::ct_string name,
 using aes_susp1r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_susp1r", std::uint32_t, 31, 0>>;
 
@@ -1228,7 +1228,7 @@ template <stdx::ct_string name,
 using aes_susp1r_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"susp1", std::uint32_t, 31, 0>>;
 
@@ -1239,7 +1239,7 @@ template <stdx::ct_string name,
 using aes_susp1r_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"susp1", std::uint32_t, 31, 0>>;
 
@@ -1250,7 +1250,7 @@ template <stdx::ct_string name,
 using aes_susp2r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_susp2r", std::uint32_t, 31, 0>>;
 
@@ -1261,7 +1261,7 @@ template <stdx::ct_string name,
 using aes_susp2r_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"susp2", std::uint32_t, 31, 0>>;
 
@@ -1272,7 +1272,7 @@ template <stdx::ct_string name,
 using aes_susp2r_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"susp2", std::uint32_t, 31, 0>>;
 
@@ -1283,7 +1283,7 @@ template <stdx::ct_string name,
 using aes_susp3r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_susp3r", std::uint32_t, 31, 0>>;
 
@@ -1294,7 +1294,7 @@ template <stdx::ct_string name,
 using aes_susp3r_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"susp3", std::uint32_t, 31, 0>>;
 
@@ -1305,7 +1305,7 @@ template <stdx::ct_string name,
 using aes_susp3r_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"susp3", std::uint32_t, 31, 0>>;
 
@@ -1316,7 +1316,7 @@ template <stdx::ct_string name,
 using aes_susp4r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_susp4r", std::uint32_t, 31, 0>>;
 
@@ -1327,7 +1327,7 @@ template <stdx::ct_string name,
 using aes_susp4r_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"susp4", std::uint32_t, 31, 0>>;
 
@@ -1338,7 +1338,7 @@ template <stdx::ct_string name,
 using aes_susp4r_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"susp4", std::uint32_t, 31, 0>>;
 
@@ -1349,7 +1349,7 @@ template <stdx::ct_string name,
 using aes_susp5r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_susp5r", std::uint32_t, 31, 0>>;
 
@@ -1360,7 +1360,7 @@ template <stdx::ct_string name,
 using aes_susp5r_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"susp5", std::uint32_t, 31, 0>>;
 
@@ -1371,7 +1371,7 @@ template <stdx::ct_string name,
 using aes_susp5r_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"susp5", std::uint32_t, 31, 0>>;
 
@@ -1382,7 +1382,7 @@ template <stdx::ct_string name,
 using aes_susp6r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_susp6r", std::uint32_t, 31, 0>>;
 
@@ -1393,7 +1393,7 @@ template <stdx::ct_string name,
 using aes_susp6r_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"susp6", std::uint32_t, 31, 0>>;
 
@@ -1404,7 +1404,7 @@ template <stdx::ct_string name,
 using aes_susp6r_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"susp6", std::uint32_t, 31, 0>>;
 
@@ -1415,7 +1415,7 @@ template <stdx::ct_string name,
 using aes_susp7r_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"aes_susp7r", std::uint32_t, 31, 0>>;
 
@@ -1426,7 +1426,7 @@ template <stdx::ct_string name,
 using aes_susp7r_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"susp7", std::uint32_t, 31, 0>>;
 
@@ -1437,7 +1437,7 @@ template <stdx::ct_string name,
 using aes_susp7r_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"susp7", std::uint32_t, 31, 0>>;
 
@@ -1448,7 +1448,7 @@ template <stdx::ct_string name,
 using aes_verr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 8>,
                groov::field<"majrev", std::uint8_t, 7, 4>,

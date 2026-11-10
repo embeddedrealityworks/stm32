@@ -1,0 +1,33 @@
+[constants]
+toolchain = '/opt/toolchain/gnu-13'
+prefix = toolchain / 'bin/arm-none-eabi-'
+# -mcpu/-mfpu/-mfloat-abi are added by meson.build from the .ioc part.
+link_args = ['-nostartfiles', '--specs=nano.specs', '--specs=nosys.specs']
+
+[built-in options]
+c_link_args = link_args
+cpp_link_args = link_args
+
+[host_machine]
+cpu = 'cortex-m'
+cpu_family = 'arm'
+endian = 'little'
+system = 'baremetal'
+subsystem = 'none'
+kernel = 'none'
+
+[binaries]
+c = prefix + 'gcc'
+cpp = prefix + 'g++'
+ar = prefix + 'gcc-ar'
+strip = prefix + 'strip'
+ranlib = prefix + 'gcc-ranlib'
+nm = prefix + 'gcc-nm'
+size = prefix + 'size'
+objdump = prefix + 'objdump'
+objcopy = prefix + 'objcopy'
+readelf = prefix + 'readelf'
+addr2line = prefix + 'addr2line'
+
+[properties]
+needs_exe_wrapper = true

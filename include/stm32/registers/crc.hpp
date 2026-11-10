@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using crc_cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"rev_out", bool, 7, 7>,
@@ -28,7 +28,7 @@ template <stdx::ct_string name,
 using crc_cr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
                groov::field<"reset", bool, 0, 0>>;
@@ -40,7 +40,7 @@ template <stdx::ct_string name,
 using crc_cr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
                groov::field<"cr", bool, 0, 0>>;
@@ -52,7 +52,7 @@ template <stdx::ct_string name,
 using crc_cr_v3_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"rev_out", bool, 7, 7>,
@@ -68,7 +68,7 @@ template <stdx::ct_string name,
 using crc_cr_v4_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"rev_out", bool, 7, 7>,
@@ -84,7 +84,7 @@ template <stdx::ct_string name,
 using crc_crc_cr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"rev_out", bool, 7, 7>,
@@ -100,7 +100,7 @@ template <stdx::ct_string name,
 using crc_crc_cr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 11, common::access::ro>,
                groov::field<"rtype_out", bool, 10, 10>,
@@ -118,7 +118,7 @@ template <stdx::ct_string name,
 using crc_crc_dr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"dr", std::uint32_t, 31, 0>>;
 
@@ -129,7 +129,7 @@ template <stdx::ct_string name,
 using crc_crc_idr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"gpdr", std::uint32_t, 31, 0>>;
 
@@ -140,7 +140,7 @@ template <stdx::ct_string name,
 using crc_crc_idr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"idr", std::uint32_t, 31, 0>>;
 
@@ -151,7 +151,7 @@ template <stdx::ct_string name,
 using crc_crc_init_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"crc_init", std::uint32_t, 31, 0>>;
 
@@ -162,7 +162,7 @@ template <stdx::ct_string name,
 using crc_crc_init_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"init", std::uint32_t, 31, 0>>;
 
@@ -173,7 +173,7 @@ template <stdx::ct_string name,
 using crc_crc_pol_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"pol", std::uint32_t, 31, 0>>;
 
@@ -184,7 +184,7 @@ template <stdx::ct_string name,
 using crc_dr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"dr", std::uint32_t, 31, 0>>;
 
@@ -195,7 +195,7 @@ template <stdx::ct_string name,
 using crc_dr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"data_register", std::uint32_t, 31, 0>>;
 
@@ -206,7 +206,7 @@ template <stdx::ct_string name,
 using crc_idr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"idr", std::uint8_t, 7, 0>>;
@@ -218,7 +218,7 @@ template <stdx::ct_string name,
 using crc_idr_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"idr", std::uint32_t, 31, 0>>;
 
@@ -229,7 +229,7 @@ template <stdx::ct_string name,
 using crc_idr_v2_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 7, common::access::ro>,
                groov::field<"independent_data_register", std::uint8_t, 6, 0>>;
@@ -241,7 +241,7 @@ template <stdx::ct_string name,
 using crc_init_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"init", std::uint32_t, 31, 0>>;
 
@@ -252,7 +252,7 @@ template <stdx::ct_string name,
 using crc_init_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"crc_init", std::uint32_t, 31, 0>>;
 
@@ -263,7 +263,7 @@ template <stdx::ct_string name,
 using crc_pol_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"pol", std::uint32_t, 31, 0>>;
 
@@ -274,7 +274,7 @@ template <stdx::ct_string name,
 using crc_pol_v1_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"polynomialcoefficients", std::uint32_t, 31, 0>>;
 

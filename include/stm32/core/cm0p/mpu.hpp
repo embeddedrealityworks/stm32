@@ -12,7 +12,7 @@ namespace erworks::stm32::core::mpu {
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using type_tt = groov::reg<Name,
                            std::uint32_t,
-                           Baseaddress + Offset,
+                           static_cast<std::uintptr_t>(Baseaddress + Offset),
                            common::access::ro,
                            groov::field<"reserved0", std::uint8_t, 31, 24>,
                            groov::field<"iregion", std::uint8_t, 23, 16>,
@@ -24,7 +24,7 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using ctrl_tt = groov::reg<
   Name,
   std::uint32_t,
-  Baseaddress + Offset,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
   groov::field<"privdefena", common::bit_enable, 2, 2>,
@@ -35,7 +35,7 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using rnr_tt = groov::reg<
   Name,
   std::uint32_t,
-  Baseaddress + Offset,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
   groov::field<"region", std::uint8_t, 7, 0>>;
@@ -43,7 +43,7 @@ using rnr_tt = groov::reg<
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using rbar_tt = groov::reg<Name,
                            std::uint32_t,
-                           Baseaddress + Offset,
+                           static_cast<std::uintptr_t>(Baseaddress + Offset),
                            common::access::rw,
                            groov::field<"addr", std::uint32_t, 31, 8>,
                            groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
@@ -54,7 +54,7 @@ template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using rasr_tt = groov::reg<
   Name,
   std::uint32_t,
-  Baseaddress + Offset,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"reserved0", std::uint8_t, 31, 29, common::access::ro>,
   groov::field<"xn", bool, 28, 28>,

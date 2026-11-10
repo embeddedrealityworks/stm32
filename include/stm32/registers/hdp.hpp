@@ -12,7 +12,7 @@ template <stdx::ct_string name,
 using hdp_hdp_ctrl_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
                groov::field<"en", common::bit_enable, 0, 0>>;
@@ -24,7 +24,7 @@ template <stdx::ct_string name,
 using hdp_hdp_gpoclr_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"hdpgpoclr", std::uint8_t, 7, 0, common::access::wo>>;
@@ -36,7 +36,7 @@ template <stdx::ct_string name,
 using hdp_hdp_gposet_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"hdpgposet", std::uint8_t, 7, 0, common::access::wo>>;
@@ -48,7 +48,7 @@ template <stdx::ct_string name,
 using hdp_hdp_gpoval_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"hdpgpoval", std::uint8_t, 7, 0>>;
@@ -60,7 +60,7 @@ template <stdx::ct_string name,
 using hdp_hdp_mux_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"mux7", std::uint8_t, 31, 28>,
                groov::field<"mux6", std::uint8_t, 27, 24>,
@@ -78,7 +78,7 @@ template <stdx::ct_string name,
 using hdp_hdp_val_v0_tt =
   groov::reg<name,
              std::uint32_t,
-             baseaddress + offset,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"hdpval", std::uint8_t, 7, 0, common::access::ro>>;
