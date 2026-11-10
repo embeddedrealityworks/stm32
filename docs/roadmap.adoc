@@ -238,7 +238,8 @@ fail when mixed with `import` (redefined concepts, `make_spec` not found).
 
 * Get `.github/workflows/ci.yml` green on GitHub. It is written but has not run
   yet. It configures, builds and runs `meson test` (generator and ioc-parse
-  self-checks, smoke image) for the Nucleo-64 F103RB and F411RE with both
+  self-checks, smoke image, and `tests/blinky.cpp` toggling the PA5 user LED)
+  for the Nucleo-64 F103RB and F411RE with both
   toolchains: LLVM (ATfE 23.1.0) and Arm GNU 13.3.rel1. Headers are regenerated
   by hand (`svd2groov.py svd/*.svd -o include/stm32 --src-output src`), and
   `scripts/check-headers.py` (every aggregate with every instance) is run by

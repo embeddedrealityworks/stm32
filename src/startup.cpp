@@ -106,6 +106,9 @@ std::__libcpp_verbose_abort(char const *, ...) noexcept {
                                              char const *) noexcept {
   __builtin_trap();
 }
+// libstdc++ calls abort() for exceptions when they are off (bad_variant_access);
+// newlib's raises a signal, which needs _kill and _getpid.
+extern "C" [[noreturn]] void abort() { __builtin_trap(); }
 #endif
 
 // NOLINTEND:(*-identifier-naming)
