@@ -305,7 +305,7 @@ using dfsdm_dfsdm0_fcr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 15, 8, common::access::ro>,
                groov::field<"iosr", std::uint8_t, 7, 0>>;
 
-// DFSDM0_ICR: stm32f412::DFSDM, stm32f413::DFSDM2, stm32f413::DFSDM1 and 50 more
+// DFSDM0_ICR: stm32f412::DFSDM, stm32f767::DFSDM, stm32f768::DFSDM and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -314,11 +314,11 @@ using dfsdm_dfsdm0_icr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"clrscdf", std::uint8_t, 31, 24>,
-               groov::field<"clrckabf", std::uint8_t, 23, 16>,
+               groov::field<"clrscdf", std::uint8_t, 31, 24, common::access::w1c>,
+               groov::field<"clrckabf", std::uint8_t, 23, 16, common::access::w1c>,
                groov::field<"reserved1", std::uint16_t, 15, 4, common::access::ro>,
-               groov::field<"clrrovrf", bool, 3, 3>,
-               groov::field<"clrjovrf", bool, 2, 2>,
+               groov::field<"clrrovrf", bool, 3, 3, common::access::w1c>,
+               groov::field<"clrjovrf", bool, 2, 2, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // DFSDM0_ISR: stm32f412::DFSDM, stm32f413::DFSDM2, stm32f413::DFSDM1 and 50 more
@@ -717,5 +717,21 @@ using dfsdm_dfsdm_flt0rdatar_v0_tt =
                groov::field<"rpend", bool, 4, 4, common::access::ro>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"rdatach", std::uint8_t, 2, 0, common::access::ro>>;
+
+// FLT0ICR: stm32f413::DFSDM2, stm32f413::DFSDM1, stm32f423::DFSDM2 and 42 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using dfsdm_flt0icr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             static_cast<std::uintptr_t>(baseaddress + offset),
+             common::access::rw,
+               groov::field<"clrscdf", std::uint8_t, 31, 24>,
+               groov::field<"clrckabf", std::uint8_t, 23, 16>,
+               groov::field<"reserved1", std::uint16_t, 15, 4, common::access::ro>,
+               groov::field<"clrrovrf", bool, 3, 3>,
+               groov::field<"clrjovrf", bool, 2, 2>,
+               groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 } // namespace erworks::stm32::registers

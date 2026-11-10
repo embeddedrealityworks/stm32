@@ -25,7 +25,7 @@ using rc_w0 = groov::w::zero_to_clear;
 // BS).
 using w1s = groov::write_only<groov::w::one_to_set>;
 // Write-only, writing 1 clears something elsewhere; 0 has no effect (GPIO BSRR
-// BR, DMA IFCR, EXTI PR on families where it is write-only).
+// BR, DMA IFCR, interrupt clear registers).
 using w1c = groov::write_only<groov::w::one_to_clear>;
 
 // Toggle by writing 1; writing 0 has no effect (USB EPR DTOG and STAT, "t" and

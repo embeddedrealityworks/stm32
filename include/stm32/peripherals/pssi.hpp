@@ -48,7 +48,7 @@ using pssi_v3_t =
                registers::pssi_ris_v0_tt<"ris", baseaddress, 0x8>,
                registers::pssi_ier_v0_tt<"ier", baseaddress, 0xc>,
                registers::pssi_mis_v0_tt<"mis", baseaddress, 0x10>,
-               registers::pssi_icr_v0_tt<"icr", baseaddress, 0x14>,
+               registers::pssi_pssi_icr_v0_tt<"icr", baseaddress, 0x14>,
                registers::pssi_dr_v0_tt<"dr", baseaddress, 0x28>>;
 
 } // namespace erworks::stm32::peripherals

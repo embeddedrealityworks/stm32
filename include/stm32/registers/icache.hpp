@@ -93,11 +93,11 @@ using icache_icache_fcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"cerrf", bool, 2, 2, common::access::wo>,
-               groov::field<"cbsyendf", common::bit_nready, 1, 1, common::access::wo>,
+               groov::field<"cerrf", bool, 2, 2, common::access::w1c>,
+               groov::field<"cbsyendf", common::bit_nready, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
-// ICACHE_FCR: stm32h523::ICACHE, stm32h523::ICACHE_S, stm32h533::ICACHE and 13 more
+// ICACHE_FCR: stm32h523::ICACHE, stm32h523::ICACHE_S, stm32h533::ICACHE and 37 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -107,22 +107,8 @@ using icache_icache_fcr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"cerrf", bool, 2, 2>,
-               groov::field<"cbsyendf", common::bit_nready, 1, 1>,
-               groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
-
-// ICACHE_FCR: stm32l552::ICache, stm32l552::SEC_ICache, stm32l562::ICache and 21 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using icache_icache_fcr_v2_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::wo,
-               groov::field<"reserved1", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"cerrf", bool, 2, 2>,
-               groov::field<"cbsyendf", common::bit_nready, 1, 1>,
+               groov::field<"cerrf", bool, 2, 2, common::access::w1c>,
+               groov::field<"cbsyendf", common::bit_nready, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // ICACHE_HMONR: stm32h503::ICACHE, stm32h562::ICACHE, stm32h562::SEC_ICACHE and 21 more

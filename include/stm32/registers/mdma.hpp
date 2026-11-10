@@ -94,11 +94,11 @@ using mdma_mdma_c0ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cltcif0", bool, 4, 4>,
-               groov::field<"cbtif0", bool, 3, 3>,
-               groov::field<"cbrtif0", bool, 2, 2>,
-               groov::field<"cctcif0", bool, 1, 1>,
-               groov::field<"cteif0", bool, 0, 0>>;
+               groov::field<"cltcif0", bool, 4, 4, common::access::w1c>,
+               groov::field<"cbtif0", bool, 3, 3, common::access::w1c>,
+               groov::field<"cbrtif0", bool, 2, 2, common::access::w1c>,
+               groov::field<"cctcif0", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif0", bool, 0, 0, common::access::w1c>>;
 
 // MDMA_C0ISR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more
 template <stdx::ct_string name,
@@ -211,11 +211,11 @@ using mdma_mdma_c10ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cltcif10", bool, 4, 4>,
-               groov::field<"cbtif10", bool, 3, 3>,
-               groov::field<"cbrtif10", bool, 2, 2>,
-               groov::field<"cctcif10", bool, 1, 1>,
-               groov::field<"cteif10", bool, 0, 0>>;
+               groov::field<"cltcif10", bool, 4, 4, common::access::w1c>,
+               groov::field<"cbtif10", bool, 3, 3, common::access::w1c>,
+               groov::field<"cbrtif10", bool, 2, 2, common::access::w1c>,
+               groov::field<"cctcif10", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif10", bool, 0, 0, common::access::w1c>>;
 
 // MDMA_C10ISR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more
 template <stdx::ct_string name,
@@ -245,11 +245,11 @@ using mdma_mdma_c11ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cltcif11", bool, 4, 4>,
-               groov::field<"cbtif11", bool, 3, 3>,
-               groov::field<"cbrtif11", bool, 2, 2>,
-               groov::field<"cctcif11", bool, 1, 1>,
-               groov::field<"cteif11", bool, 0, 0>>;
+               groov::field<"cltcif11", bool, 4, 4, common::access::w1c>,
+               groov::field<"cbtif11", bool, 3, 3, common::access::w1c>,
+               groov::field<"cbrtif11", bool, 2, 2, common::access::w1c>,
+               groov::field<"cctcif11", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif11", bool, 0, 0, common::access::w1c>>;
 
 // MDMA_C11ISR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more
 template <stdx::ct_string name,
@@ -279,11 +279,11 @@ using mdma_mdma_c12ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cltcif12", bool, 4, 4>,
-               groov::field<"cbtif12", bool, 3, 3>,
-               groov::field<"cbrtif12", bool, 2, 2>,
-               groov::field<"cctcif12", bool, 1, 1>,
-               groov::field<"cteif12", bool, 0, 0>>;
+               groov::field<"cltcif12", bool, 4, 4, common::access::w1c>,
+               groov::field<"cbtif12", bool, 3, 3, common::access::w1c>,
+               groov::field<"cbrtif12", bool, 2, 2, common::access::w1c>,
+               groov::field<"cctcif12", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif12", bool, 0, 0, common::access::w1c>>;
 
 // MDMA_C12ISR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more
 template <stdx::ct_string name,
@@ -313,11 +313,11 @@ using mdma_mdma_c13ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cltcif13", bool, 4, 4>,
-               groov::field<"cbtif13", bool, 3, 3>,
-               groov::field<"cbrtif13", bool, 2, 2>,
-               groov::field<"cctcif13", bool, 1, 1>,
-               groov::field<"cteif13", bool, 0, 0>>;
+               groov::field<"cltcif13", bool, 4, 4, common::access::w1c>,
+               groov::field<"cbtif13", bool, 3, 3, common::access::w1c>,
+               groov::field<"cbrtif13", bool, 2, 2, common::access::w1c>,
+               groov::field<"cctcif13", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif13", bool, 0, 0, common::access::w1c>>;
 
 // MDMA_C13ISR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more
 template <stdx::ct_string name,
@@ -347,11 +347,11 @@ using mdma_mdma_c14ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cltcif14", bool, 4, 4>,
-               groov::field<"cbtif14", bool, 3, 3>,
-               groov::field<"cbrtif14", bool, 2, 2>,
-               groov::field<"cctcif14", bool, 1, 1>,
-               groov::field<"cteif14", bool, 0, 0>>;
+               groov::field<"cltcif14", bool, 4, 4, common::access::w1c>,
+               groov::field<"cbtif14", bool, 3, 3, common::access::w1c>,
+               groov::field<"cbrtif14", bool, 2, 2, common::access::w1c>,
+               groov::field<"cctcif14", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif14", bool, 0, 0, common::access::w1c>>;
 
 // MDMA_C14ISR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more
 template <stdx::ct_string name,
@@ -381,11 +381,11 @@ using mdma_mdma_c15ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cltcif15", bool, 4, 4>,
-               groov::field<"cbtif15", bool, 3, 3>,
-               groov::field<"cbrtif15", bool, 2, 2>,
-               groov::field<"cctcif15", bool, 1, 1>,
-               groov::field<"cteif15", bool, 0, 0>>;
+               groov::field<"cltcif15", bool, 4, 4, common::access::w1c>,
+               groov::field<"cbtif15", bool, 3, 3, common::access::w1c>,
+               groov::field<"cbrtif15", bool, 2, 2, common::access::w1c>,
+               groov::field<"cctcif15", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif15", bool, 0, 0, common::access::w1c>>;
 
 // MDMA_C15ISR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more
 template <stdx::ct_string name,
@@ -415,11 +415,11 @@ using mdma_mdma_c1ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cltcif1", bool, 4, 4>,
-               groov::field<"cbtif1", bool, 3, 3>,
-               groov::field<"cbrtif1", bool, 2, 2>,
-               groov::field<"cctcif1", bool, 1, 1>,
-               groov::field<"cteif1", bool, 0, 0>>;
+               groov::field<"cltcif1", bool, 4, 4, common::access::w1c>,
+               groov::field<"cbtif1", bool, 3, 3, common::access::w1c>,
+               groov::field<"cbrtif1", bool, 2, 2, common::access::w1c>,
+               groov::field<"cctcif1", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif1", bool, 0, 0, common::access::w1c>>;
 
 // MDMA_C1ISR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more
 template <stdx::ct_string name,
@@ -449,11 +449,11 @@ using mdma_mdma_c2ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cltcif2", bool, 4, 4>,
-               groov::field<"cbtif2", bool, 3, 3>,
-               groov::field<"cbrtif2", bool, 2, 2>,
-               groov::field<"cctcif2", bool, 1, 1>,
-               groov::field<"cteif2", bool, 0, 0>>;
+               groov::field<"cltcif2", bool, 4, 4, common::access::w1c>,
+               groov::field<"cbtif2", bool, 3, 3, common::access::w1c>,
+               groov::field<"cbrtif2", bool, 2, 2, common::access::w1c>,
+               groov::field<"cctcif2", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif2", bool, 0, 0, common::access::w1c>>;
 
 // MDMA_C2ISR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more
 template <stdx::ct_string name,
@@ -483,11 +483,11 @@ using mdma_mdma_c3ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cltcif3", bool, 4, 4>,
-               groov::field<"cbtif3", bool, 3, 3>,
-               groov::field<"cbrtif3", bool, 2, 2>,
-               groov::field<"cctcif3", bool, 1, 1>,
-               groov::field<"cteif3", bool, 0, 0>>;
+               groov::field<"cltcif3", bool, 4, 4, common::access::w1c>,
+               groov::field<"cbtif3", bool, 3, 3, common::access::w1c>,
+               groov::field<"cbrtif3", bool, 2, 2, common::access::w1c>,
+               groov::field<"cctcif3", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif3", bool, 0, 0, common::access::w1c>>;
 
 // MDMA_C3ISR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more
 template <stdx::ct_string name,
@@ -517,11 +517,11 @@ using mdma_mdma_c4ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cltcif4", bool, 4, 4>,
-               groov::field<"cbtif4", bool, 3, 3>,
-               groov::field<"cbrtif4", bool, 2, 2>,
-               groov::field<"cctcif4", bool, 1, 1>,
-               groov::field<"cteif4", bool, 0, 0>>;
+               groov::field<"cltcif4", bool, 4, 4, common::access::w1c>,
+               groov::field<"cbtif4", bool, 3, 3, common::access::w1c>,
+               groov::field<"cbrtif4", bool, 2, 2, common::access::w1c>,
+               groov::field<"cctcif4", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif4", bool, 0, 0, common::access::w1c>>;
 
 // MDMA_C4ISR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more
 template <stdx::ct_string name,
@@ -551,11 +551,11 @@ using mdma_mdma_c5ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cltcif5", bool, 4, 4>,
-               groov::field<"cbtif5", bool, 3, 3>,
-               groov::field<"cbrtif5", bool, 2, 2>,
-               groov::field<"cctcif5", bool, 1, 1>,
-               groov::field<"cteif5", bool, 0, 0>>;
+               groov::field<"cltcif5", bool, 4, 4, common::access::w1c>,
+               groov::field<"cbtif5", bool, 3, 3, common::access::w1c>,
+               groov::field<"cbrtif5", bool, 2, 2, common::access::w1c>,
+               groov::field<"cctcif5", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif5", bool, 0, 0, common::access::w1c>>;
 
 // MDMA_C5ISR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more
 template <stdx::ct_string name,
@@ -585,11 +585,11 @@ using mdma_mdma_c6ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cltcif6", bool, 4, 4>,
-               groov::field<"cbtif6", bool, 3, 3>,
-               groov::field<"cbrtif6", bool, 2, 2>,
-               groov::field<"cctcif6", bool, 1, 1>,
-               groov::field<"cteif6", bool, 0, 0>>;
+               groov::field<"cltcif6", bool, 4, 4, common::access::w1c>,
+               groov::field<"cbtif6", bool, 3, 3, common::access::w1c>,
+               groov::field<"cbrtif6", bool, 2, 2, common::access::w1c>,
+               groov::field<"cctcif6", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif6", bool, 0, 0, common::access::w1c>>;
 
 // MDMA_C6ISR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more
 template <stdx::ct_string name,
@@ -619,11 +619,11 @@ using mdma_mdma_c7ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cltcif7", bool, 4, 4>,
-               groov::field<"cbtif7", bool, 3, 3>,
-               groov::field<"cbrtif7", bool, 2, 2>,
-               groov::field<"cctcif7", bool, 1, 1>,
-               groov::field<"cteif7", bool, 0, 0>>;
+               groov::field<"cltcif7", bool, 4, 4, common::access::w1c>,
+               groov::field<"cbtif7", bool, 3, 3, common::access::w1c>,
+               groov::field<"cbrtif7", bool, 2, 2, common::access::w1c>,
+               groov::field<"cctcif7", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif7", bool, 0, 0, common::access::w1c>>;
 
 // MDMA_C7ISR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more
 template <stdx::ct_string name,
@@ -653,11 +653,11 @@ using mdma_mdma_c8ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cltcif8", bool, 4, 4>,
-               groov::field<"cbtif8", bool, 3, 3>,
-               groov::field<"cbrtif8", bool, 2, 2>,
-               groov::field<"cctcif8", bool, 1, 1>,
-               groov::field<"cteif8", bool, 0, 0>>;
+               groov::field<"cltcif8", bool, 4, 4, common::access::w1c>,
+               groov::field<"cbtif8", bool, 3, 3, common::access::w1c>,
+               groov::field<"cbrtif8", bool, 2, 2, common::access::w1c>,
+               groov::field<"cctcif8", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif8", bool, 0, 0, common::access::w1c>>;
 
 // MDMA_C8ISR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more
 template <stdx::ct_string name,
@@ -687,11 +687,11 @@ using mdma_mdma_c9ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cltcif9", bool, 4, 4>,
-               groov::field<"cbtif9", bool, 3, 3>,
-               groov::field<"cbrtif9", bool, 2, 2>,
-               groov::field<"cctcif9", bool, 1, 1>,
-               groov::field<"cteif9", bool, 0, 0>>;
+               groov::field<"cltcif9", bool, 4, 4, common::access::w1c>,
+               groov::field<"cbtif9", bool, 3, 3, common::access::w1c>,
+               groov::field<"cbrtif9", bool, 2, 2, common::access::w1c>,
+               groov::field<"cctcif9", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif9", bool, 0, 0, common::access::w1c>>;
 
 // MDMA_C9ISR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more
 template <stdx::ct_string name,

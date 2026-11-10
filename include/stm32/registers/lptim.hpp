@@ -339,7 +339,7 @@ using lptim_hwcfgr2_v0_tt =
                groov::field<"reserved0", std::uint8_t, 7, 4>,
                groov::field<"cfg1", std::uint8_t, 3, 0>>;
 
-// ICR: stm32f410::LPTIM1, stm32f413::LPTIM, stm32f423::LPTIM and 193 more
+// ICR: stm32f410::LPTIM1, stm32f413::LPTIM, stm32f423::LPTIM and 201 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -349,13 +349,13 @@ using lptim_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"downcf", bool, 6, 6>,
-               groov::field<"upcf", bool, 5, 5>,
-               groov::field<"arrokcf", bool, 4, 4>,
-               groov::field<"cmpokcf", bool, 3, 3>,
-               groov::field<"exttrigcf", bool, 2, 2>,
-               groov::field<"arrmcf", bool, 1, 1>,
-               groov::field<"cmpmcf", bool, 0, 0>>;
+               groov::field<"downcf", bool, 6, 6, common::access::w1c>,
+               groov::field<"upcf", bool, 5, 5, common::access::w1c>,
+               groov::field<"arrokcf", bool, 4, 4, common::access::w1c>,
+               groov::field<"cmpokcf", bool, 3, 3, common::access::w1c>,
+               groov::field<"exttrigcf", bool, 2, 2, common::access::w1c>,
+               groov::field<"arrmcf", bool, 1, 1, common::access::w1c>,
+               groov::field<"cmpmcf", bool, 0, 0, common::access::w1c>>;
 
 // ICR: stm32l412::LPTIM1, stm32l412::LPTIM2, stm32l422::LPTIM1 and 30 more
 template <stdx::ct_string name,
@@ -367,15 +367,15 @@ using lptim_icr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"repokcf", bool, 8, 8>,
-               groov::field<"uecf", bool, 7, 7>,
-               groov::field<"downcf", bool, 6, 6>,
-               groov::field<"upcf", bool, 5, 5>,
-               groov::field<"arrokcf", bool, 4, 4>,
-               groov::field<"cmpokcf", bool, 3, 3>,
-               groov::field<"exttrigcf", bool, 2, 2>,
-               groov::field<"arrmcf", bool, 1, 1>,
-               groov::field<"cmpmcf", bool, 0, 0>>;
+               groov::field<"repokcf", bool, 8, 8, common::access::w1c>,
+               groov::field<"uecf", bool, 7, 7, common::access::w1c>,
+               groov::field<"downcf", bool, 6, 6, common::access::w1c>,
+               groov::field<"upcf", bool, 5, 5, common::access::w1c>,
+               groov::field<"arrokcf", bool, 4, 4, common::access::w1c>,
+               groov::field<"cmpokcf", bool, 3, 3, common::access::w1c>,
+               groov::field<"exttrigcf", bool, 2, 2, common::access::w1c>,
+               groov::field<"arrmcf", bool, 1, 1, common::access::w1c>,
+               groov::field<"cmpmcf", bool, 0, 0, common::access::w1c>>;
 
 // ICR: stm32u535::LPTIM4, stm32u535::SEC_LPTIM4, stm32u545::LPTIM4 and 17 more
 template <stdx::ct_string name,
@@ -387,17 +387,17 @@ using lptim_icr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint8_t, 31, 25, common::access::ro>,
-               groov::field<"dierokcf", bool, 24, 24>,
+               groov::field<"dierokcf", bool, 24, 24, common::access::w1c>,
                groov::field<"reserved0", std::uint16_t, 23, 9, common::access::ro>,
-               groov::field<"repokcf", bool, 8, 8>,
-               groov::field<"uecf", bool, 7, 7>,
-               groov::field<"downcf", bool, 6, 6>,
-               groov::field<"upcf", bool, 5, 5>,
-               groov::field<"arrokcf", bool, 4, 4>,
-               groov::field<"cmp1okcf", bool, 3, 3>,
-               groov::field<"exttrigcf", bool, 2, 2>,
-               groov::field<"arrmcf", bool, 1, 1>,
-               groov::field<"cc1if", bool, 0, 0>>;
+               groov::field<"repokcf", bool, 8, 8, common::access::w1c>,
+               groov::field<"uecf", bool, 7, 7, common::access::w1c>,
+               groov::field<"downcf", bool, 6, 6, common::access::w1c>,
+               groov::field<"upcf", bool, 5, 5, common::access::w1c>,
+               groov::field<"arrokcf", bool, 4, 4, common::access::w1c>,
+               groov::field<"cmp1okcf", bool, 3, 3, common::access::w1c>,
+               groov::field<"exttrigcf", bool, 2, 2, common::access::w1c>,
+               groov::field<"arrmcf", bool, 1, 1, common::access::w1c>,
+               groov::field<"cc1if", bool, 0, 0, common::access::w1c>>;
 
 // ICR_INPUT: stm32u535::LPTIM1, stm32u535::SEC_LPTIM1, stm32u535::LPTIM2 and 57 more
 template <stdx::ct_string name,
@@ -805,20 +805,20 @@ using lptim_lptim1_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint8_t, 31, 25, common::access::ro>,
-               groov::field<"dierokcf", bool, 24, 24>,
+               groov::field<"dierokcf", bool, 24, 24, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"cmp2okcf", bool, 19, 19>,
+               groov::field<"cmp2okcf", bool, 19, 19, common::access::w1c>,
                groov::field<"reserved0", std::uint16_t, 18, 10, common::access::ro>,
-               groov::field<"cc2cf", bool, 9, 9>,
-               groov::field<"repokcf", bool, 8, 8>,
-               groov::field<"uecf", bool, 7, 7>,
-               groov::field<"downcf", bool, 6, 6>,
-               groov::field<"upcf", bool, 5, 5>,
-               groov::field<"arrokcf", bool, 4, 4>,
-               groov::field<"cmp1okcf", bool, 3, 3>,
-               groov::field<"exttrigcf", bool, 2, 2>,
-               groov::field<"arrmcf", bool, 1, 1>,
-               groov::field<"cc1cf", bool, 0, 0>>;
+               groov::field<"cc2cf", bool, 9, 9, common::access::w1c>,
+               groov::field<"repokcf", bool, 8, 8, common::access::w1c>,
+               groov::field<"uecf", bool, 7, 7, common::access::w1c>,
+               groov::field<"downcf", bool, 6, 6, common::access::w1c>,
+               groov::field<"upcf", bool, 5, 5, common::access::w1c>,
+               groov::field<"arrokcf", bool, 4, 4, common::access::w1c>,
+               groov::field<"cmp1okcf", bool, 3, 3, common::access::w1c>,
+               groov::field<"exttrigcf", bool, 2, 2, common::access::w1c>,
+               groov::field<"arrmcf", bool, 1, 1, common::access::w1c>,
+               groov::field<"cc1cf", bool, 0, 0, common::access::w1c>>;
 
 // LPTIM1_ICR: stm32u375::LPTIM1, stm32u375::LPTIM2, stm32u375::LPTIM3 and 9 more
 template <stdx::ct_string name,
@@ -830,20 +830,20 @@ using lptim_lptim1_icr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint8_t, 31, 25, common::access::ro>,
-               groov::field<"dierokcf", bool, 24, 24>,
+               groov::field<"dierokcf", bool, 24, 24, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"cmp2okcf", bool, 19, 19>,
+               groov::field<"cmp2okcf", bool, 19, 19, common::access::w1c>,
                groov::field<"reserved0", std::uint16_t, 18, 10, common::access::ro>,
-               groov::field<"cc2cf", bool, 9, 9>,
-               groov::field<"repokcf", bool, 8, 8>,
-               groov::field<"uecf", bool, 7, 7>,
-               groov::field<"downcf", bool, 6, 6>,
-               groov::field<"upcf", bool, 5, 5>,
-               groov::field<"arrokcf", bool, 4, 4>,
-               groov::field<"cmp1okcf", bool, 3, 3>,
-               groov::field<"exttrigcf", bool, 2, 2>,
-               groov::field<"arrmcf", bool, 1, 1>,
-               groov::field<"cc1cf", bool, 0, 0>>;
+               groov::field<"cc2cf", bool, 9, 9, common::access::w1c>,
+               groov::field<"repokcf", bool, 8, 8, common::access::w1c>,
+               groov::field<"uecf", bool, 7, 7, common::access::w1c>,
+               groov::field<"downcf", bool, 6, 6, common::access::w1c>,
+               groov::field<"upcf", bool, 5, 5, common::access::w1c>,
+               groov::field<"arrokcf", bool, 4, 4, common::access::w1c>,
+               groov::field<"cmp1okcf", bool, 3, 3, common::access::w1c>,
+               groov::field<"exttrigcf", bool, 2, 2, common::access::w1c>,
+               groov::field<"arrmcf", bool, 1, 1, common::access::w1c>,
+               groov::field<"cc1cf", bool, 0, 0, common::access::w1c>>;
 
 // LPTIM1_ICR_ALTERNATE1: stm32h523::LPTIM1, stm32h523::LPTIM2, stm32h523::LPTIM1_S and 58 more
 template <stdx::ct_string name,
@@ -1145,19 +1145,19 @@ using lptim_lptim4_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint8_t, 31, 25, common::access::ro>,
-               groov::field<"dierokcf", bool, 24, 24>,
+               groov::field<"dierokcf", bool, 24, 24, common::access::w1c>,
                groov::field<"reserved0", std::uint16_t, 23, 9, common::access::ro>,
-               groov::field<"repokcf", bool, 8, 8>,
-               groov::field<"uecf", bool, 7, 7>,
-               groov::field<"downcf", bool, 6, 6>,
-               groov::field<"upcf", bool, 5, 5>,
-               groov::field<"arrokcf", bool, 4, 4>,
-               groov::field<"cmp1okcf", bool, 3, 3>,
-               groov::field<"exttrigcf", bool, 2, 2>,
-               groov::field<"arrmcf", bool, 1, 1>,
-               groov::field<"cc1cf", bool, 0, 0>>;
+               groov::field<"repokcf", bool, 8, 8, common::access::w1c>,
+               groov::field<"uecf", bool, 7, 7, common::access::w1c>,
+               groov::field<"downcf", bool, 6, 6, common::access::w1c>,
+               groov::field<"upcf", bool, 5, 5, common::access::w1c>,
+               groov::field<"arrokcf", bool, 4, 4, common::access::w1c>,
+               groov::field<"cmp1okcf", bool, 3, 3, common::access::w1c>,
+               groov::field<"exttrigcf", bool, 2, 2, common::access::w1c>,
+               groov::field<"arrmcf", bool, 1, 1, common::access::w1c>,
+               groov::field<"cc1cf", bool, 0, 0, common::access::w1c>>;
 
-// LPTIM4_ICR: stm32u375::LPTIM4, stm32u375::SEC_LPTIM4, stm32u385::LPTIM4 and 1 more
+// LPTIM4_ICR: stm32h7r::LPTIM4, stm32h7r::LPTIM5, stm32h7s::LPTIM4 and 17 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1165,19 +1165,41 @@ using lptim_lptim4_icr_v1_tt =
   groov::reg<name,
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
+             common::access::rw,
+               groov::field<"reserved1", std::uint8_t, 31, 25, common::access::ro>,
+               groov::field<"dierokcf", bool, 24, 24, common::access::w1c>,
+               groov::field<"reserved0", std::uint16_t, 23, 9, common::access::ro>,
+               groov::field<"repokcf", bool, 8, 8, common::access::w1c>,
+               groov::field<"uecf", bool, 7, 7, common::access::w1c>,
+               groov::field<"downcf", bool, 6, 6, common::access::w1c>,
+               groov::field<"upcf", bool, 5, 5, common::access::w1c>,
+               groov::field<"arrokcf", bool, 4, 4, common::access::w1c>,
+               groov::field<"cmp1okcf", bool, 3, 3, common::access::w1c>,
+               groov::field<"exttrigcf", bool, 2, 2, common::access::w1c>,
+               groov::field<"arrmcf", bool, 1, 1, common::access::w1c>,
+               groov::field<"cc1cf", bool, 0, 0, common::access::w1c>>;
+
+// LPTIM4_ICR: stm32u375::LPTIM4, stm32u375::SEC_LPTIM4, stm32u385::LPTIM4 and 1 more
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using lptim_lptim4_icr_v2_tt =
+  groov::reg<name,
+             std::uint32_t,
+             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint8_t, 31, 25, common::access::ro>,
-               groov::field<"dierokcf", bool, 24, 24>,
+               groov::field<"dierokcf", bool, 24, 24, common::access::w1c>,
                groov::field<"reserved0", std::uint16_t, 23, 9, common::access::ro>,
-               groov::field<"repokcf", bool, 8, 8>,
-               groov::field<"uecf", bool, 7, 7>,
-               groov::field<"downcf", bool, 6, 6>,
-               groov::field<"upcf", bool, 5, 5>,
-               groov::field<"arrokcf", bool, 4, 4>,
-               groov::field<"cmp1okcf", bool, 3, 3>,
-               groov::field<"exttrigcf", bool, 2, 2>,
-               groov::field<"arrmcf", bool, 1, 1>,
-               groov::field<"cc1cf", bool, 0, 0>>;
+               groov::field<"repokcf", bool, 8, 8, common::access::w1c>,
+               groov::field<"uecf", bool, 7, 7, common::access::w1c>,
+               groov::field<"downcf", bool, 6, 6, common::access::w1c>,
+               groov::field<"upcf", bool, 5, 5, common::access::w1c>,
+               groov::field<"arrokcf", bool, 4, 4, common::access::w1c>,
+               groov::field<"cmp1okcf", bool, 3, 3, common::access::w1c>,
+               groov::field<"exttrigcf", bool, 2, 2, common::access::w1c>,
+               groov::field<"arrmcf", bool, 1, 1, common::access::w1c>,
+               groov::field<"cc1cf", bool, 0, 0, common::access::w1c>>;
 
 // LPTIM4_ISR: stm32u375::LPTIM4, stm32u375::SEC_LPTIM4, stm32u385::LPTIM4 and 1 more
 template <stdx::ct_string name,
@@ -1438,24 +1460,6 @@ using lptim_lptim_dier_output_v1_tt =
                groov::field<"arrmie", common::bit_enable, 1, 1>,
                groov::field<"cc1ie", common::bit_enable, 0, 0>>;
 
-// LPTIM_ICR: stm32g051::LPTIM1, stm32g051::LPTIM2, stm32g061::LPTIM1 and 5 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using lptim_lptim_icr_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::wo,
-               groov::field<"reserved0", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"downcf", bool, 6, 6>,
-               groov::field<"upcf", bool, 5, 5>,
-               groov::field<"arrokcf", bool, 4, 4>,
-               groov::field<"cmpokcf", bool, 3, 3>,
-               groov::field<"exttrigcf", bool, 2, 2>,
-               groov::field<"arrmcf", bool, 1, 1>,
-               groov::field<"cmpmcf", bool, 0, 0>>;
-
 // LPTIM_ICR_INTPUT: stm32h503::LPTIM1, stm32h503::LPTIM2, stm32h562::LPTIM1 and 65 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -1507,7 +1511,7 @@ using lptim_lptim_icr_output_v0_tt =
                groov::field<"arrmcf", bool, 1, 1, common::access::wo>,
                groov::field<"cc1cf", bool, 0, 0, common::access::wo>>;
 
-// LPTIM_ICR_OUTPUT: stm32h562::LPTIM1, stm32h562::SEC_LPTIM1, stm32h562::LPTIM2 and 53 more
+// LPTIM_ICR_OUTPUT: stm32h562::LPTIM1, stm32h562::SEC_LPTIM1, stm32h562::LPTIM2 and 33 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

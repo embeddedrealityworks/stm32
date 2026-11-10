@@ -32,8 +32,8 @@ using bkp_csr_v0_tt =
                groov::field<"tef", bool, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
                groov::field<"tpie", common::bit_enable, 2, 2>,
-               groov::field<"cti", bool, 1, 1, common::access::wo>,
-               groov::field<"cte", bool, 0, 0, common::access::wo>>;
+               groov::field<"cti", bool, 1, 1, common::access::w1c>,
+               groov::field<"cte", bool, 0, 0, common::access::w1c>>;
 
 // DR1: stm32f100::BKP, stm32f101::BKP, stm32f102::BKP and 2 more
 template <stdx::ct_string name,

@@ -73,8 +73,8 @@ using hsem_v0_t =
                registers::hsem_hsem_rlr0_v0_tt<"hsem_rlr31", baseaddress, 0xfc>,
                registers::hsem_hsem_c1ier_v0_tt<"hsem_c1ier", baseaddress, 0x100>,
                registers::hsem_hsem_c1icr_v0_tt<"hsem_c1icr", baseaddress, 0x104>,
-               registers::hsem_hsem_c1icr_v0_tt<"hsem_c1isr", baseaddress, 0x108>,
-               registers::hsem_hsem_c1icr_v0_tt<"hsem_c1misr", baseaddress, 0x10c>,
+               registers::hsem_hsem_c1isr_v0_tt<"hsem_c1isr", baseaddress, 0x108>,
+               registers::hsem_hsem_c1isr_v0_tt<"hsem_c1misr", baseaddress, 0x10c>,
                registers::hsem_hsem_cr_v0_tt<"hsem_cr", baseaddress, 0x140>,
                registers::hsem_hsem_keyr_v0_tt<"hsem_keyr", baseaddress, 0x144>>;
 
@@ -148,8 +148,8 @@ using hsem_v1_t =
                registers::hsem_hsem_rlr0_v0_tt<"hsem_rlr31", baseaddress, 0xfc>,
                registers::hsem_hsem_c1ier_v0_tt<"hsem_ier", baseaddress, 0x100>,
                registers::hsem_hsem_c1icr_v0_tt<"hsem_icr", baseaddress, 0x104>,
-               registers::hsem_hsem_c1icr_v0_tt<"hsem_isr", baseaddress, 0x108>,
-               registers::hsem_hsem_c1icr_v0_tt<"hsem_misr", baseaddress, 0x10c>,
+               registers::hsem_hsem_c1isr_v0_tt<"hsem_isr", baseaddress, 0x108>,
+               registers::hsem_hsem_c1isr_v0_tt<"hsem_misr", baseaddress, 0x10c>,
                registers::hsem_hsem_cr_v1_tt<"hsem_cr", baseaddress, 0x140>,
                registers::hsem_hsem_keyr_v0_tt<"hsem_keyr", baseaddress, 0x144>>;
 
@@ -223,11 +223,11 @@ using hsem_v2_t =
                registers::hsem_hsem_rlr0_v1_tt<"hsem_rlr31", baseaddress, 0xfc>,
                registers::hsem_hsem_c1ier_v1_tt<"hsem_c1ier", baseaddress, 0x100>,
                registers::hsem_hsem_c1icr_v1_tt<"hsem_c1icr", baseaddress, 0x104>,
-               registers::hsem_hsem_c1isr_v0_tt<"hsem_c1isr", baseaddress, 0x108>,
+               registers::hsem_hsem_c1isr_v1_tt<"hsem_c1isr", baseaddress, 0x108>,
                registers::hsem_hsem_c1misr_v0_tt<"hsem_c1misr", baseaddress, 0x10c>,
                registers::hsem_hsem_c1ier_v1_tt<"hsem_c2ier", baseaddress, 0x110>,
                registers::hsem_hsem_c1icr_v1_tt<"hsem_c2icr", baseaddress, 0x114>,
-               registers::hsem_hsem_c1isr_v0_tt<"hsem_c2isr", baseaddress, 0x118>,
+               registers::hsem_hsem_c1isr_v1_tt<"hsem_c2isr", baseaddress, 0x118>,
                registers::hsem_hsem_c1misr_v0_tt<"hsem_c2misr", baseaddress, 0x11c>,
                registers::hsem_hsem_cr_v2_tt<"hsem_cr", baseaddress, 0x140>,
                registers::hsem_hsem_keyr_v0_tt<"hsem_keyr", baseaddress, 0x144>>;
@@ -302,8 +302,8 @@ using hsem_v3_t =
                registers::hsem_hsem_rlr0_v0_tt<"rlr31", baseaddress, 0xfc>,
                registers::hsem_hsem_c1ier_v0_tt<"ier", baseaddress, 0x100>,
                registers::hsem_hsem_c1icr_v0_tt<"icr", baseaddress, 0x104>,
-               registers::hsem_hsem_c1icr_v0_tt<"isr", baseaddress, 0x108>,
-               registers::hsem_hsem_c1icr_v0_tt<"misr", baseaddress, 0x10c>,
+               registers::hsem_hsem_c1isr_v0_tt<"isr", baseaddress, 0x108>,
+               registers::hsem_hsem_c1isr_v0_tt<"misr", baseaddress, 0x10c>,
                registers::hsem_hsem_cr_v1_tt<"cr", baseaddress, 0x140>,
                registers::hsem_hsem_keyr_v0_tt<"keyr", baseaddress, 0x144>>;
 
@@ -478,11 +478,11 @@ using hsem_v6_t =
                registers::hsem_hsem_rlr0_v1_tt<"hsem_rlr15", baseaddress, 0xbc>,
                registers::hsem_hsem_c1ier_v2_tt<"hsem_c1ier", baseaddress, 0x100>,
                registers::hsem_hsem_c1icr_v2_tt<"hsem_c1icr", baseaddress, 0x104>,
-               registers::hsem_hsem_c1isr_v1_tt<"hsem_c1isr", baseaddress, 0x108>,
+               registers::hsem_hsem_c1isr_v2_tt<"hsem_c1isr", baseaddress, 0x108>,
                registers::hsem_hsem_c1misr_v1_tt<"hsem_c1misr", baseaddress, 0x10c>,
                registers::hsem_hsem_c1ier_v2_tt<"hsem_c2ier", baseaddress, 0x110>,
                registers::hsem_hsem_c2icr_v0_tt<"hsem_c2icr", baseaddress, 0x114>,
-               registers::hsem_hsem_c1isr_v1_tt<"hsem_c2isr", baseaddress, 0x118>,
+               registers::hsem_hsem_c1isr_v2_tt<"hsem_c2isr", baseaddress, 0x118>,
                registers::hsem_hsem_c1misr_v1_tt<"hsem_c2misr", baseaddress, 0x11c>,
                registers::hsem_hsem_cr_v2_tt<"hsem_cr", baseaddress, 0x140>,
                registers::hsem_hsem_keyr_v0_tt<"hsem_keyr", baseaddress, 0x144>>;
@@ -525,7 +525,7 @@ using hsem_v7_t =
                registers::hsem_hsem_rlr0_v3_tt<"hsem_rlr15", baseaddress, 0xbc>,
                registers::hsem_hsem_c1ier_v2_tt<"hsem_ier", baseaddress, 0x100>,
                registers::hsem_hsem_c1icr_v2_tt<"hsem_icr", baseaddress, 0x104>,
-               registers::hsem_hsem_c1isr_v1_tt<"hsem_isr", baseaddress, 0x108>,
+               registers::hsem_hsem_c1isr_v2_tt<"hsem_isr", baseaddress, 0x108>,
                registers::hsem_hsem_c1misr_v1_tt<"hsem_misr", baseaddress, 0x10c>,
                registers::hsem_hsem_cr_v4_tt<"hsem_cr", baseaddress, 0x140>,
                registers::hsem_hsem_keyr_v0_tt<"hsem_keyr", baseaddress, 0x144>>;

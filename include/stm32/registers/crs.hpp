@@ -139,7 +139,7 @@ using crs_crs_cr_v1_tt =
                groov::field<"syncwarnie", common::bit_enable, 1, 1>,
                groov::field<"syncokie", common::bit_enable, 0, 0>>;
 
-// CRS_ICR: stm32c071::CRS, stm32h503::CRS, stm32h523::CRS and 25 more
+// CRS_ICR: stm32c071::CRS, stm32f0x1::CRS, stm32f0x2::CRS and 116 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -149,10 +149,10 @@ using crs_crs_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"esyncc", bool, 3, 3>,
-               groov::field<"errc", bool, 2, 2>,
-               groov::field<"syncwarnc", bool, 1, 1>,
-               groov::field<"syncokc", bool, 0, 0>>;
+               groov::field<"esyncc", bool, 3, 3, common::access::w1c>,
+               groov::field<"errc", bool, 2, 2, common::access::w1c>,
+               groov::field<"syncwarnc", bool, 1, 1, common::access::w1c>,
+               groov::field<"syncokc", bool, 0, 0, common::access::w1c>>;
 
 // CRS_ISR: stm32c071::CRS, stm32h523::CRS, stm32h523::CRS_S and 14 more
 template <stdx::ct_string name,
@@ -195,21 +195,6 @@ using crs_crs_isr_v1_tt =
                groov::field<"errf", bool, 2, 2, common::access::ro>,
                groov::field<"syncwarnf", bool, 1, 1, common::access::ro>,
                groov::field<"syncokf", bool, 0, 0, common::access::ro>>;
-
-// ICR: stm32f0x1::CRS, stm32f0x2::CRS, stm32f0x8::CRS and 88 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using crs_icr_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"esyncc", bool, 3, 3>,
-               groov::field<"errc", bool, 2, 2>,
-               groov::field<"syncwarnc", bool, 1, 1>,
-               groov::field<"syncokc", bool, 0, 0>>;
 
 // ISR: stm32f0x1::CRS, stm32f0x2::CRS, stm32f0x8::CRS and 88 more
 template <stdx::ct_string name,

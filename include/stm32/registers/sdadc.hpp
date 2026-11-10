@@ -15,11 +15,11 @@ using sdadc_clrisr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"clrrovrf", bool, 4, 4>,
+               groov::field<"clrrovrf", bool, 4, 4, common::access::w1c>,
                groov::field<"reserved1", bool, 3, 3, common::access::ro>,
-               groov::field<"clrjovrf", bool, 2, 2>,
+               groov::field<"clrjovrf", bool, 2, 2, common::access::w1c>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
-               groov::field<"clreocalf", bool, 0, 0>>;
+               groov::field<"clreocalf", bool, 0, 0, common::access::w1c>>;
 
 // CONF0R: stm32f373::SDADC1, stm32f373::SDADC2, stm32f373::SDADC3
 template <stdx::ct_string name,

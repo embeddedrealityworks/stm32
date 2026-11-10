@@ -15,9 +15,9 @@ using lcdc_lcd_clr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"uddc", bool, 3, 3, common::access::wo>,
+               groov::field<"uddc", bool, 3, 3, common::access::w1c>,
                groov::field<"reserved1", bool, 2, 2, common::access::ro>,
-               groov::field<"sofc", bool, 1, 1, common::access::wo>,
+               groov::field<"sofc", bool, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // LCD_CR: stm32u073::LCD, stm32u083::LCD

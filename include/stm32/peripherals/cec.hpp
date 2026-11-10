@@ -78,7 +78,7 @@ using cec_v6_t =
                registers::cec_cec_cfgr_v1_tt<"cec_cfgr", baseaddress, 0x4>,
                registers::cec_cec_txdr_v0_tt<"cec_txdr", baseaddress, 0x8>,
                registers::cec_cec_rxdr_v0_tt<"cec_rxdr", baseaddress, 0xc>,
-               registers::cec_cec_isr_v0_tt<"cec_isr", baseaddress, 0x10>,
+               registers::cec_isr_v0_tt<"cec_isr", baseaddress, 0x10>,
                registers::cec_cec_ier_v0_tt<"cec_ier", baseaddress, 0x14>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
@@ -100,7 +100,7 @@ using cec_v8_t =
                registers::cec_cec_cfgr_v1_tt<"cec_cfgr", baseaddress, 0x4>,
                registers::cec_cec_txdr_v1_tt<"cec_txdr", baseaddress, 0x8>,
                registers::cec_cec_rxdr_v1_tt<"cec_rxdr", baseaddress, 0xc>,
-               registers::cec_cec_isr_v0_tt<"cec_isr", baseaddress, 0x10>,
+               registers::cec_isr_v0_tt<"cec_isr", baseaddress, 0x10>,
                registers::cec_cec_ier_v0_tt<"cec_ier", baseaddress, 0x14>>;
 
 } // namespace erworks::stm32::peripherals

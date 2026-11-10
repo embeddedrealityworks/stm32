@@ -509,7 +509,7 @@ using rtc_v0d_t =
                registers::rtc_alrmassr_v0_tt<"alrmbssr", baseaddress, 0x4c>,
                registers::rtc_sr_v0_tt<"sr", baseaddress, 0x50>,
                registers::rtc_misr_v0_tt<"misr", baseaddress, 0x54>,
-               registers::rtc_scr_v0_tt<"scr", baseaddress, 0x5c>>;
+               registers::rtc_rtc_scr_v2_tt<"scr", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using rtc_v0e_t =
@@ -534,7 +534,7 @@ using rtc_v0e_t =
                registers::rtc_alrmassr_v0_tt<"alrmbssr", baseaddress, 0x4c>,
                registers::rtc_sr_v0_tt<"sr", baseaddress, 0x50>,
                registers::rtc_misr_v0_tt<"misr", baseaddress, 0x54>,
-               registers::rtc_scr_v0_tt<"scr", baseaddress, 0x5c>,
+               registers::rtc_rtc_scr_v2_tt<"scr", baseaddress, 0x5c>,
                registers::rtc_hwcfgr_v0_tt<"hwcfgr", baseaddress, 0x3f0>,
                registers::rtc_verr_v0_tt<"verr", baseaddress, 0x3f4>,
                registers::rtc_ipidr_v0_tt<"ipidr", baseaddress, 0x3f8>,
@@ -563,7 +563,7 @@ using rtc_v0f_t =
                registers::rtc_alrmassr_v0_tt<"alrmbssr", baseaddress, 0x4c>,
                registers::rtc_sr_v0_tt<"sr", baseaddress, 0x50>,
                registers::rtc_misr_v0_tt<"misr", baseaddress, 0x54>,
-               registers::rtc_scr_v1_tt<"scr", baseaddress, 0x5c>>;
+               registers::rtc_scr_v0_tt<"scr", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using rtc_v10_t =
@@ -844,7 +844,7 @@ using rtc_v17_t =
                registers::rtc_alrmassr_v0_tt<"alrmbssr", baseaddress, 0x4c>,
                registers::rtc_sr_v0_tt<"sr", baseaddress, 0x50>,
                registers::rtc_misr_v0_tt<"misr", baseaddress, 0x54>,
-               registers::rtc_scr_v1_tt<"scr", baseaddress, 0x5c>,
+               registers::rtc_scr_v0_tt<"scr", baseaddress, 0x5c>,
                registers::rtc_rtc_cr_v1_tt<"cr", baseaddress, 0x18>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
@@ -870,7 +870,7 @@ using rtc_v18_t =
                registers::rtc_alrmbssr_v0_tt<"alrmbssr", baseaddress, 0x4c>,
                registers::rtc_sr_v1_tt<"sr", baseaddress, 0x50>,
                registers::rtc_misr_v1_tt<"misr", baseaddress, 0x54>,
-               registers::rtc_scr_v2_tt<"scr", baseaddress, 0x5c>,
+               registers::rtc_scr_v1_tt<"scr", baseaddress, 0x5c>,
                registers::rtc_alrabinr_v0_tt<"alrabinr", baseaddress, 0x70>,
                registers::rtc_alrabinr_v0_tt<"alrbbinr", baseaddress, 0x74>>;
 
@@ -900,7 +900,7 @@ using rtc_v19_t =
                registers::rtc_sr_v0_tt<"sr", baseaddress, 0x50>,
                registers::rtc_misr_v0_tt<"misr", baseaddress, 0x54>,
                registers::rtc_misr_v0_tt<"smisr", baseaddress, 0x58>,
-               registers::rtc_scr_v1_tt<"scr", baseaddress, 0x5c>>;
+               registers::rtc_scr_v0_tt<"scr", baseaddress, 0x5c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using rtc_v1a_t =
@@ -1017,7 +1017,7 @@ using rtc_v1d_t =
                registers::rtc_sr_v1_tt<"sr", baseaddress, 0x50>,
                registers::rtc_misr_v2_tt<"misr", baseaddress, 0x54>,
                registers::rtc_misr_v2_tt<"smisr", baseaddress, 0x58>,
-               registers::rtc_scr_v3_tt<"scr", baseaddress, 0x5c>,
+               registers::rtc_rtc_scr_v4_tt<"scr", baseaddress, 0x5c>,
                registers::rtc_alrabinr_v0_tt<"alrabinr", baseaddress, 0x70>,
                registers::rtc_alrabinr_v0_tt<"alrbbinr", baseaddress, 0x74>>;
 
@@ -1066,7 +1066,7 @@ using rtc_v20_t =
                registers::rtc_tr_v0_tt<"tr", baseaddress, 0x0>,
                registers::rtc_dr_v0_tt<"dr", baseaddress, 0x4>,
                registers::rtc_cr_v5_tt<"cr", baseaddress, 0x8>,
-               registers::rtc_isr_v8_tt<"isr", baseaddress, 0xc>,
+               registers::rtc_isr_v5_tt<"isr", baseaddress, 0xc>,
                registers::rtc_prer_v0_tt<"prer", baseaddress, 0x10>,
                registers::rtc_wutr_v0_tt<"wutr", baseaddress, 0x14>,
                registers::rtc_alrmar_v0_tt<"alrmar", baseaddress, 0x1c>,
@@ -1180,7 +1180,7 @@ using rtc_v23_t =
                registers::rtc_alrmbssr_v0_tt<"alrmbssr", baseaddress, 0x4c>,
                registers::rtc_sr_v1_tt<"sr", baseaddress, 0x50>,
                registers::rtc_misr_v2_tt<"misr", baseaddress, 0x54>,
-               registers::rtc_scr_v3_tt<"scr", baseaddress, 0x5c>,
+               registers::rtc_rtc_scr_v4_tt<"scr", baseaddress, 0x5c>,
                registers::rtc_alrabinr_v0_tt<"alrabinr", baseaddress, 0x70>,
                registers::rtc_alrabinr_v0_tt<"alrbbinr", baseaddress, 0x74>>;
 

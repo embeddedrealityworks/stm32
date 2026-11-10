@@ -41,7 +41,7 @@ using pka_v4_t =
                groov::mmio_bus<>,
                registers::pka_cr_v0_tt<"cr", baseaddress, 0x0>,
                registers::pka_sr_v0_tt<"sr", baseaddress, 0x4>,
-               registers::pka_clrfr_v0_tt<"clrfr", baseaddress, 0x8>>;
+               registers::pka_pka_clrfr_v0_tt<"clrfr", baseaddress, 0x8>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using pka_v5_t =
@@ -73,7 +73,7 @@ using pka_v8_t =
                groov::mmio_bus<>,
                registers::pka_cr_v1_tt<"cr", baseaddress, 0x0>,
                registers::pka_pka_sr_v3_tt<"sr", baseaddress, 0x4>,
-               registers::pka_clrfr_v1_tt<"clrfr", baseaddress, 0x8>>;
+               registers::pka_pka_clrfr_v4_tt<"clrfr", baseaddress, 0x8>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using pka_v9_t =
@@ -81,7 +81,7 @@ using pka_v9_t =
                groov::mmio_bus<>,
                registers::pka_pka_cr_v2_tt<"cr", baseaddress, 0x0>,
                registers::pka_pka_sr_v3_tt<"sr", baseaddress, 0x4>,
-               registers::pka_clrfr_v1_tt<"clrfr", baseaddress, 0x8>>;
+               registers::pka_pka_clrfr_v4_tt<"clrfr", baseaddress, 0x8>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using pka_va_t =
@@ -89,7 +89,7 @@ using pka_va_t =
                groov::mmio_bus<>,
                registers::pka_cr_v1_tt<"cr", baseaddress, 0x0>,
                registers::pka_pka_sr_v3_tt<"sr", baseaddress, 0x4>,
-               registers::pka_clrfr_v1_tt<"clrfr", baseaddress, 0x8>,
+               registers::pka_pka_clrfr_v4_tt<"clrfr", baseaddress, 0x8>,
                registers::pka_verr_v0_tt<"verr", baseaddress, 0x1ff4>,
                registers::pka_ipidr_v0_tt<"ipidr", baseaddress, 0x1ff8>,
                registers::pka_sidr_v0_tt<"sidr", baseaddress, 0x1ffc>>;

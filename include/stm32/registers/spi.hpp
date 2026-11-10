@@ -504,36 +504,15 @@ using spi_ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"suspc", bool, 11, 11>,
-               groov::field<"tserfc", bool, 10, 10>,
-               groov::field<"modfc", bool, 9, 9>,
-               groov::field<"tifrec", bool, 8, 8>,
-               groov::field<"crcec", bool, 7, 7>,
-               groov::field<"ovrc", bool, 6, 6>,
-               groov::field<"udrc", bool, 5, 5>,
-               groov::field<"txtfc", bool, 4, 4>,
-               groov::field<"eotc", bool, 3, 3>,
-               groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
-
-// IFCR: stm32u535::SPI1, stm32u535::SEC_SPI1, stm32u535::SPI2 and 45 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using spi_ifcr_v1_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::wo,
-               groov::field<"reserved2", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"suspc", bool, 11, 11>,
-               groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"modfc", bool, 9, 9>,
-               groov::field<"tifrec", bool, 8, 8>,
-               groov::field<"crcec", bool, 7, 7>,
-               groov::field<"ovrc", bool, 6, 6>,
-               groov::field<"udrc", bool, 5, 5>,
-               groov::field<"txtfc", bool, 4, 4>,
-               groov::field<"eotc", bool, 3, 3>,
+               groov::field<"suspc", bool, 11, 11, common::access::w1c>,
+               groov::field<"tserfc", bool, 10, 10, common::access::w1c>,
+               groov::field<"modfc", bool, 9, 9, common::access::w1c>,
+               groov::field<"tifrec", bool, 8, 8, common::access::w1c>,
+               groov::field<"crcec", bool, 7, 7, common::access::w1c>,
+               groov::field<"ovrc", bool, 6, 6, common::access::w1c>,
+               groov::field<"udrc", bool, 5, 5, common::access::w1c>,
+               groov::field<"txtfc", bool, 4, 4, common::access::w1c>,
+               groov::field<"eotc", bool, 3, 3, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // IPIDR: stm32g070::SPI1, stm32g070::SPI2, stm32g071::SPI1 and 3 more
@@ -988,18 +967,18 @@ using spi_spi_ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"suspc", bool, 11, 11, common::access::wo>,
+               groov::field<"suspc", bool, 11, 11, common::access::w1c>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"modfc", bool, 9, 9, common::access::wo>,
-               groov::field<"tifrec", bool, 8, 8, common::access::wo>,
-               groov::field<"crcec", bool, 7, 7, common::access::wo>,
-               groov::field<"ovrc", bool, 6, 6, common::access::wo>,
-               groov::field<"udrc", bool, 5, 5, common::access::wo>,
-               groov::field<"txtfc", bool, 4, 4, common::access::wo>,
-               groov::field<"eotc", bool, 3, 3, common::access::wo>,
+               groov::field<"modfc", bool, 9, 9, common::access::w1c>,
+               groov::field<"tifrec", bool, 8, 8, common::access::w1c>,
+               groov::field<"crcec", bool, 7, 7, common::access::w1c>,
+               groov::field<"ovrc", bool, 6, 6, common::access::w1c>,
+               groov::field<"udrc", bool, 5, 5, common::access::w1c>,
+               groov::field<"txtfc", bool, 4, 4, common::access::w1c>,
+               groov::field<"eotc", bool, 3, 3, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
-// SPI_IFCR: stm32h523::SPI, stm32h523::SPI_S, stm32h523::SPI2 and 61 more
+// SPI_IFCR: stm32h523::SPI, stm32h523::SPI_S, stm32h523::SPI2 and 109 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1009,15 +988,15 @@ using spi_spi_ifcr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"suspc", bool, 11, 11>,
+               groov::field<"suspc", bool, 11, 11, common::access::w1c>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"modfc", bool, 9, 9>,
-               groov::field<"tifrec", bool, 8, 8>,
-               groov::field<"crcec", bool, 7, 7>,
-               groov::field<"ovrc", bool, 6, 6>,
-               groov::field<"udrc", bool, 5, 5>,
-               groov::field<"txtfc", bool, 4, 4>,
-               groov::field<"eotc", bool, 3, 3>,
+               groov::field<"modfc", bool, 9, 9, common::access::w1c>,
+               groov::field<"tifrec", bool, 8, 8, common::access::w1c>,
+               groov::field<"crcec", bool, 7, 7, common::access::w1c>,
+               groov::field<"ovrc", bool, 6, 6, common::access::w1c>,
+               groov::field<"udrc", bool, 5, 5, common::access::w1c>,
+               groov::field<"txtfc", bool, 4, 4, common::access::w1c>,
+               groov::field<"eotc", bool, 3, 3, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // SPI_IFCR: stm32u375::SPI1, stm32u375::SEC_SPI1, stm32u375::SPI2 and 9 more
@@ -1030,15 +1009,15 @@ using spi_spi_ifcr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"suspc", bool, 11, 11>,
+               groov::field<"suspc", bool, 11, 11, common::access::w1c>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"modfc", bool, 9, 9>,
-               groov::field<"tifrec", bool, 8, 8>,
-               groov::field<"crcec", bool, 7, 7>,
-               groov::field<"ovrc", bool, 6, 6>,
-               groov::field<"udrc", bool, 5, 5>,
-               groov::field<"txtfc", bool, 4, 4>,
-               groov::field<"eotc", bool, 3, 3>,
+               groov::field<"modfc", bool, 9, 9, common::access::w1c>,
+               groov::field<"tifrec", bool, 8, 8, common::access::w1c>,
+               groov::field<"crcec", bool, 7, 7, common::access::w1c>,
+               groov::field<"ovrc", bool, 6, 6, common::access::w1c>,
+               groov::field<"udrc", bool, 5, 5, common::access::w1c>,
+               groov::field<"txtfc", bool, 4, 4, common::access::w1c>,
+               groov::field<"eotc", bool, 3, 3, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // SPI_RXCRC: stm32h503::SPI1, stm32h503::SPI2, stm32h503::SPI3 and 121 more
@@ -1131,7 +1110,7 @@ using spi_spi_rxdr_v2_tt =
              common::access::ro,
                groov::field<"rxdr", std::uint32_t, 31, 0>>;
 
-// SPI_SR: stm32c011::SPI1, stm32c031::SPI1, stm32c051::SPI1 and 119 more
+// SPI_SR: stm32c011::SPI1, stm32c031::SPI1, stm32c051::SPI1 and 117 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1147,7 +1126,7 @@ using spi_spi_sr_v0_tt =
                groov::field<"bsy", common::bit_nready, 7, 7, common::access::ro>,
                groov::field<"ovr", bool, 6, 6, common::access::ro>,
                groov::field<"modf", bool, 5, 5, common::access::ro>,
-               groov::field<"crcerr", bool, 4, 4>,
+               groov::field<"crcerr", bool, 4, 4, common::access::rc_w0>,
                groov::field<"udr", bool, 3, 3, common::access::ro>,
                groov::field<"chside", common::bit_enable, 2, 2, common::access::ro>,
                groov::field<"txe", bool, 1, 1, common::access::ro>,
@@ -1221,7 +1200,7 @@ using spi_spi_sr_v3_tt =
                groov::field<"bsy", common::bit_nready, 7, 7, common::access::ro>,
                groov::field<"ovr", bool, 6, 6, common::access::ro>,
                groov::field<"modf", bool, 5, 5, common::access::ro>,
-               groov::field<"crcerr", bool, 4, 4>,
+               groov::field<"crcerr", bool, 4, 4, common::access::rc_w0>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
                groov::field<"txe", bool, 1, 1, common::access::ro>,
                groov::field<"rxne", bool, 0, 0, common::access::ro>>;
@@ -1251,6 +1230,28 @@ using spi_spi_sr_v4_tt =
                groov::field<"dxp", bool, 2, 2>,
                groov::field<"txp", bool, 1, 1>,
                groov::field<"rxp", bool, 0, 0>>;
+
+// SPI_SSPSR: stm32wl33::SPI, stm32wl33::SPI3
+template <stdx::ct_string name,
+          std::uint32_t   baseaddress,
+          std::uint32_t   offset>
+using spi_spi_sspsr_v0_tt =
+  groov::reg<name,
+             std::uint32_t,
+             static_cast<std::uintptr_t>(baseaddress + offset),
+             common::access::rw,
+               groov::field<"reserved0", std::uint32_t, 31, 13, common::access::ro>,
+               groov::field<"ftlvl", std::uint8_t, 12, 11, common::access::ro>,
+               groov::field<"frlvl", std::uint8_t, 10, 9, common::access::ro>,
+               groov::field<"fre", bool, 8, 8, common::access::ro>,
+               groov::field<"bsy", common::bit_nready, 7, 7, common::access::ro>,
+               groov::field<"ovr", bool, 6, 6, common::access::ro>,
+               groov::field<"modf", bool, 5, 5, common::access::ro>,
+               groov::field<"crcerr", bool, 4, 4>,
+               groov::field<"udr", bool, 3, 3, common::access::ro>,
+               groov::field<"chside", common::bit_enable, 2, 2, common::access::ro>,
+               groov::field<"txe", bool, 1, 1, common::access::ro>,
+               groov::field<"rxne", bool, 0, 0, common::access::ro>>;
 
 // SPI_SSPTXCRCR: stm32wl33::SPI, stm32wl33::SPI3
 template <stdx::ct_string name,
@@ -1381,7 +1382,7 @@ using spi_sr_v0_tt =
                groov::field<"bsy", common::bit_nready, 7, 7, common::access::ro>,
                groov::field<"ovr", bool, 6, 6, common::access::ro>,
                groov::field<"modf", bool, 5, 5, common::access::ro>,
-               groov::field<"crcerr", bool, 4, 4>,
+               groov::field<"crcerr", bool, 4, 4, common::access::rc_w0>,
                groov::field<"udr", bool, 3, 3, common::access::ro>,
                groov::field<"chside", common::bit_enable, 2, 2, common::access::ro>,
                groov::field<"txe", bool, 1, 1, common::access::ro>,
@@ -1400,7 +1401,7 @@ using spi_sr_v1_tt =
                groov::field<"bsy", common::bit_nready, 7, 7, common::access::ro>,
                groov::field<"ovr", bool, 6, 6, common::access::ro>,
                groov::field<"modf", bool, 5, 5, common::access::ro>,
-               groov::field<"crcerr", bool, 4, 4>,
+               groov::field<"crcerr", bool, 4, 4, common::access::rc_w0>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
                groov::field<"txe", bool, 1, 1, common::access::ro>,
                groov::field<"rxne", bool, 0, 0, common::access::ro>>;
@@ -1418,7 +1419,7 @@ using spi_sr_v2_tt =
                groov::field<"bsy", common::bit_nready, 7, 7, common::access::ro>,
                groov::field<"ovr", bool, 6, 6, common::access::ro>,
                groov::field<"modf", bool, 5, 5, common::access::ro>,
-               groov::field<"crcerr", bool, 4, 4>,
+               groov::field<"crcerr", bool, 4, 4, common::access::rc_w0>,
                groov::field<"udr", bool, 3, 3, common::access::ro>,
                groov::field<"chside", common::bit_enable, 2, 2, common::access::ro>,
                groov::field<"txe", bool, 1, 1, common::access::ro>,
@@ -1438,7 +1439,7 @@ using spi_sr_v3_tt =
                groov::field<"bsy", common::bit_nready, 7, 7, common::access::ro>,
                groov::field<"ovr", bool, 6, 6, common::access::ro>,
                groov::field<"modf", bool, 5, 5, common::access::ro>,
-               groov::field<"crcerr", bool, 4, 4>,
+               groov::field<"crcerr", bool, 4, 4, common::access::rc_w0>,
                groov::field<"udr", bool, 3, 3, common::access::ro>,
                groov::field<"chside", common::bit_enable, 2, 2, common::access::ro>,
                groov::field<"txe", bool, 1, 1, common::access::ro>,
@@ -1460,7 +1461,7 @@ using spi_sr_v4_tt =
                groov::field<"bsy", common::bit_nready, 7, 7, common::access::ro>,
                groov::field<"ovr", bool, 6, 6, common::access::ro>,
                groov::field<"modf", bool, 5, 5, common::access::ro>,
-               groov::field<"crcerr", bool, 4, 4>,
+               groov::field<"crcerr", bool, 4, 4, common::access::rc_w0>,
                groov::field<"udr", bool, 3, 3, common::access::ro>,
                groov::field<"chside", common::bit_enable, 2, 2, common::access::ro>,
                groov::field<"txe", bool, 1, 1, common::access::ro>,
@@ -1482,7 +1483,7 @@ using spi_sr_v5_tt =
                groov::field<"bsy", common::bit_nready, 7, 7, common::access::ro>,
                groov::field<"ovr", bool, 6, 6, common::access::ro>,
                groov::field<"modf", bool, 5, 5, common::access::ro>,
-               groov::field<"crcerr", bool, 4, 4>,
+               groov::field<"crcerr", bool, 4, 4, common::access::rc_w0>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
                groov::field<"txe", bool, 1, 1, common::access::ro>,
                groov::field<"rxne", bool, 0, 0, common::access::ro>>;
@@ -1527,7 +1528,7 @@ using spi_sr_v7_tt =
                groov::field<"bsy", common::bit_nready, 7, 7, common::access::ro>,
                groov::field<"ovr", bool, 6, 6, common::access::ro>,
                groov::field<"modf", bool, 5, 5, common::access::ro>,
-               groov::field<"crcerr", bool, 4, 4>,
+               groov::field<"crcerr", bool, 4, 4, common::access::rc_w0>,
                groov::field<"udr", bool, 3, 3, common::access::ro>,
                groov::field<"chside", common::bit_enable, 2, 2, common::access::ro>,
                groov::field<"txe", bool, 1, 1, common::access::ro>,

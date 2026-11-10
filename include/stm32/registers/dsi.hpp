@@ -2148,7 +2148,7 @@ using dsi_dsi_wier_v2_tt =
                groov::field<"erie", common::bit_enable, 1, 1>,
                groov::field<"teie", common::bit_enable, 0, 0>>;
 
-// DSI_WIFCR: stm32f469::DSIHOST, stm32f479::DSIHOST
+// DSI_WIFCR: stm32f469::DSIHOST, stm32f479::DSIHOST, stm32f767::DSI and 7 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2158,15 +2158,15 @@ using dsi_dsi_wifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"crrif", bool, 13, 13, common::access::wo>,
+               groov::field<"crrif", bool, 13, 13, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 12, 11, common::access::ro>,
-               groov::field<"cplluif", bool, 10, 10, common::access::wo>,
-               groov::field<"cplllif", bool, 9, 9, common::access::wo>,
+               groov::field<"cplluif", bool, 10, 10, common::access::w1c>,
+               groov::field<"cplllif", bool, 9, 9, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 8, 2, common::access::ro>,
-               groov::field<"cerif", bool, 1, 1, common::access::wo>,
-               groov::field<"cteif", bool, 0, 0, common::access::wo>>;
+               groov::field<"cerif", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif", bool, 0, 0, common::access::w1c>>;
 
-// DSI_WIFCR: stm32f767::DSI, stm32f768::DSI, stm32f769::DSI and 5 more
+// DSI_WIFCR: stm32h745_cm4::DSIHOST, stm32h745_cm7::DSIHOST, stm32h747_cm4::DSIHOST and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2174,17 +2174,17 @@ using dsi_dsi_wifcr_v1_tt =
   groov::reg<name,
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
+             common::access::wo,
                groov::field<"reserved2", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"crrif", bool, 13, 13>,
+               groov::field<"crrif", bool, 13, 13, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 12, 11, common::access::ro>,
-               groov::field<"cplluif", bool, 10, 10>,
-               groov::field<"cplllif", bool, 9, 9>,
+               groov::field<"cplluif", bool, 10, 10, common::access::w1c>,
+               groov::field<"cplllif", bool, 9, 9, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 8, 2, common::access::ro>,
-               groov::field<"cerif", bool, 1, 1>,
-               groov::field<"cteif", bool, 0, 0>>;
+               groov::field<"cerif", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif", bool, 0, 0, common::access::w1c>>;
 
-// DSI_WIFCR: stm32h745_cm4::DSIHOST, stm32h745_cm7::DSIHOST, stm32h747_cm4::DSIHOST and 5 more
+// DSI_WIFCR: stm32u599::DSI, stm32u599::SEC_DSI, stm32u5a9::DSI and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -2192,31 +2192,13 @@ using dsi_dsi_wifcr_v2_tt =
   groov::reg<name,
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::wo,
-               groov::field<"reserved2", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"crrif", bool, 13, 13>,
-               groov::field<"reserved1", std::uint8_t, 12, 11, common::access::ro>,
-               groov::field<"cplluif", bool, 10, 10>,
-               groov::field<"cplllif", bool, 9, 9>,
-               groov::field<"reserved0", std::uint8_t, 8, 2, common::access::ro>,
-               groov::field<"cerif", bool, 1, 1>,
-               groov::field<"cteif", bool, 0, 0>>;
-
-// DSI_WIFCR: stm32u599::DSI, stm32u599::SEC_DSI, stm32u5a9::DSI and 5 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using dsi_dsi_wifcr_v3_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"cplluif", bool, 10, 10, common::access::wo>,
-               groov::field<"cplllif", bool, 9, 9, common::access::wo>,
+               groov::field<"cplluif", bool, 10, 10, common::access::w1c>,
+               groov::field<"cplllif", bool, 9, 9, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 8, 2, common::access::ro>,
-               groov::field<"cerif", bool, 1, 1, common::access::wo>,
-               groov::field<"cteif", bool, 0, 0, common::access::wo>>;
+               groov::field<"cerif", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif", bool, 0, 0, common::access::w1c>>;
 
 // DSI_WISR: stm32f469::DSIHOST, stm32f479::DSIHOST
 template <stdx::ct_string name,

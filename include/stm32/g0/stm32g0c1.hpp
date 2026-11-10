@@ -212,6 +212,6 @@ inline constexpr auto usb = instance_t<config::enabled("usb"), "usb", stm32g0c1:
 
 inline constexpr auto vrefbuf = instance_t<config::enabled("vrefbuf"), "vrefbuf", stm32g0c1::vrefbuf::VREFBUF_BASE, peripherals::vrefbuf_v1_t>{};
 
-inline constexpr auto wwdg = instance_t<config::enabled("wwdg"), "wwdg", stm32g0c1::wwdg::WWDG_BASE, peripherals::wwdg_v5_t>{};
+inline constexpr auto wwdg = instance_t<config::enabled("wwdg"), "wwdg", stm32g0c1::wwdg::WWDG_BASE, peripherals::wwdg_v0_t>{};
 
 } // namespace erworks::stm32

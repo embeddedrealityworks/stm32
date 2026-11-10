@@ -682,19 +682,19 @@ using i2c_i2c_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"alertcf", bool, 13, 13, common::access::wo>,
-               groov::field<"timoutcf", bool, 12, 12, common::access::wo>,
-               groov::field<"peccf", bool, 11, 11, common::access::wo>,
-               groov::field<"ovrcf", bool, 10, 10, common::access::wo>,
-               groov::field<"arlocf", bool, 9, 9, common::access::wo>,
-               groov::field<"berrcf", bool, 8, 8, common::access::wo>,
+               groov::field<"alertcf", bool, 13, 13, common::access::w1c>,
+               groov::field<"timoutcf", bool, 12, 12, common::access::w1c>,
+               groov::field<"peccf", bool, 11, 11, common::access::w1c>,
+               groov::field<"ovrcf", bool, 10, 10, common::access::w1c>,
+               groov::field<"arlocf", bool, 9, 9, common::access::w1c>,
+               groov::field<"berrcf", bool, 8, 8, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"stopcf", bool, 5, 5, common::access::wo>,
-               groov::field<"nackcf", bool, 4, 4, common::access::wo>,
-               groov::field<"addrcf", bool, 3, 3, common::access::wo>,
+               groov::field<"stopcf", bool, 5, 5, common::access::w1c>,
+               groov::field<"nackcf", bool, 4, 4, common::access::w1c>,
+               groov::field<"addrcf", bool, 3, 3, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
-// I2C_ICR: stm32c051::I2C1, stm32c051::I2C2, stm32c071::I2C1 and 65 more
+// I2C_ICR: stm32c051::I2C1, stm32c051::I2C2, stm32c071::I2C1 and 553 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -704,16 +704,16 @@ using i2c_i2c_icr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"alertcf", bool, 13, 13>,
-               groov::field<"timoutcf", bool, 12, 12>,
-               groov::field<"peccf", bool, 11, 11>,
-               groov::field<"ovrcf", bool, 10, 10>,
-               groov::field<"arlocf", bool, 9, 9>,
-               groov::field<"berrcf", bool, 8, 8>,
+               groov::field<"alertcf", bool, 13, 13, common::access::w1c>,
+               groov::field<"timoutcf", bool, 12, 12, common::access::w1c>,
+               groov::field<"peccf", bool, 11, 11, common::access::w1c>,
+               groov::field<"ovrcf", bool, 10, 10, common::access::w1c>,
+               groov::field<"arlocf", bool, 9, 9, common::access::w1c>,
+               groov::field<"berrcf", bool, 8, 8, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"stopcf", bool, 5, 5>,
-               groov::field<"nackcf", bool, 4, 4>,
-               groov::field<"addrcf", bool, 3, 3>,
+               groov::field<"stopcf", bool, 5, 5, common::access::w1c>,
+               groov::field<"nackcf", bool, 4, 4, common::access::w1c>,
+               groov::field<"addrcf", bool, 3, 3, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // I2C_ICR: stm32u031::I2C1, stm32u031::I2C2, stm32u031::I2C3 and 6 more
@@ -726,13 +726,13 @@ using i2c_i2c_icr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"ovrcf", bool, 10, 10, common::access::wo>,
-               groov::field<"arlocf", bool, 9, 9, common::access::wo>,
-               groov::field<"berrcf", bool, 8, 8, common::access::wo>,
+               groov::field<"ovrcf", bool, 10, 10, common::access::w1c>,
+               groov::field<"arlocf", bool, 9, 9, common::access::w1c>,
+               groov::field<"berrcf", bool, 8, 8, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"stopcf", bool, 5, 5, common::access::wo>,
-               groov::field<"nackcf", bool, 4, 4, common::access::wo>,
-               groov::field<"addrcf", bool, 3, 3, common::access::wo>,
+               groov::field<"stopcf", bool, 5, 5, common::access::w1c>,
+               groov::field<"nackcf", bool, 4, 4, common::access::w1c>,
+               groov::field<"addrcf", bool, 3, 3, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // I2C_ISR: stm32c011::I2C1, stm32c031::I2C, stm32c051::I2C1 and 624 more
@@ -761,8 +761,8 @@ using i2c_i2c_isr_v0_tt =
                groov::field<"nackf", bool, 4, 4, common::access::ro>,
                groov::field<"addr", bool, 3, 3, common::access::ro>,
                groov::field<"rxne", bool, 2, 2, common::access::ro>,
-               groov::field<"txis", bool, 1, 1>,
-               groov::field<"txe", bool, 0, 0>>;
+               groov::field<"txis", bool, 1, 1, common::access::rs>,
+               groov::field<"txe", bool, 0, 0, common::access::rs>>;
 
 // I2C_ISR: stm32u031::I2C1, stm32u031::I2C2, stm32u031::I2C3 and 6 more
 template <stdx::ct_string name,
@@ -787,8 +787,8 @@ using i2c_i2c_isr_v1_tt =
                groov::field<"nackf", bool, 4, 4, common::access::ro>,
                groov::field<"addr", bool, 3, 3, common::access::ro>,
                groov::field<"rxne", bool, 2, 2, common::access::ro>,
-               groov::field<"txis", bool, 1, 1>,
-               groov::field<"txe", bool, 0, 0>>;
+               groov::field<"txis", bool, 1, 1, common::access::rs>,
+               groov::field<"txe", bool, 0, 0, common::access::rs>>;
 
 // I2C_ISR: stm32u375::I2C1, stm32u375::SEC_I2C1, stm32u375::I2C2 and 9 more
 template <stdx::ct_string name,
@@ -816,8 +816,8 @@ using i2c_i2c_isr_v2_tt =
                groov::field<"nackf", bool, 4, 4, common::access::ro>,
                groov::field<"addr", bool, 3, 3, common::access::ro>,
                groov::field<"rxne", bool, 2, 2, common::access::ro>,
-               groov::field<"txis", bool, 1, 1>,
-               groov::field<"txe", bool, 0, 0>>;
+               groov::field<"txis", bool, 1, 1, common::access::rs>,
+               groov::field<"txe", bool, 0, 0, common::access::rs>>;
 
 // I2C_OAR1: stm32c011::I2C1, stm32c031::I2C, stm32c051::I2C1 and 172 more
 template <stdx::ct_string name,
@@ -984,7 +984,7 @@ using i2c_i2c_txdr_v1_tt =
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"txdata", std::uint8_t, 7, 0>>;
 
-// ICR: stm32f0x0::I2C1, stm32f0x0::I2C2, stm32f0x1::I2C1 and 485 more
+// ICR: stm32f412::I2C4
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -994,38 +994,16 @@ using i2c_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"alertcf", bool, 13, 13>,
-               groov::field<"timoutcf", bool, 12, 12>,
-               groov::field<"peccf", bool, 11, 11>,
-               groov::field<"ovrcf", bool, 10, 10>,
-               groov::field<"arlocf", bool, 9, 9>,
-               groov::field<"berrcf", bool, 8, 8>,
+               groov::field<"alertc", bool, 13, 13, common::access::w1c>,
+               groov::field<"timoutcf", bool, 12, 12, common::access::w1c>,
+               groov::field<"peccf", bool, 11, 11, common::access::w1c>,
+               groov::field<"ovrcf", bool, 10, 10, common::access::w1c>,
+               groov::field<"arlocf", bool, 9, 9, common::access::w1c>,
+               groov::field<"berrcf", bool, 8, 8, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"stopcf", bool, 5, 5>,
-               groov::field<"nackcf", bool, 4, 4>,
-               groov::field<"addrcf", bool, 3, 3>,
-               groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
-
-// ICR: stm32f412::I2C4
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using i2c_icr_v1_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::wo,
-               groov::field<"reserved2", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"alertc", bool, 13, 13>,
-               groov::field<"timoutcf", bool, 12, 12>,
-               groov::field<"peccf", bool, 11, 11>,
-               groov::field<"ovrcf", bool, 10, 10>,
-               groov::field<"arlocf", bool, 9, 9>,
-               groov::field<"berrcf", bool, 8, 8>,
-               groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"stopcf", bool, 5, 5>,
-               groov::field<"nackcf", bool, 4, 4>,
-               groov::field<"addrcf", bool, 3, 3>,
+               groov::field<"stopcf", bool, 5, 5, common::access::w1c>,
+               groov::field<"nackcf", bool, 4, 4, common::access::w1c>,
+               groov::field<"addrcf", bool, 3, 3, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // ISR: stm32f446::FMPI2C
@@ -1054,8 +1032,8 @@ using i2c_isr_v0_tt =
                groov::field<"nackf", bool, 4, 4>,
                groov::field<"addr", bool, 3, 3>,
                groov::field<"rxne", bool, 2, 2>,
-               groov::field<"txis", bool, 1, 1>,
-               groov::field<"txe", bool, 0, 0>>;
+               groov::field<"txis", bool, 1, 1, common::access::rs>,
+               groov::field<"txe", bool, 0, 0, common::access::rs>>;
 
 // OAR1: stm32f0x0::I2C1, stm32f0x0::I2C2, stm32f0x1::I2C1 and 22 more
 template <stdx::ct_string name,
@@ -1251,14 +1229,14 @@ using i2c_sr1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"smbalert", bool, 15, 15>,
-               groov::field<"timeout", bool, 14, 14>,
+               groov::field<"smbalert", bool, 15, 15, common::access::rc_w0>,
+               groov::field<"timeout", bool, 14, 14, common::access::rc_w0>,
                groov::field<"reserved1", bool, 13, 13, common::access::ro>,
-               groov::field<"pecerr", bool, 12, 12>,
-               groov::field<"ovr", bool, 11, 11>,
-               groov::field<"af", bool, 10, 10>,
-               groov::field<"arlo", bool, 9, 9>,
-               groov::field<"berr", bool, 8, 8>,
+               groov::field<"pecerr", bool, 12, 12, common::access::rc_w0>,
+               groov::field<"ovr", bool, 11, 11, common::access::rc_w0>,
+               groov::field<"af", bool, 10, 10, common::access::rc_w0>,
+               groov::field<"arlo", bool, 9, 9, common::access::rc_w0>,
+               groov::field<"berr", bool, 8, 8, common::access::rc_w0>,
                groov::field<"txe", bool, 7, 7, common::access::ro>,
                groov::field<"rxne", bool, 6, 6, common::access::ro>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,

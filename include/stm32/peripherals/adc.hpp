@@ -372,7 +372,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v12_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_isr_v2_tt<"isr", baseaddress, 0x0>,
+               registers::adc_adc_isr_v0_tt<"isr", baseaddress, 0x0>,
                registers::adc_ier_v2_tt<"ier", baseaddress, 0x4>,
                registers::adc_cr_v4_tt<"cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr1_v1_tt<"adc_cfgr1", baseaddress, 0xc>,
@@ -511,7 +511,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v18_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_adc_isr_v1_tt<"adc_isr", baseaddress, 0x0>,
+               registers::adc_isr_v1_tt<"adc_isr", baseaddress, 0x0>,
                registers::adc_adc_ier_v1_tt<"adc_ier", baseaddress, 0x4>,
                registers::adc_adc_cr_v1_tt<"adc_cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr_v0_tt<"adc_cfgr", baseaddress, 0xc>,
@@ -550,7 +550,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v19_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_adc_isr_v1_tt<"adc_isr", baseaddress, 0x0>,
+               registers::adc_isr_v1_tt<"adc_isr", baseaddress, 0x0>,
                registers::adc_adc_ier_v1_tt<"adc_ier", baseaddress, 0x4>,
                registers::adc_adc_cr_v1_tt<"adc_cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr_v0_tt<"adc_cfgr", baseaddress, 0xc>,
@@ -596,7 +596,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v1b_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_adc_isr_v1_tt<"adc_isr", baseaddress, 0x0>,
+               registers::adc_isr_v1_tt<"adc_isr", baseaddress, 0x0>,
                registers::adc_adc_ier_v1_tt<"adc_ier", baseaddress, 0x4>,
                registers::adc_adc_cr_v1_tt<"adc_cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr_v1_tt<"adc_cfgr", baseaddress, 0xc>,
@@ -633,7 +633,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v1c_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_adc_isr_v2_tt<"adc_isr", baseaddress, 0x0>,
+               registers::adc_adc_isr_v1_tt<"adc_isr", baseaddress, 0x0>,
                registers::adc_adc_ier_v1_tt<"adc_ier", baseaddress, 0x4>,
                registers::adc_adc_cr_v2_tt<"adc_cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr_v2_tt<"adc_cfgr", baseaddress, 0xc>,
@@ -680,7 +680,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v1e_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_adc_isr_v1_tt<"adc_isr", baseaddress, 0x0>,
+               registers::adc_isr_v1_tt<"adc_isr", baseaddress, 0x0>,
                registers::adc_adc_ier_v1_tt<"adc_ier", baseaddress, 0x4>,
                registers::adc_adc_cr_v1_tt<"adc_cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr_v3_tt<"adc_cfgr", baseaddress, 0xc>,
@@ -883,7 +883,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v25_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_adc_isr_v1_tt<"adc_isr", baseaddress, 0x0>,
+               registers::adc_isr_v1_tt<"adc_isr", baseaddress, 0x0>,
                registers::adc_adc_ier_v1_tt<"adc_ier", baseaddress, 0x4>,
                registers::adc_adc_cr_v1_tt<"adc_cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr_v1_tt<"adc_cfgr", baseaddress, 0xc>,
@@ -929,7 +929,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v27_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_isr_v3_tt<"isr", baseaddress, 0x0>,
+               registers::adc_isr_v2_tt<"isr", baseaddress, 0x0>,
                registers::adc_ier_v3_tt<"ier", baseaddress, 0x4>,
                registers::adc_cr_v4_tt<"cr", baseaddress, 0x8>,
                registers::adc_cfgr1_v0_tt<"cfgr1", baseaddress, 0xc>,
@@ -945,7 +945,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v28_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_isr_v3_tt<"isr", baseaddress, 0x0>,
+               registers::adc_isr_v2_tt<"isr", baseaddress, 0x0>,
                registers::adc_ier_v3_tt<"ier", baseaddress, 0x4>,
                registers::adc_cr_v4_tt<"cr", baseaddress, 0x8>,
                registers::adc_cfgr1_v0_tt<"cfgr1", baseaddress, 0xc>,
@@ -992,7 +992,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v2a_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_adc_isr_v1_tt<"adc_isr", baseaddress, 0x0>,
+               registers::adc_isr_v1_tt<"adc_isr", baseaddress, 0x0>,
                registers::adc_adc_ier_v1_tt<"adc_ier", baseaddress, 0x4>,
                registers::adc_adc_cr_v1_tt<"adc_cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr_v4_tt<"adc_cfgr", baseaddress, 0xc>,
@@ -1214,7 +1214,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v33_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_adc_isr_v1_tt<"adc_isr", baseaddress, 0x0>,
+               registers::adc_isr_v1_tt<"adc_isr", baseaddress, 0x0>,
                registers::adc_adc_ier_v1_tt<"adc_ier", baseaddress, 0x4>,
                registers::adc_adc_cr_v3_tt<"adc_cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr1_v2_tt<"adc_cfgr1", baseaddress, 0xc>,
@@ -1287,7 +1287,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v36_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_adc_isr_v2_tt<"adc_isr", baseaddress, 0x0>,
+               registers::adc_adc_isr_v1_tt<"adc_isr", baseaddress, 0x0>,
                registers::adc_adc_ier_v2_tt<"adc_ier", baseaddress, 0x4>,
                registers::adc_adc_cr_v1_tt<"adc_cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr1_v3_tt<"adc_cfgr1", baseaddress, 0xc>,
@@ -1339,7 +1339,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v38_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_adc_isr_v3_tt<"adc_isr", baseaddress, 0x0>,
+               registers::adc_adc_isr_v2_tt<"adc_isr", baseaddress, 0x0>,
                registers::adc_adc_ier_v3_tt<"adc_ier", baseaddress, 0x4>,
                registers::adc_adc_cr_v4_tt<"adc_cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr1_v4_tt<"adc_cfgr1", baseaddress, 0xc>,
@@ -1387,7 +1387,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v3a_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_adc_isr_v4_tt<"adc_isr", baseaddress, 0x0>,
+               registers::adc_adc_isr_v3_tt<"adc_isr", baseaddress, 0x0>,
                registers::adc_adc_ier_v4_tt<"adc_ier", baseaddress, 0x4>,
                registers::adc_adc_cr_v5_tt<"adc_cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr1_v5_tt<"adc_cfgr1", baseaddress, 0xc>,
@@ -1410,7 +1410,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v3b_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_adc_isr_v3_tt<"adc_isr", baseaddress, 0x0>,
+               registers::adc_adc_isr_v2_tt<"adc_isr", baseaddress, 0x0>,
                registers::adc_adc_ier_v5_tt<"adc_ier", baseaddress, 0x4>,
                registers::adc_adc_cr_v6_tt<"adc_cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr1_v6_tt<"adc_cfgr1", baseaddress, 0xc>,
@@ -1449,7 +1449,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v3c_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_adc_isr_v4_tt<"adc_isr", baseaddress, 0x0>,
+               registers::adc_adc_isr_v3_tt<"adc_isr", baseaddress, 0x0>,
                registers::adc_adc_ier_v4_tt<"adc_ier", baseaddress, 0x4>,
                registers::adc_adc_cr_v5_tt<"adc_cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr1_v5_tt<"adc_cfgr1", baseaddress, 0xc>,
@@ -1527,7 +1527,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v40_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_isr_v2_tt<"isr", baseaddress, 0x0>,
+               registers::adc_adc_isr_v0_tt<"isr", baseaddress, 0x0>,
                registers::adc_ier_v2_tt<"ier", baseaddress, 0x4>,
                registers::adc_cr_v4_tt<"cr", baseaddress, 0x8>,
                registers::adc_cfgr1_v1_tt<"cfgr1", baseaddress, 0xc>,
@@ -1544,7 +1544,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v41_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_isr_v2_tt<"isr", baseaddress, 0x0>,
+               registers::adc_adc_isr_v0_tt<"isr", baseaddress, 0x0>,
                registers::adc_ier_v2_tt<"ier", baseaddress, 0x4>,
                registers::adc_cr_v4_tt<"cr", baseaddress, 0x8>,
                registers::adc_cfgr1_v1_tt<"cfgr1", baseaddress, 0xc>,
@@ -1633,7 +1633,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v44_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_adc_isr_v5_tt<"adc_isr", baseaddress, 0x0>,
+               registers::adc_adc_isr_v3_tt<"adc_isr", baseaddress, 0x0>,
                registers::adc_adc_ier_v6_tt<"adc_ier", baseaddress, 0x4>,
                registers::adc_adc_cr_v0_tt<"adc_cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr1_v7_tt<"adc_cfgr1", baseaddress, 0xc>,
@@ -1679,7 +1679,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v46_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_isr_v2_tt<"adc_isr", baseaddress, 0x0>,
+               registers::adc_adc_isr_v0_tt<"adc_isr", baseaddress, 0x0>,
                registers::adc_ier_v2_tt<"adc_ier", baseaddress, 0x4>,
                registers::adc_cr_v4_tt<"adc_cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr1_v8_tt<"adc_cfgr1", baseaddress, 0xc>,
@@ -1700,7 +1700,7 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using adc_v47_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::adc_isr_v2_tt<"isr", baseaddress, 0x0>,
+               registers::adc_adc_isr_v0_tt<"isr", baseaddress, 0x0>,
                registers::adc_ier_v2_tt<"ier", baseaddress, 0x4>,
                registers::adc_cr_v4_tt<"cr", baseaddress, 0x8>,
                registers::adc_adc_cfgr1_v8_tt<"cfgr1", baseaddress, 0xc>,

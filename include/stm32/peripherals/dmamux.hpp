@@ -270,7 +270,7 @@ using dmamux_v0a_t =
                registers::dmamux_rg0cr_v0_tt<"rg2cr", baseaddress, 0x108>,
                registers::dmamux_rg0cr_v0_tt<"rg3cr", baseaddress, 0x10c>,
                registers::dmamux_rgsr_v2_tt<"rgsr", baseaddress, 0x140>,
-               registers::dmamux_rgcfr_v2_tt<"rgcfr", baseaddress, 0x144>>;
+               registers::dmamux_dmamux_rgcfr_v1_tt<"rgcfr", baseaddress, 0x144>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using dmamux_v0b_t =
@@ -293,13 +293,13 @@ using dmamux_v0b_t =
                registers::dmamux_c0cr_v1_tt<"c14cr", baseaddress, 0x38>,
                registers::dmamux_c0cr_v1_tt<"c15cr", baseaddress, 0x3c>,
                registers::dmamux_csr_v3_tt<"csr", baseaddress, 0x80>,
-               registers::dmamux_ccfr_v0_tt<"ccfr", baseaddress, 0x84>,
+               registers::dmamux_dmamux_cfr_v5_tt<"ccfr", baseaddress, 0x84>,
                registers::dmamux_rg0cr_v0_tt<"rg0cr", baseaddress, 0x100>,
                registers::dmamux_rg0cr_v0_tt<"rg1cr", baseaddress, 0x104>,
                registers::dmamux_rg0cr_v0_tt<"rg2cr", baseaddress, 0x108>,
                registers::dmamux_rg0cr_v0_tt<"rg3cr", baseaddress, 0x10c>,
                registers::dmamux_rgsr_v2_tt<"rgsr", baseaddress, 0x140>,
-               registers::dmamux_rgcfr_v3_tt<"rgcfr", baseaddress, 0x144>>;
+               registers::dmamux_rgcfr_v2_tt<"rgcfr", baseaddress, 0x144>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using dmamux_v0c_t =
@@ -364,7 +364,7 @@ using dmamux_v0e_t =
                registers::dmamux_rg0cr_v0_tt<"rg2cr", baseaddress, 0x108>,
                registers::dmamux_rg0cr_v0_tt<"rg3cr", baseaddress, 0x10c>,
                registers::dmamux_rgsr_v2_tt<"rgsr", baseaddress, 0x140>,
-               registers::dmamux_rgcfr_v4_tt<"rgcfr", baseaddress, 0x144>>;
+               registers::dmamux_rgcfr_v3_tt<"rgcfr", baseaddress, 0x144>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using dmamux_v0f_t =
@@ -391,7 +391,7 @@ using dmamux_v0f_t =
                registers::dmamux_rg0cr_v0_tt<"rg2cr", baseaddress, 0x108>,
                registers::dmamux_rg0cr_v0_tt<"rg3cr", baseaddress, 0x10c>,
                registers::dmamux_rgsr_v2_tt<"rgsr", baseaddress, 0x140>,
-               registers::dmamux_rgcfr_v2_tt<"rgcfr", baseaddress, 0x144>>;
+               registers::dmamux_dmamux_rgcfr_v1_tt<"rgcfr", baseaddress, 0x144>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using dmamux_v10_t =
@@ -418,6 +418,6 @@ using dmamux_v10_t =
                registers::dmamux_rg0cr_v0_tt<"rg2cr", baseaddress, 0x108>,
                registers::dmamux_rg0cr_v0_tt<"rg3cr", baseaddress, 0x10c>,
                registers::dmamux_rgsr_v2_tt<"rgsr", baseaddress, 0x140>,
-               registers::dmamux_rgcfr_v2_tt<"rgcfr", baseaddress, 0x144>>;
+               registers::dmamux_dmamux_rgcfr_v1_tt<"rgcfr", baseaddress, 0x144>>;
 
 } // namespace erworks::stm32::peripherals

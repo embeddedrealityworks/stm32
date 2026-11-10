@@ -15,13 +15,13 @@ using sai_aclrfr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"lfsdet", bool, 6, 6>,
-               groov::field<"cafsdet", bool, 5, 5>,
-               groov::field<"cnrdy", common::bit_ready, 4, 4>,
+               groov::field<"lfsdet", bool, 6, 6, common::access::w1c>,
+               groov::field<"cafsdet", bool, 5, 5, common::access::w1c>,
+               groov::field<"cnrdy", common::bit_ready, 4, 4, common::access::w1c>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"wckcfg", bool, 2, 2>,
-               groov::field<"mutedet", bool, 1, 1>,
-               groov::field<"ovrudr", bool, 0, 0>>;
+               groov::field<"wckcfg", bool, 2, 2, common::access::w1c>,
+               groov::field<"mutedet", bool, 1, 1, common::access::w1c>,
+               groov::field<"ovrudr", bool, 0, 0, common::access::w1c>>;
 
 // ACR1: stm32f413::SAI, stm32f423::SAI, stm32f427::SAI1 and 44 more
 template <stdx::ct_string name,
@@ -226,15 +226,15 @@ using sai_bclrfr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"lfsdet", bool, 6, 6>,
-               groov::field<"cafsdet", bool, 5, 5>,
-               groov::field<"cnrdy", common::bit_ready, 4, 4>,
+               groov::field<"lfsdet", bool, 6, 6, common::access::w1c>,
+               groov::field<"cafsdet", bool, 5, 5, common::access::w1c>,
+               groov::field<"cnrdy", common::bit_ready, 4, 4, common::access::w1c>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"wckcfg", bool, 2, 2>,
-               groov::field<"mutedet", bool, 1, 1>,
-               groov::field<"ovrudr", bool, 0, 0>>;
+               groov::field<"wckcfg", bool, 2, 2, common::access::w1c>,
+               groov::field<"mutedet", bool, 1, 1, common::access::w1c>,
+               groov::field<"ovrudr", bool, 0, 0, common::access::w1c>>;
 
-// BCLRFR: stm32f722::SAI1, stm32f722::SAI2, stm32f723::SAI1 and 110 more
+// BCLRFR: stm32f722::SAI1, stm32f722::SAI2, stm32f723::SAI1 and 130 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -244,13 +244,13 @@ using sai_bclrfr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"clfsdet", bool, 6, 6>,
-               groov::field<"cafsdet", bool, 5, 5>,
-               groov::field<"ccnrdy", common::bit_ready, 4, 4>,
+               groov::field<"clfsdet", bool, 6, 6, common::access::w1c>,
+               groov::field<"cafsdet", bool, 5, 5, common::access::w1c>,
+               groov::field<"ccnrdy", common::bit_ready, 4, 4, common::access::w1c>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"cwckcfg", bool, 2, 2>,
-               groov::field<"cmutedet", bool, 1, 1>,
-               groov::field<"covrudr", bool, 0, 0>>;
+               groov::field<"cwckcfg", bool, 2, 2, common::access::w1c>,
+               groov::field<"cmutedet", bool, 1, 1, common::access::w1c>,
+               groov::field<"covrudr", bool, 0, 0, common::access::w1c>>;
 
 // BCR1: stm32f413::SAI, stm32f423::SAI, stm32f427::SAI1 and 42 more
 template <stdx::ct_string name,
@@ -640,24 +640,6 @@ using sai_pdmdly_v0_tt =
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"dlym1l", std::uint8_t, 2, 0>>;
 
-// SAI1_ACLRFR: stm32h5e4::SAI1, stm32h5e4::SAI1_S, stm32h5e4::SAI2 and 17 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using sai_sai1_aclrfr_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::wo,
-               groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"clfsdet", bool, 6, 6>,
-               groov::field<"cafsdet", bool, 5, 5>,
-               groov::field<"ccnrdy", common::bit_ready, 4, 4>,
-               groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"cwckcfg", bool, 2, 2>,
-               groov::field<"cmutedet", bool, 1, 1>,
-               groov::field<"covrudr", bool, 0, 0>>;
-
 // SAI1_ASR: stm32h5e4::SAI1, stm32h5e4::SAI1_S, stm32h5e4::SAI2 and 17 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -688,13 +670,13 @@ using sai_sai_aclrfr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"clfsdet", bool, 6, 6, common::access::wo>,
-               groov::field<"cafsdet", bool, 5, 5, common::access::wo>,
-               groov::field<"ccnrdy", common::bit_ready, 4, 4, common::access::wo>,
+               groov::field<"clfsdet", bool, 6, 6, common::access::w1c>,
+               groov::field<"cafsdet", bool, 5, 5, common::access::w1c>,
+               groov::field<"ccnrdy", common::bit_ready, 4, 4, common::access::w1c>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"cwckcfg", bool, 2, 2, common::access::wo>,
-               groov::field<"cmutedet", bool, 1, 1, common::access::wo>,
-               groov::field<"covrudr", bool, 0, 0, common::access::wo>>;
+               groov::field<"cwckcfg", bool, 2, 2, common::access::w1c>,
+               groov::field<"cmutedet", bool, 1, 1, common::access::w1c>,
+               groov::field<"covrudr", bool, 0, 0, common::access::w1c>>;
 
 // SAI_ACR1: stm32h562::SAI1, stm32h562::SEC_SAI1, stm32h562::SAI2 and 49 more
 template <stdx::ct_string name,

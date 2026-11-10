@@ -227,7 +227,7 @@ using otfdec_v4_t =
                registers::otfdec_r1keyr0_v0_tt<"r3keyr3", baseaddress, 0xa0>,
                registers::otfdec_r1keyr0_v0_tt<"r4keyr3", baseaddress, 0xd0>,
                registers::otfdec_isr_v0_tt<"isr", baseaddress, 0x300>,
-               registers::otfdec_isr_v0_tt<"icr", baseaddress, 0x304>,
+               registers::otfdec_icr_v0_tt<"icr", baseaddress, 0x304>,
                registers::otfdec_ier_v0_tt<"ier", baseaddress, 0x308>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
@@ -272,7 +272,7 @@ using otfdec_v5_t =
                registers::otfdec_r1keyr0_v0_tt<"r3keyr3", baseaddress, 0xa0>,
                registers::otfdec_r1keyr0_v0_tt<"r4keyr3", baseaddress, 0xd0>,
                registers::otfdec_isr_v0_tt<"isr", baseaddress, 0x300>,
-               registers::otfdec_icr_v0_tt<"icr", baseaddress, 0x304>,
+               registers::otfdec_otfdec_icr_v0_tt<"icr", baseaddress, 0x304>,
                registers::otfdec_ier_v0_tt<"ier", baseaddress, 0x308>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
@@ -318,7 +318,7 @@ using otfdec_v6_t =
                registers::otfdec_r3keyr0_v0_tt<"r3keyr3", baseaddress, 0xa0>,
                registers::otfdec_r4keyr0_v0_tt<"r4keyr3", baseaddress, 0xd0>,
                registers::otfdec_isr_v0_tt<"isr", baseaddress, 0x300>,
-               registers::otfdec_isr_v0_tt<"icr", baseaddress, 0x304>,
+               registers::otfdec_icr_v0_tt<"icr", baseaddress, 0x304>,
                registers::otfdec_ier_v0_tt<"ier", baseaddress, 0x308>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
@@ -364,7 +364,7 @@ using otfdec_v7_t =
                registers::otfdec_r1keyr0_v0_tt<"r3keyr3", baseaddress, 0xa0>,
                registers::otfdec_r1keyr0_v0_tt<"r4keyr3", baseaddress, 0xd0>,
                registers::otfdec_isr_v0_tt<"isr", baseaddress, 0x300>,
-               registers::otfdec_isr_v0_tt<"icr", baseaddress, 0x304>,
+               registers::otfdec_icr_v0_tt<"icr", baseaddress, 0x304>,
                registers::otfdec_ier_v0_tt<"ier", baseaddress, 0x308>>;
 
 } // namespace erworks::stm32::peripherals

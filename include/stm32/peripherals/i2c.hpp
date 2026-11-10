@@ -46,7 +46,7 @@ using i2c_v02_t =
                registers::i2c_timingr_v0_tt<"timingr", baseaddress, 0x10>,
                registers::i2c_timeoutr_v0_tt<"timeoutr", baseaddress, 0x14>,
                registers::i2c_i2c_isr_v0_tt<"isr", baseaddress, 0x18>,
-               registers::i2c_icr_v0_tt<"icr", baseaddress, 0x1c>,
+               registers::i2c_i2c_icr_v1_tt<"icr", baseaddress, 0x1c>,
                registers::i2c_pecr_v0_tt<"pecr", baseaddress, 0x20>,
                registers::i2c_rxdr_v0_tt<"rxdr", baseaddress, 0x24>,
                registers::i2c_txdr_v0_tt<"txdr", baseaddress, 0x28>>;
@@ -76,7 +76,7 @@ using i2c_v04_t =
                registers::i2c_timingr_v0_tt<"timingr", baseaddress, 0x10>,
                registers::i2c_timeoutr_v0_tt<"timeoutr", baseaddress, 0x14>,
                registers::i2c_i2c_isr_v0_tt<"isr", baseaddress, 0x18>,
-               registers::i2c_icr_v0_tt<"icr", baseaddress, 0x1c>,
+               registers::i2c_i2c_icr_v1_tt<"icr", baseaddress, 0x1c>,
                registers::i2c_pecr_v0_tt<"pecr", baseaddress, 0x20>,
                registers::i2c_rxdr_v0_tt<"rxdr", baseaddress, 0x24>,
                registers::i2c_txdr_v0_tt<"txdr", baseaddress, 0x28>>;
@@ -92,7 +92,7 @@ using i2c_v05_t =
                registers::i2c_timingr_v0_tt<"timingr", baseaddress, 0x10>,
                registers::i2c_timeoutr_v0_tt<"timeoutr", baseaddress, 0x14>,
                registers::i2c_i2c_isr_v0_tt<"isr", baseaddress, 0x18>,
-               registers::i2c_icr_v1_tt<"icr", baseaddress, 0x1c>,
+               registers::i2c_icr_v0_tt<"icr", baseaddress, 0x1c>,
                registers::i2c_pecr_v0_tt<"pecr", baseaddress, 0x20>,
                registers::i2c_rxdr_v0_tt<"rxdr", baseaddress, 0x24>,
                registers::i2c_txdr_v0_tt<"txdr", baseaddress, 0x28>>;
@@ -108,7 +108,7 @@ using i2c_v06_t =
                registers::i2c_timingr_v0_tt<"timingr", baseaddress, 0x10>,
                registers::i2c_timeoutr_v0_tt<"timeoutr", baseaddress, 0x14>,
                registers::i2c_i2c_isr_v0_tt<"isr", baseaddress, 0x18>,
-               registers::i2c_icr_v0_tt<"icr", baseaddress, 0x1c>,
+               registers::i2c_i2c_icr_v1_tt<"icr", baseaddress, 0x1c>,
                registers::i2c_pecr_v0_tt<"pecr", baseaddress, 0x20>,
                registers::i2c_rxdr_v0_tt<"rxdr", baseaddress, 0x24>,
                registers::i2c_txdr_v0_tt<"txdr", baseaddress, 0x28>>;
@@ -139,7 +139,7 @@ using i2c_v08_t =
                registers::i2c_timingr_v0_tt<"timingr", baseaddress, 0x10>,
                registers::i2c_timeoutr_v0_tt<"timeoutr", baseaddress, 0x14>,
                registers::i2c_isr_v0_tt<"isr", baseaddress, 0x18>,
-               registers::i2c_icr_v0_tt<"icr", baseaddress, 0x1c>,
+               registers::i2c_i2c_icr_v1_tt<"icr", baseaddress, 0x1c>,
                registers::i2c_pecr_v0_tt<"pecr", baseaddress, 0x20>,
                registers::i2c_rxdr_v0_tt<"rxdr", baseaddress, 0x24>,
                registers::i2c_txdr_v1_tt<"txdr", baseaddress, 0x28>>;
@@ -155,7 +155,7 @@ using i2c_v09_t =
                registers::i2c_timingr_v0_tt<"timingr", baseaddress, 0x10>,
                registers::i2c_timeoutr_v0_tt<"timeoutr", baseaddress, 0x14>,
                registers::i2c_i2c_isr_v0_tt<"isr", baseaddress, 0x18>,
-               registers::i2c_icr_v0_tt<"icr", baseaddress, 0x1c>,
+               registers::i2c_i2c_icr_v1_tt<"icr", baseaddress, 0x1c>,
                registers::i2c_pecr_v0_tt<"pecr", baseaddress, 0x20>,
                registers::i2c_rxdr_v0_tt<"rxdr", baseaddress, 0x24>,
                registers::i2c_txdr_v0_tt<"txdr", baseaddress, 0x28>>;
@@ -171,7 +171,7 @@ using i2c_v0a_t =
                registers::i2c_timingr_v0_tt<"timingr", baseaddress, 0x10>,
                registers::i2c_timeoutr_v0_tt<"timeoutr", baseaddress, 0x14>,
                registers::i2c_i2c_isr_v0_tt<"isr", baseaddress, 0x18>,
-               registers::i2c_icr_v0_tt<"icr", baseaddress, 0x1c>,
+               registers::i2c_i2c_icr_v1_tt<"icr", baseaddress, 0x1c>,
                registers::i2c_pecr_v0_tt<"pecr", baseaddress, 0x20>,
                registers::i2c_rxdr_v0_tt<"rxdr", baseaddress, 0x24>,
                registers::i2c_txdr_v0_tt<"txdr", baseaddress, 0x28>>;
@@ -187,7 +187,7 @@ using i2c_v0b_t =
                registers::i2c_timingr_v0_tt<"i2c_timingr", baseaddress, 0x10>,
                registers::i2c_i2c_timeoutr_v0_tt<"i2c_timeoutr", baseaddress, 0x14>,
                registers::i2c_i2c_isr_v0_tt<"i2c_isr", baseaddress, 0x18>,
-               registers::i2c_icr_v0_tt<"i2c_icr", baseaddress, 0x1c>,
+               registers::i2c_i2c_icr_v1_tt<"i2c_icr", baseaddress, 0x1c>,
                registers::i2c_pecr_v0_tt<"i2c_pecr", baseaddress, 0x20>,
                registers::i2c_rxdr_v0_tt<"i2c_rxdr", baseaddress, 0x24>,
                registers::i2c_txdr_v0_tt<"i2c_txdr", baseaddress, 0x28>>;
@@ -251,7 +251,7 @@ using i2c_v0f_t =
                registers::i2c_timingr_v0_tt<"timingr", baseaddress, 0x10>,
                registers::i2c_timeoutr_v0_tt<"timeoutr", baseaddress, 0x14>,
                registers::i2c_i2c_isr_v0_tt<"isr", baseaddress, 0x18>,
-               registers::i2c_icr_v0_tt<"icr", baseaddress, 0x1c>,
+               registers::i2c_i2c_icr_v1_tt<"icr", baseaddress, 0x1c>,
                registers::i2c_pecr_v0_tt<"pecr", baseaddress, 0x20>,
                registers::i2c_rxdr_v0_tt<"rxdr", baseaddress, 0x24>,
                registers::i2c_txdr_v0_tt<"txdr", baseaddress, 0x28>>;
@@ -267,7 +267,7 @@ using i2c_v10_t =
                registers::i2c_timingr_v0_tt<"i2c_timingr", baseaddress, 0x10>,
                registers::i2c_timeoutr_v0_tt<"i2c_timeoutr", baseaddress, 0x14>,
                registers::i2c_i2c_isr_v0_tt<"i2c_isr", baseaddress, 0x18>,
-               registers::i2c_icr_v0_tt<"i2c_icr", baseaddress, 0x1c>,
+               registers::i2c_i2c_icr_v1_tt<"i2c_icr", baseaddress, 0x1c>,
                registers::i2c_pecr_v0_tt<"i2c_pecr", baseaddress, 0x20>,
                registers::i2c_rxdr_v0_tt<"i2c_rxdr", baseaddress, 0x24>,
                registers::i2c_txdr_v0_tt<"i2c_txdr", baseaddress, 0x28>>;
@@ -330,7 +330,7 @@ using i2c_v14_t =
                registers::i2c_timingr_v0_tt<"timingr", baseaddress, 0x10>,
                registers::i2c_timeoutr_v0_tt<"timeoutr", baseaddress, 0x14>,
                registers::i2c_i2c_isr_v0_tt<"isr", baseaddress, 0x18>,
-               registers::i2c_icr_v0_tt<"icr", baseaddress, 0x1c>,
+               registers::i2c_i2c_icr_v1_tt<"icr", baseaddress, 0x1c>,
                registers::i2c_pecr_v0_tt<"pecr", baseaddress, 0x20>,
                registers::i2c_rxdr_v0_tt<"rxdr", baseaddress, 0x24>,
                registers::i2c_txdr_v0_tt<"txdr", baseaddress, 0x28>,

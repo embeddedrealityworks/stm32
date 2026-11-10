@@ -1,0 +1,355 @@
+# Field access the SVDs leave out (they have no modifiedWriteValues), read by
+# svd2groov.py. Access names are the aliases in include/stm32/common/access.hpp.
+#
+# Each [[rule]] matches:
+#   kinds         peripheral kinds (registers/<kind>.hpp)
+#   registers     regex, full match on the register name; peripheral prefixes
+#                 such as "gpioa_" or "otg_hs_" are allowed in front
+#   fields        regex, full match on the field name (default: every field)
+#   writable_only skip fields the SVD marks read-only (default false), for
+#                 status registers that mix flags with read-only bits
+#   families      only these families (default: all), for family overrides
+# Rules apply in order and a later match wins. Reserved fields are never
+# touched.
+
+# --- EXTI: pending flags, cleared by writing 1.
+[[rule]]
+kinds = ["exti"]
+registers = '(cpu|c2)?pr\d*|[rf]pr\d*'
+access = "rc_w1"
+
+# --- DMA: flag clear registers. Writing 1 clears the ISR flag, 0 does nothing.
+[[rule]]
+kinds = ["dma", "bdma", "dma2d"]
+registers = '[lh]?ifcr'
+access = "w1c"
+
+[[rule]]
+kinds = ["mdma"]
+registers = 'c\d+ifcr'
+access = "w1c"
+
+[[rule]]
+kinds = ["gpdma", "lpdma", "hpdma"]
+registers = 'c\d+fcr'
+access = "w1c"
+
+# --- GPIO: set/reset registers.
+[[rule]]
+kinds = ["gpio"]
+registers = 'bsrr'
+fields = 'bs\d+'
+access = "w1s"
+
+[[rule]]
+kinds = ["gpio"]
+registers = 'bsrr|brr'
+fields = 'br\d+'
+access = "w1c"
+
+# --- Interrupt clear registers (ICR): writing 1 clears the flag. Not ri: its
+# ICR is the L1 input capture routing register.
+[[rule]]
+kinds = [
+  "aes", "crs", "dcmi", "dfsdm", "flash", "fmc", "gfxtim", "hrtim", "hsem",
+  "i2c", "iwdg", "lcd", "lptim", "lpuart", "ltdc", "otfdec", "play", "pssi",
+  "rif", "saes", "sdio", "sdmmc", "swpmi", "tsc", "tzsc", "ucpd", "usart",
+]
+registers = 'icr\d*'
+access = "w1c"
+
+# Other flag clear registers, by their kind's name for them.
+[[rule]]
+kinds = ["hrtim"]
+registers = 'micr|tim[a-f]icr'
+access = "w1c"
+
+[[rule]]
+kinds = ["hsem"]
+registers = 'c\d+icr'
+access = "w1c"
+
+[[rule]]
+kinds = ["dmamux"]
+registers = 'r?g?cfr|ccfr'
+access = "w1c"
+
+[[rule]]
+kinds = ["jpeg"]
+registers = 'cfr'
+access = "w1c"
+
+[[rule]]
+kinds = ["dsi"]
+registers = 'wifcr'
+access = "w1c"
+
+[[rule]]
+kinds = ["dcmipp"]
+registers = 'p\d+fcr|prfcr|cmfcr'
+access = "w1c"
+
+[[rule]]
+kinds = ["csi"]
+registers = 'fcr\d+'
+access = "w1c"
+
+# Not lcd FCR (frame control) or dfsdm FLTxFCR (filter control).
+[[rule]]
+kinds = ["octospi", "quadspi", "xspi", "hspi", "icache", "dcache", "cacheaxi",
+         "gfxmmu"]
+registers = 'fcr'
+access = "w1c"
+
+[[rule]]
+kinds = ["gtzc"]
+registers = 'fcr\d+'
+access = "w1c"
+
+[[rule]]
+kinds = ["mdios", "pka"]
+registers = 'clrfr'
+access = "w1c"
+
+[[rule]]
+kinds = ["sai"]
+registers = '[ab]?clrfr'
+access = "w1c"
+
+[[rule]]
+kinds = ["sdadc"]
+registers = 'clrisr'
+access = "w1c"
+
+[[rule]]
+kinds = ["play"]
+registers = 'flclr'
+access = "w1c"
+
+[[rule]]
+kinds = ["lcd", "lcdc"]
+registers = 'clr'
+access = "w1c"
+
+[[rule]]
+kinds = ["spdifrx"]
+registers = 'ifcr'
+access = "w1c"
+
+# Status clear registers. Not pwr USBSCR/VOSCR (supply control).
+[[rule]]
+kinds = ["pwr"]
+registers = 'scr|wuscr'
+access = "w1c"
+
+[[rule]]
+kinds = ["rtc", "tamp"]
+registers = 'scr'
+access = "w1c"
+
+# BKP CSR (F1): CTE/CTI clear the tamper event and interrupt.
+[[rule]]
+kinds = ["bkp"]
+registers = 'csr'
+fields = 'ct[ei]'
+access = "w1c"
+
+# IPCC: channel clear and set bits.
+[[rule]]
+kinds = ["ipcc"]
+registers = 'c\d+scr'
+fields = 'ch\d+c'
+access = "w1c"
+
+[[rule]]
+kinds = ["ipcc"]
+registers = 'c\d+scr'
+fields = 'ch\d+s'
+access = "w1s"
+
+[[rule]]
+kinds = ["spi"]
+registers = 'ifcr'
+access = "w1c"
+
+# --- RCC: ready and CSS flag clear bits.
+[[rule]]
+kinds = ["rcc"]
+registers = 'cir'
+fields = '.*c'
+access = "w1c"
+
+[[rule]]
+kinds = ["rcc"]
+registers = 'cicr'
+access = "w1c"
+
+# --- Status registers whose writable flags clear on writing 0 (F1/F2/F4/L1
+# style); the other bits are read-only or cleared by a read sequence.
+[[rule]]
+kinds = ["tim"]
+registers = 'sr'
+access = "rc_w0"
+
+[[rule]]
+kinds = ["usart", "i2c", "spi", "adc"]
+registers = 'sr\d?'
+writable_only = true
+access = "rc_w0"
+
+# --- FLASH status: error and end-of-operation flags clear on writing 1; busy
+# and state bits are read-only (some SVDs mark them read-write).
+[[rule]]
+kinds = ["flash"]
+registers = 'sr\d?|c2sr|nssr|secsr'
+fields = '(?!(bsy\d*|busy|cfgbsy|qw\d*|wbne\d*|crc_busy|pesd|endhv|ready|wdw|optnv|optvn|is_\w+|rcheckf|pd\d+|oem\d+lock)$).*'
+access = "rc_w1"
+
+# H7 and H5 clear them through CCR registers instead: SR is read-only there.
+[[rule]]
+kinds = ["flash"]
+registers = 'sr\d?|nssr|secsr'
+families = ["h5", "h7"]
+access = "ro"
+
+[[rule]]
+kinds = ["flash"]
+registers = 'ccr\d?|nsccr|secccr|optccr'
+access = "w1c"
+
+[[rule]]
+kinds = ["flash"]
+registers = 'eccr'
+fields = 'eccc\d*|eccd\d*'
+access = "rc_w1"
+
+# --- Status flags cleared by writing 1.
+[[rule]]
+kinds = ["cec"]
+registers = 'isr'
+writable_only = true
+access = "rc_w1"
+
+[[rule]]
+kinds = ["fdcan"]
+registers = 'ir'
+access = "rc_w1"
+
+[[rule]]
+kinds = ["dac"]
+registers = 'sr'
+fields = 'dmaudr\d*'
+access = "rc_w1"
+
+[[rule]]
+kinds = ["eth"]
+registers = 'dmasr|dmacsr'
+writable_only = true
+access = "rc_w1"
+
+[[rule]]
+kinds = ["otg"]
+registers = 'gintsts|gotgint|diepint\d*|doepint\d*|hcint\d*'
+writable_only = true
+access = "rc_w1"
+
+# OTG HPRT: the change flags clear on writing 1, and writing 1 to PENA
+# disables the port (the RM says rc_w0, but the core is write-1-to-clear; the
+# HAL masks PENA to 0 on every write). A read-modify-write writes all four 0.
+[[rule]]
+kinds = ["otg"]
+registers = 'hprt'
+fields = 'pcdet|pena|penchng|pocchng'
+access = "rc_w1"
+
+# bxCAN: transmit, FIFO and wakeup/error flags clear on writing 1; ABRQ and
+# RFOM act on writing 1.
+[[rule]]
+kinds = ["can"]
+registers = 'tsr'
+fields = 'rqcp\d|txok\d|alst\d|terr\d'
+access = "rc_w1"
+
+[[rule]]
+kinds = ["can"]
+registers = 'tsr'
+fields = 'abrq\d'
+access = "rs"
+
+[[rule]]
+kinds = ["can"]
+registers = 'rf[01]r'
+fields = 'full\d|fovr\d'
+access = "rc_w1"
+
+[[rule]]
+kinds = ["can"]
+registers = 'rf[01]r'
+fields = 'rfom\d'
+access = "rs"
+
+[[rule]]
+kinds = ["can"]
+registers = 'msr'
+fields = 'erri|wkui|slaki'
+access = "rc_w1"
+
+# --- Status flags cleared by writing 0.
+[[rule]]
+kinds = ["rtc"]
+registers = 'isr'
+fields = 'alr[ab]f|wutf|tsf|tsovf|tamp\d+f|itsf|rsf'
+access = "rc_w0"
+
+[[rule]]
+kinds = ["rng"]
+registers = 'sr'
+fields = 'ceis|seis'
+access = "rc_w0"
+
+[[rule]]
+kinds = ["wwdg"]
+registers = 'sr'
+fields = 'ewif?'
+access = "rc_w0"
+
+[[rule]]
+kinds = ["hash"]
+registers = 'sr'
+fields = 'dcis|dinis'
+access = "rc_w0"
+
+# --- USB device FS: CTR flags clear on writing 0; DTOG and STAT toggle on
+# writing 1, so a read-modify-write writes them 0.
+[[rule]]
+kinds = ["usb"]
+registers = 'ep\d+r|chep\d+r'
+fields = 'ctr_[rt]x|vt[rt]x|err_[rt]x'
+access = "rc_w0"
+
+[[rule]]
+kinds = ["usb"]
+registers = 'ep\d+r|chep\d+r'
+fields = 'dtog_?[rt]x|stat_?[rt]x'
+access = "t"
+
+[[rule]]
+kinds = ["usb"]
+registers = 'istr'
+fields = 'pmaovr|err|wkup|susp|reset|sof|esof|l\d?req|ddisc|thr\d+'
+access = "rc_w0"
+
+# --- ADC ISR (newer families): flags clear on writing 1.
+[[rule]]
+kinds = ["adc"]
+registers = 'isr'
+writable_only = true
+access = "rc_w1"
+
+# --- I2C ISR: writing 1 to TXE flushes TXDR and to TXIS raises TXIS, so a
+# read-modify-write must not write them back.
+[[rule]]
+kinds = ["i2c"]
+registers = 'isr'
+fields = 'txe|txis'
+access = "rs"

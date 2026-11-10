@@ -44,4 +44,38 @@ assert svd2groov.versioned('adc', 0, 17) == 'adc_v00'
 assert svd2groov.versioned('tim', 194, 195) == 'tim_vc2'
 assert svd2groov.versioned('tim', 256, 257) == 'tim_v100'
 
+# Access overlay: prefix, reserved, writable_only, families, later rule wins.
+F = svd2groov.Field
+overlay_toml = Path(tempfile.mkdtemp()) / 'overlay.toml'
+overlay_toml.write_text("""
+[[rule]]
+kinds = ["usart"]
+registers = 'sr'
+writable_only = true
+access = "rc_w0"
+[[rule]]
+kinds = ["usart"]
+registers = 'sr'
+fields = 'cts'
+families = ["f4"]
+access = "rs"
+""")
+rules = svd2groov.load_overlay(overlay_toml)
+
+
+def overlaid(name: str, family: str) -> dict:
+    reg = svd2groov.Register(name, 0, 'read-write', [
+        F('TC', 6, 6), F('TXE', 7, 7, 'read-only'), F('CTS', 9, 9),
+        F('RESERVED0', 31, 10, 'read-only')])
+    svd2groov.apply_overlay(rules, 'usart', family, reg)
+    return {f.name: f.access for f in reg.fields}
+
+
+assert overlaid('USART1_SR', 'f1') == {
+    'TC': 'rc_w0', 'TXE': 'read-only', 'CTS': 'rc_w0', 'RESERVED0': 'read-only'}
+assert overlaid('SR', 'f4')['CTS'] == 'rs'
+assert overlaid('ISR', 'f1')['TC'] is None  # full match: isr is not sr
+assert svd2groov.map_access('rc_w0') == 'rc_w0'
+assert len(svd2groov.load_overlay()) > 0  # the real overlay parses
+
 print('svd2groov: ok')

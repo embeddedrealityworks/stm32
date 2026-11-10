@@ -130,7 +130,7 @@ using ucpd_cr_v1_tt =
                groov::field<"txsend", bool, 2, 2>,
                groov::field<"txmode", std::uint8_t, 1, 0>>;
 
-// ICR: stm32g070::UCPD1, stm32g070::UCPD2, stm32g071::UCPD1 and 17 more
+// ICR: stm32g070::UCPD1, stm32g070::UCPD2, stm32g071::UCPD1 and 41 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -140,50 +140,22 @@ using ucpd_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"frsevtcf", bool, 20, 20>,
+               groov::field<"frsevtcf", bool, 20, 20, common::access::w1c>,
                groov::field<"reserved3", std::uint8_t, 19, 16, common::access::ro>,
-               groov::field<"typecevt2cf", bool, 15, 15>,
-               groov::field<"typecevt1cf", bool, 14, 14>,
+               groov::field<"typecevt2cf", bool, 15, 15, common::access::w1c>,
+               groov::field<"typecevt1cf", bool, 14, 14, common::access::w1c>,
                groov::field<"reserved2", bool, 13, 13, common::access::ro>,
-               groov::field<"rxmsgendcf", bool, 12, 12>,
-               groov::field<"rxovrcf", bool, 11, 11>,
-               groov::field<"rxhrstdetcf", bool, 10, 10>,
-               groov::field<"rxorddetcf", bool, 9, 9>,
+               groov::field<"rxmsgendcf", bool, 12, 12, common::access::w1c>,
+               groov::field<"rxovrcf", bool, 11, 11, common::access::w1c>,
+               groov::field<"rxhrstdetcf", bool, 10, 10, common::access::w1c>,
+               groov::field<"rxorddetcf", bool, 9, 9, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"txundcf", bool, 6, 6>,
-               groov::field<"hrstsentcf", bool, 5, 5>,
-               groov::field<"hrstdisccf", bool, 4, 4>,
-               groov::field<"txmsgabtcf", bool, 3, 3>,
-               groov::field<"txmsgsentcf", bool, 2, 2>,
-               groov::field<"txmsgdisccf", bool, 1, 1>,
-               groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
-
-// ICR: stm32u595::UCPD1, stm32u595::SEC_UCPD1, stm32u599::UCPD1 and 9 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using ucpd_icr_v1_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::wo,
-               groov::field<"reserved4", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"frsevtcf", bool, 20, 20>,
-               groov::field<"reserved3", std::uint8_t, 19, 16, common::access::ro>,
-               groov::field<"typecevt2cf", bool, 15, 15>,
-               groov::field<"typecevt1cf", bool, 14, 14>,
-               groov::field<"reserved2", bool, 13, 13, common::access::ro>,
-               groov::field<"rxmsgendcf", bool, 12, 12>,
-               groov::field<"rxovrcf", bool, 11, 11>,
-               groov::field<"rxhrstdetcf", bool, 10, 10>,
-               groov::field<"rxorddetcf", bool, 9, 9>,
-               groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"txundcf", bool, 6, 6>,
-               groov::field<"hrstsentcf", bool, 5, 5>,
-               groov::field<"hrstdisccf", bool, 4, 4>,
-               groov::field<"txmsgabtcf", bool, 3, 3>,
-               groov::field<"txmsgsentcf", bool, 2, 2>,
-               groov::field<"txmsgdisccf", bool, 1, 1>,
+               groov::field<"txundcf", bool, 6, 6, common::access::w1c>,
+               groov::field<"hrstsentcf", bool, 5, 5, common::access::w1c>,
+               groov::field<"hrstdisccf", bool, 4, 4, common::access::w1c>,
+               groov::field<"txmsgabtcf", bool, 3, 3, common::access::w1c>,
+               groov::field<"txmsgsentcf", bool, 2, 2, common::access::w1c>,
+               groov::field<"txmsgdisccf", bool, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // IMR: stm32g070::UCPD1, stm32g070::UCPD2, stm32g071::UCPD1 and 29 more
@@ -618,7 +590,7 @@ using ucpd_ucpd_cr_v2_tt =
                groov::field<"txsend", bool, 2, 2>,
                groov::field<"txmode", std::uint8_t, 1, 0>>;
 
-// UCPD_ICR: stm32g0b1::UCPD1, stm32g0b1::UCPD2, stm32g0c1::UCPD1 and 21 more
+// UCPD_ICR: stm32h523::UCPD, stm32h523::UCPD_S, stm32h533::UCPD and 21 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -626,52 +598,24 @@ using ucpd_ucpd_icr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved4", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"frsevtcf", bool, 20, 20, common::access::wo>,
-               groov::field<"reserved3", std::uint8_t, 19, 16, common::access::ro>,
-               groov::field<"typecevt2cf", bool, 15, 15, common::access::wo>,
-               groov::field<"typecevt1cf", bool, 14, 14, common::access::wo>,
-               groov::field<"reserved2", bool, 13, 13, common::access::ro>,
-               groov::field<"rxmsgendcf", bool, 12, 12, common::access::wo>,
-               groov::field<"rxovrcf", bool, 11, 11, common::access::wo>,
-               groov::field<"rxhrstdetcf", bool, 10, 10, common::access::wo>,
-               groov::field<"rxorddetcf", bool, 9, 9, common::access::wo>,
-               groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"txundcf", bool, 6, 6, common::access::wo>,
-               groov::field<"hrstsentcf", bool, 5, 5, common::access::wo>,
-               groov::field<"hrstdisccf", bool, 4, 4, common::access::wo>,
-               groov::field<"txmsgabtcf", bool, 3, 3, common::access::wo>,
-               groov::field<"txmsgsentcf", bool, 2, 2, common::access::wo>,
-               groov::field<"txmsgdisccf", bool, 1, 1, common::access::wo>,
-               groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
-
-// UCPD_ICR: stm32h523::UCPD, stm32h523::UCPD_S, stm32h533::UCPD and 9 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using ucpd_ucpd_icr_v1_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved4", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"frsevtcf", bool, 20, 20>,
+               groov::field<"frsevtcf", bool, 20, 20, common::access::w1c>,
                groov::field<"reserved3", std::uint8_t, 19, 16, common::access::ro>,
-               groov::field<"typecevt2cf", bool, 15, 15>,
-               groov::field<"typecevt1cf", bool, 14, 14>,
+               groov::field<"typecevt2cf", bool, 15, 15, common::access::w1c>,
+               groov::field<"typecevt1cf", bool, 14, 14, common::access::w1c>,
                groov::field<"reserved2", bool, 13, 13, common::access::ro>,
-               groov::field<"rxmsgendcf", bool, 12, 12>,
-               groov::field<"rxovrcf", bool, 11, 11>,
-               groov::field<"rxhrstdetcf", bool, 10, 10>,
-               groov::field<"rxorddetcf", bool, 9, 9>,
+               groov::field<"rxmsgendcf", bool, 12, 12, common::access::w1c>,
+               groov::field<"rxovrcf", bool, 11, 11, common::access::w1c>,
+               groov::field<"rxhrstdetcf", bool, 10, 10, common::access::w1c>,
+               groov::field<"rxorddetcf", bool, 9, 9, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"txundcf", bool, 6, 6>,
-               groov::field<"hrstsentcf", bool, 5, 5>,
-               groov::field<"hrstdisccf", bool, 4, 4>,
-               groov::field<"txmsgabtcf", bool, 3, 3>,
-               groov::field<"txmsgsentcf", bool, 2, 2>,
-               groov::field<"txmsgdisccf", bool, 1, 1>,
+               groov::field<"txundcf", bool, 6, 6, common::access::w1c>,
+               groov::field<"hrstsentcf", bool, 5, 5, common::access::w1c>,
+               groov::field<"hrstdisccf", bool, 4, 4, common::access::w1c>,
+               groov::field<"txmsgabtcf", bool, 3, 3, common::access::w1c>,
+               groov::field<"txmsgsentcf", bool, 2, 2, common::access::w1c>,
+               groov::field<"txmsgdisccf", bool, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // UCPD_IMR: stm32g0b1::UCPD1, stm32g0b1::UCPD2, stm32g0c1::UCPD1 and 33 more

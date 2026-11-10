@@ -97,16 +97,16 @@ using swpmi_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"crdyf", common::bit_ready, 11, 11>,
+               groov::field<"crdyf", common::bit_ready, 11, 11, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 10, 9, common::access::ro>,
-               groov::field<"csrf", bool, 8, 8>,
-               groov::field<"ctcf", bool, 7, 7>,
+               groov::field<"csrf", bool, 8, 8, common::access::w1c>,
+               groov::field<"ctcf", bool, 7, 7, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 6, 5, common::access::ro>,
-               groov::field<"ctxunrf", bool, 4, 4>,
-               groov::field<"crxovrf", bool, 3, 3>,
-               groov::field<"crxberf", bool, 2, 2>,
-               groov::field<"ctxbef", bool, 1, 1>,
-               groov::field<"crxbff", bool, 0, 0>>;
+               groov::field<"ctxunrf", bool, 4, 4, common::access::w1c>,
+               groov::field<"crxovrf", bool, 3, 3, common::access::w1c>,
+               groov::field<"crxberf", bool, 2, 2, common::access::w1c>,
+               groov::field<"ctxbef", bool, 1, 1, common::access::w1c>,
+               groov::field<"crxbff", bool, 0, 0, common::access::w1c>>;
 
 // ICR: stm32l431::SWPMI1, stm32l432::SWPMI1, stm32l433::SWPMI1 and 19 more
 template <stdx::ct_string name,
@@ -118,14 +118,14 @@ using swpmi_icr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"csrf", bool, 8, 8>,
-               groov::field<"ctcf", bool, 7, 7>,
+               groov::field<"csrf", bool, 8, 8, common::access::w1c>,
+               groov::field<"ctcf", bool, 7, 7, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 6, 5, common::access::ro>,
-               groov::field<"ctxunrf", bool, 4, 4>,
-               groov::field<"crxovrf", bool, 3, 3>,
-               groov::field<"crxberf", bool, 2, 2>,
-               groov::field<"ctxbef", bool, 1, 1>,
-               groov::field<"crxbff", bool, 0, 0>>;
+               groov::field<"ctxunrf", bool, 4, 4, common::access::w1c>,
+               groov::field<"crxovrf", bool, 3, 3, common::access::w1c>,
+               groov::field<"crxberf", bool, 2, 2, common::access::w1c>,
+               groov::field<"ctxbef", bool, 1, 1, common::access::w1c>,
+               groov::field<"crxbff", bool, 0, 0, common::access::w1c>>;
 
 // IER: stm32h723::SWPMI, stm32h725::SWPMI, stm32h730::SWPMI and 18 more
 template <stdx::ct_string name,

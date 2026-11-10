@@ -57,11 +57,11 @@ using gfxmmu_fcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"camef", bool, 4, 4>,
-               groov::field<"cb3of", bool, 3, 3>,
-               groov::field<"cb2of", bool, 2, 2>,
-               groov::field<"cb1of", bool, 1, 1>,
-               groov::field<"cb0of", bool, 0, 0>>;
+               groov::field<"camef", bool, 4, 4, common::access::w1c>,
+               groov::field<"cb3of", bool, 3, 3, common::access::w1c>,
+               groov::field<"cb2of", bool, 2, 2, common::access::w1c>,
+               groov::field<"cb1of", bool, 1, 1, common::access::w1c>,
+               groov::field<"cb0of", bool, 0, 0, common::access::w1c>>;
 
 // GFXMMU_B0CR: stm32h7r::GFXMMU, stm32h7s::GFXMMU, stm32n645::GFXMMU and 15 more
 template <stdx::ct_string name,
@@ -176,11 +176,11 @@ using gfxmmu_gfxmmu_fcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"camef", bool, 4, 4>,
-               groov::field<"cb3of", bool, 3, 3>,
-               groov::field<"cb2of", bool, 2, 2>,
-               groov::field<"cb1of", bool, 1, 1>,
-               groov::field<"cb0of", bool, 0, 0>>;
+               groov::field<"camef", bool, 4, 4, common::access::w1c>,
+               groov::field<"cb3of", bool, 3, 3, common::access::w1c>,
+               groov::field<"cb2of", bool, 2, 2, common::access::w1c>,
+               groov::field<"cb1of", bool, 1, 1, common::access::w1c>,
+               groov::field<"cb0of", bool, 0, 0, common::access::w1c>>;
 
 // GFXMMU_SR: stm32h7r::GFXMMU, stm32h7s::GFXMMU, stm32n645::GFXMMU and 15 more
 template <stdx::ct_string name,

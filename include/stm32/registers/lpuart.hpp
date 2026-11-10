@@ -351,41 +351,19 @@ using lpuart_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved4", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"wucf", bool, 20, 20>,
+               groov::field<"wucf", bool, 20, 20, common::access::w1c>,
                groov::field<"reserved3", std::uint8_t, 19, 18, common::access::ro>,
-               groov::field<"cmcf", bool, 17, 17>,
+               groov::field<"cmcf", bool, 17, 17, common::access::w1c>,
                groov::field<"reserved2", std::uint8_t, 16, 10, common::access::ro>,
-               groov::field<"ctscf", bool, 9, 9>,
+               groov::field<"ctscf", bool, 9, 9, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"tccf", bool, 6, 6>,
+               groov::field<"tccf", bool, 6, 6, common::access::w1c>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"idlecf", bool, 4, 4>,
-               groov::field<"orecf", bool, 3, 3>,
-               groov::field<"ncf", bool, 2, 2>,
-               groov::field<"fecf", bool, 1, 1>,
-               groov::field<"pecf", bool, 0, 0>>;
-
-// ICR: stm32u535::LPUART1, stm32u535::SEC_LPUART1, stm32u545::LPUART1 and 17 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using lpuart_icr_v1_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::wo,
-               groov::field<"reserved3", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"cmcf", bool, 17, 17>,
-               groov::field<"reserved2", std::uint8_t, 16, 10, common::access::ro>,
-               groov::field<"ctscf", bool, 9, 9>,
-               groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"tccf", bool, 6, 6>,
-               groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"idlecf", bool, 4, 4>,
-               groov::field<"orecf", bool, 3, 3>,
-               groov::field<"necf", bool, 2, 2>,
-               groov::field<"fecf", bool, 1, 1>,
-               groov::field<"pecf", bool, 0, 0>>;
+               groov::field<"idlecf", bool, 4, 4, common::access::w1c>,
+               groov::field<"orecf", bool, 3, 3, common::access::w1c>,
+               groov::field<"ncf", bool, 2, 2, common::access::w1c>,
+               groov::field<"fecf", bool, 1, 1, common::access::w1c>,
+               groov::field<"pecf", bool, 0, 0, common::access::w1c>>;
 
 // ISR: stm32h723::LPUART1, stm32h725::LPUART1, stm32h730::LPUART1 and 18 more
 template <stdx::ct_string name,
@@ -1052,19 +1030,19 @@ using lpuart_lpuart_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"wucf", bool, 20, 20, common::access::wo>,
+               groov::field<"wucf", bool, 20, 20, common::access::w1c>,
                groov::field<"reserved3", std::uint8_t, 19, 18, common::access::ro>,
-               groov::field<"cmcf", bool, 17, 17, common::access::wo>,
+               groov::field<"cmcf", bool, 17, 17, common::access::w1c>,
                groov::field<"reserved2", std::uint8_t, 16, 10, common::access::ro>,
-               groov::field<"ctscf", bool, 9, 9, common::access::wo>,
+               groov::field<"ctscf", bool, 9, 9, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"tccf", bool, 6, 6, common::access::wo>,
+               groov::field<"tccf", bool, 6, 6, common::access::w1c>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"idlecf", bool, 4, 4, common::access::wo>,
-               groov::field<"orecf", bool, 3, 3, common::access::wo>,
-               groov::field<"necf", bool, 2, 2, common::access::wo>,
-               groov::field<"fecf", bool, 1, 1, common::access::wo>,
-               groov::field<"pecf", bool, 0, 0, common::access::wo>>;
+               groov::field<"idlecf", bool, 4, 4, common::access::w1c>,
+               groov::field<"orecf", bool, 3, 3, common::access::w1c>,
+               groov::field<"necf", bool, 2, 2, common::access::w1c>,
+               groov::field<"fecf", bool, 1, 1, common::access::w1c>,
+               groov::field<"pecf", bool, 0, 0, common::access::w1c>>;
 
 // LPUART_ICR: stm32h523::LPUART, stm32h523::LPUART_S, stm32h533::LPUART and 9 more
 template <stdx::ct_string name,
@@ -1076,21 +1054,21 @@ using lpuart_lpuart_icr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved4", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"wucf", bool, 20, 20>,
+               groov::field<"wucf", bool, 20, 20, common::access::w1c>,
                groov::field<"reserved3", std::uint8_t, 19, 18, common::access::ro>,
-               groov::field<"cmcf", bool, 17, 17>,
+               groov::field<"cmcf", bool, 17, 17, common::access::w1c>,
                groov::field<"reserved2", std::uint8_t, 16, 10, common::access::ro>,
-               groov::field<"ctscf", bool, 9, 9>,
+               groov::field<"ctscf", bool, 9, 9, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"tccf", bool, 6, 6>,
+               groov::field<"tccf", bool, 6, 6, common::access::w1c>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"idlecf", bool, 4, 4>,
-               groov::field<"orecf", bool, 3, 3>,
-               groov::field<"necf", bool, 2, 2>,
-               groov::field<"fecf", bool, 1, 1>,
-               groov::field<"pecf", bool, 0, 0>>;
+               groov::field<"idlecf", bool, 4, 4, common::access::w1c>,
+               groov::field<"orecf", bool, 3, 3, common::access::w1c>,
+               groov::field<"necf", bool, 2, 2, common::access::w1c>,
+               groov::field<"fecf", bool, 1, 1, common::access::w1c>,
+               groov::field<"pecf", bool, 0, 0, common::access::w1c>>;
 
-// LPUART_ICR: stm32u375::LPUART, stm32u375::SEC_LPUART, stm32u385::LPUART and 8 more
+// LPUART_ICR: stm32u375::LPUART, stm32u375::SEC_LPUART, stm32u385::LPUART and 28 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -1100,17 +1078,17 @@ using lpuart_lpuart_icr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved3", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"cmcf", bool, 17, 17>,
+               groov::field<"cmcf", bool, 17, 17, common::access::w1c>,
                groov::field<"reserved2", std::uint8_t, 16, 10, common::access::ro>,
-               groov::field<"ctscf", bool, 9, 9>,
+               groov::field<"ctscf", bool, 9, 9, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"tccf", bool, 6, 6>,
+               groov::field<"tccf", bool, 6, 6, common::access::w1c>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"idlecf", bool, 4, 4>,
-               groov::field<"orecf", bool, 3, 3>,
-               groov::field<"necf", bool, 2, 2>,
-               groov::field<"fecf", bool, 1, 1>,
-               groov::field<"pecf", bool, 0, 0>>;
+               groov::field<"idlecf", bool, 4, 4, common::access::w1c>,
+               groov::field<"orecf", bool, 3, 3, common::access::w1c>,
+               groov::field<"necf", bool, 2, 2, common::access::w1c>,
+               groov::field<"fecf", bool, 1, 1, common::access::w1c>,
+               groov::field<"pecf", bool, 0, 0, common::access::w1c>>;
 
 // LPUART_ISR: stm32h523::LPUART, stm32h523::LPUART_S, stm32h533::LPUART and 9 more
 template <stdx::ct_string name,

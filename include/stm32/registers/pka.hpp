@@ -5,39 +5,6 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
-// CLRFR: stm32u545::PKA, stm32u545::SEC_PKA, stm32u575::PKA and 9 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using pka_clrfr_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::wo,
-               groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
-               groov::field<"operrfc", bool, 21, 21>,
-               groov::field<"addrerrfc", bool, 20, 20>,
-               groov::field<"ramerrfc", bool, 19, 19>,
-               groov::field<"reserved1", bool, 18, 18, common::access::ro>,
-               groov::field<"procendfc", bool, 17, 17>,
-               groov::field<"reserved0", std::uint32_t, 16, 0, common::access::ro>>;
-
-// CLRFR: stm32wb10_cm4::PKA, stm32wb15_cm4::PKA, stm32wb30_cm4::PKA and 4 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using pka_clrfr_v1_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"addrerrfc", bool, 20, 20>,
-               groov::field<"ramerrfc", bool, 19, 19>,
-               groov::field<"reserved1", bool, 18, 18, common::access::ro>,
-               groov::field<"procendfc", bool, 17, 17>,
-               groov::field<"reserved0", std::uint32_t, 16, 0, common::access::ro>>;
-
 // CR: stm32u545::PKA, stm32u545::SEC_PKA, stm32u575::PKA and 9 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -91,7 +58,7 @@ using pka_ipidr_v0_tt =
              common::access::ro,
                groov::field<"id", std::uint32_t, 31, 0>>;
 
-// PKA_CLRFR: stm32h533::PKA, stm32h533::PKA_S
+// PKA_CLRFR: stm32h533::PKA, stm32h533::PKA_S, stm32u545::PKA and 11 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -101,11 +68,11 @@ using pka_pka_clrfr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
-               groov::field<"operrfc", bool, 21, 21>,
-               groov::field<"addrerrfc", bool, 20, 20>,
-               groov::field<"ramerrfc", bool, 19, 19>,
+               groov::field<"operrfc", bool, 21, 21, common::access::w1c>,
+               groov::field<"addrerrfc", bool, 20, 20, common::access::w1c>,
+               groov::field<"ramerrfc", bool, 19, 19, common::access::w1c>,
                groov::field<"reserved1", bool, 18, 18, common::access::ro>,
-               groov::field<"procendfc", bool, 17, 17>,
+               groov::field<"procendfc", bool, 17, 17, common::access::w1c>,
                groov::field<"reserved0", std::uint32_t, 16, 0, common::access::ro>>;
 
 // PKA_CLRFR: stm32h573::PKA, stm32h573::SEC_PKA, stm32h7s::PKA and 11 more
@@ -118,11 +85,11 @@ using pka_pka_clrfr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
-               groov::field<"operrfc", bool, 21, 21, common::access::wo>,
-               groov::field<"addrerrfc", bool, 20, 20, common::access::wo>,
-               groov::field<"ramerrfc", bool, 19, 19, common::access::wo>,
+               groov::field<"operrfc", bool, 21, 21, common::access::w1c>,
+               groov::field<"addrerrfc", bool, 20, 20, common::access::w1c>,
+               groov::field<"ramerrfc", bool, 19, 19, common::access::w1c>,
                groov::field<"reserved1", bool, 18, 18, common::access::ro>,
-               groov::field<"procendfc", bool, 17, 17, common::access::wo>,
+               groov::field<"procendfc", bool, 17, 17, common::access::w1c>,
                groov::field<"reserved0", std::uint32_t, 16, 0, common::access::ro>>;
 
 // PKA_CLRFR: stm32h5e4::PKA, stm32h5e4::PKA_S, stm32h5e5::PKA and 7 more
@@ -135,12 +102,12 @@ using pka_pka_clrfr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 23, common::access::ro>,
-               groov::field<"cmfc", bool, 22, 22, common::access::ro>,
-               groov::field<"operrfc", bool, 21, 21, common::access::wo>,
-               groov::field<"addrerrfc", bool, 20, 20, common::access::wo>,
-               groov::field<"ramerrfc", bool, 19, 19, common::access::wo>,
+               groov::field<"cmfc", bool, 22, 22, common::access::w1c>,
+               groov::field<"operrfc", bool, 21, 21, common::access::w1c>,
+               groov::field<"addrerrfc", bool, 20, 20, common::access::w1c>,
+               groov::field<"ramerrfc", bool, 19, 19, common::access::w1c>,
                groov::field<"reserved1", bool, 18, 18, common::access::ro>,
-               groov::field<"procendfc", bool, 17, 17, common::access::wo>,
+               groov::field<"procendfc", bool, 17, 17, common::access::w1c>,
                groov::field<"reserved0", std::uint32_t, 16, 0, common::access::ro>>;
 
 // PKA_CLRFR: stm32l562::PKA, stm32l562::SEC_PKA, stm32wl5x_cm0p::PKA and 2 more
@@ -153,13 +120,13 @@ using pka_pka_clrfr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"addrerrfc", bool, 20, 20>,
-               groov::field<"ramerrfc", bool, 19, 19>,
+               groov::field<"addrerrfc", bool, 20, 20, common::access::w1c>,
+               groov::field<"ramerrfc", bool, 19, 19, common::access::w1c>,
                groov::field<"reserved1", bool, 18, 18, common::access::ro>,
-               groov::field<"procendfc", bool, 17, 17>,
+               groov::field<"procendfc", bool, 17, 17, common::access::w1c>,
                groov::field<"reserved0", std::uint32_t, 16, 0, common::access::ro>>;
 
-// PKA_CLRFR: stm32wb05::PKA, stm32wb09::PKA
+// PKA_CLRFR: stm32wb05::PKA, stm32wb09::PKA, stm32wb10_cm4::PKA and 6 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -169,10 +136,10 @@ using pka_pka_clrfr_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"addrerrfc", bool, 20, 20>,
-               groov::field<"ramerrfc", bool, 19, 19>,
+               groov::field<"addrerrfc", bool, 20, 20, common::access::w1c>,
+               groov::field<"ramerrfc", bool, 19, 19, common::access::w1c>,
                groov::field<"reserved1", bool, 18, 18, common::access::ro>,
-               groov::field<"procendfc", bool, 17, 17>,
+               groov::field<"procendfc", bool, 17, 17, common::access::w1c>,
                groov::field<"reserved0", std::uint32_t, 16, 0, common::access::ro>>;
 
 // PKA_CR: stm32h533::PKA, stm32h533::PKA_S, stm32h573::PKA and 13 more

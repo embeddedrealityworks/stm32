@@ -68,21 +68,6 @@ using saes_dpacfgr_v0_tt =
                groov::field<"redcfg", bool, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
-// ICR: stm32u545::SAES, stm32u545::SEC_SAES, stm32u575::SAES and 9 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using saes_icr_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::wo,
-               groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"rngeif", bool, 3, 3>,
-               groov::field<"keif", bool, 2, 2>,
-               groov::field<"rweif", bool, 1, 1>,
-               groov::field<"ccf", bool, 0, 0>>;
-
 // IER: stm32u545::SAES, stm32u545::SEC_SAES, stm32u575::SAES and 9 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -285,7 +270,7 @@ using saes_saes_doutr_v1_tt =
              common::access::rw,
                groov::field<"dout", std::uint32_t, 31, 0, common::access::ro>>;
 
-// SAES_ICR: stm32h533::SAES, stm32h533::SAES_S, stm32u385::SAES and 1 more
+// SAES_ICR: stm32h533::SAES, stm32h533::SAES_S, stm32u385::SAES and 13 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -295,10 +280,10 @@ using saes_saes_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"rngeif", bool, 3, 3>,
-               groov::field<"keif", bool, 2, 2>,
-               groov::field<"rweif", bool, 1, 1>,
-               groov::field<"ccf", bool, 0, 0>>;
+               groov::field<"rngeif", bool, 3, 3, common::access::w1c>,
+               groov::field<"keif", bool, 2, 2, common::access::w1c>,
+               groov::field<"rweif", bool, 1, 1, common::access::w1c>,
+               groov::field<"ccf", bool, 0, 0, common::access::w1c>>;
 
 // SAES_ICR: stm32h573::SAES, stm32h573::SEC_SAES, stm32h7s::SAES and 10 more
 template <stdx::ct_string name,
@@ -310,10 +295,10 @@ using saes_saes_icr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"rngeif", bool, 3, 3, common::access::wo>,
-               groov::field<"keif", bool, 2, 2, common::access::wo>,
-               groov::field<"rweif", bool, 1, 1, common::access::wo>,
-               groov::field<"ccf", bool, 0, 0, common::access::wo>>;
+               groov::field<"rngeif", bool, 3, 3, common::access::w1c>,
+               groov::field<"keif", bool, 2, 2, common::access::w1c>,
+               groov::field<"rweif", bool, 1, 1, common::access::w1c>,
+               groov::field<"ccf", bool, 0, 0, common::access::w1c>>;
 
 // SAES_IER: stm32h533::SAES, stm32h533::SAES_S, stm32h573::SAES and 14 more
 template <stdx::ct_string name,

@@ -5,7 +5,7 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
-// MDIOS_CLRFR: stm32f767::MDIOS, stm32f768::MDIOS, stm32f769::MDIOS and 24 more
+// MDIOS_CLRFR: stm32f767::MDIOS, stm32f768::MDIOS, stm32f769::MDIOS and 34 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -15,23 +15,9 @@ using mdios_mdios_clrfr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"cterf", bool, 2, 2>,
-               groov::field<"cserf", bool, 1, 1>,
-               groov::field<"cperf", bool, 0, 0>>;
-
-// MDIOS_CLRFR: stm32h7r::MDIOS, stm32h7s::MDIOS, stm32n645::MDIOS and 7 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using mdios_mdios_clrfr_v1_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"cterf", bool, 2, 2>,
-               groov::field<"cserf", bool, 1, 1>,
-               groov::field<"cperf", bool, 0, 0>>;
+               groov::field<"cterf", bool, 2, 2, common::access::w1c>,
+               groov::field<"cserf", bool, 1, 1, common::access::w1c>,
+               groov::field<"cperf", bool, 0, 0, common::access::w1c>>;
 
 // MDIOS_CR: stm32f767::MDIOS, stm32f768::MDIOS, stm32f769::MDIOS and 24 more
 template <stdx::ct_string name,

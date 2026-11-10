@@ -19,7 +19,7 @@ using crs_v1_t =
                registers::crs_cr_v0_tt<"cr", baseaddress, 0x0>,
                registers::crs_cfgr_v0_tt<"cfgr", baseaddress, 0x4>,
                registers::crs_isr_v0_tt<"isr", baseaddress, 0x8>,
-               registers::crs_icr_v0_tt<"icr", baseaddress, 0xc>>;
+               registers::crs_crs_icr_v0_tt<"icr", baseaddress, 0xc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using crs_v2_t =
@@ -28,7 +28,7 @@ using crs_v2_t =
                registers::crs_crs_cr_v0_tt<"cr", baseaddress, 0x0>,
                registers::crs_cfgr_v0_tt<"cfgr", baseaddress, 0x4>,
                registers::crs_isr_v0_tt<"isr", baseaddress, 0x8>,
-               registers::crs_icr_v0_tt<"icr", baseaddress, 0xc>>;
+               registers::crs_crs_icr_v0_tt<"icr", baseaddress, 0xc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using crs_v3_t =
@@ -55,7 +55,7 @@ using crs_v5_t =
                registers::crs_cr_v1_tt<"cr", baseaddress, 0x0>,
                registers::crs_cfgr_v0_tt<"cfgr", baseaddress, 0x4>,
                registers::crs_isr_v0_tt<"isr", baseaddress, 0x8>,
-               registers::crs_icr_v0_tt<"icr", baseaddress, 0xc>>;
+               registers::crs_crs_icr_v0_tt<"icr", baseaddress, 0xc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using crs_v6_t =
@@ -64,7 +64,7 @@ using crs_v6_t =
                registers::crs_cr_v1_tt<"crs_cr", baseaddress, 0x0>,
                registers::crs_cfgr_v0_tt<"crs_cfgr", baseaddress, 0x4>,
                registers::crs_isr_v0_tt<"crs_isr", baseaddress, 0x8>,
-               registers::crs_icr_v0_tt<"crs_icr", baseaddress, 0xc>>;
+               registers::crs_crs_icr_v0_tt<"crs_icr", baseaddress, 0xc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using crs_v7_t =
@@ -73,7 +73,7 @@ using crs_v7_t =
                registers::crs_cr_v2_tt<"cr", baseaddress, 0x0>,
                registers::crs_cfgr_v0_tt<"cfgr", baseaddress, 0x4>,
                registers::crs_isr_v0_tt<"isr", baseaddress, 0x8>,
-               registers::crs_icr_v0_tt<"icr", baseaddress, 0xc>>;
+               registers::crs_crs_icr_v0_tt<"icr", baseaddress, 0xc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using crs_v8_t =

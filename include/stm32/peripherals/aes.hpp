@@ -341,7 +341,7 @@ using aes_v0b_t =
                registers::aes_susp7r_v1_tt<"susp7r", baseaddress, 0x5c>,
                registers::aes_ier_v0_tt<"ier", baseaddress, 0x300>,
                registers::aes_isr_v0_tt<"isr", baseaddress, 0x304>,
-               registers::aes_icr_v0_tt<"icr", baseaddress, 0x308>>;
+               registers::aes_aes_icr_v0_tt<"icr", baseaddress, 0x308>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using aes_v0c_t =
@@ -373,7 +373,7 @@ using aes_v0c_t =
                registers::aes_susp7r_v1_tt<"susp7r", baseaddress, 0x5c>,
                registers::aes_ier_v1_tt<"ier", baseaddress, 0x300>,
                registers::aes_isr_v1_tt<"isr", baseaddress, 0x304>,
-               registers::aes_icr_v0_tt<"icr", baseaddress, 0x308>>;
+               registers::aes_aes_icr_v0_tt<"icr", baseaddress, 0x308>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using aes_v0d_t =

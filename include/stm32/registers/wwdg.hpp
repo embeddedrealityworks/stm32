@@ -123,7 +123,7 @@ using wwdg_cr_v1_tt =
                groov::field<"wdga", bool, 7, 7, common::access::wo>,
                groov::field<"t", std::uint8_t, 6, 0>>;
 
-// SR: stm32f0x0::WWDG, stm32f0x1::WWDG, stm32f0x2::WWDG and 165 more
+// SR: stm32f100::WWDG, stm32f101::WWDG, stm32f102::WWDG and 2 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -133,19 +133,7 @@ using wwdg_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"ewif", bool, 0, 0>>;
-
-// SR: stm32f100::WWDG, stm32f101::WWDG, stm32f102::WWDG and 2 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using wwdg_sr_v1_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"ewi", bool, 0, 0>>;
+               groov::field<"ewi", bool, 0, 0, common::access::rc_w0>>;
 
 // WWDG_CFR: stm32c011::WWDG, stm32c031::WWDG, stm32c051::WWDG and 50 more
 template <stdx::ct_string name,
@@ -176,7 +164,7 @@ using wwdg_wwdg_cr_v0_tt =
                groov::field<"wdga", bool, 7, 7>,
                groov::field<"t", std::uint8_t, 6, 0>>;
 
-// WWDG_SR: stm32c011::WWDG, stm32c031::WWDG, stm32c051::WWDG and 44 more
+// WWDG_SR: stm32c011::WWDG, stm32c031::WWDG, stm32c051::WWDG and 212 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -186,6 +174,6 @@ using wwdg_wwdg_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"ewif", bool, 0, 0>>;
+               groov::field<"ewif", bool, 0, 0, common::access::rc_w0>>;
 
 } // namespace erworks::stm32::registers

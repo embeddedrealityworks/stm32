@@ -4937,406 +4937,181 @@ using tim_smcr_v19_tt =
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using tim_sr_v00_tt =
+using tim_sr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 13, common::access::ro>,
-               groov::field<"cc4of", bool, 12, 12>,
-               groov::field<"cc3of", bool, 11, 11>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
+               groov::field<"cc4of", bool, 12, 12, common::access::rc_w0>,
+               groov::field<"cc3of", bool, 11, 11, common::access::rc_w0>,
+               groov::field<"cc2of", bool, 10, 10, common::access::rc_w0>,
+               groov::field<"cc1of", bool, 9, 9, common::access::rc_w0>,
                groov::field<"reserved0", bool, 8, 8, common::access::ro>,
-               groov::field<"bif", bool, 7, 7>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"comif", bool, 5, 5>,
-               groov::field<"cc4if", bool, 4, 4>,
-               groov::field<"cc3if", bool, 3, 3>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"bif", bool, 7, 7, common::access::rc_w0>,
+               groov::field<"tif", bool, 6, 6, common::access::rc_w0>,
+               groov::field<"comif", bool, 5, 5, common::access::rc_w0>,
+               groov::field<"cc4if", bool, 4, 4, common::access::rc_w0>,
+               groov::field<"cc3if", bool, 3, 3, common::access::rc_w0>,
+               groov::field<"cc2if", bool, 2, 2, common::access::rc_w0>,
+               groov::field<"cc1if", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
-// SR: stm32f0x0::TIM3, stm32f0x1::TIM2, stm32f0x1::TIM3 and 452 more
+// SR: stm32f0x0::TIM6, stm32f0x0::TIM7, stm32f0x1::TIM6 and 369 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using tim_sr_v01_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved2", std::uint32_t, 31, 13, common::access::ro>,
-               groov::field<"cc4of", bool, 12, 12>,
-               groov::field<"cc3of", bool, 11, 11>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
-               groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"cc4if", bool, 4, 4>,
-               groov::field<"cc3if", bool, 3, 3>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
-
-// SR: stm32f0x0::TIM14, stm32f0x1::TIM14, stm32f0x2::TIM14 and 170 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using tim_sr_v02_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"cc1of", bool, 9, 9>,
-               groov::field<"reserved0", std::uint8_t, 8, 2, common::access::ro>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
-
-// SR: stm32f0x0::TIM6, stm32f0x0::TIM7, stm32f0x1::TIM6 and 241 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using tim_sr_v03_tt =
+using tim_sr_v1_tt =
   groov::reg<name,
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
-// SR: stm32f0x0::TIM15, stm32f0x1::TIM15, stm32f0x2::TIM15 and 62 more
+// SR: stm32f0x0::TIM16, stm32f0x0::TIM17, stm32f0x1::TIM16 and 51 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using tim_sr_v04_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved2", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
-               groov::field<"reserved1", bool, 8, 8, common::access::ro>,
-               groov::field<"bif", bool, 7, 7>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"comif", bool, 5, 5>,
-               groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
-
-// SR: stm32f0x0::TIM16, stm32f0x0::TIM17, stm32f0x1::TIM16 and 50 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using tim_sr_v05_tt =
+using tim_sr_v2_tt =
   groov::reg<name,
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"cc1of", bool, 9, 9>,
+               groov::field<"cc1of", bool, 9, 9, common::access::rc_w0>,
                groov::field<"reserved1", bool, 8, 8, common::access::ro>,
-               groov::field<"bif", bool, 7, 7>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"comif", bool, 5, 5>,
+               groov::field<"bif", bool, 7, 7, common::access::rc_w0>,
+               groov::field<"tif", bool, 6, 6, common::access::rc_w0>,
+               groov::field<"comif", bool, 5, 5, common::access::rc_w0>,
                groov::field<"reserved0", std::uint8_t, 4, 2, common::access::ro>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"cc1if", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
-// SR: stm32f100::TIM12, stm32f101::TIM9, stm32f101::TIM12 and 95 more
+// SR: stm32f100::TIM12, stm32f101::TIM9, stm32f101::TIM12 and 131 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using tim_sr_v06_tt =
+using tim_sr_v3_tt =
   groov::reg<name,
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
+               groov::field<"cc2of", bool, 10, 10, common::access::rc_w0>,
+               groov::field<"cc1of", bool, 9, 9, common::access::rc_w0>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"tif", bool, 6, 6>,
+               groov::field<"tif", bool, 6, 6, common::access::rc_w0>,
                groov::field<"reserved0", std::uint8_t, 5, 3, common::access::ro>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"cc2if", bool, 2, 2, common::access::rc_w0>,
+               groov::field<"cc1if", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
-// SR: stm32f301::TIM16, stm32f301::TIM17, stm32g030::TIM16 and 117 more
+// SR: stm32f301::TIM1, stm32wb06::TIM1, stm32wb07::TIM1
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using tim_sr_v07_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved3", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"cc1of", bool, 9, 9>,
-               groov::field<"reserved2", bool, 8, 8, common::access::ro>,
-               groov::field<"bif", bool, 7, 7>,
-               groov::field<"reserved1", bool, 6, 6, common::access::ro>,
-               groov::field<"comif", bool, 5, 5>,
-               groov::field<"reserved0", std::uint8_t, 4, 2, common::access::ro>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
-
-// SR: stm32f301::TIM1
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using tim_sr_v08_tt =
+using tim_sr_v4_tt =
   groov::reg<name,
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"cc6if", bool, 17, 17>,
-               groov::field<"cc5if", bool, 16, 16>,
+               groov::field<"cc6if", bool, 17, 17, common::access::rc_w0>,
+               groov::field<"cc5if", bool, 16, 16, common::access::rc_w0>,
                groov::field<"reserved0", std::uint8_t, 15, 13, common::access::ro>,
-               groov::field<"cc4of", bool, 12, 12>,
-               groov::field<"cc3of", bool, 11, 11>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
-               groov::field<"b2if", bool, 8, 8>,
-               groov::field<"bif", bool, 7, 7>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"comif", bool, 5, 5>,
-               groov::field<"cc4if", bool, 4, 4>,
-               groov::field<"cc3if", bool, 3, 3>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"cc4of", bool, 12, 12, common::access::rc_w0>,
+               groov::field<"cc3of", bool, 11, 11, common::access::rc_w0>,
+               groov::field<"cc2of", bool, 10, 10, common::access::rc_w0>,
+               groov::field<"cc1of", bool, 9, 9, common::access::rc_w0>,
+               groov::field<"b2if", bool, 8, 8, common::access::rc_w0>,
+               groov::field<"bif", bool, 7, 7, common::access::rc_w0>,
+               groov::field<"tif", bool, 6, 6, common::access::rc_w0>,
+               groov::field<"comif", bool, 5, 5, common::access::rc_w0>,
+               groov::field<"cc4if", bool, 4, 4, common::access::rc_w0>,
+               groov::field<"cc3if", bool, 3, 3, common::access::rc_w0>,
+               groov::field<"cc2if", bool, 2, 2, common::access::rc_w0>,
+               groov::field<"cc1if", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
 // SR: stm32f302::TIM1, stm32f302::TIM8, stm32f302::TIM20 and 6 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using tim_sr_v09_tt =
+using tim_sr_v5_tt =
   groov::reg<name,
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"c6if", bool, 17, 17>,
-               groov::field<"c5if", bool, 16, 16>,
+               groov::field<"c6if", bool, 17, 17, common::access::rc_w0>,
+               groov::field<"c5if", bool, 16, 16, common::access::rc_w0>,
                groov::field<"reserved0", std::uint8_t, 15, 13, common::access::ro>,
-               groov::field<"cc4of", bool, 12, 12>,
-               groov::field<"cc3of", bool, 11, 11>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
-               groov::field<"b2if", bool, 8, 8>,
-               groov::field<"bif", bool, 7, 7>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"comif", bool, 5, 5>,
-               groov::field<"cc4if", bool, 4, 4>,
-               groov::field<"cc3if", bool, 3, 3>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"cc4of", bool, 12, 12, common::access::rc_w0>,
+               groov::field<"cc3of", bool, 11, 11, common::access::rc_w0>,
+               groov::field<"cc2of", bool, 10, 10, common::access::rc_w0>,
+               groov::field<"cc1of", bool, 9, 9, common::access::rc_w0>,
+               groov::field<"b2if", bool, 8, 8, common::access::rc_w0>,
+               groov::field<"bif", bool, 7, 7, common::access::rc_w0>,
+               groov::field<"tif", bool, 6, 6, common::access::rc_w0>,
+               groov::field<"comif", bool, 5, 5, common::access::rc_w0>,
+               groov::field<"cc4if", bool, 4, 4, common::access::rc_w0>,
+               groov::field<"cc3if", bool, 3, 3, common::access::rc_w0>,
+               groov::field<"cc2if", bool, 2, 2, common::access::rc_w0>,
+               groov::field<"cc1if", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
 // SR: stm32f722::TIM1, stm32f722::TIM8, stm32f723::TIM1 and 7 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using tim_sr_v0a_tt =
+using tim_sr_v6_tt =
   groov::reg<name,
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 13, common::access::ro>,
-               groov::field<"cc4of", bool, 12, 12>,
-               groov::field<"cc3of", bool, 11, 11>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
-               groov::field<"b2if", bool, 8, 8>,
-               groov::field<"bif", bool, 7, 7>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"comif", bool, 5, 5>,
-               groov::field<"cc4if", bool, 4, 4>,
-               groov::field<"cc3if", bool, 3, 3>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
-
-// SR: stm32g030::TIM1, stm32g031::TIM1, stm32g041::TIM1 and 59 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using tim_sr_v0b_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved1", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"cc6if", bool, 17, 17>,
-               groov::field<"cc5if", bool, 16, 16>,
-               groov::field<"reserved0", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"sbif", bool, 13, 13>,
-               groov::field<"cc4of", bool, 12, 12>,
-               groov::field<"cc3of", bool, 11, 11>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
-               groov::field<"b2if", bool, 8, 8>,
-               groov::field<"bif", bool, 7, 7>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"comif", bool, 5, 5>,
-               groov::field<"cc4if", bool, 4, 4>,
-               groov::field<"cc3if", bool, 3, 3>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
-
-// SR: stm32g050::TIM6, stm32g050::TIM7, stm32g051::TIM6 and 125 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using tim_sr_v0c_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"cc4of", bool, 12, 12, common::access::rc_w0>,
+               groov::field<"cc3of", bool, 11, 11, common::access::rc_w0>,
+               groov::field<"cc2of", bool, 10, 10, common::access::rc_w0>,
+               groov::field<"cc1of", bool, 9, 9, common::access::rc_w0>,
+               groov::field<"b2if", bool, 8, 8, common::access::rc_w0>,
+               groov::field<"bif", bool, 7, 7, common::access::rc_w0>,
+               groov::field<"tif", bool, 6, 6, common::access::rc_w0>,
+               groov::field<"comif", bool, 5, 5, common::access::rc_w0>,
+               groov::field<"cc4if", bool, 4, 4, common::access::rc_w0>,
+               groov::field<"cc3if", bool, 3, 3, common::access::rc_w0>,
+               groov::field<"cc2if", bool, 2, 2, common::access::rc_w0>,
+               groov::field<"cc1if", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
 // SR: stm32l412::TIM1, stm32l422::TIM1, stm32l552::TIM1 and 7 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
-using tim_sr_v0d_tt =
+using tim_sr_v7_tt =
   groov::reg<name,
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"cc6if", bool, 17, 17>,
-               groov::field<"cc5if", bool, 16, 16>,
+               groov::field<"cc6if", bool, 17, 17, common::access::rc_w0>,
+               groov::field<"cc5if", bool, 16, 16, common::access::rc_w0>,
                groov::field<"reserved1", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"sbif", bool, 13, 13>,
-               groov::field<"cc4of", bool, 12, 12>,
-               groov::field<"cc3of", bool, 11, 11>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
+               groov::field<"sbif", bool, 13, 13, common::access::rc_w0>,
+               groov::field<"cc4of", bool, 12, 12, common::access::rc_w0>,
+               groov::field<"cc3of", bool, 11, 11, common::access::rc_w0>,
+               groov::field<"cc2of", bool, 10, 10, common::access::rc_w0>,
+               groov::field<"cc1of", bool, 9, 9, common::access::rc_w0>,
                groov::field<"reserved0", bool, 8, 8, common::access::ro>,
-               groov::field<"bif", bool, 7, 7>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"comif", bool, 5, 5>,
-               groov::field<"cc4if", bool, 4, 4>,
-               groov::field<"cc3if", bool, 3, 3>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
-
-// SR: stm32u535::TIM1, stm32u535::SEC_TIM1, stm32u535::TIM8 and 29 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using tim_sr_v0e_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"terrf", bool, 23, 23>,
-               groov::field<"ierrf", bool, 22, 22>,
-               groov::field<"dirf", bool, 21, 21>,
-               groov::field<"idxf", bool, 20, 20>,
-               groov::field<"reserved1", std::uint8_t, 19, 18, common::access::ro>,
-               groov::field<"cc6if", bool, 17, 17>,
-               groov::field<"cc5if", bool, 16, 16>,
-               groov::field<"reserved0", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"sbif", bool, 13, 13>,
-               groov::field<"cc4of", bool, 12, 12>,
-               groov::field<"cc3of", bool, 11, 11>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
-               groov::field<"b2if", bool, 8, 8>,
-               groov::field<"bif", bool, 7, 7>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"comif", bool, 5, 5>,
-               groov::field<"cc4if", bool, 4, 4>,
-               groov::field<"cc3if", bool, 3, 3>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
-
-// SR: stm32u535::TIM2, stm32u535::SEC_TIM2, stm32u535::TIM3 and 77 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using tim_sr_v0f_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"terrf", bool, 23, 23>,
-               groov::field<"ierrf", bool, 22, 22>,
-               groov::field<"dirf", bool, 21, 21>,
-               groov::field<"idxf", bool, 20, 20>,
-               groov::field<"reserved2", std::uint8_t, 19, 13, common::access::ro>,
-               groov::field<"cc4of", bool, 12, 12>,
-               groov::field<"cc3of", bool, 11, 11>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
-               groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"cc4if", bool, 4, 4>,
-               groov::field<"cc3if", bool, 3, 3>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
-
-// SR: stm32wb06::TIM1, stm32wb07::TIM1
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using tim_sr_v10_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved1", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"cc6if", bool, 17, 17>,
-               groov::field<"cc5if", bool, 16, 16>,
-               groov::field<"reserved0", std::uint8_t, 15, 13, common::access::ro>,
-               groov::field<"cc4of", bool, 12, 12>,
-               groov::field<"cc3of", bool, 11, 11>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
-               groov::field<"b2if", bool, 8, 8>,
-               groov::field<"bif", bool, 7, 7>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"comif", bool, 5, 5>,
-               groov::field<"cc4if", bool, 4, 4>,
-               groov::field<"cc3if", bool, 3, 3>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
-
-// SR: stm32wl33::TIM16
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using tim_sr_v11_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"cc1of", bool, 9, 9>,
-               groov::field<"reserved1", bool, 8, 8, common::access::ro>,
-               groov::field<"bif", bool, 7, 7>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"comif", bool, 5, 5>,
-               groov::field<"reserved0", std::uint8_t, 4, 2, common::access::ro>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"bif", bool, 7, 7, common::access::rc_w0>,
+               groov::field<"tif", bool, 6, 6, common::access::rc_w0>,
+               groov::field<"comif", bool, 5, 5, common::access::rc_w0>,
+               groov::field<"cc4if", bool, 4, 4, common::access::rc_w0>,
+               groov::field<"cc3if", bool, 3, 3, common::access::rc_w0>,
+               groov::field<"cc2if", bool, 2, 2, common::access::rc_w0>,
+               groov::field<"cc1if", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
 // TIM12_CCER: stm32h533::TIM12, stm32h533::SEC_TIM12, stm32h562::TIM12 and 33 more
 template <stdx::ct_string name,
@@ -5451,25 +5226,6 @@ using tim_tim12_smcr_v0_tt =
                groov::field<"ts", std::uint8_t, 6, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"sms", std::uint8_t, 2, 0>>;
-
-// TIM12_SR: stm32h533::TIM12, stm32h533::SEC_TIM12, stm32h562::TIM12 and 33 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using tim_tim12_sr_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved2", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
-               groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"reserved0", std::uint8_t, 5, 3, common::access::ro>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
 
 // TIM14_CCER: stm32c011::TIM14, stm32c031::TIM14, stm32c051::TIM14 and 73 more
 template <stdx::ct_string name,
@@ -5593,7 +5349,7 @@ using tim_tim14_egr_v1_tt =
                groov::field<"cc1g", bool, 1, 1>,
                groov::field<"ug", bool, 0, 0>>;
 
-// TIM14_SR: stm32c011::TIM14, stm32c031::TIM14, stm32c051::TIM14 and 73 more
+// TIM14_SR: stm32c011::TIM14, stm32c031::TIM14, stm32c051::TIM14 and 246 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5603,10 +5359,10 @@ using tim_tim14_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"cc1of", bool, 9, 9>,
+               groov::field<"cc1of", bool, 9, 9, common::access::rc_w0>,
                groov::field<"reserved0", std::uint8_t, 8, 2, common::access::ro>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"cc1if", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
 // TIM14_TISEL: stm32c011::TIM14, stm32c011::TIM16, stm32c011::TIM17 and 192 more
 template <stdx::ct_string name,
@@ -5838,7 +5594,7 @@ using tim_tim15_smcr_v1_tt =
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"sms", std::uint8_t, 2, 0>>;
 
-// TIM15_SR: stm32c091::TIM15, stm32c092::TIM15, stm32g050::TIM15 and 51 more
+// TIM15_SR: stm32c091::TIM15, stm32c092::TIM15, stm32f0x0::TIM15 and 116 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -5848,16 +5604,16 @@ using tim_tim15_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
+               groov::field<"cc2of", bool, 10, 10, common::access::rc_w0>,
+               groov::field<"cc1of", bool, 9, 9, common::access::rc_w0>,
                groov::field<"reserved1", bool, 8, 8, common::access::ro>,
-               groov::field<"bif", bool, 7, 7>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"comif", bool, 5, 5>,
+               groov::field<"bif", bool, 7, 7, common::access::rc_w0>,
+               groov::field<"tif", bool, 6, 6, common::access::rc_w0>,
+               groov::field<"comif", bool, 5, 5, common::access::rc_w0>,
                groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"cc2if", bool, 2, 2, common::access::rc_w0>,
+               groov::field<"cc1if", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
 // TIM15_TISEL: stm32c091::TIM15, stm32c092::TIM15, stm32g050::TIM15 and 90 more
 template <stdx::ct_string name,
@@ -6168,7 +5924,7 @@ using tim_tim16_rcr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"rep", std::uint8_t, 7, 0>>;
 
-// TIM16_SR: stm32c011::TIM16, stm32c011::TIM17, stm32c031::TIM16 and 133 more
+// TIM16_SR: stm32c011::TIM16, stm32c011::TIM17, stm32c031::TIM16 and 253 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -6178,14 +5934,14 @@ using tim_tim16_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"cc1of", bool, 9, 9>,
+               groov::field<"cc1of", bool, 9, 9, common::access::rc_w0>,
                groov::field<"reserved2", bool, 8, 8, common::access::ro>,
-               groov::field<"bif", bool, 7, 7>,
+               groov::field<"bif", bool, 7, 7, common::access::rc_w0>,
                groov::field<"reserved1", bool, 6, 6, common::access::ro>,
-               groov::field<"comif", bool, 5, 5>,
+               groov::field<"comif", bool, 5, 5, common::access::rc_w0>,
                groov::field<"reserved0", std::uint8_t, 4, 2, common::access::ro>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"cc1if", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
 // TIM17_OR1: stm32h562::TIM17, stm32h562::SEC_TIM17, stm32h563::TIM17 and 11 more
 template <stdx::ct_string name,
@@ -7441,7 +7197,7 @@ using tim_tim1_smcr_v5_tt =
                groov::field<"occs", bool, 3, 3>,
                groov::field<"sms1", std::uint8_t, 2, 0>>;
 
-// TIM1_SR: stm32c011::TIM1, stm32c031::TIM1, stm32c051::TIM1 and 28 more
+// TIM1_SR: stm32c011::TIM1, stm32c031::TIM1, stm32c051::TIM1 and 90 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -7451,25 +7207,25 @@ using tim_tim1_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"cc6if", bool, 17, 17>,
-               groov::field<"cc5if", bool, 16, 16>,
+               groov::field<"cc6if", bool, 17, 17, common::access::rc_w0>,
+               groov::field<"cc5if", bool, 16, 16, common::access::rc_w0>,
                groov::field<"reserved0", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"sbif", bool, 13, 13>,
-               groov::field<"cc4of", bool, 12, 12>,
-               groov::field<"cc3of", bool, 11, 11>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
-               groov::field<"b2if", bool, 8, 8>,
-               groov::field<"bif", bool, 7, 7>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"comif", bool, 5, 5>,
-               groov::field<"cc4if", bool, 4, 4>,
-               groov::field<"cc3if", bool, 3, 3>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"sbif", bool, 13, 13, common::access::rc_w0>,
+               groov::field<"cc4of", bool, 12, 12, common::access::rc_w0>,
+               groov::field<"cc3of", bool, 11, 11, common::access::rc_w0>,
+               groov::field<"cc2of", bool, 10, 10, common::access::rc_w0>,
+               groov::field<"cc1of", bool, 9, 9, common::access::rc_w0>,
+               groov::field<"b2if", bool, 8, 8, common::access::rc_w0>,
+               groov::field<"bif", bool, 7, 7, common::access::rc_w0>,
+               groov::field<"tif", bool, 6, 6, common::access::rc_w0>,
+               groov::field<"comif", bool, 5, 5, common::access::rc_w0>,
+               groov::field<"cc4if", bool, 4, 4, common::access::rc_w0>,
+               groov::field<"cc3if", bool, 3, 3, common::access::rc_w0>,
+               groov::field<"cc2if", bool, 2, 2, common::access::rc_w0>,
+               groov::field<"cc1if", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
-// TIM1_SR: stm32g431::TIM1, stm32g431::TIM8, stm32g431::TIM20 and 97 more
+// TIM1_SR: stm32g431::TIM1, stm32g431::TIM8, stm32g431::TIM20 and 129 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -7479,28 +7235,28 @@ using tim_tim1_sr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"terrf", bool, 23, 23>,
-               groov::field<"ierrf", bool, 22, 22>,
-               groov::field<"dirf", bool, 21, 21>,
-               groov::field<"idxf", bool, 20, 20>,
+               groov::field<"terrf", bool, 23, 23, common::access::rc_w0>,
+               groov::field<"ierrf", bool, 22, 22, common::access::rc_w0>,
+               groov::field<"dirf", bool, 21, 21, common::access::rc_w0>,
+               groov::field<"idxf", bool, 20, 20, common::access::rc_w0>,
                groov::field<"reserved1", std::uint8_t, 19, 18, common::access::ro>,
-               groov::field<"cc6if", bool, 17, 17>,
-               groov::field<"cc5if", bool, 16, 16>,
+               groov::field<"cc6if", bool, 17, 17, common::access::rc_w0>,
+               groov::field<"cc5if", bool, 16, 16, common::access::rc_w0>,
                groov::field<"reserved0", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"sbif", bool, 13, 13>,
-               groov::field<"cc4of", bool, 12, 12>,
-               groov::field<"cc3of", bool, 11, 11>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
-               groov::field<"b2if", bool, 8, 8>,
-               groov::field<"bif", bool, 7, 7>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"comif", bool, 5, 5>,
-               groov::field<"cc4if", bool, 4, 4>,
-               groov::field<"cc3if", bool, 3, 3>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"sbif", bool, 13, 13, common::access::rc_w0>,
+               groov::field<"cc4of", bool, 12, 12, common::access::rc_w0>,
+               groov::field<"cc3of", bool, 11, 11, common::access::rc_w0>,
+               groov::field<"cc2of", bool, 10, 10, common::access::rc_w0>,
+               groov::field<"cc1of", bool, 9, 9, common::access::rc_w0>,
+               groov::field<"b2if", bool, 8, 8, common::access::rc_w0>,
+               groov::field<"bif", bool, 7, 7, common::access::rc_w0>,
+               groov::field<"tif", bool, 6, 6, common::access::rc_w0>,
+               groov::field<"comif", bool, 5, 5, common::access::rc_w0>,
+               groov::field<"cc4if", bool, 4, 4, common::access::rc_w0>,
+               groov::field<"cc3if", bool, 3, 3, common::access::rc_w0>,
+               groov::field<"cc2if", bool, 2, 2, common::access::rc_w0>,
+               groov::field<"cc1if", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
 // TIM1_SR: stm32u375::TIM1, stm32u375::SEC_TIM1, stm32u385::TIM1 and 1 more
 template <stdx::ct_string name,
@@ -7512,28 +7268,28 @@ using tim_tim1_sr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"terrf", bool, 23, 23>,
-               groov::field<"ierrf", bool, 22, 22>,
-               groov::field<"dirf", bool, 21, 21>,
-               groov::field<"idxf", bool, 20, 20>,
+               groov::field<"terrf", bool, 23, 23, common::access::rc_w0>,
+               groov::field<"ierrf", bool, 22, 22, common::access::rc_w0>,
+               groov::field<"dirf", bool, 21, 21, common::access::rc_w0>,
+               groov::field<"idxf", bool, 20, 20, common::access::rc_w0>,
                groov::field<"reserved1", std::uint8_t, 19, 18, common::access::ro>,
-               groov::field<"cc6if", bool, 17, 17>,
-               groov::field<"cc5if", bool, 16, 16>,
+               groov::field<"cc6if", bool, 17, 17, common::access::rc_w0>,
+               groov::field<"cc5if", bool, 16, 16, common::access::rc_w0>,
                groov::field<"reserved0", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"sbif", bool, 13, 13>,
-               groov::field<"cc4of", bool, 12, 12>,
-               groov::field<"cc3of", bool, 11, 11>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
-               groov::field<"b2if", bool, 8, 8>,
-               groov::field<"bif", bool, 7, 7>,
-               groov::field<"tif", bool, 6, 6>,
-               groov::field<"comif", bool, 5, 5>,
-               groov::field<"cc4if", bool, 4, 4>,
-               groov::field<"cc3if", bool, 3, 3>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"sbif", bool, 13, 13, common::access::rc_w0>,
+               groov::field<"cc4of", bool, 12, 12, common::access::rc_w0>,
+               groov::field<"cc3of", bool, 11, 11, common::access::rc_w0>,
+               groov::field<"cc2of", bool, 10, 10, common::access::rc_w0>,
+               groov::field<"cc1of", bool, 9, 9, common::access::rc_w0>,
+               groov::field<"b2if", bool, 8, 8, common::access::rc_w0>,
+               groov::field<"bif", bool, 7, 7, common::access::rc_w0>,
+               groov::field<"tif", bool, 6, 6, common::access::rc_w0>,
+               groov::field<"comif", bool, 5, 5, common::access::rc_w0>,
+               groov::field<"cc4if", bool, 4, 4, common::access::rc_w0>,
+               groov::field<"cc3if", bool, 3, 3, common::access::rc_w0>,
+               groov::field<"cc2if", bool, 2, 2, common::access::rc_w0>,
+               groov::field<"cc1if", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
 // TIM1_TISEL: stm32c011::TIM1, stm32c031::TIM1, stm32c051::TIM1 and 302 more
 template <stdx::ct_string name,
@@ -7843,7 +7599,7 @@ using tim_tim2_or2_v0_tt =
                groov::field<"etrsel", std::uint8_t, 16, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
 
-// TIM2_SR: stm32g431::TIM2, stm32g431::TIM3, stm32g431::TIM15 and 168 more
+// TIM2_SR: stm32g431::TIM2, stm32g431::TIM3, stm32g431::TIM15 and 248 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -7853,23 +7609,23 @@ using tim_tim2_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"terrf", bool, 23, 23>,
-               groov::field<"ierrf", bool, 22, 22>,
-               groov::field<"dirf", bool, 21, 21>,
-               groov::field<"idxf", bool, 20, 20>,
+               groov::field<"terrf", bool, 23, 23, common::access::rc_w0>,
+               groov::field<"ierrf", bool, 22, 22, common::access::rc_w0>,
+               groov::field<"dirf", bool, 21, 21, common::access::rc_w0>,
+               groov::field<"idxf", bool, 20, 20, common::access::rc_w0>,
                groov::field<"reserved2", std::uint8_t, 19, 13, common::access::ro>,
-               groov::field<"cc4of", bool, 12, 12>,
-               groov::field<"cc3of", bool, 11, 11>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
+               groov::field<"cc4of", bool, 12, 12, common::access::rc_w0>,
+               groov::field<"cc3of", bool, 11, 11, common::access::rc_w0>,
+               groov::field<"cc2of", bool, 10, 10, common::access::rc_w0>,
+               groov::field<"cc1of", bool, 9, 9, common::access::rc_w0>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"tif", bool, 6, 6>,
+               groov::field<"tif", bool, 6, 6, common::access::rc_w0>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"cc4if", bool, 4, 4>,
-               groov::field<"cc3if", bool, 3, 3>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"cc4if", bool, 4, 4, common::access::rc_w0>,
+               groov::field<"cc3if", bool, 3, 3, common::access::rc_w0>,
+               groov::field<"cc2if", bool, 2, 2, common::access::rc_w0>,
+               groov::field<"cc1if", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
 // TIM2_SR: stm32u375::TIM2, stm32u375::TIM3, stm32u375::TIM4 and 9 more
 template <stdx::ct_string name,
@@ -7881,23 +7637,23 @@ using tim_tim2_sr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"terrf", bool, 23, 23>,
-               groov::field<"ierrf", bool, 22, 22>,
-               groov::field<"dirf", bool, 21, 21>,
-               groov::field<"idxf", bool, 20, 20>,
+               groov::field<"terrf", bool, 23, 23, common::access::rc_w0>,
+               groov::field<"ierrf", bool, 22, 22, common::access::rc_w0>,
+               groov::field<"dirf", bool, 21, 21, common::access::rc_w0>,
+               groov::field<"idxf", bool, 20, 20, common::access::rc_w0>,
                groov::field<"reserved2", std::uint8_t, 19, 13, common::access::ro>,
-               groov::field<"cc4of", bool, 12, 12>,
-               groov::field<"cc3of", bool, 11, 11>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
+               groov::field<"cc4of", bool, 12, 12, common::access::rc_w0>,
+               groov::field<"cc3of", bool, 11, 11, common::access::rc_w0>,
+               groov::field<"cc2of", bool, 10, 10, common::access::rc_w0>,
+               groov::field<"cc1of", bool, 9, 9, common::access::rc_w0>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"tif", bool, 6, 6>,
+               groov::field<"tif", bool, 6, 6, common::access::rc_w0>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"cc4if", bool, 4, 4>,
-               groov::field<"cc3if", bool, 3, 3>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"cc4if", bool, 4, 4, common::access::rc_w0>,
+               groov::field<"cc3if", bool, 3, 3, common::access::rc_w0>,
+               groov::field<"cc2if", bool, 2, 2, common::access::rc_w0>,
+               groov::field<"cc1if", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
 // TIM3_AF1: stm32c011::TIM3, stm32c031::TIM3, stm32c051::TIM2 and 209 more
 template <stdx::ct_string name,
@@ -8072,7 +7828,7 @@ using tim_tim3_smcr_v0_tt =
                groov::field<"occs", bool, 3, 3>,
                groov::field<"sms", std::uint8_t, 2, 0>>;
 
-// TIM3_SR: stm32c011::TIM3, stm32c031::TIM3, stm32c051::TIM2 and 61 more
+// TIM3_SR: stm32c011::TIM3, stm32c031::TIM3, stm32c051::TIM2 and 516 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -8082,18 +7838,18 @@ using tim_tim3_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 13, common::access::ro>,
-               groov::field<"cc4of", bool, 12, 12>,
-               groov::field<"cc3of", bool, 11, 11>,
-               groov::field<"cc2of", bool, 10, 10>,
-               groov::field<"cc1of", bool, 9, 9>,
+               groov::field<"cc4of", bool, 12, 12, common::access::rc_w0>,
+               groov::field<"cc3of", bool, 11, 11, common::access::rc_w0>,
+               groov::field<"cc2of", bool, 10, 10, common::access::rc_w0>,
+               groov::field<"cc1of", bool, 9, 9, common::access::rc_w0>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"tif", bool, 6, 6>,
+               groov::field<"tif", bool, 6, 6, common::access::rc_w0>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"cc4if", bool, 4, 4>,
-               groov::field<"cc3if", bool, 3, 3>,
-               groov::field<"cc2if", bool, 2, 2>,
-               groov::field<"cc1if", bool, 1, 1>,
-               groov::field<"uif", bool, 0, 0>>;
+               groov::field<"cc4if", bool, 4, 4, common::access::rc_w0>,
+               groov::field<"cc3if", bool, 3, 3, common::access::rc_w0>,
+               groov::field<"cc2if", bool, 2, 2, common::access::rc_w0>,
+               groov::field<"cc1if", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"uif", bool, 0, 0, common::access::rc_w0>>;
 
 // TIM3_TISEL: stm32c011::TIM3, stm32c031::TIM3, stm32c051::TIM2 and 14 more
 template <stdx::ct_string name,

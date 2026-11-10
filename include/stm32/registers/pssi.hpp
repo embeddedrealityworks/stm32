@@ -43,19 +43,6 @@ using pssi_dr_v0_tt =
                groov::field<"byte1", std::uint8_t, 15, 8>,
                groov::field<"byte0", std::uint8_t, 7, 0>>;
 
-// ICR: stm32u535::PSSI, stm32u535::SEC_PSSI, stm32u545::PSSI and 17 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using pssi_icr_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::wo,
-               groov::field<"reserved1", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"ovr_isc", bool, 1, 1>,
-               groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
-
 // IER: stm32u535::PSSI, stm32u535::SEC_PSSI, stm32u545::PSSI and 17 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -145,7 +132,7 @@ using pssi_pssi_dr_v0_tt =
                groov::field<"byte1", std::uint8_t, 15, 8>,
                groov::field<"byte0", std::uint8_t, 7, 0>>;
 
-// PSSI_ICR: stm32h523::PSSI, stm32h523::PSSI_S, stm32h533::PSSI and 9 more
+// PSSI_ICR: stm32h523::PSSI, stm32h523::PSSI_S, stm32h533::PSSI and 29 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -155,7 +142,7 @@ using pssi_pssi_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"ovr_isc", bool, 1, 1>,
+               groov::field<"ovr_isc", bool, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // PSSI_ICR: stm32h562::PSSI, stm32h562::SEC_PSSI, stm32h563::PSSI and 22 more
@@ -168,7 +155,7 @@ using pssi_pssi_icr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"ovr_isc", bool, 1, 1, common::access::wo>,
+               groov::field<"ovr_isc", bool, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // PSSI_IER: stm32h523::PSSI, stm32h523::PSSI_S, stm32h533::PSSI and 34 more

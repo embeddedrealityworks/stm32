@@ -101,7 +101,7 @@ using dcache_dcache_cr_v0_tt =
                groov::field<"cacheinv", bool, 1, 1, common::access::wo>,
                groov::field<"en", common::bit_enable, 0, 0>>;
 
-// DCACHE_FCR: stm32h523::DCACHE, stm32h523::DCACHE_S, stm32h533::DCACHE and 9 more
+// DCACHE_FCR: stm32h523::DCACHE, stm32h523::DCACHE_S, stm32h533::DCACHE and 37 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -111,10 +111,10 @@ using dcache_dcache_fcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"ccmdendf", bool, 4, 4>,
+               groov::field<"ccmdendf", bool, 4, 4, common::access::w1c>,
                groov::field<"reserved1", bool, 3, 3, common::access::ro>,
-               groov::field<"cerrf", bool, 2, 2>,
-               groov::field<"cbsyendf", common::bit_nready, 1, 1>,
+               groov::field<"cerrf", bool, 2, 2, common::access::w1c>,
+               groov::field<"cbsyendf", common::bit_nready, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // DCACHE_FCR: stm32h562::DCACHE, stm32h562::SEC_DCACHE, stm32h563::DCACHE and 3 more
@@ -127,26 +127,10 @@ using dcache_dcache_fcr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"ccmdendf", bool, 4, 4, common::access::wo>,
+               groov::field<"ccmdendf", bool, 4, 4, common::access::w1c>,
                groov::field<"reserved1", bool, 3, 3, common::access::ro>,
-               groov::field<"cerrf", bool, 2, 2, common::access::wo>,
-               groov::field<"cbsyendf", common::bit_nready, 1, 1, common::access::wo>,
-               groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
-
-// DCACHE_FCR: stm32u535::DCACHE, stm32u535::SEC_DCACHE, stm32u545::DCACHE and 25 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using dcache_dcache_fcr_v2_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::wo,
-               groov::field<"reserved2", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"ccmdendf", bool, 4, 4>,
-               groov::field<"reserved1", bool, 3, 3, common::access::ro>,
-               groov::field<"cerrf", bool, 2, 2>,
-               groov::field<"cbsyendf", common::bit_nready, 1, 1>,
+               groov::field<"cerrf", bool, 2, 2, common::access::w1c>,
+               groov::field<"cbsyendf", common::bit_nready, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // DCACHE_IER: stm32h523::DCACHE, stm32h523::DCACHE_S, stm32h533::DCACHE and 15 more

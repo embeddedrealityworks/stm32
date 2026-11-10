@@ -117,30 +117,6 @@ using cec_cec_ier_v0_tt =
                groov::field<"rxendie", common::bit_enable, 1, 1>,
                groov::field<"rxbrie", common::bit_enable, 0, 0>>;
 
-// CEC_ISR: stm32h5e4::CEC, stm32h5e4::CEC_S, stm32h5e5::CEC and 7 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using cec_cec_isr_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 13, common::access::ro>,
-               groov::field<"txacke", bool, 12, 12>,
-               groov::field<"txerr", bool, 11, 11>,
-               groov::field<"txudr", bool, 10, 10>,
-               groov::field<"txend", bool, 9, 9>,
-               groov::field<"txbr", bool, 8, 8>,
-               groov::field<"arblst", bool, 7, 7>,
-               groov::field<"rxacke", bool, 6, 6>,
-               groov::field<"lbpe", common::bit_enable, 5, 5>,
-               groov::field<"sbpe", common::bit_enable, 4, 4>,
-               groov::field<"bre", bool, 3, 3>,
-               groov::field<"rxovr", bool, 2, 2>,
-               groov::field<"rxend", bool, 1, 1>,
-               groov::field<"rxbr", bool, 0, 0>>;
-
 // CEC_RXDR: stm32h5e4::CEC, stm32h5e4::CEC_S, stm32h5e5::CEC and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -297,7 +273,7 @@ using cec_ier_v0_tt =
                groov::field<"rxendie", common::bit_enable, 1, 1>,
                groov::field<"rxbrie", common::bit_enable, 0, 0>>;
 
-// ISR: stm32f0x1::CEC, stm32f0x2::CEC, stm32f0x8::CEC and 41 more
+// ISR: stm32f0x1::CEC, stm32f0x2::CEC, stm32f0x8::CEC and 51 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -307,19 +283,19 @@ using cec_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 13, common::access::ro>,
-               groov::field<"txacke", bool, 12, 12>,
-               groov::field<"txerr", bool, 11, 11>,
-               groov::field<"txudr", bool, 10, 10>,
-               groov::field<"txend", bool, 9, 9>,
-               groov::field<"txbr", bool, 8, 8>,
-               groov::field<"arblst", bool, 7, 7>,
-               groov::field<"rxacke", bool, 6, 6>,
-               groov::field<"lbpe", common::bit_enable, 5, 5>,
-               groov::field<"sbpe", common::bit_enable, 4, 4>,
-               groov::field<"bre", bool, 3, 3>,
-               groov::field<"rxovr", bool, 2, 2>,
-               groov::field<"rxend", bool, 1, 1>,
-               groov::field<"rxbr", bool, 0, 0>>;
+               groov::field<"txacke", bool, 12, 12, common::access::rc_w1>,
+               groov::field<"txerr", bool, 11, 11, common::access::rc_w1>,
+               groov::field<"txudr", bool, 10, 10, common::access::rc_w1>,
+               groov::field<"txend", bool, 9, 9, common::access::rc_w1>,
+               groov::field<"txbr", bool, 8, 8, common::access::rc_w1>,
+               groov::field<"arblst", bool, 7, 7, common::access::rc_w1>,
+               groov::field<"rxacke", bool, 6, 6, common::access::rc_w1>,
+               groov::field<"lbpe", common::bit_enable, 5, 5, common::access::rc_w1>,
+               groov::field<"sbpe", common::bit_enable, 4, 4, common::access::rc_w1>,
+               groov::field<"bre", bool, 3, 3, common::access::rc_w1>,
+               groov::field<"rxovr", bool, 2, 2, common::access::rc_w1>,
+               groov::field<"rxend", bool, 1, 1, common::access::rc_w1>,
+               groov::field<"rxbr", bool, 0, 0, common::access::rc_w1>>;
 
 // OAR: stm32f100::CEC
 template <stdx::ct_string name,

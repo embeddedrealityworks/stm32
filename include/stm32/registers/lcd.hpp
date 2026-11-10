@@ -72,9 +72,9 @@ using lcd_clr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"uddc", bool, 3, 3>,
+               groov::field<"uddc", bool, 3, 3, common::access::w1c>,
                groov::field<"reserved1", bool, 2, 2, common::access::ro>,
-               groov::field<"sofc", bool, 1, 1>,
+               groov::field<"sofc", bool, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // CPSR: stm32l4p5::LTCD, stm32l4q5::LTCD, stm32l4r5::LTCD and 5 more
@@ -178,10 +178,10 @@ using lcd_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"crrif", bool, 3, 3>,
-               groov::field<"cterrif", bool, 2, 2>,
-               groov::field<"cfuif", bool, 1, 1>,
-               groov::field<"clif", bool, 0, 0>>;
+               groov::field<"crrif", bool, 3, 3, common::access::w1c>,
+               groov::field<"cterrif", bool, 2, 2, common::access::w1c>,
+               groov::field<"cfuif", bool, 1, 1, common::access::w1c>,
+               groov::field<"clif", bool, 0, 0, common::access::w1c>>;
 
 // IER: stm32l4p5::LTCD, stm32l4q5::LTCD, stm32l4r5::LTCD and 5 more
 template <stdx::ct_string name,
@@ -383,9 +383,9 @@ using lcd_lcd_clr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"uddc", bool, 3, 3, common::access::wo>,
+               groov::field<"uddc", bool, 3, 3, common::access::w1c>,
                groov::field<"reserved1", bool, 2, 2, common::access::ro>,
-               groov::field<"sofc", bool, 1, 1, common::access::wo>,
+               groov::field<"sofc", bool, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // LCD_CR: stm32l471::LCD, stm32l475::LCD, stm32l476::LCD and 3 more

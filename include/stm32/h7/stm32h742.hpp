@@ -423,6 +423,6 @@ inline constexpr auto usart6 = instance_t<config::enabled("usart6"), "usart6", s
 
 inline constexpr auto vrefbuf = instance_t<config::enabled("vrefbuf"), "vrefbuf", stm32h742::vrefbuf::VREFBUF_BASE, peripherals::vrefbuf_v0_t>{};
 
-inline constexpr auto wwdg = instance_t<config::enabled("wwdg"), "wwdg", stm32h742::wwdg::WWDG_BASE, peripherals::wwdg_v6_t>{};
+inline constexpr auto wwdg = instance_t<config::enabled("wwdg"), "wwdg", stm32h742::wwdg::WWDG_BASE, peripherals::wwdg_v5_t>{};
 
 } // namespace erworks::stm32

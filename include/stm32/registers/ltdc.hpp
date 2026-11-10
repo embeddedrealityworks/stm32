@@ -152,7 +152,7 @@ using ltdc_gcr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
                groov::field<"ltdcen", common::bit_enable, 0, 0>>;
 
-// ICR: stm32f429::LTDC, stm32f439::LTDC, stm32f469::LTDC and 33 more
+// ICR: stm32f429::LTDC, stm32f439::LTDC, stm32f469::LTDC and 41 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -162,10 +162,10 @@ using ltdc_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"crrif", bool, 3, 3>,
-               groov::field<"cterrif", bool, 2, 2>,
-               groov::field<"cfuif", bool, 1, 1>,
-               groov::field<"clif", bool, 0, 0>>;
+               groov::field<"crrif", bool, 3, 3, common::access::w1c>,
+               groov::field<"cterrif", bool, 2, 2, common::access::w1c>,
+               groov::field<"cfuif", bool, 1, 1, common::access::w1c>,
+               groov::field<"clif", bool, 0, 0, common::access::w1c>>;
 
 // IER: stm32f429::LTDC, stm32f439::LTDC, stm32f469::LTDC and 33 more
 template <stdx::ct_string name,
@@ -655,7 +655,7 @@ using ltdc_ltdc_gcr_v0_tt =
                groov::field<"gamen", common::bit_enable, 1, 1>,
                groov::field<"ltdcen", common::bit_enable, 0, 0>>;
 
-// LTDC_ICR: stm32h5e4::LTDC, stm32h5e4::LTDC_S, stm32h5e5::LTDC and 5 more
+// LTDC_ICR: stm32h7r::LTDC, stm32h7s::LTDC, stm32u599::LTDC and 7 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -663,14 +663,14 @@ using ltdc_ltdc_icr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::wo,
+             common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"crrif", bool, 3, 3>,
-               groov::field<"cterrif", bool, 2, 2>,
-               groov::field<"cfuif", bool, 1, 1>,
-               groov::field<"clif", bool, 0, 0>>;
+               groov::field<"crrif", bool, 3, 3, common::access::w1c>,
+               groov::field<"cterrif", bool, 2, 2, common::access::w1c>,
+               groov::field<"cfuif", bool, 1, 1, common::access::w1c>,
+               groov::field<"clif", bool, 0, 0, common::access::w1c>>;
 
-// LTDC_ICR: stm32h7r::LTDC, stm32h7s::LTDC, stm32u599::LTDC and 7 more
+// LTDC_ICR: stm32n645::LTDC, stm32n645::LTDC_S, stm32n647::LTDC and 5 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -679,29 +679,14 @@ using ltdc_ltdc_icr_v1_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"crrif", bool, 3, 3, common::access::wo>,
-               groov::field<"cterrif", bool, 2, 2, common::access::wo>,
-               groov::field<"cfuif", bool, 1, 1, common::access::wo>,
-               groov::field<"clif", bool, 0, 0, common::access::wo>>;
-
-// LTDC_ICR: stm32n645::LTDC, stm32n645::LTDC_S, stm32n647::LTDC and 5 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using ltdc_ltdc_icr_v2_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"ccrcif", bool, 7, 7, common::access::wo>,
-               groov::field<"cfuif", bool, 6, 6, common::access::wo>,
+               groov::field<"ccrcif", bool, 7, 7, common::access::w1c>,
+               groov::field<"cfuif", bool, 6, 6, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 5, 4, common::access::ro>,
-               groov::field<"crrif", bool, 3, 3, common::access::wo>,
-               groov::field<"cterrif", bool, 2, 2, common::access::wo>,
-               groov::field<"cfuwif", bool, 1, 1, common::access::wo>,
-               groov::field<"clif", bool, 0, 0, common::access::wo>>;
+               groov::field<"crrif", bool, 3, 3, common::access::w1c>,
+               groov::field<"cterrif", bool, 2, 2, common::access::w1c>,
+               groov::field<"cfuwif", bool, 1, 1, common::access::w1c>,
+               groov::field<"clif", bool, 0, 0, common::access::w1c>>;
 
 // LTDC_IER: stm32h5e4::LTDC, stm32h5e4::LTDC_S, stm32h5e5::LTDC and 15 more
 template <stdx::ct_string name,

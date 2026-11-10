@@ -49,7 +49,7 @@ using lptim_v03_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::lptim_lptim_isr_v0_tt<"lptim_isr", baseaddress, 0x0>,
-               registers::lptim_lptim_icr_v0_tt<"lptim_icr", baseaddress, 0x4>,
+               registers::lptim_icr_v0_tt<"lptim_icr", baseaddress, 0x4>,
                registers::lptim_lptim_ier_v0_tt<"lptim_ier", baseaddress, 0x8>,
                registers::lptim_lptim_cfgr_v0_tt<"lptim_cfgr", baseaddress, 0xc>,
                registers::lptim_lptim_cr_v0_tt<"lptim_cr", baseaddress, 0x10>,
@@ -305,7 +305,7 @@ using lptim_v13_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::lptim_lptim_isr_output_v1_tt<"lptim4_isr", baseaddress, 0x0>,
-               registers::lptim_lptim_icr_output_v1_tt<"lptim4_icr", baseaddress, 0x4>,
+               registers::lptim_lptim4_icr_v1_tt<"lptim4_icr", baseaddress, 0x4>,
                registers::lptim_lptim_dier_output_v1_tt<"lptim4_dier", baseaddress, 0x8>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
@@ -313,7 +313,7 @@ using lptim_v14_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::lptim_lptim_isr_output_v1_tt<"lptim5_isr", baseaddress, 0x0>,
-               registers::lptim_lptim_icr_output_v1_tt<"lptim5_icr", baseaddress, 0x4>,
+               registers::lptim_lptim4_icr_v1_tt<"lptim5_icr", baseaddress, 0x4>,
                registers::lptim_lptim_dier_output_v1_tt<"lptim5_dier", baseaddress, 0x8>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
@@ -412,7 +412,7 @@ using lptim_v1a_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::lptim_lptim_isr_output_v1_tt<"lptim4_isr", baseaddress, 0x0>,
-               registers::lptim_lptim_icr_output_v1_tt<"lptim4_icr", baseaddress, 0x4>,
+               registers::lptim_lptim4_icr_v1_tt<"lptim4_icr", baseaddress, 0x4>,
                registers::lptim_lptim_dier_output_v1_tt<"lptim4_dier", baseaddress, 0x8>,
                registers::lptim_lptim_cfgr_v0_tt<"lptim4_cfgr", baseaddress, 0xc>,
                registers::lptim_lptim_cr_v0_tt<"lptim4_cr", baseaddress, 0x10>,
@@ -429,7 +429,7 @@ using lptim_v1b_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::lptim_lptim_isr_output_v1_tt<"lptim5_isr", baseaddress, 0x0>,
-               registers::lptim_lptim_icr_output_v1_tt<"lptim5_icr", baseaddress, 0x4>,
+               registers::lptim_lptim4_icr_v1_tt<"lptim5_icr", baseaddress, 0x4>,
                registers::lptim_lptim_dier_output_v1_tt<"lptim5_dier", baseaddress, 0x8>,
                registers::lptim_lptim_cfgr_v0_tt<"lptim5_cfgr", baseaddress, 0xc>,
                registers::lptim_lptim_cr_v0_tt<"lptim5_cr", baseaddress, 0x10>,
@@ -575,7 +575,7 @@ using lptim_v22_t =
   groov::group<name,
                groov::mmio_bus<>,
                registers::lptim_lptim4_isr_v0_tt<"lptim4_isr", baseaddress, 0x0>,
-               registers::lptim_lptim4_icr_v1_tt<"lptim4_icr", baseaddress, 0x4>,
+               registers::lptim_lptim4_icr_v2_tt<"lptim4_icr", baseaddress, 0x4>,
                registers::lptim_lptim4_dier_v0_tt<"lptim4_dier", baseaddress, 0x8>,
                registers::lptim_lptim_cfgr_v0_tt<"lptim4_cfgr", baseaddress, 0xc>,
                registers::lptim_lptim_cr_v0_tt<"lptim4_cr", baseaddress, 0x10>,

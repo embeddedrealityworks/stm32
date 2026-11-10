@@ -132,6 +132,6 @@ inline constexpr auto usart1 = instance_t<config::enabled("usart1"), "usart1", s
 
 inline constexpr auto usart2 = instance_t<config::enabled("usart2"), "usart2", stm32g050::usart2::USART2_BASE, peripherals::usart_v10_t>{};
 
-inline constexpr auto wwdg = instance_t<config::enabled("wwdg"), "wwdg", stm32g050::wwdg::WWDG_BASE, peripherals::wwdg_v5_t>{};
+inline constexpr auto wwdg = instance_t<config::enabled("wwdg"), "wwdg", stm32g050::wwdg::WWDG_BASE, peripherals::wwdg_v0_t>{};
 
 } // namespace erworks::stm32

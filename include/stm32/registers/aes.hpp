@@ -218,7 +218,7 @@ using aes_aes_doutr_v2_tt =
              common::access::ro,
                groov::field<"doutr", std::uint32_t, 31, 0>>;
 
-// AES_ICR: stm32h533::AES, stm32h533::AES_S, stm32h5f4::AES and 9 more
+// AES_ICR: stm32h533::AES, stm32h533::AES_S, stm32h5f4::AES and 19 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -228,9 +228,9 @@ using aes_aes_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"keif", bool, 2, 2>,
-               groov::field<"rweif", bool, 1, 1>,
-               groov::field<"ccf", bool, 0, 0>>;
+               groov::field<"keif", bool, 2, 2, common::access::w1c>,
+               groov::field<"rweif", bool, 1, 1, common::access::w1c>,
+               groov::field<"ccf", bool, 0, 0, common::access::w1c>>;
 
 // AES_ICR: stm32h573::AES, stm32h573::SEC_AES, stm32u083::AES and 7 more
 template <stdx::ct_string name,
@@ -242,9 +242,9 @@ using aes_aes_icr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"keif", bool, 2, 2, common::access::wo>,
-               groov::field<"rweif", bool, 1, 1, common::access::wo>,
-               groov::field<"ccf", bool, 0, 0, common::access::wo>>;
+               groov::field<"keif", bool, 2, 2, common::access::w1c>,
+               groov::field<"rweif", bool, 1, 1, common::access::w1c>,
+               groov::field<"ccf", bool, 0, 0, common::access::w1c>>;
 
 // AES_IER: stm32h533::AES, stm32h533::AES_S, stm32h573::AES and 19 more
 template <stdx::ct_string name,
@@ -684,20 +684,6 @@ using aes_hwcfr_v0_tt =
                groov::field<"cfg3", std::uint8_t, 11, 8>,
                groov::field<"cfg2", std::uint8_t, 7, 4>,
                groov::field<"cfg1", std::uint8_t, 3, 0>>;
-
-// ICR: stm32u545::AES, stm32u545::SEC_AES, stm32u585::AES and 7 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using aes_icr_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::wo,
-               groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"keif", bool, 2, 2>,
-               groov::field<"rweif", bool, 1, 1>,
-               groov::field<"ccf", bool, 0, 0>>;
 
 // IER: stm32u545::AES, stm32u545::SEC_AES, stm32u5a5::AES and 5 more
 template <stdx::ct_string name,

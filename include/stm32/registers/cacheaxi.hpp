@@ -92,10 +92,10 @@ using cacheaxi_cacheaxi_fcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"ccmdendf", bool, 4, 4, common::access::wo>,
+               groov::field<"ccmdendf", bool, 4, 4, common::access::w1c>,
                groov::field<"reserved1", bool, 3, 3, common::access::ro>,
-               groov::field<"cerrf", bool, 2, 2, common::access::wo>,
-               groov::field<"cbsyendf", common::bit_nready, 1, 1, common::access::wo>,
+               groov::field<"cerrf", bool, 2, 2, common::access::w1c>,
+               groov::field<"cbsyendf", common::bit_nready, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // CACHEAXI_IER: stm32n645::CACHEAXI, stm32n645::CACHEAXI_S, stm32n647::CACHEAXI and 5 more

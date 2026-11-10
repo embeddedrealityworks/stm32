@@ -859,9 +859,9 @@ using fmc_fmc_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"cifef", bool, 2, 2, common::access::wo>,
-               groov::field<"cihlf", bool, 1, 1, common::access::wo>,
-               groov::field<"ciref", bool, 0, 0, common::access::wo>>;
+               groov::field<"cifef", bool, 2, 2, common::access::w1c>,
+               groov::field<"cihlf", bool, 1, 1, common::access::w1c>,
+               groov::field<"ciref", bool, 0, 0, common::access::w1c>>;
 
 // FMC_IER: stm32n645::FMC1, stm32n645::FMC1_S, stm32n647::FMC1 and 5 more
 template <stdx::ct_string name,

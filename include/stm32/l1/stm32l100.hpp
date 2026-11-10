@@ -175,6 +175,6 @@ inline constexpr auto usb = instance_t<config::enabled("usb"), "usb", stm32l100:
 
 inline constexpr auto usb_sram = instance_t<config::enabled("usb_sram"), "usb_sram", stm32l100::usb_sram::USB_SRAM_BASE, peripherals::usb_va_t>{};
 
-inline constexpr auto wwdg = instance_t<config::enabled("wwdg"), "wwdg", stm32l100::wwdg::WWDG_BASE, peripherals::wwdg_v8_t>{};
+inline constexpr auto wwdg = instance_t<config::enabled("wwdg"), "wwdg", stm32l100::wwdg::WWDG_BASE, peripherals::wwdg_v7_t>{};
 
 } // namespace erworks::stm32

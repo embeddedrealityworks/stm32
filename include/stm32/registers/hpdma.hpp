@@ -88,13 +88,13 @@ using hpdma_hpdma_c0fcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"tof", bool, 14, 14, common::access::wo>,
-               groov::field<"suspf", bool, 13, 13, common::access::wo>,
-               groov::field<"usef", bool, 12, 12, common::access::wo>,
-               groov::field<"ulef", bool, 11, 11, common::access::wo>,
-               groov::field<"dtef", bool, 10, 10, common::access::wo>,
-               groov::field<"htf", bool, 9, 9, common::access::wo>,
-               groov::field<"tcf", bool, 8, 8, common::access::wo>,
+               groov::field<"tof", bool, 14, 14, common::access::w1c>,
+               groov::field<"suspf", bool, 13, 13, common::access::w1c>,
+               groov::field<"usef", bool, 12, 12, common::access::w1c>,
+               groov::field<"ulef", bool, 11, 11, common::access::w1c>,
+               groov::field<"dtef", bool, 10, 10, common::access::w1c>,
+               groov::field<"htf", bool, 9, 9, common::access::w1c>,
+               groov::field<"tcf", bool, 8, 8, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
 // HPDMA_C0LBAR: stm32h7r::HPDMA, stm32h7s::HPDMA, stm32n645::HPDMA and 7 more

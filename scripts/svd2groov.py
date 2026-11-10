@@ -11,6 +11,7 @@ SVDs given, so always pass all of svd/*.svd.
 import argparse
 import re
 import shutil
+import tomllib
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -166,7 +167,13 @@ def parse_int(value: str | None) -> int:
     return int(value)
 
 
+# Aliases from include/stm32/common/access.hpp the overlay can assign.
+OVERLAY_ACCESS = {'rw', 'ro', 'wo', 'rs', 'rc_w1', 'rc_w0', 'w1s', 'w1c', 't'}
+
+
 def map_access(svd_access: str | None) -> str:
+    if svd_access in OVERLAY_ACCESS:
+        return svd_access
     return {
         'read-write': 'rw', 'read-only': 'ro', 'write-only': 'wo',
         'writeOnce': 'wo', 'read-writeOnce': 'rw',
@@ -404,6 +411,56 @@ def bit_width_to_type(width: int, field_name: str = "") -> str:
 
 
 # ---------------------------------------------------------------------------
+# Access overlay (scripts/access-overlay.toml)
+# ---------------------------------------------------------------------------
+
+OVERLAY_PATH = Path(__file__).with_name('access-overlay.toml')
+
+
+@dataclass
+class OverlayRule:
+    kinds: set[str]
+    registers: re.Pattern
+    fields: re.Pattern
+    access: str
+    writable_only: bool = False
+    families: set[str] | None = None
+
+
+def load_overlay(path: Path = OVERLAY_PATH) -> list[OverlayRule]:
+    rules = []
+    for r in tomllib.loads(path.read_text())['rule']:
+        if r['access'] not in OVERLAY_ACCESS:
+            raise ValueError(f'{path}: unknown access {r["access"]!r}')
+        rules.append(OverlayRule(
+            kinds=set(r['kinds']),
+            # peripheral prefixes ("gpioa_", "otg_hs_") may precede the name
+            registers=re.compile(rf'(?:[a-z0-9]+_)*(?:{r["registers"]})'),
+            fields=re.compile(r.get('fields', '.*')),
+            access=r['access'],
+            writable_only=r.get('writable_only', False),
+            families=set(r['families']) if 'families' in r else None))
+    return rules
+
+
+def apply_overlay(rules: list[OverlayRule], kind: str, family: str,
+                  reg: 'Register') -> None:
+    """Set field access from the matching rules; a later rule wins."""
+    name = reg.name.lower()
+    for rule in rules:
+        if (kind not in rule.kinds or not rule.registers.fullmatch(name)
+                or (rule.families is not None and family not in rule.families)):
+            continue
+        for f in reg.fields:
+            fname = f.name.lower()
+            if fname.startswith('reserved') or not rule.fields.fullmatch(fname):
+                continue
+            if rule.writable_only and map_access(f.access or reg.access) == 'ro':
+                continue
+            f.access = rule.access
+
+
+# ---------------------------------------------------------------------------
 # Reserved fields
 # ---------------------------------------------------------------------------
 
@@ -524,7 +581,7 @@ def field_line(f: Field, register_access: str, is_last: bool) -> str:
 
 
 def collect_mcu(svd_path: str, registry: RegisterRegistry, groups: GroupRegistry,
-                verbose: bool = False) -> MCUData:
+                overlay: list[OverlayRule], verbose: bool = False) -> MCUData:
     mcu = mcu_name_from_svd(svd_path)
     if verbose:
         print(f"Processing {mcu} from {svd_path}")
@@ -542,6 +599,7 @@ def collect_mcu(svd_path: str, registry: RegisterRegistry, groups: GroupRegistry
         ptype = normalize_periph_type(p)
         members = []
         for reg in p.registers:
+            apply_overlay(overlay, ptype, family_from_mcu(mcu), reg)
             resolve_field_types(reg)
             reg.signature = compute_signature(reg)
             # Templates live in their type's header, so don't dedup across types:
@@ -842,7 +900,8 @@ def main() -> int:
 
     registry, groups = RegisterRegistry(), GroupRegistry()
     # Sorted: version numbers follow first use, so the order must not depend on the shell.
-    all_mcu_data = [collect_mcu(svd_path, registry, groups, verbose=args.verbose)
+    overlay = load_overlay()
+    all_mcu_data = [collect_mcu(svd_path, registry, groups, overlay, verbose=args.verbose)
                     for svd_path in sorted(args.svd_files)]
     emit_shared_files(registry, groups, output_base)
     for mcu_data in all_mcu_data:

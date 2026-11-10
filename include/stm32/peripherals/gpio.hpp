@@ -173,11 +173,11 @@ using gpio_v0a_t =
                registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v0_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_gpioa_bsrr_v1_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v0_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_afrl_v0_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v0_tt<"afrh", baseaddress, 0x24>,
-               registers::gpio_brr_v0_tt<"brr", baseaddress, 0x28>>;
+               registers::gpio_gpioa_brr_v1_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using gpio_v0b_t =
@@ -187,8 +187,8 @@ using gpio_v0b_t =
                registers::gpio_crh_v0_tt<"crh", baseaddress, 0x4>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x8>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0xc>,
-               registers::gpio_bsrr_v0_tt<"bsrr", baseaddress, 0x10>,
-               registers::gpio_brr_v0_tt<"brr", baseaddress, 0x14>,
+               registers::gpio_gpioa_bsrr_v1_tt<"bsrr", baseaddress, 0x10>,
+               registers::gpio_gpioa_brr_v1_tt<"brr", baseaddress, 0x14>,
                registers::gpio_lckr_v0_tt<"lckr", baseaddress, 0x18>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
@@ -201,7 +201,7 @@ using gpio_v0c_t =
                registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v0_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_gpioa_bsrr_v1_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v0_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_afrl_v0_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v0_tt<"afrh", baseaddress, 0x24>>;
@@ -216,10 +216,10 @@ using gpio_v0d_t =
                registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v0_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_gpioa_bsrr_v1_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_afrl_v0_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v0_tt<"afrh", baseaddress, 0x24>,
-               registers::gpio_brr_v0_tt<"brr", baseaddress, 0x28>>;
+               registers::gpio_gpioa_brr_v1_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using gpio_v0e_t =
@@ -231,11 +231,11 @@ using gpio_v0e_t =
                registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v0_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_gpioa_bsrr_v1_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v0_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_afrl_v0_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v0_tt<"afrh", baseaddress, 0x24>,
-               registers::gpio_brr_v1_tt<"brr", baseaddress, 0x28>>;
+               registers::gpio_gpioa_brr_v0_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using gpio_v0f_t =
@@ -247,11 +247,11 @@ using gpio_v0f_t =
                registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v0_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_gpioa_bsrr_v1_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v0_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_afrl_v1_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v1_tt<"afrh", baseaddress, 0x24>,
-               registers::gpio_brr_v0_tt<"brr", baseaddress, 0x28>>;
+               registers::gpio_gpioa_brr_v1_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using gpio_v10_t =
@@ -618,7 +618,7 @@ using gpio_v24_t =
                registers::gpio_pupdr_v1_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v1_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v1_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v0_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_gpioa_bsrr_v1_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v0_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_afrl_v1_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v1_tt<"afrh", baseaddress, 0x24>>;
@@ -633,7 +633,7 @@ using gpio_v25_t =
                registers::gpio_pupdr_v1_tt<"gpio_pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v1_tt<"gpio_idr", baseaddress, 0x10>,
                registers::gpio_odr_v1_tt<"gpio_odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v0_tt<"gpio_bsrr", baseaddress, 0x18>,
+               registers::gpio_gpioa_bsrr_v1_tt<"gpio_bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v0_tt<"gpio_lckr", baseaddress, 0x1c>,
                registers::gpio_afrl_v1_tt<"gpio_afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v1_tt<"gpio_afrh", baseaddress, 0x24>>;
@@ -760,11 +760,11 @@ using gpio_v2d_t =
                registers::gpio_pupdr_v1_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v1_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v1_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v0_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_gpioa_bsrr_v1_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v0_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_afrl_v1_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v1_tt<"afrh", baseaddress, 0x24>,
-               registers::gpio_brr_v0_tt<"brr", baseaddress, 0x28>>;
+               registers::gpio_gpioa_brr_v1_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using gpio_v2e_t =
@@ -776,7 +776,7 @@ using gpio_v2e_t =
                registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v0_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_gpioa_bsrr_v1_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v0_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_afrl_v0_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v0_tt<"afrh", baseaddress, 0x24>>;
@@ -791,11 +791,11 @@ using gpio_v2f_t =
                registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v0_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_gpioa_bsrr_v1_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v0_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_afrl_v0_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v0_tt<"afrh", baseaddress, 0x24>,
-               registers::gpio_brr_v2_tt<"brr", baseaddress, 0x28>>;
+               registers::gpio_brr_v0_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using gpio_v30_t =
@@ -807,11 +807,11 @@ using gpio_v30_t =
                registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v0_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_gpioa_bsrr_v1_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v0_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_afrl_v0_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v0_tt<"afrh", baseaddress, 0x24>,
-               registers::gpio_brr_v0_tt<"brr", baseaddress, 0x28>,
+               registers::gpio_gpioa_brr_v1_tt<"brr", baseaddress, 0x28>,
                registers::gpio_ascr_v0_tt<"ascr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
@@ -824,11 +824,11 @@ using gpio_v31_t =
                registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v0_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_gpioa_bsrr_v1_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v0_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_afrl_v1_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v1_tt<"afrh", baseaddress, 0x24>,
-               registers::gpio_brr_v0_tt<"brr", baseaddress, 0x28>,
+               registers::gpio_gpioa_brr_v1_tt<"brr", baseaddress, 0x28>,
                registers::gpio_seccfgr_v0_tt<"seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
@@ -1285,11 +1285,11 @@ using gpio_v3e_t =
                registers::gpio_pupdr_v2_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v2_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v2_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v1_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_bsrr_v0_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v1_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_afrl_v2_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v2_tt<"afrh", baseaddress, 0x24>,
-               registers::gpio_brr_v3_tt<"brr", baseaddress, 0x28>>;
+               registers::gpio_brr_v1_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using gpio_v3f_t =
@@ -1301,11 +1301,11 @@ using gpio_v3f_t =
                registers::gpio_pupdr_v3_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v3_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v3_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v2_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_bsrr_v1_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v2_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_gpioa_afrl_v0_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v3_tt<"afrh", baseaddress, 0x24>,
-               registers::gpio_brr_v4_tt<"brr", baseaddress, 0x28>>;
+               registers::gpio_brr_v2_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using gpio_v40_t =
@@ -1333,11 +1333,11 @@ using gpio_v41_t =
                registers::gpio_pupdr_v3_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v3_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v3_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v2_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_bsrr_v1_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v2_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_gpioa_afrl_v0_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_gpioa_afrh_v0_tt<"afrh", baseaddress, 0x24>,
-               registers::gpio_brr_v4_tt<"brr", baseaddress, 0x28>>;
+               registers::gpio_brr_v2_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using gpio_v42_t =
@@ -1349,11 +1349,11 @@ using gpio_v42_t =
                registers::gpio_pupdr_v4_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v4_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v4_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v3_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_bsrr_v2_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v3_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_afrl_v3_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v1_tt<"afrh", baseaddress, 0x24>,
-               registers::gpio_brr_v5_tt<"brr", baseaddress, 0x28>>;
+               registers::gpio_brr_v3_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using gpio_v43_t =
@@ -1365,11 +1365,11 @@ using gpio_v43_t =
                registers::gpio_pupdr_v5_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v5_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v5_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v4_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_bsrr_v3_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v4_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_afrl_v4_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v1_tt<"afrh", baseaddress, 0x24>,
-               registers::gpio_brr_v6_tt<"brr", baseaddress, 0x28>>;
+               registers::gpio_brr_v4_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using gpio_v44_t =
@@ -1463,11 +1463,11 @@ using gpio_v49_t =
                registers::gpio_pupdr_v6_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v6_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v6_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v5_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_bsrr_v4_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v5_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_afrl_v0_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v0_tt<"afrh", baseaddress, 0x24>,
-               registers::gpio_brr_v7_tt<"brr", baseaddress, 0x28>>;
+               registers::gpio_brr_v5_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using gpio_v4a_t =
@@ -1479,10 +1479,10 @@ using gpio_v4a_t =
                registers::gpio_pupdr_v7_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v7_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v7_tt<"odr", baseaddress, 0x14>,
-               registers::gpio_bsrr_v6_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_bsrr_v5_tt<"bsrr", baseaddress, 0x18>,
                registers::gpio_lckr_v6_tt<"lckr", baseaddress, 0x1c>,
                registers::gpio_afrl_v5_tt<"afrl", baseaddress, 0x20>,
                registers::gpio_afrh_v0_tt<"afrh", baseaddress, 0x24>,
-               registers::gpio_brr_v8_tt<"brr", baseaddress, 0x28>>;
+               registers::gpio_gpioh_brr_v0_tt<"brr", baseaddress, 0x28>>;
 
 } // namespace erworks::stm32::peripherals

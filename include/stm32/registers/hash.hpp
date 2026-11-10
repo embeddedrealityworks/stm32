@@ -3330,8 +3330,8 @@ using hash_hash_sr_v0_tt =
                groov::field<"reserved0", std::uint8_t, 8, 4, common::access::ro>,
                groov::field<"busy", bool, 3, 3, common::access::ro>,
                groov::field<"dmas", bool, 2, 2, common::access::ro>,
-               groov::field<"dcis", bool, 1, 1>,
-               groov::field<"dinis", bool, 0, 0>>;
+               groov::field<"dcis", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"dinis", bool, 0, 0, common::access::rc_w0>>;
 
 // HASH_SR: stm32h5e4::HASH, stm32h5e4::HASH_S, stm32h5e5::HASH and 5 more
 template <stdx::ct_string name,
@@ -3349,8 +3349,8 @@ using hash_hash_sr_v1_tt =
                groov::field<"reserved0", std::uint8_t, 8, 4, common::access::ro>,
                groov::field<"busy", bool, 3, 3, common::access::ro>,
                groov::field<"dmas", bool, 2, 2, common::access::ro>,
-               groov::field<"dcis", bool, 1, 1>,
-               groov::field<"dinis", bool, 0, 0>>;
+               groov::field<"dcis", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"dinis", bool, 0, 0, common::access::rc_w0>>;
 
 // HASH_STR: stm32h503::HASH, stm32h523::HASH, stm32h523::HASH_S and 45 more
 template <stdx::ct_string name,
@@ -3446,8 +3446,8 @@ using hash_sr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"busy", bool, 3, 3, common::access::ro>,
                groov::field<"dmas", bool, 2, 2, common::access::ro>,
-               groov::field<"dcis", bool, 1, 1>,
-               groov::field<"dinis", bool, 0, 0>>;
+               groov::field<"dcis", bool, 1, 1, common::access::rc_w0>,
+               groov::field<"dinis", bool, 0, 0, common::access::rc_w0>>;
 
 // STR: stm32f215::HASH, stm32f217::HASH
 template <stdx::ct_string name,

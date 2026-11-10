@@ -154,6 +154,6 @@ using saes_v4_t =
                registers::saes_dpacfgr_v0_tt<"dpacfgr", baseaddress, 0x100>,
                registers::saes_ier_v0_tt<"ier", baseaddress, 0x300>,
                registers::saes_isr_v0_tt<"isr", baseaddress, 0x304>,
-               registers::saes_icr_v0_tt<"icr", baseaddress, 0x308>>;
+               registers::saes_saes_icr_v0_tt<"icr", baseaddress, 0x308>>;
 
 } // namespace erworks::stm32::peripherals

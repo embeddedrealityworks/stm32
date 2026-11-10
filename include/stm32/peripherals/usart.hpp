@@ -715,7 +715,7 @@ using usart_v2b_t =
                registers::usart_usart_rqr_v1_tt<"usart_rqr", baseaddress, 0x18>,
                registers::usart_usart_isr_v2_tt<"usart_isr", baseaddress, 0x1c>,
                registers::usart_usart_isr_alternate1_v2_tt<"usart_isr_alternate1", baseaddress, 0x1c>,
-               registers::usart_usart_icr_v3_tt<"usart_icr", baseaddress, 0x20>,
+               registers::usart_icr_v6_tt<"usart_icr", baseaddress, 0x20>,
                registers::usart_usart_rdr_v1_tt<"usart_rdr", baseaddress, 0x24>,
                registers::usart_usart_tdr_v0_tt<"usart_tdr", baseaddress, 0x28>,
                registers::usart_usart_presc_v0_tt<"usart_presc", baseaddress, 0x2c>,
@@ -750,7 +750,7 @@ using usart_v2d_t =
                registers::usart_rtor_v0_tt<"rtor", baseaddress, 0x14>,
                registers::usart_rqr_v0_tt<"rqr", baseaddress, 0x18>,
                registers::usart_isr_v8_tt<"isr", baseaddress, 0x1c>,
-               registers::usart_icr_v9_tt<"icr", baseaddress, 0x20>,
+               registers::usart_usart_icr_v1_tt<"icr", baseaddress, 0x20>,
                registers::usart_rdr_v0_tt<"rdr", baseaddress, 0x24>,
                registers::usart_tdr_v0_tt<"tdr", baseaddress, 0x28>,
                registers::usart_presc_v0_tt<"presc", baseaddress, 0x2c>>;

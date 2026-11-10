@@ -83,7 +83,7 @@ using iwdg_iwdg_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"ewic", bool, 15, 15>,
+               groov::field<"ewic", bool, 15, 15, common::access::w1c>,
                groov::field<"reserved0", std::uint16_t, 14, 0, common::access::ro>>;
 
 // IWDG_KR: stm32c011::IWDG, stm32c031::IWDG, stm32h503::IWDG and 31 more

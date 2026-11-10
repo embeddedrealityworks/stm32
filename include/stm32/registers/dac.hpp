@@ -1034,11 +1034,11 @@ using dac_dac_sr_v0_tt =
              common::access::rw,
                groov::field<"bwst2", bool, 31, 31, common::access::ro>,
                groov::field<"cal_flag2", bool, 30, 30, common::access::ro>,
-               groov::field<"dmaudr2", bool, 29, 29>,
+               groov::field<"dmaudr2", bool, 29, 29, common::access::rc_w1>,
                groov::field<"reserved1", std::uint16_t, 28, 16, common::access::ro>,
                groov::field<"bwst1", bool, 15, 15, common::access::ro>,
                groov::field<"cal_flag1", bool, 14, 14, common::access::ro>,
-               groov::field<"dmaudr1", bool, 13, 13>,
+               groov::field<"dmaudr1", bool, 13, 13, common::access::rc_w1>,
                groov::field<"reserved0", std::uint16_t, 12, 0, common::access::ro>>;
 
 // DAC_SR: stm32g431::DAC1, stm32g431::DAC2, stm32g431::DAC3 and 37 more
@@ -1052,13 +1052,13 @@ using dac_dac_sr_v1_tt =
              common::access::rw,
                groov::field<"bwst2", bool, 31, 31, common::access::ro>,
                groov::field<"cal_flag2", bool, 30, 30, common::access::ro>,
-               groov::field<"dmaudr2", bool, 29, 29>,
+               groov::field<"dmaudr2", bool, 29, 29, common::access::rc_w1>,
                groov::field<"dorstat2", bool, 28, 28>,
                groov::field<"dac2rdy", common::bit_ready, 27, 27>,
                groov::field<"reserved1", std::uint16_t, 26, 16, common::access::ro>,
                groov::field<"bwst1", bool, 15, 15, common::access::ro>,
                groov::field<"cal_flag1", bool, 14, 14, common::access::ro>,
-               groov::field<"dmaudr1", bool, 13, 13>,
+               groov::field<"dmaudr1", bool, 13, 13, common::access::rc_w1>,
                groov::field<"dorstat1", bool, 12, 12>,
                groov::field<"dac1rdy", common::bit_ready, 11, 11>,
                groov::field<"reserved0", std::uint16_t, 10, 0, common::access::ro>>;
@@ -1074,13 +1074,13 @@ using dac_dac_sr_v2_tt =
              common::access::rw,
                groov::field<"bwst2", bool, 31, 31, common::access::ro>,
                groov::field<"cal_flag2", bool, 30, 30, common::access::ro>,
-               groov::field<"dmaudr2", bool, 29, 29>,
+               groov::field<"dmaudr2", bool, 29, 29, common::access::rc_w1>,
                groov::field<"dorstat2", bool, 28, 28, common::access::ro>,
                groov::field<"dac2rdy", common::bit_ready, 27, 27, common::access::ro>,
                groov::field<"reserved1", std::uint16_t, 26, 16, common::access::ro>,
                groov::field<"bwst1", bool, 15, 15, common::access::ro>,
                groov::field<"cal_flag1", bool, 14, 14, common::access::ro>,
-               groov::field<"dmaudr1", bool, 13, 13>,
+               groov::field<"dmaudr1", bool, 13, 13, common::access::rc_w1>,
                groov::field<"dorstat1", bool, 12, 12, common::access::ro>,
                groov::field<"dac1rdy", common::bit_ready, 11, 11, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 10, 0, common::access::ro>>;
@@ -1097,7 +1097,7 @@ using dac_dac_sr_v3_tt =
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"bwst1", bool, 15, 15, common::access::ro>,
                groov::field<"cal_flag1", bool, 14, 14, common::access::ro>,
-               groov::field<"dmaudr1", bool, 13, 13>,
+               groov::field<"dmaudr1", bool, 13, 13, common::access::rc_w1>,
                groov::field<"reserved0", std::uint16_t, 12, 0, common::access::ro>>;
 
 // DAC_STMODR: stm32g431::DAC1, stm32g431::DAC2, stm32g431::DAC3 and 37 more
@@ -1447,9 +1447,9 @@ using dac_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
-               groov::field<"dmaudr2", bool, 29, 29>,
+               groov::field<"dmaudr2", bool, 29, 29, common::access::rc_w1>,
                groov::field<"reserved1", std::uint16_t, 28, 14, common::access::ro>,
-               groov::field<"dmaudr1", bool, 13, 13>,
+               groov::field<"dmaudr1", bool, 13, 13, common::access::rc_w1>,
                groov::field<"reserved0", std::uint16_t, 12, 0, common::access::ro>>;
 
 // SR: stm32f373::DAC2, stm32f3x8::DAC2, stm32l052::DAC and 5 more
@@ -1462,7 +1462,7 @@ using dac_sr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"dmaudr1", bool, 13, 13>,
+               groov::field<"dmaudr1", bool, 13, 13, common::access::rc_w1>,
                groov::field<"reserved0", std::uint16_t, 12, 0, common::access::ro>>;
 
 // SR: stm32wl33::DAC
@@ -1475,7 +1475,7 @@ using dac_sr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"dmaudr", bool, 13, 13>,
+               groov::field<"dmaudr", bool, 13, 13, common::access::rc_w1>,
                groov::field<"reserved0", std::uint16_t, 12, 0, common::access::ro>>;
 
 // SWTRIGR: stm32f0x1::DAC, stm32f0x2::DAC, stm32f0x8::DAC and 121 more

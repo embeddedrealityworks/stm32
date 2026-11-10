@@ -28,7 +28,7 @@ using tsc_cr_v0_tt =
                groov::field<"start", bool, 1, 1>,
                groov::field<"tsce", bool, 0, 0>>;
 
-// ICR: stm32f0x1::TSC, stm32f0x2::TSC, stm32f0x8::TSC and 64 more
+// ICR: stm32f0x1::TSC, stm32f0x2::TSC, stm32f0x8::TSC and 78 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -38,8 +38,8 @@ using tsc_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"mceic", bool, 1, 1>,
-               groov::field<"eoaic", bool, 0, 0>>;
+               groov::field<"mceic", bool, 1, 1, common::access::w1c>,
+               groov::field<"eoaic", bool, 0, 0, common::access::w1c>>;
 
 // IER: stm32f0x1::TSC, stm32f0x2::TSC, stm32f0x8::TSC and 64 more
 template <stdx::ct_string name,
@@ -312,19 +312,6 @@ using tsc_tsc_cr_v0_tt =
                groov::field<"am", bool, 2, 2>,
                groov::field<"start", bool, 1, 1>,
                groov::field<"tsce", bool, 0, 0>>;
-
-// TSC_ICR: stm32u031::TSC, stm32u073::TSC, stm32u083::TSC and 11 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using tsc_tsc_icr_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"mceic", bool, 1, 1>,
-               groov::field<"eoaic", bool, 0, 0>>;
 
 // TSC_IER: stm32u031::TSC, stm32u073::TSC, stm32u083::TSC and 11 more
 template <stdx::ct_string name,

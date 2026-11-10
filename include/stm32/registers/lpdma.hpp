@@ -112,12 +112,12 @@ using lpdma_lpdma_c0fcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"suspf", bool, 13, 13>,
-               groov::field<"usef", bool, 12, 12>,
-               groov::field<"ulef", bool, 11, 11>,
-               groov::field<"dtef", bool, 10, 10>,
-               groov::field<"htf", bool, 9, 9>,
-               groov::field<"tcf", bool, 8, 8>,
+               groov::field<"suspf", bool, 13, 13, common::access::w1c>,
+               groov::field<"usef", bool, 12, 12, common::access::w1c>,
+               groov::field<"ulef", bool, 11, 11, common::access::w1c>,
+               groov::field<"dtef", bool, 10, 10, common::access::w1c>,
+               groov::field<"htf", bool, 9, 9, common::access::w1c>,
+               groov::field<"tcf", bool, 8, 8, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
 // LPDMA_C0FCR: stm32u575::LPDMA1, stm32u575::SEC_LPDMA1, stm32u585::LPDMA1 and 1 more
@@ -130,13 +130,13 @@ using lpdma_lpdma_c0fcr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"tof", bool, 14, 14, common::access::wo>,
-               groov::field<"suspf", bool, 13, 13, common::access::wo>,
-               groov::field<"usef", bool, 12, 12, common::access::wo>,
-               groov::field<"ulef", bool, 11, 11, common::access::wo>,
-               groov::field<"dtef", bool, 10, 10, common::access::wo>,
-               groov::field<"htf", bool, 9, 9, common::access::wo>,
-               groov::field<"tcf", bool, 8, 8, common::access::wo>,
+               groov::field<"tof", bool, 14, 14, common::access::w1c>,
+               groov::field<"suspf", bool, 13, 13, common::access::w1c>,
+               groov::field<"usef", bool, 12, 12, common::access::w1c>,
+               groov::field<"ulef", bool, 11, 11, common::access::w1c>,
+               groov::field<"dtef", bool, 10, 10, common::access::w1c>,
+               groov::field<"htf", bool, 9, 9, common::access::w1c>,
+               groov::field<"tcf", bool, 8, 8, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
 // LPDMA_C0LBAR: stm32u535::LPDMA1, stm32u535::SEC_LPDMA1, stm32u545::LPDMA1 and 13 more

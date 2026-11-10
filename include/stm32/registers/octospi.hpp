@@ -296,22 +296,6 @@ using octospi_dr_v0_tt =
              common::access::rw,
                groov::field<"data", std::uint32_t, 31, 0>>;
 
-// FCR: stm32h723::OCTOSPI1, stm32h723::OCTOSPI2, stm32h725::OCTOSPI1 and 71 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using octospi_fcr_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::wo,
-               groov::field<"reserved1", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"ctof", bool, 4, 4>,
-               groov::field<"csmf", bool, 3, 3>,
-               groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"ctcf", bool, 1, 1>,
-               groov::field<"ctef", bool, 0, 0>>;
-
 // HLCR: stm32h723::OCTOSPI1, stm32h723::OCTOSPI2, stm32h725::OCTOSPI1 and 71 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -676,7 +660,7 @@ using octospi_octospi_dr_v0_tt =
              common::access::rw,
                groov::field<"data", std::uint32_t, 31, 0>>;
 
-// OCTOSPI_FCR: stm32h523::OCTOSPI, stm32h523::OCTOSPI_S, stm32h533::OCTOSPI and 21 more
+// OCTOSPI_FCR: stm32h523::OCTOSPI, stm32h523::OCTOSPI_S, stm32h533::OCTOSPI and 95 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -686,11 +670,11 @@ using octospi_octospi_fcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"ctof", bool, 4, 4>,
-               groov::field<"csmf", bool, 3, 3>,
+               groov::field<"ctof", bool, 4, 4, common::access::w1c>,
+               groov::field<"csmf", bool, 3, 3, common::access::w1c>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"ctcf", bool, 1, 1>,
-               groov::field<"ctef", bool, 0, 0>>;
+               groov::field<"ctcf", bool, 1, 1, common::access::w1c>,
+               groov::field<"ctef", bool, 0, 0, common::access::w1c>>;
 
 // OCTOSPI_FCR: stm32h562::OCTOSPI, stm32h562::SEC_OCTOSPI, stm32h563::OCTOSPI and 3 more
 template <stdx::ct_string name,
@@ -702,11 +686,11 @@ using octospi_octospi_fcr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"ctof", bool, 4, 4, common::access::wo>,
-               groov::field<"csmf", bool, 3, 3, common::access::wo>,
+               groov::field<"ctof", bool, 4, 4, common::access::w1c>,
+               groov::field<"csmf", bool, 3, 3, common::access::w1c>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"ctcf", bool, 1, 1, common::access::wo>,
-               groov::field<"ctef", bool, 0, 0, common::access::wo>>;
+               groov::field<"ctcf", bool, 1, 1, common::access::w1c>,
+               groov::field<"ctef", bool, 0, 0, common::access::w1c>>;
 
 // OCTOSPI_HLCR: stm32h523::OCTOSPI, stm32h523::OCTOSPI_S, stm32h533::OCTOSPI and 27 more
 template <stdx::ct_string name,

@@ -476,7 +476,7 @@ using dma2d_dma2d_ier_v0_tt =
                groov::field<"tcie", common::bit_enable, 1, 1>,
                groov::field<"teie", common::bit_enable, 0, 0>>;
 
-// DMA2D_IFCR: stm32f427::DMA2D, stm32f429::DMA2D, stm32f439::DMA2D and 61 more
+// DMA2D_IFCR: stm32f427::DMA2D, stm32f429::DMA2D, stm32f439::DMA2D and 71 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -486,12 +486,12 @@ using dma2d_dma2d_ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"cceif", bool, 5, 5>,
-               groov::field<"cctcif", bool, 4, 4>,
-               groov::field<"caecif", bool, 3, 3>,
-               groov::field<"ctwif", bool, 2, 2>,
-               groov::field<"ctcif", bool, 1, 1>,
-               groov::field<"cteif", bool, 0, 0>>;
+               groov::field<"cceif", bool, 5, 5, common::access::w1c>,
+               groov::field<"cctcif", bool, 4, 4, common::access::w1c>,
+               groov::field<"caecif", bool, 3, 3, common::access::w1c>,
+               groov::field<"ctwif", bool, 2, 2, common::access::w1c>,
+               groov::field<"ctcif", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif", bool, 0, 0, common::access::w1c>>;
 
 // DMA2D_IFCR: stm32h5e4::DMA2D, stm32h5e4::DMA2D_S, stm32h5e5::DMA2D and 5 more
 template <stdx::ct_string name,
@@ -503,40 +503,23 @@ using dma2d_dma2d_ifcr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 20, common::access::ro>,
-               groov::field<"cgpf3if", bool, 19, 19, common::access::wo>,
-               groov::field<"cgpf2if", bool, 18, 18, common::access::wo>,
-               groov::field<"cgpf1if", bool, 17, 17, common::access::wo>,
-               groov::field<"cgpf0if", bool, 16, 16, common::access::ro>,
+               groov::field<"cgpf3if", bool, 19, 19, common::access::w1c>,
+               groov::field<"cgpf2if", bool, 18, 18, common::access::w1c>,
+               groov::field<"cgpf1if", bool, 17, 17, common::access::w1c>,
+               groov::field<"cgpf0if", bool, 16, 16, common::access::w1c>,
                groov::field<"reserved2", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"ccleif", bool, 13, 13, common::access::wo>,
-               groov::field<"cclsif", bool, 12, 12, common::access::wo>,
+               groov::field<"ccleif", bool, 13, 13, common::access::w1c>,
+               groov::field<"cclsif", bool, 12, 12, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 11, 10, common::access::ro>,
-               groov::field<"crbeif", bool, 9, 9, common::access::wo>,
-               groov::field<"crbcif", bool, 8, 8, common::access::wo>,
+               groov::field<"crbeif", bool, 9, 9, common::access::w1c>,
+               groov::field<"crbcif", bool, 8, 8, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"cceif", bool, 5, 5, common::access::wo>,
-               groov::field<"cctcif", bool, 4, 4, common::access::wo>,
-               groov::field<"ccaeif", bool, 3, 3, common::access::wo>,
-               groov::field<"ctwif", bool, 2, 2, common::access::wo>,
-               groov::field<"ctcif", bool, 1, 1, common::access::wo>,
-               groov::field<"cteif", bool, 0, 0, common::access::wo>>;
-
-// DMA2D_IFCR: stm32h7r::DMA2D, stm32h7s::DMA2D, stm32n645::DMA2D and 7 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using dma2d_dma2d_ifcr_v2_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"cceif", bool, 5, 5>,
-               groov::field<"cctcif", bool, 4, 4>,
-               groov::field<"caecif", bool, 3, 3>,
-               groov::field<"ctwif", bool, 2, 2>,
-               groov::field<"ctcif", bool, 1, 1>,
-               groov::field<"cteif", bool, 0, 0>>;
+               groov::field<"cceif", bool, 5, 5, common::access::w1c>,
+               groov::field<"cctcif", bool, 4, 4, common::access::w1c>,
+               groov::field<"ccaeif", bool, 3, 3, common::access::w1c>,
+               groov::field<"ctwif", bool, 2, 2, common::access::w1c>,
+               groov::field<"ctcif", bool, 1, 1, common::access::w1c>,
+               groov::field<"cteif", bool, 0, 0, common::access::w1c>>;
 
 // DMA2D_ISR: stm32f427::DMA2D, stm32f429::DMA2D, stm32f439::DMA2D and 61 more
 template <stdx::ct_string name,

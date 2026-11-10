@@ -1,8 +1,15 @@
 ut_sub = subproject('ut')
 ut_dep = ut_sub.get_variable('boostut_dep')
 
-# Compile-time test: building it checks the access types' write masks.
-static_library('access_test', 'access.cpp', dependencies: stm32_dep)
+# Compile-time tests: building them checks the write masks of the access
+# types and of the overlay on real F103/F411 registers.
+static_library(
+    'access_test',
+    'access.cpp',
+    'access_f103.cpp',
+    'access_f411.cpp',
+    dependencies: stm32_dep,
+)
 
 executable('smoke', 'smoke.cpp', dependencies: stm32_dep, name_suffix: 'elf')
 

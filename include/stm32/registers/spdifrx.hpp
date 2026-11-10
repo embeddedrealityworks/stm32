@@ -153,10 +153,10 @@ using spdifrx_ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"syncdcf", bool, 5, 5>,
-               groov::field<"sbdcf", bool, 4, 4>,
-               groov::field<"ovrcf", bool, 3, 3>,
-               groov::field<"perrcf", bool, 2, 2>,
+               groov::field<"syncdcf", bool, 5, 5, common::access::w1c>,
+               groov::field<"sbdcf", bool, 4, 4, common::access::w1c>,
+               groov::field<"ovrcf", bool, 3, 3, common::access::w1c>,
+               groov::field<"perrcf", bool, 2, 2, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // IMR: stm32f446::SPDIF_RX, stm32f745::SPDIF_RX, stm32f746::SPDIF_RX and 30 more
@@ -300,10 +300,10 @@ using spdifrx_spdifrx_ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"syncdcf", bool, 5, 5, common::access::wo>,
-               groov::field<"sbdcf", bool, 4, 4, common::access::wo>,
-               groov::field<"ovrcf", bool, 3, 3, common::access::wo>,
-               groov::field<"perrcf", bool, 2, 2, common::access::wo>,
+               groov::field<"syncdcf", bool, 5, 5, common::access::w1c>,
+               groov::field<"sbdcf", bool, 4, 4, common::access::w1c>,
+               groov::field<"ovrcf", bool, 3, 3, common::access::w1c>,
+               groov::field<"perrcf", bool, 2, 2, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // SPDIFRX_IMR: stm32h7r::SPDIFRX, stm32h7s::SPDIFRX, stm32n645::SPDIFRX and 7 more

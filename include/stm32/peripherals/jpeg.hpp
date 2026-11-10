@@ -1035,7 +1035,7 @@ using jpeg_v2_t =
                registers::jpeg_jpeg_confr4_v0_tt<"confrn4", baseaddress, 0x1c>,
                registers::jpeg_cr_v0_tt<"cr", baseaddress, 0x30>,
                registers::jpeg_jpeg_sr_v0_tt<"sr", baseaddress, 0x34>,
-               registers::jpeg_cfr_v0_tt<"cfr", baseaddress, 0x38>,
+               registers::jpeg_jpeg_cfr_v1_tt<"cfr", baseaddress, 0x38>,
                registers::jpeg_jpeg_dir_v0_tt<"dir", baseaddress, 0x40>,
                registers::jpeg_jpeg_dor_v0_tt<"dor", baseaddress, 0x44>>;
 
@@ -1053,7 +1053,7 @@ using jpeg_v3_t =
                registers::jpeg_jpeg_confr4_v0_tt<"jpeg_confrn4", baseaddress, 0x1c>,
                registers::jpeg_cr_v0_tt<"jpeg_cr", baseaddress, 0x30>,
                registers::jpeg_jpeg_sr_v0_tt<"jpeg_sr", baseaddress, 0x34>,
-               registers::jpeg_cfr_v0_tt<"jpeg_cfr", baseaddress, 0x38>,
+               registers::jpeg_jpeg_cfr_v1_tt<"jpeg_cfr", baseaddress, 0x38>,
                registers::jpeg_jpeg_dir_v0_tt<"jpeg_dir", baseaddress, 0x40>,
                registers::jpeg_jpeg_dor_v0_tt<"jpeg_dor", baseaddress, 0x44>>;
 

@@ -293,10 +293,20 @@ anyone relies on the API.
   `ro`, `wo`, `rs`, `rc_w1`, `rc_w0`, `w1s`, `w1c` and `t` (toggle). `wr1` is gone.
   `tests/access.cpp` checks their write masks at compile time. Read-to-clear
   (`rc_r`) has no Groov write function; it belongs to the `readAction` item.
-* Add a hand-maintained overlay read by the generator, keyed by type, register and
-  field, with family-level overrides. It supplies what SVDs lack: `rc_w1`, `rc_w0`,
-  `w1s`, `BSRR`-style registers and read-to-clear. Start with the types where a
-  wrong write does damage: EXTI, TIM, USART, DMA, GPIO, RCC, I2C, SPI, ADC, FLASH.
+* (done) Hand-maintained overlay `scripts/access-overlay.toml`, read by the
+  generator: rules keyed by peripheral kind, register and field regex, with
+  optional families (later rules win). Covered: flag and status clear
+  registers in every kind that has them (`w1c`: ICR, IFCR, FCR, CLRFR, SCR,
+  CCR...), GPIO `BSRR`/`BRR` (`w1s`/`w1c`), EXTI pending, FLASH `SR` (read-only
+  on H5/H7, which clear through CCR), ADC/CEC/FDCAN/DAC/ETH DMA/OTG interrupt
+  flags and OTG `HPRT` (`rc_w1`), TIM/USART/I2C/SPI/ADC (F1-style)/RTC/RNG/
+  WWDG/HASH/USB status flags (`rc_w0`), bxCAN and I2C `ISR` action bits (`rs`)
+  and USB `EPR` toggle bits (`t`). Every rule matches at least one SVD
+  register. `tests/access_f103.cpp` and `access_f411.cpp` check the write
+  masks on real registers.
+  Left: SVD fields the rules do not reach (per-family spellings not seen yet),
+  and registers not listed above, such as ETH MMC and the radio blocks; add
+  rules when a peripheral is used.
 * Carry `readAction` from the SVD into the overlay's checks. Read-to-clear fields
   should not be silently read back by a read-modify-write.
 * Honour `<size>`, and control access width per register. `mmio_bus<>` is

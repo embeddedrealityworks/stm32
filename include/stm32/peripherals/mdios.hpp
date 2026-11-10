@@ -165,7 +165,7 @@ using mdios_v2_t =
                registers::mdios_mdios_rdfr_v1_tt<"mdios_rdfr", baseaddress, 0xc>,
                registers::mdios_mdios_crdfr_v1_tt<"mdios_crdfr", baseaddress, 0x10>,
                registers::mdios_mdios_sr_v1_tt<"mdios_sr", baseaddress, 0x14>,
-               registers::mdios_mdios_clrfr_v1_tt<"mdios_clrfr", baseaddress, 0x18>,
+               registers::mdios_mdios_clrfr_v0_tt<"mdios_clrfr", baseaddress, 0x18>,
                registers::mdios_mdios_dinr0_v1_tt<"mdios_dinr0", baseaddress, 0x100>,
                registers::mdios_mdios_dinr0_v1_tt<"mdios_dinr1", baseaddress, 0x104>,
                registers::mdios_mdios_dinr0_v1_tt<"mdios_dinr2", baseaddress, 0x108>,

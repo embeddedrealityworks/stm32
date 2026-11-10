@@ -1119,7 +1119,7 @@ using eth_v14_t =
                registers::eth_eth_dmaccarxdr_v0_tt<"eth_dmac0carxdr", baseaddress, 0x114c>,
                registers::eth_eth_dmaccatxbr_v0_tt<"eth_dmac0catxbr", baseaddress, 0x1154>,
                registers::eth_eth_dmaccarxbr_v0_tt<"eth_dmac0carxbr", baseaddress, 0x115c>,
-               registers::eth_eth_dmacsr_v0_tt<"eth_dmac0sr", baseaddress, 0x1160>,
+               registers::eth_eth_dmac0sr_v0_tt<"eth_dmac0sr", baseaddress, 0x1160>,
                registers::eth_eth_dmacmfcr_v0_tt<"eth_dmac0mfcr", baseaddress, 0x1164>,
                registers::eth_eth_dmaccr_v0_tt<"eth_dmac1cr", baseaddress, 0x1180>,
                registers::eth_eth_dmac0txcr_v0_tt<"eth_dmac1txcr", baseaddress, 0x1184>,
@@ -1136,7 +1136,7 @@ using eth_v14_t =
                registers::eth_eth_dmaccarxdr_v0_tt<"eth_dmac1carxdr", baseaddress, 0x11cc>,
                registers::eth_eth_dmaccatxbr_v0_tt<"eth_dmac1catxbr", baseaddress, 0x11d4>,
                registers::eth_eth_dmaccarxbr_v0_tt<"eth_dmac1carxbr", baseaddress, 0x11dc>,
-               registers::eth_eth_dmacsr_v0_tt<"eth_dmac1sr", baseaddress, 0x11e0>,
+               registers::eth_eth_dmac0sr_v0_tt<"eth_dmac1sr", baseaddress, 0x11e0>,
                registers::eth_eth_dmacmfcr_v0_tt<"eth_dmac1mfcr", baseaddress, 0x11e4>>;
 
 } // namespace erworks::stm32::peripherals

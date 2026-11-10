@@ -5,20 +5,6 @@
 #include "../common/bittypes.hpp"
 namespace erworks::stm32::registers {
 
-// CFR: stm32h742::JPEG, stm32h743::JPEG, stm32h745_cm4::JPEG and 12 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using jpeg_cfr_v0_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"chpdf", bool, 6, 6>,
-               groov::field<"ceocf", bool, 5, 5>,
-               groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
-
 // CR: stm32h742::JPEG, stm32h743::JPEG, stm32h745_cm4::JPEG and 12 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
@@ -99,11 +85,11 @@ using jpeg_jpeg_cfr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"chpdf", bool, 6, 6>,
-               groov::field<"ceocf", bool, 5, 5>,
+               groov::field<"chpdf", bool, 6, 6, common::access::w1c>,
+               groov::field<"ceocf", bool, 5, 5, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
 
-// JPEG_CFR: stm32h5e4::JPEG, stm32h5e4::JPEG_S, stm32h5e5::JPEG and 19 more
+// JPEG_CFR: stm32h5e4::JPEG, stm32h5e4::JPEG_S, stm32h5e5::JPEG and 34 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -113,8 +99,8 @@ using jpeg_jpeg_cfr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"chpdf", bool, 6, 6>,
-               groov::field<"ceocf", bool, 5, 5>,
+               groov::field<"chpdf", bool, 6, 6, common::access::w1c>,
+               groov::field<"ceocf", bool, 5, 5, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
 
 // JPEG_CONFR0: stm32f767::JPEG, stm32f768::JPEG, stm32f769::JPEG and 18 more

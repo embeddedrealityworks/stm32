@@ -224,7 +224,7 @@ using dcmi_dcmi_esur_v0_tt =
                groov::field<"lsu", std::uint8_t, 15, 8>,
                groov::field<"fsu", std::uint8_t, 7, 0>>;
 
-// DCMI_ICR: stm32h523::DCMI, stm32h523::DCMI_S, stm32h533::DCMI and 9 more
+// DCMI_ICR: stm32h562::DCMI, stm32h562::SEC_DCMI, stm32h563::DCMI and 11 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -232,29 +232,13 @@ using dcmi_dcmi_icr_v0_tt =
   groov::reg<name,
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::wo,
-               groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"line_isc", bool, 4, 4>,
-               groov::field<"vsync_isc", bool, 3, 3>,
-               groov::field<"err_isc", bool, 2, 2>,
-               groov::field<"ovr_isc", bool, 1, 1>,
-               groov::field<"frame_isc", bool, 0, 0>>;
-
-// DCMI_ICR: stm32h562::DCMI, stm32h562::SEC_DCMI, stm32h563::DCMI and 11 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using dcmi_dcmi_icr_v1_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"line_isc", bool, 4, 4, common::access::wo>,
-               groov::field<"vsync_isc", bool, 3, 3, common::access::wo>,
-               groov::field<"err_isc", bool, 2, 2, common::access::wo>,
-               groov::field<"ovr_isc", bool, 1, 1, common::access::wo>,
-               groov::field<"frame_isc", bool, 0, 0, common::access::wo>>;
+               groov::field<"line_isc", bool, 4, 4, common::access::w1c>,
+               groov::field<"vsync_isc", bool, 3, 3, common::access::w1c>,
+               groov::field<"err_isc", bool, 2, 2, common::access::w1c>,
+               groov::field<"ovr_isc", bool, 1, 1, common::access::w1c>,
+               groov::field<"frame_isc", bool, 0, 0, common::access::w1c>>;
 
 // DCMI_IER: stm32h523::DCMI, stm32h523::DCMI_S, stm32h533::DCMI and 23 more
 template <stdx::ct_string name,
@@ -420,7 +404,7 @@ using dcmi_esur_v0_tt =
                groov::field<"lsu", std::uint8_t, 15, 8>,
                groov::field<"fsu", std::uint8_t, 7, 0>>;
 
-// ICR: stm32f215::DCMI, stm32f217::DCMI, stm32f405::DCMI and 76 more
+// ICR: stm32f215::DCMI, stm32f217::DCMI, stm32f405::DCMI and 88 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -430,11 +414,11 @@ using dcmi_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"line_isc", bool, 4, 4>,
-               groov::field<"vsync_isc", bool, 3, 3>,
-               groov::field<"err_isc", bool, 2, 2>,
-               groov::field<"ovr_isc", bool, 1, 1>,
-               groov::field<"frame_isc", bool, 0, 0>>;
+               groov::field<"line_isc", bool, 4, 4, common::access::w1c>,
+               groov::field<"vsync_isc", bool, 3, 3, common::access::w1c>,
+               groov::field<"err_isc", bool, 2, 2, common::access::w1c>,
+               groov::field<"ovr_isc", bool, 1, 1, common::access::w1c>,
+               groov::field<"frame_isc", bool, 0, 0, common::access::w1c>>;
 
 // IER: stm32f215::DCMI, stm32f217::DCMI, stm32f405::DCMI and 76 more
 template <stdx::ct_string name,
