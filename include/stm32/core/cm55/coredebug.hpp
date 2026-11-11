@@ -4,6 +4,7 @@
 
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "../../common/bus.hpp"
 
 // NOLINTBEGIN(*-magic-numbers)
 
@@ -120,7 +121,7 @@ using dscsr_tt = groov::reg<Name,
 
 template <std::uint32_t Baseaddress>
 using coredebug_t = groov::group<"coredebug",
-                                 groov::mmio_bus<>,
+                                 common::word_bus<>,
                                  dhcsr_tt<"dhcsr", Baseaddress, 0x0>,
                                  dcrsr_tt<"dcrsr", Baseaddress, 0x4>,
                                  dcrdr_tt<"dcrdr", Baseaddress, 0x8>,

@@ -4,6 +4,7 @@
 
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "../../common/bus.hpp"
 
 // NOLINTBEGIN(*-magic-numbers)
 
@@ -179,7 +180,7 @@ using function3_tt =
 
 template <std::uint32_t Baseaddress>
 using dwt_t = groov::group<"dwt",
-                           groov::mmio_bus<>,
+                           common::word_bus<>,
                            ctrl_tt<"ctrl", Baseaddress, 0x0>,
                            cyccnt_tt<"cyccnt", Baseaddress, 0x4>,
                            cpicnt_tt<"cpicnt", Baseaddress, 0x8>,

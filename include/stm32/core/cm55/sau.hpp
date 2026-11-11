@@ -4,6 +4,7 @@
 
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "../../common/bus.hpp"
 
 // NOLINTBEGIN(*-magic-numbers)
 
@@ -76,7 +77,7 @@ using sfar_tt = groov::reg<Name,
 
 template <std::uint32_t Baseaddress>
 using sau_t = groov::group<"sau",
-                           groov::mmio_bus<>,
+                           common::word_bus<>,
                            ctrl_tt<"ctrl", Baseaddress, 0x0>,
                            type_tt<"type", Baseaddress, 0x4>,
                            rnr_tt<"rnr", Baseaddress, 0x8>,

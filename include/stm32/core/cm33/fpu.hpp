@@ -4,6 +4,7 @@
 
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "../../common/bus.hpp"
 
 // NOLINTBEGIN(*-magic-numbers)
 
@@ -90,7 +91,7 @@ using mvfr2_tt = groov::reg<Name,
 
 template <std::uint32_t Baseaddress>
 using fpu_t = groov::group<"fpu",
-                           groov::mmio_bus<>,
+                           common::word_bus<>,
                            fpccr_tt<"fpccr", Baseaddress, 0x4>,
                            fpcar_tt<"fpcar", Baseaddress, 0x8>,
                            fpdscr_tt<"fpdscr", Baseaddress, 0xc>,

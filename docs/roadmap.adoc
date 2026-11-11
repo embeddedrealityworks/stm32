@@ -318,9 +318,12 @@ anyone relies on the API.
   of `groov::mmio_bus<>`: every write is a full 32-bit store, with no read back
   when the other bits have identities. `mmio_bus` narrowed one-flag writes to a
   byte (`BSRR.BR5`, `EXTI PR`), and STM32 APB bridges replicate a byte on every
-  lane, so on F1 `BSRR.BR5` would also have set BS5. `tests/bus.cpp` checks
-  it. Core peripherals (`core/cm*`) keep `mmio_bus`: the PPB supports byte
-  access (NVIC `IPR`, SCB `SHPR`).
+  lane, so on F1 `BSRR.BR5` also set BS5 (confirmed on an F103RB). `tests/bus.cpp` checks
+  it. The hand-written core peripherals (`core/cm*`) use it too:
+  the architecture allows only word access to most core registers, and
+  `mmio_bus` narrowed MPU/SAU `RNR`, SCB `STIR`, the DWT event counters and
+  ITM `TPR` (cm55). The byte-accessible ones (NVIC `IPR`, SCB `SHPR`) still
+  work as word read-modify-writes.
   Left: `<size>` is still ignored and there is no 8/16-bit access, so FIFO
   SPI `DR` cannot push a single 8-bit frame; add a per-register width when a
   driver needs it.

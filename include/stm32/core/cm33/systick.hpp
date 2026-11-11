@@ -4,6 +4,7 @@
 
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
+#include "../../common/bus.hpp"
 
 // NOLINTBEGIN(*-magic-numbers)
 
@@ -49,7 +50,7 @@ using calib_tt = groov::reg<Name,
 
 template <std::uint32_t Baseaddress>
 using systick_t = groov::group<"systick",
-                               groov::mmio_bus<>,
+                               common::word_bus<>,
                                ctrl_tt<"ctrl", Baseaddress, 0x0>,
                                load_tt<"load", Baseaddress, 0x4>,
                                val_tt<"val", Baseaddress, 0x8>,

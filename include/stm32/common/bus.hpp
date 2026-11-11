@@ -8,10 +8,12 @@
 #include <concepts>
 #include <cstdint>
 
-// Peripheral register bus: every access is a full-width store or load.
+// Register bus for the STM32 peripherals and the Cortex-M core registers:
+// every access is a full-width store or load.
 // groov::mmio_bus narrows a write to a byte or halfword when the other bits
 // have identities, but STM32 APB bridges (F1 and others) replicate a narrow
-// write on every byte lane, so BSRR.BR5 = 1 as a byte would also set BS5.
+// write on every byte lane, so BSRR.BR5 = 1 as a byte also sets BS5 (seen on
+// an F103RB: the LED never turned off).
 // shortcut: no 8/16-bit access at all, so FIFO SPI DR cannot push a single
 // 8-bit frame; add a per-register width (SVD <size> or the overlay) when a
 // driver needs it.
