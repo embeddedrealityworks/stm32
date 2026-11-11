@@ -33,6 +33,26 @@ Then in your C++ code, include the header file:
 #include <stm32/mcu.hpp>
 ----
 
+Write fields by path. A write touches only the fields named: flags that clear
+on writing 1 or 0 are written with their no-effect value, and other fields are
+read back first. Every access is a full 32-bit word.
+
+[source,cpp]
+----
+using groov::literals::operator""_f;
+
+auto write_now(auto... fields) { async::just(fields...) | groov::sync_write(); }
+
+write_now(mcu::rcc("apb2enr.iopaen"_f = groov::enable));
+write_now(mcu::gpioa("bsrr.bs5"_f = groov::set));   // PA5 high
+write_now(mcu::gpioa("bsrr.br5"_f = groov::clear)); // PA5 low
+----
+
+Write set and clear bits (`BSRR`, `IFCR`, `ICR` and other `w1s`/`w1c` fields,
+see `<stm32/common/access.hpp>`) with `groov::set` or `groov::clear`: the
+wrong one fails to compile. A plain value compiles too, and `false` silently
+does nothing.
+
 Meson also generates `<stm32/config.hpp>` from the `.ioc`: the part, memory and
 clock tree as `inline constexpr` values in `erworks::stm32::config`. Its
 `config::instances` lists the peripherals the `.ioc` configures (`Mcu.IP0` to

@@ -3,11 +3,13 @@
 #include "expect_bus.hpp"
 
 #include <stm32/common/access.hpp>
+#include <stm32/common/bittypes.hpp>
 #include <stm32/common/concurrency.hpp>
 
 #include <cstdint>
 
 namespace access = erworks::stm32::common::access;
+namespace common = erworks::stm32::common;
 
 using groov::literals::operator""_f;
 
@@ -51,7 +53,12 @@ using test_group =
                    0x10,
                    reserved<"res", 31, 9>,
                    groov::field<"ovf", bool, 8, 8, access::rc_w1>,
-                   groov::field<"cnt", std::uint8_t, 7, 0, access::rc_r>>>;
+                   groov::field<"cnt", std::uint8_t, 7, 0, access::rc_r>>,
+               reg<"cr",
+                   0x14,
+                   reserved<"res", 31, 2>,
+                   groov::field<"nen", common::bit_nenable, 1, 1>,
+                   groov::field<"en", common::bit_enable, 0, 0>>>;
 
 template <expect::write E>
 constexpr auto g = test_group<E>{};
@@ -73,4 +80,9 @@ void access_test() {
   // read-to-clear counter never forces the read that would clear it
   [[maybe_unused]] auto mfcr =
     groov::write(g<{1u << 8, ~(1u << 8), 0x0}>("mfcr.ovf"_f = true));
+  // groov::enable/disable find ENABLE/DISABLE; the other field is read back
+  [[maybe_unused]] auto en =
+    groov::write(g<{0x1, ~0x3u, 0x0}>("cr.en"_f = groov::enable));
+  [[maybe_unused]] auto nen =
+    groov::write(g<{0x2, ~0x3u, 0x0}>("cr.nen"_f = groov::disable));
 }

@@ -125,9 +125,9 @@ is declared the same way).
 |NVIC is missing from all core headers. Only 19 MCUs get one, from their SVD.
 |168 MCUs have no `nvic`
 
-|Blocks use
-|`groov::enable` and `groov::disable` do not compile on `bit_enable`, which
-names its values `ENABLED` and `DISABLED`.
+|Fixed
+|`groov::enable` and `groov::disable` did not compile on `bit_enable`, which
+named its values `ENABLED` and `DISABLED` (see milestone 4).
 |Static assertion in `write_spec.hpp`
 
 |Wrong API
@@ -318,9 +318,9 @@ anyone relies on the API.
   of `groov::mmio_bus<>`: every write is a full 32-bit store, with no read back
   when the other bits have identities. `mmio_bus` narrowed one-flag writes to a
   byte (`BSRR.BR5`, `EXTI PR`), and STM32 APB bridges replicate a byte on every
-  lane, so on F1 `BSRR.BR5` also set BS5 (confirmed on an F103RB). `tests/bus.cpp` checks
-  it. The hand-written core peripherals (`core/cm*`) use it too:
-  the architecture allows only word access to most core registers, and
+  lane, so on F1 `BSRR.BR5` also set BS5 (confirmed on an F103RB).
+  `tests/bus.cpp` checks it. The hand-written core peripherals (`core/cm*`)
+  use it too: the architecture allows only word access to most core registers, and
   `mmio_bus` narrowed MPU/SAU `RNR`, SCB `STIR`, the DWT event counters and
   ITM `TPR` (cm55). The byte-accessible ones (NVIC `IPR`, SCB `SHPR`) still
   work as word read-modify-writes.
@@ -332,14 +332,17 @@ anyone relies on the API.
   `MACRWUFFR`, GPIO `BRR` on L4 (`w1c` by the overlay), NVIC `IPR8`, OPAMP
   `OR`, OTG `DIEPTXF4`, TIM `OR`).
 
-*Exit:* test-bus cases for each overlay type prove that a one-field write leaves
-other flags untouched, and partial writes to `IFCR` and `BSRR` compile.
+*Exit (met):* test-bus cases for each overlay type prove that a one-field write
+leaves other flags untouched, and partial writes to `IFCR` and `BSRR` compile.
+`tests/access.cpp` covers every access type, and `access_f103.cpp`/
+`access_f411.cpp` cover all but `rc_r` (no F1/F4 register has it) on real
+registers (`rs` by CAN `TSR.ABRQ0`).
 
 ==== Milestone 4: accurate field types
 
-* Rename enumerators so `groov::enable` and `groov::disable` work (`ENABLE`,
-  `DISABLE`). This changes hand-written core usage too, so do it before there are
-  users.
+* (done) `bit_enable` and `bit_nenable` name their values `ENABLE` and
+  `DISABLE` (was `ENABLED`/`DISABLED`; `ON`/`OFF` stay), so `groov::enable`
+  and `groov::disable` work. `tests/access.cpp` checks both.
 * Replace the name heuristic with name plus register context. `PE` is an enable in
   `CR1` and a flag in `SR`, so the name alone cannot decide. Anything unclear stays
   `bool`, and the overlay handles exceptions.

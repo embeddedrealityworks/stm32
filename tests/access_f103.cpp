@@ -48,6 +48,9 @@ void access_f103_test() {
   // CAN TSR: clear one mailbox's RQCP; ABRQ (rs) and the others written 0.
   [[maybe_unused]] auto tsr =
     groov::write(on<{1u, ~1u, 0}, mcu::can1>("can_tsr.rqcp0"_f = true));
+  // CAN TSR: rs ABRQ0 through groov::set, the rc_w1 flags written 0.
+  [[maybe_unused]] auto abrq = groov::write(
+    on<{1u << 7, ~(1u << 7), 0}, mcu::can1>("can_tsr.abrq0"_f = groov::set));
   // FLASH SR: rc_w1 EOP, no read back.
   [[maybe_unused]] auto flash =
     groov::write(on<{1u << 5, ~(1u << 5), 0}, mcu::flash>("sr.eop"_f = true));

@@ -5,22 +5,23 @@
 namespace erworks::stm32::common {
 
 // NOLINTBEGIN(*-identifier-naming)
+// ENABLE/DISABLE are the names groov::enable and groov::disable look for.
 enum class bit_enable : bool {
-  ENABLED  = true,
-  DISABLED = false,
-  ON       = true,
-  OFF      = false,
-  one      = true,
-  zero     = false,
+  ENABLE  = true,
+  DISABLE = false,
+  ON      = true,
+  OFF     = false,
+  one     = true,
+  zero    = false,
 };
 
 enum class bit_nenable : bool {
-  ENABLED  = false,
-  DISABLED = true,
-  ON       = false,
-  OFF      = true,
-  zero     = false,
-  one      = true,
+  ENABLE  = false,
+  DISABLE = true,
+  ON      = false,
+  OFF     = true,
+  zero    = false,
+  one     = true,
 };
 
 enum class bit_ready : bool {
