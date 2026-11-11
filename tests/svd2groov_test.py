@@ -93,4 +93,13 @@ reg = svd2groov.parse_register(svd2groov.ET.fromstring(
 assert [(f.name, f.msb, f.lsb, f.access) for f in reg.fields] == [
     ('VALUE', 15, 0, None)], reg.fields
 
+# bittype report rules
+import bittype_report  # noqa: E402
+assert bittype_report.suspects('bit_enable', 'ro', 'sr', 'fe')
+assert bittype_report.suspects('bit_ready', 'rw', 'cir', 'lsirdyie')
+assert bittype_report.suspects('bit_reset', 'rw', 'cr1', 'lsbfirst')
+assert not bittype_report.suspects('bit_enable', 'rw', 'cr1', 'ue')
+assert not bittype_report.suspects('bit_ready', 'ro', 'cr', 'hserdy')
+assert not bittype_report.suspects('bit_locked', 'rw', 'cslckr', 'locksau')
+
 print('svd2groov: ok')

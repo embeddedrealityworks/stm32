@@ -343,6 +343,12 @@ registers (`rs` by CAN `TSR.ABRQ0`).
 * (done) `bit_enable` and `bit_nenable` name their values `ENABLE` and
   `DISABLE` (was `ENABLED`/`DISABLED`; `ON`/`OFF` stay), so `groov::enable`
   and `groov::disable` work. `tests/access.cpp` checks both.
+* (report) `scripts/bittype_report.py` writes `docs/bittype-report.txt`: every
+  typed 1-bit field (8928) and 560 suspects by rule. Main causes: the keyword
+  wins over the suffix (`PLLRDYIE` is `bit_ready`, `HSERDYF`/`LSIRDYC` too),
+  enable suffixes inside words (`MODE`, `TYPE`, `LSBFIRST`, `RBURST`), error and
+  FIFO flags ending in `PE`/`FE` (`USART_SR.PE`, `TXFE`), and `UNLOCK` as
+  `bit_locked`. Read-only enables are often SVD access errors (I3C `IER`).
 * Replace the name heuristic with name plus register context. `PE` is an enable in
   `CR1` and a flag in `SR`, so the name alone cannot decide. Anything unclear stays
   `bool`, and the overlay handles exceptions.
