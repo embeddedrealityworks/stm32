@@ -55,7 +55,7 @@ using cacheaxi_cacheaxi_cr1_v0_tt =
                groov::field<"rmissmen", common::bit_enable, 17, 17>,
                groov::field<"rhitmen", common::bit_enable, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 2, common::access::ro>,
-               groov::field<"cacheinv", bool, 1, 1, common::access::wo>,
+               groov::field<"cacheinv", common::bit_value, 1, 1, common::access::wo>,
                groov::field<"en", common::bit_enable, 0, 0>>;
 
 // CACHEAXI_CR2: stm32n645::CACHEAXI, stm32n645::CACHEAXI_S, stm32n647::CACHEAXI and 5 more
@@ -69,7 +69,7 @@ using cacheaxi_cacheaxi_cr2_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"cachecmd", std::uint8_t, 2, 1>,
-               groov::field<"startcmd", bool, 0, 0, common::access::wo>>;
+               groov::field<"startcmd", common::bit_value, 0, 0, common::access::wo>>;
 
 // CACHEAXI_EVIMONR: stm32n645::CACHEAXI, stm32n645::CACHEAXI_S, stm32n647::CACHEAXI and 5 more
 template <stdx::ct_string name,
@@ -92,10 +92,10 @@ using cacheaxi_cacheaxi_fcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"ccmdendf", bool, 4, 4, common::access::w1c>,
+               groov::field<"ccmdendf", common::bit_flag, 4, 4, common::access::w1c>,
                groov::field<"reserved1", bool, 3, 3, common::access::ro>,
-               groov::field<"cerrf", bool, 2, 2, common::access::w1c>,
-               groov::field<"cbsyendf", common::bit_nready, 1, 1, common::access::w1c>,
+               groov::field<"cerrf", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cbsyendf", common::bit_flag, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // CACHEAXI_IER: stm32n645::CACHEAXI, stm32n645::CACHEAXI_S, stm32n647::CACHEAXI and 5 more
@@ -111,7 +111,7 @@ using cacheaxi_cacheaxi_ier_v0_tt =
                groov::field<"cmdendie", common::bit_enable, 4, 4>,
                groov::field<"reserved1", bool, 3, 3, common::access::ro>,
                groov::field<"errie", common::bit_enable, 2, 2>,
-               groov::field<"bsyendie", common::bit_nready, 1, 1>,
+               groov::field<"bsyendie", common::bit_enable, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // CACHEAXI_RAMMONR: stm32n645::CACHEAXI, stm32n645::CACHEAXI_S, stm32n647::CACHEAXI and 5 more
@@ -157,11 +157,11 @@ using cacheaxi_cacheaxi_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cmdendf", bool, 4, 4, common::access::ro>,
-               groov::field<"busycmdf", bool, 3, 3, common::access::ro>,
-               groov::field<"errf", bool, 2, 2, common::access::ro>,
-               groov::field<"bsyendf", common::bit_nready, 1, 1, common::access::ro>,
-               groov::field<"busyf", bool, 0, 0, common::access::ro>>;
+               groov::field<"cmdendf", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"busycmdf", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"errf", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"bsyendf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"busyf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CACHEAXI_WAMMONR: stm32n645::CACHEAXI, stm32n645::CACHEAXI_S, stm32n647::CACHEAXI and 5 more
 template <stdx::ct_string name,

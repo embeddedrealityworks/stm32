@@ -17,7 +17,7 @@ using ramecc_ier_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"geccdebwie", common::bit_enable, 3, 3>,
                groov::field<"geccdeie", common::bit_enable, 2, 2>,
-               groov::field<"geccseie_", bool, 1, 1>,
+               groov::field<"geccseie_", common::bit_value, 1, 1>,
                groov::field<"gie", common::bit_enable, 0, 0>>;
 
 // M1CR: stm32h723::RAMECC1, stm32h723::RAMECC2, stm32h723::RAMECC3 and 54 more
@@ -90,9 +90,9 @@ using ramecc_m1sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"debwdf", bool, 2, 2>,
-               groov::field<"dedf", bool, 1, 1>,
-               groov::field<"sedcf", bool, 0, 0>>;
+               groov::field<"debwdf", common::bit_value, 2, 2>,
+               groov::field<"dedf", common::bit_value, 1, 1>,
+               groov::field<"sedcf", common::bit_value, 0, 0>>;
 
 // M2FDRH: stm32h723::RAMECC1, stm32h723::RAMECC2, stm32h723::RAMECC3 and 54 more
 template <stdx::ct_string name,
@@ -153,9 +153,9 @@ using ramecc_m3sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
-               groov::field<"debwdf", bool, 2, 2>,
-               groov::field<"dedf", bool, 1, 1>,
-               groov::field<"sedcf", bool, 0, 0>>;
+               groov::field<"debwdf", common::bit_flag, 2, 2>,
+               groov::field<"dedf", common::bit_flag, 1, 1>,
+               groov::field<"sedcf", common::bit_flag, 0, 0>>;
 
 // M4FAR: stm32h723::RAMECC1, stm32h723::RAMECC2, stm32h723::RAMECC3 and 54 more
 template <stdx::ct_string name,

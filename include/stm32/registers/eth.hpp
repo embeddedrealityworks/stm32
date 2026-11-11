@@ -15,17 +15,17 @@ using eth_dmabmr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 26, common::access::ro>,
-               groov::field<"aab", bool, 25, 25>,
-               groov::field<"fpm", bool, 24, 24>,
-               groov::field<"usp", bool, 23, 23>,
+               groov::field<"aab", common::bit_value, 25, 25>,
+               groov::field<"fpm", common::bit_value, 24, 24>,
+               groov::field<"usp", common::bit_value, 23, 23>,
                groov::field<"rdp", std::uint8_t, 22, 17>,
-               groov::field<"fb", bool, 16, 16>,
+               groov::field<"fb", common::bit_value, 16, 16>,
                groov::field<"rtpr", std::uint8_t, 15, 14>,
                groov::field<"pbl", std::uint8_t, 13, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"dsl", std::uint8_t, 6, 2>,
-               groov::field<"da", bool, 1, 1>,
-               groov::field<"sr", bool, 0, 0>>;
+               groov::field<"da", common::bit_value, 1, 1>,
+               groov::field<"sr", common::bit_value, 0, 0>>;
 
 // DMABMR: stm32f215::Ethernet_DMA, stm32f217::Ethernet_DMA, stm32f405::Ethernet_DMA and 20 more
 template <stdx::ct_string name,
@@ -37,18 +37,18 @@ using eth_dmabmr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 27, common::access::ro>,
-               groov::field<"mb", bool, 26, 26>,
-               groov::field<"aab", bool, 25, 25>,
-               groov::field<"fpm", bool, 24, 24>,
-               groov::field<"usp", bool, 23, 23>,
+               groov::field<"mb", common::bit_value, 26, 26>,
+               groov::field<"aab", common::bit_value, 25, 25>,
+               groov::field<"fpm", common::bit_value, 24, 24>,
+               groov::field<"usp", common::bit_value, 23, 23>,
                groov::field<"rdp", std::uint8_t, 22, 17>,
-               groov::field<"fb", bool, 16, 16>,
+               groov::field<"fb", common::bit_value, 16, 16>,
                groov::field<"rtpr", std::uint8_t, 15, 14>,
                groov::field<"pbl", std::uint8_t, 13, 8>,
                groov::field<"edfe", common::bit_enable, 7, 7>,
                groov::field<"dsl", std::uint8_t, 6, 2>,
-               groov::field<"da", bool, 1, 1>,
-               groov::field<"sr", bool, 0, 0>>;
+               groov::field<"da", common::bit_value, 1, 1>,
+               groov::field<"sr", common::bit_value, 0, 0>>;
 
 // DMACCARXBR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -106,7 +106,7 @@ using eth_dmaccr_v0_tt =
                groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"dsl", std::uint8_t, 20, 18>,
                groov::field<"reserved1", bool, 17, 17, common::access::ro>,
-               groov::field<"pblx8", bool, 16, 16>,
+               groov::field<"pblx8", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"mss", std::uint16_t, 13, 0>>;
 
@@ -166,17 +166,17 @@ using eth_dmacier_v0_tt =
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"nie", common::bit_enable, 15, 15>,
                groov::field<"aie", common::bit_enable, 14, 14>,
-               groov::field<"cdee", bool, 13, 13>,
-               groov::field<"fbee", bool, 12, 12>,
+               groov::field<"cdee", common::bit_value, 13, 13>,
+               groov::field<"fbee", common::bit_value, 12, 12>,
                groov::field<"erie", common::bit_enable, 11, 11>,
                groov::field<"etie", common::bit_enable, 10, 10>,
-               groov::field<"rwte", bool, 9, 9>,
-               groov::field<"rse", bool, 8, 8>,
-               groov::field<"rbue", bool, 7, 7>,
+               groov::field<"rwte", common::bit_value, 9, 9>,
+               groov::field<"rse", common::bit_value, 8, 8>,
+               groov::field<"rbue", common::bit_value, 7, 7>,
                groov::field<"rie", common::bit_enable, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 3, common::access::ro>,
-               groov::field<"tbue", bool, 2, 2>,
-               groov::field<"txse", bool, 1, 1>,
+               groov::field<"tbue", common::bit_value, 2, 2>,
+               groov::field<"txse", common::bit_value, 1, 1>,
                groov::field<"tie", common::bit_enable, 0, 0>>;
 
 // DMACMFCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -189,7 +189,7 @@ using eth_dmacmfcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint16_t, 31, 16>,
-               groov::field<"mfco", bool, 15, 15>,
+               groov::field<"mfco", common::bit_flag, 15, 15>,
                groov::field<"reserved0", std::uint8_t, 14, 11>,
                groov::field<"mfc", std::uint16_t, 10, 0>>;
 
@@ -202,12 +202,12 @@ using eth_dmacrxcr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"rpf", bool, 31, 31>,
+               groov::field<"rpf", common::bit_value, 31, 31>,
                groov::field<"reserved1", std::uint16_t, 30, 22, common::access::ro>,
                groov::field<"rxpbl", std::uint8_t, 21, 16>,
                groov::field<"reserved0", bool, 15, 15, common::access::ro>,
                groov::field<"rbsz", std::uint16_t, 14, 1>,
-               groov::field<"sr", bool, 0, 0>>;
+               groov::field<"sr", common::bit_value, 0, 0>>;
 
 // DMACRXDLAR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -269,20 +269,20 @@ using eth_dmacsr_v0_tt =
                groov::field<"reserved1", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"reb", std::uint8_t, 21, 19, common::access::ro>,
                groov::field<"teb", std::uint8_t, 18, 16, common::access::ro>,
-               groov::field<"nis", bool, 15, 15, common::access::rc_w1>,
-               groov::field<"ais", bool, 14, 14, common::access::rc_w1>,
-               groov::field<"cde", common::bit_enable, 13, 13, common::access::rc_w1>,
-               groov::field<"fbe", bool, 12, 12, common::access::rc_w1>,
-               groov::field<"er", bool, 11, 11, common::access::rc_w1>,
-               groov::field<"et", bool, 10, 10, common::access::rc_w1>,
-               groov::field<"rwt", bool, 9, 9, common::access::rc_w1>,
-               groov::field<"rps", bool, 8, 8, common::access::rc_w1>,
-               groov::field<"rbu", bool, 7, 7, common::access::rc_w1>,
-               groov::field<"ri", bool, 6, 6, common::access::rc_w1>,
+               groov::field<"nis", common::bit_flag, 15, 15, common::access::rc_w1>,
+               groov::field<"ais", common::bit_flag, 14, 14, common::access::rc_w1>,
+               groov::field<"cde", common::bit_flag, 13, 13, common::access::rc_w1>,
+               groov::field<"fbe", common::bit_flag, 12, 12, common::access::rc_w1>,
+               groov::field<"er", common::bit_flag, 11, 11, common::access::rc_w1>,
+               groov::field<"et", common::bit_flag, 10, 10, common::access::rc_w1>,
+               groov::field<"rwt", common::bit_flag, 9, 9, common::access::rc_w1>,
+               groov::field<"rps", common::bit_flag, 8, 8, common::access::rc_w1>,
+               groov::field<"rbu", common::bit_flag, 7, 7, common::access::rc_w1>,
+               groov::field<"ri", common::bit_flag, 6, 6, common::access::rc_w1>,
                groov::field<"reserved0", std::uint8_t, 5, 3, common::access::ro>,
-               groov::field<"tbu", bool, 2, 2, common::access::rc_w1>,
-               groov::field<"tps", bool, 1, 1, common::access::rc_w1>,
-               groov::field<"ti", bool, 0, 0, common::access::rc_w1>>;
+               groov::field<"tbu", common::bit_flag, 2, 2, common::access::rc_w1>,
+               groov::field<"tps", common::bit_flag, 1, 1, common::access::rc_w1>,
+               groov::field<"ti", common::bit_flag, 0, 0, common::access::rc_w1>>;
 
 // DMACTXCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -296,11 +296,11 @@ using eth_dmactxcr_v0_tt =
                groov::field<"reserved3", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"txpbl", std::uint8_t, 21, 16>,
                groov::field<"reserved2", std::uint8_t, 15, 13, common::access::ro>,
-               groov::field<"tse", bool, 12, 12>,
+               groov::field<"tse", common::bit_value, 12, 12>,
                groov::field<"reserved1", std::uint8_t, 11, 5, common::access::ro>,
-               groov::field<"osf", bool, 4, 4>,
+               groov::field<"osf", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"st", bool, 0, 0>>;
+               groov::field<"st", common::bit_value, 0, 0>>;
 
 // DMACTXDLAR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -351,7 +351,7 @@ using eth_dmadsr_v0_tt =
                groov::field<"tps0", std::uint8_t, 15, 12>,
                groov::field<"rps0", std::uint8_t, 11, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1>,
-               groov::field<"axwhsts", bool, 0, 0>>;
+               groov::field<"axwhsts", common::bit_flag, 0, 0>>;
 
 // DMAIER: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA and 23 more
 template <stdx::ct_string name,
@@ -363,8 +363,8 @@ using eth_dmaier_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"nise", bool, 16, 16>,
-               groov::field<"aise", bool, 15, 15>,
+               groov::field<"nise", common::bit_value, 16, 16>,
+               groov::field<"aise", common::bit_value, 15, 15>,
                groov::field<"erie", common::bit_enable, 14, 14>,
                groov::field<"fbeie", common::bit_enable, 13, 13>,
                groov::field<"reserved0", std::uint8_t, 12, 11, common::access::ro>,
@@ -390,10 +390,10 @@ using eth_dmaisr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint16_t, 31, 18>,
-               groov::field<"macis", bool, 17, 17>,
-               groov::field<"mtlis", bool, 16, 16>,
+               groov::field<"macis", common::bit_flag, 17, 17>,
+               groov::field<"mtlis", common::bit_flag, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 1>,
-               groov::field<"dc0is", bool, 0, 0>>;
+               groov::field<"dc0is", common::bit_flag, 0, 0>>;
 
 // DMAMFBOCR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA
 template <stdx::ct_string name,
@@ -405,9 +405,9 @@ using eth_dmamfbocr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint8_t, 31, 29>,
-               groov::field<"ofoc", bool, 28, 28>,
+               groov::field<"ofoc", common::bit_flag, 28, 28>,
                groov::field<"mfa", std::uint16_t, 27, 17>,
-               groov::field<"omfc", bool, 16, 16>,
+               groov::field<"omfc", common::bit_flag, 16, 16>,
                groov::field<"mfc", std::uint16_t, 15, 0>>;
 
 // DMAMFBOCR: stm32f215::Ethernet_DMA, stm32f217::Ethernet_DMA, stm32f405::Ethernet_DMA and 20 more
@@ -420,9 +420,9 @@ using eth_dmamfbocr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 29, common::access::ro>,
-               groov::field<"ofoc", bool, 28, 28>,
+               groov::field<"ofoc", common::bit_value, 28, 28>,
                groov::field<"mfa", std::uint16_t, 27, 17>,
-               groov::field<"omfc", bool, 16, 16>,
+               groov::field<"omfc", common::bit_value, 16, 16>,
                groov::field<"mfc", std::uint16_t, 15, 0>>;
 
 // DMAMR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -435,13 +435,13 @@ using eth_dmamr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"intm", bool, 16, 16>,
+               groov::field<"intm", common::bit_value, 16, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"pr", std::uint8_t, 14, 12, common::access::ro>,
-               groov::field<"txpr", bool, 11, 11, common::access::ro>,
+               groov::field<"txpr", common::bit_flag, 11, 11, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 10, 2, common::access::ro>,
-               groov::field<"da", bool, 1, 1, common::access::ro>,
-               groov::field<"swr", bool, 0, 0>>;
+               groov::field<"da", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"swr", common::bit_value, 0, 0>>;
 
 // DMAOMR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA and 23 more
 template <stdx::ct_string name,
@@ -453,22 +453,22 @@ using eth_dmaomr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved5", std::uint8_t, 31, 27, common::access::ro>,
-               groov::field<"dtcefd", bool, 26, 26>,
-               groov::field<"rsf", bool, 25, 25>,
-               groov::field<"dfrf", bool, 24, 24>,
+               groov::field<"dtcefd", common::bit_value, 26, 26>,
+               groov::field<"rsf", common::bit_value, 25, 25>,
+               groov::field<"dfrf", common::bit_value, 24, 24>,
                groov::field<"reserved4", std::uint8_t, 23, 22, common::access::ro>,
-               groov::field<"tsf", bool, 21, 21>,
-               groov::field<"ftf", bool, 20, 20>,
+               groov::field<"tsf", common::bit_value, 21, 21>,
+               groov::field<"ftf", common::bit_value, 20, 20>,
                groov::field<"reserved3", std::uint8_t, 19, 17, common::access::ro>,
                groov::field<"ttc", std::uint8_t, 16, 14>,
-               groov::field<"st", bool, 13, 13>,
+               groov::field<"st", common::bit_value, 13, 13>,
                groov::field<"reserved2", std::uint8_t, 12, 8, common::access::ro>,
-               groov::field<"fef", bool, 7, 7>,
-               groov::field<"fugf", bool, 6, 6>,
+               groov::field<"fef", common::bit_value, 7, 7>,
+               groov::field<"fugf", common::bit_value, 6, 6>,
                groov::field<"reserved1", bool, 5, 5, common::access::ro>,
                groov::field<"rtc", std::uint8_t, 4, 3>,
-               groov::field<"osf", bool, 2, 2>,
-               groov::field<"sr", bool, 1, 1>,
+               groov::field<"osf", common::bit_value, 2, 2>,
+               groov::field<"sr", common::bit_value, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // DMARDLAR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA and 23 more
@@ -515,29 +515,29 @@ using eth_dmasr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
-               groov::field<"tsts", bool, 29, 29, common::access::ro>,
-               groov::field<"pmts", bool, 28, 28, common::access::ro>,
-               groov::field<"mmcs", bool, 27, 27, common::access::ro>,
+               groov::field<"tsts", common::bit_flag, 29, 29, common::access::ro>,
+               groov::field<"pmts", common::bit_flag, 28, 28, common::access::ro>,
+               groov::field<"mmcs", common::bit_flag, 27, 27, common::access::ro>,
                groov::field<"reserved1", bool, 26, 26, common::access::ro>,
                groov::field<"ebs", std::uint8_t, 25, 23, common::access::ro>,
                groov::field<"tps", std::uint8_t, 22, 20, common::access::ro>,
                groov::field<"rps", std::uint8_t, 19, 17, common::access::ro>,
-               groov::field<"nis", bool, 16, 16, common::access::rc_w1>,
-               groov::field<"ais", bool, 15, 15, common::access::rc_w1>,
-               groov::field<"ers", bool, 14, 14, common::access::rc_w1>,
-               groov::field<"fbes", bool, 13, 13, common::access::rc_w1>,
+               groov::field<"nis", common::bit_flag, 16, 16, common::access::rc_w1>,
+               groov::field<"ais", common::bit_flag, 15, 15, common::access::rc_w1>,
+               groov::field<"ers", common::bit_flag, 14, 14, common::access::rc_w1>,
+               groov::field<"fbes", common::bit_flag, 13, 13, common::access::rc_w1>,
                groov::field<"reserved0", std::uint8_t, 12, 11, common::access::ro>,
-               groov::field<"ets", bool, 10, 10, common::access::rc_w1>,
-               groov::field<"pwts", bool, 9, 9, common::access::rc_w1>,
-               groov::field<"rpss", bool, 8, 8, common::access::rc_w1>,
-               groov::field<"rbus", bool, 7, 7, common::access::rc_w1>,
-               groov::field<"rs", bool, 6, 6, common::access::rc_w1>,
-               groov::field<"tus", bool, 5, 5, common::access::rc_w1>,
-               groov::field<"ros", bool, 4, 4, common::access::rc_w1>,
-               groov::field<"tjts", bool, 3, 3, common::access::rc_w1>,
-               groov::field<"tbus", bool, 2, 2, common::access::rc_w1>,
-               groov::field<"tpss", bool, 1, 1, common::access::rc_w1>,
-               groov::field<"ts", bool, 0, 0, common::access::rc_w1>>;
+               groov::field<"ets", common::bit_flag, 10, 10, common::access::rc_w1>,
+               groov::field<"pwts", common::bit_flag, 9, 9, common::access::rc_w1>,
+               groov::field<"rpss", common::bit_flag, 8, 8, common::access::rc_w1>,
+               groov::field<"rbus", common::bit_flag, 7, 7, common::access::rc_w1>,
+               groov::field<"rs", common::bit_flag, 6, 6, common::access::rc_w1>,
+               groov::field<"tus", common::bit_flag, 5, 5, common::access::rc_w1>,
+               groov::field<"ros", common::bit_flag, 4, 4, common::access::rc_w1>,
+               groov::field<"tjts", common::bit_flag, 3, 3, common::access::rc_w1>,
+               groov::field<"tbus", common::bit_flag, 2, 2, common::access::rc_w1>,
+               groov::field<"tpss", common::bit_flag, 1, 1, common::access::rc_w1>,
+               groov::field<"ts", common::bit_flag, 0, 0, common::access::rc_w1>>;
 
 // DMATDLAR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA and 23 more
 template <stdx::ct_string name,
@@ -619,14 +619,14 @@ using eth_eth_dmac0rxcr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"rpf", bool, 31, 31>,
+               groov::field<"rpf", common::bit_value, 31, 31>,
                groov::field<"reserved2", std::uint8_t, 30, 28, common::access::ro>,
                groov::field<"rqos", std::uint8_t, 27, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 22, common::access::ro>,
                groov::field<"rxpbl", std::uint8_t, 21, 16>,
                groov::field<"reserved0", bool, 15, 15, common::access::ro>,
                groov::field<"rbsz", std::uint16_t, 14, 1>,
-               groov::field<"sr", bool, 0, 0>>;
+               groov::field<"sr", common::bit_value, 0, 0>>;
 
 // ETH_DMAC0RXRLR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -655,8 +655,8 @@ using eth_eth_dmac0sfcsr_v0_tt =
                groov::field<"rsn", std::uint8_t, 19, 16, common::access::ro>,
                groov::field<"siv", std::uint16_t, 15, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
-               groov::field<"asc", bool, 1, 1>,
-               groov::field<"esc", bool, 0, 0>>;
+               groov::field<"asc", common::bit_value, 1, 1>,
+               groov::field<"esc", common::bit_value, 0, 0>>;
 
 // ETH_DMAC0SR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -670,20 +670,20 @@ using eth_eth_dmac0sr_v0_tt =
                groov::field<"reserved1", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"reb", std::uint8_t, 21, 19, common::access::ro>,
                groov::field<"teb", std::uint8_t, 18, 16, common::access::ro>,
-               groov::field<"nis", bool, 15, 15>,
-               groov::field<"ais", bool, 14, 14>,
+               groov::field<"nis", common::bit_value, 15, 15>,
+               groov::field<"ais", common::bit_value, 14, 14>,
                groov::field<"cde", common::bit_enable, 13, 13>,
-               groov::field<"fbe", bool, 12, 12>,
-               groov::field<"eri", bool, 11, 11>,
-               groov::field<"eti", bool, 10, 10>,
-               groov::field<"rwt", bool, 9, 9>,
-               groov::field<"rps", bool, 8, 8>,
-               groov::field<"rbu", bool, 7, 7>,
-               groov::field<"ri", bool, 6, 6>,
+               groov::field<"fbe", common::bit_value, 12, 12>,
+               groov::field<"eri", common::bit_value, 11, 11>,
+               groov::field<"eti", common::bit_value, 10, 10>,
+               groov::field<"rwt", common::bit_value, 9, 9>,
+               groov::field<"rps", common::bit_value, 8, 8>,
+               groov::field<"rbu", common::bit_value, 7, 7>,
+               groov::field<"ri", common::bit_value, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 3, common::access::ro>,
-               groov::field<"tbu", bool, 2, 2>,
-               groov::field<"tps", bool, 1, 1>,
-               groov::field<"ti", bool, 0, 0>>;
+               groov::field<"tbu", common::bit_value, 2, 2>,
+               groov::field<"tps", common::bit_value, 1, 1>,
+               groov::field<"ti", common::bit_value, 0, 0>>;
 
 // ETH_DMAC0TXCR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -695,17 +695,17 @@ using eth_eth_dmac0txcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 29, common::access::ro>,
-               groov::field<"edse", bool, 28, 28>,
+               groov::field<"edse", common::bit_value, 28, 28>,
                groov::field<"tqos", std::uint8_t, 27, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
                groov::field<"txpbl", std::uint8_t, 21, 16>,
-               groov::field<"ipbl", bool, 15, 15>,
+               groov::field<"ipbl", common::bit_value, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 13, common::access::ro>,
-               groov::field<"tse", bool, 12, 12>,
+               groov::field<"tse", common::bit_value, 12, 12>,
                groov::field<"reserved0", std::uint8_t, 11, 5, common::access::ro>,
-               groov::field<"osf", bool, 4, 4>,
+               groov::field<"osf", common::bit_value, 4, 4>,
                groov::field<"tcw", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"st", bool, 0, 0>>;
+               groov::field<"st", common::bit_value, 0, 0>>;
 
 // ETH_DMACCARXBR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
@@ -807,7 +807,7 @@ using eth_eth_dmaccr_v0_tt =
                groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"dsl", std::uint8_t, 20, 18>,
                groov::field<"reserved1", bool, 17, 17, common::access::ro>,
-               groov::field<"pblx8", bool, 16, 16>,
+               groov::field<"pblx8", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"mss", std::uint16_t, 13, 0>>;
 
@@ -821,11 +821,11 @@ using eth_eth_dmaccr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 27, common::access::ro>,
-               groov::field<"dro", bool, 26, 26>,
+               groov::field<"dro", common::bit_value, 26, 26>,
                groov::field<"reserved2", std::uint8_t, 25, 21, common::access::ro>,
                groov::field<"dsl", std::uint8_t, 20, 18>,
                groov::field<"reserved1", bool, 17, 17, common::access::ro>,
-               groov::field<"pblx8", bool, 16, 16>,
+               groov::field<"pblx8", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"mss", std::uint16_t, 13, 0>>;
 
@@ -841,17 +841,17 @@ using eth_eth_dmacier_v0_tt =
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"nie", common::bit_enable, 15, 15>,
                groov::field<"aie", common::bit_enable, 14, 14>,
-               groov::field<"cdee", bool, 13, 13>,
-               groov::field<"fbee", bool, 12, 12>,
+               groov::field<"cdee", common::bit_value, 13, 13>,
+               groov::field<"fbee", common::bit_value, 12, 12>,
                groov::field<"erie", common::bit_enable, 11, 11>,
                groov::field<"etie", common::bit_enable, 10, 10>,
-               groov::field<"rwte", bool, 9, 9>,
-               groov::field<"rse", bool, 8, 8>,
-               groov::field<"rbue", bool, 7, 7>,
+               groov::field<"rwte", common::bit_value, 9, 9>,
+               groov::field<"rse", common::bit_value, 8, 8>,
+               groov::field<"rbue", common::bit_value, 7, 7>,
                groov::field<"rie", common::bit_enable, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 3, common::access::ro>,
-               groov::field<"tbue", bool, 2, 2>,
-               groov::field<"txse", bool, 1, 1>,
+               groov::field<"tbue", common::bit_value, 2, 2>,
+               groov::field<"txse", common::bit_value, 1, 1>,
                groov::field<"tie", common::bit_enable, 0, 0>>;
 
 // ETH_DMACMFCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
@@ -864,7 +864,7 @@ using eth_eth_dmacmfcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"mfco", bool, 15, 15, common::access::rc_r>,
+               groov::field<"mfco", common::bit_flag, 15, 15, common::access::rc_r>,
                groov::field<"reserved0", std::uint8_t, 14, 11, common::access::ro>,
                groov::field<"mfc", std::uint16_t, 10, 0, common::access::rc_r>>;
 
@@ -878,7 +878,7 @@ using eth_eth_dmacmfcr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"mfco", bool, 15, 15>,
+               groov::field<"mfco", common::bit_value, 15, 15>,
                groov::field<"reserved0", std::uint8_t, 14, 11, common::access::ro>,
                groov::field<"mfc", std::uint16_t, 10, 0>>;
 
@@ -891,12 +891,12 @@ using eth_eth_dmacrxcr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"rpf", bool, 31, 31>,
+               groov::field<"rpf", common::bit_value, 31, 31>,
                groov::field<"reserved1", std::uint16_t, 30, 22, common::access::ro>,
                groov::field<"rxpbl", std::uint8_t, 21, 16>,
                groov::field<"reserved0", bool, 15, 15, common::access::ro>,
                groov::field<"rbsz", std::uint16_t, 14, 1>,
-               groov::field<"sr", bool, 0, 0>>;
+               groov::field<"sr", common::bit_value, 0, 0>>;
 
 // ETH_DMACRXDLAR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
@@ -943,7 +943,7 @@ using eth_eth_dmacrxiwtr_v1_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"psel", bool, 31, 31>,
+               groov::field<"psel", common::bit_value, 31, 31>,
                groov::field<"reserved1", bool, 30, 30, common::access::ro>,
                groov::field<"rbct", std::uint16_t, 29, 20>,
                groov::field<"itcu", std::uint8_t, 19, 18>,
@@ -978,20 +978,20 @@ using eth_eth_dmacsr_v0_tt =
                groov::field<"reserved1", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"reb", std::uint8_t, 21, 19, common::access::ro>,
                groov::field<"teb", std::uint8_t, 18, 16, common::access::ro>,
-               groov::field<"nis", bool, 15, 15, common::access::rc_w1>,
-               groov::field<"ais", bool, 14, 14, common::access::rc_w1>,
-               groov::field<"cde", common::bit_enable, 13, 13, common::access::rc_w1>,
-               groov::field<"fbe", bool, 12, 12, common::access::rc_w1>,
-               groov::field<"eri", bool, 11, 11, common::access::rc_w1>,
-               groov::field<"eti", bool, 10, 10, common::access::rc_w1>,
-               groov::field<"rwt", bool, 9, 9, common::access::rc_w1>,
-               groov::field<"rps", bool, 8, 8, common::access::rc_w1>,
-               groov::field<"rbu", bool, 7, 7, common::access::rc_w1>,
-               groov::field<"ri", bool, 6, 6, common::access::rc_w1>,
+               groov::field<"nis", common::bit_flag, 15, 15, common::access::rc_w1>,
+               groov::field<"ais", common::bit_flag, 14, 14, common::access::rc_w1>,
+               groov::field<"cde", common::bit_flag, 13, 13, common::access::rc_w1>,
+               groov::field<"fbe", common::bit_flag, 12, 12, common::access::rc_w1>,
+               groov::field<"eri", common::bit_flag, 11, 11, common::access::rc_w1>,
+               groov::field<"eti", common::bit_flag, 10, 10, common::access::rc_w1>,
+               groov::field<"rwt", common::bit_flag, 9, 9, common::access::rc_w1>,
+               groov::field<"rps", common::bit_flag, 8, 8, common::access::rc_w1>,
+               groov::field<"rbu", common::bit_flag, 7, 7, common::access::rc_w1>,
+               groov::field<"ri", common::bit_flag, 6, 6, common::access::rc_w1>,
                groov::field<"reserved0", std::uint8_t, 5, 3, common::access::ro>,
-               groov::field<"tbu", bool, 2, 2, common::access::rc_w1>,
-               groov::field<"tps", bool, 1, 1, common::access::rc_w1>,
-               groov::field<"ti", bool, 0, 0, common::access::rc_w1>>;
+               groov::field<"tbu", common::bit_flag, 2, 2, common::access::rc_w1>,
+               groov::field<"tps", common::bit_flag, 1, 1, common::access::rc_w1>,
+               groov::field<"ti", common::bit_flag, 0, 0, common::access::rc_w1>>;
 
 // ETH_DMACTXCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
@@ -1005,11 +1005,11 @@ using eth_eth_dmactxcr_v0_tt =
                groov::field<"reserved3", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"txpbl", std::uint8_t, 21, 16>,
                groov::field<"reserved2", std::uint8_t, 15, 13, common::access::ro>,
-               groov::field<"tse", bool, 12, 12>,
+               groov::field<"tse", common::bit_value, 12, 12>,
                groov::field<"reserved1", std::uint8_t, 11, 5, common::access::ro>,
-               groov::field<"osf", bool, 4, 4>,
+               groov::field<"osf", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"st", bool, 0, 0>>;
+               groov::field<"st", common::bit_value, 0, 0>>;
 
 // ETH_DMACTXDLAR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
@@ -1058,7 +1058,7 @@ using eth_eth_dmadsr_v0_tt =
                groov::field<"tps0", std::uint8_t, 15, 12, common::access::ro>,
                groov::field<"rps0", std::uint8_t, 11, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-               groov::field<"axwhsts", bool, 0, 0, common::access::ro>>;
+               groov::field<"axwhsts", common::bit_flag, 0, 0, common::access::ro>>;
 
 // ETH_DMADSR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
 template <stdx::ct_string name,
@@ -1073,7 +1073,7 @@ using eth_eth_dmadsr_v1_tt =
                groov::field<"tps0", std::uint8_t, 15, 12>,
                groov::field<"rps0", std::uint8_t, 11, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1>,
-               groov::field<"axwhsts", bool, 0, 0>>;
+               groov::field<"axwhsts", common::bit_flag, 0, 0>>;
 
 // ETH_DMADSR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -1090,8 +1090,8 @@ using eth_eth_dmadsr_v2_tt =
                groov::field<"tps0", std::uint8_t, 15, 12, common::access::ro>,
                groov::field<"rps0", std::uint8_t, 11, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
-               groov::field<"axrhsts", bool, 1, 1, common::access::ro>,
-               groov::field<"axwhsts", bool, 0, 0, common::access::ro>>;
+               groov::field<"axrhsts", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"axwhsts", common::bit_flag, 0, 0, common::access::ro>>;
 
 // ETH_DMAISR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
 template <stdx::ct_string name,
@@ -1103,10 +1103,10 @@ using eth_eth_dmaisr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"macis", bool, 17, 17, common::access::ro>,
-               groov::field<"mtlis", bool, 16, 16, common::access::ro>,
+               groov::field<"macis", common::bit_flag, 17, 17, common::access::ro>,
+               groov::field<"mtlis", common::bit_flag, 16, 16, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 15, 1, common::access::ro>,
-               groov::field<"dc0is", bool, 0, 0, common::access::ro>>;
+               groov::field<"dc0is", common::bit_flag, 0, 0, common::access::ro>>;
 
 // ETH_DMAISR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
 template <stdx::ct_string name,
@@ -1118,10 +1118,10 @@ using eth_eth_dmaisr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint16_t, 31, 18>,
-               groov::field<"macis", bool, 17, 17>,
-               groov::field<"mtlis", bool, 16, 16>,
+               groov::field<"macis", common::bit_flag, 17, 17>,
+               groov::field<"mtlis", common::bit_flag, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 1>,
-               groov::field<"dc0is", bool, 0, 0>>;
+               groov::field<"dc0is", common::bit_flag, 0, 0>>;
 
 // ETH_DMAISR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -1133,11 +1133,11 @@ using eth_eth_dmaisr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"macis", bool, 17, 17, common::access::ro>,
-               groov::field<"mtlis", bool, 16, 16, common::access::ro>,
+               groov::field<"macis", common::bit_flag, 17, 17, common::access::ro>,
+               groov::field<"mtlis", common::bit_flag, 16, 16, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 15, 2, common::access::ro>,
-               groov::field<"dc1is", bool, 1, 1, common::access::ro>,
-               groov::field<"dc0is", bool, 0, 0, common::access::ro>>;
+               groov::field<"dc1is", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"dc0is", common::bit_flag, 0, 0, common::access::ro>>;
 
 // ETH_DMALPIEI: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -1164,10 +1164,10 @@ using eth_eth_dmamr_v0_tt =
                groov::field<"intm", std::uint8_t, 17, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"pr", std::uint8_t, 14, 12>,
-               groov::field<"txpr", bool, 11, 11>,
+               groov::field<"txpr", common::bit_value, 11, 11>,
                groov::field<"reserved0", std::uint16_t, 10, 2, common::access::ro>,
-               groov::field<"da", bool, 1, 1>,
-               groov::field<"swr", bool, 0, 0>>;
+               groov::field<"da", common::bit_value, 1, 1>,
+               groov::field<"swr", common::bit_value, 0, 0>>;
 
 // ETH_DMAMR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -1181,13 +1181,13 @@ using eth_eth_dmamr_v1_tt =
                groov::field<"reserved4", std::uint16_t, 31, 18, common::access::ro>,
                groov::field<"intm", std::uint8_t, 17, 16>,
                groov::field<"reserved3", std::uint8_t, 15, 12, common::access::ro>,
-               groov::field<"txpr", bool, 11, 11>,
+               groov::field<"txpr", common::bit_value, 11, 11>,
                groov::field<"reserved2", std::uint8_t, 10, 9, common::access::ro>,
-               groov::field<"dspw", bool, 8, 8>,
+               groov::field<"dspw", common::bit_value, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 5, common::access::ro>,
                groov::field<"taa", std::uint8_t, 4, 2, common::access::ro>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
-               groov::field<"swr", bool, 0, 0>>;
+               groov::field<"swr", common::bit_value, 0, 0>>;
 
 // ETH_DMASBMR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 29 more
 template <stdx::ct_string name,
@@ -1199,12 +1199,12 @@ using eth_eth_dmasbmr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"rb", bool, 15, 15, common::access::ro>,
-               groov::field<"mb", bool, 14, 14, common::access::ro>,
+               groov::field<"rb", common::bit_flag, 15, 15, common::access::ro>,
+               groov::field<"mb", common::bit_flag, 14, 14, common::access::ro>,
                groov::field<"reserved1", bool, 13, 13, common::access::ro>,
-               groov::field<"aal", bool, 12, 12>,
+               groov::field<"aal", common::bit_value, 12, 12>,
                groov::field<"reserved0", std::uint16_t, 11, 1, common::access::ro>,
-               groov::field<"fb", bool, 0, 0>>;
+               groov::field<"fb", common::bit_value, 0, 0>>;
 
 // ETH_DMASBMR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -1215,26 +1215,26 @@ using eth_eth_dmasbmr_v1_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"en_lpi", bool, 31, 31>,
-               groov::field<"lpi_xit_pkt", bool, 30, 30>,
+               groov::field<"en_lpi", common::bit_value, 31, 31>,
+               groov::field<"lpi_xit_pkt", common::bit_value, 30, 30>,
                groov::field<"reserved4", std::uint8_t, 29, 26, common::access::ro>,
                groov::field<"wr_osr_lmt", std::uint8_t, 25, 24>,
                groov::field<"reserved3", std::uint8_t, 23, 18, common::access::ro>,
                groov::field<"rd_osr_lmt", std::uint8_t, 17, 16>,
                groov::field<"reserved2", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"onekbbe", bool, 13, 13>,
-               groov::field<"aal", bool, 12, 12>,
+               groov::field<"onekbbe", common::bit_value, 13, 13>,
+               groov::field<"aal", common::bit_value, 12, 12>,
                groov::field<"reserved1", bool, 11, 11, common::access::ro>,
-               groov::field<"aale", bool, 10, 10>,
+               groov::field<"aale", common::bit_value, 10, 10>,
                groov::field<"reserved0", std::uint8_t, 9, 8, common::access::ro>,
-               groov::field<"blen256", bool, 7, 7>,
-               groov::field<"blen128", bool, 6, 6>,
-               groov::field<"blen64", bool, 5, 5>,
-               groov::field<"blen32", bool, 4, 4>,
-               groov::field<"blen16", bool, 3, 3>,
-               groov::field<"blen8", bool, 2, 2>,
-               groov::field<"blen4", bool, 1, 1>,
-               groov::field<"fb", bool, 0, 0>>;
+               groov::field<"blen256", common::bit_value, 7, 7>,
+               groov::field<"blen128", common::bit_value, 6, 6>,
+               groov::field<"blen64", common::bit_value, 5, 5>,
+               groov::field<"blen32", common::bit_value, 4, 4>,
+               groov::field<"blen16", common::bit_value, 3, 3>,
+               groov::field<"blen8", common::bit_value, 2, 2>,
+               groov::field<"blen4", common::bit_value, 1, 1>,
+               groov::field<"fb", common::bit_value, 0, 0>>;
 
 // ETH_DMATBSCTRL0R: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -1249,7 +1249,7 @@ using eth_eth_dmatbsctrl0r_v0_tt =
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
                groov::field<"fgos", std::uint8_t, 6, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"ftov", bool, 0, 0>>;
+               groov::field<"ftov", common::bit_value, 0, 0>>;
 
 // ETH_MAC1USTCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
@@ -1276,10 +1276,10 @@ using eth_eth_mac_iacr_v0_tt =
                groov::field<"msel", std::uint8_t, 19, 16>,
                groov::field<"aoff", std::uint8_t, 15, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"auto", bool, 5, 5>,
+               groov::field<"auto", common::bit_value, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 2, common::access::ro>,
-               groov::field<"com", bool, 1, 1>,
-               groov::field<"ob", bool, 0, 0>>;
+               groov::field<"com", common::bit_value, 1, 1>,
+               groov::field<"ob", common::bit_value, 0, 0>>;
 
 // ETH_MAC_TMRQR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 13 more
 template <stdx::ct_string name,
@@ -1291,7 +1291,7 @@ using eth_eth_mac_tmrqr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"pfex", bool, 20, 20>,
+               groov::field<"pfex", common::bit_value, 20, 20>,
                groov::field<"reserved0", bool, 19, 19, common::access::ro>,
                groov::field<"tmrq", std::uint8_t, 18, 16>,
                groov::field<"typ", std::uint16_t, 15, 0>>;
@@ -1305,7 +1305,7 @@ using eth_eth_maca0hr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ae", bool, 31, 31, common::access::ro>,
+               groov::field<"ae", common::bit_flag, 31, 31, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 30, 16, common::access::ro>,
                groov::field<"addrhi", std::uint16_t, 15, 0>>;
 
@@ -1318,9 +1318,9 @@ using eth_eth_maca0hr_v1_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ae", bool, 31, 31, common::access::ro>,
+               groov::field<"ae", common::bit_flag, 31, 31, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 30, 17, common::access::ro>,
-               groov::field<"dcs", bool, 16, 16>,
+               groov::field<"dcs", common::bit_value, 16, 16>,
                groov::field<"addrhi", std::uint16_t, 15, 0>>;
 
 // ETH_MACA0LR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
@@ -1343,8 +1343,8 @@ using eth_eth_maca1hr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ae", bool, 31, 31>,
-               groov::field<"sa", bool, 30, 30>,
+               groov::field<"ae", common::bit_value, 31, 31>,
+               groov::field<"sa", common::bit_value, 30, 30>,
                groov::field<"mbc", std::uint8_t, 29, 24>,
                groov::field<"reserved0", std::uint8_t, 23, 16, common::access::ro>,
                groov::field<"addrhi", std::uint16_t, 15, 0>>;
@@ -1358,11 +1358,11 @@ using eth_eth_maca1hr_v1_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ae", bool, 31, 31>,
-               groov::field<"sa", bool, 30, 30>,
+               groov::field<"ae", common::bit_value, 31, 31>,
+               groov::field<"sa", common::bit_value, 30, 30>,
                groov::field<"mbc", std::uint8_t, 29, 24>,
                groov::field<"reserved0", std::uint8_t, 23, 17, common::access::ro>,
-               groov::field<"dcs", bool, 16, 16>,
+               groov::field<"dcs", common::bit_value, 16, 16>,
                groov::field<"addrhi", std::uint16_t, 15, 0>>;
 
 // ETH_MACACR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
@@ -1375,12 +1375,12 @@ using eth_eth_macacr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"atsen3", bool, 7, 7>,
-               groov::field<"atsen2", bool, 6, 6>,
-               groov::field<"atsen1", bool, 5, 5>,
-               groov::field<"atsen0", bool, 4, 4>,
+               groov::field<"atsen3", common::bit_value, 7, 7>,
+               groov::field<"atsen2", common::bit_value, 6, 6>,
+               groov::field<"atsen1", common::bit_value, 5, 5>,
+               groov::field<"atsen0", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"atsfc", bool, 0, 0>>;
+               groov::field<"atsfc", common::bit_value, 0, 0>>;
 
 // ETH_MACARPAR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
@@ -1450,30 +1450,30 @@ using eth_eth_maccr_v0_tt =
              common::access::rw,
                groov::field<"arpen", common::bit_enable, 31, 31>,
                groov::field<"sarc", std::uint8_t, 30, 28>,
-               groov::field<"ipc", bool, 27, 27>,
+               groov::field<"ipc", common::bit_value, 27, 27>,
                groov::field<"ipg", std::uint8_t, 26, 24>,
-               groov::field<"gpslce", bool, 23, 23>,
-               groov::field<"s2kp", bool, 22, 22>,
-               groov::field<"cst", bool, 21, 21>,
-               groov::field<"acs", bool, 20, 20>,
-               groov::field<"wd", bool, 19, 19>,
+               groov::field<"gpslce", common::bit_value, 23, 23>,
+               groov::field<"s2kp", common::bit_value, 22, 22>,
+               groov::field<"cst", common::bit_value, 21, 21>,
+               groov::field<"acs", common::bit_value, 20, 20>,
+               groov::field<"wd", common::bit_value, 19, 19>,
                groov::field<"reserved2", bool, 18, 18, common::access::ro>,
-               groov::field<"jd", bool, 17, 17>,
-               groov::field<"je", bool, 16, 16>,
+               groov::field<"jd", common::bit_value, 17, 17>,
+               groov::field<"je", common::bit_value, 16, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
-               groov::field<"fes", bool, 14, 14>,
-               groov::field<"dm", bool, 13, 13>,
-               groov::field<"lm", bool, 12, 12>,
-               groov::field<"ecrsfd", bool, 11, 11>,
-               groov::field<"do", bool, 10, 10>,
-               groov::field<"dcrs", bool, 9, 9>,
-               groov::field<"dr", bool, 8, 8>,
+               groov::field<"fes", common::bit_value, 14, 14>,
+               groov::field<"dm", common::bit_value, 13, 13>,
+               groov::field<"lm", common::bit_value, 12, 12>,
+               groov::field<"ecrsfd", common::bit_value, 11, 11>,
+               groov::field<"do", common::bit_value, 10, 10>,
+               groov::field<"dcrs", common::bit_value, 9, 9>,
+               groov::field<"dr", common::bit_value, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"bl", std::uint8_t, 6, 5>,
-               groov::field<"dc", bool, 4, 4>,
+               groov::field<"dc", common::bit_value, 4, 4>,
                groov::field<"prelen", std::uint8_t, 3, 2>,
-               groov::field<"te", bool, 1, 1>,
-               groov::field<"re", bool, 0, 0>>;
+               groov::field<"te", common::bit_value, 1, 1>,
+               groov::field<"re", common::bit_value, 0, 0>>;
 
 // ETH_MACCR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -1486,30 +1486,30 @@ using eth_eth_maccr_v1_tt =
              common::access::rw,
                groov::field<"arpen", common::bit_enable, 31, 31>,
                groov::field<"sarc", std::uint8_t, 30, 28>,
-               groov::field<"ipc", bool, 27, 27>,
+               groov::field<"ipc", common::bit_value, 27, 27>,
                groov::field<"ipg", std::uint8_t, 26, 24>,
-               groov::field<"gpslce", bool, 23, 23>,
-               groov::field<"s2kp", bool, 22, 22>,
-               groov::field<"cst", bool, 21, 21>,
-               groov::field<"acs", bool, 20, 20>,
-               groov::field<"wd", bool, 19, 19>,
-               groov::field<"be", bool, 18, 18>,
-               groov::field<"jd", bool, 17, 17>,
-               groov::field<"je", bool, 16, 16>,
-               groov::field<"ps", bool, 15, 15>,
-               groov::field<"fes", bool, 14, 14>,
-               groov::field<"dm", bool, 13, 13>,
-               groov::field<"lm", bool, 12, 12>,
-               groov::field<"ecrsfd", bool, 11, 11>,
-               groov::field<"do", bool, 10, 10>,
-               groov::field<"dcrs", bool, 9, 9>,
-               groov::field<"dr", bool, 8, 8>,
+               groov::field<"gpslce", common::bit_value, 23, 23>,
+               groov::field<"s2kp", common::bit_value, 22, 22>,
+               groov::field<"cst", common::bit_value, 21, 21>,
+               groov::field<"acs", common::bit_value, 20, 20>,
+               groov::field<"wd", common::bit_value, 19, 19>,
+               groov::field<"be", common::bit_value, 18, 18>,
+               groov::field<"jd", common::bit_value, 17, 17>,
+               groov::field<"je", common::bit_value, 16, 16>,
+               groov::field<"ps", common::bit_value, 15, 15>,
+               groov::field<"fes", common::bit_value, 14, 14>,
+               groov::field<"dm", common::bit_value, 13, 13>,
+               groov::field<"lm", common::bit_value, 12, 12>,
+               groov::field<"ecrsfd", common::bit_value, 11, 11>,
+               groov::field<"do", common::bit_value, 10, 10>,
+               groov::field<"dcrs", common::bit_value, 9, 9>,
+               groov::field<"dr", common::bit_value, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"bl", std::uint8_t, 6, 5>,
-               groov::field<"dc", bool, 4, 4>,
+               groov::field<"dc", common::bit_value, 4, 4>,
                groov::field<"prelen", std::uint8_t, 3, 2>,
-               groov::field<"te", bool, 1, 1>,
-               groov::field<"re", bool, 0, 0>>;
+               groov::field<"te", common::bit_value, 1, 1>,
+               groov::field<"re", common::bit_value, 0, 0>>;
 
 // ETH_MACCSRSWCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
@@ -1523,7 +1523,7 @@ using eth_eth_maccsrswcr_v0_tt =
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
                groov::field<"seen", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-               groov::field<"rcwe", bool, 0, 0>>;
+               groov::field<"rcwe", common::bit_value, 0, 0>>;
 
 // ETH_MACDR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
@@ -1536,10 +1536,10 @@ using eth_eth_macdr_v0_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 19, common::access::ro>,
                groov::field<"tfcsts", std::uint8_t, 18, 17, common::access::ro>,
-               groov::field<"tpests", bool, 16, 16, common::access::ro>,
+               groov::field<"tpests", common::bit_flag, 16, 16, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 15, 3, common::access::ro>,
                groov::field<"rfcfcsts", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"rpests", bool, 0, 0, common::access::ro>>;
+               groov::field<"rpests", common::bit_flag, 0, 0, common::access::ro>>;
 
 // ETH_MACDR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
 template <stdx::ct_string name,
@@ -1552,10 +1552,10 @@ using eth_eth_macdr_v1_tt =
              common::access::ro,
                groov::field<"reserved1", std::uint16_t, 31, 19>,
                groov::field<"tfcsts", std::uint8_t, 18, 17>,
-               groov::field<"tpests", bool, 16, 16>,
+               groov::field<"tpests", common::bit_flag, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 3>,
                groov::field<"rfcfcsts", std::uint8_t, 2, 1>,
-               groov::field<"rpests", bool, 0, 0>>;
+               groov::field<"rpests", common::bit_flag, 0, 0>>;
 
 // ETH_MACECR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
 template <stdx::ct_string name,
@@ -1570,9 +1570,9 @@ using eth_eth_macecr_v0_tt =
                groov::field<"eipg", std::uint8_t, 29, 25>,
                groov::field<"eipgen", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 19, common::access::ro>,
-               groov::field<"usp", bool, 18, 18>,
+               groov::field<"usp", common::bit_value, 18, 18>,
                groov::field<"spen", common::bit_enable, 17, 17>,
-               groov::field<"dcrcc", bool, 16, 16>,
+               groov::field<"dcrcc", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"gpsl", std::uint16_t, 13, 0>>;
 
@@ -1586,13 +1586,13 @@ using eth_eth_macecr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", bool, 31, 31, common::access::ro>,
-               groov::field<"apdim", bool, 30, 30>,
+               groov::field<"apdim", common::bit_value, 30, 30>,
                groov::field<"eipg", std::uint8_t, 29, 25>,
                groov::field<"eipgen", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 19, common::access::ro>,
-               groov::field<"usp", bool, 18, 18>,
+               groov::field<"usp", common::bit_value, 18, 18>,
                groov::field<"spen", common::bit_enable, 17, 17>,
-               groov::field<"dcrcc", bool, 16, 16>,
+               groov::field<"dcrcc", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"gpsl", std::uint16_t, 13, 0>>;
 
@@ -1606,14 +1606,14 @@ using eth_eth_macfpecsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
-               groov::field<"trsp", bool, 19, 19>,
-               groov::field<"tver", bool, 18, 18>,
-               groov::field<"rrsp", bool, 17, 17>,
-               groov::field<"rver", bool, 16, 16>,
+               groov::field<"trsp", common::bit_value, 19, 19>,
+               groov::field<"tver", common::bit_value, 18, 18>,
+               groov::field<"rrsp", common::bit_value, 17, 17>,
+               groov::field<"rver", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 4, common::access::ro>,
-               groov::field<"arv", bool, 3, 3>,
-               groov::field<"srsp", bool, 2, 2>,
-               groov::field<"sver", bool, 1, 1>,
+               groov::field<"arv", common::bit_value, 3, 3>,
+               groov::field<"srsp", common::bit_value, 2, 2>,
+               groov::field<"sver", common::bit_value, 1, 1>,
                groov::field<"efpe", common::bit_enable, 0, 0>>;
 
 // ETH_MACFPECSR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
@@ -1626,13 +1626,13 @@ using eth_eth_macfpecsr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
-               groov::field<"trsp", bool, 19, 19, common::access::rc_r>,
-               groov::field<"tver", bool, 18, 18, common::access::rc_r>,
-               groov::field<"rrsp", bool, 17, 17, common::access::rc_r>,
-               groov::field<"rver", bool, 16, 16, common::access::rc_r>,
+               groov::field<"trsp", common::bit_flag, 19, 19, common::access::rc_r>,
+               groov::field<"tver", common::bit_flag, 18, 18, common::access::rc_r>,
+               groov::field<"rrsp", common::bit_flag, 17, 17, common::access::rc_r>,
+               groov::field<"rver", common::bit_flag, 16, 16, common::access::rc_r>,
                groov::field<"reserved0", std::uint16_t, 15, 3, common::access::ro>,
-               groov::field<"srsp", bool, 2, 2>,
-               groov::field<"sver", bool, 1, 1>,
+               groov::field<"srsp", common::bit_value, 2, 2>,
+               groov::field<"sver", common::bit_value, 1, 1>,
                groov::field<"efpe", common::bit_enable, 0, 0>>;
 
 // ETH_MACHT0R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
@@ -1668,28 +1668,28 @@ using eth_eth_machwf0r_v0_tt =
              common::access::rw,
                groov::field<"reserved3", bool, 31, 31, common::access::ro>,
                groov::field<"actphysel", std::uint8_t, 30, 28, common::access::ro>,
-               groov::field<"savlanins", bool, 27, 27, common::access::ro>,
+               groov::field<"savlanins", common::bit_flag, 27, 27, common::access::ro>,
                groov::field<"tsstssel", std::uint8_t, 26, 25, common::access::ro>,
-               groov::field<"macadr64sel", bool, 24, 24, common::access::ro>,
-               groov::field<"macadr32sel", bool, 23, 23, common::access::ro>,
+               groov::field<"macadr64sel", common::bit_flag, 24, 24, common::access::ro>,
+               groov::field<"macadr32sel", common::bit_flag, 23, 23, common::access::ro>,
                groov::field<"addmacadrsel", std::uint8_t, 22, 18, common::access::ro>,
                groov::field<"reserved2", bool, 17, 17, common::access::ro>,
-               groov::field<"rxcoesel", bool, 16, 16, common::access::ro>,
+               groov::field<"rxcoesel", common::bit_flag, 16, 16, common::access::ro>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
-               groov::field<"txcoesel", bool, 14, 14, common::access::ro>,
-               groov::field<"eeesel", bool, 13, 13, common::access::ro>,
-               groov::field<"tssel", bool, 12, 12, common::access::ro>,
+               groov::field<"txcoesel", common::bit_flag, 14, 14, common::access::ro>,
+               groov::field<"eeesel", common::bit_flag, 13, 13, common::access::ro>,
+               groov::field<"tssel", common::bit_flag, 12, 12, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 11, 10, common::access::ro>,
-               groov::field<"arpoffsel", bool, 9, 9, common::access::ro>,
-               groov::field<"mmcsel", bool, 8, 8, common::access::ro>,
-               groov::field<"mgksel", bool, 7, 7, common::access::ro>,
-               groov::field<"rwksel", bool, 6, 6, common::access::ro>,
-               groov::field<"smasel", bool, 5, 5, common::access::ro>,
-               groov::field<"vlhash", bool, 4, 4, common::access::ro>,
-               groov::field<"pcssel", bool, 3, 3, common::access::ro>,
-               groov::field<"hdsel", bool, 2, 2, common::access::ro>,
-               groov::field<"gmiisel", bool, 1, 1, common::access::ro>,
-               groov::field<"miisel", bool, 0, 0, common::access::ro>>;
+               groov::field<"arpoffsel", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"mmcsel", common::bit_flag, 8, 8, common::access::ro>,
+               groov::field<"mgksel", common::bit_flag, 7, 7, common::access::ro>,
+               groov::field<"rwksel", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"smasel", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"vlhash", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"pcssel", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"hdsel", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"gmiisel", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"miisel", common::bit_flag, 0, 0, common::access::ro>>;
 
 // ETH_MACHWF0R: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
 template <stdx::ct_string name,
@@ -1702,28 +1702,28 @@ using eth_eth_machwf0r_v1_tt =
              common::access::ro,
                groov::field<"reserved3", bool, 31, 31>,
                groov::field<"actphysel", std::uint8_t, 30, 28>,
-               groov::field<"savlanins", bool, 27, 27>,
+               groov::field<"savlanins", common::bit_flag, 27, 27>,
                groov::field<"tsstssel", std::uint8_t, 26, 25>,
-               groov::field<"macadr64sel", bool, 24, 24>,
-               groov::field<"macadr32sel", bool, 23, 23>,
+               groov::field<"macadr64sel", common::bit_flag, 24, 24>,
+               groov::field<"macadr32sel", common::bit_flag, 23, 23>,
                groov::field<"addmacadrsel", std::uint8_t, 22, 18>,
                groov::field<"reserved2", bool, 17, 17>,
-               groov::field<"rxcoesel", bool, 16, 16>,
+               groov::field<"rxcoesel", common::bit_flag, 16, 16>,
                groov::field<"reserved1", bool, 15, 15>,
-               groov::field<"txcoesel", bool, 14, 14>,
-               groov::field<"eeesel", bool, 13, 13>,
-               groov::field<"tssel", bool, 12, 12>,
+               groov::field<"txcoesel", common::bit_flag, 14, 14>,
+               groov::field<"eeesel", common::bit_flag, 13, 13>,
+               groov::field<"tssel", common::bit_flag, 12, 12>,
                groov::field<"reserved0", std::uint8_t, 11, 10>,
-               groov::field<"arpoffsel", bool, 9, 9>,
-               groov::field<"mmcsel", bool, 8, 8>,
-               groov::field<"mgksel", bool, 7, 7>,
-               groov::field<"rwksel", bool, 6, 6>,
-               groov::field<"smasel", bool, 5, 5>,
-               groov::field<"vlhash", bool, 4, 4>,
-               groov::field<"pcssel", bool, 3, 3>,
-               groov::field<"hdsel", bool, 2, 2>,
-               groov::field<"gmiisel", bool, 1, 1>,
-               groov::field<"miisel", bool, 0, 0>>;
+               groov::field<"arpoffsel", common::bit_flag, 9, 9>,
+               groov::field<"mmcsel", common::bit_flag, 8, 8>,
+               groov::field<"mgksel", common::bit_flag, 7, 7>,
+               groov::field<"rwksel", common::bit_flag, 6, 6>,
+               groov::field<"smasel", common::bit_flag, 5, 5>,
+               groov::field<"vlhash", common::bit_flag, 4, 4>,
+               groov::field<"pcssel", common::bit_flag, 3, 3>,
+               groov::field<"hdsel", common::bit_flag, 2, 2>,
+               groov::field<"gmiisel", common::bit_flag, 1, 1>,
+               groov::field<"miisel", common::bit_flag, 0, 0>>;
 
 // ETH_MACHWF1R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
 template <stdx::ct_string name,
@@ -1738,16 +1738,16 @@ using eth_eth_machwf1r_v0_tt =
                groov::field<"l3l4fnum", std::uint8_t, 30, 27, common::access::ro>,
                groov::field<"reserved2", bool, 26, 26, common::access::ro>,
                groov::field<"hashtblsz", std::uint8_t, 25, 24, common::access::ro>,
-               groov::field<"pouost", bool, 23, 23, common::access::ro>,
+               groov::field<"pouost", common::bit_flag, 23, 23, common::access::ro>,
                groov::field<"reserved1", bool, 22, 22, common::access::ro>,
-               groov::field<"ravsel", bool, 21, 21, common::access::ro>,
-               groov::field<"avsel", bool, 20, 20, common::access::ro>,
-               groov::field<"dbgmema", bool, 19, 19, common::access::ro>,
+               groov::field<"ravsel", common::bit_flag, 21, 21, common::access::ro>,
+               groov::field<"avsel", common::bit_flag, 20, 20, common::access::ro>,
+               groov::field<"dbgmema", common::bit_flag, 19, 19, common::access::ro>,
                groov::field<"tsoen", common::bit_enable, 18, 18, common::access::ro>,
                groov::field<"sphen", common::bit_enable, 17, 17, common::access::ro>,
                groov::field<"dcben", common::bit_enable, 16, 16, common::access::ro>,
                groov::field<"addr64", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"advthword", bool, 13, 13, common::access::ro>,
+               groov::field<"advthword", common::bit_flag, 13, 13, common::access::ro>,
                groov::field<"ptoen", common::bit_enable, 12, 12, common::access::ro>,
                groov::field<"osten", common::bit_enable, 11, 11, common::access::ro>,
                groov::field<"txfifosize", std::uint8_t, 10, 6, common::access::ro>,
@@ -1767,20 +1767,20 @@ using eth_eth_machwf1r_v1_tt =
                groov::field<"l3l4fnum", std::uint8_t, 30, 27>,
                groov::field<"reserved1", bool, 26, 26>,
                groov::field<"hashtblsz", std::uint8_t, 25, 24>,
-               groov::field<"pouost", bool, 23, 23>,
+               groov::field<"pouost", common::bit_flag, 23, 23>,
                groov::field<"reserved0", bool, 22, 22>,
-               groov::field<"ravsel", bool, 21, 21>,
-               groov::field<"avsel", bool, 20, 20>,
-               groov::field<"dbgmema", bool, 19, 19>,
+               groov::field<"ravsel", common::bit_flag, 21, 21>,
+               groov::field<"avsel", common::bit_flag, 20, 20>,
+               groov::field<"dbgmema", common::bit_flag, 19, 19>,
                groov::field<"tsoen", common::bit_enable, 18, 18>,
                groov::field<"sphen", common::bit_enable, 17, 17>,
                groov::field<"dcben", common::bit_enable, 16, 16>,
                groov::field<"addr64", std::uint8_t, 15, 14>,
-               groov::field<"advthword", bool, 13, 13>,
+               groov::field<"advthword", common::bit_flag, 13, 13>,
                groov::field<"ptoen", common::bit_enable, 12, 12>,
                groov::field<"osten", common::bit_enable, 11, 11>,
                groov::field<"txfifosize", std::uint8_t, 10, 6>,
-               groov::field<"spram", bool, 5, 5>,
+               groov::field<"spram", common::bit_flag, 5, 5>,
                groov::field<"rxfifosize", std::uint8_t, 4, 0>>;
 
 // ETH_MACHWF1R: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
@@ -1796,20 +1796,20 @@ using eth_eth_machwf1r_v2_tt =
                groov::field<"l3l4fnum", std::uint8_t, 30, 27, common::access::ro>,
                groov::field<"reserved1", bool, 26, 26, common::access::ro>,
                groov::field<"hashtblsz", std::uint8_t, 25, 24, common::access::ro>,
-               groov::field<"pouost", bool, 23, 23, common::access::ro>,
+               groov::field<"pouost", common::bit_flag, 23, 23, common::access::ro>,
                groov::field<"reserved0", bool, 22, 22, common::access::ro>,
-               groov::field<"ravsel", bool, 21, 21, common::access::ro>,
-               groov::field<"avsel", bool, 20, 20, common::access::ro>,
-               groov::field<"dbgmema", bool, 19, 19, common::access::ro>,
+               groov::field<"ravsel", common::bit_flag, 21, 21, common::access::ro>,
+               groov::field<"avsel", common::bit_flag, 20, 20, common::access::ro>,
+               groov::field<"dbgmema", common::bit_flag, 19, 19, common::access::ro>,
                groov::field<"tsoen", common::bit_enable, 18, 18, common::access::ro>,
                groov::field<"sphen", common::bit_enable, 17, 17, common::access::ro>,
                groov::field<"dcben", common::bit_enable, 16, 16, common::access::ro>,
                groov::field<"addr64", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"advthword", bool, 13, 13, common::access::ro>,
+               groov::field<"advthword", common::bit_flag, 13, 13, common::access::ro>,
                groov::field<"ptoen", common::bit_enable, 12, 12, common::access::ro>,
                groov::field<"osten", common::bit_enable, 11, 11, common::access::ro>,
                groov::field<"txfifosize", std::uint8_t, 10, 6, common::access::ro>,
-               groov::field<"spram", bool, 5, 5, common::access::ro>,
+               groov::field<"spram", common::bit_flag, 5, 5, common::access::ro>,
                groov::field<"rxfifosize", std::uint8_t, 4, 0, common::access::ro>>;
 
 // ETH_MACHWF2R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
@@ -1866,8 +1866,8 @@ using eth_eth_machwf3r_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"dvlan", bool, 5, 5, common::access::ro>,
-               groov::field<"cbtisel", bool, 4, 4, common::access::ro>,
+               groov::field<"dvlan", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"cbtisel", common::bit_flag, 4, 4, common::access::ro>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"nrvf", std::uint8_t, 2, 0, common::access::ro>>;
 
@@ -1882,20 +1882,20 @@ using eth_eth_machwf3r_v1_tt =
              common::access::ro,
                groov::field<"reserved4", std::uint8_t, 31, 30>,
                groov::field<"asp", std::uint8_t, 29, 28>,
-               groov::field<"tbssel", bool, 27, 27>,
-               groov::field<"fpesel", bool, 26, 26>,
+               groov::field<"tbssel", common::bit_flag, 27, 27>,
+               groov::field<"fpesel", common::bit_flag, 26, 26>,
                groov::field<"reserved3", std::uint8_t, 25, 22>,
                groov::field<"estwid", std::uint8_t, 21, 20>,
                groov::field<"estdep", std::uint8_t, 19, 17>,
-               groov::field<"estsel", bool, 16, 16>,
+               groov::field<"estsel", common::bit_flag, 16, 16>,
                groov::field<"reserved2", bool, 15, 15>,
                groov::field<"frpes", std::uint8_t, 14, 13>,
                groov::field<"frpbs", std::uint8_t, 12, 11>,
-               groov::field<"frpsel", bool, 10, 10>,
-               groov::field<"pdupsel", bool, 9, 9>,
+               groov::field<"frpsel", common::bit_flag, 10, 10>,
+               groov::field<"pdupsel", common::bit_flag, 9, 9>,
                groov::field<"reserved1", std::uint8_t, 8, 6>,
-               groov::field<"dvlan", bool, 5, 5>,
-               groov::field<"cbtisel", bool, 4, 4>,
+               groov::field<"dvlan", common::bit_flag, 5, 5>,
+               groov::field<"cbtisel", common::bit_flag, 4, 4>,
                groov::field<"reserved0", bool, 3, 3>,
                groov::field<"nrvf", std::uint8_t, 2, 0>>;
 
@@ -1910,20 +1910,20 @@ using eth_eth_machwf3r_v2_tt =
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"asp", std::uint8_t, 29, 28, common::access::ro>,
-               groov::field<"tbssel", bool, 27, 27, common::access::ro>,
-               groov::field<"fpesel", bool, 26, 26, common::access::ro>,
+               groov::field<"tbssel", common::bit_flag, 27, 27, common::access::ro>,
+               groov::field<"fpesel", common::bit_flag, 26, 26, common::access::ro>,
                groov::field<"reserved3", std::uint8_t, 25, 22, common::access::ro>,
                groov::field<"estwid", std::uint8_t, 21, 20, common::access::ro>,
                groov::field<"estdep", std::uint8_t, 19, 17, common::access::ro>,
-               groov::field<"estsel", bool, 16, 16, common::access::ro>,
+               groov::field<"estsel", common::bit_flag, 16, 16, common::access::ro>,
                groov::field<"reserved2", bool, 15, 15, common::access::ro>,
                groov::field<"frpes", std::uint8_t, 14, 13, common::access::ro>,
                groov::field<"frpbs", std::uint8_t, 12, 11, common::access::ro>,
-               groov::field<"frpsel", bool, 10, 10, common::access::ro>,
-               groov::field<"pdupsel", bool, 9, 9, common::access::ro>,
+               groov::field<"frpsel", common::bit_flag, 10, 10, common::access::ro>,
+               groov::field<"pdupsel", common::bit_flag, 9, 9, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 8, 6, common::access::ro>,
-               groov::field<"dvlan", bool, 5, 5, common::access::ro>,
-               groov::field<"cbtisel", bool, 4, 4, common::access::ro>,
+               groov::field<"dvlan", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"cbtisel", common::bit_flag, 4, 4, common::access::ro>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"nrvf", std::uint8_t, 2, 0, common::access::ro>>;
 
@@ -2001,17 +2001,17 @@ using eth_eth_macisr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"rxstsis", bool, 14, 14, common::access::rc_r>,
-               groov::field<"txstsis", bool, 13, 13, common::access::rc_r>,
-               groov::field<"tsis", bool, 12, 12, common::access::rc_r>,
+               groov::field<"rxstsis", common::bit_flag, 14, 14, common::access::rc_r>,
+               groov::field<"txstsis", common::bit_flag, 13, 13, common::access::rc_r>,
+               groov::field<"tsis", common::bit_flag, 12, 12, common::access::rc_r>,
                groov::field<"reserved2", bool, 11, 11, common::access::ro>,
-               groov::field<"mmctxis", bool, 10, 10, common::access::ro>,
-               groov::field<"mmcrxis", bool, 9, 9, common::access::ro>,
-               groov::field<"mmcis", bool, 8, 8, common::access::ro>,
+               groov::field<"mmctxis", common::bit_flag, 10, 10, common::access::ro>,
+               groov::field<"mmcrxis", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"mmcis", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"lpiis", bool, 5, 5, common::access::ro>,
-               groov::field<"pmtis", bool, 4, 4, common::access::ro>,
-               groov::field<"phyis", bool, 3, 3, common::access::ro>,
+               groov::field<"lpiis", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"pmtis", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"phyis", common::bit_flag, 3, 3, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // ETH_MACISR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
@@ -2024,22 +2024,22 @@ using eth_eth_macisr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"mfris", bool, 20, 20, common::access::ro>,
-               groov::field<"mftis", bool, 19, 19, common::access::ro>,
-               groov::field<"mdiois", bool, 18, 18>,
-               groov::field<"fpeis", bool, 17, 17, common::access::ro>,
+               groov::field<"mfris", common::bit_flag, 20, 20, common::access::ro>,
+               groov::field<"mftis", common::bit_flag, 19, 19, common::access::ro>,
+               groov::field<"mdiois", common::bit_flag, 18, 18>,
+               groov::field<"fpeis", common::bit_flag, 17, 17, common::access::ro>,
                groov::field<"reserved3", std::uint8_t, 16, 15, common::access::ro>,
-               groov::field<"rxstsis", bool, 14, 14>,
-               groov::field<"txstsis", bool, 13, 13>,
-               groov::field<"tsis", bool, 12, 12>,
+               groov::field<"rxstsis", common::bit_flag, 14, 14>,
+               groov::field<"txstsis", common::bit_flag, 13, 13>,
+               groov::field<"tsis", common::bit_flag, 12, 12>,
                groov::field<"reserved2", bool, 11, 11, common::access::ro>,
-               groov::field<"mmctxis", bool, 10, 10, common::access::ro>,
-               groov::field<"mmcrxis", bool, 9, 9, common::access::ro>,
-               groov::field<"mmcis", bool, 8, 8, common::access::ro>,
+               groov::field<"mmctxis", common::bit_flag, 10, 10, common::access::ro>,
+               groov::field<"mmcrxis", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"mmcis", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"lpiis", bool, 5, 5, common::access::ro>,
-               groov::field<"pmtis", bool, 4, 4, common::access::ro>,
-               groov::field<"phyis", bool, 3, 3, common::access::ro>,
+               groov::field<"lpiis", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"pmtis", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"phyis", common::bit_flag, 3, 3, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // ETH_MACISR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
@@ -2052,24 +2052,24 @@ using eth_eth_macisr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"mfris", bool, 20, 20, common::access::ro>,
-               groov::field<"mftis", bool, 19, 19, common::access::ro>,
-               groov::field<"mdiois", bool, 18, 18, common::access::rc_r>,
-               groov::field<"fpeis", bool, 17, 17, common::access::ro>,
+               groov::field<"mfris", common::bit_flag, 20, 20, common::access::ro>,
+               groov::field<"mftis", common::bit_flag, 19, 19, common::access::ro>,
+               groov::field<"mdiois", common::bit_flag, 18, 18, common::access::rc_r>,
+               groov::field<"fpeis", common::bit_flag, 17, 17, common::access::ro>,
                groov::field<"reserved3", std::uint8_t, 16, 15, common::access::ro>,
-               groov::field<"rxstsis", bool, 14, 14, common::access::rc_r>,
-               groov::field<"txstsis", bool, 13, 13, common::access::rc_r>,
-               groov::field<"tsis", bool, 12, 12, common::access::rc_r>,
+               groov::field<"rxstsis", common::bit_flag, 14, 14, common::access::rc_r>,
+               groov::field<"txstsis", common::bit_flag, 13, 13, common::access::rc_r>,
+               groov::field<"tsis", common::bit_flag, 12, 12, common::access::rc_r>,
                groov::field<"reserved2", bool, 11, 11, common::access::ro>,
-               groov::field<"mmctxis", bool, 10, 10, common::access::ro>,
-               groov::field<"mmcrxis", bool, 9, 9, common::access::ro>,
-               groov::field<"mmcis", bool, 8, 8, common::access::ro>,
+               groov::field<"mmctxis", common::bit_flag, 10, 10, common::access::ro>,
+               groov::field<"mmcrxis", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"mmcis", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"lpiis", bool, 5, 5, common::access::ro>,
-               groov::field<"pmtis", bool, 4, 4, common::access::ro>,
-               groov::field<"phyis", bool, 3, 3, common::access::ro>,
+               groov::field<"lpiis", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"pmtis", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"phyis", common::bit_flag, 3, 3, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"rgsmiiis", bool, 0, 0, common::access::ro>>;
+               groov::field<"rgsmiiis", common::bit_flag, 0, 0, common::access::ro>>;
 
 // ETH_MACL3A00R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
@@ -2169,20 +2169,20 @@ using eth_eth_macl3l4c0r_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
-               groov::field<"l4dpim0", bool, 21, 21>,
-               groov::field<"l4dpm0", bool, 20, 20>,
-               groov::field<"l4spim0", bool, 19, 19>,
-               groov::field<"l4spm0", bool, 18, 18>,
+               groov::field<"l4dpim0", common::bit_value, 21, 21>,
+               groov::field<"l4dpm0", common::bit_value, 20, 20>,
+               groov::field<"l4spim0", common::bit_value, 19, 19>,
+               groov::field<"l4spm0", common::bit_value, 18, 18>,
                groov::field<"reserved1", bool, 17, 17, common::access::ro>,
-               groov::field<"l4pen0", bool, 16, 16>,
+               groov::field<"l4pen0", common::bit_value, 16, 16>,
                groov::field<"l3hdbm0", std::uint8_t, 15, 11>,
                groov::field<"l3hsbm0", std::uint8_t, 10, 6>,
-               groov::field<"l3daim0", bool, 5, 5>,
-               groov::field<"l3dam0", bool, 4, 4>,
-               groov::field<"l3saim0", bool, 3, 3>,
-               groov::field<"l3sam0", bool, 2, 2>,
+               groov::field<"l3daim0", common::bit_value, 5, 5>,
+               groov::field<"l3dam0", common::bit_value, 4, 4>,
+               groov::field<"l3saim0", common::bit_value, 3, 3>,
+               groov::field<"l3sam0", common::bit_value, 2, 2>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
-               groov::field<"l3pen0", bool, 0, 0>>;
+               groov::field<"l3pen0", common::bit_value, 0, 0>>;
 
 // ETH_MACL3L4C0R: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -2194,24 +2194,24 @@ using eth_eth_macl3l4c0r_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 29, common::access::ro>,
-               groov::field<"dmchen0", bool, 28, 28>,
+               groov::field<"dmchen0", common::bit_value, 28, 28>,
                groov::field<"reserved3", std::uint8_t, 27, 25, common::access::ro>,
-               groov::field<"dmchn0", bool, 24, 24>,
+               groov::field<"dmchn0", common::bit_value, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
-               groov::field<"l4dpim0", bool, 21, 21>,
-               groov::field<"l4dpm0", bool, 20, 20>,
-               groov::field<"l4spim0", bool, 19, 19>,
-               groov::field<"l4spm0", bool, 18, 18>,
+               groov::field<"l4dpim0", common::bit_value, 21, 21>,
+               groov::field<"l4dpm0", common::bit_value, 20, 20>,
+               groov::field<"l4spim0", common::bit_value, 19, 19>,
+               groov::field<"l4spm0", common::bit_value, 18, 18>,
                groov::field<"reserved1", bool, 17, 17, common::access::ro>,
-               groov::field<"l4pen0", bool, 16, 16>,
+               groov::field<"l4pen0", common::bit_value, 16, 16>,
                groov::field<"l3hdbm0", std::uint8_t, 15, 11>,
                groov::field<"l3hsbm0", std::uint8_t, 10, 6>,
-               groov::field<"l3daim0", bool, 5, 5>,
-               groov::field<"l3dam0", bool, 4, 4>,
-               groov::field<"l3saim0", bool, 3, 3>,
-               groov::field<"l3sam0", bool, 2, 2>,
+               groov::field<"l3daim0", common::bit_value, 5, 5>,
+               groov::field<"l3dam0", common::bit_value, 4, 4>,
+               groov::field<"l3saim0", common::bit_value, 3, 3>,
+               groov::field<"l3sam0", common::bit_value, 2, 2>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
-               groov::field<"l3pen0", bool, 0, 0>>;
+               groov::field<"l3pen0", common::bit_value, 0, 0>>;
 
 // ETH_MACL3L4C1R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
@@ -2223,20 +2223,20 @@ using eth_eth_macl3l4c1r_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
-               groov::field<"l4dpim1", bool, 21, 21>,
-               groov::field<"l4dpm1", bool, 20, 20>,
-               groov::field<"l4spim1", bool, 19, 19>,
-               groov::field<"l4spm1", bool, 18, 18>,
+               groov::field<"l4dpim1", common::bit_value, 21, 21>,
+               groov::field<"l4dpm1", common::bit_value, 20, 20>,
+               groov::field<"l4spim1", common::bit_value, 19, 19>,
+               groov::field<"l4spm1", common::bit_value, 18, 18>,
                groov::field<"reserved1", bool, 17, 17, common::access::ro>,
-               groov::field<"l4pen1", bool, 16, 16>,
+               groov::field<"l4pen1", common::bit_value, 16, 16>,
                groov::field<"l3hdbm1", std::uint8_t, 15, 11>,
                groov::field<"l3hsbm1", std::uint8_t, 10, 6>,
-               groov::field<"l3daim1", bool, 5, 5>,
-               groov::field<"l3dam1", bool, 4, 4>,
-               groov::field<"l3saim1", bool, 3, 3>,
-               groov::field<"l3sam1", bool, 2, 2>,
+               groov::field<"l3daim1", common::bit_value, 5, 5>,
+               groov::field<"l3dam1", common::bit_value, 4, 4>,
+               groov::field<"l3saim1", common::bit_value, 3, 3>,
+               groov::field<"l3sam1", common::bit_value, 2, 2>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
-               groov::field<"l3pen1", bool, 0, 0>>;
+               groov::field<"l3pen1", common::bit_value, 0, 0>>;
 
 // ETH_MACL3L4C1R: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -2248,24 +2248,24 @@ using eth_eth_macl3l4c1r_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 29, common::access::ro>,
-               groov::field<"dmchen1", bool, 28, 28>,
+               groov::field<"dmchen1", common::bit_value, 28, 28>,
                groov::field<"reserved3", std::uint8_t, 27, 25, common::access::ro>,
-               groov::field<"dmchn1", bool, 24, 24>,
+               groov::field<"dmchn1", common::bit_value, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
-               groov::field<"l4dpim1", bool, 21, 21>,
-               groov::field<"l4dpm1", bool, 20, 20>,
-               groov::field<"l4spim1", bool, 19, 19>,
-               groov::field<"l4spm1", bool, 18, 18>,
+               groov::field<"l4dpim1", common::bit_value, 21, 21>,
+               groov::field<"l4dpm1", common::bit_value, 20, 20>,
+               groov::field<"l4spim1", common::bit_value, 19, 19>,
+               groov::field<"l4spm1", common::bit_value, 18, 18>,
                groov::field<"reserved1", bool, 17, 17, common::access::ro>,
-               groov::field<"l4pen1", bool, 16, 16>,
+               groov::field<"l4pen1", common::bit_value, 16, 16>,
                groov::field<"l3hdbm1", std::uint8_t, 15, 11>,
                groov::field<"l3hsbm1", std::uint8_t, 10, 6>,
-               groov::field<"l3daim1", bool, 5, 5>,
-               groov::field<"l3dam1", bool, 4, 4>,
-               groov::field<"l3saim1", bool, 3, 3>,
-               groov::field<"l3sam1", bool, 2, 2>,
+               groov::field<"l3daim1", common::bit_value, 5, 5>,
+               groov::field<"l3dam1", common::bit_value, 4, 4>,
+               groov::field<"l3saim1", common::bit_value, 3, 3>,
+               groov::field<"l3sam1", common::bit_value, 2, 2>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
-               groov::field<"l3pen1", bool, 0, 0>>;
+               groov::field<"l3pen1", common::bit_value, 0, 0>>;
 
 // ETH_MACL4A0R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
@@ -2301,19 +2301,19 @@ using eth_eth_maclcsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 22, common::access::ro>,
-               groov::field<"lpitcse", bool, 21, 21>,
-               groov::field<"lpite", bool, 20, 20>,
-               groov::field<"lpitxa", bool, 19, 19>,
+               groov::field<"lpitcse", common::bit_value, 21, 21>,
+               groov::field<"lpite", common::bit_value, 20, 20>,
+               groov::field<"lpitxa", common::bit_value, 19, 19>,
                groov::field<"reserved2", bool, 18, 18, common::access::ro>,
-               groov::field<"pls", bool, 17, 17>,
+               groov::field<"pls", common::bit_value, 17, 17>,
                groov::field<"lpien", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"rlpist", bool, 9, 9, common::access::ro>,
-               groov::field<"tlpist", bool, 8, 8, common::access::ro>,
+               groov::field<"rlpist", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"tlpist", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"rlpiex", bool, 3, 3, common::access::ro>,
+               groov::field<"rlpiex", common::bit_flag, 3, 3, common::access::ro>,
                groov::field<"rlpien", common::bit_enable, 2, 2, common::access::ro>,
-               groov::field<"tlpiex", bool, 1, 1, common::access::ro>,
+               groov::field<"tlpiex", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"tlpien", common::bit_enable, 0, 0, common::access::ro>>;
 
 // ETH_MACLETR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
@@ -2365,18 +2365,18 @@ using eth_eth_macmdioar_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"pse", bool, 27, 27>,
-               groov::field<"btb", bool, 26, 26>,
+               groov::field<"pse", common::bit_value, 27, 27>,
+               groov::field<"btb", common::bit_value, 26, 26>,
                groov::field<"pa", std::uint8_t, 25, 21>,
                groov::field<"rda", std::uint8_t, 20, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"ntc", std::uint8_t, 14, 12>,
                groov::field<"cr", std::uint8_t, 11, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"skap", bool, 4, 4>,
+               groov::field<"skap", common::bit_value, 4, 4>,
                groov::field<"goc", std::uint8_t, 3, 2>,
                groov::field<"c45e", common::bit_enable, 1, 1>,
-               groov::field<"mb", bool, 0, 0>>;
+               groov::field<"mb", common::bit_value, 0, 0>>;
 
 // ETH_MACMDIOAR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -2388,18 +2388,18 @@ using eth_eth_macmdioar_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"pse", bool, 27, 27>,
-               groov::field<"btb", bool, 26, 26>,
+               groov::field<"pse", common::bit_value, 27, 27>,
+               groov::field<"btb", common::bit_value, 26, 26>,
                groov::field<"pa", std::uint8_t, 25, 21>,
                groov::field<"rda", std::uint8_t, 20, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"ntc", std::uint8_t, 14, 12>,
                groov::field<"cr", std::uint8_t, 11, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"skap", bool, 4, 4>,
+               groov::field<"skap", common::bit_value, 4, 4>,
                groov::field<"goc", std::uint8_t, 3, 2>,
                groov::field<"c45e", common::bit_enable, 1, 1>,
-               groov::field<"gb", bool, 0, 0>>;
+               groov::field<"gb", common::bit_value, 0, 0>>;
 
 // ETH_MACMDIODR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
@@ -2439,14 +2439,14 @@ using eth_eth_macpcsr_v0_tt =
                groov::field<"rwkptr", std::uint8_t, 28, 24, common::access::ro>,
                groov::field<"reserved2", std::uint16_t, 23, 11, common::access::ro>,
                groov::field<"rwkpfe", common::bit_enable, 10, 10>,
-               groov::field<"glblucast", bool, 9, 9>,
+               groov::field<"glblucast", common::bit_value, 9, 9>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"rwkprcvd", bool, 6, 6, common::access::ro>,
-               groov::field<"mgkprcvd", bool, 5, 5, common::access::rc_r>,
+               groov::field<"rwkprcvd", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"mgkprcvd", common::bit_flag, 5, 5, common::access::rc_r>,
                groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
                groov::field<"rwkpkten", common::bit_enable, 2, 2>,
                groov::field<"mgkpkten", common::bit_enable, 1, 1>,
-               groov::field<"pwrdwn", bool, 0, 0>>;
+               groov::field<"pwrdwn", common::bit_value, 0, 0>>;
 
 // ETH_MACPCSR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
 template <stdx::ct_string name,
@@ -2462,14 +2462,14 @@ using eth_eth_macpcsr_v1_tt =
                groov::field<"rwkptr", std::uint8_t, 28, 24, common::access::ro>,
                groov::field<"reserved2", std::uint16_t, 23, 11, common::access::ro>,
                groov::field<"rwkpfe", common::bit_enable, 10, 10>,
-               groov::field<"glblucast", bool, 9, 9>,
+               groov::field<"glblucast", common::bit_value, 9, 9>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"rwkprcvd", bool, 6, 6, common::access::ro>,
-               groov::field<"mgkprcvd", bool, 5, 5>,
+               groov::field<"rwkprcvd", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"mgkprcvd", common::bit_value, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
                groov::field<"rwkpkten", common::bit_enable, 2, 2>,
                groov::field<"mgkpkten", common::bit_enable, 1, 1>,
-               groov::field<"pwrdwn", bool, 0, 0>>;
+               groov::field<"pwrdwn", common::bit_value, 0, 0>>;
 
 // ETH_MACPFR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
@@ -2480,23 +2480,23 @@ using eth_eth_macpfr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ra", bool, 31, 31>,
+               groov::field<"ra", common::bit_value, 31, 31>,
                groov::field<"reserved2", std::uint16_t, 30, 22, common::access::ro>,
-               groov::field<"dntu", bool, 21, 21>,
+               groov::field<"dntu", common::bit_value, 21, 21>,
                groov::field<"ipfe", common::bit_enable, 20, 20>,
                groov::field<"reserved1", std::uint8_t, 19, 17, common::access::ro>,
                groov::field<"vtfe", common::bit_enable, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 11, common::access::ro>,
-               groov::field<"hpf", bool, 10, 10>,
-               groov::field<"saf", bool, 9, 9>,
-               groov::field<"saif", bool, 8, 8>,
+               groov::field<"hpf", common::bit_value, 10, 10>,
+               groov::field<"saf", common::bit_value, 9, 9>,
+               groov::field<"saif", common::bit_value, 8, 8>,
                groov::field<"pcf", std::uint8_t, 7, 6>,
-               groov::field<"dbf", bool, 5, 5>,
-               groov::field<"pm", bool, 4, 4>,
-               groov::field<"daif", bool, 3, 3>,
-               groov::field<"hmc", bool, 2, 2>,
-               groov::field<"huc", bool, 1, 1>,
-               groov::field<"pr", bool, 0, 0>>;
+               groov::field<"dbf", common::bit_value, 5, 5>,
+               groov::field<"pm", common::bit_value, 4, 4>,
+               groov::field<"daif", common::bit_value, 3, 3>,
+               groov::field<"hmc", common::bit_value, 2, 2>,
+               groov::field<"huc", common::bit_value, 1, 1>,
+               groov::field<"pr", common::bit_value, 0, 0>>;
 
 // ETH_MACPHYCSR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -2508,12 +2508,12 @@ using eth_eth_macphycsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
-               groov::field<"lnksts", bool, 19, 19, common::access::ro>,
+               groov::field<"lnksts", common::bit_flag, 19, 19, common::access::ro>,
                groov::field<"lnkspeed", std::uint8_t, 18, 17, common::access::ro>,
-               groov::field<"lnkmod", bool, 16, 16, common::access::ro>,
+               groov::field<"lnkmod", common::bit_flag, 16, 16, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 15, 2, common::access::ro>,
-               groov::field<"lud", bool, 1, 1>,
-               groov::field<"tc", bool, 0, 0>>;
+               groov::field<"lud", common::bit_value, 1, 1>,
+               groov::field<"tc", common::bit_value, 0, 0>>;
 
 // ETH_MACPOCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
 template <stdx::ct_string name,
@@ -2528,8 +2528,8 @@ using eth_eth_macpocr_v0_tt =
                groov::field<"dn", std::uint8_t, 15, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
                groov::field<"drrdis", common::bit_nenable, 6, 6>,
-               groov::field<"apdreqtrig", bool, 5, 5>,
-               groov::field<"asynctrig", bool, 4, 4>,
+               groov::field<"apdreqtrig", common::bit_value, 5, 5>,
+               groov::field<"asynctrig", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"apdreqen", common::bit_enable, 2, 2>,
                groov::field<"asyncen", common::bit_enable, 1, 1>,
@@ -2548,8 +2548,8 @@ using eth_eth_macpocr_v1_tt =
                groov::field<"dn", std::uint8_t, 15, 8>,
                groov::field<"pdrdis", common::bit_nenable, 7, 7>,
                groov::field<"drrdis", common::bit_nenable, 6, 6>,
-               groov::field<"apdreqtrig", bool, 5, 5>,
-               groov::field<"asynctrig", bool, 4, 4>,
+               groov::field<"apdreqtrig", common::bit_value, 5, 5>,
+               groov::field<"asynctrig", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"apdreqen", common::bit_enable, 2, 2>,
                groov::field<"asyncen", common::bit_enable, 1, 1>,
@@ -2566,7 +2566,7 @@ using eth_eth_macppscr_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 7, common::access::ro>,
                groov::field<"trgtmodsel0", std::uint8_t, 6, 5>,
-               groov::field<"ppsen0", bool, 4, 4>,
+               groov::field<"ppsen0", common::bit_value, 4, 4>,
                groov::field<"ppsctrl", std::uint8_t, 3, 0>>;
 
 // ETH_MACPPSCR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 13 more
@@ -2579,11 +2579,11 @@ using eth_eth_macppscr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 29, common::access::ro>,
-               groov::field<"timesel", bool, 28, 28>,
+               groov::field<"timesel", common::bit_value, 28, 28>,
                groov::field<"reserved0", std::uint32_t, 27, 8, common::access::ro>,
-               groov::field<"mcgren0", bool, 7, 7>,
+               groov::field<"mcgren0", common::bit_value, 7, 7>,
                groov::field<"trgtmodsel0", std::uint8_t, 6, 5>,
-               groov::field<"ppsen0", bool, 4, 4>,
+               groov::field<"ppsen0", common::bit_value, 4, 4>,
                groov::field<"ppsctrl", std::uint8_t, 3, 0>>;
 
 // ETH_MACPPSCR_ALTERNATE: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 4 more
@@ -2597,7 +2597,7 @@ using eth_eth_macppscr_alternate_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 7, common::access::ro>,
                groov::field<"trgtmodsel0", std::uint8_t, 6, 5>,
-               groov::field<"ppsen0", bool, 4, 4>,
+               groov::field<"ppsen0", common::bit_value, 4, 4>,
                groov::field<"ppscmd", std::uint8_t, 3, 0>>;
 
 // ETH_MACPPSCR_ALTERNATE: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
@@ -2610,15 +2610,15 @@ using eth_eth_macppscr_alternate_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 29, common::access::ro>,
-               groov::field<"timesel", bool, 28, 28>,
+               groov::field<"timesel", common::bit_value, 28, 28>,
                groov::field<"reserved1", std::uint16_t, 27, 16, common::access::ro>,
-               groov::field<"mcgren1", bool, 15, 15>,
+               groov::field<"mcgren1", common::bit_value, 15, 15>,
                groov::field<"trgtmodsel1", std::uint8_t, 14, 13>,
                groov::field<"reserved0", bool, 12, 12, common::access::ro>,
                groov::field<"ppscmd1", std::uint8_t, 11, 8>,
-               groov::field<"mcgren0", bool, 7, 7>,
+               groov::field<"mcgren0", common::bit_value, 7, 7>,
                groov::field<"trgtmodsel0", std::uint8_t, 6, 5>,
-               groov::field<"ppsen0", bool, 4, 4>,
+               groov::field<"ppsen0", common::bit_value, 4, 4>,
                groov::field<"ppscmd", std::uint8_t, 3, 0>>;
 
 // ETH_MACPPSCR_ALTERNATE1: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
@@ -2631,11 +2631,11 @@ using eth_eth_macppscr_alternate1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 29, common::access::ro>,
-               groov::field<"timesel", bool, 28, 28>,
+               groov::field<"timesel", common::bit_value, 28, 28>,
                groov::field<"reserved0", std::uint32_t, 27, 8, common::access::ro>,
-               groov::field<"mcgren0", bool, 7, 7>,
+               groov::field<"mcgren0", common::bit_value, 7, 7>,
                groov::field<"trgtmodsel0", std::uint8_t, 6, 5>,
-               groov::field<"ppsen0", bool, 4, 4>,
+               groov::field<"ppsen0", common::bit_value, 4, 4>,
                groov::field<"ppscmd", std::uint8_t, 3, 0>>;
 
 // ETH_MACPPSIR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
@@ -2658,7 +2658,7 @@ using eth_eth_macppsttnr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"trgtbusy0", bool, 31, 31>,
+               groov::field<"trgtbusy0", common::bit_value, 31, 31>,
                groov::field<"ttsl0", std::uint32_t, 30, 0>>;
 
 // ETH_MACPPSTTSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
@@ -2716,11 +2716,11 @@ using eth_eth_macqtxfcr_v0_tt =
              common::access::rw,
                groov::field<"pt", std::uint16_t, 31, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 8, common::access::ro>,
-               groov::field<"dzpq", bool, 7, 7>,
+               groov::field<"dzpq", common::bit_value, 7, 7>,
                groov::field<"plt", std::uint8_t, 6, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
                groov::field<"tfe", common::bit_enable, 1, 1>,
-               groov::field<"fcb_bpa", bool, 0, 0>>;
+               groov::field<"fcb_bpa", common::bit_value, 0, 0>>;
 
 // ETH_MACRWKPFR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
@@ -2755,7 +2755,7 @@ using eth_eth_macrxfcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"up", bool, 1, 1>,
+               groov::field<"up", common::bit_value, 1, 1>,
                groov::field<"rfe", common::bit_enable, 0, 0>>;
 
 // ETH_MACRXQC0R: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
@@ -2781,14 +2781,14 @@ using eth_eth_macrxqc1r_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved5", std::uint8_t, 31, 30, common::access::ro>,
-               groov::field<"tbrqe", bool, 29, 29>,
-               groov::field<"omcbcq", bool, 28, 28>,
+               groov::field<"tbrqe", common::bit_value, 29, 29>,
+               groov::field<"omcbcq", common::bit_value, 28, 28>,
                groov::field<"reserved4", bool, 27, 27, common::access::ro>,
-               groov::field<"fprq2", bool, 26, 26>,
-               groov::field<"fprq1", bool, 25, 25>,
-               groov::field<"fprq0", bool, 24, 24>,
+               groov::field<"fprq2", common::bit_value, 26, 26>,
+               groov::field<"fprq1", common::bit_value, 25, 25>,
+               groov::field<"fprq0", common::bit_value, 24, 24>,
                groov::field<"tpqc", std::uint8_t, 23, 22>,
-               groov::field<"tacpqe", bool, 21, 21>,
+               groov::field<"tacpqe", common::bit_value, 21, 21>,
                groov::field<"mcbcqen", common::bit_enable, 20, 20>,
                groov::field<"reserved3", bool, 19, 19, common::access::ro>,
                groov::field<"mcbcq", std::uint8_t, 18, 16>,
@@ -2797,9 +2797,9 @@ using eth_eth_macrxqc1r_v0_tt =
                groov::field<"reserved1", std::uint8_t, 11, 7, common::access::ro>,
                groov::field<"ptpq", std::uint8_t, 6, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"avcpq2", bool, 2, 2>,
-               groov::field<"avcpq1", bool, 1, 1>,
-               groov::field<"avcpq0", bool, 0, 0>>;
+               groov::field<"avcpq2", common::bit_value, 2, 2>,
+               groov::field<"avcpq1", common::bit_value, 1, 1>,
+               groov::field<"avcpq0", common::bit_value, 0, 0>>;
 
 // ETH_MACRXQC2R: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -2824,14 +2824,14 @@ using eth_eth_macrxqcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"vffq", bool, 17, 17>,
-               groov::field<"vffqe", bool, 16, 16>,
+               groov::field<"vffq", common::bit_value, 17, 17>,
+               groov::field<"vffqe", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"mffq", bool, 9, 9>,
-               groov::field<"mffqe", bool, 8, 8>,
+               groov::field<"mffq", common::bit_value, 9, 9>,
+               groov::field<"mffqe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
-               groov::field<"uffq", bool, 1, 1>,
-               groov::field<"uffqe", bool, 0, 0>>;
+               groov::field<"uffq", common::bit_value, 1, 1>,
+               groov::field<"uffqe", common::bit_value, 0, 0>>;
 
 // ETH_MACRXTXSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
@@ -2843,14 +2843,14 @@ using eth_eth_macrxtxsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"rwt", bool, 8, 8, common::access::rc_r>,
+               groov::field<"rwt", common::bit_flag, 8, 8, common::access::rc_r>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"excol", bool, 5, 5, common::access::rc_r>,
-               groov::field<"lcol", bool, 4, 4, common::access::rc_r>,
-               groov::field<"exdef", bool, 3, 3, common::access::rc_r>,
-               groov::field<"lcarr", bool, 2, 2, common::access::rc_r>,
-               groov::field<"ncarr", bool, 1, 1, common::access::rc_r>,
-               groov::field<"tjt", bool, 0, 0, common::access::rc_r>>;
+               groov::field<"excol", common::bit_flag, 5, 5, common::access::rc_r>,
+               groov::field<"lcol", common::bit_flag, 4, 4, common::access::rc_r>,
+               groov::field<"exdef", common::bit_flag, 3, 3, common::access::rc_r>,
+               groov::field<"lcarr", common::bit_flag, 2, 2, common::access::rc_r>,
+               groov::field<"ncarr", common::bit_flag, 1, 1, common::access::rc_r>,
+               groov::field<"tjt", common::bit_flag, 0, 0, common::access::rc_r>>;
 
 // ETH_MACRXTXSR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
 template <stdx::ct_string name,
@@ -2862,14 +2862,14 @@ using eth_eth_macrxtxsr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"rwt", bool, 8, 8>,
+               groov::field<"rwt", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"excol", bool, 5, 5>,
-               groov::field<"lcol", bool, 4, 4>,
-               groov::field<"exdef", bool, 3, 3>,
-               groov::field<"lcarr", bool, 2, 2>,
-               groov::field<"ncarr", bool, 1, 1>,
-               groov::field<"tjt", bool, 0, 0>>;
+               groov::field<"excol", common::bit_value, 5, 5>,
+               groov::field<"lcol", common::bit_value, 4, 4>,
+               groov::field<"exdef", common::bit_value, 3, 3>,
+               groov::field<"lcarr", common::bit_value, 2, 2>,
+               groov::field<"ncarr", common::bit_value, 1, 1>,
+               groov::field<"tjt", common::bit_value, 0, 0>>;
 
 // ETH_MACSPI0R: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
@@ -2951,7 +2951,7 @@ using eth_eth_macstnur_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"addsub", bool, 31, 31>,
+               groov::field<"addsub", common::bit_value, 31, 31>,
                groov::field<"tsss", std::uint32_t, 30, 0>>;
 
 // ETH_MACSTSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
@@ -3010,25 +3010,25 @@ using eth_eth_mactscr_v0_tt =
                groov::field<"reserved4", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"av8021asmen", common::bit_enable, 28, 28>,
                groov::field<"reserved3", std::uint8_t, 27, 25, common::access::ro>,
-               groov::field<"txtsstsm", bool, 24, 24>,
+               groov::field<"txtsstsm", common::bit_value, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 19, common::access::ro>,
-               groov::field<"tsenmacaddr", bool, 18, 18>,
+               groov::field<"tsenmacaddr", common::bit_value, 18, 18>,
                groov::field<"snaptypsel", std::uint8_t, 17, 16>,
-               groov::field<"tsmstrena", bool, 15, 15>,
-               groov::field<"tsevntena", bool, 14, 14>,
-               groov::field<"tsipv4ena", bool, 13, 13>,
-               groov::field<"tsipv6ena", bool, 12, 12>,
-               groov::field<"tsipena", bool, 11, 11>,
-               groov::field<"tsver2ena", bool, 10, 10>,
-               groov::field<"tsctrlssr", bool, 9, 9>,
-               groov::field<"tsenall", bool, 8, 8>,
+               groov::field<"tsmstrena", common::bit_value, 15, 15>,
+               groov::field<"tsevntena", common::bit_value, 14, 14>,
+               groov::field<"tsipv4ena", common::bit_value, 13, 13>,
+               groov::field<"tsipv6ena", common::bit_value, 12, 12>,
+               groov::field<"tsipena", common::bit_value, 11, 11>,
+               groov::field<"tsver2ena", common::bit_value, 10, 10>,
+               groov::field<"tsctrlssr", common::bit_value, 9, 9>,
+               groov::field<"tsenall", common::bit_value, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"tsaddreg", bool, 5, 5>,
+               groov::field<"tsaddreg", common::bit_value, 5, 5>,
                groov::field<"reserved0", bool, 4, 4, common::access::ro>,
-               groov::field<"tsupdt", bool, 3, 3>,
-               groov::field<"tsinit", bool, 2, 2>,
-               groov::field<"tscfupdt", bool, 1, 1>,
-               groov::field<"tsena", bool, 0, 0>>;
+               groov::field<"tsupdt", common::bit_value, 3, 3>,
+               groov::field<"tsinit", common::bit_value, 2, 2>,
+               groov::field<"tscfupdt", common::bit_value, 1, 1>,
+               groov::field<"tsena", common::bit_value, 0, 0>>;
 
 // ETH_MACTSCR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
 template <stdx::ct_string name,
@@ -3041,29 +3041,29 @@ using eth_eth_mactscr_v1_tt =
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"av8021asmen", common::bit_enable, 28, 28>,
-               groov::field<"lita", bool, 27, 27>,
-               groov::field<"ecpd", bool, 26, 26>,
-               groov::field<"epcsl", bool, 25, 25>,
-               groov::field<"txtsstsm", bool, 24, 24>,
+               groov::field<"lita", common::bit_value, 27, 27>,
+               groov::field<"ecpd", common::bit_value, 26, 26>,
+               groov::field<"epcsl", common::bit_value, 25, 25>,
+               groov::field<"txtsstsm", common::bit_value, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 19, common::access::ro>,
-               groov::field<"tsenmacaddr", bool, 18, 18>,
+               groov::field<"tsenmacaddr", common::bit_value, 18, 18>,
                groov::field<"snaptypsel", std::uint8_t, 17, 16>,
-               groov::field<"tsmstrena", bool, 15, 15>,
-               groov::field<"tsevntena", bool, 14, 14>,
-               groov::field<"tsipv4ena", bool, 13, 13>,
-               groov::field<"tsipv6ena", bool, 12, 12>,
-               groov::field<"tsipena", bool, 11, 11>,
-               groov::field<"tsver2ena", bool, 10, 10>,
-               groov::field<"tsctrlssr", bool, 9, 9>,
-               groov::field<"tsenall", bool, 8, 8>,
+               groov::field<"tsmstrena", common::bit_value, 15, 15>,
+               groov::field<"tsevntena", common::bit_value, 14, 14>,
+               groov::field<"tsipv4ena", common::bit_value, 13, 13>,
+               groov::field<"tsipv6ena", common::bit_value, 12, 12>,
+               groov::field<"tsipena", common::bit_value, 11, 11>,
+               groov::field<"tsver2ena", common::bit_value, 10, 10>,
+               groov::field<"tsctrlssr", common::bit_value, 9, 9>,
+               groov::field<"tsenall", common::bit_value, 8, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"ptge", bool, 6, 6>,
-               groov::field<"tsaddreg", bool, 5, 5>,
+               groov::field<"ptge", common::bit_value, 6, 6>,
+               groov::field<"tsaddreg", common::bit_value, 5, 5>,
                groov::field<"reserved0", bool, 4, 4, common::access::ro>,
-               groov::field<"tsupdt", bool, 3, 3>,
-               groov::field<"tsinit", bool, 2, 2>,
-               groov::field<"tscfupdt", bool, 1, 1>,
-               groov::field<"tsena", bool, 0, 0>>;
+               groov::field<"tsupdt", common::bit_value, 3, 3>,
+               groov::field<"tsinit", common::bit_value, 2, 2>,
+               groov::field<"tscfupdt", common::bit_value, 1, 1>,
+               groov::field<"tsena", common::bit_value, 0, 0>>;
 
 // ETH_MACTSCR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -3077,28 +3077,28 @@ using eth_eth_mactscr_v2_tt =
                groov::field<"reserved5", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"av8021asmen", common::bit_enable, 28, 28>,
                groov::field<"reserved4", std::uint8_t, 27, 25, common::access::ro>,
-               groov::field<"txtsstsm", bool, 24, 24>,
+               groov::field<"txtsstsm", common::bit_value, 24, 24>,
                groov::field<"reserved3", std::uint8_t, 23, 21, common::access::ro>,
-               groov::field<"esti", bool, 20, 20>,
+               groov::field<"esti", common::bit_value, 20, 20>,
                groov::field<"reserved2", bool, 19, 19, common::access::ro>,
-               groov::field<"tsenmacaddr", bool, 18, 18>,
+               groov::field<"tsenmacaddr", common::bit_value, 18, 18>,
                groov::field<"snaptypsel", std::uint8_t, 17, 16>,
-               groov::field<"tsmstrena", bool, 15, 15>,
-               groov::field<"tsevntena", bool, 14, 14>,
-               groov::field<"tsipv4ena", bool, 13, 13>,
-               groov::field<"tsipv6ena", bool, 12, 12>,
-               groov::field<"tsipena", bool, 11, 11>,
-               groov::field<"tsver2ena", bool, 10, 10>,
-               groov::field<"tsctrlssr", bool, 9, 9>,
-               groov::field<"tsenall", bool, 8, 8>,
+               groov::field<"tsmstrena", common::bit_value, 15, 15>,
+               groov::field<"tsevntena", common::bit_value, 14, 14>,
+               groov::field<"tsipv4ena", common::bit_value, 13, 13>,
+               groov::field<"tsipv6ena", common::bit_value, 12, 12>,
+               groov::field<"tsipena", common::bit_value, 11, 11>,
+               groov::field<"tsver2ena", common::bit_value, 10, 10>,
+               groov::field<"tsctrlssr", common::bit_value, 9, 9>,
+               groov::field<"tsenall", common::bit_value, 8, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"ptge", bool, 6, 6>,
-               groov::field<"tsaddreg", bool, 5, 5>,
+               groov::field<"ptge", common::bit_value, 6, 6>,
+               groov::field<"tsaddreg", common::bit_value, 5, 5>,
                groov::field<"reserved0", bool, 4, 4, common::access::ro>,
-               groov::field<"tsupdt", bool, 3, 3>,
-               groov::field<"tsinit", bool, 2, 2>,
-               groov::field<"tscfupdt", bool, 1, 1>,
-               groov::field<"tsena", bool, 0, 0>>;
+               groov::field<"tsupdt", common::bit_value, 3, 3>,
+               groov::field<"tsinit", common::bit_value, 2, 2>,
+               groov::field<"tscfupdt", common::bit_value, 1, 1>,
+               groov::field<"tsena", common::bit_value, 0, 0>>;
 
 // ETH_MACTSEACR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
 template <stdx::ct_string name,
@@ -3211,15 +3211,15 @@ using eth_eth_mactssr_v0_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"atsns", std::uint8_t, 29, 25, common::access::ro>,
-               groov::field<"atsstm", bool, 24, 24, common::access::rc_r>,
+               groov::field<"atsstm", common::bit_flag, 24, 24, common::access::rc_r>,
                groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
                groov::field<"atsstn", std::uint8_t, 19, 16, common::access::rc_r>,
-               groov::field<"txtssis", bool, 15, 15, common::access::rc_r>,
+               groov::field<"txtssis", common::bit_flag, 15, 15, common::access::rc_r>,
                groov::field<"reserved0", std::uint16_t, 14, 4, common::access::ro>,
-               groov::field<"tstrgterr0", bool, 3, 3, common::access::rc_r>,
-               groov::field<"auxtstrig", bool, 2, 2, common::access::rc_r>,
-               groov::field<"tstargt0", bool, 1, 1, common::access::rc_r>,
-               groov::field<"tssovf", bool, 0, 0, common::access::rc_r>>;
+               groov::field<"tstrgterr0", common::bit_flag, 3, 3, common::access::rc_r>,
+               groov::field<"auxtstrig", common::bit_flag, 2, 2, common::access::rc_r>,
+               groov::field<"tstargt0", common::bit_flag, 1, 1, common::access::rc_r>,
+               groov::field<"tssovf", common::bit_flag, 0, 0, common::access::rc_r>>;
 
 // ETH_MACTSSR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
 template <stdx::ct_string name,
@@ -3232,15 +3232,15 @@ using eth_eth_mactssr_v1_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"atsns", std::uint8_t, 29, 25, common::access::ro>,
-               groov::field<"atsstm", bool, 24, 24>,
+               groov::field<"atsstm", common::bit_value, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
                groov::field<"atsstn", std::uint8_t, 19, 16>,
-               groov::field<"txtssis", bool, 15, 15>,
+               groov::field<"txtssis", common::bit_value, 15, 15>,
                groov::field<"reserved0", std::uint16_t, 14, 4, common::access::ro>,
-               groov::field<"tstrgterr0", bool, 3, 3>,
-               groov::field<"auxtstrig", bool, 2, 2>,
-               groov::field<"tstargt0", bool, 1, 1>,
-               groov::field<"tssovf", bool, 0, 0>>;
+               groov::field<"tstrgterr0", common::bit_value, 3, 3>,
+               groov::field<"auxtstrig", common::bit_value, 2, 2>,
+               groov::field<"tstargt0", common::bit_value, 1, 1>,
+               groov::field<"tssovf", common::bit_value, 0, 0>>;
 
 // ETH_MACTSSR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -3253,17 +3253,17 @@ using eth_eth_mactssr_v2_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"atsns", std::uint8_t, 29, 25, common::access::ro>,
-               groov::field<"atsstm", bool, 24, 24, common::access::rc_r>,
+               groov::field<"atsstm", common::bit_flag, 24, 24, common::access::rc_r>,
                groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
                groov::field<"atsstn", std::uint8_t, 19, 16, common::access::rc_r>,
-               groov::field<"txtssis", bool, 15, 15, common::access::rc_r>,
+               groov::field<"txtssis", common::bit_flag, 15, 15, common::access::rc_r>,
                groov::field<"reserved0", std::uint16_t, 14, 6, common::access::ro>,
-               groov::field<"tstrgterr1", bool, 5, 5, common::access::rc_r>,
-               groov::field<"tstargt1", bool, 4, 4, common::access::rc_r>,
-               groov::field<"tstrgterr0", bool, 3, 3, common::access::rc_r>,
-               groov::field<"auxtstrig", bool, 2, 2, common::access::rc_r>,
-               groov::field<"tstargt0", bool, 1, 1, common::access::rc_r>,
-               groov::field<"tssovf", bool, 0, 0, common::access::rc_r>>;
+               groov::field<"tstrgterr1", common::bit_flag, 5, 5, common::access::rc_r>,
+               groov::field<"tstargt1", common::bit_flag, 4, 4, common::access::rc_r>,
+               groov::field<"tstrgterr0", common::bit_flag, 3, 3, common::access::rc_r>,
+               groov::field<"auxtstrig", common::bit_flag, 2, 2, common::access::rc_r>,
+               groov::field<"tstargt0", common::bit_flag, 1, 1, common::access::rc_r>,
+               groov::field<"tssovf", common::bit_flag, 0, 0, common::access::rc_r>>;
 
 // ETH_MACTXDTI: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
 template <stdx::ct_string name,
@@ -3286,7 +3286,7 @@ using eth_eth_mactxtssnr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"txtssmis", bool, 31, 31, common::access::ro>,
+               groov::field<"txtssmis", common::bit_flag, 31, 31, common::access::ro>,
                groov::field<"txtsslo", std::uint32_t, 30, 0, common::access::rc_r>>;
 
 // ETH_MACTXTSSNR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
@@ -3298,7 +3298,7 @@ using eth_eth_mactxtssnr_v1_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"txtssmis", bool, 31, 31, common::access::ro>,
+               groov::field<"txtssmis", common::bit_flag, 31, 31, common::access::ro>,
                groov::field<"txtsslo", std::uint32_t, 30, 0>>;
 
 // ETH_MACTXTSSSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
@@ -3345,9 +3345,9 @@ using eth_eth_macvir_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"vlti", bool, 20, 20>,
-               groov::field<"csvl", bool, 19, 19>,
-               groov::field<"vlp", bool, 18, 18>,
+               groov::field<"vlti", common::bit_value, 20, 20>,
+               groov::field<"csvl", common::bit_value, 19, 19>,
+               groov::field<"vlp", common::bit_value, 18, 18>,
                groov::field<"vlc", std::uint8_t, 17, 16>,
                groov::field<"vlt", std::uint16_t, 15, 0>>;
 
@@ -3360,15 +3360,15 @@ using eth_eth_macvir_v1_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"busy", bool, 31, 31, common::access::ro>,
-               groov::field<"rdwr", bool, 30, 30>,
+               groov::field<"busy", common::bit_flag, 31, 31, common::access::ro>,
+               groov::field<"rdwr", common::bit_value, 30, 30>,
                groov::field<"reserved1", std::uint8_t, 29, 25, common::access::ro>,
-               groov::field<"addr", bool, 24, 24>,
+               groov::field<"addr", common::bit_value, 24, 24>,
                groov::field<"reserved0", std::uint8_t, 23, 22, common::access::ro>,
-               groov::field<"cbti", bool, 21, 21>,
-               groov::field<"vlti", bool, 20, 20>,
-               groov::field<"csvl", bool, 19, 19>,
-               groov::field<"vlp", bool, 18, 18>,
+               groov::field<"cbti", common::bit_value, 21, 21>,
+               groov::field<"vlti", common::bit_value, 20, 20>,
+               groov::field<"csvl", common::bit_value, 19, 19>,
+               groov::field<"vlp", common::bit_value, 18, 18>,
                groov::field<"vlc", std::uint8_t, 17, 16>,
                groov::field<"vlt", std::uint16_t, 15, 0>>;
 
@@ -3382,7 +3382,7 @@ using eth_eth_macviralternate_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
-               groov::field<"csvl", bool, 19, 19>,
+               groov::field<"csvl", common::bit_value, 19, 19>,
                groov::field<"reserved0", std::uint8_t, 18, 16, common::access::ro>,
                groov::field<"vlt", std::uint16_t, 15, 0>>;
 
@@ -3421,24 +3421,24 @@ using eth_eth_macvtcr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"eivlrxs", bool, 31, 31>,
+               groov::field<"eivlrxs", common::bit_value, 31, 31>,
                groov::field<"reserved2", bool, 30, 30, common::access::ro>,
                groov::field<"eivls", std::uint8_t, 29, 28>,
-               groov::field<"erivlt", bool, 27, 27>,
-               groov::field<"edvlp", bool, 26, 26>,
-               groov::field<"vthm", bool, 25, 25>,
-               groov::field<"evlrxs", bool, 24, 24>,
+               groov::field<"erivlt", common::bit_value, 27, 27>,
+               groov::field<"edvlp", common::bit_value, 26, 26>,
+               groov::field<"vthm", common::bit_value, 25, 25>,
+               groov::field<"evlrxs", common::bit_value, 24, 24>,
                groov::field<"reserved1", bool, 23, 23, common::access::ro>,
                groov::field<"evls", std::uint8_t, 22, 21>,
-               groov::field<"dovltc", bool, 20, 20>,
-               groov::field<"ersvlm", bool, 19, 19>,
-               groov::field<"esvl", bool, 18, 18>,
-               groov::field<"vtim", bool, 17, 17>,
-               groov::field<"etv", bool, 16, 16>,
+               groov::field<"dovltc", common::bit_value, 20, 20>,
+               groov::field<"ersvlm", common::bit_value, 19, 19>,
+               groov::field<"esvl", common::bit_value, 18, 18>,
+               groov::field<"vtim", common::bit_value, 17, 17>,
+               groov::field<"etv", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 4, common::access::ro>,
                groov::field<"ofs", std::uint8_t, 3, 2>,
-               groov::field<"ct", bool, 1, 1>,
-               groov::field<"ob", bool, 0, 0>>;
+               groov::field<"ct", common::bit_value, 1, 1>,
+               groov::field<"ob", common::bit_value, 0, 0>>;
 
 // ETH_MACVTDR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -3450,13 +3450,13 @@ using eth_eth_macvtdr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 26, common::access::ro>,
-               groov::field<"dmachn", bool, 25, 25>,
+               groov::field<"dmachn", common::bit_value, 25, 25>,
                groov::field<"dmachen", common::bit_enable, 24, 24>,
                groov::field<"reserved0", std::uint8_t, 23, 21, common::access::ro>,
-               groov::field<"erivlt", bool, 20, 20>,
-               groov::field<"ersvlm", bool, 19, 19>,
-               groov::field<"dovltc", bool, 18, 18>,
-               groov::field<"etv", bool, 17, 17>,
+               groov::field<"erivlt", common::bit_value, 20, 20>,
+               groov::field<"ersvlm", common::bit_value, 19, 19>,
+               groov::field<"dovltc", common::bit_value, 18, 18>,
+               groov::field<"etv", common::bit_value, 17, 17>,
                groov::field<"ven", common::bit_enable, 16, 16>,
                groov::field<"vid", std::uint16_t, 15, 0>>;
 
@@ -3469,20 +3469,20 @@ using eth_eth_macvtr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"eivlrxs", bool, 31, 31>,
+               groov::field<"eivlrxs", common::bit_value, 31, 31>,
                groov::field<"reserved1", bool, 30, 30, common::access::ro>,
                groov::field<"eivls", std::uint8_t, 29, 28>,
-               groov::field<"erivlt", bool, 27, 27>,
-               groov::field<"edvlp", bool, 26, 26>,
-               groov::field<"vthm", bool, 25, 25>,
-               groov::field<"evlrxs", bool, 24, 24>,
+               groov::field<"erivlt", common::bit_value, 27, 27>,
+               groov::field<"edvlp", common::bit_value, 26, 26>,
+               groov::field<"vthm", common::bit_value, 25, 25>,
+               groov::field<"evlrxs", common::bit_value, 24, 24>,
                groov::field<"reserved0", bool, 23, 23, common::access::ro>,
                groov::field<"evls", std::uint8_t, 22, 21>,
-               groov::field<"dovltc", bool, 20, 20>,
-               groov::field<"ersvlm", bool, 19, 19>,
-               groov::field<"esvl", bool, 18, 18>,
-               groov::field<"vtim", bool, 17, 17>,
-               groov::field<"etv", bool, 16, 16>,
+               groov::field<"dovltc", common::bit_value, 20, 20>,
+               groov::field<"ersvlm", common::bit_value, 19, 19>,
+               groov::field<"esvl", common::bit_value, 18, 18>,
+               groov::field<"vtim", common::bit_value, 17, 17>,
+               groov::field<"etv", common::bit_value, 16, 16>,
                groov::field<"vl", std::uint16_t, 15, 0>>;
 
 // ETH_MACWJBTR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
@@ -3495,11 +3495,11 @@ using eth_eth_macwjbtr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 25, common::access::ro>,
-               groov::field<"pje", bool, 24, 24>,
+               groov::field<"pje", common::bit_value, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 20, common::access::ro>,
                groov::field<"jto", std::uint8_t, 19, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 9, common::access::ro>,
-               groov::field<"pwe", bool, 8, 8>,
+               groov::field<"pwe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
                groov::field<"wto", std::uint8_t, 3, 0>>;
 
@@ -3513,7 +3513,7 @@ using eth_eth_macwtr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"pwe", bool, 8, 8>,
+               groov::field<"pwe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
                groov::field<"wto", std::uint8_t, 3, 0>>;
 
@@ -3527,13 +3527,13 @@ using eth_eth_mmc_control_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"ucdbc", bool, 8, 8>,
+               groov::field<"ucdbc", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"cntprstlvl", bool, 5, 5>,
+               groov::field<"cntprstlvl", common::bit_value, 5, 5>,
                groov::field<"cntprst", common::bit_reset, 4, 4>,
-               groov::field<"cntfreez", bool, 3, 3>,
-               groov::field<"rstonrd", bool, 2, 2>,
-               groov::field<"cntstopro", bool, 1, 1>,
+               groov::field<"cntfreez", common::bit_value, 3, 3>,
+               groov::field<"rstonrd", common::bit_value, 2, 2>,
+               groov::field<"cntstopro", common::bit_value, 1, 1>,
                groov::field<"cntrst", common::bit_reset, 0, 0>>;
 
 // ETH_MMC_FPE_RX_IMR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 13 more
@@ -3546,10 +3546,10 @@ using eth_eth_mmc_fpe_rx_imr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"fcim", bool, 3, 3>,
-               groov::field<"paocim", bool, 2, 2>,
-               groov::field<"psecim", bool, 1, 1>,
-               groov::field<"paecim", bool, 0, 0>>;
+               groov::field<"fcim", common::bit_value, 3, 3>,
+               groov::field<"paocim", common::bit_value, 2, 2>,
+               groov::field<"psecim", common::bit_value, 1, 1>,
+               groov::field<"paecim", common::bit_value, 0, 0>>;
 
 // ETH_MMC_FPE_RX_ISR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
 template <stdx::ct_string name,
@@ -3561,10 +3561,10 @@ using eth_eth_mmc_fpe_rx_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
-               groov::field<"fcis", bool, 3, 3>,
-               groov::field<"paocis", bool, 2, 2>,
-               groov::field<"psecis", bool, 1, 1>,
-               groov::field<"paecis", bool, 0, 0>>;
+               groov::field<"fcis", common::bit_flag, 3, 3>,
+               groov::field<"paocis", common::bit_flag, 2, 2>,
+               groov::field<"psecis", common::bit_flag, 1, 1>,
+               groov::field<"paecis", common::bit_flag, 0, 0>>;
 
 // ETH_MMC_FPE_RX_ISR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -3576,10 +3576,10 @@ using eth_eth_mmc_fpe_rx_isr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"fcis", bool, 3, 3, common::access::ro>,
-               groov::field<"paocis", bool, 2, 2, common::access::ro>,
-               groov::field<"psecis", bool, 1, 1, common::access::ro>,
-               groov::field<"paecis", bool, 0, 0, common::access::ro>>;
+               groov::field<"fcis", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"paocis", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"psecis", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"paecis", common::bit_flag, 0, 0, common::access::ro>>;
 
 // ETH_MMC_FPE_TX_FCR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
 template <stdx::ct_string name,
@@ -3613,8 +3613,8 @@ using eth_eth_mmc_fpe_tx_imr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"hrcim", bool, 1, 1>,
-               groov::field<"fcim", bool, 0, 0>>;
+               groov::field<"hrcim", common::bit_value, 1, 1>,
+               groov::field<"fcim", common::bit_value, 0, 0>>;
 
 // ETH_MMC_FPE_TX_ISR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
 template <stdx::ct_string name,
@@ -3626,8 +3626,8 @@ using eth_eth_mmc_fpe_tx_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"hrcis", bool, 1, 1>,
-               groov::field<"fcis", bool, 0, 0>>;
+               groov::field<"hrcis", common::bit_flag, 1, 1>,
+               groov::field<"fcis", common::bit_flag, 0, 0>>;
 
 // ETH_MMC_FPE_TX_ISR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -3639,8 +3639,8 @@ using eth_eth_mmc_fpe_tx_isr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"hrcis", bool, 1, 1, common::access::rc_r>,
-               groov::field<"fcis", bool, 0, 0, common::access::rc_r>>;
+               groov::field<"hrcis", common::bit_flag, 1, 1, common::access::rc_r>,
+               groov::field<"fcis", common::bit_flag, 0, 0, common::access::rc_r>>;
 
 // ETH_MMC_RX_INTERRUPT: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
@@ -3652,13 +3652,13 @@ using eth_eth_mmc_rx_interrupt_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"rxlpitrcis", bool, 27, 27, common::access::rc_r>,
-               groov::field<"rxlpiuscis", bool, 26, 26, common::access::rc_r>,
+               groov::field<"rxlpitrcis", common::bit_flag, 27, 27, common::access::rc_r>,
+               groov::field<"rxlpiuscis", common::bit_flag, 26, 26, common::access::rc_r>,
                groov::field<"reserved2", std::uint8_t, 25, 18, common::access::ro>,
-               groov::field<"rxucgpis", bool, 17, 17, common::access::rc_r>,
+               groov::field<"rxucgpis", common::bit_flag, 17, 17, common::access::rc_r>,
                groov::field<"reserved1", std::uint16_t, 16, 7, common::access::ro>,
-               groov::field<"rxalgnerpis", bool, 6, 6, common::access::rc_r>,
-               groov::field<"rxcrcerpis", bool, 5, 5, common::access::rc_r>,
+               groov::field<"rxalgnerpis", common::bit_flag, 6, 6, common::access::rc_r>,
+               groov::field<"rxcrcerpis", common::bit_flag, 5, 5, common::access::rc_r>,
                groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
 
 // ETH_MMC_RX_INTERRUPT: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
@@ -3671,13 +3671,13 @@ using eth_eth_mmc_rx_interrupt_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"rxlpitrcis", bool, 27, 27>,
-               groov::field<"rxlpiuscis", bool, 26, 26>,
+               groov::field<"rxlpitrcis", common::bit_value, 27, 27>,
+               groov::field<"rxlpiuscis", common::bit_value, 26, 26>,
                groov::field<"reserved2", std::uint8_t, 25, 18, common::access::ro>,
-               groov::field<"rxucgpis", bool, 17, 17>,
+               groov::field<"rxucgpis", common::bit_value, 17, 17>,
                groov::field<"reserved1", std::uint16_t, 16, 7, common::access::ro>,
-               groov::field<"rxalgnerpis", bool, 6, 6>,
-               groov::field<"rxcrcerpis", bool, 5, 5>,
+               groov::field<"rxalgnerpis", common::bit_value, 6, 6>,
+               groov::field<"rxcrcerpis", common::bit_value, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
 
 // ETH_MMC_RX_INTERRUPT_MASK: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
@@ -3690,13 +3690,13 @@ using eth_eth_mmc_rx_interrupt_mask_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"rxlpitrcim", bool, 27, 27>,
-               groov::field<"rxlpiuscim", bool, 26, 26>,
+               groov::field<"rxlpitrcim", common::bit_value, 27, 27>,
+               groov::field<"rxlpiuscim", common::bit_value, 26, 26>,
                groov::field<"reserved2", std::uint8_t, 25, 18, common::access::ro>,
-               groov::field<"rxucgpim", bool, 17, 17>,
+               groov::field<"rxucgpim", common::bit_value, 17, 17>,
                groov::field<"reserved1", std::uint16_t, 16, 7, common::access::ro>,
-               groov::field<"rxalgnerpim", bool, 6, 6>,
-               groov::field<"rxcrcerpim", bool, 5, 5>,
+               groov::field<"rxalgnerpim", common::bit_value, 6, 6>,
+               groov::field<"rxcrcerpim", common::bit_value, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
 
 // ETH_MMC_TX_HRCR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
@@ -3731,13 +3731,13 @@ using eth_eth_mmc_tx_interrupt_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"txlpitrcis", bool, 27, 27, common::access::rc_r>,
-               groov::field<"txlpiuscis", bool, 26, 26, common::access::rc_r>,
+               groov::field<"txlpitrcis", common::bit_flag, 27, 27, common::access::rc_r>,
+               groov::field<"txlpiuscis", common::bit_flag, 26, 26, common::access::rc_r>,
                groov::field<"reserved2", std::uint8_t, 25, 22, common::access::ro>,
-               groov::field<"txgpktis", bool, 21, 21, common::access::rc_r>,
+               groov::field<"txgpktis", common::bit_flag, 21, 21, common::access::rc_r>,
                groov::field<"reserved1", std::uint8_t, 20, 16, common::access::ro>,
-               groov::field<"txmcolgpis", bool, 15, 15, common::access::rc_r>,
-               groov::field<"txscolgpis", bool, 14, 14, common::access::rc_r>,
+               groov::field<"txmcolgpis", common::bit_flag, 15, 15, common::access::rc_r>,
+               groov::field<"txscolgpis", common::bit_flag, 14, 14, common::access::rc_r>,
                groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
 
 // ETH_MMC_TX_INTERRUPT: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
@@ -3750,13 +3750,13 @@ using eth_eth_mmc_tx_interrupt_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"txlpitrcis", bool, 27, 27>,
-               groov::field<"txlpiuscis", bool, 26, 26>,
+               groov::field<"txlpitrcis", common::bit_value, 27, 27>,
+               groov::field<"txlpiuscis", common::bit_value, 26, 26>,
                groov::field<"reserved2", std::uint8_t, 25, 22, common::access::ro>,
-               groov::field<"txgpktis", bool, 21, 21>,
+               groov::field<"txgpktis", common::bit_value, 21, 21>,
                groov::field<"reserved1", std::uint8_t, 20, 16, common::access::ro>,
-               groov::field<"txmcolgpis", bool, 15, 15>,
-               groov::field<"txscolgpis", bool, 14, 14>,
+               groov::field<"txmcolgpis", common::bit_value, 15, 15>,
+               groov::field<"txscolgpis", common::bit_value, 14, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
 
 // ETH_MMC_TX_INTERRUPT_MASK: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 20 more
@@ -3769,13 +3769,13 @@ using eth_eth_mmc_tx_interrupt_mask_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"txlpitrcim", bool, 27, 27>,
-               groov::field<"txlpiuscim", bool, 26, 26>,
+               groov::field<"txlpitrcim", common::bit_value, 27, 27>,
+               groov::field<"txlpiuscim", common::bit_value, 26, 26>,
                groov::field<"reserved2", std::uint8_t, 25, 22, common::access::ro>,
-               groov::field<"txgpktim", bool, 21, 21>,
+               groov::field<"txgpktim", common::bit_value, 21, 21>,
                groov::field<"reserved1", std::uint8_t, 20, 16, common::access::ro>,
-               groov::field<"txmcolgpim", bool, 15, 15>,
-               groov::field<"txscolgpim", bool, 14, 14>,
+               groov::field<"txmcolgpim", common::bit_value, 15, 15>,
+               groov::field<"txscolgpim", common::bit_value, 14, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
 
 // ETH_MTLESTCR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
@@ -3792,11 +3792,11 @@ using eth_eth_mtlestcr_v0_tt =
                groov::field<"reserved1", bool, 11, 11, common::access::ro>,
                groov::field<"tils", std::uint8_t, 10, 8>,
                groov::field<"lcse", std::uint8_t, 7, 6>,
-               groov::field<"dfbs", bool, 5, 5>,
-               groov::field<"ddbf", bool, 4, 4>,
+               groov::field<"dfbs", common::bit_value, 5, 5>,
+               groov::field<"ddbf", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
-               groov::field<"sswl", bool, 1, 1>,
-               groov::field<"eest", bool, 0, 0>>;
+               groov::field<"sswl", common::bit_value, 1, 1>,
+               groov::field<"eest", common::bit_value, 0, 0>>;
 
 // ETH_MTLESTECR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -3820,7 +3820,7 @@ using eth_eth_mtlestfscr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"hbfq", bool, 16, 16, common::access::ro>,
+               groov::field<"hbfq", common::bit_flag, 16, 16, common::access::ro>,
                groov::field<"reserved0", bool, 15, 15, common::access::ro>,
                groov::field<"hbfs", std::uint16_t, 14, 0, common::access::ro>>;
 
@@ -3848,12 +3848,12 @@ using eth_eth_mtlestgclcr_v0_tt =
                groov::field<"reserved2", std::uint32_t, 31, 14, common::access::ro>,
                groov::field<"addr", std::uint8_t, 13, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"dbgb", bool, 5, 5>,
-               groov::field<"dbgm", bool, 4, 4>,
+               groov::field<"dbgb", common::bit_value, 5, 5>,
+               groov::field<"dbgm", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"gcrr", bool, 2, 2>,
-               groov::field<"r1w0", bool, 1, 1>,
-               groov::field<"srwo", bool, 0, 0>>;
+               groov::field<"gcrr", common::bit_value, 2, 2>,
+               groov::field<"r1w0", common::bit_value, 1, 1>,
+               groov::field<"srwo", common::bit_value, 0, 0>>;
 
 // ETH_MTLESTGCLDR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -3876,11 +3876,11 @@ using eth_eth_mtlestier_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cgce", bool, 4, 4>,
-               groov::field<"iehs", bool, 3, 3>,
-               groov::field<"iehf", bool, 2, 2>,
-               groov::field<"iebe", bool, 1, 1>,
-               groov::field<"iecc", bool, 0, 0>>;
+               groov::field<"cgce", common::bit_value, 4, 4>,
+               groov::field<"iehs", common::bit_value, 3, 3>,
+               groov::field<"iehf", common::bit_value, 2, 2>,
+               groov::field<"iebe", common::bit_value, 1, 1>,
+               groov::field<"iecc", common::bit_value, 0, 0>>;
 
 // ETH_MTLESTSCHER: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -3906,13 +3906,13 @@ using eth_eth_mtlestsr_v0_tt =
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"cgsn", std::uint8_t, 19, 16, common::access::ro>,
                groov::field<"btrl", std::uint8_t, 15, 8, common::access::ro>,
-               groov::field<"swol", bool, 7, 7, common::access::ro>,
+               groov::field<"swol", common::bit_flag, 7, 7, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 6, 5, common::access::ro>,
-               groov::field<"cgce", bool, 4, 4>,
-               groov::field<"hlbs", bool, 3, 3, common::access::ro>,
-               groov::field<"hlbf", bool, 2, 2, common::access::ro>,
-               groov::field<"btre", bool, 1, 1>,
-               groov::field<"swlc", bool, 0, 0>>;
+               groov::field<"cgce", common::bit_value, 4, 4>,
+               groov::field<"hlbs", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"hlbf", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"btre", common::bit_value, 1, 1>,
+               groov::field<"swlc", common::bit_value, 0, 0>>;
 
 // ETH_MTLFPEAR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -3936,7 +3936,7 @@ using eth_eth_mtlfpecsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 29, common::access::ro>,
-               groov::field<"hrs", bool, 28, 28>,
+               groov::field<"hrs", common::bit_value, 28, 28>,
                groov::field<"reserved1", std::uint32_t, 27, 10, common::access::ro>,
                groov::field<"pec", std::uint8_t, 9, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
@@ -3952,7 +3952,7 @@ using eth_eth_mtlisr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"q0is", bool, 0, 0, common::access::ro>>;
+               groov::field<"q0is", common::bit_flag, 0, 0, common::access::ro>>;
 
 // ETH_MTLISR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
 template <stdx::ct_string name,
@@ -3964,7 +3964,7 @@ using eth_eth_mtlisr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 1>,
-               groov::field<"q0is", bool, 0, 0>>;
+               groov::field<"q0is", common::bit_flag, 0, 0>>;
 
 // ETH_MTLISR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -3976,10 +3976,10 @@ using eth_eth_mtlisr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 19, common::access::ro>,
-               groov::field<"estis", bool, 18, 18, common::access::ro>,
+               groov::field<"estis", common::bit_flag, 18, 18, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 17, 2, common::access::ro>,
-               groov::field<"q1is", bool, 1, 1, common::access::ro>,
-               groov::field<"q0is", bool, 0, 0, common::access::ro>>;
+               groov::field<"q1is", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"q0is", common::bit_flag, 0, 0, common::access::ro>>;
 
 // ETH_MTLOMR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
@@ -3991,10 +3991,10 @@ using eth_eth_mtlomr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"cntclr", bool, 9, 9>,
+               groov::field<"cntclr", common::bit_value, 9, 9>,
                groov::field<"cntprst", common::bit_reset, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 2, common::access::ro>,
-               groov::field<"dtxsts", bool, 1, 1>,
+               groov::field<"dtxsts", common::bit_value, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // ETH_MTLOMR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
@@ -4007,13 +4007,13 @@ using eth_eth_mtlomr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"cntclr", bool, 9, 9>,
+               groov::field<"cntclr", common::bit_value, 9, 9>,
                groov::field<"cntprst", common::bit_reset, 8, 8>,
                groov::field<"reserved2", bool, 7, 7, common::access::ro>,
                groov::field<"schalg", std::uint8_t, 6, 5>,
                groov::field<"reserved1", std::uint8_t, 4, 3, common::access::ro>,
-               groov::field<"raa", bool, 2, 2>,
-               groov::field<"dtxsts", bool, 1, 1>,
+               groov::field<"raa", common::bit_value, 2, 2>,
+               groov::field<"dtxsts", common::bit_value, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // ETH_MTLQ0ICSR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
@@ -4028,13 +4028,13 @@ using eth_eth_mtlq0icsr_v0_tt =
                groov::field<"reserved3", std::uint8_t, 31, 25, common::access::ro>,
                groov::field<"rxoie", common::bit_enable, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 17, common::access::ro>,
-               groov::field<"rxovfis", bool, 16, 16>,
+               groov::field<"rxovfis", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
                groov::field<"abpsie", common::bit_enable, 9, 9>,
                groov::field<"txuie", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
-               groov::field<"abpsis", bool, 1, 1>,
-               groov::field<"txunfis", bool, 0, 0>>;
+               groov::field<"abpsis", common::bit_value, 1, 1>,
+               groov::field<"txunfis", common::bit_value, 0, 0>>;
 
 // ETH_MTLQICSR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
@@ -4048,11 +4048,11 @@ using eth_eth_mtlqicsr_v0_tt =
                groov::field<"reserved3", std::uint8_t, 31, 25, common::access::ro>,
                groov::field<"rxoie", common::bit_enable, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 17, common::access::ro>,
-               groov::field<"rxovfis", bool, 16, 16>,
+               groov::field<"rxovfis", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 9, common::access::ro>,
                groov::field<"txuie", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-               groov::field<"txunfis", bool, 0, 0>>;
+               groov::field<"txunfis", common::bit_value, 0, 0>>;
 
 // ETH_MTLRXQ0CR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -4064,7 +4064,7 @@ using eth_eth_mtlrxq0cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"rxq_frm_arbit", bool, 3, 3>,
+               groov::field<"rxq_frm_arbit", common::bit_value, 3, 3>,
                groov::field<"rxq_wegt", std::uint8_t, 2, 0>>;
 
 // ETH_MTLRXQ0OMR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
@@ -4082,11 +4082,11 @@ using eth_eth_mtlrxq0omr_v0_tt =
                groov::field<"rfd", std::uint8_t, 16, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 11, common::access::ro>,
                groov::field<"rfa", std::uint8_t, 10, 8>,
-               groov::field<"ehfc", bool, 7, 7>,
-               groov::field<"dis_tcp_ef", bool, 6, 6>,
-               groov::field<"rsf", bool, 5, 5>,
-               groov::field<"fep", bool, 4, 4>,
-               groov::field<"fup", bool, 3, 3>,
+               groov::field<"ehfc", common::bit_value, 7, 7>,
+               groov::field<"dis_tcp_ef", common::bit_value, 6, 6>,
+               groov::field<"rsf", common::bit_value, 5, 5>,
+               groov::field<"fep", common::bit_value, 4, 4>,
+               groov::field<"fup", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
                groov::field<"rtc", std::uint8_t, 1, 0>>;
 
@@ -4100,13 +4100,13 @@ using eth_eth_mtlrxqdmamr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint32_t, 31, 13, common::access::ro>,
-               groov::field<"q1ddmach", bool, 12, 12>,
+               groov::field<"q1ddmach", common::bit_value, 12, 12>,
                groov::field<"reserved2", std::uint8_t, 11, 9, common::access::ro>,
-               groov::field<"q1mdmach", bool, 8, 8>,
+               groov::field<"q1mdmach", common::bit_value, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"q0ddmach", bool, 4, 4>,
+               groov::field<"q0ddmach", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"q0mdmach", bool, 0, 0>>;
+               groov::field<"q0mdmach", common::bit_value, 0, 0>>;
 
 // ETH_MTLRXQDR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
@@ -4123,7 +4123,7 @@ using eth_eth_mtlrxqdr_v0_tt =
                groov::field<"rxqsts", std::uint8_t, 5, 4, common::access::ro>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"rrcsts", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"rwcsts", bool, 0, 0, common::access::ro>>;
+               groov::field<"rwcsts", common::bit_flag, 0, 0, common::access::ro>>;
 
 // ETH_MTLRXQDR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
 template <stdx::ct_string name,
@@ -4140,7 +4140,7 @@ using eth_eth_mtlrxqdr_v1_tt =
                groov::field<"rxqsts", std::uint8_t, 5, 4>,
                groov::field<"reserved0", bool, 3, 3>,
                groov::field<"rrcsts", std::uint8_t, 2, 1>,
-               groov::field<"rwcsts", bool, 0, 0>>;
+               groov::field<"rwcsts", common::bit_flag, 0, 0>>;
 
 // ETH_MTLRXQMPOCR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
@@ -4152,10 +4152,10 @@ using eth_eth_mtlrxqmpocr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"miscntovf", bool, 27, 27, common::access::rc_r>,
+               groov::field<"miscntovf", common::bit_flag, 27, 27, common::access::rc_r>,
                groov::field<"mispktcnt", std::uint16_t, 26, 16, common::access::rc_r>,
                groov::field<"reserved0", std::uint8_t, 15, 12, common::access::ro>,
-               groov::field<"ovfcntovf", bool, 11, 11, common::access::rc_r>,
+               groov::field<"ovfcntovf", common::bit_flag, 11, 11, common::access::rc_r>,
                groov::field<"ovfpktcnt", std::uint16_t, 10, 0, common::access::rc_r>>;
 
 // ETH_MTLRXQMPOCR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
@@ -4168,10 +4168,10 @@ using eth_eth_mtlrxqmpocr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"miscntovf", bool, 27, 27>,
+               groov::field<"miscntovf", common::bit_value, 27, 27>,
                groov::field<"mispktcnt", std::uint16_t, 26, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 12, common::access::ro>,
-               groov::field<"ovfcntovf", bool, 11, 11>,
+               groov::field<"ovfcntovf", common::bit_value, 11, 11>,
                groov::field<"ovfpktcnt", std::uint16_t, 10, 0>>;
 
 // ETH_MTLRXQOMR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
@@ -4186,10 +4186,10 @@ using eth_eth_mtlrxqomr_v0_tt =
                groov::field<"reserved2", std::uint16_t, 31, 23, common::access::ro>,
                groov::field<"rqs", std::uint8_t, 22, 20, common::access::ro>,
                groov::field<"reserved1", std::uint16_t, 19, 7, common::access::ro>,
-               groov::field<"dis_tcp_ef", bool, 6, 6>,
-               groov::field<"rsf", bool, 5, 5>,
-               groov::field<"fep", bool, 4, 4>,
-               groov::field<"fup", bool, 3, 3>,
+               groov::field<"dis_tcp_ef", common::bit_value, 6, 6>,
+               groov::field<"rsf", common::bit_value, 5, 5>,
+               groov::field<"fep", common::bit_value, 4, 4>,
+               groov::field<"fup", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
                groov::field<"rtc", std::uint8_t, 1, 0>>;
 
@@ -4206,8 +4206,8 @@ using eth_eth_mtltbscr_v0_tt =
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
                groov::field<"legos", std::uint8_t, 6, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
-               groov::field<"leov", bool, 1, 1>,
-               groov::field<"estm", bool, 0, 0>>;
+               groov::field<"leov", common::bit_value, 1, 1>,
+               groov::field<"estm", common::bit_value, 0, 0>>;
 
 // ETH_MTLTXQ0ESR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -4235,8 +4235,8 @@ using eth_eth_mtltxq0omr_v0_tt =
                groov::field<"reserved0", std::uint16_t, 15, 7, common::access::ro>,
                groov::field<"ttc", std::uint8_t, 6, 4>,
                groov::field<"txqen", std::uint8_t, 3, 2>,
-               groov::field<"tsf", bool, 1, 1>,
-               groov::field<"ftq", bool, 0, 0>>;
+               groov::field<"tsf", common::bit_value, 1, 1>,
+               groov::field<"ftq", common::bit_value, 0, 0>>;
 
 // ETH_MTLTXQ0QWR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
 template <stdx::ct_string name,
@@ -4261,8 +4261,8 @@ using eth_eth_mtltxq1ecr_v0_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
                groov::field<"slc", std::uint8_t, 6, 4>,
-               groov::field<"cc", bool, 3, 3>,
-               groov::field<"avalg", bool, 2, 2>,
+               groov::field<"cc", common::bit_value, 3, 3>,
+               groov::field<"avalg", common::bit_value, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // ETH_MTLTXQ1HCR: stm32n645::ETH, stm32n645::ETH_S, stm32n647::ETH and 5 more
@@ -4327,11 +4327,11 @@ using eth_eth_mtltxqdr_v0_tt =
                groov::field<"reserved1", bool, 19, 19, common::access::ro>,
                groov::field<"ptxq", std::uint8_t, 18, 16, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 15, 6, common::access::ro>,
-               groov::field<"txstsfsts", bool, 5, 5, common::access::ro>,
-               groov::field<"txqsts", bool, 4, 4, common::access::ro>,
-               groov::field<"twcsts", bool, 3, 3, common::access::ro>,
+               groov::field<"txstsfsts", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"txqsts", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"twcsts", common::bit_flag, 3, 3, common::access::ro>,
                groov::field<"trcsts", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"txqpaused", bool, 0, 0, common::access::ro>>;
+               groov::field<"txqpaused", common::bit_flag, 0, 0, common::access::ro>>;
 
 // ETH_MTLTXQDR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
 template <stdx::ct_string name,
@@ -4347,11 +4347,11 @@ using eth_eth_mtltxqdr_v1_tt =
                groov::field<"reserved1", bool, 19, 19>,
                groov::field<"ptxq", std::uint8_t, 18, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 6>,
-               groov::field<"txstsfsts", bool, 5, 5>,
-               groov::field<"txqsts", bool, 4, 4>,
-               groov::field<"twcsts", bool, 3, 3>,
+               groov::field<"txstsfsts", common::bit_flag, 5, 5>,
+               groov::field<"txqsts", common::bit_flag, 4, 4>,
+               groov::field<"twcsts", common::bit_flag, 3, 3>,
                groov::field<"trcsts", std::uint8_t, 2, 1>,
-               groov::field<"txqpaused", bool, 0, 0>>;
+               groov::field<"txqpaused", common::bit_flag, 0, 0>>;
 
 // ETH_MTLTXQOMR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 15 more
 template <stdx::ct_string name,
@@ -4367,8 +4367,8 @@ using eth_eth_mtltxqomr_v0_tt =
                groov::field<"reserved0", std::uint16_t, 15, 7, common::access::ro>,
                groov::field<"ttc", std::uint8_t, 6, 4>,
                groov::field<"txqen", std::uint8_t, 3, 2, common::access::ro>,
-               groov::field<"tsf", bool, 1, 1>,
-               groov::field<"ftq", bool, 0, 0>>;
+               groov::field<"tsf", common::bit_value, 1, 1>,
+               groov::field<"ftq", common::bit_value, 0, 0>>;
 
 // ETH_MTLTXQUR: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
 template <stdx::ct_string name,
@@ -4380,7 +4380,7 @@ using eth_eth_mtltxqur_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"ufcntovf", bool, 11, 11, common::access::rc_r>,
+               groov::field<"ufcntovf", common::bit_flag, 11, 11, common::access::rc_r>,
                groov::field<"uffrmcnt", std::uint16_t, 10, 0, common::access::rc_r>>;
 
 // ETH_MTLTXQUR: stm32h5e4::ETH, stm32h5e4::ETH_S, stm32h5e5::ETH and 5 more
@@ -4393,7 +4393,7 @@ using eth_eth_mtltxqur_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"ufcntovf", bool, 11, 11>,
+               groov::field<"ufcntovf", common::bit_value, 11, 11>,
                groov::field<"uffrmcnt", std::uint16_t, 10, 0>>;
 
 // ETH_RX_ALIGNMENT_ERROR_PACKETS: stm32h563::ETH, stm32h563::SEC_ETH, stm32h573::ETH and 12 more
@@ -4725,7 +4725,7 @@ using eth_maca0hr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"mo", bool, 31, 31, common::access::ro>,
+               groov::field<"mo", common::bit_flag, 31, 31, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 30, 16, common::access::ro>,
                groov::field<"maca0h", std::uint16_t, 15, 0>>;
 
@@ -4760,8 +4760,8 @@ using eth_maca1hr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ae", bool, 31, 31>,
-               groov::field<"sa", bool, 30, 30>,
+               groov::field<"ae", common::bit_value, 31, 31>,
+               groov::field<"sa", common::bit_value, 30, 30>,
                groov::field<"mbc", std::uint8_t, 29, 24>,
                groov::field<"reserved0", std::uint8_t, 23, 16, common::access::ro>,
                groov::field<"maca1h", std::uint16_t, 15, 0>>;
@@ -4775,8 +4775,8 @@ using eth_maca1hr_v1_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ae", bool, 31, 31>,
-               groov::field<"sa", bool, 30, 30>,
+               groov::field<"ae", common::bit_value, 31, 31>,
+               groov::field<"sa", common::bit_value, 30, 30>,
                groov::field<"mbc", std::uint8_t, 29, 24>,
                groov::field<"reserved0", std::uint8_t, 23, 16, common::access::ro>,
                groov::field<"addrhi", std::uint16_t, 15, 0>>;
@@ -4812,8 +4812,8 @@ using eth_maca2hr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ae", bool, 31, 31>,
-               groov::field<"sa", bool, 30, 30>,
+               groov::field<"ae", common::bit_value, 31, 31>,
+               groov::field<"sa", common::bit_value, 30, 30>,
                groov::field<"mbc", std::uint8_t, 29, 24>,
                groov::field<"reserved0", std::uint8_t, 23, 16, common::access::ro>,
                groov::field<"eth_maca2hr", std::uint16_t, 15, 0>>;
@@ -4827,8 +4827,8 @@ using eth_maca2hr_v1_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ae", bool, 31, 31>,
-               groov::field<"sa", bool, 30, 30>,
+               groov::field<"ae", common::bit_value, 31, 31>,
+               groov::field<"sa", common::bit_value, 30, 30>,
                groov::field<"mbc", std::uint8_t, 29, 24>,
                groov::field<"reserved0", std::uint8_t, 23, 16, common::access::ro>,
                groov::field<"mac2ah", std::uint16_t, 15, 0>>;
@@ -4854,8 +4854,8 @@ using eth_maca3hr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ae", bool, 31, 31>,
-               groov::field<"sa", bool, 30, 30>,
+               groov::field<"ae", common::bit_value, 31, 31>,
+               groov::field<"sa", common::bit_value, 30, 30>,
                groov::field<"mbc", std::uint8_t, 29, 24>,
                groov::field<"reserved0", std::uint8_t, 23, 16, common::access::ro>,
                groov::field<"maca3h", std::uint16_t, 15, 0>>;
@@ -4892,12 +4892,12 @@ using eth_macacr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"atsen3", bool, 7, 7>,
-               groov::field<"atsen2", bool, 6, 6>,
-               groov::field<"atsen1", bool, 5, 5>,
-               groov::field<"atsen0", bool, 4, 4>,
+               groov::field<"atsen3", common::bit_value, 7, 7>,
+               groov::field<"atsen2", common::bit_value, 6, 6>,
+               groov::field<"atsen1", common::bit_value, 5, 5>,
+               groov::field<"atsen0", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"atsfc", bool, 0, 0>>;
+               groov::field<"atsfc", common::bit_value, 0, 0>>;
 
 // MACARPAR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -4943,24 +4943,24 @@ using eth_maccr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"wd", bool, 23, 23>,
-               groov::field<"jd", bool, 22, 22>,
+               groov::field<"wd", common::bit_value, 23, 23>,
+               groov::field<"jd", common::bit_value, 22, 22>,
                groov::field<"reserved3", std::uint8_t, 21, 20, common::access::ro>,
                groov::field<"ifg", std::uint8_t, 19, 17>,
-               groov::field<"csd", bool, 16, 16>,
+               groov::field<"csd", common::bit_value, 16, 16>,
                groov::field<"reserved2", bool, 15, 15, common::access::ro>,
-               groov::field<"fes", bool, 14, 14>,
-               groov::field<"rod", bool, 13, 13>,
-               groov::field<"lm", bool, 12, 12>,
-               groov::field<"dm", bool, 11, 11>,
-               groov::field<"ipco", bool, 10, 10>,
-               groov::field<"rd", bool, 9, 9>,
+               groov::field<"fes", common::bit_value, 14, 14>,
+               groov::field<"rod", common::bit_value, 13, 13>,
+               groov::field<"lm", common::bit_value, 12, 12>,
+               groov::field<"dm", common::bit_value, 11, 11>,
+               groov::field<"ipco", common::bit_value, 10, 10>,
+               groov::field<"rd", common::bit_value, 9, 9>,
                groov::field<"reserved1", bool, 8, 8, common::access::ro>,
-               groov::field<"apcs", bool, 7, 7>,
+               groov::field<"apcs", common::bit_value, 7, 7>,
                groov::field<"bl", std::uint8_t, 6, 5>,
-               groov::field<"dc", bool, 4, 4>,
-               groov::field<"te", bool, 3, 3>,
-               groov::field<"re", bool, 2, 2>,
+               groov::field<"dc", common::bit_value, 4, 4>,
+               groov::field<"te", common::bit_value, 3, 3>,
+               groov::field<"re", common::bit_value, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // MACCR: stm32f215::Ethernet_MAC, stm32f217::Ethernet_MAC, stm32f405::Ethernet_MAC and 20 more
@@ -4973,26 +4973,26 @@ using eth_maccr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved5", std::uint8_t, 31, 26, common::access::ro>,
-               groov::field<"cstf", bool, 25, 25>,
+               groov::field<"cstf", common::bit_value, 25, 25>,
                groov::field<"reserved4", bool, 24, 24, common::access::ro>,
-               groov::field<"wd", bool, 23, 23>,
-               groov::field<"jd", bool, 22, 22>,
+               groov::field<"wd", common::bit_value, 23, 23>,
+               groov::field<"jd", common::bit_value, 22, 22>,
                groov::field<"reserved3", std::uint8_t, 21, 20, common::access::ro>,
                groov::field<"ifg", std::uint8_t, 19, 17>,
-               groov::field<"csd", bool, 16, 16>,
+               groov::field<"csd", common::bit_value, 16, 16>,
                groov::field<"reserved2", bool, 15, 15, common::access::ro>,
-               groov::field<"fes", bool, 14, 14>,
-               groov::field<"rod", bool, 13, 13>,
-               groov::field<"lm", bool, 12, 12>,
-               groov::field<"dm", bool, 11, 11>,
-               groov::field<"ipco", bool, 10, 10>,
-               groov::field<"rd", bool, 9, 9>,
+               groov::field<"fes", common::bit_value, 14, 14>,
+               groov::field<"rod", common::bit_value, 13, 13>,
+               groov::field<"lm", common::bit_value, 12, 12>,
+               groov::field<"dm", common::bit_value, 11, 11>,
+               groov::field<"ipco", common::bit_value, 10, 10>,
+               groov::field<"rd", common::bit_value, 9, 9>,
                groov::field<"reserved1", bool, 8, 8, common::access::ro>,
-               groov::field<"apcs", bool, 7, 7>,
+               groov::field<"apcs", common::bit_value, 7, 7>,
                groov::field<"bl", std::uint8_t, 6, 5>,
-               groov::field<"dc", bool, 4, 4>,
-               groov::field<"te", bool, 3, 3>,
-               groov::field<"re", bool, 2, 2>,
+               groov::field<"dc", common::bit_value, 4, 4>,
+               groov::field<"te", common::bit_value, 3, 3>,
+               groov::field<"re", common::bit_value, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // MACCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -5006,30 +5006,30 @@ using eth_maccr_v2_tt =
              common::access::rw,
                groov::field<"arpen", common::bit_enable, 31, 31>,
                groov::field<"sarc", std::uint8_t, 30, 28>,
-               groov::field<"ipc", bool, 27, 27>,
+               groov::field<"ipc", common::bit_value, 27, 27>,
                groov::field<"ipg", std::uint8_t, 26, 24>,
-               groov::field<"gpslce", bool, 23, 23>,
-               groov::field<"s2kp", bool, 22, 22>,
-               groov::field<"cst", bool, 21, 21>,
-               groov::field<"acs", bool, 20, 20>,
-               groov::field<"wd", bool, 19, 19>,
+               groov::field<"gpslce", common::bit_value, 23, 23>,
+               groov::field<"s2kp", common::bit_value, 22, 22>,
+               groov::field<"cst", common::bit_value, 21, 21>,
+               groov::field<"acs", common::bit_value, 20, 20>,
+               groov::field<"wd", common::bit_value, 19, 19>,
                groov::field<"reserved2", bool, 18, 18, common::access::ro>,
-               groov::field<"jd", bool, 17, 17>,
-               groov::field<"je", bool, 16, 16>,
+               groov::field<"jd", common::bit_value, 17, 17>,
+               groov::field<"je", common::bit_value, 16, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
-               groov::field<"fes", bool, 14, 14>,
-               groov::field<"dm", bool, 13, 13>,
-               groov::field<"lm", bool, 12, 12>,
-               groov::field<"ecrsfd", bool, 11, 11>,
-               groov::field<"do", bool, 10, 10>,
-               groov::field<"dcrs", bool, 9, 9>,
-               groov::field<"dr", bool, 8, 8>,
+               groov::field<"fes", common::bit_value, 14, 14>,
+               groov::field<"dm", common::bit_value, 13, 13>,
+               groov::field<"lm", common::bit_value, 12, 12>,
+               groov::field<"ecrsfd", common::bit_value, 11, 11>,
+               groov::field<"do", common::bit_value, 10, 10>,
+               groov::field<"dcrs", common::bit_value, 9, 9>,
+               groov::field<"dr", common::bit_value, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"bl", std::uint8_t, 6, 5>,
-               groov::field<"dc", bool, 4, 4>,
+               groov::field<"dc", common::bit_value, 4, 4>,
                groov::field<"prelen", std::uint8_t, 3, 2>,
-               groov::field<"te", bool, 1, 1>,
-               groov::field<"re", bool, 0, 0>>;
+               groov::field<"te", common::bit_value, 1, 1>,
+               groov::field<"re", common::bit_value, 0, 0>>;
 
 // MACDBGR: stm32f215::Ethernet_MAC, stm32f217::Ethernet_MAC
 template <stdx::ct_string name,
@@ -5041,22 +5041,22 @@ using eth_macdbgr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved4", std::uint8_t, 31, 26>,
-               groov::field<"tff", bool, 25, 25>,
-               groov::field<"tfne", bool, 24, 24>,
+               groov::field<"tff", common::bit_flag, 25, 25>,
+               groov::field<"tfne", common::bit_flag, 24, 24>,
                groov::field<"reserved3", bool, 23, 23>,
-               groov::field<"tfwa", bool, 22, 22>,
+               groov::field<"tfwa", common::bit_flag, 22, 22>,
                groov::field<"tfrs", std::uint8_t, 21, 20>,
-               groov::field<"mtp", bool, 19, 19>,
+               groov::field<"mtp", common::bit_flag, 19, 19>,
                groov::field<"mtfcs", std::uint8_t, 18, 17>,
-               groov::field<"mmtea", bool, 16, 16>,
+               groov::field<"mmtea", common::bit_flag, 16, 16>,
                groov::field<"reserved2", std::uint8_t, 15, 9>,
-               groov::field<"rffl", bool, 8, 8>,
+               groov::field<"rffl", common::bit_flag, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 6>,
-               groov::field<"rfrcs", bool, 5, 5>,
-               groov::field<"rfwra", bool, 4, 4>,
+               groov::field<"rfrcs", common::bit_flag, 5, 5>,
+               groov::field<"rfwra", common::bit_flag, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 2>,
-               groov::field<"msfrwcs", bool, 1, 1>,
-               groov::field<"mmrpea", bool, 0, 0>>;
+               groov::field<"msfrwcs", common::bit_flag, 1, 1>,
+               groov::field<"mmrpea", common::bit_flag, 0, 0>>;
 
 // MACDBGR: stm32f405::Ethernet_MAC, stm32f407::Ethernet_MAC, stm32f415::Ethernet_MAC and 17 more
 template <stdx::ct_string name,
@@ -5068,12 +5068,12 @@ using eth_macdbgr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 6>,
-               groov::field<"mcfhp", bool, 5, 5>,
-               groov::field<"mcp", bool, 4, 4>,
-               groov::field<"mcf", bool, 3, 3>,
-               groov::field<"ror", bool, 2, 2>,
-               groov::field<"csr", bool, 1, 1>,
-               groov::field<"cr", bool, 0, 0>>;
+               groov::field<"mcfhp", common::bit_flag, 5, 5>,
+               groov::field<"mcp", common::bit_flag, 4, 4>,
+               groov::field<"mcf", common::bit_flag, 3, 3>,
+               groov::field<"ror", common::bit_flag, 2, 2>,
+               groov::field<"csr", common::bit_flag, 1, 1>,
+               groov::field<"cr", common::bit_flag, 0, 0>>;
 
 // MACDBGR: stm32f746::Ethernet_MAC
 template <stdx::ct_string name,
@@ -5085,22 +5085,22 @@ using eth_macdbgr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved4", std::uint8_t, 31, 26>,
-               groov::field<"tff", bool, 25, 25>,
-               groov::field<"tfne", bool, 24, 24>,
+               groov::field<"tff", common::bit_flag, 25, 25>,
+               groov::field<"tfne", common::bit_flag, 24, 24>,
                groov::field<"reserved3", bool, 23, 23>,
-               groov::field<"tfwa", bool, 22, 22>,
+               groov::field<"tfwa", common::bit_flag, 22, 22>,
                groov::field<"tfrs", std::uint8_t, 21, 20>,
-               groov::field<"mtp", bool, 19, 19>,
+               groov::field<"mtp", common::bit_flag, 19, 19>,
                groov::field<"mtfcs", std::uint8_t, 18, 17>,
-               groov::field<"mmtea", bool, 16, 16>,
+               groov::field<"mmtea", common::bit_flag, 16, 16>,
                groov::field<"reserved2", std::uint8_t, 15, 10>,
                groov::field<"rffl", std::uint8_t, 9, 8>,
                groov::field<"reserved1", bool, 7, 7>,
                groov::field<"rfrcs", std::uint8_t, 6, 5>,
-               groov::field<"rfwra", bool, 4, 4>,
+               groov::field<"rfwra", common::bit_flag, 4, 4>,
                groov::field<"reserved0", bool, 3, 3>,
                groov::field<"msfrwcs", std::uint8_t, 2, 1>,
-               groov::field<"mmrpea", bool, 0, 0>>;
+               groov::field<"mmrpea", common::bit_flag, 0, 0>>;
 
 // MACDR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -5113,10 +5113,10 @@ using eth_macdr_v0_tt =
              common::access::ro,
                groov::field<"reserved1", std::uint16_t, 31, 19>,
                groov::field<"tfcsts", std::uint8_t, 18, 17>,
-               groov::field<"tpests", bool, 16, 16>,
+               groov::field<"tpests", common::bit_flag, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 3>,
                groov::field<"rfcfcsts", std::uint8_t, 2, 1>,
-               groov::field<"rpests", bool, 0, 0>>;
+               groov::field<"rpests", common::bit_flag, 0, 0>>;
 
 // MACECR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -5131,9 +5131,9 @@ using eth_macecr_v0_tt =
                groov::field<"eipg", std::uint8_t, 29, 25>,
                groov::field<"eipgen", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 19, common::access::ro>,
-               groov::field<"usp", bool, 18, 18>,
+               groov::field<"usp", common::bit_value, 18, 18>,
                groov::field<"spen", common::bit_enable, 17, 17>,
-               groov::field<"dcrcc", bool, 16, 16>,
+               groov::field<"dcrcc", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"gpsl", std::uint16_t, 13, 0>>;
 
@@ -5148,13 +5148,13 @@ using eth_macfcr_v0_tt =
              common::access::rw,
                groov::field<"pt", std::uint16_t, 31, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 8, common::access::ro>,
-               groov::field<"zqpd", bool, 7, 7>,
+               groov::field<"zqpd", common::bit_value, 7, 7>,
                groov::field<"reserved0", bool, 6, 6, common::access::ro>,
                groov::field<"plt", std::uint8_t, 5, 4>,
-               groov::field<"upfd", bool, 3, 3>,
-               groov::field<"rfce", bool, 2, 2>,
-               groov::field<"tfce", bool, 1, 1>,
-               groov::field<"fcb_bpa", bool, 0, 0>>;
+               groov::field<"upfd", common::bit_value, 3, 3>,
+               groov::field<"rfce", common::bit_value, 2, 2>,
+               groov::field<"tfce", common::bit_value, 1, 1>,
+               groov::field<"fcb_bpa", common::bit_value, 0, 0>>;
 
 // MACFCR: stm32f215::Ethernet_MAC, stm32f217::Ethernet_MAC, stm32f405::Ethernet_MAC and 20 more
 template <stdx::ct_string name,
@@ -5167,13 +5167,13 @@ using eth_macfcr_v1_tt =
              common::access::rw,
                groov::field<"pt", std::uint16_t, 31, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 8, common::access::ro>,
-               groov::field<"zqpd", bool, 7, 7>,
+               groov::field<"zqpd", common::bit_value, 7, 7>,
                groov::field<"reserved0", bool, 6, 6, common::access::ro>,
                groov::field<"plt", std::uint8_t, 5, 4>,
-               groov::field<"upfd", bool, 3, 3>,
-               groov::field<"rfce", bool, 2, 2>,
-               groov::field<"tfce", bool, 1, 1>,
-               groov::field<"fcb", bool, 0, 0>>;
+               groov::field<"upfd", common::bit_value, 3, 3>,
+               groov::field<"rfce", common::bit_value, 2, 2>,
+               groov::field<"tfce", common::bit_value, 1, 1>,
+               groov::field<"fcb", common::bit_value, 0, 0>>;
 
 // MACFFR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 1 more
 template <stdx::ct_string name,
@@ -5184,18 +5184,18 @@ using eth_macffr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ra", bool, 31, 31>,
+               groov::field<"ra", common::bit_value, 31, 31>,
                groov::field<"reserved0", std::uint32_t, 30, 11, common::access::ro>,
-               groov::field<"hpf", bool, 10, 10>,
-               groov::field<"saf", bool, 9, 9>,
-               groov::field<"saif", bool, 8, 8>,
+               groov::field<"hpf", common::bit_value, 10, 10>,
+               groov::field<"saf", common::bit_value, 9, 9>,
+               groov::field<"saif", common::bit_value, 8, 8>,
                groov::field<"pcf", std::uint8_t, 7, 6>,
-               groov::field<"bfd", bool, 5, 5>,
-               groov::field<"pam", bool, 4, 4>,
-               groov::field<"daif", bool, 3, 3>,
-               groov::field<"hm", bool, 2, 2>,
-               groov::field<"hu", bool, 1, 1>,
-               groov::field<"pm", bool, 0, 0>>;
+               groov::field<"bfd", common::bit_value, 5, 5>,
+               groov::field<"pam", common::bit_value, 4, 4>,
+               groov::field<"daif", common::bit_value, 3, 3>,
+               groov::field<"hm", common::bit_value, 2, 2>,
+               groov::field<"hu", common::bit_value, 1, 1>,
+               groov::field<"pm", common::bit_value, 0, 0>>;
 
 // MACFFR: stm32f215::Ethernet_MAC, stm32f217::Ethernet_MAC
 template <stdx::ct_string name,
@@ -5206,19 +5206,19 @@ using eth_macffr_v1_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ra", bool, 31, 31>,
+               groov::field<"ra", common::bit_value, 31, 31>,
                groov::field<"reserved1", std::uint32_t, 30, 11, common::access::ro>,
-               groov::field<"hpf", bool, 10, 10>,
-               groov::field<"saf", bool, 9, 9>,
-               groov::field<"saif", bool, 8, 8>,
+               groov::field<"hpf", common::bit_value, 10, 10>,
+               groov::field<"saf", common::bit_value, 9, 9>,
+               groov::field<"saif", common::bit_value, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
-               groov::field<"pcf", bool, 6, 6>,
-               groov::field<"bfd", bool, 5, 5>,
-               groov::field<"pam", bool, 4, 4>,
-               groov::field<"daif", bool, 3, 3>,
-               groov::field<"hm", bool, 2, 2>,
-               groov::field<"hu", bool, 1, 1>,
-               groov::field<"pm", bool, 0, 0>>;
+               groov::field<"pcf", common::bit_value, 6, 6>,
+               groov::field<"bfd", common::bit_value, 5, 5>,
+               groov::field<"pam", common::bit_value, 4, 4>,
+               groov::field<"daif", common::bit_value, 3, 3>,
+               groov::field<"hm", common::bit_value, 2, 2>,
+               groov::field<"hu", common::bit_value, 1, 1>,
+               groov::field<"pm", common::bit_value, 0, 0>>;
 
 // MACFFR: stm32f405::Ethernet_MAC, stm32f407::Ethernet_MAC, stm32f415::Ethernet_MAC and 17 more
 template <stdx::ct_string name,
@@ -5229,18 +5229,18 @@ using eth_macffr_v2_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ra", bool, 31, 31>,
+               groov::field<"ra", common::bit_value, 31, 31>,
                groov::field<"reserved0", std::uint32_t, 30, 10, common::access::ro>,
-               groov::field<"hpf", bool, 9, 9>,
-               groov::field<"saf", bool, 8, 8>,
-               groov::field<"saif", bool, 7, 7>,
-               groov::field<"pcf", bool, 6, 6>,
-               groov::field<"bfd", bool, 5, 5>,
-               groov::field<"ram", bool, 4, 4>,
-               groov::field<"daif", bool, 3, 3>,
-               groov::field<"hm", bool, 2, 2>,
-               groov::field<"hu", bool, 1, 1>,
-               groov::field<"pm", bool, 0, 0>>;
+               groov::field<"hpf", common::bit_value, 9, 9>,
+               groov::field<"saf", common::bit_value, 8, 8>,
+               groov::field<"saif", common::bit_value, 7, 7>,
+               groov::field<"pcf", common::bit_value, 6, 6>,
+               groov::field<"bfd", common::bit_value, 5, 5>,
+               groov::field<"ram", common::bit_value, 4, 4>,
+               groov::field<"daif", common::bit_value, 3, 3>,
+               groov::field<"hm", common::bit_value, 2, 2>,
+               groov::field<"hu", common::bit_value, 1, 1>,
+               groov::field<"pm", common::bit_value, 0, 0>>;
 
 // MACHT0R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -5300,13 +5300,13 @@ using eth_machwf1r_v0_tt =
                groov::field<"reserved3", bool, 26, 26>,
                groov::field<"hashtblsz", std::uint8_t, 25, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 21>,
-               groov::field<"avsel", bool, 20, 20>,
-               groov::field<"dbgmema", bool, 19, 19>,
+               groov::field<"avsel", common::bit_flag, 20, 20>,
+               groov::field<"dbgmema", common::bit_flag, 19, 19>,
                groov::field<"tsoen", common::bit_enable, 18, 18>,
                groov::field<"sphen", common::bit_enable, 17, 17>,
                groov::field<"dcben", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 14>,
-               groov::field<"advthword", bool, 13, 13>,
+               groov::field<"advthword", common::bit_flag, 13, 13>,
                groov::field<"ptoen", common::bit_enable, 12, 12>,
                groov::field<"osten", common::bit_enable, 11, 11>,
                groov::field<"txfifosize", std::uint8_t, 10, 6>,
@@ -5327,13 +5327,13 @@ using eth_machwf1r_v1_tt =
                groov::field<"reserved2", bool, 26, 26>,
                groov::field<"hashtblsz", std::uint8_t, 25, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 21>,
-               groov::field<"avsel", bool, 20, 20>,
-               groov::field<"dbgmema", bool, 19, 19>,
+               groov::field<"avsel", common::bit_flag, 20, 20>,
+               groov::field<"dbgmema", common::bit_flag, 19, 19>,
                groov::field<"tsoen", common::bit_enable, 18, 18>,
                groov::field<"sphen", common::bit_enable, 17, 17>,
                groov::field<"dcben", common::bit_enable, 16, 16>,
                groov::field<"addr64", std::uint8_t, 15, 14>,
-               groov::field<"advthword", bool, 13, 13>,
+               groov::field<"advthword", common::bit_flag, 13, 13>,
                groov::field<"ptoen", common::bit_enable, 12, 12>,
                groov::field<"osten", common::bit_enable, 11, 11>,
                groov::field<"txfifosize", std::uint8_t, 10, 6>,
@@ -5391,9 +5391,9 @@ using eth_macimr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"tstim", bool, 9, 9>,
+               groov::field<"tstim", common::bit_value, 9, 9>,
                groov::field<"reserved1", std::uint8_t, 8, 4, common::access::ro>,
-               groov::field<"pmtim", bool, 3, 3>,
+               groov::field<"pmtim", common::bit_value, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // MACISR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -5406,17 +5406,17 @@ using eth_macisr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved3", std::uint32_t, 31, 15>,
-               groov::field<"rxstsis", bool, 14, 14>,
-               groov::field<"txstsis", bool, 13, 13>,
-               groov::field<"tsis", bool, 12, 12>,
+               groov::field<"rxstsis", common::bit_flag, 14, 14>,
+               groov::field<"txstsis", common::bit_flag, 13, 13>,
+               groov::field<"tsis", common::bit_flag, 12, 12>,
                groov::field<"reserved2", bool, 11, 11>,
-               groov::field<"mmctxis", bool, 10, 10>,
-               groov::field<"mmcrxis", bool, 9, 9>,
-               groov::field<"mmcis", bool, 8, 8>,
+               groov::field<"mmctxis", common::bit_flag, 10, 10>,
+               groov::field<"mmcrxis", common::bit_flag, 9, 9>,
+               groov::field<"mmcis", common::bit_flag, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 6>,
-               groov::field<"lpiis", bool, 5, 5>,
-               groov::field<"pmtis", bool, 4, 4>,
-               groov::field<"phyis", bool, 3, 3>,
+               groov::field<"lpiis", common::bit_flag, 5, 5>,
+               groov::field<"pmtis", common::bit_flag, 4, 4>,
+               groov::field<"phyis", common::bit_flag, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 0>>;
 
 // MACL3A00R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -5517,20 +5517,20 @@ using eth_macl3l4c0r_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
-               groov::field<"l4dpim0", bool, 21, 21>,
-               groov::field<"l4dpm0", bool, 20, 20>,
-               groov::field<"l4spim0", bool, 19, 19>,
-               groov::field<"l4spm0", bool, 18, 18>,
+               groov::field<"l4dpim0", common::bit_value, 21, 21>,
+               groov::field<"l4dpm0", common::bit_value, 20, 20>,
+               groov::field<"l4spim0", common::bit_value, 19, 19>,
+               groov::field<"l4spm0", common::bit_value, 18, 18>,
                groov::field<"reserved1", bool, 17, 17, common::access::ro>,
-               groov::field<"l4pen0", bool, 16, 16>,
+               groov::field<"l4pen0", common::bit_value, 16, 16>,
                groov::field<"l3hdbm0", std::uint8_t, 15, 11>,
                groov::field<"l3hsbm0", std::uint8_t, 10, 6>,
-               groov::field<"l3daim0", bool, 5, 5>,
-               groov::field<"l3dam0", bool, 4, 4>,
-               groov::field<"l3saim0", bool, 3, 3>,
-               groov::field<"l3sam0", bool, 2, 2>,
+               groov::field<"l3daim0", common::bit_value, 5, 5>,
+               groov::field<"l3dam0", common::bit_value, 4, 4>,
+               groov::field<"l3saim0", common::bit_value, 3, 3>,
+               groov::field<"l3sam0", common::bit_value, 2, 2>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
-               groov::field<"l3pen0", bool, 0, 0>>;
+               groov::field<"l3pen0", common::bit_value, 0, 0>>;
 
 // MACL3L4C1R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -5542,20 +5542,20 @@ using eth_macl3l4c1r_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
-               groov::field<"l4dpim1", bool, 21, 21>,
-               groov::field<"l4dpm1", bool, 20, 20>,
-               groov::field<"l4spim1", bool, 19, 19>,
-               groov::field<"l4spm1", bool, 18, 18>,
+               groov::field<"l4dpim1", common::bit_value, 21, 21>,
+               groov::field<"l4dpm1", common::bit_value, 20, 20>,
+               groov::field<"l4spim1", common::bit_value, 19, 19>,
+               groov::field<"l4spm1", common::bit_value, 18, 18>,
                groov::field<"reserved1", bool, 17, 17, common::access::ro>,
-               groov::field<"l4pen1", bool, 16, 16>,
+               groov::field<"l4pen1", common::bit_value, 16, 16>,
                groov::field<"l3hdbm1", std::uint8_t, 15, 11>,
                groov::field<"l3hsbm1", std::uint8_t, 10, 6>,
-               groov::field<"l3daim1", bool, 5, 5>,
-               groov::field<"l3dam1", bool, 4, 4>,
-               groov::field<"l3saim1", bool, 3, 3>,
-               groov::field<"l3sam1", bool, 2, 2>,
+               groov::field<"l3daim1", common::bit_value, 5, 5>,
+               groov::field<"l3dam1", common::bit_value, 4, 4>,
+               groov::field<"l3saim1", common::bit_value, 3, 3>,
+               groov::field<"l3sam1", common::bit_value, 2, 2>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
-               groov::field<"l3pen1", bool, 0, 0>>;
+               groov::field<"l3pen1", common::bit_value, 0, 0>>;
 
 // MACL4A0R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -5591,19 +5591,19 @@ using eth_maclcsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
-               groov::field<"lpitcse", bool, 21, 21>,
-               groov::field<"lpite", bool, 20, 20>,
-               groov::field<"lpitxa", bool, 19, 19>,
+               groov::field<"lpitcse", common::bit_value, 21, 21>,
+               groov::field<"lpite", common::bit_value, 20, 20>,
+               groov::field<"lpitxa", common::bit_value, 19, 19>,
                groov::field<"plsen", common::bit_enable, 18, 18>,
-               groov::field<"pls", bool, 17, 17>,
+               groov::field<"pls", common::bit_value, 17, 17>,
                groov::field<"lpien", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"rlpist", bool, 9, 9, common::access::ro>,
-               groov::field<"tlpist", bool, 8, 8, common::access::ro>,
+               groov::field<"rlpist", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"tlpist", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"rlpiex", bool, 3, 3, common::access::ro>,
+               groov::field<"rlpiex", common::bit_flag, 3, 3, common::access::ro>,
                groov::field<"rlpien", common::bit_enable, 2, 2, common::access::ro>,
-               groov::field<"tlpiex", bool, 1, 1, common::access::ro>,
+               groov::field<"tlpiex", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"tlpien", common::bit_enable, 0, 0, common::access::ro>>;
 
 // MACLCSR: stm32h742::Ethernet_MAC, stm32h743::Ethernet_MAC, stm32h753::Ethernet_MAC
@@ -5616,18 +5616,18 @@ using eth_maclcsr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"lpite", bool, 20, 20>,
-               groov::field<"lpitxa", bool, 19, 19>,
+               groov::field<"lpite", common::bit_value, 20, 20>,
+               groov::field<"lpitxa", common::bit_value, 19, 19>,
                groov::field<"plsen", common::bit_enable, 18, 18>,
-               groov::field<"pls", bool, 17, 17>,
+               groov::field<"pls", common::bit_value, 17, 17>,
                groov::field<"lpien", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"rlpist", bool, 9, 9, common::access::ro>,
-               groov::field<"tlpist", bool, 8, 8, common::access::ro>,
+               groov::field<"rlpist", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"tlpist", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"rlpiex", bool, 3, 3, common::access::ro>,
+               groov::field<"rlpiex", common::bit_flag, 3, 3, common::access::ro>,
                groov::field<"rlpien", common::bit_enable, 2, 2, common::access::ro>,
-               groov::field<"tlpiex", bool, 1, 1, common::access::ro>,
+               groov::field<"tlpiex", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"tlpien", common::bit_enable, 0, 0, common::access::ro>>;
 
 // MACLETR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -5679,18 +5679,18 @@ using eth_macmdioar_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"pse", bool, 27, 27>,
-               groov::field<"btb", bool, 26, 26>,
+               groov::field<"pse", common::bit_value, 27, 27>,
+               groov::field<"btb", common::bit_value, 26, 26>,
                groov::field<"pa", std::uint8_t, 25, 21>,
                groov::field<"rda", std::uint8_t, 20, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"ntc", std::uint8_t, 14, 12>,
                groov::field<"cr", std::uint8_t, 11, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"skap", bool, 4, 4>,
+               groov::field<"skap", common::bit_value, 4, 4>,
                groov::field<"goc", std::uint8_t, 3, 2>,
                groov::field<"c45e", common::bit_enable, 1, 1>,
-               groov::field<"mb", bool, 0, 0>>;
+               groov::field<"mb", common::bit_value, 0, 0>>;
 
 // MACMDIODR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -5718,8 +5718,8 @@ using eth_macmiiar_v0_tt =
                groov::field<"mr", std::uint8_t, 10, 6>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
                groov::field<"cr", std::uint8_t, 4, 2>,
-               groov::field<"mw", bool, 1, 1>,
-               groov::field<"mb", bool, 0, 0>>;
+               groov::field<"mw", common::bit_value, 1, 1>,
+               groov::field<"mb", common::bit_value, 0, 0>>;
 
 // MACMIIDR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 3 more
 template <stdx::ct_string name,
@@ -5759,14 +5759,14 @@ using eth_macpcsr_v0_tt =
                groov::field<"rwkptr", std::uint8_t, 28, 24>,
                groov::field<"reserved2", std::uint16_t, 23, 11, common::access::ro>,
                groov::field<"rwkpfe", common::bit_enable, 10, 10>,
-               groov::field<"glblucast", bool, 9, 9>,
+               groov::field<"glblucast", common::bit_value, 9, 9>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"rwkprcvd", bool, 6, 6, common::access::ro>,
-               groov::field<"mgkprcvd", bool, 5, 5, common::access::ro>,
+               groov::field<"rwkprcvd", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"mgkprcvd", common::bit_flag, 5, 5, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
                groov::field<"rwkpkten", common::bit_enable, 2, 2>,
                groov::field<"mgkpkten", common::bit_enable, 1, 1>,
-               groov::field<"pwrdwn", bool, 0, 0>>;
+               groov::field<"pwrdwn", common::bit_value, 0, 0>>;
 
 // MACPFR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -5777,23 +5777,23 @@ using eth_macpfr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ra", bool, 31, 31>,
+               groov::field<"ra", common::bit_value, 31, 31>,
                groov::field<"reserved2", std::uint16_t, 30, 22, common::access::ro>,
-               groov::field<"dntu", bool, 21, 21>,
+               groov::field<"dntu", common::bit_value, 21, 21>,
                groov::field<"ipfe", common::bit_enable, 20, 20>,
                groov::field<"reserved1", std::uint8_t, 19, 17, common::access::ro>,
                groov::field<"vtfe", common::bit_enable, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 11, common::access::ro>,
-               groov::field<"hpf", bool, 10, 10>,
-               groov::field<"saf", bool, 9, 9>,
-               groov::field<"saif", bool, 8, 8>,
+               groov::field<"hpf", common::bit_value, 10, 10>,
+               groov::field<"saf", common::bit_value, 9, 9>,
+               groov::field<"saif", common::bit_value, 8, 8>,
                groov::field<"pcf", std::uint8_t, 7, 6>,
-               groov::field<"dbf", bool, 5, 5>,
-               groov::field<"pm", bool, 4, 4>,
-               groov::field<"daif", bool, 3, 3>,
-               groov::field<"hmc", bool, 2, 2>,
-               groov::field<"huc", bool, 1, 1>,
-               groov::field<"pr", bool, 0, 0>>;
+               groov::field<"dbf", common::bit_value, 5, 5>,
+               groov::field<"pm", common::bit_value, 4, 4>,
+               groov::field<"daif", common::bit_value, 3, 3>,
+               groov::field<"hmc", common::bit_value, 2, 2>,
+               groov::field<"huc", common::bit_value, 1, 1>,
+               groov::field<"pr", common::bit_value, 0, 0>>;
 
 // MACPMTCSR: stm32f101::ETHERNET_MAC, stm32f103::ETHERNET_MAC, stm32f107::ETHERNET_MAC and 23 more
 template <stdx::ct_string name,
@@ -5804,16 +5804,16 @@ using eth_macpmtcsr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"wffrpr", bool, 31, 31>,
+               groov::field<"wffrpr", common::bit_value, 31, 31>,
                groov::field<"reserved2", std::uint32_t, 30, 10, common::access::ro>,
-               groov::field<"gu", bool, 9, 9>,
+               groov::field<"gu", common::bit_value, 9, 9>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"wfr", bool, 6, 6>,
-               groov::field<"mpr", bool, 5, 5>,
+               groov::field<"wfr", common::bit_value, 6, 6>,
+               groov::field<"mpr", common::bit_value, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
                groov::field<"wfe", common::bit_enable, 2, 2>,
                groov::field<"mpe", common::bit_enable, 1, 1>,
-               groov::field<"pd", bool, 0, 0>>;
+               groov::field<"pd", common::bit_value, 0, 0>>;
 
 // MACPOCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -5828,8 +5828,8 @@ using eth_macpocr_v0_tt =
                groov::field<"dn", std::uint8_t, 15, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
                groov::field<"drrdis", common::bit_nenable, 6, 6>,
-               groov::field<"apdreqtrig", bool, 5, 5>,
-               groov::field<"asynctrig", bool, 4, 4>,
+               groov::field<"apdreqtrig", common::bit_value, 5, 5>,
+               groov::field<"asynctrig", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"apdreqen", common::bit_enable, 2, 2>,
                groov::field<"asyncen", common::bit_enable, 1, 1>,
@@ -5846,7 +5846,7 @@ using eth_macppscr_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 7, common::access::ro>,
                groov::field<"trgtmodsel0", std::uint8_t, 6, 5>,
-               groov::field<"ppsen0", bool, 4, 4>,
+               groov::field<"ppsen0", common::bit_value, 4, 4>,
                groov::field<"ppsctrl", std::uint8_t, 3, 0>>;
 
 // MACPPSIR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -5869,7 +5869,7 @@ using eth_macppsttnr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"trgtbusy0", bool, 31, 31>,
+               groov::field<"trgtbusy0", common::bit_value, 31, 31>,
                groov::field<"ttsl0", std::uint32_t, 30, 0>>;
 
 // MACPPSTTSR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -5906,11 +5906,11 @@ using eth_macqtxfcr_v0_tt =
              common::access::rw,
                groov::field<"pt", std::uint16_t, 31, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 8, common::access::ro>,
-               groov::field<"dzpq", bool, 7, 7>,
+               groov::field<"dzpq", common::bit_value, 7, 7>,
                groov::field<"plt", std::uint8_t, 6, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
                groov::field<"tfe", common::bit_enable, 1, 1>,
-               groov::field<"fcb_bpa", bool, 0, 0>>;
+               groov::field<"fcb_bpa", common::bit_value, 0, 0>>;
 
 // MACRWKPFR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 11 more
 template <stdx::ct_string name,
@@ -5955,7 +5955,7 @@ using eth_macrxfcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"up", bool, 1, 1>,
+               groov::field<"up", common::bit_value, 1, 1>,
                groov::field<"rfe", common::bit_enable, 0, 0>>;
 
 // MACRXTXSR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -5968,14 +5968,14 @@ using eth_macrxtxsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 9>,
-               groov::field<"rwt", bool, 8, 8>,
+               groov::field<"rwt", common::bit_flag, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6>,
-               groov::field<"excol", bool, 5, 5>,
-               groov::field<"lcol", bool, 4, 4>,
-               groov::field<"exdef", bool, 3, 3>,
-               groov::field<"lcarr", bool, 2, 2>,
-               groov::field<"ncarr", bool, 1, 1>,
-               groov::field<"tjt", bool, 0, 0>>;
+               groov::field<"excol", common::bit_flag, 5, 5>,
+               groov::field<"lcol", common::bit_flag, 4, 4>,
+               groov::field<"exdef", common::bit_flag, 3, 3>,
+               groov::field<"lcarr", common::bit_flag, 2, 2>,
+               groov::field<"ncarr", common::bit_flag, 1, 1>,
+               groov::field<"tjt", common::bit_flag, 0, 0>>;
 
 // MACSPI0R: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -6021,12 +6021,12 @@ using eth_macsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"tsts", bool, 9, 9>,
+               groov::field<"tsts", common::bit_value, 9, 9>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"mmcts", bool, 6, 6>,
-               groov::field<"mmcrs", bool, 5, 5>,
-               groov::field<"mmcs", bool, 4, 4>,
-               groov::field<"pmts", bool, 3, 3>,
+               groov::field<"mmcts", common::bit_value, 6, 6>,
+               groov::field<"mmcrs", common::bit_value, 5, 5>,
+               groov::field<"mmcs", common::bit_value, 4, 4>,
+               groov::field<"pmts", common::bit_value, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // MACSR: stm32f215::Ethernet_MAC, stm32f217::Ethernet_MAC, stm32f405::Ethernet_MAC and 20 more
@@ -6039,12 +6039,12 @@ using eth_macsr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"tsts", bool, 9, 9>,
+               groov::field<"tsts", common::bit_value, 9, 9>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"mmcts", bool, 6, 6, common::access::ro>,
-               groov::field<"mmcrs", bool, 5, 5, common::access::ro>,
-               groov::field<"mmcs", bool, 4, 4, common::access::ro>,
-               groov::field<"pmts", bool, 3, 3, common::access::ro>,
+               groov::field<"mmcts", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"mmcrs", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"mmcs", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"pmts", common::bit_flag, 3, 3, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // MACSSIR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -6082,7 +6082,7 @@ using eth_macstnur_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"addsub", bool, 31, 31>,
+               groov::field<"addsub", common::bit_value, 31, 31>,
                groov::field<"tsss", std::uint32_t, 30, 0>>;
 
 // MACSTSR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -6128,26 +6128,26 @@ using eth_mactscr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 25, common::access::ro>,
-               groov::field<"txtsstsm", bool, 24, 24>,
+               groov::field<"txtsstsm", common::bit_value, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"csc", bool, 19, 19, common::access::ro>,
-               groov::field<"tsenmacaddr", bool, 18, 18>,
+               groov::field<"csc", common::bit_flag, 19, 19, common::access::ro>,
+               groov::field<"tsenmacaddr", common::bit_value, 18, 18>,
                groov::field<"snaptypsel", std::uint8_t, 17, 16>,
-               groov::field<"tsmstrena", bool, 15, 15>,
-               groov::field<"tsevntena", bool, 14, 14>,
-               groov::field<"tsipv4ena", bool, 13, 13>,
-               groov::field<"tsipv6ena", bool, 12, 12>,
-               groov::field<"tsipena", bool, 11, 11>,
-               groov::field<"tsver2ena", bool, 10, 10>,
-               groov::field<"tsctrlssr", bool, 9, 9>,
-               groov::field<"tsenall", bool, 8, 8>,
+               groov::field<"tsmstrena", common::bit_value, 15, 15>,
+               groov::field<"tsevntena", common::bit_value, 14, 14>,
+               groov::field<"tsipv4ena", common::bit_value, 13, 13>,
+               groov::field<"tsipv6ena", common::bit_value, 12, 12>,
+               groov::field<"tsipena", common::bit_value, 11, 11>,
+               groov::field<"tsver2ena", common::bit_value, 10, 10>,
+               groov::field<"tsctrlssr", common::bit_value, 9, 9>,
+               groov::field<"tsenall", common::bit_value, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"tsaddreg", bool, 5, 5>,
+               groov::field<"tsaddreg", common::bit_value, 5, 5>,
                groov::field<"reserved0", bool, 4, 4, common::access::ro>,
-               groov::field<"tsupdt", bool, 3, 3>,
-               groov::field<"tsinit", bool, 2, 2>,
-               groov::field<"tscfupdt", bool, 1, 1>,
-               groov::field<"tsena", bool, 0, 0>>;
+               groov::field<"tsupdt", common::bit_value, 3, 3>,
+               groov::field<"tsinit", common::bit_value, 2, 2>,
+               groov::field<"tscfupdt", common::bit_value, 1, 1>,
+               groov::field<"tsena", common::bit_value, 0, 0>>;
 
 // MACTSEACR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -6204,15 +6204,15 @@ using eth_mactssr_v0_tt =
              common::access::ro,
                groov::field<"reserved2", std::uint8_t, 31, 30>,
                groov::field<"atsns", std::uint8_t, 29, 25>,
-               groov::field<"atsstm", bool, 24, 24>,
+               groov::field<"atsstm", common::bit_flag, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 20>,
                groov::field<"atsstn", std::uint8_t, 19, 16>,
-               groov::field<"txtssis", bool, 15, 15>,
+               groov::field<"txtssis", common::bit_flag, 15, 15>,
                groov::field<"reserved0", std::uint16_t, 14, 4>,
-               groov::field<"tstrgterr0", bool, 3, 3>,
-               groov::field<"auxtstrig", bool, 2, 2>,
-               groov::field<"tstargt0", bool, 1, 1>,
-               groov::field<"tssovf", bool, 0, 0>>;
+               groov::field<"tstrgterr0", common::bit_flag, 3, 3>,
+               groov::field<"auxtstrig", common::bit_flag, 2, 2>,
+               groov::field<"tstargt0", common::bit_flag, 1, 1>,
+               groov::field<"tssovf", common::bit_flag, 0, 0>>;
 
 // MACTXTSSNR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -6223,7 +6223,7 @@ using eth_mactxtssnr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
-               groov::field<"txtssmis", bool, 31, 31>,
+               groov::field<"txtssmis", common::bit_flag, 31, 31>,
                groov::field<"txtsslo", std::uint32_t, 30, 0>>;
 
 // MACTXTSSSR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -6259,9 +6259,9 @@ using eth_macvir_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"vlti", bool, 20, 20>,
-               groov::field<"csvl", bool, 19, 19>,
-               groov::field<"vlp", bool, 18, 18>,
+               groov::field<"vlti", common::bit_value, 20, 20>,
+               groov::field<"csvl", common::bit_value, 19, 19>,
+               groov::field<"vlp", common::bit_value, 18, 18>,
                groov::field<"vlc", std::uint8_t, 17, 16>,
                groov::field<"vlt", std::uint16_t, 15, 0>>;
 
@@ -6275,7 +6275,7 @@ using eth_macvlantr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"vlantc", bool, 16, 16>,
+               groov::field<"vlantc", common::bit_value, 16, 16>,
                groov::field<"vlanti", std::uint16_t, 15, 0>>;
 
 // MACVR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -6300,20 +6300,20 @@ using eth_macvtr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"eivlrxs", bool, 31, 31>,
+               groov::field<"eivlrxs", common::bit_value, 31, 31>,
                groov::field<"reserved1", bool, 30, 30, common::access::ro>,
                groov::field<"eivls", std::uint8_t, 29, 28>,
-               groov::field<"erivlt", bool, 27, 27>,
-               groov::field<"edvlp", bool, 26, 26>,
-               groov::field<"vthm", bool, 25, 25>,
-               groov::field<"evlrxs", bool, 24, 24>,
+               groov::field<"erivlt", common::bit_value, 27, 27>,
+               groov::field<"edvlp", common::bit_value, 26, 26>,
+               groov::field<"vthm", common::bit_value, 25, 25>,
+               groov::field<"evlrxs", common::bit_value, 24, 24>,
                groov::field<"reserved0", bool, 23, 23, common::access::ro>,
                groov::field<"evls", std::uint8_t, 22, 21>,
-               groov::field<"dovltc", bool, 20, 20>,
-               groov::field<"ersvlm", bool, 19, 19>,
-               groov::field<"esvl", bool, 18, 18>,
-               groov::field<"vtim", bool, 17, 17>,
-               groov::field<"etv", bool, 16, 16>,
+               groov::field<"dovltc", common::bit_value, 20, 20>,
+               groov::field<"ersvlm", common::bit_value, 19, 19>,
+               groov::field<"esvl", common::bit_value, 18, 18>,
+               groov::field<"vtim", common::bit_value, 17, 17>,
+               groov::field<"etv", common::bit_value, 16, 16>,
                groov::field<"vl", std::uint16_t, 15, 0>>;
 
 // MACWTR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -6326,7 +6326,7 @@ using eth_macwtr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"pwe", bool, 8, 8>,
+               groov::field<"pwe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
                groov::field<"wto", std::uint8_t, 3, 0>>;
 
@@ -6340,13 +6340,13 @@ using eth_mmc_control_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"ucdbc", bool, 8, 8>,
+               groov::field<"ucdbc", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"cntprstlvl", bool, 5, 5>,
+               groov::field<"cntprstlvl", common::bit_value, 5, 5>,
                groov::field<"cntprst", common::bit_reset, 4, 4>,
-               groov::field<"cntfreez", bool, 3, 3>,
-               groov::field<"rstonrd", bool, 2, 2>,
-               groov::field<"cntstopro", bool, 1, 1>,
+               groov::field<"cntfreez", common::bit_value, 3, 3>,
+               groov::field<"rstonrd", common::bit_value, 2, 2>,
+               groov::field<"cntstopro", common::bit_value, 1, 1>,
                groov::field<"cntrst", common::bit_reset, 0, 0>>;
 
 // MMC_RX_INTERRUPT: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -6359,13 +6359,13 @@ using eth_mmc_rx_interrupt_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved3", std::uint8_t, 31, 28>,
-               groov::field<"rxlpitrcis", bool, 27, 27>,
-               groov::field<"rxlpiuscis", bool, 26, 26>,
+               groov::field<"rxlpitrcis", common::bit_flag, 27, 27>,
+               groov::field<"rxlpiuscis", common::bit_flag, 26, 26>,
                groov::field<"reserved2", std::uint8_t, 25, 18>,
-               groov::field<"rxucgpis", bool, 17, 17>,
+               groov::field<"rxucgpis", common::bit_flag, 17, 17>,
                groov::field<"reserved1", std::uint16_t, 16, 7>,
-               groov::field<"rxalgnerpis", bool, 6, 6>,
-               groov::field<"rxcrcerpis", bool, 5, 5>,
+               groov::field<"rxalgnerpis", common::bit_flag, 6, 6>,
+               groov::field<"rxcrcerpis", common::bit_flag, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 0>>;
 
 // MMC_RX_INTERRUPT_MASK: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -6378,13 +6378,13 @@ using eth_mmc_rx_interrupt_mask_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"rxlpitrcim", bool, 27, 27, common::access::ro>,
-               groov::field<"rxlpiuscim", bool, 26, 26>,
+               groov::field<"rxlpitrcim", common::bit_flag, 27, 27, common::access::ro>,
+               groov::field<"rxlpiuscim", common::bit_value, 26, 26>,
                groov::field<"reserved2", std::uint8_t, 25, 18, common::access::ro>,
-               groov::field<"rxucgpim", bool, 17, 17>,
+               groov::field<"rxucgpim", common::bit_value, 17, 17>,
                groov::field<"reserved1", std::uint16_t, 16, 7, common::access::ro>,
-               groov::field<"rxalgnerpim", bool, 6, 6>,
-               groov::field<"rxcrcerpim", bool, 5, 5>,
+               groov::field<"rxalgnerpim", common::bit_value, 6, 6>,
+               groov::field<"rxcrcerpim", common::bit_value, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
 
 // MMC_TX_INTERRUPT: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -6397,13 +6397,13 @@ using eth_mmc_tx_interrupt_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved3", std::uint8_t, 31, 28>,
-               groov::field<"txlpitrcis", bool, 27, 27>,
-               groov::field<"txlpiuscis", bool, 26, 26>,
+               groov::field<"txlpitrcis", common::bit_flag, 27, 27>,
+               groov::field<"txlpiuscis", common::bit_flag, 26, 26>,
                groov::field<"reserved2", std::uint8_t, 25, 22>,
-               groov::field<"txgpktis", bool, 21, 21>,
+               groov::field<"txgpktis", common::bit_flag, 21, 21>,
                groov::field<"reserved1", std::uint8_t, 20, 16>,
-               groov::field<"txmcolgpis", bool, 15, 15>,
-               groov::field<"txscolgpis", bool, 14, 14>,
+               groov::field<"txmcolgpis", common::bit_flag, 15, 15>,
+               groov::field<"txscolgpis", common::bit_flag, 14, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 0>>;
 
 // MMC_TX_INTERRUPT_MASK: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -6416,13 +6416,13 @@ using eth_mmc_tx_interrupt_mask_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"txlpitrcim", bool, 27, 27, common::access::ro>,
-               groov::field<"txlpiuscim", bool, 26, 26>,
+               groov::field<"txlpitrcim", common::bit_flag, 27, 27, common::access::ro>,
+               groov::field<"txlpiuscim", common::bit_value, 26, 26>,
                groov::field<"reserved2", std::uint8_t, 25, 22, common::access::ro>,
-               groov::field<"txgpktim", bool, 21, 21>,
+               groov::field<"txgpktim", common::bit_value, 21, 21>,
                groov::field<"reserved1", std::uint8_t, 20, 16, common::access::ro>,
-               groov::field<"txmcolgpim", bool, 15, 15>,
-               groov::field<"txscolgpim", bool, 14, 14>,
+               groov::field<"txmcolgpim", common::bit_value, 15, 15>,
+               groov::field<"txscolgpim", common::bit_value, 14, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
 
 // MMCCR: stm32f101::ETHERNET_MMC, stm32f103::ETHERNET_MMC, stm32f107::ETHERNET_MMC
@@ -6434,11 +6434,11 @@ using eth_mmccr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"mcf", bool, 31, 31>,
+               groov::field<"mcf", common::bit_value, 31, 31>,
                groov::field<"reserved0", std::uint32_t, 30, 3, common::access::ro>,
-               groov::field<"ror", bool, 2, 2>,
-               groov::field<"csr", bool, 1, 1>,
-               groov::field<"cr", bool, 0, 0>>;
+               groov::field<"ror", common::bit_value, 2, 2>,
+               groov::field<"csr", common::bit_value, 1, 1>,
+               groov::field<"cr", common::bit_value, 0, 0>>;
 
 // MMCCR: stm32f215::Ethernet_MMC, stm32f217::Ethernet_MMC, stm32f405::Ethernet_MMC and 20 more
 template <stdx::ct_string name,
@@ -6450,12 +6450,12 @@ using eth_mmccr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"mcfhp", bool, 5, 5>,
-               groov::field<"mcp", bool, 4, 4>,
-               groov::field<"mcf", bool, 3, 3>,
-               groov::field<"ror", bool, 2, 2>,
-               groov::field<"csr", bool, 1, 1>,
-               groov::field<"cr", bool, 0, 0>>;
+               groov::field<"mcfhp", common::bit_value, 5, 5>,
+               groov::field<"mcp", common::bit_value, 4, 4>,
+               groov::field<"mcf", common::bit_value, 3, 3>,
+               groov::field<"ror", common::bit_value, 2, 2>,
+               groov::field<"csr", common::bit_value, 1, 1>,
+               groov::field<"cr", common::bit_value, 0, 0>>;
 
 // MMCRFAECR: stm32f101::ETHERNET_MMC, stm32f103::ETHERNET_MMC, stm32f107::ETHERNET_MMC and 23 more
 template <stdx::ct_string name,
@@ -6500,10 +6500,10 @@ using eth_mmcrimr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"rgufm", bool, 17, 17>,
+               groov::field<"rgufm", common::bit_value, 17, 17>,
                groov::field<"reserved1", std::uint16_t, 16, 7, common::access::ro>,
-               groov::field<"rfaem", bool, 6, 6>,
-               groov::field<"rfcem", bool, 5, 5>,
+               groov::field<"rfaem", common::bit_value, 6, 6>,
+               groov::field<"rfcem", common::bit_value, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
 
 // MMCRIR: stm32f101::ETHERNET_MMC, stm32f103::ETHERNET_MMC, stm32f107::ETHERNET_MMC and 23 more
@@ -6516,10 +6516,10 @@ using eth_mmcrir_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"rgufs", bool, 17, 17>,
+               groov::field<"rgufs", common::bit_value, 17, 17>,
                groov::field<"reserved1", std::uint16_t, 16, 7, common::access::ro>,
-               groov::field<"rfaes", bool, 6, 6>,
-               groov::field<"rfces", bool, 5, 5>,
+               groov::field<"rfaes", common::bit_value, 6, 6>,
+               groov::field<"rfces", common::bit_value, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
 
 // MMCTGFCR: stm32f101::ETHERNET_MMC, stm32f103::ETHERNET_MMC, stm32f107::ETHERNET_MMC and 23 more
@@ -6565,10 +6565,10 @@ using eth_mmctimr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
-               groov::field<"tgfm", bool, 21, 21>,
+               groov::field<"tgfm", common::bit_value, 21, 21>,
                groov::field<"reserved1", std::uint8_t, 20, 16, common::access::ro>,
-               groov::field<"tgfmscm", bool, 15, 15>,
-               groov::field<"tgfscm", bool, 14, 14>,
+               groov::field<"tgfmscm", common::bit_value, 15, 15>,
+               groov::field<"tgfscm", common::bit_value, 14, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
 
 // MMCTIMR: stm32f405::Ethernet_MMC, stm32f407::Ethernet_MMC, stm32f415::Ethernet_MMC and 18 more
@@ -6581,9 +6581,9 @@ using eth_mmctimr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"tgfm", bool, 16, 16>,
-               groov::field<"tgfmscm", bool, 15, 15>,
-               groov::field<"tgfscm", bool, 14, 14>,
+               groov::field<"tgfm", common::bit_value, 16, 16>,
+               groov::field<"tgfmscm", common::bit_value, 15, 15>,
+               groov::field<"tgfscm", common::bit_value, 14, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
 
 // MMCTIR: stm32f101::ETHERNET_MMC, stm32f103::ETHERNET_MMC, stm32f107::ETHERNET_MMC and 2 more
@@ -6596,10 +6596,10 @@ using eth_mmctir_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 22, common::access::ro>,
-               groov::field<"tgfs", bool, 21, 21>,
+               groov::field<"tgfs", common::bit_value, 21, 21>,
                groov::field<"reserved1", std::uint8_t, 20, 16, common::access::ro>,
-               groov::field<"tgfmscs", bool, 15, 15>,
-               groov::field<"tgfscs", bool, 14, 14>,
+               groov::field<"tgfmscs", common::bit_value, 15, 15>,
+               groov::field<"tgfscs", common::bit_value, 14, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
 
 // MMCTIR: stm32f405::Ethernet_MMC, stm32f407::Ethernet_MMC, stm32f415::Ethernet_MMC and 18 more
@@ -6612,10 +6612,10 @@ using eth_mmctir_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint16_t, 31, 22>,
-               groov::field<"tgfs", bool, 21, 21>,
+               groov::field<"tgfs", common::bit_flag, 21, 21>,
                groov::field<"reserved1", std::uint8_t, 20, 16>,
-               groov::field<"tgfmscs", bool, 15, 15>,
-               groov::field<"tgfscs", bool, 14, 14>,
+               groov::field<"tgfmscs", common::bit_flag, 15, 15>,
+               groov::field<"tgfscs", common::bit_flag, 14, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 0>>;
 
 // MTLISR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -6628,7 +6628,7 @@ using eth_mtlisr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 1>,
-               groov::field<"q0is", bool, 0, 0>>;
+               groov::field<"q0is", common::bit_flag, 0, 0>>;
 
 // MTLOMR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -6640,10 +6640,10 @@ using eth_mtlomr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"cntclr", bool, 9, 9>,
+               groov::field<"cntclr", common::bit_value, 9, 9>,
                groov::field<"cntprst", common::bit_reset, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 2, common::access::ro>,
-               groov::field<"dtxsts", bool, 1, 1>,
+               groov::field<"dtxsts", common::bit_value, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // MTLQICSR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -6658,11 +6658,11 @@ using eth_mtlqicsr_v0_tt =
                groov::field<"reserved3", std::uint8_t, 31, 25, common::access::ro>,
                groov::field<"rxoie", common::bit_enable, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 17, common::access::ro>,
-               groov::field<"rxovfis", bool, 16, 16>,
+               groov::field<"rxovfis", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 9, common::access::ro>,
                groov::field<"txuie", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-               groov::field<"txunfis", bool, 0, 0>>;
+               groov::field<"txunfis", common::bit_value, 0, 0>>;
 
 // MTLRXQDR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -6679,7 +6679,7 @@ using eth_mtlrxqdr_v0_tt =
                groov::field<"rxqsts", std::uint8_t, 5, 4>,
                groov::field<"reserved0", bool, 3, 3>,
                groov::field<"rrcsts", std::uint8_t, 2, 1>,
-               groov::field<"rwcsts", bool, 0, 0>>;
+               groov::field<"rwcsts", common::bit_flag, 0, 0>>;
 
 // MTLRXQMPOCR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -6691,10 +6691,10 @@ using eth_mtlrxqmpocr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint8_t, 31, 28>,
-               groov::field<"miscntovf", bool, 27, 27>,
+               groov::field<"miscntovf", common::bit_flag, 27, 27>,
                groov::field<"mispktcnt", std::uint16_t, 26, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 12>,
-               groov::field<"ovfcntovf", bool, 11, 11>,
+               groov::field<"ovfcntovf", common::bit_flag, 11, 11>,
                groov::field<"ovfpktcnt", std::uint16_t, 10, 0>>;
 
 // MTLRXQOMR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
@@ -6712,11 +6712,11 @@ using eth_mtlrxqomr_v0_tt =
                groov::field<"rfd", std::uint8_t, 16, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 11, common::access::ro>,
                groov::field<"rfa", std::uint8_t, 10, 8>,
-               groov::field<"ehfc", bool, 7, 7>,
-               groov::field<"dis_tcp_ef", bool, 6, 6>,
-               groov::field<"rsf", bool, 5, 5>,
-               groov::field<"fep", bool, 4, 4>,
-               groov::field<"fup", bool, 3, 3>,
+               groov::field<"ehfc", common::bit_value, 7, 7>,
+               groov::field<"dis_tcp_ef", common::bit_value, 6, 6>,
+               groov::field<"rsf", common::bit_value, 5, 5>,
+               groov::field<"fep", common::bit_value, 4, 4>,
+               groov::field<"fup", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
                groov::field<"rtc", std::uint8_t, 1, 0>>;
 
@@ -6734,11 +6734,11 @@ using eth_mtltxqdr_v0_tt =
                groov::field<"reserved1", bool, 19, 19>,
                groov::field<"ptxq", std::uint8_t, 18, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 6>,
-               groov::field<"txstsfsts", bool, 5, 5>,
-               groov::field<"txqsts", bool, 4, 4>,
-               groov::field<"twcsts", bool, 3, 3>,
+               groov::field<"txstsfsts", common::bit_flag, 5, 5>,
+               groov::field<"txqsts", common::bit_flag, 4, 4>,
+               groov::field<"twcsts", common::bit_flag, 3, 3>,
                groov::field<"trcsts", std::uint8_t, 2, 1>,
-               groov::field<"txqpaused", bool, 0, 0>>;
+               groov::field<"txqpaused", common::bit_flag, 0, 0>>;
 
 // MTLTXQOMR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 11 more
 template <stdx::ct_string name,
@@ -6754,8 +6754,8 @@ using eth_mtltxqomr_v0_tt =
                groov::field<"reserved0", std::uint16_t, 15, 7, common::access::ro>,
                groov::field<"ttc", std::uint8_t, 6, 4>,
                groov::field<"txqen", std::uint8_t, 3, 2, common::access::ro>,
-               groov::field<"tsf", bool, 1, 1>,
-               groov::field<"ftq", bool, 0, 0>>;
+               groov::field<"tsf", common::bit_value, 1, 1>,
+               groov::field<"ftq", common::bit_value, 0, 0>>;
 
 // MTLTXQUR: stm32h723::Ethernet_MAC, stm32h725::Ethernet_MAC, stm32h730::Ethernet_MAC and 14 more
 template <stdx::ct_string name,
@@ -6767,7 +6767,7 @@ using eth_mtltxqur_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 12>,
-               groov::field<"ufcntovf", bool, 11, 11>,
+               groov::field<"ufcntovf", common::bit_flag, 11, 11>,
                groov::field<"uffrmcnt", std::uint16_t, 10, 0>>;
 
 // PTPPPSCR: stm32f215::Ethernet_PTP, stm32f217::Ethernet_PTP
@@ -6815,12 +6815,12 @@ using eth_ptptscr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"tsaru", bool, 5, 5>,
-               groov::field<"tsite", bool, 4, 4>,
-               groov::field<"tsstu", bool, 3, 3>,
-               groov::field<"tssti", bool, 2, 2>,
-               groov::field<"tsfcu", bool, 1, 1>,
-               groov::field<"tse", bool, 0, 0>>;
+               groov::field<"tsaru", common::bit_value, 5, 5>,
+               groov::field<"tsite", common::bit_value, 4, 4>,
+               groov::field<"tsstu", common::bit_value, 3, 3>,
+               groov::field<"tssti", common::bit_value, 2, 2>,
+               groov::field<"tsfcu", common::bit_value, 1, 1>,
+               groov::field<"tse", common::bit_value, 0, 0>>;
 
 // PTPTSCR: stm32f215::Ethernet_PTP, stm32f217::Ethernet_PTP, stm32f405::Ethernet_PTP and 20 more
 template <stdx::ct_string name,
@@ -6832,23 +6832,23 @@ using eth_ptptscr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 19, common::access::ro>,
-               groov::field<"tspffmae", bool, 18, 18>,
+               groov::field<"tspffmae", common::bit_value, 18, 18>,
                groov::field<"tscnt", std::uint8_t, 17, 16>,
-               groov::field<"tssmrme", bool, 15, 15>,
-               groov::field<"tsseme", bool, 14, 14>,
+               groov::field<"tssmrme", common::bit_value, 15, 15>,
+               groov::field<"tsseme", common::bit_value, 14, 14>,
                groov::field<"tssipv4fe", common::bit_enable, 13, 13>,
                groov::field<"tssipv6fe", common::bit_enable, 12, 12>,
                groov::field<"tssptpoefe", common::bit_enable, 11, 11>,
                groov::field<"tsptppsv2e", common::bit_enable, 10, 10>,
-               groov::field<"tsssr", bool, 9, 9>,
+               groov::field<"tsssr", common::bit_value, 9, 9>,
                groov::field<"tssarfe", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"ttsaru", bool, 5, 5>,
-               groov::field<"tsite", bool, 4, 4>,
-               groov::field<"tsstu", bool, 3, 3>,
-               groov::field<"tssti", bool, 2, 2>,
-               groov::field<"tsfcu", bool, 1, 1>,
-               groov::field<"tse", bool, 0, 0>>;
+               groov::field<"ttsaru", common::bit_value, 5, 5>,
+               groov::field<"tsite", common::bit_value, 4, 4>,
+               groov::field<"tsstu", common::bit_value, 3, 3>,
+               groov::field<"tssti", common::bit_value, 2, 2>,
+               groov::field<"tsfcu", common::bit_value, 1, 1>,
+               groov::field<"tse", common::bit_value, 0, 0>>;
 
 // PTPTSHR: stm32f101::ETHERNET_PTP, stm32f103::ETHERNET_PTP, stm32f107::ETHERNET_PTP and 23 more
 template <stdx::ct_string name,
@@ -6881,7 +6881,7 @@ using eth_ptptslr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
-               groov::field<"stpns", bool, 31, 31>,
+               groov::field<"stpns", common::bit_flag, 31, 31>,
                groov::field<"stss", std::uint32_t, 30, 0>>;
 
 // PTPTSLUR: stm32f101::ETHERNET_PTP, stm32f103::ETHERNET_PTP, stm32f107::ETHERNET_PTP and 23 more
@@ -6893,7 +6893,7 @@ using eth_ptptslur_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"tsupns", bool, 31, 31>,
+               groov::field<"tsupns", common::bit_value, 31, 31>,
                groov::field<"tsuss", std::uint32_t, 30, 0>>;
 
 // PTPTSSR: stm32f215::Ethernet_PTP, stm32f217::Ethernet_PTP, stm32f405::Ethernet_PTP and 20 more
@@ -6906,8 +6906,8 @@ using eth_ptptssr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 2>,
-               groov::field<"tsttr", bool, 1, 1>,
-               groov::field<"tsso", bool, 0, 0>>;
+               groov::field<"tsttr", common::bit_flag, 1, 1>,
+               groov::field<"tsso", common::bit_flag, 0, 0>>;
 
 // PTPTTHR: stm32f101::ETHERNET_PTP, stm32f103::ETHERNET_PTP, stm32f107::ETHERNET_PTP and 23 more
 template <stdx::ct_string name,

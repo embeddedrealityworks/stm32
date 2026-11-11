@@ -14,8 +14,8 @@ using stk_calib_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"noref", bool, 31, 31>,
-               groov::field<"skew", bool, 30, 30>,
+               groov::field<"noref", common::bit_value, 31, 31>,
+               groov::field<"skew", common::bit_value, 30, 30>,
                groov::field<"reserved0", std::uint8_t, 29, 24, common::access::ro>,
                groov::field<"tenms", std::uint32_t, 23, 0>>;
 
@@ -41,11 +41,11 @@ using stk_csr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"countflag", bool, 16, 16>,
+               groov::field<"countflag", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 3, common::access::ro>,
-               groov::field<"clksource", bool, 2, 2>,
-               groov::field<"tickint", bool, 1, 1>,
-               groov::field<"enable", bool, 0, 0>>;
+               groov::field<"clksource", common::bit_value, 2, 2>,
+               groov::field<"tickint", common::bit_value, 1, 1>,
+               groov::field<"enable", common::bit_value, 0, 0>>;
 
 // CVR: stm32f0x0::STK, stm32f0x1::STK, stm32f0x2::STK and 16 more
 template <stdx::ct_string name,

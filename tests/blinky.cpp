@@ -8,6 +8,7 @@
 using groov::literals::operator""_f;
 using groov::literals::operator""_r;
 using erworks::stm32::common::bit_enable;
+using erworks::stm32::common::bit_flag;
 
 namespace {
 constexpr auto family = mcu::config::mcu_family;
@@ -35,7 +36,8 @@ void start_timer() {
 
 // COUNTFLAG is set when the counter wraps and cleared by reading CTRL.
 void wait_half_second() {
-  while (not groov::sync_read(mcu::systick / "ctrl.countflag"_f)) {}
+  auto const countflag = mcu::systick / "ctrl.countflag"_f;
+  while (groov::sync_read(countflag) != bit_flag::SET) {}
 }
 
 // Generic, so only this family's branch is instantiated (the registers differ).

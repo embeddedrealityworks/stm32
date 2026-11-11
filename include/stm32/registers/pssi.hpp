@@ -19,14 +19,14 @@ using pssi_cr_v0_tt =
                groov::field<"reserved5", std::uint16_t, 29, 21, common::access::ro>,
                groov::field<"derdycfg", std::uint8_t, 20, 18>,
                groov::field<"reserved4", std::uint8_t, 17, 15, common::access::ro>,
-               groov::field<"enable", bool, 14, 14>,
+               groov::field<"enable", common::bit_value, 14, 14>,
                groov::field<"reserved3", std::uint8_t, 13, 12, common::access::ro>,
                groov::field<"edm", std::uint8_t, 11, 10>,
                groov::field<"reserved2", bool, 9, 9, common::access::ro>,
-               groov::field<"rdypol", common::bit_ready, 8, 8>,
+               groov::field<"rdypol", common::bit_value, 8, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"depol", bool, 6, 6>,
-               groov::field<"ckpol", bool, 5, 5>,
+               groov::field<"depol", common::bit_value, 6, 6>,
+               groov::field<"ckpol", common::bit_value, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
 
 // DR: stm32u535::PSSI, stm32u535::SEC_PSSI, stm32u545::PSSI and 17 more
@@ -66,7 +66,7 @@ using pssi_mis_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 2>,
-               groov::field<"ovr_mis", bool, 1, 1>,
+               groov::field<"ovr_mis", common::bit_flag, 1, 1>,
                groov::field<"reserved0", bool, 0, 0>>;
 
 // PSSI_CR: stm32h523::PSSI, stm32h523::PSSI_S, stm32h533::PSSI and 24 more
@@ -83,14 +83,14 @@ using pssi_pssi_cr_v0_tt =
                groov::field<"reserved5", std::uint16_t, 29, 21, common::access::ro>,
                groov::field<"derdycfg", std::uint8_t, 20, 18>,
                groov::field<"reserved4", std::uint8_t, 17, 15, common::access::ro>,
-               groov::field<"enable", bool, 14, 14>,
+               groov::field<"enable", common::bit_value, 14, 14>,
                groov::field<"reserved3", std::uint8_t, 13, 12, common::access::ro>,
                groov::field<"edm", std::uint8_t, 11, 10>,
                groov::field<"reserved2", bool, 9, 9, common::access::ro>,
-               groov::field<"rdypol", common::bit_ready, 8, 8>,
+               groov::field<"rdypol", common::bit_value, 8, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"depol", bool, 6, 6>,
-               groov::field<"ckpol", bool, 5, 5>,
+               groov::field<"depol", common::bit_value, 6, 6>,
+               groov::field<"ckpol", common::bit_value, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
 
 // PSSI_CR: stm32h7r::PSSI, stm32h7s::PSSI, stm32n645::PSSI and 7 more
@@ -104,18 +104,18 @@ using pssi_pssi_cr_v1_tt =
              common::access::rw,
                groov::field<"outen", common::bit_enable, 31, 31>,
                groov::field<"dmaen", common::bit_enable, 30, 30>,
-               groov::field<"cksrc", bool, 29, 29>,
+               groov::field<"cksrc", common::bit_value, 29, 29>,
                groov::field<"reserved5", std::uint8_t, 28, 21, common::access::ro>,
                groov::field<"derdycfg", std::uint8_t, 20, 18>,
                groov::field<"reserved4", std::uint8_t, 17, 15, common::access::ro>,
-               groov::field<"enable", bool, 14, 14>,
+               groov::field<"enable", common::bit_value, 14, 14>,
                groov::field<"reserved3", std::uint8_t, 13, 12, common::access::ro>,
                groov::field<"edm", std::uint8_t, 11, 10>,
                groov::field<"reserved2", bool, 9, 9, common::access::ro>,
-               groov::field<"rdypol", common::bit_ready, 8, 8>,
+               groov::field<"rdypol", common::bit_value, 8, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"depol", bool, 6, 6>,
-               groov::field<"ckpol", bool, 5, 5>,
+               groov::field<"depol", common::bit_value, 6, 6>,
+               groov::field<"ckpol", common::bit_value, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
 
 // PSSI_DR: stm32h523::PSSI, stm32h523::PSSI_S, stm32h533::PSSI and 34 more
@@ -142,7 +142,7 @@ using pssi_pssi_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"ovr_isc", bool, 1, 1, common::access::w1c>,
+               groov::field<"ovr_isc", common::bit_flag, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // PSSI_ICR: stm32h562::PSSI, stm32h562::SEC_PSSI, stm32h563::PSSI and 22 more
@@ -155,7 +155,7 @@ using pssi_pssi_icr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"ovr_isc", bool, 1, 1, common::access::w1c>,
+               groov::field<"ovr_isc", common::bit_flag, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // PSSI_IER: stm32h523::PSSI, stm32h523::PSSI_S, stm32h533::PSSI and 34 more
@@ -181,7 +181,7 @@ using pssi_pssi_mis_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 2>,
-               groov::field<"ovr_mis", bool, 1, 1>,
+               groov::field<"ovr_mis", common::bit_flag, 1, 1>,
                groov::field<"reserved0", bool, 0, 0>>;
 
 // PSSI_MIS: stm32h562::PSSI, stm32h562::SEC_PSSI, stm32h563::PSSI and 22 more
@@ -194,7 +194,7 @@ using pssi_pssi_mis_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"ovr_mis", bool, 1, 1, common::access::ro>,
+               groov::field<"ovr_mis", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // PSSI_RIS: stm32h523::PSSI, stm32h523::PSSI_S, stm32h533::PSSI and 9 more
@@ -207,7 +207,7 @@ using pssi_pssi_ris_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 2>,
-               groov::field<"ovr_ris", bool, 1, 1>,
+               groov::field<"ovr_ris", common::bit_flag, 1, 1>,
                groov::field<"reserved0", bool, 0, 0>>;
 
 // PSSI_RIS: stm32h562::PSSI, stm32h562::SEC_PSSI, stm32h563::PSSI and 22 more
@@ -220,7 +220,7 @@ using pssi_pssi_ris_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"ovr_ris", bool, 1, 1, common::access::ro>,
+               groov::field<"ovr_ris", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // PSSI_SR: stm32h523::PSSI, stm32h523::PSSI_S, stm32h533::PSSI and 9 more
@@ -233,8 +233,8 @@ using pssi_pssi_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 4>,
-               groov::field<"rtt1b", bool, 3, 3>,
-               groov::field<"rtt4b", bool, 2, 2>,
+               groov::field<"rtt1b", common::bit_flag, 3, 3>,
+               groov::field<"rtt4b", common::bit_flag, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0>>;
 
 // PSSI_SR: stm32h562::PSSI, stm32h562::SEC_PSSI, stm32h563::PSSI and 22 more
@@ -247,8 +247,8 @@ using pssi_pssi_sr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"rtt1b", bool, 3, 3, common::access::ro>,
-               groov::field<"rtt4b", bool, 2, 2, common::access::ro>,
+               groov::field<"rtt1b", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"rtt4b", common::bit_flag, 2, 2, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // RIS: stm32u535::PSSI, stm32u535::SEC_PSSI, stm32u545::PSSI and 17 more
@@ -261,7 +261,7 @@ using pssi_ris_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 2>,
-               groov::field<"ovr_ris", bool, 1, 1>,
+               groov::field<"ovr_ris", common::bit_flag, 1, 1>,
                groov::field<"reserved0", bool, 0, 0>>;
 
 // SR: stm32u535::PSSI, stm32u535::SEC_PSSI, stm32u545::PSSI and 17 more
@@ -274,8 +274,8 @@ using pssi_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 4>,
-               groov::field<"rtt1b", bool, 3, 3>,
-               groov::field<"rtt4b", bool, 2, 2>,
+               groov::field<"rtt1b", common::bit_flag, 3, 3>,
+               groov::field<"rtt4b", common::bit_flag, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0>>;
 
 } // namespace erworks::stm32::registers

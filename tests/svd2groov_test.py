@@ -93,9 +93,27 @@ reg = svd2groov.parse_register(svd2groov.ET.fromstring(
 assert [(f.name, f.msb, f.lsb, f.access) for f in reg.fields] == [
     ('VALUE', 15, 0, None)], reg.fields
 
+# 1-bit types: the suffix decides; only reserved fields are bool.
+cb = svd2groov.classify_bittype
+assert cb('PLLRDYIE', 'CIR') == 'common::bit_enable'
+assert cb('HSERDYF', 'CIR', 'ro') == 'common::bit_flag'
+assert cb('HSERDY', 'CR', 'ro') == 'common::bit_ready'
+assert cb('LSIRDYC', 'CIR', 'w1c') == 'common::bit_flag'
+assert cb('PE', 'CR1') == 'common::bit_enable'
+assert cb('PE', 'SR', 'ro') == 'common::bit_flag'
+assert cb('TXFE', 'USART_ISR') == 'common::bit_flag'
+assert cb('CKMODE', 'CFGR') == 'common::bit_value'
+assert cb('LSBFIRST', 'CR1') == 'common::bit_value'
+assert cb('GPIOARST', 'AHB1RSTR') == 'common::bit_reset'
+assert cb('LCK5', 'LCKR') == 'common::bit_locked'
+assert cb('UNLOCK', 'CR') == 'common::bit_value'
+assert cb('BSYENDF', 'SR', 'ro') == 'common::bit_flag'
+assert cb('RESERVED3', 'CR') == 'bool'
+
 # bittype report rules
 import bittype_report  # noqa: E402
 assert bittype_report.suspects('bit_enable', 'ro', 'sr', 'fe')
+assert not bittype_report.suspects('bit_enable', 'ro', 'ier', 'errie')
 assert bittype_report.suspects('bit_ready', 'rw', 'cir', 'lsirdyie')
 assert bittype_report.suspects('bit_reset', 'rw', 'cr1', 'lsbfirst')
 assert not bittype_report.suspects('bit_enable', 'rw', 'cr1', 'ue')

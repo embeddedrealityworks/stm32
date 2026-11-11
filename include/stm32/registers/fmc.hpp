@@ -16,15 +16,15 @@ using fmc_bcr1_v0_tt =
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"cclken", common::bit_enable, 20, 20>,
-               groov::field<"cburstrw", bool, 19, 19>,
+               groov::field<"cburstrw", common::bit_value, 19, 19>,
                groov::field<"reserved2", std::uint8_t, 18, 16, common::access::ro>,
-               groov::field<"asyncwait", bool, 15, 15>,
-               groov::field<"extmod", bool, 14, 14>,
+               groov::field<"asyncwait", common::bit_value, 15, 15>,
+               groov::field<"extmod", common::bit_value, 14, 14>,
                groov::field<"waiten", common::bit_enable, 13, 13>,
                groov::field<"wren", common::bit_enable, 12, 12>,
-               groov::field<"waitcfg", bool, 11, 11>,
+               groov::field<"waitcfg", common::bit_value, 11, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"waitpol", bool, 9, 9>,
+               groov::field<"waitpol", common::bit_value, 9, 9>,
                groov::field<"bursten", common::bit_enable, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"faccen", common::bit_enable, 6, 6>,
@@ -46,15 +46,15 @@ using fmc_bcr1_v1_tt =
                groov::field<"nblset", std::uint8_t, 23, 22>,
                groov::field<"wfdis", common::bit_nenable, 21, 21>,
                groov::field<"cclken", common::bit_enable, 20, 20>,
-               groov::field<"cburstrw", bool, 19, 19>,
+               groov::field<"cburstrw", common::bit_value, 19, 19>,
                groov::field<"cpsize", std::uint8_t, 18, 16>,
-               groov::field<"asyncwait", bool, 15, 15>,
-               groov::field<"extmod", bool, 14, 14>,
+               groov::field<"asyncwait", common::bit_value, 15, 15>,
+               groov::field<"extmod", common::bit_value, 14, 14>,
                groov::field<"waiten", common::bit_enable, 13, 13>,
                groov::field<"wren", common::bit_enable, 12, 12>,
-               groov::field<"waitcfg", bool, 11, 11>,
+               groov::field<"waitcfg", common::bit_value, 11, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"waitpol", bool, 9, 9>,
+               groov::field<"waitpol", common::bit_value, 9, 9>,
                groov::field<"bursten", common::bit_enable, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"faccen", common::bit_enable, 6, 6>,
@@ -78,15 +78,15 @@ using fmc_bcr1_v2_tt =
                groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
                groov::field<"wfdis", common::bit_nenable, 21, 21>,
                groov::field<"cclken", common::bit_enable, 20, 20>,
-               groov::field<"cburstrw", bool, 19, 19>,
+               groov::field<"cburstrw", common::bit_value, 19, 19>,
                groov::field<"cpsize", std::uint8_t, 18, 16>,
-               groov::field<"asyncwait", bool, 15, 15>,
-               groov::field<"extmod", bool, 14, 14>,
+               groov::field<"asyncwait", common::bit_value, 15, 15>,
+               groov::field<"extmod", common::bit_value, 14, 14>,
                groov::field<"waiten", common::bit_enable, 13, 13>,
                groov::field<"wren", common::bit_enable, 12, 12>,
-               groov::field<"waitcfg", bool, 11, 11>,
+               groov::field<"waitcfg", common::bit_value, 11, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"waitpol", bool, 9, 9>,
+               groov::field<"waitpol", common::bit_value, 9, 9>,
                groov::field<"bursten", common::bit_enable, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"faccen", common::bit_enable, 6, 6>,
@@ -107,15 +107,15 @@ using fmc_bcr1_v3_tt =
                groov::field<"reserved3", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"wfdis", common::bit_nenable, 21, 21>,
                groov::field<"cclken", common::bit_enable, 20, 20>,
-               groov::field<"cburstrw", bool, 19, 19>,
+               groov::field<"cburstrw", common::bit_value, 19, 19>,
                groov::field<"reserved2", std::uint8_t, 18, 16, common::access::ro>,
-               groov::field<"asyncwait", bool, 15, 15>,
-               groov::field<"extmod", bool, 14, 14>,
+               groov::field<"asyncwait", common::bit_value, 15, 15>,
+               groov::field<"extmod", common::bit_value, 14, 14>,
                groov::field<"waiten", common::bit_enable, 13, 13>,
                groov::field<"wren", common::bit_enable, 12, 12>,
-               groov::field<"waitcfg", bool, 11, 11>,
+               groov::field<"waitcfg", common::bit_value, 11, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"waitpol", bool, 9, 9>,
+               groov::field<"waitpol", common::bit_value, 9, 9>,
                groov::field<"bursten", common::bit_enable, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"faccen", common::bit_enable, 6, 6>,
@@ -138,15 +138,15 @@ using fmc_bcr1_v4_tt =
                groov::field<"nblset", std::uint8_t, 23, 22>,
                groov::field<"wfdis", common::bit_nenable, 21, 21>,
                groov::field<"cclken", common::bit_enable, 20, 20>,
-               groov::field<"cburstrw", bool, 19, 19>,
+               groov::field<"cburstrw", common::bit_value, 19, 19>,
                groov::field<"cpsize", std::uint8_t, 18, 16>,
-               groov::field<"asyncwait", bool, 15, 15>,
-               groov::field<"extmod", bool, 14, 14>,
+               groov::field<"asyncwait", common::bit_value, 15, 15>,
+               groov::field<"extmod", common::bit_value, 14, 14>,
                groov::field<"waiten", common::bit_enable, 13, 13>,
                groov::field<"wren", common::bit_enable, 12, 12>,
-               groov::field<"waitcfg", bool, 11, 11>,
+               groov::field<"waitcfg", common::bit_value, 11, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"waitpol", bool, 9, 9>,
+               groov::field<"waitpol", common::bit_value, 9, 9>,
                groov::field<"bursten", common::bit_enable, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"faccen", common::bit_enable, 6, 6>,
@@ -165,15 +165,15 @@ using fmc_bcr2_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 20, common::access::ro>,
-               groov::field<"cburstrw", bool, 19, 19>,
+               groov::field<"cburstrw", common::bit_value, 19, 19>,
                groov::field<"reserved1", std::uint8_t, 18, 16, common::access::ro>,
-               groov::field<"asyncwait", bool, 15, 15>,
-               groov::field<"extmod", bool, 14, 14>,
+               groov::field<"asyncwait", common::bit_value, 15, 15>,
+               groov::field<"extmod", common::bit_value, 14, 14>,
                groov::field<"waiten", common::bit_enable, 13, 13>,
                groov::field<"wren", common::bit_enable, 12, 12>,
-               groov::field<"waitcfg", bool, 11, 11>,
-               groov::field<"wrapmod", bool, 10, 10>,
-               groov::field<"waitpol", bool, 9, 9>,
+               groov::field<"waitcfg", common::bit_value, 11, 11>,
+               groov::field<"wrapmod", common::bit_value, 10, 10>,
+               groov::field<"waitpol", common::bit_value, 9, 9>,
                groov::field<"bursten", common::bit_enable, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"faccen", common::bit_enable, 6, 6>,
@@ -304,8 +304,8 @@ using fmc_fmc_bchdsr0_v0_tt =
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"den", std::uint8_t, 7, 4, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
-               groov::field<"def", bool, 1, 1, common::access::ro>,
-               groov::field<"due", bool, 0, 0, common::access::ro>>;
+               groov::field<"def", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"due", common::bit_flag, 0, 0, common::access::ro>>;
 
 // FMC_BCHDSR1: stm32n645::FMC1, stm32n645::FMC1_S, stm32n647::FMC1 and 5 more
 template <stdx::ct_string name,
@@ -373,11 +373,11 @@ using fmc_fmc_bchicr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cepbrf", bool, 4, 4, common::access::wo>,
-               groov::field<"cdsrf", bool, 3, 3, common::access::wo>,
-               groov::field<"cdeff", bool, 2, 2, common::access::wo>,
-               groov::field<"cderf", bool, 1, 1, common::access::wo>,
-               groov::field<"cduef", bool, 0, 0, common::access::wo>>;
+               groov::field<"cepbrf", common::bit_value, 4, 4, common::access::wo>,
+               groov::field<"cdsrf", common::bit_value, 3, 3, common::access::wo>,
+               groov::field<"cdeff", common::bit_value, 2, 2, common::access::wo>,
+               groov::field<"cderf", common::bit_value, 1, 1, common::access::wo>,
+               groov::field<"cduef", common::bit_value, 0, 0, common::access::wo>>;
 
 // FMC_BCHIER: stm32n645::FMC1, stm32n645::FMC1_S, stm32n647::FMC1 and 5 more
 template <stdx::ct_string name,
@@ -405,11 +405,11 @@ using fmc_fmc_bchisr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"epbrf", bool, 4, 4, common::access::ro>,
-               groov::field<"dsrf", bool, 3, 3, common::access::ro>,
-               groov::field<"deff", bool, 2, 2, common::access::ro>,
-               groov::field<"derf", bool, 1, 1, common::access::ro>,
-               groov::field<"duef", bool, 0, 0, common::access::ro>>;
+               groov::field<"epbrf", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"dsrf", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"deff", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"derf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"duef", common::bit_flag, 0, 0, common::access::ro>>;
 
 // FMC_BCHPBR1: stm32n645::FMC1, stm32n645::FMC1_S, stm32n647::FMC1 and 5 more
 template <stdx::ct_string name,
@@ -448,15 +448,15 @@ using fmc_fmc_bcr1_v0_tt =
                groov::field<"nblset", std::uint8_t, 23, 22>,
                groov::field<"wfdis", common::bit_nenable, 21, 21>,
                groov::field<"cclken", common::bit_enable, 20, 20>,
-               groov::field<"cburstrw", bool, 19, 19>,
+               groov::field<"cburstrw", common::bit_value, 19, 19>,
                groov::field<"cpsize", std::uint8_t, 18, 16>,
-               groov::field<"asyncwait", bool, 15, 15>,
-               groov::field<"extmod", bool, 14, 14>,
+               groov::field<"asyncwait", common::bit_value, 15, 15>,
+               groov::field<"extmod", common::bit_value, 14, 14>,
                groov::field<"waiten", common::bit_enable, 13, 13>,
                groov::field<"wren", common::bit_enable, 12, 12>,
-               groov::field<"waitcfg", bool, 11, 11>,
+               groov::field<"waitcfg", common::bit_value, 11, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"waitpol", bool, 9, 9>,
+               groov::field<"waitpol", common::bit_value, 9, 9>,
                groov::field<"bursten", common::bit_enable, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"faccen", common::bit_enable, 6, 6>,
@@ -480,15 +480,15 @@ using fmc_fmc_bcr1_v1_tt =
                groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
                groov::field<"wfdis", common::bit_nenable, 21, 21>,
                groov::field<"cclken", common::bit_enable, 20, 20>,
-               groov::field<"cburstrw", bool, 19, 19>,
+               groov::field<"cburstrw", common::bit_value, 19, 19>,
                groov::field<"cpsize", std::uint8_t, 18, 16>,
-               groov::field<"asyncwait", bool, 15, 15>,
-               groov::field<"extmod", bool, 14, 14>,
+               groov::field<"asyncwait", common::bit_value, 15, 15>,
+               groov::field<"extmod", common::bit_value, 14, 14>,
                groov::field<"waiten", common::bit_enable, 13, 13>,
                groov::field<"wren", common::bit_enable, 12, 12>,
-               groov::field<"waitcfg", bool, 11, 11>,
+               groov::field<"waitcfg", common::bit_value, 11, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"waitpol", bool, 9, 9>,
+               groov::field<"waitpol", common::bit_value, 9, 9>,
                groov::field<"bursten", common::bit_enable, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"faccen", common::bit_enable, 6, 6>,
@@ -509,15 +509,15 @@ using fmc_fmc_bcr1_v2_tt =
                groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"nblset", std::uint8_t, 23, 22>,
                groov::field<"cscount0", std::uint8_t, 21, 20>,
-               groov::field<"cburstrw", bool, 19, 19>,
+               groov::field<"cburstrw", common::bit_value, 19, 19>,
                groov::field<"cpsize", std::uint8_t, 18, 16>,
-               groov::field<"asyncwait", bool, 15, 15>,
-               groov::field<"extmod", bool, 14, 14>,
+               groov::field<"asyncwait", common::bit_value, 15, 15>,
+               groov::field<"extmod", common::bit_value, 14, 14>,
                groov::field<"waiten", common::bit_enable, 13, 13>,
                groov::field<"wren", common::bit_enable, 12, 12>,
-               groov::field<"waitcfg", bool, 11, 11>,
+               groov::field<"waitcfg", common::bit_value, 11, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"waitpol", bool, 9, 9>,
+               groov::field<"waitpol", common::bit_value, 9, 9>,
                groov::field<"bursten", common::bit_enable, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"faccen", common::bit_enable, 6, 6>,
@@ -537,17 +537,17 @@ using fmc_fmc_bcr2_v0_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"nblset", std::uint8_t, 23, 22>,
-               groov::field<"cscount1", bool, 21, 21>,
-               groov::field<"cscount0", bool, 20, 20>,
-               groov::field<"cburstrw", bool, 19, 19>,
+               groov::field<"cscount1", common::bit_value, 21, 21>,
+               groov::field<"cscount0", common::bit_value, 20, 20>,
+               groov::field<"cburstrw", common::bit_value, 19, 19>,
                groov::field<"cpsize", std::uint8_t, 18, 16>,
-               groov::field<"asyncwait", bool, 15, 15>,
-               groov::field<"extmod", bool, 14, 14>,
+               groov::field<"asyncwait", common::bit_value, 15, 15>,
+               groov::field<"extmod", common::bit_value, 14, 14>,
                groov::field<"waiten", common::bit_enable, 13, 13>,
                groov::field<"wren", common::bit_enable, 12, 12>,
-               groov::field<"waitcfg", bool, 11, 11>,
+               groov::field<"waitcfg", common::bit_value, 11, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"waitpol", bool, 9, 9>,
+               groov::field<"waitpol", common::bit_value, 9, 9>,
                groov::field<"bursten", common::bit_enable, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"faccen", common::bit_enable, 6, 6>,
@@ -637,8 +637,8 @@ using fmc_fmc_cfgr_v0_tt =
              common::access::rw,
                groov::field<"fmcen", common::bit_enable, 31, 31>,
                groov::field<"reserved2", std::uint8_t, 30, 26, common::access::ro>,
-               groov::field<"bmap1", bool, 25, 25>,
-               groov::field<"bmap0", bool, 24, 24>,
+               groov::field<"bmap1", common::bit_value, 25, 25>,
+               groov::field<"bmap0", common::bit_value, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 21, common::access::ro>,
                groov::field<"cclken", common::bit_enable, 20, 20>,
                groov::field<"clkdiv", std::uint8_t, 19, 16>,
@@ -681,8 +681,8 @@ using fmc_fmc_csqcfgr1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 26, common::access::ro>,
-               groov::field<"cmd2t", bool, 25, 25>,
-               groov::field<"cmd1t", bool, 24, 24>,
+               groov::field<"cmd2t", common::bit_value, 25, 25>,
+               groov::field<"cmd1t", common::bit_value, 24, 24>,
                groov::field<"cmd2", std::uint8_t, 23, 16>,
                groov::field<"cmd1", std::uint8_t, 15, 8>,
                groov::field<"reserved2", bool, 7, 7, common::access::ro>,
@@ -702,8 +702,8 @@ using fmc_fmc_csqcfgr2_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 26, common::access::ro>,
-               groov::field<"rcmd2t", bool, 25, 25>,
-               groov::field<"rcmd1t", bool, 24, 24>,
+               groov::field<"rcmd2t", common::bit_value, 25, 25>,
+               groov::field<"rcmd1t", common::bit_value, 24, 24>,
                groov::field<"rcmd2", std::uint8_t, 23, 16>,
                groov::field<"rcmd1", std::uint8_t, 15, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
@@ -721,14 +721,14 @@ using fmc_fmc_csqcfgr3_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"rac2t", bool, 23, 23>,
-               groov::field<"rac1t", bool, 22, 22>,
-               groov::field<"sdt", bool, 21, 21>,
-               groov::field<"ac5t", bool, 20, 20>,
-               groov::field<"ac4t", bool, 19, 19>,
-               groov::field<"ac3t", bool, 18, 18>,
-               groov::field<"ac2t", bool, 17, 17>,
-               groov::field<"ac1t", bool, 16, 16>,
+               groov::field<"rac2t", common::bit_value, 23, 23>,
+               groov::field<"rac1t", common::bit_value, 22, 22>,
+               groov::field<"sdt", common::bit_value, 21, 21>,
+               groov::field<"ac5t", common::bit_value, 20, 20>,
+               groov::field<"ac4t", common::bit_value, 19, 19>,
+               groov::field<"ac3t", common::bit_value, 18, 18>,
+               groov::field<"ac2t", common::bit_value, 17, 17>,
+               groov::field<"ac1t", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"snbr", std::uint8_t, 13, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
@@ -743,7 +743,7 @@ using fmc_fmc_csqcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"csqstart", bool, 0, 0, common::access::wo>>;
+               groov::field<"csqstart", common::bit_value, 0, 0, common::access::wo>>;
 
 // FMC_CSQEMSR: stm32n645::FMC1, stm32n645::FMC1_S, stm32n647::FMC1 and 5 more
 template <stdx::ct_string name,
@@ -767,11 +767,11 @@ using fmc_fmc_csqicr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"ccmdtcf", bool, 4, 4, common::access::wo>,
-               groov::field<"csuef", bool, 3, 3, common::access::wo>,
-               groov::field<"csef", bool, 2, 2, common::access::wo>,
-               groov::field<"cscf", bool, 1, 1, common::access::wo>,
-               groov::field<"ctcf", bool, 0, 0, common::access::wo>>;
+               groov::field<"ccmdtcf", common::bit_value, 4, 4, common::access::wo>,
+               groov::field<"csuef", common::bit_value, 3, 3, common::access::wo>,
+               groov::field<"csef", common::bit_value, 2, 2, common::access::wo>,
+               groov::field<"cscf", common::bit_value, 1, 1, common::access::wo>,
+               groov::field<"ctcf", common::bit_value, 0, 0, common::access::wo>>;
 
 // FMC_CSQIER: stm32n645::FMC1, stm32n645::FMC1_S, stm32n647::FMC1 and 5 more
 template <stdx::ct_string name,
@@ -799,11 +799,11 @@ using fmc_fmc_csqisr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cmdtcf", bool, 4, 4>,
-               groov::field<"suef", bool, 3, 3>,
-               groov::field<"sef", bool, 2, 2>,
-               groov::field<"scf", bool, 1, 1>,
-               groov::field<"tcf", bool, 0, 0>>;
+               groov::field<"cmdtcf", common::bit_flag, 4, 4>,
+               groov::field<"suef", common::bit_flag, 3, 3>,
+               groov::field<"sef", common::bit_flag, 2, 2>,
+               groov::field<"scf", common::bit_flag, 1, 1>,
+               groov::field<"tcf", common::bit_flag, 0, 0>>;
 
 // FMC_ECCR: stm32h523::FMC, stm32h523::FMC_S, stm32h533::FMC and 9 more
 template <stdx::ct_string name,
@@ -859,9 +859,9 @@ using fmc_fmc_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"cifef", bool, 2, 2, common::access::w1c>,
-               groov::field<"cihlf", bool, 1, 1, common::access::w1c>,
-               groov::field<"ciref", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cifef", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cihlf", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"ciref", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // FMC_IER: stm32n645::FMC1, stm32n645::FMC1_S, stm32n647::FMC1 and 5 more
 template <stdx::ct_string name,
@@ -873,9 +873,9 @@ using fmc_fmc_ier_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"ifee", bool, 2, 2>,
-               groov::field<"ihle", bool, 1, 1>,
-               groov::field<"iree", bool, 0, 0>>;
+               groov::field<"ifee", common::bit_value, 2, 2>,
+               groov::field<"ihle", common::bit_value, 1, 1>,
+               groov::field<"iree", common::bit_value, 0, 0>>;
 
 // FMC_ISR: stm32n645::FMC1, stm32n645::FMC1_S, stm32n647::FMC1 and 5 more
 template <stdx::ct_string name,
@@ -887,9 +887,9 @@ using fmc_fmc_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"ifef", bool, 2, 2, common::access::ro>,
-               groov::field<"ihlf", bool, 1, 1, common::access::ro>,
-               groov::field<"iref", bool, 0, 0, common::access::ro>>;
+               groov::field<"ifef", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"ihlf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"iref", common::bit_flag, 0, 0, common::access::ro>>;
 
 // FMC_PATT: stm32h523::FMC, stm32h523::FMC_S, stm32h533::FMC and 25 more
 template <stdx::ct_string name,
@@ -916,13 +916,13 @@ using fmc_fmc_pcr_v0_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"eccps", std::uint8_t, 19, 17>,
-               groov::field<"tar3", bool, 16, 16>,
+               groov::field<"tar3", common::bit_value, 16, 16>,
                groov::field<"tar", std::uint8_t, 15, 13>,
                groov::field<"tclr", std::uint8_t, 12, 9>,
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
                groov::field<"eccen", common::bit_enable, 6, 6>,
                groov::field<"pwid", std::uint8_t, 5, 4>,
-               groov::field<"ptyp", bool, 3, 3>,
+               groov::field<"ptyp", common::bit_value, 3, 3>,
                groov::field<"pbken", common::bit_enable, 2, 2>,
                groov::field<"pwaiten", common::bit_enable, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
@@ -938,10 +938,10 @@ using fmc_fmc_pcr_v1_tt =
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"eccps", std::uint8_t, 19, 17>,
-               groov::field<"tar3", bool, 16, 16>,
-               groov::field<"tar2", bool, 15, 15>,
-               groov::field<"tar1", bool, 14, 14>,
-               groov::field<"tar0", bool, 13, 13>,
+               groov::field<"tar3", common::bit_value, 16, 16>,
+               groov::field<"tar2", common::bit_value, 15, 15>,
+               groov::field<"tar1", common::bit_value, 14, 14>,
+               groov::field<"tar0", common::bit_value, 13, 13>,
                groov::field<"tclr", std::uint8_t, 12, 9>,
                groov::field<"reserved2", std::uint8_t, 8, 7, common::access::ro>,
                groov::field<"eccen", common::bit_enable, 6, 6>,
@@ -962,12 +962,12 @@ using fmc_fmc_pcr_v2_tt =
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 26, common::access::ro>,
                groov::field<"wen", common::bit_enable, 25, 25>,
-               groov::field<"bchecc", bool, 24, 24>,
+               groov::field<"bchecc", common::bit_value, 24, 24>,
                groov::field<"reserved3", std::uint8_t, 23, 20, common::access::ro>,
                groov::field<"eccss", std::uint8_t, 19, 17>,
                groov::field<"tar", std::uint8_t, 16, 13>,
                groov::field<"tclr", std::uint8_t, 12, 9>,
-               groov::field<"eccalg", bool, 8, 8>,
+               groov::field<"eccalg", common::bit_value, 8, 8>,
                groov::field<"reserved2", bool, 7, 7, common::access::ro>,
                groov::field<"eccen", common::bit_enable, 6, 6>,
                groov::field<"pwid", std::uint8_t, 5, 4>,
@@ -1018,8 +1018,8 @@ using fmc_fmc_sdcmr_v0_tt =
                groov::field<"reserved0", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"mrd", std::uint16_t, 21, 9>,
                groov::field<"nrfs", std::uint8_t, 8, 5>,
-               groov::field<"ctb1", bool, 4, 4>,
-               groov::field<"ctb2", bool, 3, 3>,
+               groov::field<"ctb1", common::bit_value, 4, 4>,
+               groov::field<"ctb2", common::bit_value, 3, 3>,
                groov::field<"mode", std::uint8_t, 2, 0>>;
 
 // FMC_SDCMR: stm32h5e4::FMC, stm32h5e4::FMC_S, stm32h5e5::FMC and 5 more
@@ -1034,8 +1034,8 @@ using fmc_fmc_sdcmr_v1_tt =
                groov::field<"reserved0", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"mrd", std::uint16_t, 21, 9>,
                groov::field<"nrfs", std::uint8_t, 8, 5>,
-               groov::field<"ctb1", bool, 4, 4, common::access::wo>,
-               groov::field<"ctb2", bool, 3, 3, common::access::wo>,
+               groov::field<"ctb1", common::bit_value, 4, 4, common::access::wo>,
+               groov::field<"ctb2", common::bit_value, 3, 3, common::access::wo>,
                groov::field<"mode", std::uint8_t, 2, 0, common::access::wo>>;
 
 // FMC_SDCMR: stm32h7r::FMC, stm32h7s::FMC
@@ -1050,8 +1050,8 @@ using fmc_fmc_sdcmr_v2_tt =
                groov::field<"reserved0", std::uint16_t, 31, 23, common::access::ro>,
                groov::field<"mrd", std::uint16_t, 22, 9>,
                groov::field<"nrfs", std::uint8_t, 8, 5>,
-               groov::field<"ctb1", bool, 4, 4>,
-               groov::field<"ctb2", bool, 3, 3>,
+               groov::field<"ctb1", common::bit_value, 4, 4>,
+               groov::field<"ctb2", common::bit_value, 3, 3>,
                groov::field<"mode", std::uint8_t, 2, 0>>;
 
 // FMC_SDCMR: stm32n645::FMC1, stm32n645::FMC1_S, stm32n647::FMC1 and 5 more
@@ -1066,8 +1066,8 @@ using fmc_fmc_sdcmr_v3_tt =
                groov::field<"reserved0", std::uint16_t, 31, 23, common::access::ro>,
                groov::field<"mrd", std::uint16_t, 22, 9>,
                groov::field<"nrfs", std::uint8_t, 8, 5>,
-               groov::field<"ds1", bool, 4, 4, common::access::wo>,
-               groov::field<"ds2", bool, 3, 3, common::access::wo>,
+               groov::field<"ds1", common::bit_value, 4, 4, common::access::wo>,
+               groov::field<"ds2", common::bit_value, 3, 3, common::access::wo>,
                groov::field<"mode", std::uint8_t, 2, 0, common::access::wo>>;
 
 // FMC_SDCR1: stm32h523::FMC, stm32h523::FMC_S, stm32h533::FMC and 17 more
@@ -1081,11 +1081,11 @@ using fmc_fmc_sdcr1_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 15, common::access::ro>,
                groov::field<"rpipe", std::uint8_t, 14, 13>,
-               groov::field<"rburst", common::bit_reset, 12, 12>,
+               groov::field<"rburst", common::bit_value, 12, 12>,
                groov::field<"sdclk", std::uint8_t, 11, 10>,
-               groov::field<"wp", bool, 9, 9>,
+               groov::field<"wp", common::bit_value, 9, 9>,
                groov::field<"cas", std::uint8_t, 8, 7>,
-               groov::field<"nb", bool, 6, 6>,
+               groov::field<"nb", common::bit_value, 6, 6>,
                groov::field<"mwid", std::uint8_t, 5, 4>,
                groov::field<"nr", std::uint8_t, 3, 2>,
                groov::field<"nc", std::uint8_t, 1, 0>>;
@@ -1100,15 +1100,15 @@ using fmc_fmc_sdcr1_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"sdinit", bool, 17, 17>,
+               groov::field<"sdinit", common::bit_value, 17, 17>,
                groov::field<"sden", common::bit_enable, 16, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"rpipe", std::uint8_t, 14, 13>,
                groov::field<"reserved0", bool, 12, 12, common::access::ro>,
                groov::field<"sdclk", std::uint8_t, 11, 10>,
-               groov::field<"wp", bool, 9, 9>,
+               groov::field<"wp", common::bit_value, 9, 9>,
                groov::field<"cas", std::uint8_t, 8, 7>,
-               groov::field<"nb", bool, 6, 6>,
+               groov::field<"nb", common::bit_value, 6, 6>,
                groov::field<"mwid", std::uint8_t, 5, 4>,
                groov::field<"nr", std::uint8_t, 3, 2>,
                groov::field<"nc", std::uint8_t, 1, 0>>;
@@ -1123,12 +1123,12 @@ using fmc_fmc_sdcr2_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"sdinit", bool, 17, 17>,
+               groov::field<"sdinit", common::bit_value, 17, 17>,
                groov::field<"sden", common::bit_enable, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"wp", bool, 9, 9>,
+               groov::field<"wp", common::bit_value, 9, 9>,
                groov::field<"cas", std::uint8_t, 8, 7>,
-               groov::field<"nb", bool, 6, 6>,
+               groov::field<"nb", common::bit_value, 6, 6>,
                groov::field<"mwid", std::uint8_t, 5, 4>,
                groov::field<"nr", std::uint8_t, 3, 2>,
                groov::field<"nc", std::uint8_t, 1, 0>>;
@@ -1145,7 +1145,7 @@ using fmc_fmc_sdrtr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 15, common::access::ro>,
                groov::field<"reie", common::bit_enable, 14, 14>,
                groov::field<"count", std::uint16_t, 13, 1>,
-               groov::field<"cre", bool, 0, 0, common::access::wo>>;
+               groov::field<"cre", common::bit_value, 0, 0, common::access::wo>>;
 
 // FMC_SDRTR: stm32n645::FMC1, stm32n645::FMC1_S, stm32n647::FMC1 and 5 more
 template <stdx::ct_string name,
@@ -1159,7 +1159,7 @@ using fmc_fmc_sdrtr_v1_tt =
                groov::field<"reserved0", std::uint32_t, 31, 15, common::access::ro>,
                groov::field<"reie", common::bit_enable, 14, 14>,
                groov::field<"rfscnt", std::uint16_t, 13, 1>,
-               groov::field<"cre", bool, 0, 0, common::access::wo>>;
+               groov::field<"cre", common::bit_value, 0, 0, common::access::wo>>;
 
 // FMC_SDSR: stm32h523::FMC, stm32h523::FMC_S, stm32h533::FMC and 9 more
 template <stdx::ct_string name,
@@ -1171,10 +1171,10 @@ using fmc_fmc_sdsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 6>,
-               groov::field<"busy", bool, 5, 5>,
+               groov::field<"busy", common::bit_flag, 5, 5>,
                groov::field<"modes2", std::uint8_t, 4, 3>,
                groov::field<"modes1", std::uint8_t, 2, 1>,
-               groov::field<"re", bool, 0, 0>>;
+               groov::field<"re", common::bit_flag, 0, 0>>;
 
 // FMC_SDSR: stm32h562::FMC, stm32h562::SEC_FMC, stm32h563::FMC and 3 more
 template <stdx::ct_string name,
@@ -1186,10 +1186,10 @@ using fmc_fmc_sdsr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"busy", bool, 5, 5, common::access::ro>,
+               groov::field<"busy", common::bit_flag, 5, 5, common::access::ro>,
                groov::field<"modes2", std::uint8_t, 4, 3, common::access::ro>,
                groov::field<"modes1", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"re", bool, 0, 0, common::access::ro>>;
+               groov::field<"re", common::bit_flag, 0, 0, common::access::ro>>;
 
 // FMC_SDSR: stm32h7r::FMC, stm32h7s::FMC
 template <stdx::ct_string name,
@@ -1203,7 +1203,7 @@ using fmc_fmc_sdsr_v2_tt =
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
                groov::field<"modes2", std::uint8_t, 4, 3, common::access::ro>,
                groov::field<"modes1", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"re", bool, 0, 0, common::access::ro>>;
+               groov::field<"re", common::bit_flag, 0, 0, common::access::ro>>;
 
 // FMC_SDSR: stm32n645::FMC1, stm32n645::FMC1_S, stm32n647::FMC1 and 5 more
 template <stdx::ct_string name,
@@ -1215,11 +1215,11 @@ using fmc_fmc_sdsr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"cmdok", bool, 15, 15, common::access::ro>,
+               groov::field<"cmdok", common::bit_flag, 15, 15, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 14, 5, common::access::ro>,
                groov::field<"modes2", std::uint8_t, 4, 3, common::access::ro>,
                groov::field<"modes1", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"re", bool, 0, 0, common::access::ro>>;
+               groov::field<"re", common::bit_flag, 0, 0, common::access::ro>>;
 
 // FMC_SDTR1: stm32h523::FMC, stm32h523::FMC_S, stm32h533::FMC and 25 more
 template <stdx::ct_string name,
@@ -1249,9 +1249,9 @@ using fmc_fmc_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"nwrf", bool, 6, 6, common::access::ro>,
+               groov::field<"nwrf", common::bit_flag, 6, 6, common::access::ro>,
                groov::field<"reserved1", bool, 5, 5, common::access::ro>,
-               groov::field<"pef", bool, 4, 4, common::access::ro>,
+               groov::field<"pef", common::bit_flag, 4, 4, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
                groov::field<"isost", std::uint8_t, 1, 0, common::access::ro>>;
 
@@ -1321,7 +1321,7 @@ using fmc_pcr_v1_tt =
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
                groov::field<"eccen", common::bit_enable, 6, 6>,
                groov::field<"pwid", std::uint8_t, 5, 4>,
-               groov::field<"ptyp", bool, 3, 3>,
+               groov::field<"ptyp", common::bit_value, 3, 3>,
                groov::field<"pbken", common::bit_enable, 2, 2>,
                groov::field<"pwaiten", common::bit_enable, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
@@ -1342,7 +1342,7 @@ using fmc_pcr2_v0_tt =
                groov::field<"reserved1", std::uint8_t, 8, 7, common::access::ro>,
                groov::field<"eccen", common::bit_enable, 6, 6>,
                groov::field<"pwid", std::uint8_t, 5, 4>,
-               groov::field<"ptyp", bool, 3, 3>,
+               groov::field<"ptyp", common::bit_value, 3, 3>,
                groov::field<"pbken", common::bit_enable, 2, 2>,
                groov::field<"pwaiten", common::bit_enable, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
@@ -1417,8 +1417,8 @@ using fmc_sdcmr_v0_tt =
                groov::field<"reserved0", std::uint16_t, 31, 23, common::access::ro>,
                groov::field<"mrd", std::uint16_t, 22, 9>,
                groov::field<"nrfs", std::uint8_t, 8, 5>,
-               groov::field<"ctb1", bool, 4, 4>,
-               groov::field<"ctb2", bool, 3, 3>,
+               groov::field<"ctb1", common::bit_value, 4, 4>,
+               groov::field<"ctb2", common::bit_value, 3, 3>,
                groov::field<"mode", std::uint8_t, 2, 0>>;
 
 // SDCR1: stm32h723::FMC, stm32h725::FMC, stm32h730::FMC and 18 more
@@ -1432,11 +1432,11 @@ using fmc_sdcr1_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 15, common::access::ro>,
                groov::field<"rpipe", std::uint8_t, 14, 13>,
-               groov::field<"rburst", common::bit_reset, 12, 12>,
+               groov::field<"rburst", common::bit_value, 12, 12>,
                groov::field<"sdclk", std::uint8_t, 11, 10>,
-               groov::field<"wp", bool, 9, 9>,
+               groov::field<"wp", common::bit_value, 9, 9>,
                groov::field<"cas", std::uint8_t, 8, 7>,
-               groov::field<"nb", bool, 6, 6>,
+               groov::field<"nb", common::bit_value, 6, 6>,
                groov::field<"mwid", std::uint8_t, 5, 4>,
                groov::field<"nr", std::uint8_t, 3, 2>,
                groov::field<"nc", std::uint8_t, 1, 0>>;
@@ -1453,7 +1453,7 @@ using fmc_sdsr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 5>,
                groov::field<"modes2", std::uint8_t, 4, 3>,
                groov::field<"modes1", std::uint8_t, 2, 1>,
-               groov::field<"re", bool, 0, 0>>;
+               groov::field<"re", common::bit_flag, 0, 0>>;
 
 // SDTR1: stm32h723::FMC, stm32h725::FMC, stm32h730::FMC and 18 more
 template <stdx::ct_string name,
@@ -1483,12 +1483,12 @@ using fmc_sr2_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"fempt", bool, 6, 6, common::access::ro>,
+               groov::field<"fempt", common::bit_flag, 6, 6, common::access::ro>,
                groov::field<"ifen", common::bit_enable, 5, 5>,
                groov::field<"ilen", common::bit_enable, 4, 4>,
                groov::field<"iren", common::bit_enable, 3, 3>,
-               groov::field<"ifs", bool, 2, 2>,
-               groov::field<"ils", bool, 1, 1>,
-               groov::field<"irs", bool, 0, 0>>;
+               groov::field<"ifs", common::bit_flag, 2, 2>,
+               groov::field<"ils", common::bit_flag, 1, 1>,
+               groov::field<"irs", common::bit_flag, 0, 0>>;
 
 } // namespace erworks::stm32::registers

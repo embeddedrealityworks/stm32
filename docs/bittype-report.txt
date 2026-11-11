@@ -8,716 +8,122 @@ Suspect rules (a suspect is not always wrong):
   flag access    typed field with flag access (rc_w0/rc_w1/rc_r/w1c/w1s)
   keyword...     RDY/BSY/LOCK/RST in the middle; the suffix decides
                  (PLLRDYIE is an enable, HSERDYF/LSIRDYC are flags)
-  read-only      enable or reset type on a read-only field: the type or
-                 the SVD access is wrong (option byte mirrors excepted)
+  read-only      enable or reset type on a read-only field not named
+                 ...EN/IE/DIS (those are listed after the suspects)
   status reg...  enable type in a status register (FE, PE, TXFE are flags)
   word, not...   MODE/TYPE/CODE/SIDE/FIRST/BURST end in an enable suffix
   inverted       UNLOCK typed as bit_locked
+  bool, not...   only reserved 1-bit fields may be bool (registers and
+                 core headers)
 
 == Counts
-bit_enable   5701
-bit_locked   1638
-bit_nenable  138
-bit_nready   56
-bit_ready    390
-bit_reset    1005
-total        8928
+bit_enable   5583
+bit_flag     8746
+bit_locked   1741
+bit_nenable  135
+bit_nready   46
+bit_ready    198
+bit_reset    977
+bit_value    17934
+total        35360
 
-== Suspects (560 entries)
+== Suspects (0 entries)
 
---- flag access (79)
-bit_enable   eth.dmacsr.cde [rc_w1]
-bit_enable   eth.eth_dmacsr.cde [rc_w1]
-bit_enable   otg.diepint0.ittxfe [rc_w1]
-bit_enable   otg.diepint6.ittxfe [rc_w1]
-bit_enable   otg.otg_diepint0.ittxfe [rc_w1]
-bit_enable   otg.otg_hs_diepint0.ittxfe [rc_w1]
-bit_enable   cec.isr.lbpe [rc_w1]
-bit_enable   cec.isr.sbpe [rc_w1]
-bit_enable   fdcan.fdcan_ir.tfe [rc_w1]
-bit_nenable  otg.doepint0.otepdis [rc_w1]
-bit_nenable  otg.otg_doepint0.otepdis [rc_w1]
-bit_nenable  otg.otg_hs_doepint0.otepdis [rc_w1]
-bit_nready   cacheaxi.cacheaxi_fcr.cbsyendf [w1c]
-bit_nready   dcache.dcache_fcr.cbsyendf [w1c]
-bit_nready   icache.icache_fcr.cbsyendf [w1c]
-bit_nready   flash.nssr.nsbsy [rc_w1]
-bit_nready   flash.secsr.secbsy [rc_w1]
-bit_ready    adc.adc_isr.adrdy [rc_w1]
-bit_ready    adc.isr.adrdy [rc_w1]
-bit_ready    sai.bclrfr.ccnrdy [w1c]
-bit_ready    sai.sai_aclrfr.ccnrdy [w1c]
-bit_ready    adc.adc_isr.ccrdy [rc_w1]
-bit_ready    sai.aclrfr.cnrdy [w1c]
-bit_ready    sai.bclrfr.cnrdy [w1c]
-bit_ready    swpmi.icr.crdyf [w1c]
-bit_ready    rcc.rcc_cicr.csirdyc [w1c]
-bit_ready    hrtim.icr.dllrdyc [w1c]
-bit_ready    rcc.cicr.hserdyc [w1c]
-bit_ready    rcc.cir.hserdyc [w1c]
-bit_ready    rcc.rcc_cicr.hserdyc [w1c]
-bit_ready    rcc.cir.hsi14rdyc [w1c]
-bit_ready    rcc.cicr.hsi16rdyc [w1c]
-bit_ready    rcc.cicr.hsi48rdyc [w1c]
-bit_ready    rcc.cir.hsi48rdyc [w1c]
-bit_ready    rcc.rcc_cicr.hsi48rdyc [w1c]
-bit_ready    rcc.cicr.hsirdyc [w1c]
-bit_ready    rcc.cir.hsirdyc [w1c]
-bit_ready    rcc.rcc_cicr.hsirdyc [w1c]
-bit_ready    rcc.rcc_cicr.hsiusb48rdyc [w1c]
-bit_ready    adc.adc_isr.ldordy [rc_w1]
-bit_ready    rcc.cicr.lserdyc [w1c]
-bit_ready    rcc.cir.lserdyc [w1c]
-bit_ready    rcc.rcc_cicr.lserdyc [w1c]
-bit_ready    rcc.cicr.lsi1rdyc [w1c]
-bit_ready    rcc.rcc_cicr.lsi1rdyc [w1c]
-bit_ready    rcc.cicr.lsi2rdyc [w1c]
-bit_ready    rcc.cicr.lsirdyc [w1c]
-bit_ready    rcc.cir.lsirdyc [w1c]
-bit_ready    rcc.rcc_cicr.lsirdyc [w1c]
-bit_ready    rcc.rcc_cicr.msikrdyc [w1c]
-bit_ready    rcc.rcc_cicr.msipll0rdyc [w1c]
-bit_ready    rcc.rcc_cicr.msipll1rdyc [w1c]
-bit_ready    rcc.cicr.msirdyc [w1c]
-bit_ready    rcc.cir.msirdyc [w1c]
-bit_ready    rcc.rcc_cicr.msirdyc [w1c]
-bit_ready    rcc.rcc_cicr.msisrdyc [w1c]
-bit_ready    rcc.cicr.pll1rdyc [w1c]
-bit_ready    rcc.rcc_cicr.pll1rdyc [w1c]
-bit_ready    rcc.cicr.pll2rdyc [w1c]
-bit_ready    rcc.cir.pll2rdyc [w1c]
-bit_ready    rcc.rcc_cicr.pll2rdyc [w1c]
-bit_ready    rcc.cicr.pll3rdyc [w1c]
-bit_ready    rcc.cir.pll3rdyc [w1c]
-bit_ready    rcc.rcc_cicr.pll3rdyc [w1c]
-bit_ready    rcc.rcc_cicr.pll4rdyc [w1c]
-bit_ready    rcc.cir.plli2srdyc [w1c]
-bit_ready    rcc.cicr.pllrdyc [w1c]
-bit_ready    rcc.cir.pllrdyc [w1c]
-bit_ready    rcc.rcc_cicr.pllrdyc [w1c]
-bit_ready    rcc.cicr.pllsai1rdyc [w1c]
-bit_ready    rcc.cicr.pllsai2rdyc [w1c]
-bit_ready    rcc.cir.pllsairdyc [w1c]
-bit_ready    rcc.cicr.pllsysrdyc [w1c]
-bit_ready    rcc.cicr.rc48rdyc [w1c]
-bit_ready    rcc.rcc_cicr.shsirdyc [w1c]
-bit_reset    otg.fs_gintsts.usbrst [rc_w1]
-bit_reset    otg.otg_fs_gintsts.usbrst [rc_w1]
-bit_reset    otg.otg_gintsts.usbrst [rc_w1]
-bit_reset    otg.otg_hs_gintsts.usbrst [rc_w1]
+== Read-only enables (91): type right; the SVD access
+is wrong or the field mirrors a setting (option bytes, ETH HWF)
+bit_enable   adc.adc_cr.aden
+bit_enable   adc.cr.aden
+bit_enable   i3c.i3c_ier.asupdie
+bit_enable   flash.flash_optsr_cur.borh_en
+bit_enable   pka.pka_sr.ccen
+bit_enable   i3c.i3c_ier.cfnfie
+bit_enable   pka.pka_cr.cmfie
+bit_enable   i3c.i3c_ier.crie
+bit_enable   dcmipp.dcmipp_p1cstszr.cropen
+bit_enable   i3c.i3c_ier.crupdie
+bit_enable   i3c.i3c_ier.daupdie
+bit_enable   eth.eth_machwf1r.dcben
+bit_enable   eth.machwf1r.dcben
+bit_enable   i3c.i3c_ier.defie
+bit_enable   spi.ier.dpxpie
+bit_enable   ramecc.m3cr.eccdebwie
+bit_enable   ramecc.m3cr.eccdeie
+bit_enable   ramecc.m3cr.eccelen
+bit_enable   ramecc.m3cr.eccseie
+bit_enable   flash.flash_edata1r_cur.edata1_en
+bit_enable   flash.flash_edata2r_cur.edata2_en
+bit_enable   i3c.i3c_ier.errie
+bit_enable   i3c.i3c_ier.fcie
+bit_enable   dcmipp.dcmipp_p1cfscr.fdtfen
+bit_enable   dcmipp.dcmipp_p2cfscr.fdtfen
+bit_enable   ucpd.ucpd_imr.frsevtie
+bit_enable   i3c.i3c_ier.getie
+bit_enable   i3c.i3c_ier.grpie
+bit_enable   dcmipp.dcmipp_p0cppcr.headeren
+bit_enable   i3c.i3c_ier.hjie
+bit_enable   rcc.cier.hserdyie
+bit_enable   rcc.cier.hsi16rdyie
+bit_enable   rcc.cier.hsi48rdyie
+bit_enable   mce.mce_iaier.iaeie
+bit_enable   i3c.i3c_ier.ibiendie
+bit_enable   i3c.i3c_ier.ibiie
+bit_enable   i3c.i3c_ier.intupdie
+bit_enable   tamp.sr.itamp13ie
+bit_enable   dma2d.dma2d_clsr.lclie
+bit_enable   pwr.pwr_sccr.ldoen
+bit_enable   rcc.cier.lserdyie
+bit_enable   rcc.cier.lsirdyie
+bit_enable   i3c.i3c_ier.mrlupdie
+bit_enable   rcc.cier.msirdyie
+bit_enable   i3c.i3c_ier.mwlupdie
+bit_enable   sbs.sbs_cccsr.octo2_comp_en
+bit_enable   eth.eth_machwf1r.osten
+bit_enable   eth.machwf1r.osten
+bit_enable   dcmipp.dcmipp_p0cfscr.pipen
+bit_enable   dcmipp.dcmipp_p1cfscr.pipen
+bit_enable   dcmipp.dcmipp_p2cfscr.pipen
+bit_enable   rcc.cier.pllrdyie
+bit_enable   eth.eth_machwf1r.ptoen
+bit_enable   eth.machwf1r.ptoen
+bit_enable   retained.wakeup_ctrl.rfip_wakeup_en
+bit_enable   eth.eth_maclcsr.rlpien
+bit_enable   eth.maclcsr.rlpien
+bit_enable   dcmipp.dcmipp_p1ccmricr.roi1en
+bit_enable   dcmipp.dcmipp_p1ccmricr.roi2en
+bit_enable   dcmipp.dcmipp_p1ccmricr.roi3en
+bit_enable   dcmipp.dcmipp_p1ccmricr.roi4en
+bit_enable   dcmipp.dcmipp_p1ccmricr.roi5en
+bit_enable   dcmipp.dcmipp_p1ccmricr.roi6en
+bit_enable   dcmipp.dcmipp_p1ccmricr.roi7en
+bit_enable   dcmipp.dcmipp_p1ccmricr.roi8en
+bit_enable   i3c.i3c_ier.rstie
+bit_enable   i2c.i2c2_cr1.rxdmaen
+bit_enable   i3c.i3c_ier.rxfneie
+bit_enable   i3c.i3c_ier.rxtgtendie
+bit_enable   i3c.i3c_ier.sfneie
+bit_enable   pwr.pwr_sccr.smpsen
+bit_enable   eth.eth_machwf1r.sphen
+bit_enable   eth.machwf1r.sphen
+bit_enable   i3c.i3c_ier.staie
+bit_enable   rtc.tstr.tampie
+bit_enable   eth.eth_maclcsr.tlpien
+bit_enable   eth.maclcsr.tlpien
+bit_enable   eth.eth_machwf1r.tsoen
+bit_enable   eth.machwf1r.tsoen
+bit_enable   i3c.i3c_ier.txfnfie
+bit_enable   spi.ier.txpie
+bit_enable   fdcan.fdcan_ie.wdie
+bit_enable   i3c.i3c_ier.wkpie
+bit_nenable  adc.adc_cr.addis
+bit_nenable  adc.cr.addis
+bit_nenable  i3c.i3c_devr1.dis
+bit_nenable  mce.mce_sr.encdis
+bit_nenable  otg.doepctl0.epdis
+bit_nenable  otg.fs_diepctl0.epdis
+bit_nenable  otg.otg_doepctl0.epdis
+bit_nenable  flash.flash_optsr2_cur.usbpd_dis
 
---- inverted (unlock) (13)
-bit_locked   rcc.cier.hsipllunlockdetie [rw]
-bit_locked   rcc.cifr.hsipllunlockdetif [rw]
-bit_locked   status.rfseq_status_detail.pll_unlock_f [rw]
-bit_locked   flash.flash_wrp1ar.unlock [rw]
-bit_locked   flash.flash_wrp1br.unlock [rw]
-bit_locked   flash.flash_wrp2ar.unlock [rw]
-bit_locked   flash.flash_wrp2br.unlock [rw]
-bit_locked   flash.flash_wrpar.unlock [rw]
-bit_locked   flash.flash_wrpbr.unlock [rw]
-bit_locked   play.play_cfgcr.unlock [rw]
-bit_locked   rrm.sema_irq_enable.unlock [rw]
-bit_locked   pwr.pwr_pdr1.unlocked [rw]
-bit_locked   rcc.hsecr.unlocked [rw]
-
---- keyword not at the end (suffix decides: IE enable, F/C flag) (238)
-bit_locked   radio.agc1_dig_eng.agc_lock_sync [rw]
-bit_locked   radio_reg.agc1_dig_eng.agc_lock_sync [rw]
-bit_locked   dynamic_reg.command.back2lockon [rw]
-bit_locked   rcc.rcc_lockcfgsr3.buslocks [wo]
-bit_locked   rcc.rcc_lockcfgsr3.dftlocks [wo]
-bit_locked   rcc.cier.hsipllunlockdetie [rw]
-bit_locked   rcc.cifr.hsipllunlockdetif [rw]
-bit_locked   dts.dts_pvtlock_sr.hw_lock_status [ro]
-bit_locked   rcc.rcc_lockcfgsr3.intlocks [wo]
-bit_locked   rcc.rcc_lockcfgsr3.modlocks [wo]
-bit_locked   dynamic_reg.mod0_config.pa_clkon_lockontx [rw]
-bit_locked   rcc.rcc_lockcfgsr3.perlocks [wo]
-bit_locked   status.rfseq_status_detail.pll_lock_fail_f [rw]
-bit_locked   status.rfseq_status_detail.pll_unlock_f [rw]
-bit_locked   rcc.rcc_lockcfgsr3.rstlocks [wo]
-bit_locked   dts.dts_pvtlock_sr.sw_lock_status [ro]
-bit_locked   rcc.rcc_lockcfgsr3.syslocks [wo]
-bit_locked   pwr.pwr_pdr1.unlocked [rw]
-bit_locked   rcc.hsecr.unlocked [rw]
-bit_nready   otg.otg_fs_gi2cctl.bsydne [rw]
-bit_nready   cacheaxi.cacheaxi_sr.bsyendf [ro]
-bit_nready   dcache.dcache_sr.bsyendf [ro]
-bit_nready   icache.icache_sr.bsyendf [ro]
-bit_nready   cacheaxi.cacheaxi_ier.bsyendie [rw]
-bit_nready   dcache.dcache_ier.bsyendie [rw]
-bit_nready   icache.icache_ier.bsyendie [rw]
-bit_nready   cacheaxi.cacheaxi_fcr.cbsyendf [w1c]
-bit_nready   dcache.dcache_fcr.cbsyendf [w1c]
-bit_nready   icache.icache_fcr.cbsyendf [w1c]
-bit_ready    adc.csr.addrdy_mst [ro]
-bit_ready    adc.adc12_csr.adrdy_mst [ro]
-bit_ready    adc.adc_csr.adrdy_mst [ro]
-bit_ready    adc.adcc_csr.adrdy_mst [ro]
-bit_ready    adc.csr.adrdy_mst [ro]
-bit_ready    adc.adc12_csr.adrdy_slv [ro]
-bit_ready    adc.adc_csr.adrdy_slv [ro]
-bit_ready    adc.adcc_csr.adrdy_slv [ro]
-bit_ready    adc.csr.adrdy_slv [ro]
-bit_ready    adc.adc_ier.adrdyie [rw]
-bit_ready    adc.ier.adrdyie [rw]
-bit_ready    adc.adc_ier.ccrdyie [rw]
-bit_ready    adc.ier.ccrdyie [rw]
-bit_ready    sai.aim.cnrdyie [rw]
-bit_ready    sai.bim.cnrdyie [rw]
-bit_ready    sai.sai_aim.cnrdyie [rw]
-bit_ready    swpmi.icr.crdyf [w1c]
-bit_ready    rcc.rcc_cicr.csirdyc [w1c]
-bit_ready    rcc.rcc_cifr.csirdyf [ro]
-bit_ready    rcc.cier.csirdyie [rw]
-bit_ready    rcc.rcc_cier.csirdyie [rw]
-bit_ready    hrtim.icr.dllrdyc [w1c]
-bit_ready    hrtim.ier.dllrdyie [rw]
-bit_ready    rcc.cicr.hserdyc [w1c]
-bit_ready    rcc.cir.hserdyc [w1c]
-bit_ready    rcc.rcc_cicr.hserdyc [w1c]
-bit_ready    rcc.cifr.hserdyf [ro]
-bit_ready    rcc.cifr.hserdyf [rw]
-bit_ready    rcc.cir.hserdyf [ro]
-bit_ready    rcc.rcc_cifr.hserdyf [ro]
-bit_ready    rcc.cier.hserdyie [ro]
-bit_ready    rcc.cier.hserdyie [rw]
-bit_ready    rcc.cir.hserdyie [rw]
-bit_ready    rcc.rcc_cier.hserdyie [rw]
-bit_ready    rcc.cifr.hserdyif [rw]
-bit_ready    rcc.cir.hsi14rdyc [w1c]
-bit_ready    rcc.cir.hsi14rdye [rw]
-bit_ready    rcc.cir.hsi14rdyf [ro]
-bit_ready    rcc.cicr.hsi16rdyc [w1c]
-bit_ready    rcc.cifr.hsi16rdyf [ro]
-bit_ready    rcc.cr.hsi16rdyf [rw]
-bit_ready    rcc.cier.hsi16rdyie [ro]
-bit_ready    rcc.cicr.hsi48rdyc [w1c]
-bit_ready    rcc.cir.hsi48rdyc [w1c]
-bit_ready    rcc.rcc_cicr.hsi48rdyc [w1c]
-bit_ready    rcc.cifr.hsi48rdyf [ro]
-bit_ready    rcc.cir.hsi48rdyf [ro]
-bit_ready    rcc.rcc_cifr.hsi48rdyf [ro]
-bit_ready    rcc.cier.hsi48rdyie [ro]
-bit_ready    rcc.cier.hsi48rdyie [rw]
-bit_ready    rcc.cir.hsi48rdyie [rw]
-bit_ready    rcc.rcc_cier.hsi48rdyie [rw]
-bit_ready    rcc.cier.hsipllrdyie [rw]
-bit_ready    rcc.cifr.hsipllrdyif [rw]
-bit_ready    rcc.cicr.hsirdyc [w1c]
-bit_ready    rcc.cir.hsirdyc [w1c]
-bit_ready    rcc.rcc_cicr.hsirdyc [w1c]
-bit_ready    rcc.cifr.hsirdyf [ro]
-bit_ready    rcc.cifr.hsirdyf [rw]
-bit_ready    rcc.cir.hsirdyf [ro]
-bit_ready    rcc.rcc_cifr.hsirdyf [ro]
-bit_ready    rcc.cier.hsirdyie [rw]
-bit_ready    rcc.cir.hsirdyie [rw]
-bit_ready    rcc.rcc_cier.hsirdyie [rw]
-bit_ready    rcc.cifr.hsirdyif [rw]
-bit_ready    rcc.rcc_cicr.hsiusb48rdyc [w1c]
-bit_ready    rcc.rcc_cifr.hsiusb48rdyf [ro]
-bit_ready    rcc.rcc_cier.hsiusb48rdyie [rw]
-bit_ready    adc.adc12_csr.ldordy_mst [ro]
-bit_ready    adc.adcc_csr.ldordy_mst [ro]
-bit_ready    adc.adc12_csr.ldordy_slv [ro]
-bit_ready    adc.adcc_csr.ldordy_slv [ro]
-bit_ready    adc.adc_ier.ldordyie [rw]
-bit_ready    adc.adc_cr.lincalrdyw1 [rw]
-bit_ready    adc.cr.lincalrdyw1 [rw]
-bit_ready    adc.adc_cr.lincalrdyw2 [rw]
-bit_ready    adc.cr.lincalrdyw2 [rw]
-bit_ready    adc.adc_cr.lincalrdyw3 [rw]
-bit_ready    adc.cr.lincalrdyw3 [rw]
-bit_ready    adc.adc_cr.lincalrdyw4 [rw]
-bit_ready    adc.cr.lincalrdyw4 [rw]
-bit_ready    adc.adc_cr.lincalrdyw5 [rw]
-bit_ready    adc.cr.lincalrdyw5 [rw]
-bit_ready    adc.adc_cr.lincalrdyw6 [rw]
-bit_ready    adc.cr.lincalrdyw6 [rw]
-bit_ready    rcc.cicr.lserdyc [w1c]
-bit_ready    rcc.cir.lserdyc [w1c]
-bit_ready    rcc.rcc_cicr.lserdyc [w1c]
-bit_ready    rcc.cifr.lserdyf [ro]
-bit_ready    rcc.cifr.lserdyf [rw]
-bit_ready    rcc.cir.lserdyf [ro]
-bit_ready    rcc.rcc_cifr.lserdyf [ro]
-bit_ready    rcc.cier.lserdyie [ro]
-bit_ready    rcc.cier.lserdyie [rw]
-bit_ready    rcc.cir.lserdyie [rw]
-bit_ready    rcc.rcc_cier.lserdyie [rw]
-bit_ready    rcc.cifr.lserdyif [rw]
-bit_ready    rcc.cicr.lsi1rdyc [w1c]
-bit_ready    rcc.rcc_cicr.lsi1rdyc [w1c]
-bit_ready    rcc.cifr.lsi1rdyf [ro]
-bit_ready    rcc.rcc_cifr.lsi1rdyf [ro]
-bit_ready    rcc.cier.lsi1rdyie [rw]
-bit_ready    rcc.rcc_cier.lsi1rdyie [rw]
-bit_ready    rcc.cicr.lsi2rdyc [w1c]
-bit_ready    rcc.cifr.lsi2rdyf [ro]
-bit_ready    rcc.cier.lsi2rdyie [rw]
-bit_ready    rcc.cicr.lsirdyc [w1c]
-bit_ready    rcc.cir.lsirdyc [w1c]
-bit_ready    rcc.rcc_cicr.lsirdyc [w1c]
-bit_ready    rcc.cifr.lsirdyf [ro]
-bit_ready    rcc.cifr.lsirdyf [rw]
-bit_ready    rcc.cir.lsirdyf [ro]
-bit_ready    rcc.rcc_cifr.lsirdyf [ro]
-bit_ready    rcc.cier.lsirdyie [ro]
-bit_ready    rcc.cier.lsirdyie [rw]
-bit_ready    rcc.cir.lsirdyie [rw]
-bit_ready    rcc.rcc_cier.lsirdyie [rw]
-bit_ready    rcc.cifr.lsirdyif [rw]
-bit_ready    rcc.rcc_cicr.msikrdyc [w1c]
-bit_ready    rcc.rcc_cifr.msikrdyf [ro]
-bit_ready    rcc.rcc_cier.msikrdyie [rw]
-bit_ready    rcc.rcc_cicr.msipll0rdyc [w1c]
-bit_ready    rcc.rcc_cifr.msipll0rdyf [ro]
-bit_ready    rcc.rcc_cier.msipll0rdyie [rw]
-bit_ready    rcc.rcc_cicr.msipll1rdyc [w1c]
-bit_ready    rcc.rcc_cifr.msipll1rdyf [ro]
-bit_ready    rcc.rcc_cier.msipll1rdyie [rw]
-bit_ready    rcc.cicr.msirdyc [w1c]
-bit_ready    rcc.cir.msirdyc [w1c]
-bit_ready    rcc.rcc_cicr.msirdyc [w1c]
-bit_ready    rcc.cifr.msirdyf [ro]
-bit_ready    rcc.cir.msirdyf [ro]
-bit_ready    rcc.rcc_cifr.msirdyf [ro]
-bit_ready    rcc.cier.msirdyie [ro]
-bit_ready    rcc.cier.msirdyie [rw]
-bit_ready    rcc.cir.msirdyie [rw]
-bit_ready    rcc.rcc_cier.msirdyie [rw]
-bit_ready    rcc.rcc_cicr.msisrdyc [w1c]
-bit_ready    rcc.rcc_cifr.msisrdyf [ro]
-bit_ready    rcc.rcc_cier.msisrdyie [rw]
-bit_ready    rcc.cicr.pll1rdyc [w1c]
-bit_ready    rcc.rcc_cicr.pll1rdyc [w1c]
-bit_ready    rcc.cifr.pll1rdyf [rw]
-bit_ready    rcc.rcc_cifr.pll1rdyf [ro]
-bit_ready    rcc.cier.pll1rdyie [rw]
-bit_ready    rcc.rcc_cier.pll1rdyie [rw]
-bit_ready    rcc.cicr.pll2rdyc [w1c]
-bit_ready    rcc.cir.pll2rdyc [w1c]
-bit_ready    rcc.rcc_cicr.pll2rdyc [w1c]
-bit_ready    rcc.cifr.pll2rdyf [rw]
-bit_ready    rcc.cir.pll2rdyf [ro]
-bit_ready    rcc.rcc_cifr.pll2rdyf [ro]
-bit_ready    rcc.cier.pll2rdyie [rw]
-bit_ready    rcc.cir.pll2rdyie [rw]
-bit_ready    rcc.rcc_cier.pll2rdyie [rw]
-bit_ready    rcc.cicr.pll3rdyc [w1c]
-bit_ready    rcc.cir.pll3rdyc [w1c]
-bit_ready    rcc.rcc_cicr.pll3rdyc [w1c]
-bit_ready    rcc.cifr.pll3rdyf [rw]
-bit_ready    rcc.cir.pll3rdyf [ro]
-bit_ready    rcc.rcc_cifr.pll3rdyf [ro]
-bit_ready    rcc.cier.pll3rdyie [rw]
-bit_ready    rcc.cir.pll3rdyie [rw]
-bit_ready    rcc.rcc_cier.pll3rdyie [rw]
-bit_ready    rcc.rcc_cicr.pll4rdyc [w1c]
-bit_ready    rcc.rcc_cifr.pll4rdyf [ro]
-bit_ready    rcc.rcc_cier.pll4rdyie [rw]
-bit_ready    rcc.cir.plli2srdyc [w1c]
-bit_ready    rcc.cir.plli2srdyf [ro]
-bit_ready    rcc.cir.plli2srdyie [rw]
-bit_ready    rcc.cicr.pllrdyc [w1c]
-bit_ready    rcc.cir.pllrdyc [w1c]
-bit_ready    rcc.rcc_cicr.pllrdyc [w1c]
-bit_ready    rcc.cifr.pllrdyf [ro]
-bit_ready    rcc.cir.pllrdyf [ro]
-bit_ready    rcc.rcc_cifr.pllrdyf [ro]
-bit_ready    rcc.cier.pllrdyie [ro]
-bit_ready    rcc.cier.pllrdyie [rw]
-bit_ready    rcc.cir.pllrdyie [rw]
-bit_ready    rcc.rcc_cier.pllrdyie [rw]
-bit_ready    rcc.cicr.pllsai1rdyc [w1c]
-bit_ready    rcc.cifr.pllsai1rdyf [ro]
-bit_ready    rcc.cier.pllsai1rdyie [rw]
-bit_ready    rcc.cicr.pllsai2rdyc [w1c]
-bit_ready    rcc.cifr.pllsai2rdyf [ro]
-bit_ready    rcc.cier.pllsai2rdyie [rw]
-bit_ready    rcc.cir.pllsairdyc [w1c]
-bit_ready    rcc.cir.pllsairdyf [ro]
-bit_ready    rcc.cir.pllsairdyie [rw]
-bit_ready    rcc.cicr.pllsysrdyc [w1c]
-bit_ready    rcc.cifr.pllsysrdyf [ro]
-bit_ready    rcc.cier.pllsysrdyie [rw]
-bit_ready    rcc.cicr.rc48rdyc [w1c]
-bit_ready    rcc.cifr.rc48rdyf [rw]
-bit_ready    rcc.cier.rc48rdyie [rw]
-bit_ready    swpmi.isr.rdyf [ro]
-bit_ready    swpmi.ier.rdyie [rw]
-bit_ready    pssi.cr.rdypol [rw]
-bit_ready    pssi.pssi_cr.rdypol [rw]
-bit_ready    syscfg.cfgr3.ref_rc48mhz_rdyf [ro]
-bit_ready    pwr.pwr_radioscr.regpardyvddrfpa [ro]
-bit_ready    syscfg.cfgr3.sensor_adc_rdyf [ro]
-bit_ready    rcc.rcc_cicr.shsirdyc [w1c]
-bit_ready    rcc.rcc_cifr.shsirdyf [ro]
-bit_ready    rcc.rcc_cier.shsirdyie [rw]
-bit_ready    syscfg.cfgr3.vrefint_adc_rdyf [ro]
-bit_ready    syscfg.cfgr3.vrefint_comp_rdyf [ro]
-bit_ready    syscfg.cfgr3.vrefint_rdyf [ro]
-bit_ready    pwr.csr.vrefintrdyf [ro]
-
---- read-only (194)
-bit_enable   dsi.dsi_fbsr.acwfe [ro]
-bit_enable   adc.adc_cr.aden [ro]
-bit_enable   adc.cr.aden [ro]
-bit_enable   rtc.tstr.alarmouttype [ro]
-bit_enable   dsi.dsi_fbsr.apwfe [ro]
-bit_enable   i3c.i3c_ier.asupdie [ro]
-bit_enable   flash.flash_optsr_cur.borh_en [ro]
-bit_enable   cec.esr.bpe [ro]
-bit_enable   pka.pka_sr.ccen [ro]
-bit_enable   i3c.i3c_ier.cfnfie [ro]
-bit_enable   spi.spi_sr.chside [ro]
-bit_enable   spi.spi_sspsr.chside [ro]
-bit_enable   spi.sr.chside [ro]
-bit_enable   xspi.xspi_dcr1.ckmode [ro]
-bit_enable   dsi.dsi_gpsr.cmdfe [ro]
-bit_enable   pka.pka_cr.cmfie [ro]
-bit_enable   dcmipp.dcmipp_p0cfctcr.cptmode [ro]
-bit_enable   i3c.i3c_ier.crie [ro]
-bit_enable   dcmipp.dcmipp_p1cstszr.cropen [ro]
-bit_enable   i3c.i3c_ier.crupdie [ro]
-bit_enable   i3c.i3c_ier.daupdie [ro]
-bit_enable   eth.eth_machwf1r.dcben [ro]
-bit_enable   eth.machwf1r.dcben [ro]
-bit_enable   i3c.i3c_ier.defie [ro]
-bit_enable   spi.ier.dpxpie [ro]
-bit_enable   ramecc.m3cr.eccdebwie [ro]
-bit_enable   ramecc.m3cr.eccdeie [ro]
-bit_enable   ramecc.m3cr.eccelen [ro]
-bit_enable   ramecc.m3cr.eccseie [ro]
-bit_enable   flash.flash_edata1r_cur.edata1_en [ro]
-bit_enable   flash.flash_edata2r_cur.edata2_en [ro]
-bit_enable   pwr.pwr_radioscr.encmode [ro]
-bit_enable   dsi.dsi_isr1.eotpe [ro]
-bit_enable   fdcan.fdcan_ie.epe [ro]
-bit_enable   i3c.i3c_ier.errie [ro]
-bit_enable   i3c.i3c_ier.fcie [ro]
-bit_enable   dcmipp.dcmipp_p1cfscr.fdtfen [ro]
-bit_enable   dcmipp.dcmipp_p2cfscr.fdtfen [ro]
-bit_enable   lpuart.isr.fe [ro]
-bit_enable   lpuart.isr_disabled.fe [ro]
-bit_enable   lpuart.isr_enabled.fe [ro]
-bit_enable   lpuart.lpuart_isr.fe [ro]
-bit_enable   lpuart.lpuart_isr_alternate1.fe [ro]
-bit_enable   lpuart.lpuart_isr_disabled.fe [ro]
-bit_enable   lpuart.lpuart_isr_enabled.fe [ro]
-bit_enable   usart.isr.fe [ro]
-bit_enable   usart.isr_disabled.fe [ro]
-bit_enable   usart.isr_enabled.fe [ro]
-bit_enable   usart.lpuart_isr.fe [ro]
-bit_enable   usart.lpuart_isr_alternate.fe [ro]
-bit_enable   usart.sr.fe [ro]
-bit_enable   usart.usart_isr.fe [ro]
-bit_enable   usart.usart_isr_alternate1.fe [ro]
-bit_enable   usart.usart_isr_disabled.fe [ro]
-bit_enable   usart.usart_isr_enabled.fe [ro]
-bit_enable   ucpd.ucpd_imr.frsevtie [ro]
-bit_enable   i3c.i3c_ier.getie [ro]
-bit_enable   dsi.dsi_isr1.gprde [ro]
-bit_enable   i3c.i3c_ier.grpie [ro]
-bit_enable   dcmipp.dcmipp_p0cppcr.headeren [ro]
-bit_enable   i3c.i3c_ier.hjie [ro]
-bit_enable   mce.mce_iaier.iaeie [ro]
-bit_enable   i3c.i3c_ier.ibiendie [ro]
-bit_enable   i3c.i3c_ier.ibiie [ro]
-bit_enable   can.can_ri0r.ide [ro]
-bit_enable   i3c.i3c_ier.intupdie [ro]
-bit_enable   tamp.sr.itamp13ie [ro]
-bit_enable   dma2d.dma2d_clsr.lclie [ro]
-bit_enable   pwr.pwr_sccr.ldoen [ro]
-bit_enable   dsi.dsi_lcccr.lpe [ro]
-bit_enable   dsi.dsi_vmccr.lphbpe [ro]
-bit_enable   dsi.dsi_vmccr.lphfe [ro]
-bit_enable   dsi.dsi_vmccr.lpvbpe [ro]
-bit_enable   dsi.dsi_vmccr.lpvfpe [ro]
-bit_enable   dcmipp.dcmipp_p1cst1cr.mode [ro]
-bit_enable   fdcan.fdcan_ie.mrafe [ro]
-bit_enable   i3c.i3c_ier.mrlupdie [ro]
-bit_enable   i3c.i3c_ier.mwlupdie [ro]
-bit_enable   otg.fs_gintsts.nptxfe [ro]
-bit_enable   otg.otg_fs_gintsts.nptxfe [ro]
-bit_enable   otg.otg_gintsts.nptxfe [ro]
-bit_enable   otg.otg_gintsts_alternate1.nptxfe [ro]
-bit_enable   otg.otg_gintsts_host.nptxfe [ro]
-bit_enable   otg.otg_hs_gintsts.nptxfe [ro]
-bit_enable   sbs.sbs_cccsr.octo2_comp_en [ro]
-bit_enable   eth.eth_machwf1r.osten [ro]
-bit_enable   eth.machwf1r.osten [ro]
-bit_enable   lpuart.isr.pe [ro]
-bit_enable   lpuart.isr_disabled.pe [ro]
-bit_enable   lpuart.isr_enabled.pe [ro]
-bit_enable   lpuart.lpuart_isr.pe [ro]
-bit_enable   lpuart.lpuart_isr_alternate1.pe [ro]
-bit_enable   lpuart.lpuart_isr_disabled.pe [ro]
-bit_enable   lpuart.lpuart_isr_enabled.pe [ro]
-bit_enable   spdifrx.dr.pe [ro]
-bit_enable   spdifrx.dr_01.pe [ro]
-bit_enable   spdifrx.spdifrx_fmt0_dr.pe [ro]
-bit_enable   spdifrx.spdifrx_fmt0_dr_alternate1.pe [ro]
-bit_enable   usart.isr.pe [ro]
-bit_enable   usart.isr_disabled.pe [ro]
-bit_enable   usart.isr_enabled.pe [ro]
-bit_enable   usart.lpuart_isr.pe [ro]
-bit_enable   usart.lpuart_isr_alternate.pe [ro]
-bit_enable   usart.sr.pe [ro]
-bit_enable   usart.usart_isr.pe [ro]
-bit_enable   usart.usart_isr_alternate1.pe [ro]
-bit_enable   usart.usart_isr_disabled.pe [ro]
-bit_enable   usart.usart_isr_enabled.pe [ro]
-bit_enable   fdcan.fdcan_ie.pede [ro]
-bit_enable   pwr.pwr_radioscr.phymode [ro]
-bit_enable   dcmipp.dcmipp_p0cfscr.pipen [ro]
-bit_enable   dcmipp.dcmipp_p1cfscr.pipen [ro]
-bit_enable   dcmipp.dcmipp_p2cfscr.pipen [ro]
-bit_enable   dsi.dsi_gpsr.prdfe [ro]
-bit_enable   eth.eth_machwf1r.ptoen [ro]
-bit_enable   eth.machwf1r.ptoen [ro]
-bit_enable   otg.fs_gintsts.ptxfe [ro]
-bit_enable   otg.otg_fs_gintsts.ptxfe [ro]
-bit_enable   otg.otg_gintsts.ptxfe [ro]
-bit_enable   otg.otg_gintsts_alternate1.ptxfe [ro]
-bit_enable   otg.otg_gintsts_host.ptxfe [ro]
-bit_enable   otg.otg_hs_gintsts.ptxfe [ro]
-bit_enable   dsi.dsi_gpsr.pwrfe [ro]
-bit_enable   cec.esr.rbtfe [ro]
-bit_enable   fdcan.fdcan_ie.rf0fe [ro]
-bit_enable   fdcan.fdcan_ie.rf1fe [ro]
-bit_enable   retained.wakeup_ctrl.rfip_wakeup_en [ro]
-bit_enable   eth.eth_maclcsr.rlpien [ro]
-bit_enable   eth.maclcsr.rlpien [ro]
-bit_enable   dcmipp.dcmipp_p1ccmricr.roi1en [ro]
-bit_enable   dcmipp.dcmipp_p1ccmricr.roi2en [ro]
-bit_enable   dcmipp.dcmipp_p1ccmricr.roi3en [ro]
-bit_enable   dcmipp.dcmipp_p1ccmricr.roi4en [ro]
-bit_enable   dcmipp.dcmipp_p1ccmricr.roi5en [ro]
-bit_enable   dcmipp.dcmipp_p1ccmricr.roi6en [ro]
-bit_enable   dcmipp.dcmipp_p1ccmricr.roi7en [ro]
-bit_enable   dcmipp.dcmipp_p1ccmricr.roi8en [ro]
-bit_enable   i3c.i3c_ier.rstie [ro]
-bit_enable   i2c.i2c2_cr1.rxdmaen [ro]
-bit_enable   i3c.i3c_ier.rxfneie [ro]
-bit_enable   i3c.i3c_ier.rxtgtendie [ro]
-bit_enable   dts.dts_ts0sdifdatar.sample_type [ro]
-bit_enable   i3c.i3c_ier.sfneie [ro]
-bit_enable   pwr.pwr_sccr.smpsen [ro]
-bit_enable   eth.eth_machwf1r.sphen [ro]
-bit_enable   eth.machwf1r.sphen [ro]
-bit_enable   i3c.i3c_ier.staie [ro]
-bit_enable   rtc.tstr.tamp1e [ro]
-bit_enable   rtc.tstr.tampie [ro]
-bit_enable   cec.esr.tbtfe [ro]
-bit_enable   fdcan.fdcan_ie.tcfe [ro]
-bit_enable   fdcan.fdcan_ie.tefe [ro]
-bit_enable   fdcan.fdcan_ie.teffe [ro]
-bit_enable   spi.sr.tifrfe [ro]
-bit_enable   eth.eth_maclcsr.tlpien [ro]
-bit_enable   eth.maclcsr.tlpien [ro]
-bit_enable   eth.eth_machwf1r.tsoen [ro]
-bit_enable   eth.machwf1r.tsoen [ro]
-bit_enable   lpuart.isr.txfe [ro]
-bit_enable   lpuart.lpuart_isr.txfe [ro]
-bit_enable   lpuart.lpuart_isr_enabled.txfe [ro]
-bit_enable   otg.diepint0.txfe [ro]
-bit_enable   otg.diepint6.txfe [ro]
-bit_enable   otg.otg_diepint0.txfe [ro]
-bit_enable   otg.otg_hs_diepint0.txfe [ro]
-bit_enable   usart.isr.txfe [ro]
-bit_enable   usart.isr_enabled.txfe [ro]
-bit_enable   usart.lpuart_isr.txfe [ro]
-bit_enable   usart.usart_isr.txfe [ro]
-bit_enable   usart.usart_isr_enabled.txfe [ro]
-bit_enable   i3c.i3c_ier.txfnfie [ro]
-bit_enable   spi.ier.txpie [ro]
-bit_enable   dcmipp.dcmipp_p1ccccr.type [ro]
-bit_enable   dsi.dsi_fbsr.vcwfe [ro]
-bit_enable   dsi.dsi_fbsr.vpwfe [ro]
-bit_enable   fdcan.fdcan_ie.wdie [ro]
-bit_enable   fdcan.fdcan_ttost.wfe [ro]
-bit_enable   i3c.i3c_ier.wkpie [ro]
-bit_nenable  adc.adc_cr.addis [ro]
-bit_nenable  adc.cr.addis [ro]
-bit_nenable  i3c.i3c_devr1.dis [ro]
-bit_nenable  mce.mce_sr.encdis [ro]
-bit_nenable  otg.doepctl0.epdis [ro]
-bit_nenable  otg.fs_diepctl0.epdis [ro]
-bit_nenable  otg.otg_doepctl0.epdis [ro]
-bit_nenable  flash.flash_optsr2_cur.usbpd_dis [ro]
-bit_reset    otg.otg_fs_gadpctl.adprst [ro]
-bit_reset    otg.grstctl.csrst [ro]
-bit_reset    syscfg.ur13.d1sbrst [ro]
-bit_reset    hrtim.timaisr.rst [ro]
-bit_reset    flash.flash_optsr2_cur.sram13_rst [ro]
-bit_reset    flash.flash_optsr2_cur.sram1_3_4_5_rst [ro]
-bit_reset    flash.flash_optsr2_cur.sram1_rst [ro]
-bit_reset    flash.flash_optsr2_cur.sram2_rst [ro]
-
---- status register (51)
-bit_enable   dsi.dsi_fbsr.acwfe [ro]
-bit_enable   dsi.dsi_fbsr.apwfe [ro]
-bit_enable   cec.esr.bpe [ro]
-bit_enable   spi.spi_sr.chside [ro]
-bit_enable   spi.sr.chside [ro]
-bit_enable   dsi.dsi_gpsr.cmdfe [ro]
-bit_enable   dsi.dsi_isr1.eotpe [ro]
-bit_enable   lpuart.isr.fe [ro]
-bit_enable   lpuart.lpuart_isr.fe [ro]
-bit_enable   usart.isr.fe [ro]
-bit_enable   usart.lpuart_isr.fe [ro]
-bit_enable   usart.sr.fe [ro]
-bit_enable   usart.usart_isr.fe [ro]
-bit_enable   dsi.dsi_isr1.gprde [ro]
-bit_enable   otg.diepint0.ittxfe [rc_w1]
-bit_enable   otg.diepint6.ittxfe [rc_w1]
-bit_enable   otg.otg_diepint0.ittxfe [rc_w1]
-bit_enable   otg.otg_hs_diepint0.ittxfe [rc_w1]
-bit_enable   cec.isr.lbpe [rc_w1]
-bit_enable   otg.fs_gintsts.nptxfe [ro]
-bit_enable   otg.otg_fs_gintsts.nptxfe [ro]
-bit_enable   otg.otg_gintsts.nptxfe [ro]
-bit_enable   otg.otg_hs_gintsts.nptxfe [ro]
-bit_enable   lpuart.isr.pe [ro]
-bit_enable   lpuart.lpuart_isr.pe [ro]
-bit_enable   usart.isr.pe [ro]
-bit_enable   usart.lpuart_isr.pe [ro]
-bit_enable   usart.sr.pe [ro]
-bit_enable   usart.usart_isr.pe [ro]
-bit_enable   dsi.dsi_gpsr.prdfe [ro]
-bit_enable   otg.fs_gintsts.ptxfe [ro]
-bit_enable   otg.otg_fs_gintsts.ptxfe [ro]
-bit_enable   otg.otg_gintsts.ptxfe [ro]
-bit_enable   otg.otg_hs_gintsts.ptxfe [ro]
-bit_enable   dsi.dsi_gpsr.pwrfe [ro]
-bit_enable   cec.esr.rbtfe [ro]
-bit_enable   cec.isr.sbpe [rc_w1]
-bit_enable   cec.esr.tbtfe [ro]
-bit_enable   fdcan.fdcan_ir.tfe [rc_w1]
-bit_enable   spi.sr.tifrfe [ro]
-bit_enable   lpuart.isr.txfe [ro]
-bit_enable   lpuart.lpuart_isr.txfe [ro]
-bit_enable   otg.diepint0.txfe [ro]
-bit_enable   otg.diepint6.txfe [ro]
-bit_enable   otg.otg_diepint0.txfe [ro]
-bit_enable   otg.otg_hs_diepint0.txfe [ro]
-bit_enable   usart.isr.txfe [ro]
-bit_enable   usart.lpuart_isr.txfe [ro]
-bit_enable   usart.usart_isr.txfe [ro]
-bit_enable   dsi.dsi_fbsr.vcwfe [ro]
-bit_enable   dsi.dsi_fbsr.vpwfe [ro]
-
---- word, not a suffix (105)
-bit_enable   i2c.oar1.addmode [rw]
-bit_enable   mr_subg.afc3_config.afc_init_mode [rw]
-bit_enable   mr_subg.afc2_config.afc_mode [rw]
-bit_enable   mr_subg.agc2_ctrl.agc_high_atten_mode [rw]
-bit_enable   lpawur.agc_config.agc_hold_mode [rw]
-bit_enable   lpawur.agc_config.agc_reset_mode [rw]
-bit_enable   rtc.rtc_or.alarmouttype [rw]
-bit_enable   rtc.tafcr.alarmouttype [rw]
-bit_enable   rtc.tstr.alarmouttype [ro]
-bit_enable   ucpd.cr.anamode [rw]
-bit_enable   ucpd.ucpd_cr.anamode [rw]
-bit_enable   dac.dac_autocr.automode [rw]
-bit_enable   spi.cr1.bidimode [rw]
-bit_enable   spi.spi_cr1.bidimode [rw]
-bit_enable   sdio.cmdr.bootmode [rw]
-bit_enable   sdmmc.sdmmc_cmdr.bootmode [rw]
-bit_enable   spi.spi_sr.chside [ro]
-bit_enable   spi.spi_sspsr.chside [ro]
-bit_enable   spi.sr.chside [ro]
-bit_enable   hspi.hspi_dcr1.ckmode [rw]
-bit_enable   octospi.dcr1.ckmode [rw]
-bit_enable   octospi.octospi1_dcr1.ckmode [rw]
-bit_enable   octospi.octospi_dcr1.ckmode [rw]
-bit_enable   quadspi.dcr.ckmode [rw]
-bit_enable   xspi.xspi_dcr1.ckmode [ro]
-bit_enable   xspi.xspi_dcr1.ckmode [rw]
-bit_enable   comp.comp2_csr.com2_winmode [rw]
-bit_enable   syscfg.comp4_csr.com4winmode [rw]
-bit_enable   syscfg.comp6_csr.com6winmode [rw]
-bit_enable   comp.comp1_csr.comp1_winmode [rw]
-bit_enable   comp.comp2_csr.comp2_winmode [rw]
-bit_enable   syscfg.syscfg_cm55rstcr.core_reset_type [rw]
-bit_enable   lptim.cfgr.countmode [rw]
-bit_enable   lptim.lptim1_cfgr.countmode [rw]
-bit_enable   lptim.lptim_cfgr.countmode [rw]
-bit_enable   dcmipp.dcmipp_p0cfctcr.cptmode [ro]
-bit_enable   dcmipp.dcmipp_p0fctcr.cptmode [rw]
-bit_enable   adc.ctrl.dig_aud_mode [rw]
-bit_enable   scb.actrl.disramode [rw]
-bit_enable   sdio.dctrl.dtmode [rw]
-bit_enable   sdmmc.dctrl.dtmode [rw]
-bit_enable   pwr.pwr_radioscr.encmode [ro]
-bit_enable   syscfg.memrm.fb_mode [rw]
-bit_enable   syscfg.memrmp.fb_mode [rw]
-bit_enable   static_.pckt_ctrl.force_2fsk_sync_mode [rw]
-bit_enable   sdio.idmactrlr.idmabmode [rw]
-bit_enable   sdmmc.sdmmc_idmactrlr.idmabmode [rw]
-bit_enable   static_.if_ctrl.if_mode [rw]
-bit_enable   usb.cntr.lp_mode [rw]
-bit_enable   usb.cntr.lpmode [rw]
-bit_enable   static_.pckt_ctrl.manchester_type [rw]
-bit_enable   dcmipp.dcmipp_p1cst1cr.mode [ro]
-bit_enable   dcmipp.dcmipp_p1st1cr.mode [rw]
-bit_enable   hash.cr.mode [rw]
-bit_enable   hash.hash_cr.mode [rw]
-bit_enable   octospim.octospim_cr.mode [rw]
-bit_enable   xspim.xspim_cr.mode [rw]
-bit_enable   i2c.i2c_oar1.oa1mode [rw]
-bit_enable   i2c.oar1.oa1mode [rw]
-bit_enable   rtc.tafcr.pc13mode [rw]
-bit_enable   rtc.tafcr.pc14mode [rw]
-bit_enable   rtc.tafcr.pc15mode [rw]
-bit_enable   pwr.pwr_radioscr.phymode [ro]
-bit_enable   flash.acr2.privmode [rw]
-bit_enable   dcmipp.dcmipp_ipgr1.qos_mode [rw]
-bit_enable   pwr.pwr_cr5.r1mode [rw]
-bit_enable   i3c.i3c_cfgr.rmode [rw]
-bit_enable   rtc.or.rtc_alarm_type [rw]
-bit_enable   swpmi.cr.rxmode [rw]
-bit_enable   ucpd.cr.rxmode [rw]
-bit_enable   ucpd.ucpd_cr.rxmode [rw]
-bit_enable   dts.dts_ts0sdifdatar.sample_type [ro]
-bit_enable   blue.debugcmdreg.seqdebugmode [rw]
-bit_enable   i2c.cr1.smbtype [rw]
-bit_enable   i3c.i3c1_cfgr.smode [rw]
-bit_enable   i3c.i3c_cfgr.smode [rw]
-bit_enable   adc.ctrl.stop_op_mode [wo]
-bit_enable   rtc.cr.tampalrm_type [rw]
-bit_enable   rtc.rtc_cr.tampalrm_type [rw]
-bit_enable   adc.ctrl.test_mode [rw]
-bit_enable   i3c.i3c1_cfgr.tmode [rw]
-bit_enable   i3c.i3c_cfgr.tmode [rw]
-bit_enable   swpmi.cr.txmode [rw]
-bit_enable   dcmipp.dcmipp_p1ccccr.type [ro]
-bit_enable   dcmipp.dcmipp_p1cccr.type [rw]
-bit_enable   comp.cfgr2.winmode [rw]
-bit_enable   comp.comp1_csr.winmode [rw]
-bit_enable   comp.comp2_csr.winmode [rw]
-bit_enable   comp.comp_cfgr1.winmode [rw]
-bit_reset    dcache.dcache_cr.hburst [rw]
-bit_reset    icache.icache_crr0.hburst [rw]
-bit_reset    sai.acr1.lsbfirst [rw]
-bit_reset    sai.bcr1.lsbfirst [rw]
-bit_reset    sai.sai_acr1.lsbfirst [rw]
-bit_reset    spi.cr1.lsbfirst [rw]
-bit_reset    spi.spi_cr1.lsbfirst [rw]
-bit_reset    lpuart.cr2.msbfirst [rw]
-bit_reset    lpuart.lpuart_cr2.msbfirst [rw]
-bit_reset    usart.cr2.msbfirst [rw]
-bit_reset    usart.lpuart_cr2.msbfirst [rw]
-bit_reset    usart.usart_cr2.msbfirst [rw]
-bit_reset    fmc.fmc_sdcr1.rburst [rw]
-bit_reset    fmc.sdcr1.rburst [rw]
-bit_reset    fsmc.sdcr1.rburst [rw]
-bit_reset    fsmc.sdcr2.rburst [rw]
-
-== All, by type and field name
+== All but bit_flag and bit_value, by type and field name
 bit_enable   abpsie: eth.eth_mtlq0icsr
 bit_enable   abren: usart.cr2 usart.usart_cr2
 bit_enable   ackfailie: sdio.maskr sdmmc.sdmmc_maskr
@@ -727,7 +133,6 @@ bit_enable   aclknclpen: rcc.rcc_buslpenr
 bit_enable   aclknen: rcc.rcc_busenr
 bit_enable   aclknlpen: rcc.rcc_buslpenr
 bit_enable   aclkwise_ie: lcsc.lcsc_enr
-bit_enable   acwfe: dsi.dsi_fbsr
 bit_enable   adc12en: rcc.ahb1enr rcc.ahbenr rcc.rcc_ahb1enr rcc.rcc_ahb2enr rcc.rcc_ahb2enr1
 bit_enable   adc12ie: gtzc.gtzc1_tzic_ier3
 bit_enable   adc12lpen: rcc.ahb1lpenr rcc.c1_ahb1lpenr rcc.rcc_ahb1lpenr rcc.rcc_ahb2lpenr
@@ -760,7 +165,6 @@ bit_enable   adcie: gtzc.ier2
 bit_enable   adclpen: rcc.rcc_ahb2lpenr
 bit_enable   adcsmen: rcc.apb2smenr rcc.apbsmenr2 rcc.rcc_apbsmenr2
 bit_enable   adderr_en: pka.pka_ien
-bit_enable   addmode: i2c.oar1
 bit_enable   addrerrie: pka.cr pka.pka_cr
 bit_enable   addrie: i2c.cr1 i2c.i2c2_cr1 i2c.i2c_cr1
 bit_enable   aden: adc.adc_cr adc.cr
@@ -773,6 +177,7 @@ bit_enable   adf1smen: rcc.rcc_ahb3smenr
 bit_enable   adf1stpen: rcc.rcc_ahb1stpenr1
 bit_enable   adpen: otg.otg_fs_gadpctl
 bit_enable   adpmen: otg.otg_fs_gpwrdn
+bit_enable   adrdyie: adc.adc_ier adc.ier
 bit_enable   advregen: adc.adc_cr adc.cr
 bit_enable   ae0ie: dsi.dsi_ier0
 bit_enable   ae10ie: dsi.dsi_ier0
@@ -800,17 +205,12 @@ bit_enable   aeslpen: rcc.ahb2lpenr rcc.rcc_ahb2lpenr
 bit_enable   aesslpen: rcc.rcc_ahb2slpenr1
 bit_enable   aessmen: rcc.ahb2smenr rcc.ahb3smenr rcc.ahbsmenr rcc.rcc_ahb2smenr rcc.rcc_ahb2smenr1 rcc.rcc_ahbsmenr
 bit_enable   afc_en: mr_subg.afc2_config
-bit_enable   afc_init_mode: mr_subg.afc3_config
-bit_enable   afc_mode: mr_subg.afc2_config
 bit_enable   afcc1ie: gfxtim.gfxtim_ier
 bit_enable   afcen: gfxtim.gfxtim_tcr
 bit_enable   afcoie: gfxtim.gfxtim_ier
 bit_enable   afioen: rcc.apb2enr
 bit_enable   afsdetie: sai.aim sai.bim sai.sai_aim
 bit_enable   agc_en: mr_subg.agc0_ctrl
-bit_enable   agc_high_atten_mode: mr_subg.agc2_ctrl
-bit_enable   agc_hold_mode: lpawur.agc_config
-bit_enable   agc_reset_mode: lpawur.agc_config
 bit_enable   agc_start_max_atten: mr_subg.agc2_ctrl
 bit_enable   ahb1en: rcc.rcc_busenr
 bit_enable   ahb1lpen: rcc.rcc_buslpenr
@@ -831,7 +231,6 @@ bit_enable   ahbsram1lpen: rcc.rcc_ahb2lpenr rcc.rcc_memlpenr
 bit_enable   ahbsram2en: rcc.rcc_ahb2enr rcc.rcc_memenr
 bit_enable   ahbsram2lpen: rcc.rcc_ahb2lpenr rcc.rcc_memlpenr
 bit_enable   aie: eth.dmacier eth.eth_dmacier
-bit_enable   alarmouttype: rtc.rtc_or rtc.tafcr rtc.tstr
 bit_enable   alcc1ie: gfxtim.gfxtim_ier
 bit_enable   alcc2ie: gfxtim.gfxtim_ier
 bit_enable   alcen: gfxtim.gfxtim_tcr
@@ -841,7 +240,6 @@ bit_enable   alraie: rtc.cr rtc.rtc_cr
 bit_enable   alrbie: rtc.cr rtc.rtc_cr
 bit_enable   alrie: rtc.crh
 bit_enable   ameie: gfxmmu.cr gfxmmu.gfxmmu_cr
-bit_enable   anamode: ucpd.cr ucpd.ucpd_cr
 bit_enable   apb1en: rcc.rcc_busenr
 bit_enable   apb1lpen: rcc.rcc_buslpenr
 bit_enable   apb2en: rcc.rcc_busenr
@@ -853,7 +251,6 @@ bit_enable   apb4lpen: rcc.rcc_buslpenr
 bit_enable   apb5en: rcc.rcc_busenr
 bit_enable   apb5lpen: rcc.rcc_buslpenr
 bit_enable   apdreqen: eth.eth_macpocr eth.macpocr
-bit_enable   apwfe: dsi.dsi_fbsr
 bit_enable   arblstie: cec.cec_ier cec.ier
 bit_enable   arpe: tim.cr1 tim.tim14_cr1 tim.tim16_cr1 tim.tim1_cr1 tim.tim6_cr1
 bit_enable   arpen: eth.eth_maccr eth.maccr otg.otg_dthrctl otg.otg_hs_dthrctl
@@ -866,7 +263,6 @@ bit_enable   astrten: spi.i2scfgr spi.spi_i2scfgr
 bit_enable   asupdie: i3c.i3c_ier
 bit_enable   asyncen: eth.eth_macpocr eth.macpocr
 bit_enable   atxerrie: dcmipp.dcmipp_cmier
-bit_enable   automode: dac.dac_autocr
 bit_enable   autotrimen: crs.cr crs.crs_cr
 bit_enable   autotxrxskipen: globalstatmach.word5
 bit_enable   av8021asmen: eth.eth_mactscr
@@ -915,7 +311,6 @@ bit_enable   bdmaamen: rcc.d3amr
 bit_enable   bdmaen: rcc.ahb4enr
 bit_enable   bdmalpen: rcc.ahb4lpenr
 bit_enable   ben: ltdc.ltdc_gccr
-bit_enable   bidimode: spi.cr1 spi.spi_cr1
 bit_enable   bie: tim.dier tim.tim15_dier tim.tim16_dier tim.tim1_dier
 bit_enable   bk2cmp1e: tim.af2 tim.or3 tim.tim1_af2 tim.tim1_or3 tim.tim8_or3
 bit_enable   bk2cmp2e: tim.af2 tim.or3 tim.tim1_af2 tim.tim1_or3 tim.tim8_or3
@@ -965,14 +360,12 @@ bit_enable   boftrimen: pwrc.engtrim2
 bit_enable   boosten: pwr.pwr_vosr sbs.sbs_pmcr syscfg.cfgr1 syscfg.syscfg_cfgr1
 bit_enable   bootacken: sdio.dctrl sdmmc.sdmmc_dctrl
 bit_enable   booten: sdio.cmdr sdmmc.sdmmc_cmdr
-bit_enable   bootmode: sdio.cmdr sdmmc.sdmmc_cmdr
 bit_enable   bootromen: rcc.rcc_memenr
 bit_enable   bootromlpen: rcc.rcc_memlpenr
 bit_enable   bor_en: flash.flash_optr
 bit_enable   boren: flash.optr
 bit_enable   borh_en: flash.flash_optsr_cur flash.flash_optsr_prg
 bit_enable   borh_ie: system_ctrl.pwrc_ier
-bit_enable   bpe: cec.esr
 bit_enable   brdnogen: cec.cec_cfgr
 bit_enable   bregen: cec.cec_cfgr cec.cfgr
 bit_enable   breie: cec.cec_ier cec.ier
@@ -982,6 +375,7 @@ bit_enable   brtie: mdma.mdma_c0cr
 bit_enable   bsecen: rcc.rcc_apb4henr
 bit_enable   bseclpen: rcc.rcc_apb4hlpenr
 bit_enable   bsen: tamp.tamp_or
+bit_enable   bsyendie: cacheaxi.cacheaxi_ier dcache.dcache_ier icache.icache_ier
 bit_enable   btie: mdma.mdma_c0cr
 bit_enable   bufen: lcd.cr lcd.lcd_cr lcdc.lcd_cr
 bit_enable   bursten: fmc.bcr1 fmc.bcr2 fmc.fmc_bcr1 fmc.fmc_bcr2 fsmc.bcr1 fsmc.bcr2
@@ -1038,9 +432,10 @@ bit_enable   cclken: fmc.bcr1 fmc.fmc_bcr1 fmc.fmc_cfgr fsmc.bcr1
 bit_enable   ccmdataramen: rcc.ahb1enr
 bit_enable   ccmsramsmen: rcc.rcc_ahb2smenr
 bit_enable   ccrcfailie: sdio.mask sdio.maskr sdmmc.mask sdmmc.sdmmc_maskr
+bit_enable   ccrdyie: adc.adc_ier adc.ier
 bit_enable   ccude: tim.dier
 bit_enable   cddbgcken: dbgmcu.cr
-bit_enable   cde: eth.dmacsr eth.eth_dmac0sr eth.eth_dmacsr
+bit_enable   cde: eth.eth_dmac0sr
 bit_enable   cdmaen: i3c.i3c1_cfgr i3c.i3c_cfgr
 bit_enable   ceataendie: sdio.mask sdmmc.mask
 bit_enable   ceatendie: sdio.mask
@@ -1054,12 +449,10 @@ bit_enable   cfen: hpdma.hpdma_c0cidcfgr
 bit_enable   cfnfie: i3c.i3c_ier
 bit_enable   chen: dfsdm.chcfg0r1 dfsdm.chcfg1r1 dfsdm.dfsdm_ch0cfgr1
 bit_enable   chlen: spi.i2scfgr spi.spi2_i2scfgr spi.spi_i2scfgr
-bit_enable   chside: spi.spi_sr spi.spi_sspsr spi.sr
 bit_enable   ckaben: dfsdm.chcfg0r1 dfsdm.chcfg1r1 dfsdm.dfsdm_ch0cfgr1
 bit_enable   ckabie: adf.adf_dflt0ier dfsdm.dfsdm0_cr2 dfsdm.dfsdm_flt0cr2 mdf.mdf_dflt0ier mdf.mdf_dflt1ier
 bit_enable   cken: ltdc.ltdc_l1cr
 bit_enable   ckgden: adf.adf_ckgcr mdf.ckgcr mdf.mdf_ckgcr
-bit_enable   ckmode: hspi.hspi_dcr1 octospi.dcr1 octospi.octospi1_dcr1 octospi.octospi_dcr1 quadspi.dcr xspi.xspi_dcr1
 bit_enable   cksbkpen: spdifrx.cr spdifrx.spdifrx_cr
 bit_enable   cksen: spdifrx.cr spdifrx.spdifrx_cr
 bit_enable   ckstopie: sdio.maskr sdmmc.sdmmc_maskr
@@ -1075,7 +468,6 @@ bit_enable   cm4dbg_cken: rcc.ckgatenr
 bit_enable   cmd2en: fmc.fmc_csqcfgr1
 bit_enable   cmdactie: sdio.mask sdmmc.mask
 bit_enable   cmdendie: cacheaxi.cacheaxi_ier dcache.dcache_ier
-bit_enable   cmdfe: dsi.dsi_gpsr
 bit_enable   cmdrendie: sdio.mask sdio.maskr sdmmc.mask sdmmc.sdmmc_maskr
 bit_enable   cmdsentie: sdio.mask sdio.maskr sdmmc.mask sdmmc.sdmmc_maskr
 bit_enable   cmdtcie: fmc.fmc_csqier
@@ -1097,6 +489,7 @@ bit_enable   cmp4okie: lptim.lptim1_dier_output
 bit_enable   cmpen: dac.cr
 bit_enable   cmpmie: lptim.ier lptim.lptim_ier
 bit_enable   cmpokie: lptim.ier lptim.lptim_ier
+bit_enable   cnrdyie: sai.aim sai.bim sai.sai_aim
 bit_enable   cnt_ofb_wkp_ie: lcsc.lcsc_enr
 bit_enable   cntb1en: fmc.fmc_pcscntr fmc.pcscntr
 bit_enable   cntb2en: fmc.fmc_pcscntr fmc.pcscntr
@@ -1104,9 +497,6 @@ bit_enable   cntb3en: fmc.fmc_pcscntr fmc.pcscntr
 bit_enable   cntb4en: fmc.fmc_pcscntr fmc.pcscntr
 bit_enable   colken: lcd.l1cr ltdc.l1cr ltdc.ltdc_l1cr
 bit_enable   com2_en: comp.comp2_csr
-bit_enable   com2_winmode: comp.comp2_csr
-bit_enable   com4winmode: syscfg.comp4_csr
-bit_enable   com6winmode: syscfg.comp6_csr
 bit_enable   comde: tim.dier tim.tim15_dier tim.tim16_dier tim.tim1_dier
 bit_enable   comie: tim.dier tim.tim15_dier tim.tim16_dier tim.tim1_dier
 bit_enable   comp12amen: rcc.d3amr rcc.rcc_srdamr
@@ -1115,12 +505,10 @@ bit_enable   comp12lpen: rcc.apb4lpenr rcc.c1_apb4lpenr rcc.rcc_apb4lpenr
 bit_enable   comp1_brgen: comp.comp1_csr
 bit_enable   comp1_en: comp.comp1_csr
 bit_enable   comp1_scalen: comp.comp1_csr
-bit_enable   comp1_winmode: comp.comp1_csr
 bit_enable   comp1en: syscfg.comp1_csr syscfg.comp_csr
 bit_enable   comp2_brgen: comp.comp2_csr
 bit_enable   comp2_en: comp.comp2_csr
 bit_enable   comp2_scalen: comp.comp2_csr
-bit_enable   comp2_winmode: comp.comp2_csr
 bit_enable   comp2en: syscfg.comp2_csr syscfg.comp_csr
 bit_enable   comp3en: syscfg.comp3_csr
 bit_enable   comp4en: syscfg.comp4_csr
@@ -1140,14 +528,11 @@ bit_enable   cordicen: rcc.ahb2enr rcc.rcc_ahb1enr rcc.rcc_ahb2enr
 bit_enable   cordicie: gtzc.gtzc1_tzic_ier3 gtzc.ier3
 bit_enable   cordiclpen: rcc.ahb2lpenr rcc.rcc_ahb1lpenr rcc.rcc_ahb2lpenr
 bit_enable   cordicsmen: rcc.rcc_ahb1smenr
-bit_enable   core_reset_type: syscfg.syscfg_cm55rstcr
-bit_enable   countmode: lptim.cfgr lptim.lptim1_cfgr lptim.lptim_cfgr
 bit_enable   cpsmen: sdio.cmd sdio.cmdr sdmmc.cmd sdmmc.sdmmc_cmdr
 bit_enable   cpt1de: hrtim.timadier5
 bit_enable   cpt1ie: hrtim.timadier5
 bit_enable   cpt2de: hrtim.timadier5
 bit_enable   cpt2ie: hrtim.timadier5
-bit_enable   cptmode: dcmipp.dcmipp_p0cfctcr dcmipp.dcmipp_p0fctcr
 bit_enable   cpu_wakeup_en: retained.wakeup_ctrl wakeup.cm0_sleep_request_mode
 bit_enable   crc_en: flash.cr flash.cr1 flash.cr2 flash.flash_cr flash.flash_cr1 flash.flash_cr2
 bit_enable   crcamen: rcc.d3amr
@@ -1179,6 +564,7 @@ bit_enable   cryptlpen: rcc.ahb2lpenr rcc.c1_ahb2lpenr rcc.rcc_ahb2lpenr
 bit_enable   cryptsmen: rcc.ahbsmenr
 bit_enable   csien: csi.csi_cr rcc.rcc_apb5enr
 bit_enable   csilpen: rcc.rcc_apb5lpenr
+bit_enable   csirdyie: rcc.cier rcc.rcc_cier
 bit_enable   csrneie: spdifrx.imr spdifrx.spdifrx_imr
 bit_enable   cssel_ovr_en: octospim.octospim_cr xspim.xspim_cr
 bit_enable   ctcie: dma2d.cr dma2d.dma2d_cr dma2d.dma2d_ier mdma.mdma_c0cr
@@ -1272,11 +658,9 @@ bit_enable   dftlpen: rcc.rcc_apb3lpenr
 bit_enable   dhnpen: otg.fs_gotgctl otg.otg_fs_gotgctl otg.otg_hs_gotgctl
 bit_enable   dholdie: sdio.maskr sdmmc.sdmmc_maskr
 bit_enable   dien: cryp.cryp_dmacr cryp.dmacr
-bit_enable   dig_aud_mode: adc.ctrl
 bit_enable   dinie: hash.hash_imr hash.imr
 bit_enable   dirie: tim.dier tim.tim1_dier tim.tim2_dier
 bit_enable   discen: adc.adc_cfgr adc.adc_cfgr1 adc.cfgr adc.cfgr1 adc.cr1
-bit_enable   disramode: scb.actrl
 bit_enable   dithen: tim.cr1 tim.tim16_cr1 tim.tim1_cr1 tim.tim6_cr1
 bit_enable   divp1en: rcc.pllcfgr rcc.rcc_pllcfgr
 bit_enable   divp2en: rcc.pllcfgr rcc.rcc_pllcfgr
@@ -1289,6 +673,7 @@ bit_enable   divr2en: rcc.pllcfgr rcc.rcc_pllcfgr
 bit_enable   divr3en: rcc.pllcfgr rcc.rcc_pllcfgr
 bit_enable   dl0en: csi.csi_pcr
 bit_enable   dl1en: csi.csi_pcr
+bit_enable   dllrdyie: hrtim.ier
 bit_enable   dlyprtde: hrtim.timadier5
 bit_enable   dlyprten: hrtim.outar
 bit_enable   dlyprtie: hrtim.timadier5
@@ -1348,7 +733,6 @@ bit_enable   dtcmramen: rcc.ahb1enr
 bit_enable   dteie: gpdma.gpdma_c0cr hpdma.hpdma_c0cr lpdma.lpdma_c0cr
 bit_enable   dten: hrtim.outar sdio.dctrl sdmmc.dctrl sdmmc.sdmmc_dctrl
 bit_enable   dtimeoutie: sdio.mask sdio.maskr sdmmc.mask sdmmc.sdmmc_maskr
-bit_enable   dtmode: sdio.dctrl sdmmc.dctrl
 bit_enable   dtpe: tim.dtr2 tim.tim1_dtr2
 bit_enable   dtsamen: rcc.d3amr rcc.rcc_srdamr
 bit_enable   dtsen: rcc.apb4enr rcc.rcc_apb1henr rcc.rcc_apb4enr rcc.rcc_apb4henr
@@ -1382,7 +766,6 @@ bit_enable   ehen: otg.otg_fs_gotgctl otg.otg_gotgctl otg.otg_hs_gotgctl
 bit_enable   eie: lpuart.cr3 lpuart.lpuart_cr3 lpuart.lpuart_cr3_alternate1 mdios.mdios_cr usart.cr3 usart.lpuart_cr3 usart.usart_cr3 usart.usart_cr3_alternate1
 bit_enable   eipgen: eth.eth_macecr eth.macecr
 bit_enable   en: aes.aes_cr aes.cr art.ctr bdma.bdma_ccr0 bdma.ccr0 bdma.ccr1 cacheaxi.cacheaxi_cr1 comp.cfgr1 comp.cfgr2 comp.comp1_csr comp.comp2_csr comp.comp_c1csr comp.comp_cfgr1 comp.csr cryp.cr dac.cr dcache.dcache_cr dma.ccr1 dma.dma_ccr1 dma.s0cr dma.s1cr dma2d.dma2d_amtcr dsi.dsi_cr dsi.dsi_vscr gfxmmu_lut.gfxmmu_lut0l gfxmmu_lut.lut0l gpdma.gpdma_c0cr hdp.hdp_ctrl hpdma.hpdma_c0cr hspi.hspi_cr i3c.i3c1_cfgr i3c.i3c_cfgr icache.icache_cr lpdma.lpdma_c0cr mdios.mdios_cr mdma.mdma_c0cr octospi.cr octospi.octospi1_cr octospi.octospi_cr pka.cr pka.pka_cr quadspi.cr saes.cr saes.saes_cr syscfg.cccsr syscfg.otghsphycr syscfg.syscfg_vddio1cccr xspi.xspi_cr
-bit_enable   encmode: pwr.pwr_radioscr
 bit_enable   eoaie: tsc.ier tsc.tsc_ier
 bit_enable   eobie: lpuart.lpuart_cr1_disabled lpuart.lpuart_cr1_enabled usart.cr1 usart.cr1_disabled usart.cr1_enabled usart.usart_cr1 usart.usart_cr1_alternate1 usart.usart_cr1_disabled usart.usart_cr1_enabled
 bit_enable   eocalie: adc.adc_ier adc.ier sdadc.cr1
@@ -1396,7 +779,6 @@ bit_enable   eopie: flash.c2cr flash.cr flash.flash_cr flash.flash_ier flash.fla
 bit_enable   eosie: adc.adc_ier adc.ier
 bit_enable   eosmpie: adc.adc_ier adc.ier
 bit_enable   eotie: spi.ier spi.spi_ier
-bit_enable   eotpe: dsi.dsi_isr1
 bit_enable   eotpeie: dsi.dsi_ier1
 bit_enable   epbrie: fmc.fmc_bchier
 bit_enable   epe: fdcan.fdcan_ie fdcan.ie
@@ -1460,7 +842,6 @@ bit_enable   faccen: fmc.bcr1 fmc.bcr2 fmc.fmc_bcr1 fmc.fmc_bcr2 fsmc.bcr1 fsmc.
 bit_enable   fast_cs_term_en: dynamic_reg.fast_rx_timer
 bit_enable   faulterrorcodeie: pka.pka_cr
 bit_enable   faultfsmie: pka.pka_cr
-bit_enable   fb_mode: syscfg.memrm syscfg.memrmp
 bit_enable   fbeie: eth.dmaier
 bit_enable   fcie: i3c.i3c_ier
 bit_enable   fdcan12en: rcc.rcc_apb1henr
@@ -1476,7 +857,6 @@ bit_enable   fdcanen: rcc.apb1henr rcc.apbenr1 rcc.rcc_apb1enr1 rcc.rcc_apb1enr2
 bit_enable   fdcanlpen: rcc.apb1hlpenr rcc.c1_apb1hlpenr rcc.rcc_apb1hlpenr rcc.rcc_apb1lpenr2
 bit_enable   fdcansmen: rcc.apbsmenr1 rcc.rcc_apb1smenr1
 bit_enable   fdtfen: dcmipp.dcmipp_p1cfscr dcmipp.dcmipp_p1fscr dcmipp.dcmipp_p2cfscr dcmipp.dcmipp_p2fscr
-bit_enable   fe: lpuart.isr lpuart.isr_disabled lpuart.isr_enabled lpuart.lpuart_isr lpuart.lpuart_isr_alternate1 lpuart.lpuart_isr_disabled lpuart.lpuart_isr_enabled usart.isr usart.isr_disabled usart.isr_enabled usart.lpuart_isr usart.lpuart_isr_alternate usart.sr usart.usart_isr usart.usart_isr_alternate1 usart.usart_isr_disabled usart.usart_isr_enabled
 bit_enable   feie: dma.s0fcr
 bit_enable   feotpe: dsi.dsi_fir1
 bit_enable   fgprde: dsi.dsi_fir1
@@ -1526,7 +906,6 @@ bit_enable   fmcen: fmc.bcr1 fmc.fmc_bcr1 fmc.fmc_cfgr rcc.ahb3enr rcc.ahbenr rc
 bit_enable   fmcie: gtzc.gtzc1_tzic_ier3
 bit_enable   fmclpen: rcc.ahb3lpenr rcc.c1_ahb3lpenr rcc.rcc_ahb3lpenr rcc.rcc_ahb4lpenr rcc.rcc_ahb5lpenr
 bit_enable   fmcsmen: rcc.ahb3smenr rcc.rcc_ahb3smenr
-bit_enable   force_2fsk_sync_mode: static_.pckt_ctrl
 bit_enable   fpeie: eth.eth_macier
 bit_enable   fpu_dzie: syscfg.syscfg_fpuimr
 bit_enable   fpu_idie: syscfg.syscfg_fpuimr
@@ -1657,7 +1036,6 @@ bit_enable   gpiophen: rcc.ahbenr
 bit_enable   gpioplpen: rcc.rcc_ahb4lpenr
 bit_enable   gpioqen: rcc.rcc_ahb4enr
 bit_enable   gpioqlpen: rcc.rcc_ahb4lpenr
-bit_enable   gprde: dsi.dsi_isr1
 bit_enable   gprdeie: dsi.dsi_ier1
 bit_enable   gprxeie: dsi.dsi_ier1
 bit_enable   gptxeie: dsi.dsi_ier1
@@ -1715,13 +1093,20 @@ bit_enable   hse32en: tim.or1 tim.tim16_or1
 bit_enable   hsecssie: rcc.rcc_cier
 bit_enable   hsemen: rcc.ahb3enr rcc.ahb4enr rcc.c2ahb3enr rcc.rcc_ahb2enr
 bit_enable   hsemie: gtzc.gtzc1_tzic_ier3
+bit_enable   hserdyie: rcc.cier rcc.cir rcc.rcc_cier
 bit_enable   hshnpen: otg.fs_gotgctl otg.otg_fs_gotgctl otg.otg_hs_gotgctl
 bit_enable   hsi16diven: rcc.cr
 bit_enable   hsi16outen: rcc.cr
+bit_enable   hsi16rdyie: rcc.cier
 bit_enable   hsi48div6en: rcc.crrcr
+bit_enable   hsi48rdyie: rcc.cier rcc.cir rcc.rcc_cier
 bit_enable   hsimonen: rcc.rcc_hsimcr
+bit_enable   hsipllrdyie: rcc.cier
+bit_enable   hsipllunlockdetie: rcc.cier
+bit_enable   hsirdyie: rcc.cier rcc.cir rcc.rcc_cier
 bit_enable   hsistopen: rcc.rcc_stopcr
 bit_enable   hsiswtrimen: rcc.csswcr
+bit_enable   hsiusb48rdyie: rcc.rcc_cier
 bit_enable   hspi1_memie: gtzc.ier4
 bit_enable   hspi1_regie: gtzc.ier3
 bit_enable   hspi1en: rcc.rcc_ahb2enr2
@@ -1830,17 +1215,15 @@ bit_enable   icachelpen: rcc.rcc_ahb1lpenr
 bit_enable   icacheslpen: rcc.rcc_ahb1slpenr1
 bit_enable   icachesmen: rcc.ahb1smenr rcc.rcc_ahb1smenr
 bit_enable   icen: flash.acr flash.c2acr flash.flash_acr
-bit_enable   ide: can.can_ri0r can.can_ti0r
+bit_enable   ide: can.can_ti0r
 bit_enable   iderrie: csi.csi_ier0
 bit_enable   idleie: lpuart.cr1 lpuart.cr1_disabled lpuart.cr1_enabled lpuart.lpuart_cr1 lpuart.lpuart_cr1_alternate1 lpuart.lpuart_cr1_disabled lpuart.lpuart_cr1_enabled usart.cr1 usart.cr1_disabled usart.cr1_enabled usart.lpuart_cr1 usart.lpuart_cr1_alternate usart.usart_cr1 usart.usart_cr1_alternate1 usart.usart_cr1_disabled usart.usart_cr1_enabled
-bit_enable   idmabmode: sdio.idmactrlr sdmmc.sdmmc_idmactrlr
 bit_enable   idmabtcie: sdio.maskr sdmmc.sdmmc_maskr
 bit_enable   idmaen: jpeg.cr jpeg.jpeg_cr sdio.idmactrlr sdmmc.sdmmc_idmactrlr
 bit_enable   idxie: tim.dier tim.tim1_dier tim.tim2_dier
 bit_enable   ie: cec.cfgr rng.cr rng.rng_cr tim.ecr tim.tim1_ecr
 bit_enable   ien: cordic.cordic_csr cordic.csr
 bit_enable   ierrie: tim.dier tim.tim1_dier tim.tim2_dier
-bit_enable   if_mode: static_.if_ctrl
 bit_enable   ifeie: spdifrx.imr spdifrx.spdifrx_imr
 bit_enable   ifen: fmc.sr2 fsmc.sr2
 bit_enable   ifnfie: jpeg.cr jpeg.jpeg_cr
@@ -1909,7 +1292,6 @@ bit_enable   itcmlpen: rcc.ahb3lpenr rcc.c1_ahb3lpenr rcc.rcc_ahb3lpenr rcc.rcc_
 bit_enable   iten: comp.cfgr1 comp.cfgr2 comp.comp_cfgr1
 bit_enable   iterren: i2c.cr2
 bit_enable   itevten: i2c.cr2
-bit_enable   ittxfe: otg.diepint0 otg.diepint6 otg.otg_diepint0 otg.otg_hs_diepint0
 bit_enable   iwdgie: gtzc.gtzc1_tzic_ier1 gtzc.ier1
 bit_enable   jawd1en: adc.adc_cfgr adc.adc_cfgr1 adc.cfgr
 bit_enable   jawden: adc.cr1
@@ -1942,7 +1324,6 @@ bit_enable   lb2ie: csi.csi_ier0
 bit_enable   lb3en: csi.csi_prgitr
 bit_enable   lb3ie: csi.csi_ier0
 bit_enable   lbdie: usart.cr2 usart.usart_cr2
-bit_enable   lbpe: cec.isr
 bit_enable   lbpegen: cec.cec_cfgr cec.cfgr
 bit_enable   lbpeie: cec.cec_ier cec.ier
 bit_enable   lcdcsmen: rcc.apb0smenr
@@ -1957,6 +1338,7 @@ bit_enable   lcscen: rcc.apb0enr
 bit_enable   lcscrstie: rcc.cier
 bit_enable   lcscsmen: rcc.apb0smenr
 bit_enable   ldoen: pwr.cr3 pwr.pwr_cr3 pwr.pwr_csr2 pwr.pwr_sccr
+bit_enable   ldordyie: adc.adc_ier
 bit_enable   lecie: can.can_ier
 bit_enable   len: lcd.l1cr ltdc.l1cr ltdc.ltdc_l1cr
 bit_enable   lfmen: adc.ccr
@@ -1967,23 +1349,22 @@ bit_enable   limitie: dcmipp.dcmipp_p0ier
 bit_enable   line_ie: dcmi.dcmi_ier dcmi.ier
 bit_enable   lineie: dcmipp.dcmipp_p0ier dcmipp.dcmipp_p1ier
 bit_enable   linen: usart.cr2 usart.usart_cr2
-bit_enable   lp_mode: usb.cntr
+bit_enable   lockup_nmi_en: syscfg.syscfg_cm55rstcr
+bit_enable   lockup_rst_en: syscfg.syscfg_cm55rstcr
 bit_enable   lpawuren: rcc.apb2enr
 bit_enable   lpdma1amen: rcc.rcc_srdamr
 bit_enable   lpdma1en: rcc.rcc_ahb3enr
 bit_enable   lpdma1ie: gtzc.ier2
 bit_enable   lpdma1smen: rcc.rcc_ahb3smenr
-bit_enable   lpe: dsi.dsi_lcccr dsi.dsi_lcolcr
+bit_enable   lpe: dsi.dsi_lcolcr
 bit_enable   lpgpio1amen: rcc.rcc_srdamr
 bit_enable   lpgpio1en: rcc.rcc_ahb3enr
 bit_enable   lpgpio1smen: rcc.rcc_ahb3smenr
-bit_enable   lphbpe: dsi.dsi_vmccr dsi.dsi_vmcr
-bit_enable   lphfe: dsi.dsi_vmccr
+bit_enable   lphbpe: dsi.dsi_vmcr
 bit_enable   lphfpe: dsi.dsi_vmcr
 bit_enable   lpien: eth.eth_maclcsr eth.maclcsr
 bit_enable   lpiie: eth.eth_macier eth.macier
 bit_enable   lpmen: otg.otg_fs_glpmcfg otg.otg_glpmcfg otg.otg_hs_glpmcfg usb.lpmcsr usb.usb_lpmcsr
-bit_enable   lpmode: usb.cntr
 bit_enable   lptim1amen: rcc.rcc_srdamr
 bit_enable   lptim1en: rcc.apb1enr rcc.apb1enr1 rcc.apb1lenr rcc.apbenr1 rcc.c1_apb1lenr rcc.c2apb1enr1 rcc.rcc_apb1enr1 rcc.rcc_apb1lenr rcc.rcc_apb3enr rcc.rcc_apb7enr rcc.rcc_apbenr1
 bit_enable   lptim1ie: gtzc.gtzc1_tzic_ier2 gtzc.ier1
@@ -2036,15 +1417,19 @@ bit_enable   lpuart3smen: rcc.rcc_apbsmenr1
 bit_enable   lpuarten: rcc.apb1enr
 bit_enable   lpuartsmen: rcc.apb1smenr
 bit_enable   lpurstie: rcc.cier
-bit_enable   lpvbpe: dsi.dsi_vmccr dsi.dsi_vmcr
-bit_enable   lpvfpe: dsi.dsi_vmccr dsi.dsi_vmcr
+bit_enable   lpvbpe: dsi.dsi_vmcr
+bit_enable   lpvfpe: dsi.dsi_vmcr
 bit_enable   lpwreie: dsi.dsi_ier1
 bit_enable   lscoen: rcc.bdcr rcc.rcc_bdcr rcc.rcc_bdcr1 rcc.rcc_csr1
 bit_enable   lsecssie: rcc.cier rcc.cir rcc.rcc_cier
+bit_enable   lserdyie: rcc.cier rcc.cir rcc.rcc_cier
 bit_enable   lsestopen: rcc.rcc_stopcr
 bit_enable   lsesysen: rcc.bdcr rcc.rcc_bdcr rcc.rcc_bdcr1
+bit_enable   lsi1rdyie: rcc.cier rcc.rcc_cier
+bit_enable   lsi2rdyie: rcc.cier
 bit_enable   lsi2trimen: rcc.csr
 bit_enable   lsilpmufen: pwrc.cr2
+bit_enable   lsirdyie: rcc.cier rcc.cir rcc.rcc_cier
 bit_enable   lsistopen: rcc.rcc_stopcr
 bit_enable   lsiswtrimen: rcc.csswcr
 bit_enable   lsitrimen: rcc.icscr
@@ -2053,7 +1438,6 @@ bit_enable   ltdcie: gtzc.gtzc1_tzic_ier2 gtzc.ier2
 bit_enable   ltdclpen: rcc.apb2lpenr rcc.apb3lpenr rcc.rcc_apb2lpenr rcc.rcc_apb3lpenr rcc.rcc_apb5lpenr
 bit_enable   ltdcsmen: rcc.apb2smenr rcc.rcc_apb2smenr
 bit_enable   lven: flash.acr flash.cfgr
-bit_enable   manchester_type: static_.pckt_ctrl
 bit_enable   mbken: fmc.bcr1 fmc.bcr2 fmc.fmc_bcr1 fmc.fmc_bcr2 fsmc.bcr1 fsmc.bcr2
 bit_enable   mcbcqen: eth.eth_macrxqc1r
 bit_enable   mce1en: rcc.rcc_ahb5enr
@@ -2092,7 +1476,6 @@ bit_enable   mifien: rcc.apb2enr
 bit_enable   mifsmen: rcc.ahbsmenr
 bit_enable   missmen: icache.icache_cr
 bit_enable   mod_interp_en: static_.pckt_ctrl
-bit_enable   mode: dcmipp.dcmipp_p1cst1cr dcmipp.dcmipp_p1st1cr hash.cr hash.hash_cr octospim.octospim_cr xspim.xspim_cr
 bit_enable   modfie: spi.ier spi.spi_ier
 bit_enable   monen: pwr.cr2 pwr.pwr_bdcr pwr.pwr_bdcr1 pwr.pwr_cr2
 bit_enable   mpcbb1_regie: gtzc.gtzc1_tzic_ier4 gtzc.ier3 gtzc.ier4
@@ -2112,11 +1495,16 @@ bit_enable   mrepde: hrtim.mdier4
 bit_enable   mrepie: hrtim.mdier4
 bit_enable   mrlupdie: i3c.i3c_ier
 bit_enable   mrsubgen: rcc.apb2enr
+bit_enable   msikrdyie: rcc.rcc_cier
 bit_enable   msipll0en: rcc.rcc_cr
+bit_enable   msipll0rdyie: rcc.rcc_cier
 bit_enable   msipll1en: rcc.rcc_cr
+bit_enable   msipll1rdyie: rcc.rcc_cier
 bit_enable   msipllen: rcc.cr rcc.rcc_cr
 bit_enable   msipllhsuie: rcc.rcc_cier
 bit_enable   msiplluie: rcc.rcc_cier
+bit_enable   msirdyie: rcc.cier rcc.cir rcc.rcc_cier
+bit_enable   msisrdyie: rcc.rcc_cier
 bit_enable   msistopen: rcc.rcc_stopcr
 bit_enable   mupdde: hrtim.mdier4
 bit_enable   mupdie: hrtim.mdier4
@@ -2128,7 +1516,6 @@ bit_enable   ncsen: octospi.p1cr octospim.p1cr
 bit_enable   nie: eth.dmacier eth.eth_dmacier
 bit_enable   nien: sdio.cmd sdmmc.cmd
 bit_enable   nonisothren: otg.otg_dthrctl otg.otg_hs_dthrctl
-bit_enable   nptxfe: otg.fs_gintsts otg.otg_fs_gintsts otg.otg_gintsts otg.otg_gintsts_alternate1 otg.otg_gintsts_host otg.otg_hs_gintsts
 bit_enable   npucacheen: rcc.rcc_ahb5enr
 bit_enable   npucachelpen: rcc.rcc_ahb5lpenr
 bit_enable   npucacheramen: rcc.rcc_memenr
@@ -2138,7 +1525,6 @@ bit_enable   npulpen: rcc.rcc_ahb5lpenr
 bit_enable   nseopie: flash.nscr
 bit_enable   nserrie: flash.nscr
 bit_enable   oa1en: i2c.i2c_oar1 i2c.oar1
-bit_enable   oa1mode: i2c.i2c_oar1 i2c.oar1
 bit_enable   oa2en: i2c.i2c_oar2 i2c.oar2
 bit_enable   obkerrie: flash.flash_nscr flash.flash_seccr
 bit_enable   obkwerrie: flash.flash_nscr flash.flash_seccr
@@ -2305,14 +1691,11 @@ bit_enable   pb8_ie: system_ctrl.io_ier
 bit_enable   pb9_ie: system_ctrl.io_ier
 bit_enable   pbken: fmc.fmc_pcr fmc.pcr fmc.pcr2 fsmc.pcr2
 bit_enable   pbueie: dsi.dsi_ier1
-bit_enable   pc13mode: rtc.tafcr
-bit_enable   pc14mode: rtc.tafcr
-bit_enable   pc15mode: rtc.tafcr
 bit_enable   pcrop1en: flash.flash_secwm1r2 flash.secwm1r2
 bit_enable   pcrop2en: flash.flash_secwm2r2 flash.secwm2r2
 bit_enable   pden: dsi.dsi_wpcr0 dsi.dsi_wpcr1 otg.fs_gccfg otg.gccfg otg.otg_gccfg usb.bcdr usb.usb_bcdr
 bit_enable   pdmen: sai.pdmcr sai.sai_pdmcr
-bit_enable   pe: cec.cfgr i2c.cr1 i2c.i2c2_cr1 i2c.i2c_cr1 lpuart.isr lpuart.isr_disabled lpuart.isr_enabled lpuart.lpuart_isr lpuart.lpuart_isr_alternate1 lpuart.lpuart_isr_disabled lpuart.lpuart_isr_enabled spdifrx.dr spdifrx.dr_01 spdifrx.spdifrx_fmt0_dr spdifrx.spdifrx_fmt0_dr_alternate1 usart.isr usart.isr_disabled usart.isr_enabled usart.lpuart_isr usart.lpuart_isr_alternate usart.sr usart.usart_isr usart.usart_isr_alternate1 usart.usart_isr_disabled usart.usart_isr_enabled
+bit_enable   pe: cec.cfgr i2c.cr1 i2c.i2c2_cr1 i2c.i2c_cr1
 bit_enable   pe0ie: dsi.dsi_ier0
 bit_enable   pe1ie: dsi.dsi_ier0
 bit_enable   pe2ie: dsi.dsi_ier0
@@ -2327,7 +1710,6 @@ bit_enable   perlpen: rcc.rcc_misclpenr
 bit_enable   perrie: spdifrx.imr spdifrx.spdifrx_imr
 bit_enable   pgserrie: flash.cr flash.flash_ier flash.flash_nscr flash.flash_seccr
 bit_enable   phyie: eth.eth_macier eth.macier
-bit_enable   phymode: pwr.pwr_radioscr
 bit_enable   phyrxen: ucpd.cr ucpd.ucpd_cr
 bit_enable   pipen: dcmipp.dcmipp_p0cfscr dcmipp.dcmipp_p0fscr dcmipp.dcmipp_p1cfscr dcmipp.dcmipp_p1fscr dcmipp.dcmipp_p2cfscr dcmipp.dcmipp_p2fscr
 bit_enable   pkaen: rcc.ahb2enr rcc.ahb3enr rcc.ahbenr rcc.c2ahb3enr rcc.rcc_ahb2enr rcc.rcc_ahb2enr1 rcc.rcc_ahb3enr
@@ -2346,6 +1728,7 @@ bit_enable   pll1moddsen: rcc.rcc_pll1cfgr3
 bit_enable   pll1pdiven: rcc.rcc_pll1cfgr3
 bit_enable   pll1pen: rcc.rcc_pll1cfgr rcc.rcc_pllcfgr
 bit_enable   pll1qen: rcc.rcc_pll1cfgr rcc.rcc_pllcfgr
+bit_enable   pll1rdyie: rcc.cier rcc.rcc_cier
 bit_enable   pll1ren: rcc.rcc_pll1cfgr
 bit_enable   pll1sen: rcc.rcc_pllcfgr
 bit_enable   pll1sscgen: rcc.rcc_pllcfgr
@@ -2356,6 +1739,7 @@ bit_enable   pll2moddsen: rcc.rcc_pll2cfgr3
 bit_enable   pll2pdiven: rcc.rcc_pll2cfgr3
 bit_enable   pll2pen: rcc.rcc_pll2cfgr rcc.rcc_pllcfgr
 bit_enable   pll2qen: rcc.rcc_pll2cfgr rcc.rcc_pllcfgr
+bit_enable   pll2rdyie: rcc.cier rcc.cir rcc.rcc_cier
 bit_enable   pll2ren: rcc.rcc_pll2cfgr rcc.rcc_pllcfgr
 bit_enable   pll2sen: rcc.rcc_pllcfgr
 bit_enable   pll2sscgen: rcc.rcc_pllcfgr
@@ -2366,55 +1750,57 @@ bit_enable   pll3moddsen: rcc.rcc_pll3cfgr3
 bit_enable   pll3pdiven: rcc.rcc_pll3cfgr3
 bit_enable   pll3pen: rcc.rcc_pll3cfgr rcc.rcc_pllcfgr
 bit_enable   pll3qen: rcc.rcc_pll3cfgr rcc.rcc_pllcfgr
+bit_enable   pll3rdyie: rcc.cier rcc.cir rcc.rcc_cier
 bit_enable   pll3ren: rcc.rcc_pll3cfgr rcc.rcc_pllcfgr
 bit_enable   pll3sen: rcc.rcc_pllcfgr
 bit_enable   pll3sscgen: rcc.rcc_pllcfgr
 bit_enable   pll4dacen: rcc.rcc_pll4cfgr3
 bit_enable   pll4moddsen: rcc.rcc_pll4cfgr3
 bit_enable   pll4pdiven: rcc.rcc_pll4cfgr3
+bit_enable   pll4rdyie: rcc.rcc_cier
 bit_enable   pllen: dsi.dsi_wrpcr
+bit_enable   plli2srdyie: rcc.cir
 bit_enable   plllie: dsi.dsi_wier
 bit_enable   pllpen: rcc.pllcfgr rcc.pllsai1cfgr rcc.pllsyscfgr rcc.rcc_pllcfgr
 bit_enable   pllqen: rcc.pllcfgr rcc.pllsai1cfgr rcc.pllsyscfgr rcc.rcc_pllcfgr
+bit_enable   pllrdyie: rcc.cier rcc.cir rcc.rcc_cier
 bit_enable   pllren: rcc.pllcfgr rcc.pllsai1cfgr rcc.pllsyscfgr rcc.rcc_pllcfgr
 bit_enable   pllsai1pen: rcc.pllsai1cfgr
 bit_enable   pllsai1qen: rcc.pllsai1cfgr
+bit_enable   pllsai1rdyie: rcc.cier
 bit_enable   pllsai1ren: rcc.pllsai1cfgr
 bit_enable   pllsai2pen: rcc.pllsai2cfgr
 bit_enable   pllsai2qen: rcc.pllsai2cfgr
+bit_enable   pllsai2rdyie: rcc.cier
 bit_enable   pllsai2ren: rcc.pllsai2cfgr
+bit_enable   pllsairdyie: rcc.cir
+bit_enable   pllsysrdyie: rcc.cier
 bit_enable   plluie: dsi.dsi_wier
 bit_enable   plsen: eth.maclcsr
 bit_enable   pmtie: eth.eth_macier eth.macier
 bit_enable   port_selected_en: radio.dtb5_dig_eng radio_reg.dtb5_dig_eng
-bit_enable   prdfe: dsi.dsi_gpsr
 bit_enable   preen: hrtim.mcr hrtim.timacr hrtim.timbcr hrtim.timccr hrtim.timdcr hrtim.timecr hrtim.timfcr
 bit_enable   prerrie: dcmipp.dcmipp_cmier
 bit_enable   prften: flash.acr flash.c2acr flash.flash_acr
-bit_enable   privmode: flash.acr2
 bit_enable   procendie: pka.cr pka.pka_cr
 bit_enable   pseie: dsi.dsi_ier1
 bit_enable   pssien: rcc.rcc_ahb2enr rcc.rcc_ahb5enr
 bit_enable   pssilpen: rcc.rcc_ahb2lpenr rcc.rcc_ahb5lpenr
 bit_enable   pstflt_len: mr_subg.clkrec_ctrl0
 bit_enable   ptoen: eth.eth_machwf1r eth.eth_macpocr eth.machwf1r eth.macpocr
-bit_enable   ptxfe: otg.fs_gintsts otg.otg_fs_gintsts otg.otg_gintsts otg.otg_gintsts_alternate1 otg.otg_gintsts_host otg.otg_hs_gintsts
 bit_enable   pvd_ie: system_ctrl.pwrc_ier
 bit_enable   pvde: pwr.cr pwr.cr1 pwr.cr2 pwr.pwr_cr1 pwr.pwr_cr2 pwr.pwr_svmcr pwr.pwr_vmcr pwrc.cr2
 bit_enable   pvden: pwr.pwr_cr2
 bit_enable   pwaiten: fmc.fmc_pcr fmc.pcr fmc.pcr2 fsmc.pcr2
 bit_enable   pwren: rcc.apb1enr rcc.apb1enr1 rcc.apbenr1 rcc.rcc_ahb1enr2 rcc.rcc_ahb3enr rcc.rcc_ahb4enr rcc.rcc_apb1enr1 rcc.rcc_apbenr1
-bit_enable   pwrfe: dsi.dsi_gpsr
 bit_enable   pwrie: gtzc.gtzc1_tzic_ier4 gtzc.ier2 tzsc.ier1
 bit_enable   pwrlpen: rcc.apb1lpenr rcc.rcc_ahb4lpenr
 bit_enable   pwrslpen: rcc.rcc_ahb1slpenr2
 bit_enable   pwrsmen: rcc.apb1smenr rcc.apb1smenr1 rcc.apbsmenr1 rcc.rcc_ahb3smenr rcc.rcc_ahb4smenr rcc.rcc_apb1smenr1 rcc.rcc_apbsmenr1
-bit_enable   qos_mode: dcmipp.dcmipp_ipgr1
 bit_enable   qspien: rcc.ahb3enr rcc.c1_ahb3enr rcc.rcc_ahb3enr
 bit_enable   qspilpen: rcc.ahb2lpenr rcc.ahb3lpenr rcc.c1_ahb3lpenr
 bit_enable   qspismen: rcc.ahb3smenr rcc.rcc_ahb3smenr
 bit_enable   r1en: pwr.pwr_vosr
-bit_enable   r1mode: pwr.pwr_cr5
 bit_enable   r2en: pwr.pwr_vosr
 bit_enable   r2gnpuen: rcc.rcc_apb4lenr
 bit_enable   r2gnpulpen: rcc.rcc_apb4llpenr
@@ -2435,8 +1821,8 @@ bit_enable   ramgateen: otg.otg_pcgcctl1
 bit_enable   rammen: cacheaxi.cacheaxi_cr1
 bit_enable   rbcie: dma2d.dma2d_ier
 bit_enable   rbeie: dma2d.dma2d_ier
-bit_enable   rbtfe: cec.esr
 bit_enable   rbuie: eth.dmaier
+bit_enable   rc48rdyie: rcc.cier
 bit_enable   rcc_cken: rcc.ckgatenr
 bit_enable   rccie: gtzc.gtzc1_tzic_ier4 gtzc.ier2
 bit_enable   rcmd2en: fmc.fmc_csqcfgr2
@@ -2447,6 +1833,7 @@ bit_enable   rdie: mdios.mdios_cr
 bit_enable   rdmaen: dfsdm.dfsdm0_cr1 dfsdm.dfsdm_flt0cr1 sdadc.cr1
 bit_enable   rdperrie: flash.cr
 bit_enable   rdserrie: flash.cr flash.flash_ier
+bit_enable   rdyie: swpmi.ier
 bit_enable   read_iss_override: axi.axi_targ1_fn_mod_iss_bm
 bit_enable   ready_en: pka.pka_ien
 bit_enable   reg_en: otfdec.otfdec_r1cfgr otfdec.r1cfgr otfdec.r2cfgr otfdec.r3cfgr otfdec.r4cfgr
@@ -2479,7 +1866,6 @@ bit_enable   risafen: rcc.rcc_ahb3enr
 bit_enable   risaflpen: rcc.rcc_ahb3lpenr
 bit_enable   rlpien: eth.eth_maclcsr eth.maclcsr
 bit_enable   rmissmen: cacheaxi.cacheaxi_cr1 dcache.dcache_cr
-bit_enable   rmode: i3c.i3c_cfgr
 bit_enable   rngeie: aes.ier saes.ier saes.saes_ier
 bit_enable   rngen: rcc.ahb1enr rcc.ahb2enr rcc.ahb3enr rcc.ahbenr rcc.c1_ahb2enr rcc.c2ahb3enr rcc.rcc_ahb2enr rcc.rcc_ahb2enr1 rcc.rcc_ahb2smenr rcc.rcc_ahb3enr rcc.rcc_ahbenr rng.cr rng.rng_cr
 bit_enable   rngie: gtzc.gtzc1_tzic_ier3 gtzc.ier2 gtzc.ier3 tzsc.ier1
@@ -2505,7 +1891,6 @@ bit_enable   rstx1de: hrtim.timadier5
 bit_enable   rstx1ie: hrtim.timadier5
 bit_enable   rstx2de: hrtim.timadier5
 bit_enable   rstx2ie: hrtim.timadier5
-bit_enable   rtc_alarm_type: rtc.or
 bit_enable   rtcamen: rcc.d3amr rcc.rcc_srdamr
 bit_enable   rtcapbamen: rcc.rcc_srdamr
 bit_enable   rtcapben: rcc.apb1enr rcc.apb1enr1 rcc.apb1lpenr rcc.apb4enr rcc.apbenr1 rcc.c2apb1enr1 rcc.rcc_apb1enr1 rcc.rcc_apb3enr rcc.rcc_apb4enr rcc.rcc_apb4lenr rcc.rcc_apb7enr rcc.rcc_apbenr1
@@ -2544,7 +1929,6 @@ bit_enable   rxfneie: i3c.i3c_ier lpuart.cr1_disabled lpuart.cr1_enabled lpuart.
 bit_enable   rxftie: lpuart.cr3 lpuart.lpuart_cr3 usart.cr3 usart.lpuart_cr3 usart.usart_cr3
 bit_enable   rxhrstdetie: ucpd.imr ucpd.ucpd_imr
 bit_enable   rxie: i2c.cr1 i2c.i2c2_cr1 i2c.i2c_cr1
-bit_enable   rxmode: swpmi.cr ucpd.cr ucpd.ucpd_cr
 bit_enable   rxmsgendie: ucpd.imr ucpd.ucpd_imr
 bit_enable   rxneie: lpuart.cr1 lpuart.lpuart_cr1_alternate1 lpuart.lpuart_cr1_disabled spdifrx.imr spdifrx.spdifrx_imr spi.cr2 spi.spi_cr2 ucpd.imr ucpd.ucpd_imr usart.cr1 usart.cr1_enabled usart.lpuart_cr1_alternate usart.usart_cr1_alternate1 usart.usart_cr1_disabled
 bit_enable   rxneie_rxfneie: lpuart.cr1 usart.cr1
@@ -2581,12 +1965,10 @@ bit_enable   saiaen: sai.acr1
 bit_enable   saiben: sai.bcr1
 bit_enable   saien: sai.bcr1 sai.sai_acr1
 bit_enable   saixen: sai.bcr1 sai.sai_acr1
-bit_enable   sample_type: dts.dts_ts0sdifdatar
 bit_enable   saten: adc.adc_ofr1 adc.ofr1
 bit_enable   satie: adf.adf_dflt0ier mdf.mdf_dflt0ier mdf.mdf_dflt1ier
 bit_enable   satien: fmac.cr fmac.fmac_cr
 bit_enable   sblkie: spdifrx.imr spdifrx.spdifrx_imr
-bit_enable   sbpe: cec.isr
 bit_enable   sbpeie: cec.cec_ier cec.ier
 bit_enable   sbsen: rcc.rcc_apb3enr rcc.rcc_apb4enr
 bit_enable   sbsie: gtzc.gtzc1_tzic_ier4
@@ -2635,7 +2017,6 @@ bit_enable   seen: eth.eth_maccsrswcr
 bit_enable   seie: fmc.fmc_csqier otfdec.ier otfdec.otfdec_ier ramcfg.m2ier ramcfg.ramcfg_bkpsramier ramcfg.ramcfg_m2ier
 bit_enable   sem_en: hpdma.hpdma_c0cidcfgr
 bit_enable   sen: dlyb.dlyb_cr
-bit_enable   seqdebugmode: blue.debugcmdreg
 bit_enable   serfen: rcc.rcc_apb4lenr
 bit_enable   serflpen: rcc.rcc_apb4llpenr
 bit_enable   set1xde: hrtim.timadier5
@@ -2644,15 +2025,14 @@ bit_enable   setx2de: hrtim.timadier5
 bit_enable   setx2ie: hrtim.timadier5
 bit_enable   sfen: ltdc.ltdc_gcr
 bit_enable   sfneie: i3c.i3c_ier
+bit_enable   shsirdyie: rcc.rcc_cier
 bit_enable   sitfen: adf.adf_sitf0cr mdf.mdf_sitf0cr
 bit_enable   sleep_en: wakeup.blue_sleep_request_mode
 bit_enable   slkie: can.can_ier
 bit_enable   slven: usart.cr2 usart.usart_cr2
 bit_enable   smbden: i2c.cr1 i2c.i2c2_cr1 i2c.i2c_cr1
 bit_enable   smbhen: i2c.cr1 i2c.i2c2_cr1 i2c.i2c_cr1
-bit_enable   smbtype: i2c.cr1
 bit_enable   smie: hspi.hspi_cr octospi.cr octospi.octospi1_cr octospi.octospi_cr quadspi.cr xspi.xspi_cr
-bit_enable   smode: i3c.i3c1_cfgr i3c.i3c_cfgr
 bit_enable   smpsen: pwr.cr5 pwr.pwr_cr3 pwr.pwr_sccr
 bit_enable   smpsfsten: pwr.cr4
 bit_enable   smpslpen: pwr.cr4
@@ -2763,7 +2143,6 @@ bit_enable   ssovrie: mdf.mdf_dflt0ier mdf.mdf_dflt1ier
 bit_enable   ssruie: rtc.cr rtc.rtc_cr
 bit_enable   staie: i3c.i3c_ier
 bit_enable   stbiterrie: sdio.mask sdmmc.mask
-bit_enable   stop_op_mode: adc.ctrl
 bit_enable   stopie: i2c.cr1 i2c.i2c2_cr1 i2c.i2c_cr1
 bit_enable   strberrie: flash.cr flash.flash_ier flash.flash_nscr flash.flash_seccr
 bit_enable   subghzspien: rcc.apb3enr
@@ -2799,7 +2178,7 @@ bit_enable   t8cm_en: opamp.opamp1_tcmr
 bit_enable   ta1oen: hrtim.oenr
 bit_enable   ta2oen: hrtim.oenr
 bit_enable   tacen: hrtim.mcr
-bit_enable   tamp1e: rtc.rtc_tampcr rtc.tafcr rtc.tampcr rtc.tstr tamp.cr1 tamp.tamp_cr1
+bit_enable   tamp1e: rtc.rtc_tampcr rtc.tafcr rtc.tampcr tamp.cr1 tamp.tamp_cr1
 bit_enable   tamp1ie: rtc.rtc_tampcr rtc.tampcr tamp.ier tamp.tamp_ier
 bit_enable   tamp2e: rtc.tafcr rtc.tampcr tamp.cr1 tamp.tamp_cr1
 bit_enable   tamp2ie: rtc.tampcr tamp.ier tamp.tamp_ier
@@ -2816,12 +2195,10 @@ bit_enable   tamp7ie: tamp.ier tamp.tamp_ier
 bit_enable   tamp8e: tamp.cr1 tamp.tamp_cr1
 bit_enable   tamp8ie: tamp.ier tamp.tamp_ier
 bit_enable   tamp_ie: lcsc.lcsc_enr
-bit_enable   tampalrm_type: rtc.cr rtc.rtc_cr
 bit_enable   tampie: gtzc.gtzc1_tzic_ier4 gtzc.ier2 rtc.rtc_tampcr rtc.tafcr rtc.tampcr rtc.tstr
 bit_enable   tb1oen: hrtim.oenr
 bit_enable   tb2oen: hrtim.oenr
 bit_enable   tbcen: hrtim.mcr
-bit_enable   tbtfe: cec.esr
 bit_enable   tbuie: eth.dmaier
 bit_enable   tc1oen: hrtim.oenr
 bit_enable   tc2oen: hrtim.oenr
@@ -2852,19 +2229,17 @@ bit_enable   teffe: fdcan.fdcan_ie fdcan.ie
 bit_enable   teie: bdma.bdma_ccr0 bdma.ccr0 bdma.ccr1 dma.ccr1 dma.dma_ccr1 dma.s0cr dma.s1cr dma2d.cr dma2d.dma2d_cr dma2d.dma2d_ier dsi.dsi_wier gfxtim.gfxtim_ier hspi.hspi_cr mdma.mdma_c0cr octospi.cr octospi.octospi1_cr octospi.octospi_cr quadspi.cr xspi.xspi_cr
 bit_enable   ten: dac.cr
 bit_enable   terrie: lcd.ier ltdc.ier ltdc.ltdc_ier tim.dier tim.tim1_dier tim.tim2_dier
-bit_enable   test_mode: adc.ctrl
 bit_enable   texten: i2c.i2c2_timeout i2c.i2c_timeoutr i2c.timeoutr
 bit_enable   tf1oen: hrtim.oenr
 bit_enable   tf2oen: hrtim.oenr
 bit_enable   tfcen: hrtim.mcr
-bit_enable   tfe: eth.eth_macqtxfcr eth.macqtxfcr fdcan.fdcan_ir
+bit_enable   tfe: eth.eth_macqtxfcr eth.macqtxfcr
 bit_enable   thsexiten: dsi.dsi_wpcr0 dsi.dsi_wpcr1
 bit_enable   thsprepen: dsi.dsi_wpcr0 dsi.dsi_wpcr1
 bit_enable   thstrailen: dsi.dsi_wpcr0 dsi.dsi_wpcr1
 bit_enable   thszeroen: dsi.dsi_wpcr0 dsi.dsi_wpcr1
 bit_enable   tie: eth.dmacier eth.dmaier eth.eth_dmacier swpmi.ier tim.dier tim.tim12_dier tim.tim15_dier tim.tim1_dier tim.tim2_dier tim.tim3_dier
 bit_enable   tifreie: spi.ier spi.spi_ier
-bit_enable   tifrfe: spi.sr
 bit_enable   tim0en: csi.csi_prgitr
 bit_enable   tim0ie: csi.csi_ier0
 bit_enable   tim10en: rcc.apb2enr rcc.rcc_apb1lenr
@@ -2956,7 +2331,6 @@ bit_enable   tlpien: eth.eth_maclcsr eth.maclcsr
 bit_enable   tlpxcen: dsi.dsi_wpcr0 dsi.dsi_wpcr1
 bit_enable   tlpxden: dsi.dsi_wpcr0 dsi.dsi_wpcr1
 bit_enable   tmeie: can.can_ier
-bit_enable   tmode: i3c.i3c1_cfgr i3c.i3c_cfgr
 bit_enable   tmonen: tamp.cfgr
 bit_enable   tohstxie: dsi.dsi_ier1
 bit_enable   toie: gpdma.gpdma_c0cr hpdma.hpdma_c0cr hspi.hspi_cr lpdma.lpdma_c0cr octospi.cr octospi.octospi1_cr octospi.octospi_cr quadspi.cr xspi.xspi_cr
@@ -3013,7 +2387,6 @@ bit_enable   txeie: lpuart.cr1 lpuart.lpuart_cr1_alternate1 lpuart.lpuart_cr1_di
 bit_enable   txeie_txfnfie: lpuart.cr1 usart.cr1
 bit_enable   txendie: cec.cec_ier cec.ier
 bit_enable   txerrie: cec.cec_ier cec.ier
-bit_enable   txfe: lpuart.isr lpuart.lpuart_isr lpuart.lpuart_isr_enabled otg.diepint0 otg.diepint6 otg.otg_diepint0 otg.otg_hs_diepint0 usart.isr usart.isr_enabled usart.lpuart_isr usart.usart_isr usart.usart_isr_enabled
 bit_enable   txfeie: lpuart.cr1 lpuart.cr1_enabled lpuart.lpuart_cr1 lpuart.lpuart_cr1_enabled usart.cr1 usart.cr1_enabled usart.lpuart_cr1 usart.usart_cr1 usart.usart_cr1_enabled
 bit_enable   txfie: ipcc.c1cr
 bit_enable   txfifoeie: sdio.mask sdio.maskr sdmmc.mask sdmmc.sdmmc_maskr
@@ -3023,7 +2396,6 @@ bit_enable   txfnfie: i3c.i3c_ier lpuart.cr1_disabled lpuart.cr1_enabled lpuart.
 bit_enable   txftie: lpuart.cr3 lpuart.lpuart_cr3 usart.cr3 usart.lpuart_cr3 usart.usart_cr3
 bit_enable   txie: i2c.cr1 i2c.i2c2_cr1 i2c.i2c_cr1
 bit_enable   txisie: ucpd.imr ucpd.ucpd_imr
-bit_enable   txmode: swpmi.cr
 bit_enable   txmsgabtie: ucpd.imr ucpd.ucpd_imr
 bit_enable   txmsgdiscie: ucpd.imr ucpd.ucpd_imr
 bit_enable   txmsgsentie: ucpd.imr ucpd.ucpd_imr
@@ -3035,7 +2407,6 @@ bit_enable   txuie: eth.eth_mtlq0icsr eth.eth_mtlqicsr eth.mtlqicsr
 bit_enable   txunderrie: sdio.mask sdio.maskr sdmmc.mask sdmmc.sdmmc_maskr
 bit_enable   txundie: ucpd.imr ucpd.ucpd_imr
 bit_enable   txunrie: swpmi.ier
-bit_enable   type: dcmipp.dcmipp_p1ccccr dcmipp.dcmipp_p1cccr
 bit_enable   typecevt1ie: ucpd.imr ucpd.ucpd_imr
 bit_enable   typecevt2ie: ucpd.imr ucpd.ucpd_imr
 bit_enable   tzen: flash.flash_optr flash.optr
@@ -3177,7 +2548,6 @@ bit_enable   vbvaloven: otg.otg_gccfg
 bit_enable   vcmen: dac.cr
 bit_enable   vcoremen: tamp.tamp_or
 bit_enable   vcoremonen: pwr.pwr_cr3
-bit_enable   vcwfe: dsi.dsi_fbsr
 bit_enable   vddcoreen: adc.adc_or
 bit_enable   vddio2vmen: pwr.pwr_svmcr3
 bit_enable   vddio3vmen: pwr.pwr_svmcr3
@@ -3193,7 +2563,6 @@ bit_enable   vencramlpen: rcc.rcc_memlpenr
 bit_enable   vit_en: radio.vit_conf_dig_eng radio_reg.vit_conf_dig_eng
 bit_enable   vlcden: adc.ccr
 bit_enable   vmonen: tamp.cfgr
-bit_enable   vpwfe: dsi.dsi_fbsr
 bit_enable   vrefamen: rcc.d3amr rcc.rcc_srdamr
 bit_enable   vrefbufen: rcc.rcc_apb3enr rcc.rcc_apb4lenr
 bit_enable   vrefbufie: gtzc.gtzc1_tzic_ier1 gtzc.gtzc1_tzic_ier3 gtzc.ier1
@@ -3225,7 +2594,6 @@ bit_enable   wfe: eth.macpmtcsr fdcan.fdcan_ttost
 bit_enable   whit_en: static_.pckt_ctrl
 bit_enable   whitmen: cacheaxi.cacheaxi_cr1 dcache.dcache_cr
 bit_enable   wien: fmac.cr fmac.fmac_cr
-bit_enable   winmode: comp.cfgr2 comp.comp1_csr comp.comp2_csr comp.comp_cfgr1
 bit_enable   wkpie: i3c.i3c_ier
 bit_enable   wkuie: can.can_ier
 bit_enable   wkup_ie: system_ctrl.pwrc_ier
@@ -3269,7 +2637,6 @@ bit_enable   yren: ltdc.ltdc_l1pcr
 bit_locked   aclknclock: rcc.rcc_lockcfgr4
 bit_locked   aclknlock: rcc.rcc_lockcfgr4
 bit_locked   agc_autolock: radio.agc1_dig_eng radio_reg.agc1_dig_eng
-bit_locked   agc_lock_sync: radio.agc1_dig_eng radio_reg.agc1_dig_eng
 bit_locked   ahb1lock: rcc.rcc_lockcfgr4
 bit_locked   ahb2lock: rcc.rcc_lockcfgr4
 bit_locked   ahb3lock: rcc.rcc_lockcfgr4
@@ -3281,7 +2648,6 @@ bit_locked   apb2lock: rcc.rcc_lockcfgr4
 bit_locked   apb3lock: rcc.rcc_lockcfgr4
 bit_locked   apb4lock: rcc.rcc_lockcfgr4
 bit_locked   apb5lock: rcc.rcc_lockcfgr4
-bit_locked   back2lockon: dynamic_reg.command
 bit_locked   bhklock: tamp.seccfgr tamp.tamp_cfgr tamp.tamp_seccfgr
 bit_locked   bkblock: tamp.cr2 tamp.tamp_cr2
 bit_locked   boot_lock: flash.flash_sboot0r flash.flash_sec1r flash.flash_secbootadd0r flash.flash_secr flash.optr flash.sec1r flash.secbootadd0r flash.secr
@@ -3315,9 +2681,6 @@ bit_locked   gwlock: bsec.bsec_lockr
 bit_locked   hklock: bsec.bsec_lockr
 bit_locked   hselock: rcc.rcc_lockcfgr0
 bit_locked   hsilock: rcc.rcc_lockcfgr0
-bit_locked   hsipllunlockdetie: rcc.cier
-bit_locked   hsipllunlockdetif: rcc.cifr
-bit_locked   hw_lock_status: dts.dts_pvtlock_sr
 bit_locked   ic10lock: rcc.rcc_lockcfgr2
 bit_locked   ic11lock: rcc.rcc_lockcfgr2
 bit_locked   ic12lock: rcc.rcc_lockcfgr2
@@ -3343,6 +2706,22 @@ bit_locked   intlocks: rcc.rcc_lockcfgsr3
 bit_locked   iolock: spi.cr1 spi.spi_cr1
 bit_locked   keylock: mce.mce_cc1cfgr otfdec.otfdec_r1cfgr otfdec.r1cfgr otfdec.r2cfgr otfdec.r3cfgr otfdec.r4cfgr
 bit_locked   lck: gtzc.gtzc1_tzsc_cr gtzc.mpcbb1_cr gtzc.tzsc_cr tzsc.tzsc_cr usb.fnr usb.usb_fnr
+bit_locked   lck0: gpio.gpioa_lckr gpio.lckr
+bit_locked   lck1: gpio.gpioa_lckr gpio.lckr
+bit_locked   lck10: gpio.gpioa_lckr gpio.lckr
+bit_locked   lck11: gpio.gpioa_lckr gpio.lckr
+bit_locked   lck12: gpio.gpioa_lckr gpio.lckr
+bit_locked   lck13: gpio.gpioa_lckr gpio.gpioc_lckr gpio.lckr
+bit_locked   lck14: gpio.gpioa_lckr gpio.gpioc_lckr gpio.lckr
+bit_locked   lck15: gpio.gpioa_lckr gpio.gpioc_lckr gpio.lckr
+bit_locked   lck2: gpio.gpioa_lckr gpio.lckr
+bit_locked   lck3: gpio.gpioa_lckr gpio.gpioh_lckr gpio.lckr
+bit_locked   lck4: gpio.gpioa_lckr gpio.lckr
+bit_locked   lck5: gpio.gpioa_lckr gpio.lckr
+bit_locked   lck6: gpio.gpioa_lckr gpio.lckr
+bit_locked   lck7: gpio.gpioa_lckr gpio.lckr
+bit_locked   lck8: gpio.gpioa_lckr gpio.lckr
+bit_locked   lck9: gpio.gpioa_lckr gpio.lckr
 bit_locked   lock: comp.cfgr1 comp.cfgr2 comp.comp1_csr comp.comp2_csr comp.comp_c1csr comp.comp_cfgr1 comp.comp_cfgr2 comp.csr exti.exti_lockr exti.lockrg flash.cr flash.flash_cr flash.flash_nscr flash.flash_nscr1 flash.flash_nsobkcfgr flash.flash_scr flash.flash_seccr flash.flash_seccr1 hsem.hsem_r0 hsem.hsem_rlr0 opamp.opamp1_csr opamp.opamp1_tcmr rrm.sema_irq_enable syscfg.opamp1_csr syscfg.opamp2_csr syscfg.opamp3_csr syscfg.opamp4_csr
 bit_locked   lock0: gpdma.gpdma_rcfglockr hpdma.hpdma_rcfglockr lpdma.lpdma_rcfglockr
 bit_locked   lock1: flash.cr1 flash.flash_cr1 gpdma.gpdma_rcfglockr hpdma.hpdma_rcfglockr lpdma.lpdma_rcfglockr
@@ -3370,8 +2749,6 @@ bit_locked   locksmpu: sbs.sbs_cslckr syscfg.cslockr syscfg.syscfg_cm55cr syscfg
 bit_locked   locksvtaircr: sbs.sbs_cslckr syscfg.cslockr syscfg.syscfg_cm55cr syscfg.syscfg_cslckr
 bit_locked   locktcm: syscfg.syscfg_cm55tcmcr
 bit_locked   lockup_lock: syscfg.cfgr2 syscfg.syscfg_cfgr2
-bit_locked   lockup_nmi_en: syscfg.syscfg_cm55rstcr
-bit_locked   lockup_rst_en: syscfg.syscfg_cm55rstcr
 bit_locked   lockuprstf: rcc.csr
 bit_locked   locup_lock: syscfg.cfgr2 syscfg.syscfg_cfgr2
 bit_locked   lselock: rcc.rcc_lockcfgr0
@@ -3385,7 +2762,6 @@ bit_locked   nslock: flash.nscr
 bit_locked   oem1lock: flash.flash_nssr flash.flash_sr
 bit_locked   oem2lock: flash.flash_nssr flash.flash_sr
 bit_locked   optlock: flash.cr flash.flash_cr flash.flash_nscr flash.flash_nscr1 flash.flash_optcr flash.nscr flash.optcr flash.pecr
-bit_locked   pa_clkon_lockontx: dynamic_reg.mod0_config
 bit_locked   pelock: flash.pecr
 bit_locked   perlock: rcc.rcc_lockcfgr3
 bit_locked   perlocks: rcc.rcc_lockcfgsr3
@@ -3393,8 +2769,6 @@ bit_locked   pll1lock: rcc.rcc_lockcfgr1
 bit_locked   pll2lock: rcc.rcc_lockcfgr1
 bit_locked   pll3lock: rcc.rcc_lockcfgr1
 bit_locked   pll4lock: rcc.rcc_lockcfgr1
-bit_locked   pll_lock_fail_f: status.rfseq_status_detail
-bit_locked   pll_unlock_f: status.rfseq_status_detail
 bit_locked   pplock: bsec.bsec_otpcr
 bit_locked   prglock: flash.pecr
 bit_locked   pvd_lock: syscfg.cfgr2 syscfg.syscfg_cfgr2
@@ -3598,6 +2972,58 @@ bit_locked   rstlocks: rcc.rcc_lockcfgsr3
 bit_locked   sdif_lock: dts.dts_tscsdif_sr
 bit_locked   sdmmc_dll_lock: dlyb.dlybsd_status
 bit_locked   seclock: flash.seccr
+bit_locked   splck0: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.gtzc1_mpcbb_cfglock gtzc.mpcbb1_cfglock1 gtzc.mpcbb4_cfglock
+bit_locked   splck1: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.gtzc1_mpcbb_cfglock gtzc.mpcbb1_cfglock1
+bit_locked   splck10: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck11: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck12: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck13: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck14: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck15: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck16: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck17: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck18: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck19: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck2: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.gtzc1_mpcbb_cfglock gtzc.mpcbb1_cfglock1
+bit_locked   splck20: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck21: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck22: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck23: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck24: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck25: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck26: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck27: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck28: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck29: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck3: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.gtzc1_mpcbb_cfglock gtzc.mpcbb1_cfglock1
+bit_locked   splck30: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck31: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck32: gtzc.mpcbb1_cfglock2
+bit_locked   splck33: gtzc.mpcbb1_cfglock2
+bit_locked   splck34: gtzc.mpcbb1_cfglock2
+bit_locked   splck35: gtzc.mpcbb1_cfglock2
+bit_locked   splck36: gtzc.mpcbb1_cfglock2
+bit_locked   splck37: gtzc.mpcbb1_cfglock2
+bit_locked   splck38: gtzc.mpcbb1_cfglock2
+bit_locked   splck39: gtzc.mpcbb1_cfglock2
+bit_locked   splck4: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck40: gtzc.mpcbb1_cfglock2
+bit_locked   splck41: gtzc.mpcbb1_cfglock2
+bit_locked   splck42: gtzc.mpcbb1_cfglock2
+bit_locked   splck43: gtzc.mpcbb1_cfglock2
+bit_locked   splck44: gtzc.mpcbb1_cfglock2
+bit_locked   splck45: gtzc.mpcbb1_cfglock2
+bit_locked   splck46: gtzc.mpcbb1_cfglock2
+bit_locked   splck47: gtzc.mpcbb1_cfglock2
+bit_locked   splck48: gtzc.mpcbb1_cfglock2
+bit_locked   splck49: gtzc.mpcbb1_cfglock2
+bit_locked   splck5: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck50: gtzc.mpcbb1_cfglock2
+bit_locked   splck51: gtzc.mpcbb1_cfglock2
+bit_locked   splck6: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck7: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck8: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
+bit_locked   splck9: gtzc.gtzc1_mpcbb1_cfglock1 gtzc.mpcbb1_cfglock1
 bit_locked   splock0: bsec.bsec_splock0
 bit_locked   splock1: bsec.bsec_splock0
 bit_locked   splock10: bsec.bsec_splock0
@@ -4368,7 +3794,6 @@ bit_locked   srlock96: bsec.bsec_srlock3
 bit_locked   srlock97: bsec.bsec_srlock3
 bit_locked   srlock98: bsec.bsec_srlock3
 bit_locked   srlock99: bsec.bsec_srlock3
-bit_locked   sw_lock_status: dts.dts_pvtlock_sr
 bit_locked   swlock0: bsec.bsec_swlock0
 bit_locked   swlock1: bsec.bsec_swlock0
 bit_locked   swlock10: bsec.bsec_swlock0
@@ -4755,8 +4180,6 @@ bit_locked   swlock98: bsec.bsec_swlock3
 bit_locked   swlock99: bsec.bsec_swlock3
 bit_locked   syslock: rcc.rcc_lockcfgr3
 bit_locked   syslocks: rcc.rcc_lockcfgsr3
-bit_locked   unlock: flash.flash_wrp1ar flash.flash_wrp1br flash.flash_wrp2ar flash.flash_wrp2br flash.flash_wrpar flash.flash_wrpbr play.play_cfgcr rrm.sema_irq_enable
-bit_locked   unlocked: pwr.pwr_pdr1 rcc.hsecr
 bit_nenable  abortdis: ptaconv.ptaconv_actcr
 bit_nenable  addis: adc.adc_cr adc.cr
 bit_nenable  afcdis: gfxtim.gfxtim_tdr
@@ -4790,7 +4213,6 @@ bit_nenable  idledis: lpuart.autocr lpuart.lpuart_autocr usart.autocr usart.usar
 bit_nenable  idpullupdis: otg.otg_gccfg
 bit_nenable  jqdis: adc.adc_cfgr adc.adc_cfgr1 adc.cfgr
 bit_nenable  mudis: hrtim.cr1
-bit_nenable  otepdis: otg.doepint0 otg.otg_doepint0 otg.otg_hs_doepint0
 bit_nenable  ovrdis: lpuart.cr3 lpuart.lpuart_cr3 lpuart.lpuart_cr3_alternate1 usart.cr3 usart.lpuart_cr3 usart.usart_cr3 usart.usart_cr3_alternate1
 bit_nenable  pdrdis: eth.eth_macpocr
 bit_nenable  pll1modssdis: rcc.rcc_pll1cfgr3
@@ -4849,10 +4271,6 @@ bit_nready   bsy6: lpgpio.lpgpio_bsrr
 bit_nready   bsy7: lpgpio.lpgpio_bsrr
 bit_nready   bsy8: lpgpio.lpgpio_bsrr
 bit_nready   bsy9: lpgpio.lpgpio_bsrr
-bit_nready   bsydne: otg.otg_fs_gi2cctl
-bit_nready   bsyendf: cacheaxi.cacheaxi_sr dcache.dcache_sr icache.icache_sr
-bit_nready   bsyendie: cacheaxi.cacheaxi_ier dcache.dcache_ier icache.icache_ier
-bit_nready   cbsyendf: cacheaxi.cacheaxi_fcr dcache.dcache_fcr icache.icache_fcr
 bit_nready   ccmbsy: syscfg.scsr
 bit_nready   cfgbsy: flash.c2sr flash.flash_sr flash.sr
 bit_nready   nsbsy: flash.nssr
@@ -4862,72 +4280,37 @@ bit_nready   sram2bsy: syscfg.scsr
 bit_nready   srambsy: syscfg.scsr
 bit_ready    actvosrdy: pwr.csr1 pwr.pwr_csr1 pwr.pwr_sr1 pwr.pwr_svmsr pwr.pwr_voscr pwr.pwr_vossr
 bit_ready    addrdy_mst: adc.csr
-bit_ready    adrdy: adc.adc_isr adc.isr
 bit_ready    adrdy_mst: adc.adc12_csr adc.adc_csr adc.adcc_csr adc.csr
 bit_ready    adrdy_slv: adc.adc12_csr adc.adc_csr adc.adcc_csr adc.csr
-bit_ready    adrdyie: adc.adc_ier adc.ier
 bit_ready    ardy: pwr.pwr_svmcr3
 bit_ready    boostrdy: pwr.pwr_vosr
 bit_ready    brrdy: pwr.cr2 pwr.pwr_bdsr pwr.pwr_cr2
-bit_ready    ccnrdy: sai.bclrfr sai.sai_aclrfr
-bit_ready    ccrdy: adc.adc_isr
-bit_ready    ccrdyie: adc.adc_ier adc.ier
 bit_ready    cdckrdy: rcc.rcc_cr
-bit_ready    cnrdy: sai.aclrfr sai.asr sai.bclrfr sai.bsr sai.sai1_asr sai.sai_asr
-bit_ready    cnrdyie: sai.aim sai.bim sai.sai_aim
+bit_ready    cnrdy: sai.asr sai.bsr sai.sai1_asr sai.sai_asr
 bit_ready    comp_rdy: sbs.sbs_cccsr
 bit_ready    cpuckrdy: rcc.rcc_cr
-bit_ready    crdyf: swpmi.icr
 bit_ready    csirdy: rcc.cifr rcc.cr rcc.rcc_cr
-bit_ready    csirdyc: rcc.rcc_cicr
-bit_ready    csirdyf: rcc.rcc_cifr
-bit_ready    csirdyie: rcc.cier rcc.rcc_cier
 bit_ready    d1ckrdy: rcc.cr
 bit_ready    d2ckrdy: rcc.cr
 bit_ready    dac1rdy: dac.dac_sr
 bit_ready    dac2rdy: dac.dac_sr
 bit_ready    dllrdy: hrtim.isr
-bit_ready    dllrdyc: hrtim.icr
-bit_ready    dllrdyie: hrtim.ier
 bit_ready    drdy: rng.rng_sr rng.sr
 bit_ready    ext_smps_rdy: pwr.pwr_sr1 pwr.sr1
 bit_ready    extsmpsrdy: pwr.sr1
 bit_ready    flash_rdy: pwr.pwr_sr2 pwr.sr2
 bit_ready    flashrdy: pwr.sr2
 bit_ready    hserdy: rcc.cr rcc.rcc_cr rcc.rcc_sr
-bit_ready    hserdyc: rcc.cicr rcc.cir rcc.rcc_cicr
-bit_ready    hserdyf: rcc.cifr rcc.cir rcc.rcc_cifr
-bit_ready    hserdyie: rcc.cier rcc.cir rcc.rcc_cier
-bit_ready    hserdyif: rcc.cifr
 bit_ready    hsi14rdy: rcc.cr2
-bit_ready    hsi14rdyc: rcc.cir
-bit_ready    hsi14rdye: rcc.cir
-bit_ready    hsi14rdyf: rcc.cir
-bit_ready    hsi16rdyc: rcc.cicr
-bit_ready    hsi16rdyf: rcc.cifr rcc.cr
-bit_ready    hsi16rdyie: rcc.cier
 bit_ready    hsi48rdy: rcc.cr rcc.cr2 rcc.crrcr rcc.rcc_cr rcc.rcc_crrcr
-bit_ready    hsi48rdyc: rcc.cicr rcc.cir rcc.rcc_cicr
-bit_ready    hsi48rdyf: rcc.cifr rcc.cir rcc.rcc_cifr
-bit_ready    hsi48rdyie: rcc.cier rcc.cir rcc.rcc_cier
 bit_ready    hsikerdy: rcc.cr
 bit_ready    hsipllrdy: rcc.cr
-bit_ready    hsipllrdyie: rcc.cier
-bit_ready    hsipllrdyif: rcc.cifr
 bit_ready    hsirdy: rcc.cr rcc.rcc_cr rcc.rcc_sr
-bit_ready    hsirdyc: rcc.cicr rcc.cir rcc.rcc_cicr
-bit_ready    hsirdyf: rcc.cifr rcc.cir rcc.rcc_cifr
-bit_ready    hsirdyie: rcc.cier rcc.cir rcc.rcc_cier
-bit_ready    hsirdyif: rcc.cifr
 bit_ready    hsiusb48rdy: rcc.rcc_cr
-bit_ready    hsiusb48rdyc: rcc.rcc_cicr
-bit_ready    hsiusb48rdyf: rcc.rcc_cifr
-bit_ready    hsiusb48rdyie: rcc.rcc_cier
 bit_ready    initrdy: sdadc.isr
 bit_ready    ldordy: adc.adc_isr pwr.sr2
 bit_ready    ldordy_mst: adc.adc12_csr adc.adcc_csr
 bit_ready    ldordy_slv: adc.adc12_csr adc.adcc_csr
-bit_ready    ldordyie: adc.adc_ier
 bit_ready    lincalrdyw1: adc.adc_cr adc.cr
 bit_ready    lincalrdyw2: adc.adc_cr adc.cr
 bit_ready    lincalrdyw3: adc.adc_cr adc.cr
@@ -4935,113 +4318,42 @@ bit_ready    lincalrdyw4: adc.adc_cr adc.cr
 bit_ready    lincalrdyw5: adc.adc_cr adc.cr
 bit_ready    lincalrdyw6: adc.adc_cr adc.cr
 bit_ready    lserdy: rcc.bdcr rcc.cr rcc.csr rcc.rcc_bdcr rcc.rcc_bdcr1 rcc.rcc_csr1 rcc.rcc_sr
-bit_ready    lserdyc: rcc.cicr rcc.cir rcc.rcc_cicr
-bit_ready    lserdyf: rcc.cifr rcc.cir rcc.rcc_cifr
-bit_ready    lserdyie: rcc.cier rcc.cir rcc.rcc_cier
-bit_ready    lserdyif: rcc.cifr
 bit_ready    lsesysrdy: rcc.bdcr rcc.rcc_bdcr rcc.rcc_bdcr1
 bit_ready    lsi1rdy: rcc.csr rcc.rcc_bdcr1
-bit_ready    lsi1rdyc: rcc.cicr rcc.rcc_cicr
-bit_ready    lsi1rdyf: rcc.cifr rcc.rcc_cifr
-bit_ready    lsi1rdyie: rcc.cier rcc.rcc_cier
 bit_ready    lsi2rdy: rcc.csr rcc.rcc_bdcr1
-bit_ready    lsi2rdyc: rcc.cicr
-bit_ready    lsi2rdyf: rcc.cifr
-bit_ready    lsi2rdyie: rcc.cier
 bit_ready    lsirdy: rcc.cr rcc.csr rcc.rcc_bdcr rcc.rcc_csr rcc.rcc_csr2 rcc.rcc_sr
-bit_ready    lsirdyc: rcc.cicr rcc.cir rcc.rcc_cicr
-bit_ready    lsirdyf: rcc.cifr rcc.cir rcc.rcc_cifr
-bit_ready    lsirdyie: rcc.cier rcc.cir rcc.rcc_cier
-bit_ready    lsirdyif: rcc.cifr
 bit_ready    msikrdy: rcc.rcc_cr
-bit_ready    msikrdyc: rcc.rcc_cicr
-bit_ready    msikrdyf: rcc.rcc_cifr
-bit_ready    msikrdyie: rcc.rcc_cier
 bit_ready    msipll0rdy: rcc.rcc_cr
-bit_ready    msipll0rdyc: rcc.rcc_cicr
-bit_ready    msipll0rdyf: rcc.rcc_cifr
-bit_ready    msipll0rdyie: rcc.rcc_cier
 bit_ready    msipll1rdy: rcc.rcc_cr
-bit_ready    msipll1rdyc: rcc.rcc_cicr
-bit_ready    msipll1rdyf: rcc.rcc_cifr
-bit_ready    msipll1rdyie: rcc.rcc_cier
 bit_ready    msirdy: rcc.cr rcc.rcc_cr rcc.rcc_sr
-bit_ready    msirdyc: rcc.cicr rcc.cir rcc.rcc_cicr
-bit_ready    msirdyf: rcc.cifr rcc.cir rcc.rcc_cifr
-bit_ready    msirdyie: rcc.cier rcc.cir rcc.rcc_cier
 bit_ready    msisrdy: rcc.rcc_cr
-bit_ready    msisrdyc: rcc.rcc_cicr
-bit_ready    msisrdyf: rcc.rcc_cifr
-bit_ready    msisrdyie: rcc.rcc_cier
 bit_ready    octo1_comp_rdy: sbs.sbs_cccsr
 bit_ready    octo2_comp_rdy: sbs.sbs_cccsr
 bit_ready    odrdy: pwr.csr pwr.csr1
 bit_ready    odswrdy: pwr.csr pwr.csr1
 bit_ready    pll1rclkprerdy: rcc.rcc_pll1cfgr
 bit_ready    pll1rdy: rcc.cr rcc.rcc_cr rcc.rcc_sr
-bit_ready    pll1rdyc: rcc.cicr rcc.rcc_cicr
-bit_ready    pll1rdyf: rcc.cifr rcc.rcc_cifr
-bit_ready    pll1rdyie: rcc.cier rcc.rcc_cier
 bit_ready    pll2rdy: rcc.cr rcc.rcc_cr rcc.rcc_sr
-bit_ready    pll2rdyc: rcc.cicr rcc.cir rcc.rcc_cicr
-bit_ready    pll2rdyf: rcc.cifr rcc.cir rcc.rcc_cifr
-bit_ready    pll2rdyie: rcc.cier rcc.cir rcc.rcc_cier
 bit_ready    pll3rdy: rcc.cr rcc.rcc_cr rcc.rcc_sr
-bit_ready    pll3rdyc: rcc.cicr rcc.cir rcc.rcc_cicr
-bit_ready    pll3rdyf: rcc.cifr rcc.cir rcc.rcc_cifr
-bit_ready    pll3rdyie: rcc.cier rcc.cir rcc.rcc_cier
 bit_ready    pll4rdy: rcc.rcc_sr
-bit_ready    pll4rdyc: rcc.rcc_cicr
-bit_ready    pll4rdyf: rcc.rcc_cifr
-bit_ready    pll4rdyie: rcc.rcc_cier
 bit_ready    plli2srdy: rcc.cr
-bit_ready    plli2srdyc: rcc.cir
-bit_ready    plli2srdyf: rcc.cir
-bit_ready    plli2srdyie: rcc.cir
 bit_ready    pllrdy: rcc.cr rcc.rcc_cr
-bit_ready    pllrdyc: rcc.cicr rcc.cir rcc.rcc_cicr
-bit_ready    pllrdyf: rcc.cifr rcc.cir rcc.rcc_cifr
-bit_ready    pllrdyie: rcc.cier rcc.cir rcc.rcc_cier
 bit_ready    pllsai1rdy: rcc.cr
-bit_ready    pllsai1rdyc: rcc.cicr
-bit_ready    pllsai1rdyf: rcc.cifr
-bit_ready    pllsai1rdyie: rcc.cier
 bit_ready    pllsai2rdy: rcc.cr
-bit_ready    pllsai2rdyc: rcc.cicr
-bit_ready    pllsai2rdyf: rcc.cifr
-bit_ready    pllsai2rdyie: rcc.cier
 bit_ready    pllsairdy: rcc.cr
-bit_ready    pllsairdyc: rcc.cir
-bit_ready    pllsairdyf: rcc.cir
-bit_ready    pllsairdyie: rcc.cir
-bit_ready    pllsysrdyc: rcc.cicr
-bit_ready    pllsysrdyf: rcc.cifr
-bit_ready    pllsysrdyie: rcc.cier
 bit_ready    r1rdy: pwr.pwr_vosr
 bit_ready    r2rdy: pwr.pwr_vosr
 bit_ready    radioclkrdy: rcc.rcc_radioenr
 bit_ready    rc48rdy: rcc.cr
-bit_ready    rc48rdyc: rcc.cicr
-bit_ready    rc48rdyf: rcc.cifr
-bit_ready    rc48rdyie: rcc.cier
 bit_ready    rdy: lcd.lcd_sr lcd.sr lcdc.lcd_sr
 bit_ready    rdy1: sbs.sbs_cccsr syscfg.cccsr syscfg.syscfg_cccsr
 bit_ready    rdy2: sbs.sbs_cccsr syscfg.cccsr syscfg.syscfg_cccsr
 bit_ready    rdy3: syscfg.cccsr
-bit_ready    rdyf: swpmi.isr
-bit_ready    rdyie: swpmi.ier
-bit_ready    rdypol: pssi.cr pssi.pssi_cr
-bit_ready    ref_rc48mhz_rdyf: syscfg.cfgr3
-bit_ready    regpardyvddrfpa: pwr.pwr_radioscr
 bit_ready    rfregrdy: pwrc.cr2
 bit_ready    rngrdy: rng.rng_sr
 bit_ready    rrdy: cordic.cordic_csr cordic.csr
 bit_ready    sdextrdy: pwr.pwr_csr2
-bit_ready    sensor_adc_rdyf: syscfg.cfgr3
 bit_ready    shsirdy: rcc.rcc_cr
-bit_ready    shsirdyc: rcc.rcc_cicr
-bit_ready    shsirdyf: rcc.rcc_cifr
-bit_ready    shsirdyie: rcc.rcc_cier
 bit_ready    smpsbyprdy: pwr.sr1
 bit_ready    smpsextrdy: pwr.pwr_cr3
 bit_ready    smpsfrdy: pwrc.cr5 pwrc.dbgr
@@ -5059,11 +4371,7 @@ bit_ready    vddio4rdy: pwr.pwr_svmcr1
 bit_ready    vddio5rdy: pwr.pwr_svmcr2
 bit_ready    vddusbrdy: pwr.pwr_svmsr
 bit_ready    vosrdy: pwr.csr pwr.csr1 pwr.d3cr pwr.pwr_csr4 pwr.pwr_voscr pwr.pwr_vosr pwr.pwr_vossr
-bit_ready    vrefint_adc_rdyf: syscfg.cfgr3
-bit_ready    vrefint_comp_rdyf: syscfg.cfgr3
-bit_ready    vrefint_rdyf: syscfg.cfgr3
 bit_ready    vrefintrdy: pwr.csr
-bit_ready    vrefintrdyf: pwr.csr
 bit_reset    aclknrst: rcc.rcc_busrstr
 bit_reset    ad1tarst: hrtim.adc1r
 bit_reset    ad1tbrst: hrtim.adc1r
@@ -5079,7 +4387,6 @@ bit_reset    adc3rst: rcc.ahb4rstr rcc.apb2rstr rcc.rcc_ahb2rstr
 bit_reset    adc4rst: rcc.rcc_ahb3rstr rcc.rcc_ahb4rstr
 bit_reset    adcrst: rcc.ahb2rstr rcc.apb1rstr rcc.apb2rstr rcc.apbrstr2 rcc.rcc_ahb2rstr rcc.rcc_apbrstr2
 bit_reset    adf1rst: rcc.rcc_ahb1rstr rcc.rcc_ahb1rstr1 rcc.rcc_ahb2rstr rcc.rcc_ahb3rstr
-bit_reset    adprst: otg.otg_fs_gadpctl
 bit_reset    aes1rst: rcc.ahb2rstr
 bit_reset    aes2rst: rcc.ahb3rstr
 bit_reset    aesrst: rcc.ahb2rstr rcc.ahb3rstr rcc.ahbrstr rcc.rcc_ahb2rstr rcc.rcc_ahb2rstr1 rcc.rcc_ahbrstr
@@ -5134,8 +4441,7 @@ bit_reset    crsrst: rcc.apb1hrstr rcc.apb1rstr rcc.apb1rstr1 rcc.apbrstr1 rcc.r
 bit_reset    cryprst: rcc.ahb2rstr rcc.ahbrstr rcc.rcc_ahb3rstr
 bit_reset    cryptrst: rcc.ahb2rstr rcc.rcc_ahb2rstr
 bit_reset    csirst: rcc.rcc_apb5rstr
-bit_reset    csrst: otg.fs_grstctl otg.grstctl otg.otg_grstctl otg.otg_hs_grstctl
-bit_reset    d1sbrst: syscfg.ur13
+bit_reset    csrst: otg.fs_grstctl otg.otg_grstctl otg.otg_hs_grstctl
 bit_reset    d1stprst: syscfg.ur14
 bit_reset    d2sbrst: syscfg.ur14
 bit_reset    d2stprst: syscfg.ur15
@@ -5204,7 +4510,6 @@ bit_reset    gpurst: rcc.rcc_ahb5rstr
 bit_reset    gtzcrst: rcc.ahb1rstr
 bit_reset    hash1rst: rcc.ahb2rstr
 bit_reset    hashrst: rcc.ahb2rstr rcc.rcc_ahb2rstr rcc.rcc_ahb2rstr1 rcc.rcc_ahb3rstr
-bit_reset    hburst: dcache.dcache_cr icache.icache_crr0
 bit_reset    hdmicecrst: rcc.apb1lrstr
 bit_reset    hdprst: rcc.rcc_apb4lrstr
 bit_reset    hitmrst: icache.icache_cr
@@ -5259,7 +4564,6 @@ bit_reset    lpuart1rst: rcc.apb1rstr rcc.apb1rstr2 rcc.apb4rstr rcc.apbrstr1 rc
 bit_reset    lpuart2rst: rcc.apbrstr1 rcc.rcc_apbrstr1
 bit_reset    lpuart3rst: rcc.rcc_apbrstr1
 bit_reset    lpuartrst: rcc.apb1rstr
-bit_reset    lsbfirst: sai.acr1 sai.bcr1 sai.sai_acr1 spi.cr1 spi.spi_cr1
 bit_reset    lsbfrst: spi.cfg2 spi.spi_cfg2
 bit_reset    ltdcrst: rcc.apb2rstr rcc.apb3rstr rcc.rcc_apb2rstr rcc.rcc_apb3rstr rcc.rcc_apb5rstr
 bit_reset    mce4rst: rcc.rcc_ahb5rstr
@@ -5271,7 +4575,6 @@ bit_reset    missmrst: icache.icache_cr
 bit_reset    mrblerst: rcc.apb2rstr
 bit_reset    mrst: hrtim.cr2
 bit_reset    mrsubgrst: rcc.apb2rstr
-bit_reset    msbfirst: lpuart.cr2 lpuart.lpuart_cr2 usart.cr2 usart.lpuart_cr2 usart.usart_cr2
 bit_reset    mstrst: hrtim.bmtrg hrtim.bmtrgr
 bit_reset    nocrst: rcc.rcc_busrstr
 bit_reset    npucacheramrst: rcc.rcc_memrstr
@@ -5312,12 +4615,10 @@ bit_reset    r2gretrst: rcc.rcc_apb4lrstr
 bit_reset    radiorst: rcc.rcc_ahb5rstr
 bit_reset    ramcfgrst: rcc.rcc_ahb1rstr rcc.rcc_ahb1rstr1 rcc.rcc_ahb2rstr
 bit_reset    rammrst: cacheaxi.cacheaxi_cr1
-bit_reset    rburst: fmc.fmc_sdcr1 fmc.sdcr1 fsmc.sdcr1 fsmc.sdcr2
 bit_reset    rfrst: rcc.apb3rstr rcc.csr
 bit_reset    rhitmrst: cacheaxi.cacheaxi_cr1 dcache.dcache_cr
 bit_reset    rmissmrst: cacheaxi.cacheaxi_cr1 dcache.dcache_cr
 bit_reset    rngrst: rcc.ahb1rstr rcc.ahb2rstr rcc.ahb3rstr rcc.ahbrstr rcc.rcc_ahb2rstr rcc.rcc_ahb2rstr1 rcc.rcc_ahb3rstr rcc.rcc_ahbrstr
-bit_reset    rst: hrtim.timaisr
 bit_reset    rtcrst: rcc.apb0rstr rcc.csr rcc.rcc_apb4lrstr rcc.rcc_csr1
 bit_reset    rwkfiltrst: eth.eth_macpcsr eth.macpcsr
 bit_reset    saesrst: rcc.rcc_ahb2rstr rcc.rcc_ahb2rstr1 rcc.rcc_ahb3rstr
@@ -5349,11 +4650,10 @@ bit_reset    spi4rst: rcc.apb2rstr rcc.rcc_apb2rstr
 bit_reset    spi5rst: rcc.apb2rstr rcc.rcc_apb2rstr rcc.rcc_apb3rstr
 bit_reset    spi6rst: rcc.apb2rstr rcc.apb4rstr rcc.rcc_apb2rstr rcc.rcc_apb4lrstr rcc.rcc_apb4rstr
 bit_reset    sram1345_rst: flash.flash_optr
-bit_reset    sram13_rst: flash.flash_optsr2_cur
-bit_reset    sram1_3_4_5_rst: flash.flash_optsr2_cur flash.flash_optsr2_prg
+bit_reset    sram1_3_4_5_rst: flash.flash_optsr2_prg
 bit_reset    sram1_3_rst: flash.flash_optsr2_prg
-bit_reset    sram1_rst: flash.flash_optr flash.flash_optsr2_cur flash.flash_optsr2_prg
-bit_reset    sram2_rst: flash.flash_optr flash.flash_optsr2_cur flash.flash_optsr2_prg flash.optr
+bit_reset    sram1_rst: flash.flash_optr flash.flash_optsr2_prg
+bit_reset    sram2_rst: flash.flash_optr flash.flash_optsr2_prg flash.optr
 bit_reset    subghzspirst: rcc.apb3rstr
 bit_reset    swpmi1rst: rcc.apb1rstr2
 bit_reset    swpmirst: rcc.apb1hrstr rcc.rcc_apb1hrstr
@@ -5433,7 +4733,7 @@ bit_reset    usb1rst: rcc.rcc_apb2rstr
 bit_reset    usb2otgrst: rcc.ahb1rstr
 bit_reset    usbfsrst: rcc.apb1rstr1 rcc.apb1rstr2 rcc.rcc_apb2rstr
 bit_reset    usbphycrst: rcc.apb2rstr rcc.rcc_ahb1rstr
-bit_reset    usbrst: otg.fs_gintmsk otg.fs_gintsts otg.gintmsk otg.otg_fs_gintmsk otg.otg_fs_gintsts otg.otg_gintmsk_alternate1 otg.otg_gintsts otg.otg_gintsts_alternate1 otg.otg_gintsts_host otg.otg_hs_gintmsk otg.otg_hs_gintsts rcc.apb1enr rcc.apb1rstr rcc.apbrstr1 rcc.rcc_apb1rstr1 rcc.rcc_apb2rstr rcc.rcc_apbrstr1 usb.usb_cntr
+bit_reset    usbrst: otg.fs_gintmsk otg.gintmsk otg.otg_fs_gintmsk otg.otg_gintmsk_alternate1 otg.otg_gintsts_alternate1 otg.otg_gintsts_host otg.otg_hs_gintmsk rcc.apb1enr rcc.apb1rstr rcc.apbrstr1 rcc.rcc_apb1rstr1 rcc.rcc_apb2rstr rcc.rcc_apbrstr1 usb.usb_cntr
 bit_reset    vencramrst: rcc.rcc_memrstr
 bit_reset    vencrst: rcc.rcc_apb5rstr
 bit_reset    vrefbufrst: rcc.rcc_apb4lrstr

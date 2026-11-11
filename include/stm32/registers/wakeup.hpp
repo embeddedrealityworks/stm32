@@ -39,7 +39,7 @@ using wakeup_blue_sleep_request_mode_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"force_sleeping", bool, 31, 31>,
+               groov::field<"force_sleeping", common::bit_value, 31, 31>,
                groov::field<"ble_wakeup_en", common::bit_enable, 30, 30>,
                groov::field<"sleep_en", common::bit_enable, 29, 29>,
                groov::field<"reserved0", std::uint32_t, 28, 0, common::access::ro>>;
@@ -64,7 +64,7 @@ using wakeup_cm0_sleep_request_mode_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"force_sleeping", bool, 31, 31>,
+               groov::field<"force_sleeping", common::bit_value, 31, 31>,
                groov::field<"cpu_wakeup_en", common::bit_enable, 30, 30>,
                groov::field<"reserved0", std::uint32_t, 29, 0, common::access::ro>>;
 
@@ -103,8 +103,8 @@ using wakeup_statistics_restart_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"clr_avr", bool, 1, 1>,
-               groov::field<"clr_min_max", bool, 0, 0>>;
+               groov::field<"clr_avr", common::bit_value, 1, 1>,
+               groov::field<"clr_min_max", common::bit_value, 0, 0>>;
 
 // WAKEUP_BLE_IRQ_ENABLE: stm32wb05::WAKEUP_REG, stm32wb06::WAKEUP, stm32wb07::WAKEUP and 1 more
 template <stdx::ct_string name,
@@ -116,7 +116,7 @@ using wakeup_wakeup_ble_irq_enable_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"wakeup_it", bool, 0, 0>>;
+               groov::field<"wakeup_it", common::bit_value, 0, 0>>;
 
 // WAKEUP_OFFSET: stm32wb05::WAKEUP_REG, stm32wb06::WAKEUP, stm32wb07::WAKEUP and 1 more
 template <stdx::ct_string name,

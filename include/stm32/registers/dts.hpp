@@ -17,13 +17,13 @@ using dts_dts_cfgr1_v0_tt =
                groov::field<"reserved4", bool, 31, 31, common::access::ro>,
                groov::field<"hsref_clk_div", std::uint8_t, 30, 24>,
                groov::field<"reserved3", std::uint8_t, 23, 22, common::access::ro>,
-               groov::field<"q_meas_opt", bool, 21, 21>,
-               groov::field<"refclk_sel", bool, 20, 20>,
+               groov::field<"q_meas_opt", common::bit_value, 21, 21>,
+               groov::field<"refclk_sel", common::bit_value, 20, 20>,
                groov::field<"ts1_smp_time", std::uint8_t, 19, 16>,
                groov::field<"reserved2", std::uint8_t, 15, 12, common::access::ro>,
                groov::field<"ts1_intrig_sel", std::uint8_t, 11, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"ts1_start", bool, 4, 4>,
+               groov::field<"ts1_start", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
                groov::field<"ts1_en", common::bit_enable, 0, 0>>;
 
@@ -49,13 +49,13 @@ using dts_dts_icifr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"ts1_caithf", bool, 6, 6>,
-               groov::field<"ts1_caitlf", bool, 5, 5>,
-               groov::field<"ts1_caitef", bool, 4, 4>,
+               groov::field<"ts1_caithf", common::bit_value, 6, 6>,
+               groov::field<"ts1_caitlf", common::bit_value, 5, 5>,
+               groov::field<"ts1_caitef", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"ts1_cithf", bool, 2, 2>,
-               groov::field<"ts1_citlf", bool, 1, 1>,
-               groov::field<"ts1_citef", bool, 0, 0>>;
+               groov::field<"ts1_cithf", common::bit_value, 2, 2>,
+               groov::field<"ts1_citlf", common::bit_value, 1, 1>,
+               groov::field<"ts1_citef", common::bit_value, 0, 0>>;
 
 // DTS_ITENR: stm32h503::DTS, stm32h523::DTS, stm32h523::DTS_S and 18 more
 template <stdx::ct_string name,
@@ -96,38 +96,38 @@ using dts_dts_or_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ts_op31", bool, 31, 31>,
-               groov::field<"ts_op30", bool, 30, 30>,
-               groov::field<"ts_op29", bool, 29, 29>,
-               groov::field<"ts_op28", bool, 28, 28>,
-               groov::field<"ts_op27", bool, 27, 27>,
-               groov::field<"ts_op26", bool, 26, 26>,
-               groov::field<"ts_op25", bool, 25, 25>,
-               groov::field<"ts_op24", bool, 24, 24>,
-               groov::field<"ts_op23", bool, 23, 23>,
-               groov::field<"ts_op22", bool, 22, 22>,
-               groov::field<"ts_op21", bool, 21, 21>,
-               groov::field<"ts_op20", bool, 20, 20>,
-               groov::field<"ts_op19", bool, 19, 19>,
-               groov::field<"ts_op18", bool, 18, 18>,
-               groov::field<"ts_op17", bool, 17, 17>,
-               groov::field<"ts_op16", bool, 16, 16>,
-               groov::field<"ts_op15", bool, 15, 15>,
-               groov::field<"ts_op14", bool, 14, 14>,
-               groov::field<"ts_op13", bool, 13, 13>,
-               groov::field<"ts_op12", bool, 12, 12>,
-               groov::field<"ts_op11", bool, 11, 11>,
-               groov::field<"ts_op10", bool, 10, 10>,
-               groov::field<"ts_op9", bool, 9, 9>,
-               groov::field<"ts_op8", bool, 8, 8>,
-               groov::field<"ts_op7", bool, 7, 7>,
-               groov::field<"ts_op6", bool, 6, 6>,
-               groov::field<"ts_op5", bool, 5, 5>,
-               groov::field<"ts_op4", bool, 4, 4>,
-               groov::field<"ts_op3", bool, 3, 3>,
-               groov::field<"ts_op2", bool, 2, 2>,
-               groov::field<"ts_op1", bool, 1, 1>,
-               groov::field<"ts_op0", bool, 0, 0>>;
+               groov::field<"ts_op31", common::bit_value, 31, 31>,
+               groov::field<"ts_op30", common::bit_value, 30, 30>,
+               groov::field<"ts_op29", common::bit_value, 29, 29>,
+               groov::field<"ts_op28", common::bit_value, 28, 28>,
+               groov::field<"ts_op27", common::bit_value, 27, 27>,
+               groov::field<"ts_op26", common::bit_value, 26, 26>,
+               groov::field<"ts_op25", common::bit_value, 25, 25>,
+               groov::field<"ts_op24", common::bit_value, 24, 24>,
+               groov::field<"ts_op23", common::bit_value, 23, 23>,
+               groov::field<"ts_op22", common::bit_value, 22, 22>,
+               groov::field<"ts_op21", common::bit_value, 21, 21>,
+               groov::field<"ts_op20", common::bit_value, 20, 20>,
+               groov::field<"ts_op19", common::bit_value, 19, 19>,
+               groov::field<"ts_op18", common::bit_value, 18, 18>,
+               groov::field<"ts_op17", common::bit_value, 17, 17>,
+               groov::field<"ts_op16", common::bit_value, 16, 16>,
+               groov::field<"ts_op15", common::bit_value, 15, 15>,
+               groov::field<"ts_op14", common::bit_value, 14, 14>,
+               groov::field<"ts_op13", common::bit_value, 13, 13>,
+               groov::field<"ts_op12", common::bit_value, 12, 12>,
+               groov::field<"ts_op11", common::bit_value, 11, 11>,
+               groov::field<"ts_op10", common::bit_value, 10, 10>,
+               groov::field<"ts_op9", common::bit_value, 9, 9>,
+               groov::field<"ts_op8", common::bit_value, 8, 8>,
+               groov::field<"ts_op7", common::bit_value, 7, 7>,
+               groov::field<"ts_op6", common::bit_value, 6, 6>,
+               groov::field<"ts_op5", common::bit_value, 5, 5>,
+               groov::field<"ts_op4", common::bit_value, 4, 4>,
+               groov::field<"ts_op3", common::bit_value, 3, 3>,
+               groov::field<"ts_op2", common::bit_value, 2, 2>,
+               groov::field<"ts_op1", common::bit_value, 1, 1>,
+               groov::field<"ts_op0", common::bit_value, 0, 0>>;
 
 // DTS_PVT_IER: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -139,8 +139,8 @@ using dts_dts_pvt_ier_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"ts_irq_enable", bool, 1, 1>,
-               groov::field<"tmr_irq_enable", bool, 0, 0>>;
+               groov::field<"ts_irq_enable", common::bit_value, 1, 1>,
+               groov::field<"tmr_irq_enable", common::bit_value, 0, 0>>;
 
 // DTS_PVTIRQTRMASKR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -152,7 +152,7 @@ using dts_dts_pvtirqtrmaskr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"tmr_irq_mask", bool, 0, 0>>;
+               groov::field<"tmr_irq_mask", common::bit_value, 0, 0>>;
 
 // DTS_PVTLOCK_SR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -164,8 +164,8 @@ using dts_dts_pvtlock_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"hw_lock_status", common::bit_locked, 1, 1, common::access::ro>,
-               groov::field<"sw_lock_status", common::bit_locked, 0, 0, common::access::ro>>;
+               groov::field<"hw_lock_status", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"sw_lock_status", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DTS_PVTREG_LOCKR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -188,7 +188,7 @@ using dts_dts_pvttmr_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"tmr_run", bool, 16, 16>,
+               groov::field<"tmr_run", common::bit_value, 16, 16>,
                groov::field<"tmr_delay", std::uint16_t, 15, 0>>;
 
 // DTS_PVTTMR_SR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
@@ -201,8 +201,8 @@ using dts_dts_pvttmr_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"tmr_done", bool, 1, 1, common::access::ro>,
-               groov::field<"tmr_busy", bool, 0, 0, common::access::ro>>;
+               groov::field<"tmr_done", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"tmr_busy", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DTS_PVTTMRRAW_ISR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -214,7 +214,7 @@ using dts_dts_pvttmrraw_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"tmr_irq_raw_status", bool, 0, 0, common::access::ro>>;
+               groov::field<"tmr_irq_raw_status", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DTS_PVTTR_SR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -226,7 +226,7 @@ using dts_dts_pvttr_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"tmr_irq_status", bool, 0, 0, common::access::ro>>;
+               groov::field<"tmr_irq_status", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DTS_RAMPVALR: stm32h503::DTS, stm32h562::DTS, stm32h562::SEC_DTS and 6 more
 template <stdx::ct_string name,
@@ -264,13 +264,13 @@ using dts_dts_sr_v0_tt =
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"ts1_rdy", common::bit_ready, 15, 15, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 14, 7, common::access::ro>,
-               groov::field<"ts1_aithf", bool, 6, 6, common::access::ro>,
-               groov::field<"ts1_aitlf", bool, 5, 5, common::access::ro>,
-               groov::field<"ts1_aitef", bool, 4, 4, common::access::ro>,
+               groov::field<"ts1_aithf", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"ts1_aitlf", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"ts1_aitef", common::bit_flag, 4, 4, common::access::ro>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"ts1_ithf", bool, 2, 2, common::access::ro>,
-               groov::field<"ts1_itlf", bool, 1, 1, common::access::ro>,
-               groov::field<"ts1_itef", bool, 0, 0, common::access::ro>>;
+               groov::field<"ts1_ithf", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"ts1_itlf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"ts1_itef", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DTS_SR: stm32h523::DTS, stm32h523::DTS_S, stm32h533::DTS and 9 more
 template <stdx::ct_string name,
@@ -284,13 +284,13 @@ using dts_dts_sr_v1_tt =
                groov::field<"reserved2", std::uint16_t, 31, 16>,
                groov::field<"ts1_rdy", common::bit_ready, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 7>,
-               groov::field<"ts1_aithf", bool, 6, 6>,
-               groov::field<"ts1_aitlf", bool, 5, 5>,
-               groov::field<"ts1_aitef", bool, 4, 4>,
+               groov::field<"ts1_aithf", common::bit_flag, 6, 6>,
+               groov::field<"ts1_aitlf", common::bit_flag, 5, 5>,
+               groov::field<"ts1_aitef", common::bit_flag, 4, 4>,
                groov::field<"reserved0", bool, 3, 3>,
-               groov::field<"ts1_ithf", bool, 2, 2>,
-               groov::field<"ts1_itlf", bool, 1, 1>,
-               groov::field<"ts1_itef", bool, 0, 0>>;
+               groov::field<"ts1_ithf", common::bit_flag, 2, 2>,
+               groov::field<"ts1_itlf", common::bit_flag, 1, 1>,
+               groov::field<"ts1_itef", common::bit_flag, 0, 0>>;
 
 // DTS_T0VALR1: stm32h503::DTS, stm32h562::DTS, stm32h562::SEC_DTS and 6 more
 template <stdx::ct_string name,
@@ -328,11 +328,11 @@ using dts_dts_ts0_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"irq_clear_alarmb", bool, 4, 4, common::access::wo>,
-               groov::field<"irq_clear_alarma", bool, 3, 3, common::access::wo>,
+               groov::field<"irq_clear_alarmb", common::bit_value, 4, 4, common::access::wo>,
+               groov::field<"irq_clear_alarma", common::bit_value, 3, 3, common::access::wo>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"irq_clear_done", bool, 1, 1, common::access::wo>,
-               groov::field<"irq_clear_fault", bool, 0, 0, common::access::wo>>;
+               groov::field<"irq_clear_done", common::bit_value, 1, 1, common::access::wo>,
+               groov::field<"irq_clear_fault", common::bit_value, 0, 0, common::access::wo>>;
 
 // DTS_TS0_IER: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -344,11 +344,11 @@ using dts_dts_ts0_ier_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"irq_en_alarmb", bool, 4, 4>,
-               groov::field<"irq_en_alarma", bool, 3, 3>,
+               groov::field<"irq_en_alarmb", common::bit_value, 4, 4>,
+               groov::field<"irq_en_alarma", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"irq_en_done", bool, 1, 1>,
-               groov::field<"irq_en_fault", bool, 0, 0>>;
+               groov::field<"irq_en_done", common::bit_value, 1, 1>,
+               groov::field<"irq_en_fault", common::bit_value, 0, 0>>;
 
 // DTS_TS0_ISR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -360,11 +360,11 @@ using dts_dts_ts0_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"irq_status_alarmb", bool, 4, 4, common::access::ro>,
-               groov::field<"irq_status_alarma", bool, 3, 3, common::access::ro>,
+               groov::field<"irq_status_alarmb", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"irq_status_alarma", common::bit_flag, 3, 3, common::access::ro>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"irq_status_done", bool, 1, 1, common::access::ro>,
-               groov::field<"irq_status_fault", bool, 0, 0, common::access::ro>>;
+               groov::field<"irq_status_done", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"irq_status_fault", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DTS_TS0ALARMA_CFGR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -400,8 +400,8 @@ using dts_dts_ts0hiloresetr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"smpl_hi_clr", bool, 1, 1, common::access::wo>,
-               groov::field<"smpl_lo_set", bool, 0, 0, common::access::wo>>;
+               groov::field<"smpl_hi_clr", common::bit_value, 1, 1, common::access::wo>,
+               groov::field<"smpl_lo_set", common::bit_value, 0, 0, common::access::wo>>;
 
 // DTS_TS0HLSAMPLER: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -425,11 +425,11 @@ using dts_dts_ts0irqtestr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"irq_test_alarmb", bool, 4, 4>,
-               groov::field<"irq_test_alarma", bool, 3, 3>,
+               groov::field<"irq_test_alarmb", common::bit_value, 4, 4>,
+               groov::field<"irq_test_alarma", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"irq_test_done", bool, 1, 1>,
-               groov::field<"irq_test_fault", bool, 0, 0>>;
+               groov::field<"irq_test_done", common::bit_value, 1, 1>,
+               groov::field<"irq_test_fault", common::bit_value, 0, 0>>;
 
 // DTS_TS0SDIFDATAR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -441,8 +441,8 @@ using dts_dts_ts0sdifdatar_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"sample_fault", bool, 17, 17, common::access::ro>,
-               groov::field<"sample_type", common::bit_enable, 16, 16, common::access::ro>,
+               groov::field<"sample_fault", common::bit_flag, 17, 17, common::access::ro>,
+               groov::field<"sample_type", common::bit_value, 16, 16, common::access::ro>,
                groov::field<"sample_data", std::uint16_t, 15, 0, common::access::ro>>;
 
 // DTS_TS0SDIFDONER: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
@@ -455,7 +455,7 @@ using dts_dts_ts0sdifdoner_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"sdif_smpl_done", bool, 0, 0, common::access::ro>>;
+               groov::field<"sdif_smpl_done", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DTS_TS0SDIFRDATAR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -479,8 +479,8 @@ using dts_dts_ts_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"ts1_irq_status", bool, 1, 1, common::access::ro>,
-               groov::field<"ts0_irq_status", bool, 0, 0, common::access::ro>>;
+               groov::field<"ts1_irq_status", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"ts0_irq_status", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DTS_TS_MR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -492,8 +492,8 @@ using dts_dts_ts_mr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"ts1_irq_mask", bool, 1, 1>,
-               groov::field<"ts0_irq_mask", bool, 0, 0>>;
+               groov::field<"ts1_irq_mask", common::bit_value, 1, 1>,
+               groov::field<"ts0_irq_mask", common::bit_value, 0, 0>>;
 
 // DTS_TSCCLKSYNTHR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -532,9 +532,9 @@ using dts_dts_tscsdif_cr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"sdif_prog", bool, 31, 31, common::access::wo>,
+               groov::field<"sdif_prog", common::bit_value, 31, 31, common::access::wo>,
                groov::field<"reserved0", std::uint8_t, 30, 28, common::access::ro>,
-               groov::field<"sdif_wrn", bool, 27, 27>,
+               groov::field<"sdif_wrn", common::bit_value, 27, 27>,
                groov::field<"sdif_addr", std::uint8_t, 26, 24>,
                groov::field<"sdif_wdata", std::uint32_t, 23, 0>>;
 
@@ -549,7 +549,7 @@ using dts_dts_tscsdif_sr_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"sdif_lock", common::bit_locked, 1, 1, common::access::ro>,
-               groov::field<"sdif_busy", bool, 0, 0, common::access::ro>>;
+               groov::field<"sdif_busy", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DTS_TSCSDIFDISABLER: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -561,8 +561,8 @@ using dts_dts_tscsdifdisabler_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"ts1_sdif_disable", bool, 1, 1>,
-               groov::field<"ts0_sdif_disable", bool, 0, 0>>;
+               groov::field<"ts1_sdif_disable", common::bit_value, 1, 1>,
+               groov::field<"ts0_sdif_disable", common::bit_value, 0, 0>>;
 
 // DTS_TSCSDIFHALTR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -574,7 +574,7 @@ using dts_dts_tscsdifhaltr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"sdif_stop", bool, 0, 0, common::access::wo>>;
+               groov::field<"sdif_stop", common::bit_value, 0, 0, common::access::wo>>;
 
 // DTS_TSCSDIFSMPLCLRR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -586,7 +586,7 @@ using dts_dts_tscsdifsmplclrr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"smpl_cnter_clear", bool, 0, 0, common::access::wo>>;
+               groov::field<"smpl_cnter_clear", common::bit_value, 0, 0, common::access::wo>>;
 
 // DTS_TSCSMPL_CR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -598,9 +598,9 @@ using dts_dts_tscsmpl_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"smpl_discard", bool, 2, 2>,
-               groov::field<"smpl_ctr_hold", bool, 1, 1>,
-               groov::field<"smpl_ctr_disable", bool, 0, 0>>;
+               groov::field<"smpl_discard", common::bit_value, 2, 2>,
+               groov::field<"smpl_ctr_hold", common::bit_value, 1, 1>,
+               groov::field<"smpl_ctr_disable", common::bit_value, 0, 0>>;
 
 // DTS_TSCSMPLCNTR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -624,7 +624,7 @@ using dts_dts_tsraw_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"ts1_irq_raw_status", bool, 1, 1, common::access::ro>,
-               groov::field<"ts0_irq_raw_status", bool, 0, 0, common::access::ro>>;
+               groov::field<"ts1_irq_raw_status", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"ts0_irq_raw_status", common::bit_flag, 0, 0, common::access::ro>>;
 
 } // namespace erworks::stm32::registers

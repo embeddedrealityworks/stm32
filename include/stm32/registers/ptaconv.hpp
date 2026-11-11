@@ -17,7 +17,7 @@ using ptaconv_ptaconv_actcr_v0_tt =
                groov::field<"reserved1", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"abortdis", common::bit_nenable, 20, 20>,
                groov::field<"tabort", std::uint8_t, 19, 16>,
-               groov::field<"actpol", bool, 15, 15>,
+               groov::field<"actpol", common::bit_value, 15, 15>,
                groov::field<"reserved0", std::uint8_t, 14, 8, common::access::ro>,
                groov::field<"tactive", std::uint8_t, 7, 0>>;
 
@@ -30,9 +30,9 @@ using ptaconv_ptaconv_cr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"grantpol", bool, 31, 31>,
+               groov::field<"grantpol", common::bit_value, 31, 31>,
                groov::field<"reserved1", std::uint16_t, 30, 16, common::access::ro>,
-               groov::field<"txrxpol", bool, 15, 15>,
+               groov::field<"txrxpol", common::bit_value, 15, 15>,
                groov::field<"reserved0", std::uint16_t, 14, 0, common::access::ro>>;
 
 // PTACONV_PRICR: stm32wba54::PTACONV, stm32wba54::SEC_PTACONV, stm32wba55::PTACONV and 1 more
@@ -45,7 +45,7 @@ using ptaconv_ptaconv_pricr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pripol", bool, 15, 15>,
+               groov::field<"pripol", common::bit_value, 15, 15>,
                groov::field<"reserved0", std::uint16_t, 14, 5, common::access::ro>,
                groov::field<"tpriority", std::uint8_t, 4, 0>>;
 

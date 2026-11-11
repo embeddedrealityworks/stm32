@@ -29,13 +29,13 @@ using icsr_tt = groov::reg<
   common::access::rw,
   groov::field<"nmipendset", common::bit_reset, 31, 31>,
   groov::field<"reserved0", std::uint8_t, 30, 29, common::access::ro>,
-  groov::field<"pend", bool, 28, 28>,
+  groov::field<"pend", common::bit_value, 28, 28>,
   groov::field<"pendsvclr", common::bit_reset, 27, 27, common::access::wo>,
   groov::field<"pendstset", common::bit_reset, 26, 26>,
   groov::field<"pendstclr", common::bit_reset, 25, 25, common::access::wo>,
   groov::field<"reserved0", bool, 24, 24>,
-  groov::field<"ispreempt", bool, 23, 23>,
-  groov::field<"isrpending", bool, 22, 22, common::access::ro>,
+  groov::field<"ispreempt", common::bit_value, 23, 23>,
+  groov::field<"isrpending", common::bit_flag, 22, 22, common::access::ro>,
   groov::field<"reserved1", bool, 21, 21, common::access::ro>,
   groov::field<"vectpending", std::uint16_t, 20, 12, common::access::ro>,
   groov::field<"reserved2", std::uint8_t, 11, 9, common::access::ro>,
@@ -53,10 +53,10 @@ using aircr_tt = groov::reg<
   static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"vectkey", std::uint16_t, 31, 16>,
-  groov::field<"endianess", bool, 15, 15, common::access::ro>,
+  groov::field<"endianess", common::bit_flag, 15, 15, common::access::ro>,
   groov::field<"reserved0", std::uint16_t, 14, 3, common::access::ro>,
-  groov::field<"sysresetreq", bool, 2, 2, common::access::wo>,
-  groov::field<"vectclractive", bool, 1, 1, common::access::wo>,
+  groov::field<"sysresetreq", common::bit_value, 2, 2, common::access::wo>,
+  groov::field<"vectclractive", common::bit_value, 1, 1, common::access::wo>,
   groov::field<"reserved1", bool, 0, 0, common::access::ro>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
@@ -66,10 +66,10 @@ using scr_tt = groov::reg<
   static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-  groov::field<"sevonpend", bool, 4, 4>,
+  groov::field<"sevonpend", common::bit_value, 4, 4>,
   groov::field<"reserved1", bool, 3, 3, common::access::ro>,
-  groov::field<"sleepdeep", bool, 2, 2>,
-  groov::field<"sleeponexit", bool, 1, 1>,
+  groov::field<"sleepdeep", common::bit_value, 2, 2>,
+  groov::field<"sleeponexit", common::bit_value, 1, 1>,
   groov::field<"reserved2", bool, 0, 0, common::access::ro>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
@@ -79,7 +79,7 @@ using ccr_tt = groov::reg<
   static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
-  groov::field<"stkalign", bool, 9, 9>,
+  groov::field<"stkalign", common::bit_value, 9, 9>,
   groov::field<"reserved1", std::uint8_t, 8, 4, common::access::ro>,
   groov::field<"unalign_trp", common::bit_enable, 3, 3>,
   groov::field<"reserved2", std::uint8_t, 2, 0, common::access::ro>>;
@@ -91,7 +91,7 @@ using shcsr_tt = groov::reg<
   static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
-  groov::field<"svcallpended", bool, 15, 15>,
+  groov::field<"svcallpended", common::bit_value, 15, 15>,
   groov::field<"reserved1", std::uint16_t, 14, 0, common::access::ro>>;
 
 template<stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>

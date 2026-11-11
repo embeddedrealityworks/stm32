@@ -15,11 +15,11 @@ using crc_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"rev_out", bool, 7, 7>,
+               groov::field<"rev_out", common::bit_value, 7, 7>,
                groov::field<"rev_in", std::uint8_t, 6, 5>,
                groov::field<"polysize", std::uint8_t, 4, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"reset", bool, 0, 0>>;
+               groov::field<"reset", common::bit_value, 0, 0>>;
 
 // CR: stm32f100::CRC, stm32f101::CRC, stm32f102::CRC and 8 more
 template <stdx::ct_string name,
@@ -31,7 +31,7 @@ using crc_cr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"reset", bool, 0, 0>>;
+               groov::field<"reset", common::bit_value, 0, 0>>;
 
 // CR: stm32f401::CRC, stm32f405::CRC, stm32f407::CRC and 25 more
 template <stdx::ct_string name,
@@ -43,7 +43,7 @@ using crc_cr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"cr", bool, 0, 0>>;
+               groov::field<"cr", common::bit_value, 0, 0>>;
 
 // CR: stm32f722::CRC, stm32f723::CRC, stm32f730::CRC and 2 more
 template <stdx::ct_string name,
@@ -55,11 +55,11 @@ using crc_cr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"rev_out", bool, 7, 7>,
+               groov::field<"rev_out", common::bit_value, 7, 7>,
                groov::field<"rev_in", std::uint8_t, 6, 5>,
                groov::field<"polysize", std::uint8_t, 4, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"reset", bool, 0, 0>>;
+               groov::field<"reset", common::bit_value, 0, 0>>;
 
 // CR: stm32g030::CRC, stm32g031::CRC, stm32g041::CRC and 68 more
 template <stdx::ct_string name,
@@ -71,11 +71,11 @@ using crc_cr_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"rev_out", bool, 7, 7>,
+               groov::field<"rev_out", common::bit_value, 7, 7>,
                groov::field<"rev_in", std::uint8_t, 6, 5>,
                groov::field<"polysize", std::uint8_t, 4, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"reset", bool, 0, 0, common::access::wo>>;
+               groov::field<"reset", common::bit_value, 0, 0, common::access::wo>>;
 
 // CRC_CR: stm32c011::CRC, stm32c031::CRC, stm32c051::CRC and 56 more
 template <stdx::ct_string name,
@@ -87,11 +87,11 @@ using crc_crc_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"rev_out", bool, 7, 7>,
+               groov::field<"rev_out", common::bit_value, 7, 7>,
                groov::field<"rev_in", std::uint8_t, 6, 5>,
                groov::field<"polysize", std::uint8_t, 4, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"reset", bool, 0, 0>>;
+               groov::field<"reset", common::bit_value, 0, 0>>;
 
 // CRC_CR: stm32h5e4::CRC, stm32h5e4::CRC_S, stm32h5e5::CRC and 20 more
 template <stdx::ct_string name,
@@ -103,13 +103,13 @@ using crc_crc_cr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"rtype_out", bool, 10, 10>,
-               groov::field<"rtype_in", bool, 9, 9>,
+               groov::field<"rtype_out", common::bit_value, 10, 10>,
+               groov::field<"rtype_in", common::bit_value, 9, 9>,
                groov::field<"rev_out", std::uint8_t, 8, 7>,
                groov::field<"rev_in", std::uint8_t, 6, 5>,
                groov::field<"polysize", std::uint8_t, 4, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"reset", bool, 0, 0>>;
+               groov::field<"reset", common::bit_value, 0, 0>>;
 
 // CRC_DR: stm32c011::CRC, stm32c031::CRC, stm32c051::CRC and 51 more
 template <stdx::ct_string name,

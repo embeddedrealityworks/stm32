@@ -18,9 +18,9 @@ using dmamux_c0cr_v0_tt =
                groov::field<"sync_id", std::uint8_t, 28, 24>,
                groov::field<"nbreq", std::uint8_t, 23, 19>,
                groov::field<"spol", std::uint8_t, 18, 17>,
-               groov::field<"se", bool, 16, 16>,
+               groov::field<"se", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"ege", bool, 9, 9>,
+               groov::field<"ege", common::bit_value, 9, 9>,
                groov::field<"soie", common::bit_enable, 8, 8>,
                groov::field<"dmareq_id", std::uint8_t, 7, 0>>;
 
@@ -37,9 +37,9 @@ using dmamux_c0cr_v1_tt =
                groov::field<"sync_id", std::uint8_t, 28, 24>,
                groov::field<"nbreq", std::uint8_t, 23, 19>,
                groov::field<"spol", std::uint8_t, 18, 17>,
-               groov::field<"se", bool, 16, 16>,
+               groov::field<"se", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"ege", bool, 9, 9>,
+               groov::field<"ege", common::bit_value, 9, 9>,
                groov::field<"soie", common::bit_enable, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"dmareq_id", std::uint8_t, 6, 0>>;
@@ -57,9 +57,9 @@ using dmamux_c0cr_v2_tt =
                groov::field<"sync_id", std::uint8_t, 28, 24>,
                groov::field<"nbreq", std::uint8_t, 23, 19>,
                groov::field<"spol", std::uint8_t, 18, 17>,
-               groov::field<"se", bool, 16, 16>,
+               groov::field<"se", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"ege", bool, 9, 9>,
+               groov::field<"ege", common::bit_value, 9, 9>,
                groov::field<"soie", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
                groov::field<"dmareq_id", std::uint8_t, 4, 0>>;
@@ -89,9 +89,9 @@ using dmamux_c5cr_v0_tt =
                groov::field<"sync_id", std::uint8_t, 28, 24>,
                groov::field<"nbreq", std::uint8_t, 23, 19>,
                groov::field<"spol", std::uint8_t, 18, 17>,
-               groov::field<"se", bool, 16, 16>,
+               groov::field<"se", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"ege", bool, 9, 9>,
+               groov::field<"ege", common::bit_value, 9, 9>,
                groov::field<"oie", common::bit_enable, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"dmareq_id", std::uint8_t, 6, 0>>;
@@ -118,14 +118,14 @@ using dmamux_cfr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"csof7", bool, 7, 7, common::access::w1c>,
-               groov::field<"csof6", bool, 6, 6, common::access::w1c>,
-               groov::field<"csof5", bool, 5, 5, common::access::w1c>,
-               groov::field<"csof4", bool, 4, 4, common::access::w1c>,
-               groov::field<"csof3", bool, 3, 3, common::access::w1c>,
-               groov::field<"csof2", bool, 2, 2, common::access::w1c>,
-               groov::field<"csof1", bool, 1, 1, common::access::w1c>,
-               groov::field<"csof0", bool, 0, 0, common::access::w1c>>;
+               groov::field<"csof7", common::bit_flag, 7, 7, common::access::w1c>,
+               groov::field<"csof6", common::bit_flag, 6, 6, common::access::w1c>,
+               groov::field<"csof5", common::bit_flag, 5, 5, common::access::w1c>,
+               groov::field<"csof4", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"csof3", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"csof2", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"csof1", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"csof0", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // CFR: stm32l4p5::DMAMUX1, stm32l4q5::DMAMUX1, stm32l4r5::DMAMUX1 and 15 more
 template <stdx::ct_string name,
@@ -137,20 +137,20 @@ using dmamux_cfr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"csof13", bool, 13, 13, common::access::w1c>,
-               groov::field<"csof12", bool, 12, 12, common::access::w1c>,
-               groov::field<"csof11", bool, 11, 11, common::access::w1c>,
-               groov::field<"csof10", bool, 10, 10, common::access::w1c>,
-               groov::field<"csof9", bool, 9, 9, common::access::w1c>,
-               groov::field<"csof8", bool, 8, 8, common::access::w1c>,
-               groov::field<"csof7", bool, 7, 7, common::access::w1c>,
-               groov::field<"csof6", bool, 6, 6, common::access::w1c>,
-               groov::field<"csof5", bool, 5, 5, common::access::w1c>,
-               groov::field<"csof4", bool, 4, 4, common::access::w1c>,
-               groov::field<"csof3", bool, 3, 3, common::access::w1c>,
-               groov::field<"csof2", bool, 2, 2, common::access::w1c>,
-               groov::field<"csof1", bool, 1, 1, common::access::w1c>,
-               groov::field<"csof0", bool, 0, 0, common::access::w1c>>;
+               groov::field<"csof13", common::bit_flag, 13, 13, common::access::w1c>,
+               groov::field<"csof12", common::bit_flag, 12, 12, common::access::w1c>,
+               groov::field<"csof11", common::bit_flag, 11, 11, common::access::w1c>,
+               groov::field<"csof10", common::bit_flag, 10, 10, common::access::w1c>,
+               groov::field<"csof9", common::bit_flag, 9, 9, common::access::w1c>,
+               groov::field<"csof8", common::bit_flag, 8, 8, common::access::w1c>,
+               groov::field<"csof7", common::bit_flag, 7, 7, common::access::w1c>,
+               groov::field<"csof6", common::bit_flag, 6, 6, common::access::w1c>,
+               groov::field<"csof5", common::bit_flag, 5, 5, common::access::w1c>,
+               groov::field<"csof4", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"csof3", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"csof2", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"csof1", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"csof0", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // CSR: stm32g431::DMAMUX, stm32g441::DMAMUX, stm32g471::DMAMUX and 7 more
 template <stdx::ct_string name,
@@ -174,14 +174,14 @@ using dmamux_csr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 8>,
-               groov::field<"sof7", bool, 7, 7>,
-               groov::field<"sof6", bool, 6, 6>,
-               groov::field<"sof5", bool, 5, 5>,
-               groov::field<"sof4", bool, 4, 4>,
-               groov::field<"sof3", bool, 3, 3>,
-               groov::field<"sof2", bool, 2, 2>,
-               groov::field<"sof1", bool, 1, 1>,
-               groov::field<"sof0", bool, 0, 0>>;
+               groov::field<"sof7", common::bit_flag, 7, 7>,
+               groov::field<"sof6", common::bit_flag, 6, 6>,
+               groov::field<"sof5", common::bit_flag, 5, 5>,
+               groov::field<"sof4", common::bit_flag, 4, 4>,
+               groov::field<"sof3", common::bit_flag, 3, 3>,
+               groov::field<"sof2", common::bit_flag, 2, 2>,
+               groov::field<"sof1", common::bit_flag, 1, 1>,
+               groov::field<"sof0", common::bit_flag, 0, 0>>;
 
 // CSR: stm32l4p5::DMAMUX1, stm32l4q5::DMAMUX1, stm32l4r5::DMAMUX1 and 15 more
 template <stdx::ct_string name,
@@ -193,20 +193,20 @@ using dmamux_csr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 14>,
-               groov::field<"sof13", bool, 13, 13>,
-               groov::field<"sof12", bool, 12, 12>,
-               groov::field<"sof11", bool, 11, 11>,
-               groov::field<"sof10", bool, 10, 10>,
-               groov::field<"sof9", bool, 9, 9>,
-               groov::field<"sof8", bool, 8, 8>,
-               groov::field<"sof7", bool, 7, 7>,
-               groov::field<"sof6", bool, 6, 6>,
-               groov::field<"sof5", bool, 5, 5>,
-               groov::field<"sof4", bool, 4, 4>,
-               groov::field<"sof3", bool, 3, 3>,
-               groov::field<"sof2", bool, 2, 2>,
-               groov::field<"sof1", bool, 1, 1>,
-               groov::field<"sof0", bool, 0, 0>>;
+               groov::field<"sof13", common::bit_flag, 13, 13>,
+               groov::field<"sof12", common::bit_flag, 12, 12>,
+               groov::field<"sof11", common::bit_flag, 11, 11>,
+               groov::field<"sof10", common::bit_flag, 10, 10>,
+               groov::field<"sof9", common::bit_flag, 9, 9>,
+               groov::field<"sof8", common::bit_flag, 8, 8>,
+               groov::field<"sof7", common::bit_flag, 7, 7>,
+               groov::field<"sof6", common::bit_flag, 6, 6>,
+               groov::field<"sof5", common::bit_flag, 5, 5>,
+               groov::field<"sof4", common::bit_flag, 4, 4>,
+               groov::field<"sof3", common::bit_flag, 3, 3>,
+               groov::field<"sof2", common::bit_flag, 2, 2>,
+               groov::field<"sof1", common::bit_flag, 1, 1>,
+               groov::field<"sof0", common::bit_flag, 0, 0>>;
 
 // CSR: stm32l552::DMAMUX1, stm32l552::SEC_DMAMUX1, stm32l562::DMAMUX1 and 1 more
 template <stdx::ct_string name,
@@ -218,22 +218,22 @@ using dmamux_csr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"sof15", bool, 15, 15>,
-               groov::field<"sof14", bool, 14, 14>,
-               groov::field<"sof13", bool, 13, 13>,
-               groov::field<"sof12", bool, 12, 12>,
-               groov::field<"sof11", bool, 11, 11>,
-               groov::field<"sof10", bool, 10, 10>,
-               groov::field<"sof9", bool, 9, 9>,
-               groov::field<"sof8", bool, 8, 8>,
-               groov::field<"sof7", bool, 7, 7>,
-               groov::field<"sof6", bool, 6, 6>,
-               groov::field<"sof5", bool, 5, 5>,
-               groov::field<"sof4", bool, 4, 4>,
-               groov::field<"sof3", bool, 3, 3>,
-               groov::field<"sof2", bool, 2, 2>,
-               groov::field<"sof1", bool, 1, 1>,
-               groov::field<"sof0", bool, 0, 0>>;
+               groov::field<"sof15", common::bit_value, 15, 15>,
+               groov::field<"sof14", common::bit_value, 14, 14>,
+               groov::field<"sof13", common::bit_value, 13, 13>,
+               groov::field<"sof12", common::bit_value, 12, 12>,
+               groov::field<"sof11", common::bit_value, 11, 11>,
+               groov::field<"sof10", common::bit_value, 10, 10>,
+               groov::field<"sof9", common::bit_value, 9, 9>,
+               groov::field<"sof8", common::bit_value, 8, 8>,
+               groov::field<"sof7", common::bit_value, 7, 7>,
+               groov::field<"sof6", common::bit_value, 6, 6>,
+               groov::field<"sof5", common::bit_value, 5, 5>,
+               groov::field<"sof4", common::bit_value, 4, 4>,
+               groov::field<"sof3", common::bit_value, 3, 3>,
+               groov::field<"sof2", common::bit_value, 2, 2>,
+               groov::field<"sof1", common::bit_value, 1, 1>,
+               groov::field<"sof0", common::bit_value, 0, 0>>;
 
 // DMAMUX1_CSR: stm32h745_cm4::DMAMUX1, stm32h745_cm7::DMAMUX1, stm32h747_cm4::DMAMUX1 and 8 more
 template <stdx::ct_string name,
@@ -245,22 +245,22 @@ using dmamux_dmamux1_csr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
-               groov::field<"sof15", bool, 15, 15>,
-               groov::field<"sof14", bool, 14, 14>,
-               groov::field<"sof13", bool, 13, 13>,
-               groov::field<"sof12", bool, 12, 12>,
-               groov::field<"sof11", bool, 11, 11>,
-               groov::field<"sof10", bool, 10, 10>,
-               groov::field<"sof9", bool, 9, 9>,
-               groov::field<"sof8", bool, 8, 8>,
-               groov::field<"sof7", bool, 7, 7>,
-               groov::field<"sof6", bool, 6, 6>,
-               groov::field<"sof5", bool, 5, 5>,
-               groov::field<"sof4", bool, 4, 4>,
-               groov::field<"sof3", bool, 3, 3>,
-               groov::field<"sof2", bool, 2, 2>,
-               groov::field<"sof1", bool, 1, 1>,
-               groov::field<"sof0", bool, 0, 0>>;
+               groov::field<"sof15", common::bit_flag, 15, 15>,
+               groov::field<"sof14", common::bit_flag, 14, 14>,
+               groov::field<"sof13", common::bit_flag, 13, 13>,
+               groov::field<"sof12", common::bit_flag, 12, 12>,
+               groov::field<"sof11", common::bit_flag, 11, 11>,
+               groov::field<"sof10", common::bit_flag, 10, 10>,
+               groov::field<"sof9", common::bit_flag, 9, 9>,
+               groov::field<"sof8", common::bit_flag, 8, 8>,
+               groov::field<"sof7", common::bit_flag, 7, 7>,
+               groov::field<"sof6", common::bit_flag, 6, 6>,
+               groov::field<"sof5", common::bit_flag, 5, 5>,
+               groov::field<"sof4", common::bit_flag, 4, 4>,
+               groov::field<"sof3", common::bit_flag, 3, 3>,
+               groov::field<"sof2", common::bit_flag, 2, 2>,
+               groov::field<"sof1", common::bit_flag, 1, 1>,
+               groov::field<"sof0", common::bit_flag, 0, 0>>;
 
 // DMAMUX_C0CR: stm32c011::DMAMUX, stm32c031::DMAMUX, stm32c051::DMAMUX and 9 more
 template <stdx::ct_string name,
@@ -275,9 +275,9 @@ using dmamux_dmamux_c0cr_v0_tt =
                groov::field<"sync_id", std::uint8_t, 28, 24>,
                groov::field<"nbreq", std::uint8_t, 23, 19>,
                groov::field<"spol", std::uint8_t, 18, 17>,
-               groov::field<"se", bool, 16, 16>,
+               groov::field<"se", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"ege", bool, 9, 9>,
+               groov::field<"ege", common::bit_value, 9, 9>,
                groov::field<"soie", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
                groov::field<"dmareq_id", std::uint8_t, 5, 0>>;
@@ -295,9 +295,9 @@ using dmamux_dmamux_c0cr_v1_tt =
                groov::field<"sync_id", std::uint8_t, 26, 24>,
                groov::field<"nbreq", std::uint8_t, 23, 19>,
                groov::field<"spol", std::uint8_t, 18, 17>,
-               groov::field<"se", bool, 16, 16>,
+               groov::field<"se", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"ege", bool, 9, 9>,
+               groov::field<"ege", common::bit_value, 9, 9>,
                groov::field<"soie", common::bit_enable, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"dmareq_id", std::uint8_t, 6, 0>>;
@@ -315,9 +315,9 @@ using dmamux_dmamux_c0cr_v2_tt =
                groov::field<"sync_id", std::uint8_t, 28, 24>,
                groov::field<"nbreq", std::uint8_t, 23, 19>,
                groov::field<"spol", std::uint8_t, 18, 17>,
-               groov::field<"se", bool, 16, 16>,
+               groov::field<"se", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"ege", bool, 9, 9>,
+               groov::field<"ege", common::bit_value, 9, 9>,
                groov::field<"soie", common::bit_enable, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"dmareq_id", std::uint8_t, 6, 0>>;
@@ -332,9 +332,9 @@ using dmamux_dmamux_cfr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"csof2", bool, 2, 2, common::access::w1c>,
-               groov::field<"csof1", bool, 1, 1, common::access::w1c>,
-               groov::field<"csof0", bool, 0, 0, common::access::w1c>>;
+               groov::field<"csof2", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"csof1", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"csof0", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // DMAMUX_CFR: stm32c051::DMAMUX, stm32c071::DMAMUX, stm32c091::DMAMUX and 1 more
 template <stdx::ct_string name,
@@ -346,11 +346,11 @@ using dmamux_dmamux_cfr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"csof4", bool, 4, 4, common::access::w1c>,
-               groov::field<"csof3", bool, 3, 3, common::access::w1c>,
-               groov::field<"csof2", bool, 2, 2, common::access::w1c>,
-               groov::field<"csof1", bool, 1, 1, common::access::w1c>,
-               groov::field<"csof0", bool, 0, 0, common::access::w1c>>;
+               groov::field<"csof4", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"csof3", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"csof2", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"csof1", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"csof0", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // DMAMUX_CFR: stm32g050::DMAMUX
 template <stdx::ct_string name,
@@ -362,18 +362,18 @@ using dmamux_dmamux_cfr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"csof11", bool, 11, 11, common::access::w1c>,
-               groov::field<"csof10", bool, 10, 10, common::access::w1c>,
-               groov::field<"csof9", bool, 9, 9, common::access::w1c>,
-               groov::field<"csof8", bool, 8, 8, common::access::w1c>,
-               groov::field<"csof7", bool, 7, 7, common::access::w1c>,
-               groov::field<"csof6", bool, 6, 6, common::access::w1c>,
-               groov::field<"csof5", bool, 5, 5, common::access::w1c>,
-               groov::field<"csof4", bool, 4, 4, common::access::w1c>,
-               groov::field<"csof3", bool, 3, 3, common::access::w1c>,
-               groov::field<"csof2", bool, 2, 2, common::access::w1c>,
-               groov::field<"csof1", bool, 1, 1, common::access::w1c>,
-               groov::field<"csof0", bool, 0, 0, common::access::w1c>>;
+               groov::field<"csof11", common::bit_flag, 11, 11, common::access::w1c>,
+               groov::field<"csof10", common::bit_flag, 10, 10, common::access::w1c>,
+               groov::field<"csof9", common::bit_flag, 9, 9, common::access::w1c>,
+               groov::field<"csof8", common::bit_flag, 8, 8, common::access::w1c>,
+               groov::field<"csof7", common::bit_flag, 7, 7, common::access::w1c>,
+               groov::field<"csof6", common::bit_flag, 6, 6, common::access::w1c>,
+               groov::field<"csof5", common::bit_flag, 5, 5, common::access::w1c>,
+               groov::field<"csof4", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"csof3", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"csof2", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"csof1", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"csof0", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // DMAMUX_CFR: stm32g051::DMAMUX, stm32g061::DMAMUX, stm32g0b0::DMAMUX and 2 more
 template <stdx::ct_string name,
@@ -385,13 +385,13 @@ using dmamux_dmamux_cfr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"csof6", bool, 6, 6, common::access::w1c>,
-               groov::field<"csof5", bool, 5, 5, common::access::w1c>,
-               groov::field<"csof4", bool, 4, 4, common::access::w1c>,
-               groov::field<"csof3", bool, 3, 3, common::access::w1c>,
-               groov::field<"csof2", bool, 2, 2, common::access::w1c>,
-               groov::field<"csof1", bool, 1, 1, common::access::w1c>,
-               groov::field<"csof0", bool, 0, 0, common::access::w1c>>;
+               groov::field<"csof6", common::bit_flag, 6, 6, common::access::w1c>,
+               groov::field<"csof5", common::bit_flag, 5, 5, common::access::w1c>,
+               groov::field<"csof4", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"csof3", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"csof2", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"csof1", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"csof0", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // DMAMUX_CFR: stm32g070::DMAMUX, stm32g071::DMAMUX, stm32g081::DMAMUX
 template <stdx::ct_string name,
@@ -415,22 +415,22 @@ using dmamux_dmamux_cfr_v5_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"csof15", bool, 15, 15, common::access::w1c>,
-               groov::field<"csof14", bool, 14, 14, common::access::w1c>,
-               groov::field<"csof13", bool, 13, 13, common::access::w1c>,
-               groov::field<"csof12", bool, 12, 12, common::access::w1c>,
-               groov::field<"csof11", bool, 11, 11, common::access::w1c>,
-               groov::field<"csof10", bool, 10, 10, common::access::w1c>,
-               groov::field<"csof9", bool, 9, 9, common::access::w1c>,
-               groov::field<"csof8", bool, 8, 8, common::access::w1c>,
-               groov::field<"csof7", bool, 7, 7, common::access::w1c>,
-               groov::field<"csof6", bool, 6, 6, common::access::w1c>,
-               groov::field<"csof5", bool, 5, 5, common::access::w1c>,
-               groov::field<"csof4", bool, 4, 4, common::access::w1c>,
-               groov::field<"csof3", bool, 3, 3, common::access::w1c>,
-               groov::field<"csof2", bool, 2, 2, common::access::w1c>,
-               groov::field<"csof1", bool, 1, 1, common::access::w1c>,
-               groov::field<"csof0", bool, 0, 0, common::access::w1c>>;
+               groov::field<"csof15", common::bit_flag, 15, 15, common::access::w1c>,
+               groov::field<"csof14", common::bit_flag, 14, 14, common::access::w1c>,
+               groov::field<"csof13", common::bit_flag, 13, 13, common::access::w1c>,
+               groov::field<"csof12", common::bit_flag, 12, 12, common::access::w1c>,
+               groov::field<"csof11", common::bit_flag, 11, 11, common::access::w1c>,
+               groov::field<"csof10", common::bit_flag, 10, 10, common::access::w1c>,
+               groov::field<"csof9", common::bit_flag, 9, 9, common::access::w1c>,
+               groov::field<"csof8", common::bit_flag, 8, 8, common::access::w1c>,
+               groov::field<"csof7", common::bit_flag, 7, 7, common::access::w1c>,
+               groov::field<"csof6", common::bit_flag, 6, 6, common::access::w1c>,
+               groov::field<"csof5", common::bit_flag, 5, 5, common::access::w1c>,
+               groov::field<"csof4", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"csof3", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"csof2", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"csof1", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"csof0", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // DMAMUX_CFR: stm32u031::DMAMUX, stm32u073::DMAMUX, stm32u083::DMAMUX
 template <stdx::ct_string name,
@@ -442,18 +442,18 @@ using dmamux_dmamux_cfr_v6_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"csof11", bool, 11, 11, common::access::w1c>,
-               groov::field<"csof10", bool, 10, 10, common::access::w1c>,
-               groov::field<"csof9", bool, 9, 9, common::access::w1c>,
-               groov::field<"csof8", bool, 8, 8, common::access::w1c>,
-               groov::field<"csof7", bool, 7, 7, common::access::w1c>,
-               groov::field<"csof6", bool, 6, 6, common::access::w1c>,
-               groov::field<"csof5", bool, 5, 5, common::access::w1c>,
-               groov::field<"csof4", bool, 4, 4, common::access::w1c>,
-               groov::field<"csof3", bool, 3, 3, common::access::w1c>,
-               groov::field<"csof2", bool, 2, 2, common::access::w1c>,
-               groov::field<"csof1", bool, 1, 1, common::access::w1c>,
-               groov::field<"csof0", bool, 0, 0, common::access::w1c>>;
+               groov::field<"csof11", common::bit_flag, 11, 11, common::access::w1c>,
+               groov::field<"csof10", common::bit_flag, 10, 10, common::access::w1c>,
+               groov::field<"csof9", common::bit_flag, 9, 9, common::access::w1c>,
+               groov::field<"csof8", common::bit_flag, 8, 8, common::access::w1c>,
+               groov::field<"csof7", common::bit_flag, 7, 7, common::access::w1c>,
+               groov::field<"csof6", common::bit_flag, 6, 6, common::access::w1c>,
+               groov::field<"csof5", common::bit_flag, 5, 5, common::access::w1c>,
+               groov::field<"csof4", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"csof3", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"csof2", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"csof1", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"csof0", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // DMAMUX_CSR: stm32c011::DMAMUX, stm32c031::DMAMUX
 template <stdx::ct_string name,
@@ -465,9 +465,9 @@ using dmamux_dmamux_csr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"sof2", bool, 2, 2, common::access::ro>,
-               groov::field<"sof1", bool, 1, 1, common::access::ro>,
-               groov::field<"sof0", bool, 0, 0, common::access::ro>>;
+               groov::field<"sof2", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"sof1", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"sof0", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DMAMUX_CSR: stm32c051::DMAMUX, stm32c071::DMAMUX, stm32c091::DMAMUX and 1 more
 template <stdx::ct_string name,
@@ -479,11 +479,11 @@ using dmamux_dmamux_csr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 5>,
-               groov::field<"sof4", bool, 4, 4>,
-               groov::field<"sof3", bool, 3, 3>,
-               groov::field<"sof2", bool, 2, 2>,
-               groov::field<"sof1", bool, 1, 1>,
-               groov::field<"sof0", bool, 0, 0>>;
+               groov::field<"sof4", common::bit_flag, 4, 4>,
+               groov::field<"sof3", common::bit_flag, 3, 3>,
+               groov::field<"sof2", common::bit_flag, 2, 2>,
+               groov::field<"sof1", common::bit_flag, 1, 1>,
+               groov::field<"sof0", common::bit_flag, 0, 0>>;
 
 // DMAMUX_CSR: stm32g050::DMAMUX
 template <stdx::ct_string name,
@@ -495,18 +495,18 @@ using dmamux_dmamux_csr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 12>,
-               groov::field<"sof11", bool, 11, 11>,
-               groov::field<"sof10", bool, 10, 10>,
-               groov::field<"sof9", bool, 9, 9>,
-               groov::field<"sof8", bool, 8, 8>,
-               groov::field<"sof7", bool, 7, 7>,
-               groov::field<"sof6", bool, 6, 6>,
-               groov::field<"sof5", bool, 5, 5>,
-               groov::field<"sof4", bool, 4, 4>,
-               groov::field<"sof3", bool, 3, 3>,
-               groov::field<"sof2", bool, 2, 2>,
-               groov::field<"sof1", bool, 1, 1>,
-               groov::field<"sof0", bool, 0, 0>>;
+               groov::field<"sof11", common::bit_flag, 11, 11>,
+               groov::field<"sof10", common::bit_flag, 10, 10>,
+               groov::field<"sof9", common::bit_flag, 9, 9>,
+               groov::field<"sof8", common::bit_flag, 8, 8>,
+               groov::field<"sof7", common::bit_flag, 7, 7>,
+               groov::field<"sof6", common::bit_flag, 6, 6>,
+               groov::field<"sof5", common::bit_flag, 5, 5>,
+               groov::field<"sof4", common::bit_flag, 4, 4>,
+               groov::field<"sof3", common::bit_flag, 3, 3>,
+               groov::field<"sof2", common::bit_flag, 2, 2>,
+               groov::field<"sof1", common::bit_flag, 1, 1>,
+               groov::field<"sof0", common::bit_flag, 0, 0>>;
 
 // DMAMUX_CSR: stm32g051::DMAMUX, stm32g061::DMAMUX, stm32g0b0::DMAMUX and 2 more
 template <stdx::ct_string name,
@@ -518,13 +518,13 @@ using dmamux_dmamux_csr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 7>,
-               groov::field<"sof6", bool, 6, 6>,
-               groov::field<"sof5", bool, 5, 5>,
-               groov::field<"sof4", bool, 4, 4>,
-               groov::field<"sof3", bool, 3, 3>,
-               groov::field<"sof2", bool, 2, 2>,
-               groov::field<"sof1", bool, 1, 1>,
-               groov::field<"sof0", bool, 0, 0>>;
+               groov::field<"sof6", common::bit_flag, 6, 6>,
+               groov::field<"sof5", common::bit_flag, 5, 5>,
+               groov::field<"sof4", common::bit_flag, 4, 4>,
+               groov::field<"sof3", common::bit_flag, 3, 3>,
+               groov::field<"sof2", common::bit_flag, 2, 2>,
+               groov::field<"sof1", common::bit_flag, 1, 1>,
+               groov::field<"sof0", common::bit_flag, 0, 0>>;
 
 // DMAMUX_CSR: stm32g070::DMAMUX, stm32g071::DMAMUX, stm32g081::DMAMUX
 template <stdx::ct_string name,
@@ -548,22 +548,22 @@ using dmamux_dmamux_csr_v5_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"sof15", bool, 15, 15, common::access::ro>,
-               groov::field<"sof14", bool, 14, 14, common::access::ro>,
-               groov::field<"sof13", bool, 13, 13, common::access::ro>,
-               groov::field<"sof12", bool, 12, 12, common::access::ro>,
-               groov::field<"sof11", bool, 11, 11, common::access::ro>,
-               groov::field<"sof10", bool, 10, 10, common::access::ro>,
-               groov::field<"sof9", bool, 9, 9, common::access::ro>,
-               groov::field<"sof8", bool, 8, 8, common::access::ro>,
-               groov::field<"sof7", bool, 7, 7, common::access::ro>,
-               groov::field<"sof6", bool, 6, 6, common::access::ro>,
-               groov::field<"sof5", bool, 5, 5, common::access::ro>,
-               groov::field<"sof4", bool, 4, 4, common::access::ro>,
-               groov::field<"sof3", bool, 3, 3, common::access::ro>,
-               groov::field<"sof2", bool, 2, 2, common::access::ro>,
-               groov::field<"sof1", bool, 1, 1, common::access::ro>,
-               groov::field<"sof0", bool, 0, 0, common::access::ro>>;
+               groov::field<"sof15", common::bit_flag, 15, 15, common::access::ro>,
+               groov::field<"sof14", common::bit_flag, 14, 14, common::access::ro>,
+               groov::field<"sof13", common::bit_flag, 13, 13, common::access::ro>,
+               groov::field<"sof12", common::bit_flag, 12, 12, common::access::ro>,
+               groov::field<"sof11", common::bit_flag, 11, 11, common::access::ro>,
+               groov::field<"sof10", common::bit_flag, 10, 10, common::access::ro>,
+               groov::field<"sof9", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"sof8", common::bit_flag, 8, 8, common::access::ro>,
+               groov::field<"sof7", common::bit_flag, 7, 7, common::access::ro>,
+               groov::field<"sof6", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"sof5", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"sof4", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"sof3", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"sof2", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"sof1", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"sof0", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DMAMUX_CSR: stm32u031::DMAMUX, stm32u073::DMAMUX, stm32u083::DMAMUX
 template <stdx::ct_string name,
@@ -575,18 +575,18 @@ using dmamux_dmamux_csr_v6_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"sof11", bool, 11, 11, common::access::ro>,
-               groov::field<"sof10", bool, 10, 10, common::access::ro>,
-               groov::field<"sof9", bool, 9, 9, common::access::ro>,
-               groov::field<"sof8", bool, 8, 8, common::access::ro>,
-               groov::field<"sof7", bool, 7, 7, common::access::ro>,
-               groov::field<"sof6", bool, 6, 6, common::access::ro>,
-               groov::field<"sof5", bool, 5, 5, common::access::ro>,
-               groov::field<"sof4", bool, 4, 4, common::access::ro>,
-               groov::field<"sof3", bool, 3, 3, common::access::ro>,
-               groov::field<"sof2", bool, 2, 2, common::access::ro>,
-               groov::field<"sof1", bool, 1, 1, common::access::ro>,
-               groov::field<"sof0", bool, 0, 0, common::access::ro>>;
+               groov::field<"sof11", common::bit_flag, 11, 11, common::access::ro>,
+               groov::field<"sof10", common::bit_flag, 10, 10, common::access::ro>,
+               groov::field<"sof9", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"sof8", common::bit_flag, 8, 8, common::access::ro>,
+               groov::field<"sof7", common::bit_flag, 7, 7, common::access::ro>,
+               groov::field<"sof6", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"sof5", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"sof4", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"sof3", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"sof2", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"sof1", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"sof0", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DMAMUX_HWCFGR1: stm32g070::DMAMUX, stm32g071::DMAMUX, stm32g081::DMAMUX
 template <stdx::ct_string name,
@@ -637,7 +637,7 @@ using dmamux_dmamux_rg0cr_v0_tt =
                groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"gnbreq", std::uint8_t, 23, 19>,
                groov::field<"gpol", std::uint8_t, 18, 17>,
-               groov::field<"ge", bool, 16, 16>,
+               groov::field<"ge", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 9, common::access::ro>,
                groov::field<"oie", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
@@ -655,7 +655,7 @@ using dmamux_dmamux_rg0cr_v1_tt =
                groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"gnbreq", std::uint8_t, 23, 19>,
                groov::field<"gpol", std::uint8_t, 18, 17>,
-               groov::field<"ge", bool, 16, 16>,
+               groov::field<"ge", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 9, common::access::ro>,
                groov::field<"oie", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
@@ -671,10 +671,10 @@ using dmamux_dmamux_rgcfr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"cof3", bool, 3, 3, common::access::w1c>,
-               groov::field<"cof2", bool, 2, 2, common::access::w1c>,
-               groov::field<"cof1", bool, 1, 1, common::access::w1c>,
-               groov::field<"cof0", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cof3", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cof2", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cof1", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cof0", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // DMAMUX_RGCFR: stm32c051::DMAMUX, stm32c071::DMAMUX, stm32c091::DMAMUX and 23 more
 template <stdx::ct_string name,
@@ -686,10 +686,10 @@ using dmamux_dmamux_rgcfr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"cof3", bool, 3, 3, common::access::w1c>,
-               groov::field<"cof2", bool, 2, 2, common::access::w1c>,
-               groov::field<"cof1", bool, 1, 1, common::access::w1c>,
-               groov::field<"cof0", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cof3", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cof2", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cof1", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cof0", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // DMAMUX_RGCFR: stm32h723::DMAMUX1, stm32h725::DMAMUX1, stm32h730::DMAMUX1 and 18 more
 template <stdx::ct_string name,
@@ -701,14 +701,14 @@ using dmamux_dmamux_rgcfr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"cof7", bool, 7, 7, common::access::w1c>,
-               groov::field<"cof6", bool, 6, 6, common::access::w1c>,
-               groov::field<"cof5", bool, 5, 5, common::access::w1c>,
-               groov::field<"cof4", bool, 4, 4, common::access::w1c>,
-               groov::field<"cof3", bool, 3, 3, common::access::w1c>,
-               groov::field<"cof2", bool, 2, 2, common::access::w1c>,
-               groov::field<"cof1", bool, 1, 1, common::access::w1c>,
-               groov::field<"cof0", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cof7", common::bit_flag, 7, 7, common::access::w1c>,
+               groov::field<"cof6", common::bit_flag, 6, 6, common::access::w1c>,
+               groov::field<"cof5", common::bit_flag, 5, 5, common::access::w1c>,
+               groov::field<"cof4", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"cof3", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cof2", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cof1", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cof0", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // DMAMUX_RGSR: stm32c011::DMAMUX, stm32c031::DMAMUX, stm32u031::DMAMUX and 2 more
 template <stdx::ct_string name,
@@ -720,10 +720,10 @@ using dmamux_dmamux_rgsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"of3", bool, 3, 3, common::access::ro>,
-               groov::field<"of2", bool, 2, 2, common::access::ro>,
-               groov::field<"of1", bool, 1, 1, common::access::ro>,
-               groov::field<"of0", bool, 0, 0, common::access::ro>>;
+               groov::field<"of3", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"of2", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"of1", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"of0", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DMAMUX_RGSR: stm32c051::DMAMUX, stm32c071::DMAMUX, stm32c091::DMAMUX and 7 more
 template <stdx::ct_string name,
@@ -735,10 +735,10 @@ using dmamux_dmamux_rgsr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
-               groov::field<"of3", bool, 3, 3>,
-               groov::field<"of2", bool, 2, 2>,
-               groov::field<"of1", bool, 1, 1>,
-               groov::field<"of0", bool, 0, 0>>;
+               groov::field<"of3", common::bit_flag, 3, 3>,
+               groov::field<"of2", common::bit_flag, 2, 2>,
+               groov::field<"of1", common::bit_flag, 1, 1>,
+               groov::field<"of0", common::bit_flag, 0, 0>>;
 
 // DMAMUX_RGSR: stm32h723::DMAMUX1, stm32h725::DMAMUX1, stm32h730::DMAMUX1 and 7 more
 template <stdx::ct_string name,
@@ -750,14 +750,14 @@ using dmamux_dmamux_rgsr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"of7", bool, 7, 7, common::access::ro>,
-               groov::field<"of6", bool, 6, 6, common::access::ro>,
-               groov::field<"of5", bool, 5, 5, common::access::ro>,
-               groov::field<"of4", bool, 4, 4, common::access::ro>,
-               groov::field<"of3", bool, 3, 3, common::access::ro>,
-               groov::field<"of2", bool, 2, 2, common::access::ro>,
-               groov::field<"of1", bool, 1, 1, common::access::ro>,
-               groov::field<"of0", bool, 0, 0, common::access::ro>>;
+               groov::field<"of7", common::bit_flag, 7, 7, common::access::ro>,
+               groov::field<"of6", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"of5", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"of4", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"of3", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"of2", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"of1", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"of0", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DMAMUX_SIDR: stm32g070::DMAMUX, stm32g071::DMAMUX, stm32g081::DMAMUX
 template <stdx::ct_string name,
@@ -795,7 +795,7 @@ using dmamux_rg0cr_v0_tt =
                groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"gnbreq", std::uint8_t, 23, 19>,
                groov::field<"gpol", std::uint8_t, 18, 17>,
-               groov::field<"ge", bool, 16, 16>,
+               groov::field<"ge", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 9, common::access::ro>,
                groov::field<"oie", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
@@ -823,14 +823,14 @@ using dmamux_rgcfr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 8>,
-               groov::field<"cof7", bool, 7, 7, common::access::w1c>,
-               groov::field<"cof6", bool, 6, 6, common::access::w1c>,
-               groov::field<"cof5", bool, 5, 5, common::access::w1c>,
-               groov::field<"cof4", bool, 4, 4, common::access::w1c>,
-               groov::field<"cof3", bool, 3, 3, common::access::w1c>,
-               groov::field<"cof2", bool, 2, 2, common::access::w1c>,
-               groov::field<"cof1", bool, 1, 1, common::access::w1c>,
-               groov::field<"cof0", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cof7", common::bit_flag, 7, 7, common::access::w1c>,
+               groov::field<"cof6", common::bit_flag, 6, 6, common::access::w1c>,
+               groov::field<"cof5", common::bit_flag, 5, 5, common::access::w1c>,
+               groov::field<"cof4", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"cof3", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cof2", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cof1", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cof0", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // RGCFR: stm32l552::DMAMUX1, stm32l552::SEC_DMAMUX1, stm32l562::DMAMUX1 and 1 more
 template <stdx::ct_string name,
@@ -842,10 +842,10 @@ using dmamux_rgcfr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"csof3", bool, 3, 3, common::access::w1c>,
-               groov::field<"csof2", bool, 2, 2, common::access::w1c>,
-               groov::field<"csof1", bool, 1, 1, common::access::w1c>,
-               groov::field<"csof0", bool, 0, 0, common::access::w1c>>;
+               groov::field<"csof3", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"csof2", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"csof1", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"csof0", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // RGCFR: stm32wb10_cm4::DMAMUX, stm32wb15_cm4::DMAMUX
 template <stdx::ct_string name,
@@ -857,10 +857,10 @@ using dmamux_rgcfr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
-               groov::field<"csof3", bool, 3, 3, common::access::w1c>,
-               groov::field<"csof2", bool, 2, 2, common::access::w1c>,
-               groov::field<"csof1", bool, 1, 1, common::access::w1c>,
-               groov::field<"csof0", bool, 0, 0, common::access::w1c>>;
+               groov::field<"csof3", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"csof2", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"csof1", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"csof0", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // RGSR: stm32g030::DMAMUX, stm32g031::DMAMUX, stm32g041::DMAMUX and 13 more
 template <stdx::ct_string name,
@@ -884,14 +884,14 @@ using dmamux_rgsr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 8>,
-               groov::field<"of7", bool, 7, 7>,
-               groov::field<"of6", bool, 6, 6>,
-               groov::field<"of5", bool, 5, 5>,
-               groov::field<"of4", bool, 4, 4>,
-               groov::field<"of3", bool, 3, 3>,
-               groov::field<"of2", bool, 2, 2>,
-               groov::field<"of1", bool, 1, 1>,
-               groov::field<"of0", bool, 0, 0>>;
+               groov::field<"of7", common::bit_flag, 7, 7>,
+               groov::field<"of6", common::bit_flag, 6, 6>,
+               groov::field<"of5", common::bit_flag, 5, 5>,
+               groov::field<"of4", common::bit_flag, 4, 4>,
+               groov::field<"of3", common::bit_flag, 3, 3>,
+               groov::field<"of2", common::bit_flag, 2, 2>,
+               groov::field<"of1", common::bit_flag, 1, 1>,
+               groov::field<"of0", common::bit_flag, 0, 0>>;
 
 // RGSR: stm32l4p5::DMAMUX1, stm32l4q5::DMAMUX1, stm32l4r5::DMAMUX1 and 19 more
 template <stdx::ct_string name,
@@ -903,9 +903,9 @@ using dmamux_rgsr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
-               groov::field<"of3", bool, 3, 3>,
-               groov::field<"of2", bool, 2, 2>,
-               groov::field<"of1", bool, 1, 1>,
-               groov::field<"of0", bool, 0, 0>>;
+               groov::field<"of3", common::bit_flag, 3, 3>,
+               groov::field<"of2", common::bit_flag, 2, 2>,
+               groov::field<"of1", common::bit_flag, 1, 1>,
+               groov::field<"of0", common::bit_flag, 0, 0>>;
 
 } // namespace erworks::stm32::registers

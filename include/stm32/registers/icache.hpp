@@ -20,8 +20,8 @@ using icache_icache_cr_v0_tt =
                groov::field<"missmen", common::bit_enable, 17, 17>,
                groov::field<"hitmen", common::bit_enable, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 3, common::access::ro>,
-               groov::field<"waysel", bool, 2, 2>,
-               groov::field<"cacheinv", bool, 1, 1, common::access::wo>,
+               groov::field<"waysel", common::bit_value, 2, 2>,
+               groov::field<"cacheinv", common::bit_value, 1, 1, common::access::wo>,
                groov::field<"en", common::bit_enable, 0, 0>>;
 
 // ICACHE_CR: stm32l552::ICache, stm32l552::SEC_ICache, stm32l562::ICache and 1 more
@@ -39,8 +39,8 @@ using icache_icache_cr_v1_tt =
                groov::field<"missmen", common::bit_enable, 17, 17>,
                groov::field<"hitmen", common::bit_enable, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 3, common::access::ro>,
-               groov::field<"waysel", bool, 2, 2>,
-               groov::field<"cacheinv", bool, 1, 1>,
+               groov::field<"waysel", common::bit_value, 2, 2>,
+               groov::field<"cacheinv", common::bit_value, 1, 1>,
                groov::field<"en", common::bit_enable, 0, 0>>;
 
 // ICACHE_CRR0: stm32h523::ICACHE, stm32h523::ICACHE_S, stm32h533::ICACHE and 26 more
@@ -52,9 +52,9 @@ using icache_icache_crr0_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"hburst", common::bit_reset, 31, 31>,
+               groov::field<"hburst", common::bit_value, 31, 31>,
                groov::field<"reserved3", std::uint8_t, 30, 29, common::access::ro>,
-               groov::field<"mstsel", bool, 28, 28>,
+               groov::field<"mstsel", common::bit_value, 28, 28>,
                groov::field<"reserved2", bool, 27, 27, common::access::ro>,
                groov::field<"remapaddr", std::uint16_t, 26, 16>,
                groov::field<"ren", common::bit_enable, 15, 15>,
@@ -72,9 +72,9 @@ using icache_icache_crr0_v1_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"hburst", common::bit_reset, 31, 31>,
+               groov::field<"hburst", common::bit_value, 31, 31>,
                groov::field<"reserved3", std::uint8_t, 30, 29, common::access::ro>,
-               groov::field<"mstsel", bool, 28, 28>,
+               groov::field<"mstsel", common::bit_value, 28, 28>,
                groov::field<"reserved2", bool, 27, 27, common::access::ro>,
                groov::field<"remapaddr", std::uint16_t, 26, 16>,
                groov::field<"ren", common::bit_enable, 15, 15>,
@@ -93,8 +93,8 @@ using icache_icache_fcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"cerrf", bool, 2, 2, common::access::w1c>,
-               groov::field<"cbsyendf", common::bit_nready, 1, 1, common::access::w1c>,
+               groov::field<"cerrf", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cbsyendf", common::bit_flag, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // ICACHE_FCR: stm32h523::ICACHE, stm32h523::ICACHE_S, stm32h533::ICACHE and 37 more
@@ -107,8 +107,8 @@ using icache_icache_fcr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"cerrf", bool, 2, 2, common::access::w1c>,
-               groov::field<"cbsyendf", common::bit_nready, 1, 1, common::access::w1c>,
+               groov::field<"cerrf", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cbsyendf", common::bit_flag, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // ICACHE_HMONR: stm32h503::ICACHE, stm32h562::ICACHE, stm32h562::SEC_ICACHE and 21 more
@@ -155,7 +155,7 @@ using icache_icache_ier_v0_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"errie", common::bit_enable, 2, 2>,
-               groov::field<"bsyendie", common::bit_nready, 1, 1>,
+               groov::field<"bsyendie", common::bit_enable, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // ICACHE_IER: stm32l552::ICache, stm32l552::SEC_ICache, stm32l562::ICache and 21 more
@@ -169,7 +169,7 @@ using icache_icache_ier_v1_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"errie", common::bit_enable, 2, 2>,
-               groov::field<"bsyendie", common::bit_nready, 1, 1>,
+               groov::field<"bsyendie", common::bit_enable, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // ICACHE_MMONR: stm32h503::ICACHE, stm32h562::ICACHE, stm32h562::SEC_ICACHE and 21 more
@@ -218,9 +218,9 @@ using icache_icache_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"errf", bool, 2, 2, common::access::ro>,
-               groov::field<"bsyendf", common::bit_nready, 1, 1, common::access::ro>,
-               groov::field<"busyf", bool, 0, 0, common::access::ro>>;
+               groov::field<"errf", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"bsyendf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"busyf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // ICACHE_SR: stm32h523::ICACHE, stm32h523::ICACHE_S, stm32h533::ICACHE and 13 more
 template <stdx::ct_string name,
@@ -232,9 +232,9 @@ using icache_icache_sr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
-               groov::field<"errf", bool, 2, 2>,
-               groov::field<"bsyendf", common::bit_nready, 1, 1>,
-               groov::field<"busyf", bool, 0, 0>>;
+               groov::field<"errf", common::bit_flag, 2, 2>,
+               groov::field<"bsyendf", common::bit_flag, 1, 1>,
+               groov::field<"busyf", common::bit_flag, 0, 0>>;
 
 // ICACHE_SR: stm32l552::ICache, stm32l552::SEC_ICache, stm32l562::ICache and 21 more
 template <stdx::ct_string name,
@@ -246,8 +246,8 @@ using icache_icache_sr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
-               groov::field<"errf", bool, 2, 2>,
-               groov::field<"bsyendf", common::bit_nready, 1, 1>,
-               groov::field<"busyf", bool, 0, 0>>;
+               groov::field<"errf", common::bit_flag, 2, 2>,
+               groov::field<"bsyendf", common::bit_flag, 1, 1>,
+               groov::field<"busyf", common::bit_flag, 0, 0>>;
 
 } // namespace erworks::stm32::registers

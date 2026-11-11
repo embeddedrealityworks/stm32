@@ -36,10 +36,10 @@ using quadspi_ccr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ddrm", bool, 31, 31>,
-               groov::field<"dhhc", bool, 30, 30>,
+               groov::field<"ddrm", common::bit_value, 31, 31>,
+               groov::field<"dhhc", common::bit_value, 30, 30>,
                groov::field<"reserved1", bool, 29, 29, common::access::ro>,
-               groov::field<"sioo", bool, 28, 28>,
+               groov::field<"sioo", common::bit_value, 28, 28>,
                groov::field<"fmode", std::uint8_t, 27, 26>,
                groov::field<"dmode", std::uint8_t, 25, 24>,
                groov::field<"reserved0", bool, 23, 23, common::access::ro>,
@@ -60,9 +60,9 @@ using quadspi_ccr_v1_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ddrm", bool, 31, 31>,
+               groov::field<"ddrm", common::bit_value, 31, 31>,
                groov::field<"reserved1", std::uint8_t, 30, 29, common::access::ro>,
-               groov::field<"sioo", bool, 28, 28>,
+               groov::field<"sioo", common::bit_value, 28, 28>,
                groov::field<"fmode", std::uint8_t, 27, 26>,
                groov::field<"dmode", std::uint8_t, 25, 24>,
                groov::field<"reserved0", bool, 23, 23, common::access::ro>,
@@ -84,8 +84,8 @@ using quadspi_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"prescaler", std::uint8_t, 31, 24>,
-               groov::field<"pmm", bool, 23, 23>,
-               groov::field<"apms", bool, 22, 22>,
+               groov::field<"pmm", common::bit_value, 23, 23>,
+               groov::field<"apms", common::bit_value, 22, 22>,
                groov::field<"reserved2", bool, 21, 21, common::access::ro>,
                groov::field<"toie", common::bit_enable, 20, 20>,
                groov::field<"smie", common::bit_enable, 19, 19>,
@@ -94,13 +94,13 @@ using quadspi_cr_v0_tt =
                groov::field<"teie", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 13, common::access::ro>,
                groov::field<"fthres", std::uint8_t, 12, 8>,
-               groov::field<"fsel", bool, 7, 7>,
-               groov::field<"dfm", bool, 6, 6>,
+               groov::field<"fsel", common::bit_value, 7, 7>,
+               groov::field<"dfm", common::bit_value, 6, 6>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"sshift", bool, 4, 4>,
+               groov::field<"sshift", common::bit_value, 4, 4>,
                groov::field<"tcen", common::bit_enable, 3, 3>,
                groov::field<"dmaen", common::bit_enable, 2, 2>,
-               groov::field<"abort", bool, 1, 1>,
+               groov::field<"abort", common::bit_value, 1, 1>,
                groov::field<"en", common::bit_enable, 0, 0>>;
 
 // CR: stm32l412::QUADSPI, stm32l422::QUADSPI
@@ -113,8 +113,8 @@ using quadspi_cr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"prescaler", std::uint8_t, 31, 24>,
-               groov::field<"pmm", bool, 23, 23>,
-               groov::field<"apms", bool, 22, 22>,
+               groov::field<"pmm", common::bit_value, 23, 23>,
+               groov::field<"apms", common::bit_value, 22, 22>,
                groov::field<"reserved2", bool, 21, 21, common::access::ro>,
                groov::field<"toie", common::bit_enable, 20, 20>,
                groov::field<"smie", common::bit_enable, 19, 19>,
@@ -123,13 +123,13 @@ using quadspi_cr_v1_tt =
                groov::field<"teie", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 12, common::access::ro>,
                groov::field<"fthres", std::uint8_t, 11, 8>,
-               groov::field<"fsel", bool, 7, 7>,
-               groov::field<"dfm", bool, 6, 6>,
+               groov::field<"fsel", common::bit_value, 7, 7>,
+               groov::field<"dfm", common::bit_value, 6, 6>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"sshift", bool, 4, 4>,
+               groov::field<"sshift", common::bit_value, 4, 4>,
                groov::field<"tcen", common::bit_enable, 3, 3>,
                groov::field<"dmaen", common::bit_enable, 2, 2>,
-               groov::field<"abort", bool, 1, 1>,
+               groov::field<"abort", common::bit_value, 1, 1>,
                groov::field<"en", common::bit_enable, 0, 0>>;
 
 // CR: stm32wb35_cm4::QUADSPI, stm32wb55_cm0p::QUADSPI, stm32wb55_cm4::QUADSPI
@@ -142,8 +142,8 @@ using quadspi_cr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"prescaler", std::uint8_t, 31, 24>,
-               groov::field<"pmm", bool, 23, 23>,
-               groov::field<"apms", bool, 22, 22>,
+               groov::field<"pmm", common::bit_value, 23, 23>,
+               groov::field<"apms", common::bit_value, 22, 22>,
                groov::field<"reserved2", bool, 21, 21, common::access::ro>,
                groov::field<"toie", common::bit_enable, 20, 20>,
                groov::field<"smie", common::bit_enable, 19, 19>,
@@ -153,10 +153,10 @@ using quadspi_cr_v2_tt =
                groov::field<"reserved1", std::uint8_t, 15, 13, common::access::ro>,
                groov::field<"fthres", std::uint8_t, 12, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"sshift", bool, 4, 4>,
+               groov::field<"sshift", common::bit_value, 4, 4>,
                groov::field<"tcen", common::bit_enable, 3, 3>,
                groov::field<"dmaen", common::bit_enable, 2, 2>,
-               groov::field<"abort", bool, 1, 1>,
+               groov::field<"abort", common::bit_value, 1, 1>,
                groov::field<"en", common::bit_enable, 0, 0>>;
 
 // DCR: stm32f412::QUADSPI, stm32f413::QUADSPI, stm32f423::QUADSPI and 52 more
@@ -173,7 +173,7 @@ using quadspi_dcr_v0_tt =
                groov::field<"reserved1", std::uint8_t, 15, 11, common::access::ro>,
                groov::field<"csht", std::uint8_t, 10, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-               groov::field<"ckmode", common::bit_enable, 0, 0>>;
+               groov::field<"ckmode", common::bit_value, 0, 0>>;
 
 // DLR: stm32f412::QUADSPI, stm32f413::QUADSPI, stm32f423::QUADSPI and 52 more
 template <stdx::ct_string name,
@@ -207,11 +207,11 @@ using quadspi_fcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"ctof", bool, 4, 4, common::access::w1c>,
-               groov::field<"csmf", bool, 3, 3, common::access::w1c>,
+               groov::field<"ctof", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"csmf", common::bit_flag, 3, 3, common::access::w1c>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"ctcf", bool, 1, 1, common::access::w1c>,
-               groov::field<"ctef", bool, 0, 0, common::access::w1c>>;
+               groov::field<"ctcf", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"ctef", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // LPTR: stm32f412::QUADSPI, stm32f413::QUADSPI, stm32f423::QUADSPI and 52 more
 template <stdx::ct_string name,
@@ -271,12 +271,12 @@ using quadspi_sr_v0_tt =
                groov::field<"reserved1", std::uint32_t, 31, 15>,
                groov::field<"flevel", std::uint8_t, 14, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6>,
-               groov::field<"busy", bool, 5, 5>,
-               groov::field<"tof", bool, 4, 4>,
-               groov::field<"smf", bool, 3, 3>,
-               groov::field<"ftf", bool, 2, 2>,
-               groov::field<"tcf", bool, 1, 1>,
-               groov::field<"tef", bool, 0, 0>>;
+               groov::field<"busy", common::bit_flag, 5, 5>,
+               groov::field<"tof", common::bit_flag, 4, 4>,
+               groov::field<"smf", common::bit_flag, 3, 3>,
+               groov::field<"ftf", common::bit_flag, 2, 2>,
+               groov::field<"tcf", common::bit_flag, 1, 1>,
+               groov::field<"tef", common::bit_flag, 0, 0>>;
 
 // SR: stm32g473::QUADSPI, stm32g474::QUADSPI, stm32g483::QUADSPI and 3 more
 template <stdx::ct_string name,
@@ -290,12 +290,12 @@ using quadspi_sr_v1_tt =
                groov::field<"reserved1", std::uint32_t, 31, 13>,
                groov::field<"flevel", std::uint8_t, 12, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6>,
-               groov::field<"busy", bool, 5, 5>,
-               groov::field<"tof", bool, 4, 4>,
-               groov::field<"smf", bool, 3, 3>,
-               groov::field<"ftf", bool, 2, 2>,
-               groov::field<"tcf", bool, 1, 1>,
-               groov::field<"tef", bool, 0, 0>>;
+               groov::field<"busy", common::bit_flag, 5, 5>,
+               groov::field<"tof", common::bit_flag, 4, 4>,
+               groov::field<"smf", common::bit_flag, 3, 3>,
+               groov::field<"ftf", common::bit_flag, 2, 2>,
+               groov::field<"tcf", common::bit_flag, 1, 1>,
+               groov::field<"tef", common::bit_flag, 0, 0>>;
 
 // SR: stm32h742::QUADSPI, stm32h743::QUADSPI, stm32h745_cm4::QUADSPI and 12 more
 template <stdx::ct_string name,
@@ -309,11 +309,11 @@ using quadspi_sr_v2_tt =
                groov::field<"reserved1", std::uint32_t, 31, 14>,
                groov::field<"flevel", std::uint8_t, 13, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6>,
-               groov::field<"busy", bool, 5, 5>,
-               groov::field<"tof", bool, 4, 4>,
-               groov::field<"smf", bool, 3, 3>,
-               groov::field<"ftf", bool, 2, 2>,
-               groov::field<"tcf", bool, 1, 1>,
-               groov::field<"tef", bool, 0, 0>>;
+               groov::field<"busy", common::bit_flag, 5, 5>,
+               groov::field<"tof", common::bit_flag, 4, 4>,
+               groov::field<"smf", common::bit_flag, 3, 3>,
+               groov::field<"ftf", common::bit_flag, 2, 2>,
+               groov::field<"tcf", common::bit_flag, 1, 1>,
+               groov::field<"tef", common::bit_flag, 0, 0>>;
 
 } // namespace erworks::stm32::registers

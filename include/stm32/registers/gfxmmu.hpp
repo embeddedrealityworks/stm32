@@ -28,7 +28,7 @@ using gfxmmu_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"bm192", bool, 6, 6>,
+               groov::field<"bm192", common::bit_value, 6, 6>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
                groov::field<"ameie", common::bit_enable, 4, 4>,
                groov::field<"b3oie", common::bit_enable, 3, 3>,
@@ -57,11 +57,11 @@ using gfxmmu_fcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"camef", bool, 4, 4, common::access::w1c>,
-               groov::field<"cb3of", bool, 3, 3, common::access::w1c>,
-               groov::field<"cb2of", bool, 2, 2, common::access::w1c>,
-               groov::field<"cb1of", bool, 1, 1, common::access::w1c>,
-               groov::field<"cb0of", bool, 0, 0, common::access::w1c>>;
+               groov::field<"camef", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"cb3of", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cb2of", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cb1of", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cb0of", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // GFXMMU_B0CR: stm32h7r::GFXMMU, stm32h7s::GFXMMU, stm32n645::GFXMMU and 15 more
 template <stdx::ct_string name,
@@ -86,8 +86,8 @@ using gfxmmu_gfxmmu_ccr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"fi", bool, 1, 1>,
-               groov::field<"ff", bool, 0, 0>>;
+               groov::field<"fi", common::bit_value, 1, 1>,
+               groov::field<"ff", common::bit_value, 0, 0>>;
 
 // GFXMMU_CR: stm32h7r::GFXMMU, stm32h7s::GFXMMU, stm32n645::GFXMMU and 7 more
 template <stdx::ct_string name,
@@ -98,18 +98,18 @@ using gfxmmu_gfxmmu_cr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"b3pm", bool, 31, 31>,
+               groov::field<"b3pm", common::bit_value, 31, 31>,
                groov::field<"b3pe", common::bit_enable, 30, 30>,
-               groov::field<"b2pm", bool, 29, 29>,
+               groov::field<"b2pm", common::bit_value, 29, 29>,
                groov::field<"b2pe", common::bit_enable, 28, 28>,
-               groov::field<"b1pm", bool, 27, 27>,
+               groov::field<"b1pm", common::bit_value, 27, 27>,
                groov::field<"b1pe", common::bit_enable, 26, 26>,
-               groov::field<"b0pm", bool, 25, 25>,
+               groov::field<"b0pm", common::bit_value, 25, 25>,
                groov::field<"b0pe", common::bit_enable, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 16, common::access::ro>,
-               groov::field<"ate", bool, 15, 15>,
+               groov::field<"ate", common::bit_value, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 7, common::access::ro>,
-               groov::field<"bs", bool, 6, 6>,
+               groov::field<"bs", common::bit_value, 6, 6>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
                groov::field<"ameie", common::bit_enable, 4, 4>,
                groov::field<"b3oie", common::bit_enable, 3, 3>,
@@ -127,15 +127,15 @@ using gfxmmu_gfxmmu_cr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"ob", bool, 17, 17>,
-               groov::field<"oc", bool, 16, 16>,
+               groov::field<"ob", common::bit_value, 17, 17>,
+               groov::field<"oc", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 13, common::access::ro>,
-               groov::field<"pd", bool, 12, 12>,
-               groov::field<"fc", bool, 11, 11>,
+               groov::field<"pd", common::bit_value, 12, 12>,
+               groov::field<"fc", common::bit_value, 11, 11>,
                groov::field<"clb", std::uint8_t, 10, 9>,
-               groov::field<"cl", bool, 8, 8>,
-               groov::field<"ce", bool, 7, 7>,
-               groov::field<"bm192", bool, 6, 6>,
+               groov::field<"cl", common::bit_value, 8, 8>,
+               groov::field<"ce", common::bit_value, 7, 7>,
+               groov::field<"bm192", common::bit_value, 6, 6>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
                groov::field<"ameie", common::bit_enable, 4, 4>,
                groov::field<"b3oie", common::bit_enable, 3, 3>,
@@ -176,11 +176,11 @@ using gfxmmu_gfxmmu_fcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"camef", bool, 4, 4, common::access::w1c>,
-               groov::field<"cb3of", bool, 3, 3, common::access::w1c>,
-               groov::field<"cb2of", bool, 2, 2, common::access::w1c>,
-               groov::field<"cb1of", bool, 1, 1, common::access::w1c>,
-               groov::field<"cb0of", bool, 0, 0, common::access::w1c>>;
+               groov::field<"camef", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"cb3of", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cb2of", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cb1of", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cb0of", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // GFXMMU_SR: stm32h7r::GFXMMU, stm32h7s::GFXMMU, stm32n645::GFXMMU and 15 more
 template <stdx::ct_string name,
@@ -192,11 +192,11 @@ using gfxmmu_gfxmmu_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"amef", bool, 4, 4, common::access::ro>,
-               groov::field<"b3of", bool, 3, 3, common::access::ro>,
-               groov::field<"b2of", bool, 2, 2, common::access::ro>,
-               groov::field<"b1of", bool, 1, 1, common::access::ro>,
-               groov::field<"b0of", bool, 0, 0, common::access::ro>>;
+               groov::field<"amef", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"b3of", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"b2of", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"b1of", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"b0of", common::bit_flag, 0, 0, common::access::ro>>;
 
 // IPIDR: stm32l4r5::GFXMMU, stm32l4r7::GFXMMU, stm32l4r9::GFXMMU and 3 more
 template <stdx::ct_string name,
@@ -230,11 +230,11 @@ using gfxmmu_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 5>,
-               groov::field<"amef", bool, 4, 4>,
-               groov::field<"b3of", bool, 3, 3>,
-               groov::field<"b2of", bool, 2, 2>,
-               groov::field<"b1of", bool, 1, 1>,
-               groov::field<"b0of", bool, 0, 0>>;
+               groov::field<"amef", common::bit_flag, 4, 4>,
+               groov::field<"b3of", common::bit_flag, 3, 3>,
+               groov::field<"b2of", common::bit_flag, 2, 2>,
+               groov::field<"b1of", common::bit_flag, 1, 1>,
+               groov::field<"b0of", common::bit_flag, 0, 0>>;
 
 // VERR: stm32l4r5::GFXMMU, stm32l4r7::GFXMMU, stm32l4r9::GFXMMU and 3 more
 template <stdx::ct_string name,

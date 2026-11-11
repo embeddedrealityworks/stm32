@@ -15,18 +15,18 @@ using sbs_sbs_bklockr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved5", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"aram1ecc_bl", bool, 23, 23>,
+               groov::field<"aram1ecc_bl", common::bit_value, 23, 23>,
                groov::field<"reserved4", bool, 22, 22, common::access::ro>,
-               groov::field<"aram3ecc_bl", bool, 21, 21>,
+               groov::field<"aram3ecc_bl", common::bit_value, 21, 21>,
                groov::field<"reserved3", std::uint8_t, 20, 15, common::access::ro>,
-               groov::field<"itcmecc_bl", bool, 14, 14>,
-               groov::field<"dtcmecc_bl", bool, 13, 13>,
+               groov::field<"itcmecc_bl", common::bit_value, 14, 14>,
+               groov::field<"dtcmecc_bl", common::bit_value, 13, 13>,
                groov::field<"reserved2", std::uint8_t, 12, 8, common::access::ro>,
-               groov::field<"bkramecc_bl", bool, 7, 7>,
-               groov::field<"cm7lckup_bl", bool, 6, 6>,
+               groov::field<"bkramecc_bl", common::bit_value, 7, 7>,
+               groov::field<"cm7lckup_bl", common::bit_value, 6, 6>,
                groov::field<"reserved1", std::uint8_t, 5, 4, common::access::ro>,
-               groov::field<"flashecc_bl", bool, 3, 3>,
-               groov::field<"pvd_bl", bool, 2, 2>,
+               groov::field<"flashecc_bl", common::bit_value, 3, 3>,
+               groov::field<"pvd_bl", common::bit_value, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // SBS_BOOTSR: stm32h7r::SBS, stm32h7s::SBS
@@ -53,10 +53,10 @@ using sbs_sbs_cccsr_v0_tt =
                groov::field<"rdy2", common::bit_ready, 9, 9, common::access::ro>,
                groov::field<"rdy1", common::bit_ready, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"cs2", bool, 3, 3>,
-               groov::field<"en2", bool, 2, 2>,
-               groov::field<"cs1", bool, 1, 1>,
-               groov::field<"en1", bool, 0, 0>>;
+               groov::field<"cs2", common::bit_value, 3, 3>,
+               groov::field<"en2", common::bit_value, 2, 2>,
+               groov::field<"cs1", common::bit_value, 1, 1>,
+               groov::field<"en1", common::bit_value, 0, 0>>;
 
 // SBS_CCCSR: stm32h7r::SBS, stm32h7s::SBS
 template <stdx::ct_string name,
@@ -68,19 +68,19 @@ using sbs_sbs_cccsr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 19, common::access::ro>,
-               groov::field<"octo2_iohslv", bool, 18, 18>,
-               groov::field<"octo1_iohslv", bool, 17, 17>,
-               groov::field<"iohslv", bool, 16, 16>,
+               groov::field<"octo2_iohslv", common::bit_value, 18, 18>,
+               groov::field<"octo1_iohslv", common::bit_value, 17, 17>,
+               groov::field<"iohslv", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 11, common::access::ro>,
                groov::field<"octo2_comp_rdy", common::bit_ready, 10, 10, common::access::ro>,
                groov::field<"octo1_comp_rdy", common::bit_ready, 9, 9, common::access::ro>,
                groov::field<"comp_rdy", common::bit_ready, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"octo2_comp_codesel", bool, 5, 5, common::access::ro>,
+               groov::field<"octo2_comp_codesel", common::bit_flag, 5, 5, common::access::ro>,
                groov::field<"octo2_comp_en", common::bit_enable, 4, 4, common::access::ro>,
-               groov::field<"octo1_comp_codesel", bool, 3, 3>,
+               groov::field<"octo1_comp_codesel", common::bit_value, 3, 3>,
                groov::field<"octo1_comp_en", common::bit_enable, 2, 2>,
-               groov::field<"comp_codesel", bool, 1, 1>,
+               groov::field<"comp_codesel", common::bit_value, 1, 1>,
                groov::field<"comp_en", common::bit_enable, 0, 0>>;
 
 // SBS_CCSWCR: stm32h503::SBS, stm32h523::SBS, stm32h523::SBS_S and 16 more
@@ -172,10 +172,10 @@ using sbs_sbs_cfgr2_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"eccl", bool, 3, 3>,
-               groov::field<"pvdl", bool, 2, 2>,
-               groov::field<"sel", bool, 1, 1>,
-               groov::field<"cll", bool, 0, 0>>;
+               groov::field<"eccl", common::bit_value, 3, 3>,
+               groov::field<"pvdl", common::bit_value, 2, 2>,
+               groov::field<"sel", common::bit_value, 1, 1>,
+               groov::field<"cll", common::bit_value, 0, 0>>;
 
 // SBS_CNSLCKR: stm32h503::SBS, stm32h523::SBS, stm32h523::SBS_S and 16 more
 template <stdx::ct_string name,
@@ -386,9 +386,9 @@ using sbs_sbs_mesr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"ipmee", bool, 16, 16>,
+               groov::field<"ipmee", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 1, common::access::ro>,
-               groov::field<"mclr", bool, 0, 0>>;
+               groov::field<"mclr", common::bit_value, 0, 0>>;
 
 // SBS_MESR: stm32h7r::SBS, stm32h7s::SBS
 template <stdx::ct_string name,
@@ -400,7 +400,7 @@ using sbs_sbs_mesr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"mef", bool, 0, 0, common::access::ro>>;
+               groov::field<"mef", common::bit_flag, 0, 0, common::access::ro>>;
 
 // SBS_NEXTHDPLCR: stm32h523::SBS, stm32h523::SBS_S, stm32h533::SBS and 15 more
 template <stdx::ct_string name,
@@ -440,11 +440,11 @@ using sbs_sbs_pmcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 19, common::access::ro>,
-               groov::field<"pb8_fmplus", bool, 18, 18>,
-               groov::field<"pb7_fmplus", bool, 17, 17>,
-               groov::field<"pb6_fmplus", bool, 16, 16>,
+               groov::field<"pb8_fmplus", common::bit_value, 18, 18>,
+               groov::field<"pb7_fmplus", common::bit_value, 17, 17>,
+               groov::field<"pb6_fmplus", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"boostvddsel", bool, 9, 9>,
+               groov::field<"boostvddsel", common::bit_value, 9, 9>,
                groov::field<"boosten", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
@@ -460,10 +460,10 @@ using sbs_sbs_pmcr_v1_tt =
                groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"eth_sel_phy", std::uint8_t, 23, 21>,
                groov::field<"reserved1", bool, 20, 20, common::access::ro>,
-               groov::field<"pb9_fmp", bool, 19, 19>,
-               groov::field<"pb8_fmp", bool, 18, 18>,
-               groov::field<"pb7_fmp", bool, 17, 17>,
-               groov::field<"pb6_fmp", bool, 16, 16>,
+               groov::field<"pb9_fmp", common::bit_value, 19, 19>,
+               groov::field<"pb8_fmp", common::bit_value, 18, 18>,
+               groov::field<"pb7_fmp", common::bit_value, 17, 17>,
+               groov::field<"pb6_fmp", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 0, common::access::ro>>;
 
 // SBS_PMCR: stm32h562::SBS, stm32h562::SEC_SBS
@@ -476,12 +476,12 @@ using sbs_sbs_pmcr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 20, common::access::ro>,
-               groov::field<"pb9_fmplus", bool, 19, 19>,
-               groov::field<"pb8_fmplus", bool, 18, 18>,
-               groov::field<"pb7_fmplus", bool, 17, 17>,
-               groov::field<"pb6_fmplus", bool, 16, 16>,
+               groov::field<"pb9_fmplus", common::bit_value, 19, 19>,
+               groov::field<"pb8_fmplus", common::bit_value, 18, 18>,
+               groov::field<"pb7_fmplus", common::bit_value, 17, 17>,
+               groov::field<"pb6_fmplus", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"boostvddsel", bool, 9, 9>,
+               groov::field<"boostvddsel", common::bit_value, 9, 9>,
                groov::field<"boosten", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
@@ -497,12 +497,12 @@ using sbs_sbs_pmcr_v3_tt =
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"eth_sel_phy", std::uint8_t, 23, 21>,
                groov::field<"reserved2", bool, 20, 20, common::access::ro>,
-               groov::field<"pb9_fmplus", bool, 19, 19>,
-               groov::field<"pb8_fmplus", bool, 18, 18>,
-               groov::field<"pb7_fmplus", bool, 17, 17>,
-               groov::field<"pb6_fmplus", bool, 16, 16>,
+               groov::field<"pb9_fmplus", common::bit_value, 19, 19>,
+               groov::field<"pb8_fmplus", common::bit_value, 18, 18>,
+               groov::field<"pb7_fmplus", common::bit_value, 17, 17>,
+               groov::field<"pb6_fmplus", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"boostvddsel", bool, 9, 9>,
+               groov::field<"boostvddsel", common::bit_value, 9, 9>,
                groov::field<"boosten", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
@@ -516,15 +516,15 @@ using sbs_sbs_pmcr_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"ethtxlpi", bool, 27, 27, common::access::ro>,
-               groov::field<"ethpdack", bool, 26, 26, common::access::ro>,
-               groov::field<"ethintpol", bool, 25, 25>,
+               groov::field<"ethtxlpi", common::bit_flag, 27, 27, common::access::ro>,
+               groov::field<"ethpdack", common::bit_flag, 26, 26, common::access::ro>,
+               groov::field<"ethintpol", common::bit_value, 25, 25>,
                groov::field<"eth_sel_phy", std::uint8_t, 24, 21>,
                groov::field<"reserved1", bool, 20, 20, common::access::ro>,
-               groov::field<"pb9_fmp", bool, 19, 19>,
-               groov::field<"pb8_fmp", bool, 18, 18>,
-               groov::field<"pb7_fmp", bool, 17, 17>,
-               groov::field<"pb6_fmp", bool, 16, 16>,
+               groov::field<"pb9_fmp", common::bit_value, 19, 19>,
+               groov::field<"pb8_fmp", common::bit_value, 18, 18>,
+               groov::field<"pb7_fmp", common::bit_value, 17, 17>,
+               groov::field<"pb6_fmp", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 0, common::access::ro>>;
 
 // SBS_PMCR: stm32h7r::SBS, stm32h7s::SBS
@@ -537,16 +537,16 @@ using sbs_sbs_pmcr_v5_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 29, common::access::ro>,
-               groov::field<"axiram_ws", bool, 28, 28>,
+               groov::field<"axiram_ws", common::bit_value, 28, 28>,
                groov::field<"reserved2", std::uint8_t, 27, 24, common::access::ro>,
                groov::field<"eth_physel", std::uint8_t, 23, 21>,
                groov::field<"reserved1", std::uint16_t, 20, 10, common::access::ro>,
-               groov::field<"boostvddsel", bool, 9, 9>,
+               groov::field<"boostvddsel", common::bit_value, 9, 9>,
                groov::field<"boosten", common::bit_enable, 8, 8>,
-               groov::field<"fmplus_pb9", bool, 7, 7>,
-               groov::field<"fmplus_pb8", bool, 6, 6>,
-               groov::field<"fmplus_pb7", bool, 5, 5>,
-               groov::field<"fmplus_pb6", bool, 4, 4>,
+               groov::field<"fmplus_pb9", common::bit_value, 7, 7>,
+               groov::field<"fmplus_pb8", common::bit_value, 6, 6>,
+               groov::field<"fmplus_pb7", common::bit_value, 5, 5>,
+               groov::field<"fmplus_pb6", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 0, common::access::ro>>;
 
 // SBS_RSSCMDR: stm32h523::SBS, stm32h523::SBS_S, stm32h533::SBS and 17 more
@@ -571,10 +571,10 @@ using sbs_sbs_seccfgr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"fpusec", bool, 3, 3>,
+               groov::field<"fpusec", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"classbsec", bool, 1, 1>,
-               groov::field<"sbssec", bool, 0, 0>>;
+               groov::field<"classbsec", common::bit_value, 1, 1>,
+               groov::field<"sbssec", common::bit_value, 0, 0>>;
 
 // SBS_SECCFGR: stm32h562::SBS, stm32h562::SEC_SBS, stm32h563::SBS and 3 more
 template <stdx::ct_string name,
@@ -587,9 +587,9 @@ using sbs_sbs_seccfgr_v1_tt =
              common::access::rw,
                groov::field<"sdce_sec_en", common::bit_enable, 31, 31>,
                groov::field<"reserved1", std::uint32_t, 30, 4, common::access::ro>,
-               groov::field<"fpusec", bool, 3, 3>,
+               groov::field<"fpusec", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"classbsec", bool, 1, 1>,
-               groov::field<"sbssec", bool, 0, 0>>;
+               groov::field<"classbsec", common::bit_value, 1, 1>,
+               groov::field<"sbssec", common::bit_value, 0, 0>>;
 
 } // namespace erworks::stm32::registers

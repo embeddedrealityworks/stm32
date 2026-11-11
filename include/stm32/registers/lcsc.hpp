@@ -15,14 +15,14 @@ using lcsc_lcsc_anatst_cfg_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"dac_pwdn", bool, 7, 7>,
-               groov::field<"dac_pwdn_sel", bool, 6, 6>,
-               groov::field<"comp_pwdn", bool, 5, 5>,
-               groov::field<"comp_pwdn_sel", bool, 4, 4>,
-               groov::field<"vcmbuff_pwdn", bool, 3, 3>,
-               groov::field<"vcmbuff_pwdn_sel", bool, 2, 2>,
-               groov::field<"vcmbuff_enout", bool, 1, 1>,
-               groov::field<"vcmbuff_enout_sel", bool, 0, 0>>;
+               groov::field<"dac_pwdn", common::bit_value, 7, 7>,
+               groov::field<"dac_pwdn_sel", common::bit_value, 6, 6>,
+               groov::field<"comp_pwdn", common::bit_value, 5, 5>,
+               groov::field<"comp_pwdn_sel", common::bit_value, 4, 4>,
+               groov::field<"vcmbuff_pwdn", common::bit_value, 3, 3>,
+               groov::field<"vcmbuff_pwdn_sel", common::bit_value, 2, 2>,
+               groov::field<"vcmbuff_enout", common::bit_value, 1, 1>,
+               groov::field<"vcmbuff_enout_sel", common::bit_value, 0, 0>>;
 
 // LCSC_COMP_CTN: stm32wl33::LCSC
 template <stdx::ct_string name,
@@ -123,10 +123,10 @@ using lcsc_lcsc_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"cnt_ofb_f", bool, 3, 3>,
-               groov::field<"tamp_f", bool, 2, 2>,
-               groov::field<"aclkwise_f", bool, 1, 1>,
-               groov::field<"clkwise_f", bool, 0, 0>>;
+               groov::field<"cnt_ofb_f", common::bit_flag, 3, 3>,
+               groov::field<"tamp_f", common::bit_flag, 2, 2>,
+               groov::field<"aclkwise_f", common::bit_flag, 1, 1>,
+               groov::field<"clkwise_f", common::bit_flag, 0, 0>>;
 
 // LCSC_PULSE_CR: stm32wl33::LCSC
 template <stdx::ct_string name,

@@ -17,16 +17,16 @@ using spdifrx_cr_v0_tt =
                groov::field<"reserved1", std::uint16_t, 31, 19, common::access::ro>,
                groov::field<"insel", std::uint8_t, 18, 16>,
                groov::field<"reserved0", bool, 15, 15, common::access::ro>,
-               groov::field<"wfa", bool, 14, 14>,
+               groov::field<"wfa", common::bit_value, 14, 14>,
                groov::field<"nbtr", std::uint8_t, 13, 12>,
-               groov::field<"chsel", bool, 11, 11>,
+               groov::field<"chsel", common::bit_value, 11, 11>,
                groov::field<"cbdmaen", common::bit_enable, 10, 10>,
-               groov::field<"ptmsk", bool, 9, 9>,
-               groov::field<"cumsk", bool, 8, 8>,
-               groov::field<"vmsk", bool, 7, 7>,
-               groov::field<"pmsk", bool, 6, 6>,
+               groov::field<"ptmsk", common::bit_value, 9, 9>,
+               groov::field<"cumsk", common::bit_value, 8, 8>,
+               groov::field<"vmsk", common::bit_value, 7, 7>,
+               groov::field<"pmsk", common::bit_value, 6, 6>,
                groov::field<"drfmt", std::uint8_t, 5, 4>,
-               groov::field<"rxsteo", bool, 3, 3>,
+               groov::field<"rxsteo", common::bit_value, 3, 3>,
                groov::field<"rxdmaen", common::bit_enable, 2, 2>,
                groov::field<"spdifen", std::uint8_t, 1, 0>>;
 
@@ -45,16 +45,16 @@ using spdifrx_cr_v1_tt =
                groov::field<"reserved1", bool, 19, 19, common::access::ro>,
                groov::field<"insel", std::uint8_t, 18, 16>,
                groov::field<"reserved0", bool, 15, 15, common::access::ro>,
-               groov::field<"wfa", bool, 14, 14>,
+               groov::field<"wfa", common::bit_value, 14, 14>,
                groov::field<"nbtr", std::uint8_t, 13, 12>,
-               groov::field<"chsel", bool, 11, 11>,
+               groov::field<"chsel", common::bit_value, 11, 11>,
                groov::field<"cbdmaen", common::bit_enable, 10, 10>,
-               groov::field<"ptmsk", bool, 9, 9>,
-               groov::field<"cumsk", bool, 8, 8>,
-               groov::field<"vmsk", bool, 7, 7>,
-               groov::field<"pmsk", bool, 6, 6>,
+               groov::field<"ptmsk", common::bit_value, 9, 9>,
+               groov::field<"cumsk", common::bit_value, 8, 8>,
+               groov::field<"vmsk", common::bit_value, 7, 7>,
+               groov::field<"pmsk", common::bit_value, 6, 6>,
                groov::field<"drfmt", std::uint8_t, 5, 4>,
-               groov::field<"rxsteo", bool, 3, 3>,
+               groov::field<"rxsteo", common::bit_value, 3, 3>,
                groov::field<"rxdmaen", common::bit_enable, 2, 2>,
                groov::field<"spdifrxen", std::uint8_t, 1, 0>>;
 
@@ -68,7 +68,7 @@ using spdifrx_csr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint8_t, 31, 25>,
-               groov::field<"sob", bool, 24, 24>,
+               groov::field<"sob", common::bit_flag, 24, 24>,
                groov::field<"cs", std::uint8_t, 23, 16>,
                groov::field<"usr", std::uint16_t, 15, 0>>;
 
@@ -97,10 +97,10 @@ using spdifrx_dr_v0_tt =
              common::access::ro,
                groov::field<"reserved0", std::uint8_t, 31, 30>,
                groov::field<"pt", std::uint8_t, 29, 28>,
-               groov::field<"c", bool, 27, 27>,
-               groov::field<"u", bool, 26, 26>,
-               groov::field<"v", bool, 25, 25>,
-               groov::field<"pe", common::bit_enable, 24, 24>,
+               groov::field<"c", common::bit_flag, 27, 27>,
+               groov::field<"u", common::bit_flag, 26, 26>,
+               groov::field<"v", common::bit_flag, 25, 25>,
+               groov::field<"pe", common::bit_flag, 24, 24>,
                groov::field<"dr", std::uint32_t, 23, 0>>;
 
 // DR_01: stm32h742::SPDIFRX, stm32h743::SPDIFRX, stm32h745_cm4::SPDIFRX and 12 more
@@ -115,10 +115,10 @@ using spdifrx_dr_01_v0_tt =
                groov::field<"dr", std::uint32_t, 31, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6>,
                groov::field<"pt", std::uint8_t, 5, 4>,
-               groov::field<"c", bool, 3, 3>,
-               groov::field<"u", bool, 2, 2>,
-               groov::field<"v", bool, 1, 1>,
-               groov::field<"pe", common::bit_enable, 0, 0>>;
+               groov::field<"c", common::bit_flag, 3, 3>,
+               groov::field<"u", common::bit_flag, 2, 2>,
+               groov::field<"v", common::bit_flag, 1, 1>,
+               groov::field<"pe", common::bit_flag, 0, 0>>;
 
 // DR_10: stm32h742::SPDIFRX, stm32h743::SPDIFRX, stm32h745_cm4::SPDIFRX and 12 more
 template <stdx::ct_string name,
@@ -153,10 +153,10 @@ using spdifrx_ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"syncdcf", bool, 5, 5, common::access::w1c>,
-               groov::field<"sbdcf", bool, 4, 4, common::access::w1c>,
-               groov::field<"ovrcf", bool, 3, 3, common::access::w1c>,
-               groov::field<"perrcf", bool, 2, 2, common::access::w1c>,
+               groov::field<"syncdcf", common::bit_flag, 5, 5, common::access::w1c>,
+               groov::field<"sbdcf", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"ovrcf", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"perrcf", common::bit_flag, 2, 2, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // IMR: stm32f446::SPDIF_RX, stm32f745::SPDIF_RX, stm32f746::SPDIF_RX and 30 more
@@ -203,16 +203,16 @@ using spdifrx_spdifrx_cr_v0_tt =
                groov::field<"reserved1", bool, 19, 19, common::access::ro>,
                groov::field<"insel", std::uint8_t, 18, 16>,
                groov::field<"reserved0", bool, 15, 15, common::access::ro>,
-               groov::field<"wfa", bool, 14, 14>,
+               groov::field<"wfa", common::bit_value, 14, 14>,
                groov::field<"nbtr", std::uint8_t, 13, 12>,
-               groov::field<"chsel", bool, 11, 11>,
+               groov::field<"chsel", common::bit_value, 11, 11>,
                groov::field<"cbdmaen", common::bit_enable, 10, 10>,
-               groov::field<"ptmsk", bool, 9, 9>,
-               groov::field<"cumsk", bool, 8, 8>,
-               groov::field<"vmsk", bool, 7, 7>,
-               groov::field<"pmsk", bool, 6, 6>,
+               groov::field<"ptmsk", common::bit_value, 9, 9>,
+               groov::field<"cumsk", common::bit_value, 8, 8>,
+               groov::field<"vmsk", common::bit_value, 7, 7>,
+               groov::field<"pmsk", common::bit_value, 6, 6>,
                groov::field<"drfmt", std::uint8_t, 5, 4>,
-               groov::field<"rxsteo", bool, 3, 3>,
+               groov::field<"rxsteo", common::bit_value, 3, 3>,
                groov::field<"rxdmaen", common::bit_enable, 2, 2>,
                groov::field<"spdifrxen", std::uint8_t, 1, 0>>;
 
@@ -226,7 +226,7 @@ using spdifrx_spdifrx_csr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 25, common::access::ro>,
-               groov::field<"sob", bool, 24, 24, common::access::ro>,
+               groov::field<"sob", common::bit_flag, 24, 24, common::access::ro>,
                groov::field<"cs", std::uint8_t, 23, 16, common::access::ro>,
                groov::field<"usr", std::uint16_t, 15, 0, common::access::ro>>;
 
@@ -255,10 +255,10 @@ using spdifrx_spdifrx_fmt0_dr_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"pt", std::uint8_t, 29, 28, common::access::ro>,
-               groov::field<"c", bool, 27, 27, common::access::ro>,
-               groov::field<"u", bool, 26, 26, common::access::ro>,
-               groov::field<"v", bool, 25, 25, common::access::ro>,
-               groov::field<"pe", common::bit_enable, 24, 24, common::access::ro>,
+               groov::field<"c", common::bit_flag, 27, 27, common::access::ro>,
+               groov::field<"u", common::bit_flag, 26, 26, common::access::ro>,
+               groov::field<"v", common::bit_flag, 25, 25, common::access::ro>,
+               groov::field<"pe", common::bit_flag, 24, 24, common::access::ro>,
                groov::field<"dr", std::uint32_t, 23, 0, common::access::ro>>;
 
 // SPDIFRX_FMT0_DR_ALTERNATE1: stm32h7r::SPDIFRX, stm32h7s::SPDIFRX, stm32n645::SPDIFRX and 7 more
@@ -273,10 +273,10 @@ using spdifrx_spdifrx_fmt0_dr_alternate1_v0_tt =
                groov::field<"dr", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
                groov::field<"pt", std::uint8_t, 5, 4, common::access::ro>,
-               groov::field<"c", bool, 3, 3, common::access::ro>,
-               groov::field<"u", bool, 2, 2, common::access::ro>,
-               groov::field<"v", bool, 1, 1, common::access::ro>,
-               groov::field<"pe", common::bit_enable, 0, 0, common::access::ro>>;
+               groov::field<"c", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"u", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"v", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"pe", common::bit_flag, 0, 0, common::access::ro>>;
 
 // SPDIFRX_FMT0_DR_ALTERNATE2: stm32h7r::SPDIFRX, stm32h7s::SPDIFRX, stm32n645::SPDIFRX and 7 more
 template <stdx::ct_string name,
@@ -300,10 +300,10 @@ using spdifrx_spdifrx_ifcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"syncdcf", bool, 5, 5, common::access::w1c>,
-               groov::field<"sbdcf", bool, 4, 4, common::access::w1c>,
-               groov::field<"ovrcf", bool, 3, 3, common::access::w1c>,
-               groov::field<"perrcf", bool, 2, 2, common::access::w1c>,
+               groov::field<"syncdcf", common::bit_flag, 5, 5, common::access::w1c>,
+               groov::field<"sbdcf", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"ovrcf", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"perrcf", common::bit_flag, 2, 2, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // SPDIFRX_IMR: stm32h7r::SPDIFRX, stm32h7s::SPDIFRX, stm32n645::SPDIFRX and 7 more
@@ -336,15 +336,15 @@ using spdifrx_spdifrx_sr_v0_tt =
                groov::field<"reserved1", bool, 31, 31, common::access::ro>,
                groov::field<"width5", std::uint16_t, 30, 16, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 15, 9, common::access::ro>,
-               groov::field<"terr", bool, 8, 8, common::access::ro>,
-               groov::field<"serr", bool, 7, 7, common::access::ro>,
-               groov::field<"ferr", bool, 6, 6, common::access::ro>,
-               groov::field<"syncd", bool, 5, 5, common::access::ro>,
-               groov::field<"sbd", bool, 4, 4, common::access::ro>,
-               groov::field<"ovr", bool, 3, 3, common::access::ro>,
-               groov::field<"perr", bool, 2, 2, common::access::ro>,
-               groov::field<"csrne", bool, 1, 1, common::access::ro>,
-               groov::field<"rxne", bool, 0, 0, common::access::ro>>;
+               groov::field<"terr", common::bit_flag, 8, 8, common::access::ro>,
+               groov::field<"serr", common::bit_flag, 7, 7, common::access::ro>,
+               groov::field<"ferr", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"syncd", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"sbd", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"ovr", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"perr", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"csrne", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"rxne", common::bit_flag, 0, 0, common::access::ro>>;
 
 // SR: stm32f446::SPDIF_RX, stm32f745::SPDIF_RX, stm32f746::SPDIF_RX and 30 more
 template <stdx::ct_string name,
@@ -358,15 +358,15 @@ using spdifrx_sr_v0_tt =
                groov::field<"reserved1", bool, 31, 31>,
                groov::field<"width5", std::uint16_t, 30, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 9>,
-               groov::field<"terr", bool, 8, 8>,
-               groov::field<"serr", bool, 7, 7>,
-               groov::field<"ferr", bool, 6, 6>,
-               groov::field<"syncd", bool, 5, 5>,
-               groov::field<"sbd", bool, 4, 4>,
-               groov::field<"ovr", bool, 3, 3>,
-               groov::field<"perr", bool, 2, 2>,
-               groov::field<"csrne", bool, 1, 1>,
-               groov::field<"rxne", bool, 0, 0>>;
+               groov::field<"terr", common::bit_flag, 8, 8>,
+               groov::field<"serr", common::bit_flag, 7, 7>,
+               groov::field<"ferr", common::bit_flag, 6, 6>,
+               groov::field<"syncd", common::bit_flag, 5, 5>,
+               groov::field<"sbd", common::bit_flag, 4, 4>,
+               groov::field<"ovr", common::bit_flag, 3, 3>,
+               groov::field<"perr", common::bit_flag, 2, 2>,
+               groov::field<"csrne", common::bit_flag, 1, 1>,
+               groov::field<"rxne", common::bit_flag, 0, 0>>;
 
 // VERR: stm32h742::SPDIFRX, stm32h743::SPDIFRX, stm32h745_cm4::SPDIFRX and 12 more
 template <stdx::ct_string name,

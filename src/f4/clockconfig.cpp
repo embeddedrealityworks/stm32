@@ -45,8 +45,11 @@ namespace clock_setup {
     } else {
       write_now(
         rcc("cfgr.sw0"_f = (sw & 1) != 0, "cfgr.sw1"_f = (sw & 2) != 0));
-      while (groov::sync_read(rcc / "cfgr.sws0"_f) != ((sw & 1) != 0) or
-             groov::sync_read(rcc / "cfgr.sws1"_f) != ((sw & 2) != 0)) {}
+      using common::bit_flag;
+      while (groov::sync_read(rcc / "cfgr.sws0"_f) !=
+               static_cast<bit_flag>((sw & 1) != 0) or
+             groov::sync_read(rcc / "cfgr.sws1"_f) !=
+               static_cast<bit_flag>((sw & 2) != 0)) {}
     }
   }
 } // namespace clock_setup

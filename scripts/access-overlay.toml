@@ -202,7 +202,7 @@ access = "rc_w0"
 [[rule]]
 kinds = ["flash"]
 registers = 'sr\d?|c2sr|nssr|secsr'
-fields = '(?!(bsy\d*|busy|cfgbsy|qw\d*|wbne\d*|crc_busy|pesd|endhv|ready|wdw|optnv|optvn|is_\w+|rcheckf|pd\d+|oem\d+lock)$).*'
+fields = '(?!((ns|sec)?bsy\d*|busy|cfgbsy|qw\d*|wbne\d*|crc_busy|pesd|endhv|ready|wdw|optnv|optvn|is_\w+|rcheckf|pd\d+|oem\d+lock)$).*'
 access = "rc_w1"
 
 # H7 and H5 clear them through CCR registers instead: SR is read-only there.

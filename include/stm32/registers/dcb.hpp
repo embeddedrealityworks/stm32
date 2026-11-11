@@ -15,7 +15,7 @@ using dcb_dscsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"cds", bool, 16, 16>,
+               groov::field<"cds", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 0, common::access::ro>>;
 
 } // namespace erworks::stm32::registers

@@ -62,9 +62,9 @@ using lsr_tt = groov::reg<Name,
                           static_cast<std::uintptr_t>(Baseaddress + Offset),
                           common::access::ro,
                           groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-                          groov::field<"byteacc", bool, 2, 2>,
-                          groov::field<"access", bool, 1, 1>,
-                          groov::field<"present", bool, 0, 0>>;
+                          groov::field<"byteacc", common::bit_flag, 2, 2>,
+                          groov::field<"access", common::bit_flag, 1, 1>,
+                          groov::field<"present", common::bit_flag, 0, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using pid4_tt = groov::reg<Name,

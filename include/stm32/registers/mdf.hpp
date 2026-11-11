@@ -14,17 +14,17 @@ using mdf_ckgcr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ckgactive", bool, 31, 31>,
+               groov::field<"ckgactive", common::bit_value, 31, 31>,
                groov::field<"procdiv", std::uint8_t, 30, 24>,
                groov::field<"reserved3", std::uint8_t, 23, 20, common::access::ro>,
                groov::field<"cckdiv", std::uint8_t, 19, 16>,
                groov::field<"trgsrc", std::uint8_t, 15, 12>,
                groov::field<"reserved2", std::uint8_t, 11, 9, common::access::ro>,
-               groov::field<"trgsens", bool, 8, 8>,
+               groov::field<"trgsens", common::bit_value, 8, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"cck1dir", bool, 6, 6>,
-               groov::field<"cck0dir", bool, 5, 5>,
-               groov::field<"ckgmod", bool, 4, 4>,
+               groov::field<"cck1dir", common::bit_value, 6, 6>,
+               groov::field<"cck0dir", common::bit_value, 5, 5>,
+               groov::field<"ckgmod", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"cck1en", common::bit_enable, 2, 2>,
                groov::field<"cck0en", common::bit_enable, 1, 1>,
@@ -42,7 +42,7 @@ using mdf_gcr_v0_tt =
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"ilvnb", std::uint8_t, 7, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"trgo", bool, 0, 0>>;
+               groov::field<"trgo", common::bit_value, 0, 0>>;
 
 // MDF_BSMX0CR: stm32h5e4::MDF, stm32h5e4::MDF_S, stm32h5e5::MDF and 33 more
 template <stdx::ct_string name,
@@ -53,7 +53,7 @@ using mdf_mdf_bsmx0cr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"bsmxactive", bool, 31, 31, common::access::ro>,
+               groov::field<"bsmxactive", common::bit_flag, 31, 31, common::access::ro>,
                groov::field<"reserved0", std::uint32_t, 30, 5, common::access::ro>,
                groov::field<"bssel", std::uint8_t, 4, 0>>;
 
@@ -66,17 +66,17 @@ using mdf_mdf_ckgcr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"ckgactive", bool, 31, 31, common::access::ro>,
+               groov::field<"ckgactive", common::bit_flag, 31, 31, common::access::ro>,
                groov::field<"procdiv", std::uint8_t, 30, 24>,
                groov::field<"reserved3", std::uint8_t, 23, 20, common::access::ro>,
                groov::field<"cckdiv", std::uint8_t, 19, 16>,
                groov::field<"trgsrc", std::uint8_t, 15, 12>,
                groov::field<"reserved2", std::uint8_t, 11, 9, common::access::ro>,
-               groov::field<"trgsens", bool, 8, 8>,
+               groov::field<"trgsens", common::bit_value, 8, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"cck1dir", bool, 6, 6>,
-               groov::field<"cck0dir", bool, 5, 5>,
-               groov::field<"ckgmod", bool, 4, 4>,
+               groov::field<"cck1dir", common::bit_value, 6, 6>,
+               groov::field<"cck0dir", common::bit_value, 5, 5>,
+               groov::field<"ckgmod", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"cck1en", common::bit_enable, 2, 2>,
                groov::field<"cck0en", common::bit_enable, 1, 1>,
@@ -94,7 +94,7 @@ using mdf_mdf_dflt0cicr_v0_tt =
                groov::field<"reserved3", std::uint8_t, 31, 26, common::access::ro>,
                groov::field<"scale", std::uint8_t, 25, 20>,
                groov::field<"reserved2", std::uint8_t, 19, 17, common::access::ro>,
-               groov::field<"mcicd8", bool, 16, 16>,
+               groov::field<"mcicd8", common::bit_value, 16, 16>,
                groov::field<"mcicd", std::uint8_t, 15, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
                groov::field<"cicmod", std::uint8_t, 6, 4>,
@@ -128,19 +128,19 @@ using mdf_mdf_dflt0cr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"dfltactive", bool, 31, 31, common::access::ro>,
-               groov::field<"dfltrun", bool, 30, 30, common::access::ro>,
+               groov::field<"dfltactive", common::bit_flag, 31, 31, common::access::ro>,
+               groov::field<"dfltrun", common::bit_flag, 30, 30, common::access::ro>,
                groov::field<"reserved4", std::uint8_t, 29, 28, common::access::ro>,
                groov::field<"nbdis", std::uint8_t, 27, 20>,
                groov::field<"reserved3", std::uint8_t, 19, 17, common::access::ro>,
-               groov::field<"snpsfmt", bool, 16, 16>,
+               groov::field<"snpsfmt", common::bit_value, 16, 16>,
                groov::field<"trgsrc", std::uint8_t, 15, 12>,
                groov::field<"reserved2", std::uint8_t, 11, 9, common::access::ro>,
-               groov::field<"trgsens", bool, 8, 8>,
+               groov::field<"trgsens", common::bit_value, 8, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
                groov::field<"acqmod", std::uint8_t, 6, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"fth", bool, 2, 2>,
+               groov::field<"fth", common::bit_value, 2, 2>,
                groov::field<"dmaen", common::bit_enable, 1, 1>,
                groov::field<"dflten", common::bit_enable, 0, 0, common::access::wo>>;
 
@@ -262,18 +262,18 @@ using mdf_mdf_dflt0isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"rfovrf", bool, 11, 11>,
-               groov::field<"ckabf", bool, 10, 10>,
-               groov::field<"satf", bool, 9, 9>,
-               groov::field<"scdf", bool, 8, 8>,
-               groov::field<"ssovrf", bool, 7, 7>,
-               groov::field<"thhf", bool, 6, 6, common::access::ro>,
-               groov::field<"thlf", bool, 5, 5, common::access::ro>,
-               groov::field<"oldf", bool, 4, 4>,
-               groov::field<"rxnef", bool, 3, 3, common::access::ro>,
-               groov::field<"ssdrf", bool, 2, 2>,
-               groov::field<"dovrf", bool, 1, 1>,
-               groov::field<"fthf", bool, 0, 0, common::access::ro>>;
+               groov::field<"rfovrf", common::bit_flag, 11, 11>,
+               groov::field<"ckabf", common::bit_flag, 10, 10>,
+               groov::field<"satf", common::bit_flag, 9, 9>,
+               groov::field<"scdf", common::bit_flag, 8, 8>,
+               groov::field<"ssovrf", common::bit_flag, 7, 7>,
+               groov::field<"thhf", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"thlf", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"oldf", common::bit_flag, 4, 4>,
+               groov::field<"rxnef", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"ssdrf", common::bit_flag, 2, 2>,
+               groov::field<"dovrf", common::bit_flag, 1, 1>,
+               groov::field<"fthf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // MDF_DFLT0RSFR: stm32h5e4::MDF, stm32h5e4::MDF_S, stm32h5e5::MDF and 13 more
 template <stdx::ct_string name,
@@ -286,11 +286,11 @@ using mdf_mdf_dflt0rsfr_v0_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"hpfc", std::uint8_t, 9, 8>,
-               groov::field<"hpfbyp", bool, 7, 7>,
+               groov::field<"hpfbyp", common::bit_value, 7, 7>,
                groov::field<"reserved1", std::uint8_t, 6, 5, common::access::ro>,
-               groov::field<"rsfltd", bool, 4, 4>,
+               groov::field<"rsfltd", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"rsfltbyp", bool, 0, 0>>;
+               groov::field<"rsfltbyp", common::bit_value, 0, 0>>;
 
 // MDF_DFLT0RSFR: stm32u535::MDF1, stm32u535::SEC_MDF1, stm32u545::MDF1 and 17 more
 template <stdx::ct_string name,
@@ -303,11 +303,11 @@ using mdf_mdf_dflt0rsfr_v1_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"hpfc", std::uint8_t, 9, 8>,
-               groov::field<"hpfbyp", bool, 7, 7>,
+               groov::field<"hpfbyp", common::bit_value, 7, 7>,
                groov::field<"reserved1", std::uint8_t, 6, 5, common::access::ro>,
-               groov::field<"rsfltd", bool, 4, 4>,
+               groov::field<"rsfltd", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"rsfltbyp", bool, 0, 0>>;
+               groov::field<"rsfltbyp", common::bit_value, 0, 0>>;
 
 // MDF_DFLT1IER: stm32u535::MDF1, stm32u535::SEC_MDF1, stm32u545::MDF1 and 17 more
 template <stdx::ct_string name,
@@ -340,7 +340,7 @@ using mdf_mdf_dly0cr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"skpbf", bool, 31, 31, common::access::ro>,
+               groov::field<"skpbf", common::bit_flag, 31, 31, common::access::ro>,
                groov::field<"reserved0", std::uint32_t, 30, 7, common::access::ro>,
                groov::field<"skpdly", std::uint8_t, 6, 0>>;
 
@@ -356,7 +356,7 @@ using mdf_mdf_gcr_v0_tt =
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"ilvnb", std::uint8_t, 7, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"trgo", bool, 0, 0>>;
+               groov::field<"trgo", common::bit_value, 0, 0>>;
 
 // MDF_OEC0CR: stm32h5e4::MDF, stm32h5e4::MDF_S, stm32h5e5::MDF and 33 more
 template <stdx::ct_string name,
@@ -379,7 +379,7 @@ using mdf_mdf_old0cr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"oldactive", bool, 31, 31, common::access::ro>,
+               groov::field<"oldactive", common::bit_flag, 31, 31, common::access::ro>,
                groov::field<"reserved3", std::uint16_t, 30, 22, common::access::ro>,
                groov::field<"acicd", std::uint8_t, 21, 17>,
                groov::field<"reserved2", std::uint8_t, 16, 14, common::access::ro>,
@@ -387,7 +387,7 @@ using mdf_mdf_old0cr_v0_tt =
                groov::field<"reserved1", std::uint8_t, 11, 8, common::access::ro>,
                groov::field<"bkold", std::uint8_t, 7, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
-               groov::field<"thinb", bool, 1, 1>,
+               groov::field<"thinb", common::bit_value, 1, 1>,
                groov::field<"olden", common::bit_enable, 0, 0>>;
 
 // MDF_OLD0THHR: stm32h5e4::MDF, stm32h5e4::MDF_S, stm32h5e5::MDF and 13 more
@@ -447,7 +447,7 @@ using mdf_mdf_scd0cr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"scdactive", bool, 31, 31, common::access::ro>,
+               groov::field<"scdactive", common::bit_flag, 31, 31, common::access::ro>,
                groov::field<"reserved2", std::uint16_t, 30, 20, common::access::ro>,
                groov::field<"scdt", std::uint8_t, 19, 12>,
                groov::field<"reserved1", std::uint8_t, 11, 8, common::access::ro>,
@@ -464,7 +464,7 @@ using mdf_mdf_sitf0cr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"sitfactive", bool, 31, 31, common::access::ro>,
+               groov::field<"sitfactive", common::bit_flag, 31, 31, common::access::ro>,
                groov::field<"reserved2", std::uint32_t, 30, 13, common::access::ro>,
                groov::field<"sth", std::uint8_t, 12, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,

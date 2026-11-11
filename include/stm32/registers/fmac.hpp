@@ -15,7 +15,7 @@ using fmac_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"reset", bool, 16, 16>,
+               groov::field<"reset", common::bit_value, 16, 16>,
                groov::field<"clipen", common::bit_enable, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 10, common::access::ro>,
                groov::field<"dmawen", common::bit_enable, 9, 9>,
@@ -37,7 +37,7 @@ using fmac_fmac_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"reset", bool, 16, 16>,
+               groov::field<"reset", common::bit_value, 16, 16>,
                groov::field<"clipen", common::bit_enable, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 10, common::access::ro>,
                groov::field<"dmawen", common::bit_enable, 9, 9>,
@@ -58,7 +58,7 @@ using fmac_fmac_param_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"start", bool, 31, 31>,
+               groov::field<"start", common::bit_value, 31, 31>,
                groov::field<"func", std::uint8_t, 30, 24>,
                groov::field<"r", std::uint8_t, 23, 16>,
                groov::field<"q", std::uint8_t, 15, 8>,
@@ -98,12 +98,12 @@ using fmac_fmac_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"sat", bool, 10, 10, common::access::ro>,
-               groov::field<"unfl", bool, 9, 9, common::access::ro>,
-               groov::field<"ovfl", bool, 8, 8, common::access::ro>,
+               groov::field<"sat", common::bit_flag, 10, 10, common::access::ro>,
+               groov::field<"unfl", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"ovfl", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
-               groov::field<"x1full", bool, 1, 1, common::access::ro>,
-               groov::field<"yempty", bool, 0, 0, common::access::ro>>;
+               groov::field<"x1full", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"yempty", common::bit_flag, 0, 0, common::access::ro>>;
 
 // FMAC_SR: stm32h5e4::FMAC, stm32h5e4::FMAC_S, stm32h5e5::FMAC and 5 more
 template <stdx::ct_string name,
@@ -115,12 +115,12 @@ using fmac_fmac_sr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 11>,
-               groov::field<"sat", bool, 10, 10>,
-               groov::field<"unfl", bool, 9, 9>,
-               groov::field<"ovfl", bool, 8, 8>,
+               groov::field<"sat", common::bit_flag, 10, 10>,
+               groov::field<"unfl", common::bit_flag, 9, 9>,
+               groov::field<"ovfl", common::bit_flag, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2>,
-               groov::field<"x1full", bool, 1, 1>,
-               groov::field<"yempty", bool, 0, 0>>;
+               groov::field<"x1full", common::bit_flag, 1, 1>,
+               groov::field<"yempty", common::bit_flag, 0, 0>>;
 
 // FMAC_WDATA: stm32h562::FMAC, stm32h562::SEC_FMAC, stm32h563::FMAC and 9 more
 template <stdx::ct_string name,
@@ -198,7 +198,7 @@ using fmac_param_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"start", bool, 31, 31>,
+               groov::field<"start", common::bit_value, 31, 31>,
                groov::field<"func", std::uint8_t, 30, 24>,
                groov::field<"r", std::uint8_t, 23, 16>,
                groov::field<"q", std::uint8_t, 15, 8>,
@@ -226,12 +226,12 @@ using fmac_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 11>,
-               groov::field<"sat", bool, 10, 10>,
-               groov::field<"unfl", bool, 9, 9>,
-               groov::field<"ovfl", bool, 8, 8>,
+               groov::field<"sat", common::bit_flag, 10, 10>,
+               groov::field<"unfl", common::bit_flag, 9, 9>,
+               groov::field<"ovfl", common::bit_flag, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2>,
-               groov::field<"x1full", bool, 1, 1>,
-               groov::field<"yempty", bool, 0, 0>>;
+               groov::field<"x1full", common::bit_flag, 1, 1>,
+               groov::field<"yempty", common::bit_flag, 0, 0>>;
 
 // WDATA: stm32g431::FMAC, stm32g441::FMAC, stm32g471::FMAC and 27 more
 template <stdx::ct_string name,

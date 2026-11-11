@@ -15,10 +15,10 @@ using switchable_irq_enable_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"frame_valid_e", bool, 3, 3>,
-               groov::field<"frame_complete_e", bool, 2, 2>,
-               groov::field<"frame_sync_complete_e", bool, 1, 1>,
-               groov::field<"bit_sync_detected_e", bool, 0, 0>>;
+               groov::field<"frame_valid_e", common::bit_value, 3, 3>,
+               groov::field<"frame_complete_e", common::bit_value, 2, 2>,
+               groov::field<"frame_sync_complete_e", common::bit_value, 1, 1>,
+               groov::field<"bit_sync_detected_e", common::bit_value, 0, 0>>;
 
 // RFIP_VERSION: stm32wl33::SWITCHABLE
 template <stdx::ct_string name,
@@ -46,9 +46,9 @@ using switchable_status_v0_tt =
              common::access::rw,
                groov::field<"error_f", std::uint8_t, 31, 30>,
                groov::field<"reserved0", std::uint32_t, 29, 4, common::access::ro>,
-               groov::field<"frame_valid_f", bool, 3, 3>,
-               groov::field<"frame_complete_f", bool, 2, 2>,
-               groov::field<"frame_sync_complete_f", bool, 1, 1>,
-               groov::field<"bit_sync_detected_f", bool, 0, 0>>;
+               groov::field<"frame_valid_f", common::bit_value, 3, 3>,
+               groov::field<"frame_complete_f", common::bit_value, 2, 2>,
+               groov::field<"frame_sync_complete_f", common::bit_value, 1, 1>,
+               groov::field<"bit_sync_detected_f", common::bit_value, 0, 0>>;
 
 } // namespace erworks::stm32::registers

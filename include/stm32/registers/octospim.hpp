@@ -31,11 +31,11 @@ using octospim_octospim_cr_v0_tt =
                groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"req2ack_time", std::uint8_t, 23, 16>,
                groov::field<"reserved1", std::uint16_t, 15, 7, common::access::ro>,
-               groov::field<"cssel_ovr_o2", bool, 6, 6>,
-               groov::field<"cssel_ovr_o1", bool, 5, 5>,
+               groov::field<"cssel_ovr_o2", common::bit_value, 6, 6>,
+               groov::field<"cssel_ovr_o1", common::bit_value, 5, 5>,
                groov::field<"cssel_ovr_en", common::bit_enable, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
-               groov::field<"mode", common::bit_enable, 1, 1>,
+               groov::field<"mode", common::bit_value, 1, 1>,
                groov::field<"muxen", common::bit_enable, 0, 0>>;
 
 // P1CR: stm32h723::OctoSPII_O_Manager, stm32h725::OctoSPII_O_Manager, stm32h730::OctoSPII_O_Manager and 14 more
@@ -54,13 +54,13 @@ using octospim_p1cr_v0_tt =
                groov::field<"iolsrc", std::uint8_t, 18, 17>,
                groov::field<"iolen", common::bit_enable, 16, 16>,
                groov::field<"reserved2", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"ncssrc", bool, 9, 9>,
+               groov::field<"ncssrc", common::bit_value, 9, 9>,
                groov::field<"ncsen", common::bit_enable, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"dqssrc", bool, 5, 5>,
+               groov::field<"dqssrc", common::bit_value, 5, 5>,
                groov::field<"dqsen", common::bit_enable, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
-               groov::field<"clksrc", bool, 1, 1>,
+               groov::field<"clksrc", common::bit_value, 1, 1>,
                groov::field<"clken", common::bit_enable, 0, 0>>;
 
 } // namespace erworks::stm32::registers

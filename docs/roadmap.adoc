@@ -343,20 +343,26 @@ registers (`rs` by CAN `TSR.ABRQ0`).
 * (done) `bit_enable` and `bit_nenable` name their values `ENABLE` and
   `DISABLE` (was `ENABLED`/`DISABLED`; `ON`/`OFF` stay), so `groov::enable`
   and `groov::disable` work. `tests/access.cpp` checks both.
-* (report) `scripts/bittype_report.py` writes `docs/bittype-report.txt`: every
-  typed 1-bit field (8928) and 560 suspects by rule. Main causes: the keyword
-  wins over the suffix (`PLLRDYIE` is `bit_ready`, `HSERDYF`/`LSIRDYC` too),
-  enable suffixes inside words (`MODE`, `TYPE`, `LSBFIRST`, `RBURST`), error and
-  FIFO flags ending in `PE`/`FE` (`USART_SR.PE`, `TXFE`), and `UNLOCK` as
-  `bit_locked`. Read-only enables are often SVD access errors (I3C `IER`).
-* Replace the name heuristic with name plus register context. `PE` is an enable in
-  `CR1` and a flag in `SR`, so the name alone cannot decide. Anything unclear stays
-  `bool`, and the overlay handles exceptions.
+* (done) 1-bit types from name, register and access (`classify_bittype`):
+  flag access is `bit_flag`; `MODE`/`TYPE`/`CODE`/`SIDE`/`FIRST`/`BURST` are words,
+  not suffixes; `IE`/`EN` make an enable before any keyword (`PLLRDYIE`); `RDY`,
+  `BSY`, `LOCK`/`LCK` and `RST` count only at the end (`HSERDYF` is a flag,
+  GPIO `LCKx` is `bit_locked`); `UNLOCK` is `bit_value`; `DE`/`PE`/`FE`/`<digit>E`
+  are enables only outside status registers and read-only fields
+  (`USART_SR.PE` is a flag). Only reserved 1-bit fields are `bool`: flags
+  (flag access, status registers, read-only) are `bit_flag` (`CLEAR`/`SET`),
+  anything unclear is `bit_value` (`zero`/`one`), in the generated and the core
+  headers. `scripts/bittype_report.py` writes `docs/bittype-report.txt` (35360
+  fields, 0 suspects, and a check that no other field is `bool`); it lists 91
+  read-only `EN`/`IE`/`DIS` fields whose SVD access is wrong or that mirror a
+  setting. Enables the names do not show (`UE`, `TE`, `HSION`) are
+  `bit_value`.
 * Generate field enums from `enumeratedValues` for the 113 SVDs that have them, as
   an addition rather than a requirement. Check header size and compile cost first.
 
-*Exit:* a checked-in report of 1-bit field types across all SVDs has no known
-false `bit_reset`, `bit_ready` or `bit_enable` entries.
+*Exit (met for the report's rules):* a checked-in report of 1-bit field types
+across all SVDs has no known false `bit_reset`, `bit_ready` or `bit_enable`
+entries.
 
 ==== Milestone 5: verification and release
 

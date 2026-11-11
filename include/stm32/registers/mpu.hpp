@@ -15,9 +15,9 @@ using mpu_mpu_ctrl_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
-               groov::field<"privdefena", bool, 2, 2>,
-               groov::field<"hfnmiena", bool, 1, 1>,
-               groov::field<"enable", bool, 0, 0>>;
+               groov::field<"privdefena", common::bit_flag, 2, 2>,
+               groov::field<"hfnmiena", common::bit_flag, 1, 1>,
+               groov::field<"enable", common::bit_flag, 0, 0>>;
 
 // MPU_CTRL: stm32l052::MPU, stm32l053::MPU, stm32l062::MPU and 5 more
 template <stdx::ct_string name,
@@ -29,9 +29,9 @@ using mpu_mpu_ctrl_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"privdefena", bool, 2, 2>,
-               groov::field<"hfnmiena", bool, 1, 1>,
-               groov::field<"enable", bool, 0, 0>>;
+               groov::field<"privdefena", common::bit_value, 2, 2>,
+               groov::field<"hfnmiena", common::bit_value, 1, 1>,
+               groov::field<"enable", common::bit_value, 0, 0>>;
 
 // MPU_RASR: stm32f100::MPU, stm32f101::MPU, stm32f102::MPU and 13 more
 template <stdx::ct_string name,
@@ -43,18 +43,18 @@ using mpu_mpu_rasr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 29, common::access::ro>,
-               groov::field<"xn", bool, 28, 28>,
+               groov::field<"xn", common::bit_value, 28, 28>,
                groov::field<"reserved2", bool, 27, 27, common::access::ro>,
                groov::field<"ap", std::uint8_t, 26, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 22, common::access::ro>,
                groov::field<"tex", std::uint8_t, 21, 19>,
-               groov::field<"s", bool, 18, 18>,
-               groov::field<"c", bool, 17, 17>,
-               groov::field<"b", bool, 16, 16>,
+               groov::field<"s", common::bit_value, 18, 18>,
+               groov::field<"c", common::bit_value, 17, 17>,
+               groov::field<"b", common::bit_value, 16, 16>,
                groov::field<"srd", std::uint8_t, 15, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
                groov::field<"size", std::uint8_t, 5, 1>,
-               groov::field<"enable", bool, 0, 0>>;
+               groov::field<"enable", common::bit_value, 0, 0>>;
 
 // MPU_RBAR: stm32f100::MPU, stm32f101::MPU, stm32f102::MPU and 13 more
 template <stdx::ct_string name,
@@ -66,7 +66,7 @@ using mpu_mpu_rbar_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"addr", std::uint32_t, 31, 5>,
-               groov::field<"valid", bool, 4, 4>,
+               groov::field<"valid", common::bit_value, 4, 4>,
                groov::field<"region", std::uint8_t, 3, 0>>;
 
 // MPU_RNR: stm32f100::MPU, stm32f101::MPU, stm32f102::MPU and 13 more
@@ -94,6 +94,6 @@ using mpu_mpu_typer_v0_tt =
                groov::field<"iregion", std::uint8_t, 23, 16>,
                groov::field<"dregion", std::uint8_t, 15, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1>,
-               groov::field<"separate", bool, 0, 0>>;
+               groov::field<"separate", common::bit_flag, 0, 0>>;
 
 } // namespace erworks::stm32::registers

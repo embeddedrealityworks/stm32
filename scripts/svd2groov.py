@@ -386,30 +386,62 @@ def family_from_mcu(mcu: str) -> str:
 # ---------------------------------------------------------------------------
 
 
-def classify_bittype(field_name: str) -> str:
+# Status registers (not CSR, which mixes control and status bits).
+STATUS_REG = re.compile(r'(?:\w+_)?(?:i?sr\d*|ir|esr|gintsts|\w*int\d*|\w+fbsr|'
+                        r'\w+isr\d*|\w*gpsr)', re.I)
+FLAG_ACCESS = {'rc_w0', 'rc_w1', 'rc_r', 'w1c', 'w1s'}
+
+
+def classify_bittype(field_name: str, reg_name: str = '',
+                     access: str = 'rw') -> str:
+    """Type of a 1-bit field from its name, its register and its access.
+
+    The suffix decides (PLLRDYIE is an enable, HSERDYF a flag). Flags (flag
+    access, status registers, read-only) are bit_flag, anything unclear is
+    bit_value; only reserved fields are bool. docs/bittype-report.txt lists
+    the result.
+    """
     name = field_name.upper()
     prefix = 'common::'
+    flag = f'{prefix}bit_flag'
+    value = f'{prefix}bit_value'
 
-    if name.endswith('RST'):
-        return f'{prefix}bit_reset'
-    if 'LOCK' in name or name.endswith('LCK'):
+    if name.startswith('RESERVED'):
+        return 'bool'
+    if access in FLAG_ACCESS:
+        return flag
+    # Words that end in an enable or reset suffix: CKMODE, LSBFIRST, CHSIDE.
+    if re.search(r'(MODE|TYPE|CODE|SIDE|FIRST|BURST)$', name):
+        return value
+    if name.endswith(('EN', 'IE')):
+        return f'{prefix}bit_enable'
+    if 'UNLOCK' in name:
+        return value
+    if re.search(r'(^LOCK|LOCKS?\d*|LCK\d*)$', name) or name.startswith('LOCK'):
         return f'{prefix}bit_locked'
-    if 'RDY' in name:
+    if re.search(r'RDY(_?\d+|_MST|_SLV|W\d+)?$', name):
         return f'{prefix}bit_ready'
-    if 'BSY' in name:
+    if re.search(r'BSY\d*$', name):
         return f'{prefix}bit_nready'
+    if name.endswith('RST') and access != 'ro':
+        return f'{prefix}bit_reset'
     if name.endswith('DIS'):
         return f'{prefix}bit_nenable'
-    if name.endswith(('EN', 'IE', 'DE', 'PE', 'FE')):
+    # DE/PE/FE/<digit>E are enables in control registers; in status registers
+    # and read-only fields they are flags (USART SR.PE, TXFE).
+    if access == 'ro' or STATUS_REG.fullmatch(reg_name):
+        return flag
+    if name.endswith(('DE', 'PE', 'FE')):
         return f'{prefix}bit_enable'
     if len(name) >= 2 and name[-1] == 'E' and name[-2].isdigit():
         return f'{prefix}bit_enable'
-    return 'bool'
+    return value
 
 
-def bit_width_to_type(width: int, field_name: str = "") -> str:
+def bit_width_to_type(width: int, field_name: str = "", reg_name: str = '',
+                      access: str = 'rw') -> str:
     if width == 1:
-        return classify_bittype(field_name)
+        return classify_bittype(field_name, reg_name, access)
     if width <= 8:
         return 'std::uint8_t'
     if width <= 16:
@@ -506,7 +538,8 @@ def generate_reserved_fields(defined_fields: list[Field],
 
 def resolve_field_types(reg: Register) -> None:
     for f in reg.fields:
-        f.cpp_type = bit_width_to_type(f.msb - f.lsb + 1, f.name)
+        f.cpp_type = bit_width_to_type(f.msb - f.lsb + 1, f.name, reg.name,
+                                       map_access(f.access or reg.access))
 
 
 def compute_signature(reg: Register) -> str:

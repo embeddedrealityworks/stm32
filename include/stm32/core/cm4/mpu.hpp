@@ -19,7 +19,7 @@ using type_tt = groov::reg<Name,
                            groov::field<"iregion", std::uint8_t, 23, 16>,
                            groov::field<"dregion", std::uint8_t, 15, 8>,
                            groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-                           groov::field<"separate", bool, 0, 0>>;
+                           groov::field<"separate", common::bit_flag, 0, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using ctrl_tt = groov::reg<Name,
@@ -45,7 +45,7 @@ using rbar_tt = groov::reg<Name,
                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                            common::access::rw,
                            groov::field<"addr", std::uint32_t, 31, 5>,
-                           groov::field<"valid", bool, 4, 4>,
+                           groov::field<"valid", common::bit_value, 4, 4>,
                            groov::field<"region", std::uint8_t, 3, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
@@ -54,12 +54,12 @@ using rasr_tt = groov::reg<Name,
                            static_cast<std::uintptr_t>(Baseaddress + Offset),
                            common::access::rw,
                            groov::field<"attrs", std::uint16_t, 31, 16>,
-                           groov::field<"xn", bool, 28, 28>,
+                           groov::field<"xn", common::bit_value, 28, 28>,
                            groov::field<"ap", std::uint8_t, 26, 24>,
                            groov::field<"tex", std::uint8_t, 21, 19>,
-                           groov::field<"s", bool, 18, 18>,
-                           groov::field<"c", bool, 17, 17>,
-                           groov::field<"b", bool, 16, 16>,
+                           groov::field<"s", common::bit_value, 18, 18>,
+                           groov::field<"c", common::bit_value, 17, 17>,
+                           groov::field<"b", common::bit_value, 16, 16>,
                            groov::field<"srd", std::uint8_t, 15, 8>,
                            groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
                            groov::field<"size", std::uint8_t, 5, 1>,

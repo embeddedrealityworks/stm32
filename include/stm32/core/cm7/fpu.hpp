@@ -22,10 +22,10 @@ using fpccr_tt = groov::reg<Name,
                             groov::field<"bfrdy", common::bit_ready, 6, 6>,
                             groov::field<"mmrdy", common::bit_ready, 5, 5>,
                             groov::field<"hfrdy", common::bit_ready, 4, 4>,
-                            groov::field<"thread", bool, 3, 3>,
+                            groov::field<"thread", common::bit_value, 3, 3>,
                             groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-                            groov::field<"user", bool, 1, 1>,
-                            groov::field<"lspact", bool, 0, 0>>;
+                            groov::field<"user", common::bit_value, 1, 1>,
+                            groov::field<"lspact", common::bit_value, 0, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using fpcar_tt = groov::reg<Name,
@@ -41,9 +41,9 @@ using fpdscr_tt = groov::reg<Name,
                              static_cast<std::uintptr_t>(Baseaddress + Offset),
                              common::access::rw,
                              groov::field<"reserved1", std::uint8_t, 31, 27, common::access::ro>,
-                             groov::field<"ahp", bool, 26, 26>,
-                             groov::field<"dn", bool, 25, 25>,
-                             groov::field<"fz", bool, 24, 24>,
+                             groov::field<"ahp", common::bit_value, 26, 26>,
+                             groov::field<"dn", common::bit_value, 25, 25>,
+                             groov::field<"fz", common::bit_value, 24, 24>,
                              groov::field<"rmode", std::uint8_t, 23, 22>,
                              groov::field<"reserved0", std::uint32_t, 21, 0, common::access::ro>>;
 

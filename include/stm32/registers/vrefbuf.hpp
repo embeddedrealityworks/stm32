@@ -28,10 +28,10 @@ using vrefbuf_csr_v0_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
                groov::field<"vrs", std::uint8_t, 6, 4>,
-               groov::field<"vrr", bool, 3, 3, common::access::ro>,
+               groov::field<"vrr", common::bit_flag, 3, 3, common::access::ro>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"hiz", bool, 1, 1>,
-               groov::field<"envr", bool, 0, 0>>;
+               groov::field<"hiz", common::bit_value, 1, 1>,
+               groov::field<"envr", common::bit_value, 0, 0>>;
 
 // VREFBUF_CCR: stm32g051::VREFBUF, stm32g061::VREFBUF, stm32g071::VREFBUF and 39 more
 template <stdx::ct_string name,
@@ -55,10 +55,10 @@ using vrefbuf_vrefbuf_csr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"vrr", bool, 3, 3, common::access::ro>,
-               groov::field<"vrs", bool, 2, 2>,
-               groov::field<"hiz", bool, 1, 1>,
-               groov::field<"envr", bool, 0, 0>>;
+               groov::field<"vrr", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"vrs", common::bit_value, 2, 2>,
+               groov::field<"hiz", common::bit_value, 1, 1>,
+               groov::field<"envr", common::bit_value, 0, 0>>;
 
 // VREFBUF_CSR: stm32g431::VREFBUF, stm32g441::VREFBUF, stm32g471::VREFBUF and 6 more
 template <stdx::ct_string name,
@@ -71,9 +71,9 @@ using vrefbuf_vrefbuf_csr_v1_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"vrs", std::uint8_t, 5, 4>,
-               groov::field<"vrr", bool, 3, 3, common::access::ro>,
+               groov::field<"vrr", common::bit_flag, 3, 3, common::access::ro>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"hiz", bool, 1, 1>,
-               groov::field<"envr", bool, 0, 0>>;
+               groov::field<"hiz", common::bit_value, 1, 1>,
+               groov::field<"envr", common::bit_value, 0, 0>>;
 
 } // namespace erworks::stm32::registers

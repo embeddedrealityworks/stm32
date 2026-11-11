@@ -15,9 +15,9 @@ using lcdc_lcd_clr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"uddc", bool, 3, 3, common::access::w1c>,
+               groov::field<"uddc", common::bit_flag, 3, 3, common::access::w1c>,
                groov::field<"reserved1", bool, 2, 2, common::access::ro>,
-               groov::field<"sofc", bool, 1, 1, common::access::w1c>,
+               groov::field<"sofc", common::bit_flag, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // LCD_CR: stm32u073::LCD, stm32u083::LCD
@@ -31,10 +31,10 @@ using lcdc_lcd_cr_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 9, common::access::ro>,
                groov::field<"bufen", common::bit_enable, 8, 8>,
-               groov::field<"mux_seg", bool, 7, 7>,
+               groov::field<"mux_seg", common::bit_value, 7, 7>,
                groov::field<"bias", std::uint8_t, 6, 5>,
                groov::field<"duty", std::uint8_t, 4, 2>,
-               groov::field<"vsel", bool, 1, 1>,
+               groov::field<"vsel", common::bit_value, 1, 1>,
                groov::field<"lcden", common::bit_enable, 0, 0>>;
 
 // LCD_FCR: stm32u073::LCD, stm32u083::LCD
@@ -57,7 +57,7 @@ using lcdc_lcd_fcr_v0_tt =
                groov::field<"uddie", common::bit_enable, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
                groov::field<"sofie", common::bit_enable, 1, 1>,
-               groov::field<"hd", bool, 0, 0>>;
+               groov::field<"hd", common::bit_value, 0, 0>>;
 
 // LCD_RAM0: stm32u073::LCD, stm32u083::LCD
 template <stdx::ct_string name,
@@ -104,11 +104,11 @@ using lcdc_lcd_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"fcrsf", bool, 5, 5, common::access::ro>,
+               groov::field<"fcrsf", common::bit_flag, 5, 5, common::access::ro>,
                groov::field<"rdy", common::bit_ready, 4, 4, common::access::ro>,
-               groov::field<"udd", bool, 3, 3, common::access::ro>,
-               groov::field<"udr", bool, 2, 2>,
-               groov::field<"sof", bool, 1, 1, common::access::ro>,
-               groov::field<"ens", bool, 0, 0, common::access::ro>>;
+               groov::field<"udd", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"udr", common::bit_flag, 2, 2>,
+               groov::field<"sof", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"ens", common::bit_flag, 0, 0, common::access::ro>>;
 
 } // namespace erworks::stm32::registers

@@ -103,7 +103,7 @@ using axi_axi_periph_id_2_v0_tt =
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 8>,
                groov::field<"revision", std::uint8_t, 7, 4>,
-               groov::field<"jedec", bool, 3, 3>,
+               groov::field<"jedec", common::bit_flag, 3, 3>,
                groov::field<"jep106id", std::uint8_t, 2, 0>>;
 
 // AXI_PERIPH_ID_3: stm32h723::AXI, stm32h725::AXI, stm32h730::AXI and 18 more
@@ -142,7 +142,7 @@ using axi_axi_targ1_fn_mod2_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"bypass_merge", bool, 0, 0>>;
+               groov::field<"bypass_merge", common::bit_value, 0, 0>>;
 
 // AXI_TARG1_FN_MOD_ISS_BM: stm32h723::AXI, stm32h725::AXI, stm32h730::AXI and 18 more
 template <stdx::ct_string name,
@@ -167,6 +167,6 @@ using axi_axi_targ1_fn_mod_lb_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"fn_mod_lb", bool, 0, 0>>;
+               groov::field<"fn_mod_lb", common::bit_value, 0, 0>>;
 
 } // namespace erworks::stm32::registers

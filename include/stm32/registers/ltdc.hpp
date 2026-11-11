@@ -111,10 +111,10 @@ using ltdc_cdsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
-               groov::field<"hsyncs", bool, 3, 3>,
-               groov::field<"vsyncs", bool, 2, 2>,
-               groov::field<"hdes", bool, 1, 1>,
-               groov::field<"vdes", bool, 0, 0>>;
+               groov::field<"hsyncs", common::bit_flag, 3, 3>,
+               groov::field<"vsyncs", common::bit_flag, 2, 2>,
+               groov::field<"hdes", common::bit_flag, 1, 1>,
+               groov::field<"vdes", common::bit_flag, 0, 0>>;
 
 // CPSR: stm32f429::LTDC, stm32f439::LTDC, stm32f469::LTDC and 33 more
 template <stdx::ct_string name,
@@ -137,10 +137,10 @@ using ltdc_gcr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"hspol", bool, 31, 31>,
-               groov::field<"vspol", bool, 30, 30>,
-               groov::field<"depol", bool, 29, 29>,
-               groov::field<"pcpol", bool, 28, 28>,
+               groov::field<"hspol", common::bit_value, 31, 31>,
+               groov::field<"vspol", common::bit_value, 30, 30>,
+               groov::field<"depol", common::bit_value, 29, 29>,
+               groov::field<"pcpol", common::bit_value, 28, 28>,
                groov::field<"reserved4", std::uint16_t, 27, 17, common::access::ro>,
                groov::field<"den", common::bit_enable, 16, 16>,
                groov::field<"reserved3", bool, 15, 15, common::access::ro>,
@@ -162,10 +162,10 @@ using ltdc_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"crrif", bool, 3, 3, common::access::w1c>,
-               groov::field<"cterrif", bool, 2, 2, common::access::w1c>,
-               groov::field<"cfuif", bool, 1, 1, common::access::w1c>,
-               groov::field<"clif", bool, 0, 0, common::access::w1c>>;
+               groov::field<"crrif", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cterrif", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cfuif", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"clif", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // IER: stm32f429::LTDC, stm32f439::LTDC, stm32f469::LTDC and 33 more
 template <stdx::ct_string name,
@@ -192,10 +192,10 @@ using ltdc_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
-               groov::field<"rrif", bool, 3, 3>,
-               groov::field<"terrif", bool, 2, 2>,
-               groov::field<"fuif", bool, 1, 1>,
-               groov::field<"lif", bool, 0, 0>>;
+               groov::field<"rrif", common::bit_flag, 3, 3>,
+               groov::field<"terrif", common::bit_flag, 2, 2>,
+               groov::field<"fuif", common::bit_flag, 1, 1>,
+               groov::field<"lif", common::bit_flag, 0, 0>>;
 
 // L1BFCR: stm32f429::LTDC, stm32f439::LTDC, stm32f469::LTDC and 33 more
 template <stdx::ct_string name,
@@ -471,10 +471,10 @@ using ltdc_ltdc_cdsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
-               groov::field<"hsyncs", bool, 3, 3>,
-               groov::field<"vsyncs", bool, 2, 2>,
-               groov::field<"hdes", bool, 1, 1>,
-               groov::field<"vdes", bool, 0, 0>>;
+               groov::field<"hsyncs", common::bit_flag, 3, 3>,
+               groov::field<"vsyncs", common::bit_flag, 2, 2>,
+               groov::field<"hdes", common::bit_flag, 1, 1>,
+               groov::field<"vdes", common::bit_flag, 0, 0>>;
 
 // LTDC_CDSR: stm32h7r::LTDC, stm32h7s::LTDC, stm32n645::LTDC and 15 more
 template <stdx::ct_string name,
@@ -486,10 +486,10 @@ using ltdc_ltdc_cdsr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"hsyncs", bool, 3, 3, common::access::ro>,
-               groov::field<"vsyncs", bool, 2, 2, common::access::ro>,
-               groov::field<"hdes", bool, 1, 1, common::access::ro>,
-               groov::field<"vdes", bool, 0, 0, common::access::ro>>;
+               groov::field<"hsyncs", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"vsyncs", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"hdes", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"vdes", common::bit_flag, 0, 0, common::access::ro>>;
 
 // LTDC_CPSR: stm32h5e4::LTDC, stm32h5e4::LTDC_S, stm32h5e5::LTDC and 5 more
 template <stdx::ct_string name,
@@ -537,8 +537,8 @@ using ltdc_ltdc_edcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"ocyco", bool, 27, 27>,
-               groov::field<"ocysel", bool, 26, 26>,
+               groov::field<"ocyco", common::bit_value, 27, 27>,
+               groov::field<"ocysel", common::bit_value, 26, 26>,
                groov::field<"ocyen", common::bit_enable, 25, 25>,
                groov::field<"reserved0", std::uint32_t, 24, 0, common::access::ro>>;
 
@@ -563,23 +563,23 @@ using ltdc_ltdc_gc1r_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"bma", bool, 31, 31, common::access::ro>,
-               groov::field<"crma", bool, 30, 30, common::access::ro>,
-               groov::field<"stra", bool, 29, 29, common::access::ro>,
-               groov::field<"dwp", bool, 28, 28, common::access::ro>,
-               groov::field<"spp", bool, 27, 27, common::access::ro>,
+               groov::field<"bma", common::bit_flag, 31, 31, common::access::ro>,
+               groov::field<"crma", common::bit_flag, 30, 30, common::access::ro>,
+               groov::field<"stra", common::bit_flag, 29, 29, common::access::ro>,
+               groov::field<"dwp", common::bit_flag, 28, 28, common::access::ro>,
+               groov::field<"spp", common::bit_flag, 27, 27, common::access::ro>,
                groov::field<"reserved3", bool, 26, 26, common::access::ro>,
-               groov::field<"tp", bool, 25, 25, common::access::ro>,
-               groov::field<"lnip", bool, 24, 24, common::access::ro>,
-               groov::field<"bba", bool, 23, 23, common::access::ro>,
-               groov::field<"bcp", bool, 22, 22, common::access::ro>,
-               groov::field<"shra", bool, 21, 21, common::access::ro>,
+               groov::field<"tp", common::bit_flag, 25, 25, common::access::ro>,
+               groov::field<"lnip", common::bit_flag, 24, 24, common::access::ro>,
+               groov::field<"bba", common::bit_flag, 23, 23, common::access::ro>,
+               groov::field<"bcp", common::bit_flag, 22, 22, common::access::ro>,
+               groov::field<"shra", common::bit_flag, 21, 21, common::access::ro>,
                groov::field<"reserved2", bool, 20, 20, common::access::ro>,
                groov::field<"gct", std::uint8_t, 19, 17, common::access::ro>,
                groov::field<"reserved1", bool, 16, 16, common::access::ro>,
                groov::field<"dt", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"reserved0", bool, 13, 13, common::access::ro>,
-               groov::field<"prba", bool, 12, 12, common::access::ro>,
+               groov::field<"prba", common::bit_flag, 12, 12, common::access::ro>,
                groov::field<"wrch", std::uint8_t, 11, 8, common::access::ro>,
                groov::field<"wgch", std::uint8_t, 7, 4, common::access::ro>,
                groov::field<"wbch", std::uint8_t, 3, 0, common::access::ro>>;
@@ -594,20 +594,20 @@ using ltdc_ltdc_gc2r_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"boa", bool, 15, 15, common::access::ro>,
+               groov::field<"boa", common::bit_flag, 15, 15, common::access::ro>,
                groov::field<"reserved0", bool, 14, 14, common::access::ro>,
-               groov::field<"crca", bool, 13, 13, common::access::ro>,
-               groov::field<"sfa", bool, 12, 12, common::access::ro>,
-               groov::field<"sisa", bool, 11, 11, common::access::ro>,
-               groov::field<"rota", bool, 10, 10, common::access::ro>,
-               groov::field<"axiida", bool, 9, 9, common::access::ro>,
-               groov::field<"oca", bool, 8, 8, common::access::ro>,
-               groov::field<"edca", bool, 7, 7, common::access::ro>,
+               groov::field<"crca", common::bit_flag, 13, 13, common::access::ro>,
+               groov::field<"sfa", common::bit_flag, 12, 12, common::access::ro>,
+               groov::field<"sisa", common::bit_flag, 11, 11, common::access::ro>,
+               groov::field<"rota", common::bit_flag, 10, 10, common::access::ro>,
+               groov::field<"axiida", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"oca", common::bit_flag, 8, 8, common::access::ro>,
+               groov::field<"edca", common::bit_flag, 7, 7, common::access::ro>,
                groov::field<"bw", std::uint8_t, 6, 4, common::access::ro>,
-               groov::field<"dpa", bool, 3, 3, common::access::ro>,
-               groov::field<"dva", bool, 2, 2, common::access::ro>,
-               groov::field<"stsa", bool, 1, 1, common::access::ro>,
-               groov::field<"bla", bool, 0, 0, common::access::ro>>;
+               groov::field<"dpa", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"dva", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"stsa", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"bla", common::bit_flag, 0, 0, common::access::ro>>;
 
 // LTDC_GCCR: stm32n645::LTDC, stm32n645::LTDC_S, stm32n647::LTDC and 5 more
 template <stdx::ct_string name,
@@ -634,12 +634,12 @@ using ltdc_ltdc_gcr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"hspol", bool, 31, 31>,
-               groov::field<"vspol", bool, 30, 30>,
-               groov::field<"depol", bool, 29, 29>,
-               groov::field<"pcpol", bool, 28, 28>,
+               groov::field<"hspol", common::bit_value, 31, 31>,
+               groov::field<"vspol", common::bit_value, 30, 30>,
+               groov::field<"depol", common::bit_value, 29, 29>,
+               groov::field<"pcpol", common::bit_value, 28, 28>,
                groov::field<"reserved6", std::uint8_t, 27, 26, common::access::ro>,
-               groov::field<"sfswtr", bool, 25, 25, common::access::wo>,
+               groov::field<"sfswtr", common::bit_value, 25, 25, common::access::wo>,
                groov::field<"sfen", common::bit_enable, 24, 24>,
                groov::field<"reserved5", std::uint8_t, 23, 20, common::access::ro>,
                groov::field<"crcen", common::bit_enable, 19, 19>,
@@ -665,10 +665,10 @@ using ltdc_ltdc_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"crrif", bool, 3, 3, common::access::w1c>,
-               groov::field<"cterrif", bool, 2, 2, common::access::w1c>,
-               groov::field<"cfuif", bool, 1, 1, common::access::w1c>,
-               groov::field<"clif", bool, 0, 0, common::access::w1c>>;
+               groov::field<"crrif", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cterrif", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cfuif", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"clif", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // LTDC_ICR: stm32n645::LTDC, stm32n645::LTDC_S, stm32n647::LTDC and 5 more
 template <stdx::ct_string name,
@@ -680,13 +680,13 @@ using ltdc_ltdc_icr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"ccrcif", bool, 7, 7, common::access::w1c>,
-               groov::field<"cfuif", bool, 6, 6, common::access::w1c>,
+               groov::field<"ccrcif", common::bit_flag, 7, 7, common::access::w1c>,
+               groov::field<"cfuif", common::bit_flag, 6, 6, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 5, 4, common::access::ro>,
-               groov::field<"crrif", bool, 3, 3, common::access::w1c>,
-               groov::field<"cterrif", bool, 2, 2, common::access::w1c>,
-               groov::field<"cfuwif", bool, 1, 1, common::access::w1c>,
-               groov::field<"clif", bool, 0, 0, common::access::w1c>>;
+               groov::field<"crrif", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cterrif", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cfuwif", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"clif", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // LTDC_IER: stm32h5e4::LTDC, stm32h5e4::LTDC_S, stm32h5e5::LTDC and 15 more
 template <stdx::ct_string name,
@@ -731,10 +731,10 @@ using ltdc_ltdc_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
-               groov::field<"rrif", bool, 3, 3>,
-               groov::field<"terrif", bool, 2, 2>,
-               groov::field<"fuif", bool, 1, 1>,
-               groov::field<"lif", bool, 0, 0>>;
+               groov::field<"rrif", common::bit_flag, 3, 3>,
+               groov::field<"terrif", common::bit_flag, 2, 2>,
+               groov::field<"fuif", common::bit_flag, 1, 1>,
+               groov::field<"lif", common::bit_flag, 0, 0>>;
 
 // LTDC_ISR: stm32h7r::LTDC, stm32h7s::LTDC, stm32u599::LTDC and 7 more
 template <stdx::ct_string name,
@@ -746,10 +746,10 @@ using ltdc_ltdc_isr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"rrif", bool, 3, 3, common::access::ro>,
-               groov::field<"terrif", bool, 2, 2, common::access::ro>,
-               groov::field<"fuif", bool, 1, 1, common::access::ro>,
-               groov::field<"lif", bool, 0, 0, common::access::ro>>;
+               groov::field<"rrif", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"terrif", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"fuif", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"lif", common::bit_flag, 0, 0, common::access::ro>>;
 
 // LTDC_ISR: stm32n645::LTDC, stm32n645::LTDC_S, stm32n647::LTDC and 5 more
 template <stdx::ct_string name,
@@ -761,13 +761,13 @@ using ltdc_ltdc_isr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"crcif", bool, 7, 7, common::access::ro>,
-               groov::field<"fuif", bool, 6, 6, common::access::ro>,
+               groov::field<"crcif", common::bit_flag, 7, 7, common::access::ro>,
+               groov::field<"fuif", common::bit_flag, 6, 6, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 5, 4, common::access::ro>,
-               groov::field<"rrif", bool, 3, 3, common::access::ro>,
-               groov::field<"terrif", bool, 2, 2, common::access::ro>,
-               groov::field<"fuwif", bool, 1, 1, common::access::ro>,
-               groov::field<"lif", bool, 0, 0, common::access::ro>>;
+               groov::field<"rrif", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"terrif", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"fuwif", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"lif", common::bit_flag, 0, 0, common::access::ro>>;
 
 // LTDC_L1AFBA0R: stm32n645::LTDC, stm32n645::LTDC_S, stm32n647::LTDC and 5 more
 template <stdx::ct_string name,
@@ -839,7 +839,7 @@ using ltdc_ltdc_l1bfcr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"bor", bool, 16, 16>,
+               groov::field<"bor", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 11, common::access::ro>,
                groov::field<"bf1", std::uint8_t, 10, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
@@ -866,38 +866,38 @@ using ltdc_ltdc_l1c0r_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"argb8888", bool, 31, 31, common::access::ro>,
-               groov::field<"abgr8888", bool, 30, 30, common::access::ro>,
-               groov::field<"rgba8888", bool, 29, 29, common::access::ro>,
-               groov::field<"bgra888", bool, 28, 28, common::access::ro>,
-               groov::field<"rgb565", bool, 27, 27, common::access::ro>,
-               groov::field<"bgr565", bool, 26, 26, common::access::ro>,
-               groov::field<"rgb888", bool, 25, 25, common::access::ro>,
-               groov::field<"ff", bool, 24, 24, common::access::ro>,
-               groov::field<"f11pc", bool, 23, 23, common::access::ro>,
-               groov::field<"f1pc", bool, 22, 22, common::access::ro>,
-               groov::field<"f11c", bool, 21, 21, common::access::ro>,
-               groov::field<"f1c", bool, 20, 20, common::access::ro>,
-               groov::field<"f11p", bool, 19, 19, common::access::ro>,
-               groov::field<"f1p", bool, 18, 18, common::access::ro>,
-               groov::field<"f10", bool, 17, 17, common::access::ro>,
-               groov::field<"f11", bool, 16, 16, common::access::ro>,
-               groov::field<"f21pc", bool, 15, 15, common::access::ro>,
-               groov::field<"f2pc", bool, 14, 14, common::access::ro>,
-               groov::field<"f21c", bool, 13, 13, common::access::ro>,
-               groov::field<"f2c", bool, 12, 12, common::access::ro>,
-               groov::field<"f21p", bool, 11, 11, common::access::ro>,
-               groov::field<"f2p", bool, 10, 10, common::access::ro>,
-               groov::field<"f20", bool, 9, 9, common::access::ro>,
-               groov::field<"f21", bool, 8, 8, common::access::ro>,
-               groov::field<"ckra", bool, 7, 7, common::access::ro>,
-               groov::field<"cluta", bool, 6, 6, common::access::ro>,
-               groov::field<"wina", bool, 5, 5, common::access::ro>,
-               groov::field<"dcp", bool, 4, 4, common::access::ro>,
-               groov::field<"apa", bool, 3, 3, common::access::ro>,
-               groov::field<"cfbpa", bool, 2, 2, common::access::ro>,
-               groov::field<"cfbda", bool, 1, 1, common::access::ro>,
-               groov::field<"ckta", bool, 0, 0, common::access::ro>>;
+               groov::field<"argb8888", common::bit_flag, 31, 31, common::access::ro>,
+               groov::field<"abgr8888", common::bit_flag, 30, 30, common::access::ro>,
+               groov::field<"rgba8888", common::bit_flag, 29, 29, common::access::ro>,
+               groov::field<"bgra888", common::bit_flag, 28, 28, common::access::ro>,
+               groov::field<"rgb565", common::bit_flag, 27, 27, common::access::ro>,
+               groov::field<"bgr565", common::bit_flag, 26, 26, common::access::ro>,
+               groov::field<"rgb888", common::bit_flag, 25, 25, common::access::ro>,
+               groov::field<"ff", common::bit_flag, 24, 24, common::access::ro>,
+               groov::field<"f11pc", common::bit_flag, 23, 23, common::access::ro>,
+               groov::field<"f1pc", common::bit_flag, 22, 22, common::access::ro>,
+               groov::field<"f11c", common::bit_flag, 21, 21, common::access::ro>,
+               groov::field<"f1c", common::bit_flag, 20, 20, common::access::ro>,
+               groov::field<"f11p", common::bit_flag, 19, 19, common::access::ro>,
+               groov::field<"f1p", common::bit_flag, 18, 18, common::access::ro>,
+               groov::field<"f10", common::bit_flag, 17, 17, common::access::ro>,
+               groov::field<"f11", common::bit_flag, 16, 16, common::access::ro>,
+               groov::field<"f21pc", common::bit_flag, 15, 15, common::access::ro>,
+               groov::field<"f2pc", common::bit_flag, 14, 14, common::access::ro>,
+               groov::field<"f21c", common::bit_flag, 13, 13, common::access::ro>,
+               groov::field<"f2c", common::bit_flag, 12, 12, common::access::ro>,
+               groov::field<"f21p", common::bit_flag, 11, 11, common::access::ro>,
+               groov::field<"f2p", common::bit_flag, 10, 10, common::access::ro>,
+               groov::field<"f20", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"f21", common::bit_flag, 8, 8, common::access::ro>,
+               groov::field<"ckra", common::bit_flag, 7, 7, common::access::ro>,
+               groov::field<"cluta", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"wina", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"dcp", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"apa", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"cfbpa", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"cfbda", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"ckta", common::bit_flag, 0, 0, common::access::ro>>;
 
 // LTDC_L1C1R: stm32n645::LTDC, stm32n645::LTDC_S, stm32n647::LTDC and 5 more
 template <stdx::ct_string name,
@@ -908,11 +908,11 @@ using ltdc_ltdc_l1c1r_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"sca", bool, 31, 31>,
+               groov::field<"sca", common::bit_value, 31, 31>,
                groov::field<"reserved0", std::uint32_t, 30, 3, common::access::ro>,
-               groov::field<"yfpa", bool, 2, 2>,
-               groov::field<"yspa", bool, 1, 1>,
-               groov::field<"yia", bool, 0, 0, common::access::wo>>;
+               groov::field<"yfpa", common::bit_value, 2, 2>,
+               groov::field<"yspa", common::bit_value, 1, 1>,
+               groov::field<"yia", common::bit_value, 0, 0, common::access::wo>>;
 
 // LTDC_L1CACR: stm32h5e4::LTDC, stm32h5e4::LTDC_S, stm32h5e5::LTDC and 23 more
 template <stdx::ct_string name,
@@ -1146,9 +1146,9 @@ using ltdc_ltdc_l1pcr_v0_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"yren", common::bit_enable, 9, 9>,
-               groov::field<"of", bool, 8, 8>,
-               groov::field<"cbf", bool, 7, 7>,
-               groov::field<"yf", bool, 6, 6>,
+               groov::field<"of", common::bit_value, 8, 8>,
+               groov::field<"cbf", common::bit_value, 7, 7>,
+               groov::field<"yf", common::bit_value, 6, 6>,
                groov::field<"ycm", std::uint8_t, 5, 4>,
                groov::field<"ycen", common::bit_enable, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
@@ -1175,9 +1175,9 @@ using ltdc_ltdc_l1rcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"grmsk", bool, 2, 2>,
-               groov::field<"vbr", bool, 1, 1>,
-               groov::field<"imr", bool, 0, 0, common::access::wo>>;
+               groov::field<"grmsk", common::bit_value, 2, 2>,
+               groov::field<"vbr", common::bit_value, 1, 1>,
+               groov::field<"imr", common::bit_value, 0, 0, common::access::wo>>;
 
 // LTDC_L1WHPCR: stm32h5e4::LTDC, stm32h5e4::LTDC_S, stm32h5e5::LTDC and 15 more
 template <stdx::ct_string name,
@@ -1265,8 +1265,8 @@ using ltdc_ltdc_srcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"vbr", bool, 1, 1>,
-               groov::field<"imr", bool, 0, 0>>;
+               groov::field<"vbr", common::bit_value, 1, 1>,
+               groov::field<"imr", common::bit_value, 0, 0>>;
 
 // LTDC_SSCR: stm32h5e4::LTDC, stm32h5e4::LTDC_S, stm32h5e5::LTDC and 15 more
 template <stdx::ct_string name,
@@ -1330,8 +1330,8 @@ using ltdc_srcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"vbr", bool, 1, 1>,
-               groov::field<"imr", bool, 0, 0>>;
+               groov::field<"vbr", common::bit_value, 1, 1>,
+               groov::field<"imr", common::bit_value, 0, 0>>;
 
 // SSCR: stm32f429::LTDC, stm32f439::LTDC, stm32f469::LTDC and 1 more
 template <stdx::ct_string name,

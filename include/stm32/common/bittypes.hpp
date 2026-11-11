@@ -5,6 +5,20 @@
 namespace erworks::stm32::common {
 
 // NOLINTBEGIN(*-identifier-naming)
+// Every 1-bit field but a reserved one has an enum type. bit_flag is a status
+// flag, bit_value a bit with no clearer meaning.
+enum class bit_flag : bool {
+  CLEAR = false,
+  SET   = true,
+  zero  = false,
+  one   = true,
+};
+
+enum class bit_value : bool {
+  zero = false,
+  one  = true,
+};
+
 // ENABLE/DISABLE are the names groov::enable and groov::disable look for.
 enum class bit_enable : bool {
   ENABLE  = true,

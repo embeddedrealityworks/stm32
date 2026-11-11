@@ -15,9 +15,9 @@ using usbphyc_ldo_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"ldo_disable", bool, 2, 2>,
-               groov::field<"ldo_status", bool, 1, 1, common::access::ro>,
-               groov::field<"ldo_used", bool, 0, 0, common::access::ro>>;
+               groov::field<"ldo_disable", common::bit_value, 2, 2>,
+               groov::field<"ldo_status", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"ldo_used", common::bit_flag, 0, 0, common::access::ro>>;
 
 // PLL1: stm32f730::USBPHYC
 template <stdx::ct_string name,
@@ -42,23 +42,23 @@ using usbphyc_tune_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"sqlbyp", bool, 23, 23>,
-               groov::field<"shtcctctlprot", bool, 22, 22>,
+               groov::field<"sqlbyp", common::bit_value, 23, 23>,
+               groov::field<"shtcctctlprot", common::bit_value, 22, 22>,
                groov::field<"hsrxoff", std::uint8_t, 21, 20>,
-               groov::field<"hsfallpreem", bool, 19, 19>,
-               groov::field<"stagsel", bool, 18, 18>,
+               groov::field<"hsfallpreem", common::bit_value, 19, 19>,
+               groov::field<"stagsel", common::bit_value, 18, 18>,
                groov::field<"hdrxgneqen", common::bit_enable, 17, 17>,
                groov::field<"sqlchctl", std::uint8_t, 16, 15>,
                groov::field<"hsdrvchkztrm", std::uint8_t, 14, 13>,
                groov::field<"hsdrvchkitrm", std::uint8_t, 12, 9>,
-               groov::field<"hsdrvrfred", bool, 8, 8>,
-               groov::field<"fsdrvrfadj", bool, 7, 7>,
-               groov::field<"hsdrvcurincr", bool, 6, 6>,
-               groov::field<"hsdrvdclev", bool, 5, 5>,
-               groov::field<"hsdrvdccur", bool, 4, 4>,
-               groov::field<"hsdrvslew", bool, 3, 3>,
+               groov::field<"hsdrvrfred", common::bit_value, 8, 8>,
+               groov::field<"fsdrvrfadj", common::bit_value, 7, 7>,
+               groov::field<"hsdrvcurincr", common::bit_value, 6, 6>,
+               groov::field<"hsdrvdclev", common::bit_value, 5, 5>,
+               groov::field<"hsdrvdccur", common::bit_value, 4, 4>,
+               groov::field<"hsdrvslew", common::bit_value, 3, 3>,
                groov::field<"lfscapen", common::bit_enable, 2, 2>,
-               groov::field<"incurrint", bool, 1, 1>,
+               groov::field<"incurrint", common::bit_value, 1, 1>,
                groov::field<"incurren", common::bit_enable, 0, 0>>;
 
 } // namespace erworks::stm32::registers

@@ -68,7 +68,7 @@ using radio_control_radio_control_irq_enable_v0_tt =
                groov::field<"reserved1", std::uint32_t, 31, 14, common::access::ro>,
                groov::field<"radio_fsm_irq_mask", std::uint8_t, 13, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-               groov::field<"slow_clk_irq_mask", bool, 0, 0>>;
+               groov::field<"slow_clk_irq_mask", common::bit_value, 0, 0>>;
 
 // RADIO_CONTROL_IRQ_STATUS: stm32wb05::RADIO_CONTROL_REG, stm32wb06::RADIO_CONTROL, stm32wb07::RADIO_CONTROL and 1 more
 template <stdx::ct_string name,
@@ -82,6 +82,6 @@ using radio_control_radio_control_irq_status_v0_tt =
                groov::field<"reserved1", std::uint32_t, 31, 14, common::access::ro>,
                groov::field<"radio_fsm_irq", std::uint8_t, 13, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-               groov::field<"slow_clk_irq", bool, 0, 0>>;
+               groov::field<"slow_clk_irq", common::bit_value, 0, 0>>;
 
 } // namespace erworks::stm32::registers

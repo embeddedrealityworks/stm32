@@ -15,11 +15,11 @@ using pwr_c2cr1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"ewkup802", bool, 15, 15>,
-               groov::field<"bleewkup", bool, 14, 14>,
+               groov::field<"ewkup802", common::bit_value, 15, 15>,
+               groov::field<"bleewkup", common::bit_value, 14, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 6, common::access::ro>,
-               groov::field<"fpds", bool, 5, 5>,
-               groov::field<"fpdr", bool, 4, 4>,
+               groov::field<"fpds", common::bit_value, 5, 5>,
+               groov::field<"fpdr", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
@@ -33,10 +33,10 @@ using pwr_c2cr1_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"bleewkup", bool, 14, 14>,
+               groov::field<"bleewkup", common::bit_value, 14, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 6, common::access::ro>,
-               groov::field<"fpds", bool, 5, 5>,
-               groov::field<"fpdr", bool, 4, 4>,
+               groov::field<"fpds", common::bit_value, 5, 5>,
+               groov::field<"fpdr", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
@@ -50,8 +50,8 @@ using pwr_c2cr1_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"fpds", bool, 5, 5>,
-               groov::field<"fpdr", bool, 4, 4>,
+               groov::field<"fpds", common::bit_value, 5, 5>,
+               groov::field<"fpdr", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
@@ -65,18 +65,18 @@ using pwr_c2cr3_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"eiwul", bool, 15, 15>,
+               groov::field<"eiwul", common::bit_value, 15, 15>,
                groov::field<"reserved2", std::uint8_t, 14, 13, common::access::ro>,
-               groov::field<"apc", bool, 12, 12>,
+               groov::field<"apc", common::bit_value, 12, 12>,
                groov::field<"reserved1", bool, 11, 11, common::access::ro>,
-               groov::field<"e802wup", bool, 10, 10>,
-               groov::field<"eblewup", bool, 9, 9>,
+               groov::field<"e802wup", common::bit_value, 10, 10>,
+               groov::field<"eblewup", common::bit_value, 9, 9>,
                groov::field<"reserved0", std::uint8_t, 8, 5, common::access::ro>,
-               groov::field<"ewup5", bool, 4, 4>,
-               groov::field<"ewup4", bool, 3, 3>,
-               groov::field<"ewup3", bool, 2, 2>,
-               groov::field<"ewup2", bool, 1, 1>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup5", common::bit_value, 4, 4>,
+               groov::field<"ewup4", common::bit_value, 3, 3>,
+               groov::field<"ewup3", common::bit_value, 2, 2>,
+               groov::field<"ewup2", common::bit_value, 1, 1>,
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // C2CR3: stm32wb15_cm4::PWR
 template <stdx::ct_string name,
@@ -88,15 +88,15 @@ using pwr_c2cr3_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"eiwul", bool, 15, 15>,
+               groov::field<"eiwul", common::bit_value, 15, 15>,
                groov::field<"reserved3", std::uint8_t, 14, 13, common::access::ro>,
-               groov::field<"apc", bool, 12, 12>,
+               groov::field<"apc", common::bit_value, 12, 12>,
                groov::field<"reserved2", std::uint8_t, 11, 10, common::access::ro>,
-               groov::field<"eblewup", bool, 9, 9>,
+               groov::field<"eblewup", common::bit_value, 9, 9>,
                groov::field<"reserved1", std::uint8_t, 8, 4, common::access::ro>,
-               groov::field<"ewup4", bool, 3, 3>,
+               groov::field<"ewup4", common::bit_value, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // C2CR3: stm32wl5x_cm0p::PWR, stm32wl5x_cm4::PWR
 template <stdx::ct_string name,
@@ -108,18 +108,18 @@ using pwr_c2cr3_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"eiwul", bool, 15, 15>,
+               groov::field<"eiwul", common::bit_value, 15, 15>,
                groov::field<"reserved3", bool, 14, 14, common::access::ro>,
-               groov::field<"ewrfirq", bool, 13, 13>,
+               groov::field<"ewrfirq", common::bit_value, 13, 13>,
                groov::field<"reserved2", bool, 12, 12, common::access::ro>,
-               groov::field<"ewrfbusy", bool, 11, 11>,
-               groov::field<"apc", bool, 10, 10>,
+               groov::field<"ewrfbusy", common::bit_value, 11, 11>,
+               groov::field<"apc", common::bit_value, 10, 10>,
                groov::field<"reserved1", bool, 9, 9, common::access::ro>,
-               groov::field<"ewpvd", bool, 8, 8>,
+               groov::field<"ewpvd", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
-               groov::field<"ewup3", bool, 2, 2>,
-               groov::field<"ewup2", bool, 1, 1>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup3", common::bit_value, 2, 2>,
+               groov::field<"ewup2", common::bit_value, 1, 1>,
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // CPUCR: stm32h723::PWR, stm32h725::PWR, stm32h730::PWR and 15 more
 template <stdx::ct_string name,
@@ -131,17 +131,17 @@ using pwr_cpucr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"run_d3", bool, 11, 11>,
+               groov::field<"run_d3", common::bit_value, 11, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"cssf", bool, 9, 9>,
-               groov::field<"sbf_d2", bool, 8, 8, common::access::ro>,
-               groov::field<"sbf_d1", bool, 7, 7, common::access::ro>,
-               groov::field<"sbf", bool, 6, 6, common::access::ro>,
-               groov::field<"stopf", bool, 5, 5, common::access::ro>,
+               groov::field<"cssf", common::bit_value, 9, 9>,
+               groov::field<"sbf_d2", common::bit_flag, 8, 8, common::access::ro>,
+               groov::field<"sbf_d1", common::bit_flag, 7, 7, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"stopf", common::bit_flag, 5, 5, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
-               groov::field<"pdds_d3", bool, 2, 2>,
-               groov::field<"pdds_d2", bool, 1, 1>,
-               groov::field<"pdds_d1", bool, 0, 0>>;
+               groov::field<"pdds_d3", common::bit_value, 2, 2>,
+               groov::field<"pdds_d2", common::bit_value, 1, 1>,
+               groov::field<"pdds_d1", common::bit_value, 0, 0>>;
 
 // CR: stm32f0x0::PWR
 template <stdx::ct_string name,
@@ -153,12 +153,12 @@ using pwr_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"csbf", bool, 3, 3>,
-               groov::field<"cwuf", bool, 2, 2>,
-               groov::field<"pdds", bool, 1, 1>,
-               groov::field<"lpds", bool, 0, 0>>;
+               groov::field<"csbf", common::bit_value, 3, 3>,
+               groov::field<"cwuf", common::bit_value, 2, 2>,
+               groov::field<"pdds", common::bit_value, 1, 1>,
+               groov::field<"lpds", common::bit_value, 0, 0>>;
 
 // CR: stm32f0x1::PWR, stm32f0x2::PWR, stm32f0x8::PWR and 8 more
 template <stdx::ct_string name,
@@ -170,13 +170,13 @@ using pwr_cr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"pls", std::uint8_t, 7, 5>,
                groov::field<"pvde", common::bit_enable, 4, 4>,
-               groov::field<"csbf", bool, 3, 3>,
-               groov::field<"cwuf", bool, 2, 2>,
-               groov::field<"pdds", bool, 1, 1>,
-               groov::field<"lpds", bool, 0, 0>>;
+               groov::field<"csbf", common::bit_value, 3, 3>,
+               groov::field<"cwuf", common::bit_value, 2, 2>,
+               groov::field<"pdds", common::bit_value, 1, 1>,
+               groov::field<"lpds", common::bit_value, 0, 0>>;
 
 // CR: stm32f215::PWR, stm32f217::PWR, stm32f405::PWR and 1 more
 template <stdx::ct_string name,
@@ -188,14 +188,14 @@ using pwr_cr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"fpds", bool, 9, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"fpds", common::bit_value, 9, 9>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"pls", std::uint8_t, 7, 5>,
                groov::field<"pvde", common::bit_enable, 4, 4>,
-               groov::field<"csbf", bool, 3, 3>,
-               groov::field<"cwuf", bool, 2, 2>,
-               groov::field<"pdds", bool, 1, 1>,
-               groov::field<"lpds", bool, 0, 0>>;
+               groov::field<"csbf", common::bit_value, 3, 3>,
+               groov::field<"cwuf", common::bit_value, 2, 2>,
+               groov::field<"pdds", common::bit_value, 1, 1>,
+               groov::field<"lpds", common::bit_value, 0, 0>>;
 
 // CR: stm32f301::PWR, stm32f373::PWR, stm32f3x8::PWR
 template <stdx::ct_string name,
@@ -207,16 +207,16 @@ using pwr_cr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"ensd3", bool, 11, 11>,
-               groov::field<"ensd2", bool, 10, 10>,
-               groov::field<"ensd1", bool, 9, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"ensd3", common::bit_value, 11, 11>,
+               groov::field<"ensd2", common::bit_value, 10, 10>,
+               groov::field<"ensd1", common::bit_value, 9, 9>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"pls", std::uint8_t, 7, 5>,
                groov::field<"pvde", common::bit_enable, 4, 4>,
-               groov::field<"csbf", bool, 3, 3>,
-               groov::field<"cwuf", bool, 2, 2>,
-               groov::field<"pdds", bool, 1, 1>,
-               groov::field<"lpds", bool, 0, 0>>;
+               groov::field<"csbf", common::bit_value, 3, 3>,
+               groov::field<"cwuf", common::bit_value, 2, 2>,
+               groov::field<"pdds", common::bit_value, 1, 1>,
+               groov::field<"lpds", common::bit_value, 0, 0>>;
 
 // CR: stm32f401::PWR, stm32f410::PWR, stm32f411::PWR and 3 more
 template <stdx::ct_string name,
@@ -229,16 +229,16 @@ using pwr_cr_v4_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"vos", std::uint8_t, 15, 14>,
-               groov::field<"adcdc1", bool, 13, 13>,
+               groov::field<"adcdc1", common::bit_value, 13, 13>,
                groov::field<"reserved0", std::uint8_t, 12, 10, common::access::ro>,
-               groov::field<"fpds", bool, 9, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"fpds", common::bit_value, 9, 9>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"pls", std::uint8_t, 7, 5>,
                groov::field<"pvde", common::bit_enable, 4, 4>,
-               groov::field<"csbf", bool, 3, 3>,
-               groov::field<"cwuf", bool, 2, 2>,
-               groov::field<"pdds", bool, 1, 1>,
-               groov::field<"lpds", bool, 0, 0>>;
+               groov::field<"csbf", common::bit_value, 3, 3>,
+               groov::field<"cwuf", common::bit_value, 2, 2>,
+               groov::field<"pdds", common::bit_value, 1, 1>,
+               groov::field<"lpds", common::bit_value, 0, 0>>;
 
 // CR: stm32f415::PWR, stm32f417::PWR, stm32f429::PWR and 4 more
 template <stdx::ct_string name,
@@ -255,16 +255,16 @@ using pwr_cr_v5_tt =
                groov::field<"oden", common::bit_enable, 16, 16>,
                groov::field<"vos", std::uint8_t, 15, 14>,
                groov::field<"reserved0", std::uint8_t, 13, 12, common::access::ro>,
-               groov::field<"mrlvds", bool, 11, 11>,
-               groov::field<"lplvds", bool, 10, 10>,
-               groov::field<"fpds", bool, 9, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"mrlvds", common::bit_value, 11, 11>,
+               groov::field<"lplvds", common::bit_value, 10, 10>,
+               groov::field<"fpds", common::bit_value, 9, 9>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"pls", std::uint8_t, 7, 5>,
                groov::field<"pvde", common::bit_enable, 4, 4>,
-               groov::field<"csbf", bool, 3, 3>,
-               groov::field<"cwuf", bool, 2, 2>,
-               groov::field<"pdds", bool, 1, 1>,
-               groov::field<"lpds", bool, 0, 0>>;
+               groov::field<"csbf", common::bit_value, 3, 3>,
+               groov::field<"cwuf", common::bit_value, 2, 2>,
+               groov::field<"pdds", common::bit_value, 1, 1>,
+               groov::field<"lpds", common::bit_value, 0, 0>>;
 
 // CR: stm32f427::PWR
 template <stdx::ct_string name,
@@ -280,18 +280,18 @@ using pwr_cr_v6_tt =
                groov::field<"odswen", common::bit_enable, 17, 17>,
                groov::field<"oden", common::bit_enable, 16, 16>,
                groov::field<"vos", std::uint8_t, 15, 14>,
-               groov::field<"adcdc1", bool, 13, 13>,
+               groov::field<"adcdc1", common::bit_value, 13, 13>,
                groov::field<"reserved0", bool, 12, 12, common::access::ro>,
-               groov::field<"mrlvds", bool, 11, 11>,
-               groov::field<"lplvds", bool, 10, 10>,
-               groov::field<"fpds", bool, 9, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"mrlvds", common::bit_value, 11, 11>,
+               groov::field<"lplvds", common::bit_value, 10, 10>,
+               groov::field<"fpds", common::bit_value, 9, 9>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"pls", std::uint8_t, 7, 5>,
                groov::field<"pvde", common::bit_enable, 4, 4>,
-               groov::field<"csbf", bool, 3, 3>,
-               groov::field<"cwuf", bool, 2, 2>,
-               groov::field<"pdds", bool, 1, 1>,
-               groov::field<"lpds", bool, 0, 0>>;
+               groov::field<"csbf", common::bit_value, 3, 3>,
+               groov::field<"cwuf", common::bit_value, 2, 2>,
+               groov::field<"pdds", common::bit_value, 1, 1>,
+               groov::field<"lpds", common::bit_value, 0, 0>>;
 
 // CR: stm32f446::PWR
 template <stdx::ct_string name,
@@ -303,24 +303,24 @@ using pwr_cr_v7_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 22, common::access::ro>,
-               groov::field<"fissr", bool, 21, 21>,
-               groov::field<"fmssr", bool, 20, 20>,
+               groov::field<"fissr", common::bit_value, 21, 21>,
+               groov::field<"fmssr", common::bit_value, 20, 20>,
                groov::field<"uden", std::uint8_t, 19, 18>,
                groov::field<"odswen", common::bit_enable, 17, 17>,
                groov::field<"oden", common::bit_enable, 16, 16>,
                groov::field<"vos", std::uint8_t, 15, 14>,
-               groov::field<"adcdc1", bool, 13, 13>,
+               groov::field<"adcdc1", common::bit_value, 13, 13>,
                groov::field<"reserved0", bool, 12, 12, common::access::ro>,
-               groov::field<"mrlvds", bool, 11, 11>,
-               groov::field<"lplvds", bool, 10, 10>,
-               groov::field<"fpds", bool, 9, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"mrlvds", common::bit_value, 11, 11>,
+               groov::field<"lplvds", common::bit_value, 10, 10>,
+               groov::field<"fpds", common::bit_value, 9, 9>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"pls", std::uint8_t, 7, 5>,
                groov::field<"pvde", common::bit_enable, 4, 4>,
-               groov::field<"csbf", bool, 3, 3>,
-               groov::field<"cwuf", bool, 2, 2>,
-               groov::field<"pdds", bool, 1, 1>,
-               groov::field<"lpds", bool, 0, 0>>;
+               groov::field<"csbf", common::bit_value, 3, 3>,
+               groov::field<"cwuf", common::bit_value, 2, 2>,
+               groov::field<"pdds", common::bit_value, 1, 1>,
+               groov::field<"lpds", common::bit_value, 0, 0>>;
 
 // CR: stm32l052::PWR, stm32l053::PWR, stm32l062::PWR and 3 more
 template <stdx::ct_string name,
@@ -332,18 +332,18 @@ using pwr_cr_v8_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"lprun", bool, 14, 14>,
-               groov::field<"ds_ee_koff", bool, 13, 13>,
+               groov::field<"lprun", common::bit_value, 14, 14>,
+               groov::field<"ds_ee_koff", common::bit_value, 13, 13>,
                groov::field<"vos", std::uint8_t, 12, 11>,
-               groov::field<"fwu", bool, 10, 10>,
-               groov::field<"ulp", bool, 9, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"fwu", common::bit_value, 10, 10>,
+               groov::field<"ulp", common::bit_value, 9, 9>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"pls", std::uint8_t, 7, 5>,
                groov::field<"pvde", common::bit_enable, 4, 4>,
-               groov::field<"csbf", bool, 3, 3>,
-               groov::field<"cwuf", bool, 2, 2>,
-               groov::field<"pdds", bool, 1, 1>,
-               groov::field<"lpsdsr", bool, 0, 0>>;
+               groov::field<"csbf", common::bit_value, 3, 3>,
+               groov::field<"cwuf", common::bit_value, 2, 2>,
+               groov::field<"pdds", common::bit_value, 1, 1>,
+               groov::field<"lpsdsr", common::bit_value, 0, 0>>;
 
 // CR: stm32l0x0::PWR
 template <stdx::ct_string name,
@@ -355,19 +355,19 @@ using pwr_cr_v9_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"lpds", bool, 16, 16>,
+               groov::field<"lpds", common::bit_value, 16, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
-               groov::field<"lprun", bool, 14, 14>,
-               groov::field<"ds_ee_koff", bool, 13, 13>,
+               groov::field<"lprun", common::bit_value, 14, 14>,
+               groov::field<"ds_ee_koff", common::bit_value, 13, 13>,
                groov::field<"vos", std::uint8_t, 12, 11>,
-               groov::field<"fwu", bool, 10, 10>,
-               groov::field<"ulp", bool, 9, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"fwu", common::bit_value, 10, 10>,
+               groov::field<"ulp", common::bit_value, 9, 9>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"csbf", bool, 3, 3>,
-               groov::field<"cwuf", bool, 2, 2>,
-               groov::field<"pdds", bool, 1, 1>,
-               groov::field<"lpsdsr", bool, 0, 0>>;
+               groov::field<"csbf", common::bit_value, 3, 3>,
+               groov::field<"cwuf", common::bit_value, 2, 2>,
+               groov::field<"pdds", common::bit_value, 1, 1>,
+               groov::field<"lpsdsr", common::bit_value, 0, 0>>;
 
 // CR: stm32l0x1::PWR
 template <stdx::ct_string name,
@@ -379,20 +379,20 @@ using pwr_cr_va_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"lpds", bool, 16, 16>,
+               groov::field<"lpds", common::bit_value, 16, 16>,
                groov::field<"reserved0", bool, 15, 15, common::access::ro>,
-               groov::field<"lprun", bool, 14, 14>,
-               groov::field<"ds_ee_koff", bool, 13, 13>,
+               groov::field<"lprun", common::bit_value, 14, 14>,
+               groov::field<"ds_ee_koff", common::bit_value, 13, 13>,
                groov::field<"vos", std::uint8_t, 12, 11>,
-               groov::field<"fwu", bool, 10, 10>,
-               groov::field<"ulp", bool, 9, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"fwu", common::bit_value, 10, 10>,
+               groov::field<"ulp", common::bit_value, 9, 9>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"pls", std::uint8_t, 7, 5>,
                groov::field<"pvde", common::bit_enable, 4, 4>,
-               groov::field<"csbf", bool, 3, 3>,
-               groov::field<"cwuf", bool, 2, 2>,
-               groov::field<"pdds", bool, 1, 1>,
-               groov::field<"lpsdsr", bool, 0, 0>>;
+               groov::field<"csbf", common::bit_value, 3, 3>,
+               groov::field<"cwuf", common::bit_value, 2, 2>,
+               groov::field<"pdds", common::bit_value, 1, 1>,
+               groov::field<"lpsdsr", common::bit_value, 0, 0>>;
 
 // CR: stm32l100::PWR, stm32l151::PWR, stm32l152::PWR and 1 more
 template <stdx::ct_string name,
@@ -404,18 +404,18 @@ using pwr_cr_vb_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"lprun", bool, 14, 14>,
+               groov::field<"lprun", common::bit_value, 14, 14>,
                groov::field<"reserved0", bool, 13, 13, common::access::ro>,
                groov::field<"vos", std::uint8_t, 12, 11>,
-               groov::field<"fwu", bool, 10, 10>,
-               groov::field<"ulp", bool, 9, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"fwu", common::bit_value, 10, 10>,
+               groov::field<"ulp", common::bit_value, 9, 9>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"pls", std::uint8_t, 7, 5>,
                groov::field<"pvde", common::bit_enable, 4, 4>,
-               groov::field<"csbf", bool, 3, 3>,
-               groov::field<"cwuf", bool, 2, 2>,
-               groov::field<"pdds", bool, 1, 1>,
-               groov::field<"lpsdsr", bool, 0, 0>>;
+               groov::field<"csbf", common::bit_value, 3, 3>,
+               groov::field<"cwuf", common::bit_value, 2, 2>,
+               groov::field<"pdds", common::bit_value, 1, 1>,
+               groov::field<"lpsdsr", common::bit_value, 0, 0>>;
 
 // CR1: stm32f722::PWR, stm32f723::PWR, stm32f730::PWR and 13 more
 template <stdx::ct_string name,
@@ -431,18 +431,18 @@ using pwr_cr1_v0_tt =
                groov::field<"odswen", common::bit_enable, 17, 17>,
                groov::field<"oden", common::bit_enable, 16, 16>,
                groov::field<"vos", std::uint8_t, 15, 14>,
-               groov::field<"adcdc1", bool, 13, 13>,
+               groov::field<"adcdc1", common::bit_value, 13, 13>,
                groov::field<"reserved1", bool, 12, 12, common::access::ro>,
-               groov::field<"mruds", bool, 11, 11>,
-               groov::field<"lpuds", bool, 10, 10>,
-               groov::field<"fpds", bool, 9, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"mruds", common::bit_value, 11, 11>,
+               groov::field<"lpuds", common::bit_value, 10, 10>,
+               groov::field<"fpds", common::bit_value, 9, 9>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"pls", std::uint8_t, 7, 5>,
                groov::field<"pvde", common::bit_enable, 4, 4>,
-               groov::field<"csbf", bool, 3, 3>,
+               groov::field<"csbf", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"pdds", bool, 1, 1>,
-               groov::field<"lpds", bool, 0, 0>>;
+               groov::field<"pdds", common::bit_value, 1, 1>,
+               groov::field<"lpds", common::bit_value, 0, 0>>;
 
 // CR1: stm32g030::PWR, stm32g031::PWR, stm32g041::PWR and 9 more
 template <stdx::ct_string name,
@@ -454,14 +454,14 @@ using pwr_cr1_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"lpr", bool, 14, 14>,
+               groov::field<"lpr", common::bit_value, 14, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 11, common::access::ro>,
                groov::field<"vos", std::uint8_t, 10, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"fpd_lpslp", bool, 5, 5>,
-               groov::field<"fpd_lprun", bool, 4, 4>,
-               groov::field<"fpd_stop", bool, 3, 3>,
+               groov::field<"fpd_lpslp", common::bit_value, 5, 5>,
+               groov::field<"fpd_lprun", common::bit_value, 4, 4>,
+               groov::field<"fpd_stop", common::bit_value, 3, 3>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
 // CR1: stm32h723::PWR, stm32h725::PWR, stm32h730::PWR and 15 more
@@ -478,12 +478,12 @@ using pwr_cr1_v2_tt =
                groov::field<"avden", common::bit_enable, 16, 16>,
                groov::field<"svos", std::uint8_t, 15, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 10, common::access::ro>,
-               groov::field<"flps", bool, 9, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"flps", common::bit_value, 9, 9>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"pls", std::uint8_t, 7, 5>,
                groov::field<"pvde", common::bit_enable, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"lpds", bool, 0, 0>>;
+               groov::field<"lpds", common::bit_value, 0, 0>>;
 
 // CR1: stm32l412::PWR, stm32l422::PWR, stm32l431::PWR and 17 more
 template <stdx::ct_string name,
@@ -495,10 +495,10 @@ using pwr_cr1_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"lpr", bool, 14, 14>,
+               groov::field<"lpr", common::bit_value, 14, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 11, common::access::ro>,
                groov::field<"vos", std::uint8_t, 10, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
@@ -512,13 +512,13 @@ using pwr_cr1_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"lpr", bool, 14, 14>,
+               groov::field<"lpr", common::bit_value, 14, 14>,
                groov::field<"reserved2", std::uint8_t, 13, 11, common::access::ro>,
                groov::field<"vos", std::uint8_t, 10, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"fpds", bool, 5, 5>,
-               groov::field<"fpdr", bool, 4, 4>,
+               groov::field<"fpds", common::bit_value, 5, 5>,
+               groov::field<"fpdr", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
@@ -532,12 +532,12 @@ using pwr_cr1_v5_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"lpr", bool, 14, 14>,
+               groov::field<"lpr", common::bit_value, 14, 14>,
                groov::field<"reserved2", std::uint8_t, 13, 9, common::access::ro>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"fpds", bool, 5, 5>,
-               groov::field<"fpdr", bool, 4, 4>,
+               groov::field<"fpds", common::bit_value, 5, 5>,
+               groov::field<"fpdr", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
@@ -551,14 +551,14 @@ using pwr_cr1_v6_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"lpr", bool, 14, 14>,
+               groov::field<"lpr", common::bit_value, 14, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 11, common::access::ro>,
                groov::field<"vos", std::uint8_t, 10, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"fpds", bool, 5, 5>,
-               groov::field<"fpdr", bool, 4, 4>,
-               groov::field<"subghzspinsssel", bool, 3, 3>,
+               groov::field<"fpds", common::bit_value, 5, 5>,
+               groov::field<"fpdr", common::bit_value, 4, 4>,
+               groov::field<"subghzspinsssel", common::bit_value, 3, 3>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
 // CR2: stm32f722::PWR, stm32f723::PWR, stm32f730::PWR and 13 more
@@ -571,19 +571,19 @@ using pwr_cr2_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"wupp6", bool, 13, 13>,
-               groov::field<"wupp5", bool, 12, 12>,
-               groov::field<"wupp4", bool, 11, 11>,
-               groov::field<"wupp3", bool, 10, 10>,
-               groov::field<"wupp2", bool, 9, 9>,
-               groov::field<"wupp1", bool, 8, 8>,
+               groov::field<"wupp6", common::bit_value, 13, 13>,
+               groov::field<"wupp5", common::bit_value, 12, 12>,
+               groov::field<"wupp4", common::bit_value, 11, 11>,
+               groov::field<"wupp3", common::bit_value, 10, 10>,
+               groov::field<"wupp2", common::bit_value, 9, 9>,
+               groov::field<"wupp1", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"cwupf6", bool, 5, 5, common::access::ro>,
-               groov::field<"cwupf5", bool, 4, 4, common::access::ro>,
-               groov::field<"cwupf4", bool, 3, 3, common::access::ro>,
-               groov::field<"cwupf3", bool, 2, 2, common::access::ro>,
-               groov::field<"cwupf2", bool, 1, 1, common::access::ro>,
-               groov::field<"cwupf1", bool, 0, 0, common::access::ro>>;
+               groov::field<"cwupf6", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"cwupf5", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"cwupf4", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"cwupf3", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"cwupf2", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"cwupf1", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CR2: stm32g030::PWR, stm32g050::PWR, stm32g070::PWR and 1 more
 template <stdx::ct_string name,
@@ -595,7 +595,7 @@ using pwr_cr2_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"usv", bool, 10, 10>,
+               groov::field<"usv", common::bit_value, 10, 10>,
                groov::field<"reserved0", std::uint16_t, 9, 0, common::access::ro>>;
 
 // CR2: stm32g031::PWR, stm32g041::PWR, stm32g051::PWR and 4 more
@@ -608,10 +608,10 @@ using pwr_cr2_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"usv", bool, 10, 10>,
-               groov::field<"iosv", bool, 9, 9>,
-               groov::field<"pvmenusb", bool, 8, 8>,
-               groov::field<"pvmendac", bool, 7, 7>,
+               groov::field<"usv", common::bit_value, 10, 10>,
+               groov::field<"iosv", common::bit_value, 9, 9>,
+               groov::field<"pvmenusb", common::bit_value, 8, 8>,
+               groov::field<"pvmendac", common::bit_value, 7, 7>,
                groov::field<"pvdrt", std::uint8_t, 6, 4>,
                groov::field<"pvdft", std::uint8_t, 3, 1>,
                groov::field<"pvde", common::bit_enable, 0, 0>>;
@@ -640,10 +640,10 @@ using pwr_cr2_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"temph", bool, 23, 23, common::access::ro>,
-               groov::field<"templ", bool, 22, 22, common::access::ro>,
-               groov::field<"vbath", bool, 21, 21, common::access::ro>,
-               groov::field<"vbatl", bool, 20, 20, common::access::ro>,
+               groov::field<"temph", common::bit_flag, 23, 23, common::access::ro>,
+               groov::field<"templ", common::bit_flag, 22, 22, common::access::ro>,
+               groov::field<"vbath", common::bit_flag, 21, 21, common::access::ro>,
+               groov::field<"vbatl", common::bit_flag, 20, 20, common::access::ro>,
                groov::field<"reserved2", std::uint8_t, 19, 17, common::access::ro>,
                groov::field<"brrdy", common::bit_ready, 16, 16, common::access::ro>,
                groov::field<"reserved1", std::uint16_t, 15, 5, common::access::ro>,
@@ -661,12 +661,12 @@ using pwr_cr2_v5_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"usv", bool, 10, 10>,
+               groov::field<"usv", common::bit_value, 10, 10>,
                groov::field<"reserved1", std::uint8_t, 9, 8, common::access::ro>,
-               groov::field<"pvme4", bool, 7, 7>,
-               groov::field<"pvme3", bool, 6, 6>,
+               groov::field<"pvme4", common::bit_value, 7, 7>,
+               groov::field<"pvme3", common::bit_value, 6, 6>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"pvme1", bool, 4, 4>,
+               groov::field<"pvme1", common::bit_value, 4, 4>,
                groov::field<"pls", std::uint8_t, 3, 1>,
                groov::field<"pvde", common::bit_enable, 0, 0>>;
 
@@ -680,13 +680,13 @@ using pwr_cr2_v6_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"usv", bool, 10, 10>,
-               groov::field<"iosv", bool, 9, 9>,
+               groov::field<"usv", common::bit_value, 10, 10>,
+               groov::field<"iosv", common::bit_value, 9, 9>,
                groov::field<"reserved0", bool, 8, 8, common::access::ro>,
-               groov::field<"pvme4", bool, 7, 7>,
-               groov::field<"pvme3", bool, 6, 6>,
-               groov::field<"pvme2", bool, 5, 5>,
-               groov::field<"pvme1", bool, 4, 4>,
+               groov::field<"pvme4", common::bit_value, 7, 7>,
+               groov::field<"pvme3", common::bit_value, 6, 6>,
+               groov::field<"pvme2", common::bit_value, 5, 5>,
+               groov::field<"pvme1", common::bit_value, 4, 4>,
                groov::field<"pls", std::uint8_t, 3, 1>,
                groov::field<"pvde", common::bit_enable, 0, 0>>;
 
@@ -700,11 +700,11 @@ using pwr_cr2_v7_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"usv", bool, 10, 10>,
+               groov::field<"usv", common::bit_value, 10, 10>,
                groov::field<"reserved1", std::uint8_t, 9, 7, common::access::ro>,
-               groov::field<"pvme3", bool, 6, 6>,
+               groov::field<"pvme3", common::bit_value, 6, 6>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"pvme1", bool, 4, 4>,
+               groov::field<"pvme1", common::bit_value, 4, 4>,
                groov::field<"pls", std::uint8_t, 3, 1>,
                groov::field<"pvde", common::bit_enable, 0, 0>>;
 
@@ -718,7 +718,7 @@ using pwr_cr2_v8_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"pvme3", bool, 6, 6>,
+               groov::field<"pvme3", common::bit_value, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 4, common::access::ro>,
                groov::field<"pls", std::uint8_t, 3, 1>,
                groov::field<"pvde", common::bit_enable, 0, 0>>;
@@ -733,16 +733,16 @@ using pwr_cr3_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"eiwul", bool, 15, 15>,
+               groov::field<"eiwul", common::bit_value, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 11, common::access::ro>,
-               groov::field<"apc", bool, 10, 10>,
+               groov::field<"apc", common::bit_value, 10, 10>,
                groov::field<"reserved0", std::uint8_t, 9, 6, common::access::ro>,
-               groov::field<"ewup6", bool, 5, 5>,
-               groov::field<"ewup5", bool, 4, 4>,
-               groov::field<"ewup4", bool, 3, 3>,
-               groov::field<"ewup3", bool, 2, 2>,
-               groov::field<"ewup2", bool, 1, 1>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup6", common::bit_value, 5, 5>,
+               groov::field<"ewup5", common::bit_value, 4, 4>,
+               groov::field<"ewup4", common::bit_value, 3, 3>,
+               groov::field<"ewup3", common::bit_value, 2, 2>,
+               groov::field<"ewup2", common::bit_value, 1, 1>,
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // CR3: stm32g031::PWR, stm32g041::PWR, stm32g051::PWR and 4 more
 template <stdx::ct_string name,
@@ -754,18 +754,18 @@ using pwr_cr3_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"eiwul", bool, 15, 15>,
+               groov::field<"eiwul", common::bit_value, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 11, common::access::ro>,
-               groov::field<"apc", bool, 10, 10>,
-               groov::field<"enb_ulp", bool, 9, 9>,
-               groov::field<"rrs", bool, 8, 8>,
+               groov::field<"apc", common::bit_value, 10, 10>,
+               groov::field<"enb_ulp", common::bit_value, 9, 9>,
+               groov::field<"rrs", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"ewup6", bool, 5, 5>,
-               groov::field<"ewup5", bool, 4, 4>,
-               groov::field<"ewup4", bool, 3, 3>,
-               groov::field<"ewup3", bool, 2, 2>,
-               groov::field<"ewup2", bool, 1, 1>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup6", common::bit_value, 5, 5>,
+               groov::field<"ewup5", common::bit_value, 4, 4>,
+               groov::field<"ewup4", common::bit_value, 3, 3>,
+               groov::field<"ewup3", common::bit_value, 2, 2>,
+               groov::field<"ewup2", common::bit_value, 1, 1>,
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // CR3: stm32g071::PWR
 template <stdx::ct_string name,
@@ -777,18 +777,18 @@ using pwr_cr3_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"eiwul", bool, 15, 15>,
+               groov::field<"eiwul", common::bit_value, 15, 15>,
                groov::field<"reserved2", std::uint8_t, 14, 11, common::access::ro>,
-               groov::field<"apc", bool, 10, 10>,
+               groov::field<"apc", common::bit_value, 10, 10>,
                groov::field<"ulpen", common::bit_enable, 9, 9>,
-               groov::field<"rrs", bool, 8, 8>,
+               groov::field<"rrs", common::bit_value, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"ewup6", bool, 5, 5>,
-               groov::field<"ewup5", bool, 4, 4>,
-               groov::field<"ewup4", bool, 3, 3>,
+               groov::field<"ewup6", common::bit_value, 5, 5>,
+               groov::field<"ewup5", common::bit_value, 4, 4>,
+               groov::field<"ewup4", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"ewup2", bool, 1, 1>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup2", common::bit_value, 1, 1>,
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // CR3: stm32h723::PWR, stm32h725::PWR, stm32h730::PWR and 12 more
 template <stdx::ct_string name,
@@ -804,12 +804,12 @@ using pwr_cr3_v3_tt =
                groov::field<"usbregen", common::bit_enable, 25, 25>,
                groov::field<"usb33den", common::bit_enable, 24, 24, common::access::wo>,
                groov::field<"reserved1", std::uint16_t, 23, 10, common::access::ro>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
                groov::field<"sden", common::bit_enable, 2, 2>,
                groov::field<"ldoen", common::bit_enable, 1, 1>,
-               groov::field<"bypass", bool, 0, 0>>;
+               groov::field<"bypass", common::bit_value, 0, 0>>;
 
 // CR3: stm32h742::PWR, stm32h743::PWR, stm32h753::PWR
 template <stdx::ct_string name,
@@ -825,12 +825,12 @@ using pwr_cr3_v4_tt =
                groov::field<"usbregen", common::bit_enable, 25, 25>,
                groov::field<"usb33den", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint16_t, 23, 10, common::access::ro>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
                groov::field<"scuen", common::bit_enable, 2, 2>,
                groov::field<"ldoen", common::bit_enable, 1, 1>,
-               groov::field<"bypass", bool, 0, 0>>;
+               groov::field<"bypass", common::bit_value, 0, 0>>;
 
 // CR3: stm32l412::PWR, stm32l422::PWR, stm32l432::PWR and 3 more
 template <stdx::ct_string name,
@@ -842,18 +842,18 @@ using pwr_cr3_v5_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"eiwul", bool, 15, 15>,
+               groov::field<"eiwul", common::bit_value, 15, 15>,
                groov::field<"reserved2", std::uint8_t, 14, 12, common::access::ro>,
-               groov::field<"enulp", bool, 11, 11>,
-               groov::field<"apc", bool, 10, 10>,
+               groov::field<"enulp", common::bit_value, 11, 11>,
+               groov::field<"apc", common::bit_value, 10, 10>,
                groov::field<"reserved1", bool, 9, 9, common::access::ro>,
-               groov::field<"rrs", bool, 8, 8>,
+               groov::field<"rrs", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"ewup5", bool, 4, 4>,
-               groov::field<"ewup4", bool, 3, 3>,
-               groov::field<"ewup3", bool, 2, 2>,
-               groov::field<"ewup2", bool, 1, 1>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup5", common::bit_value, 4, 4>,
+               groov::field<"ewup4", common::bit_value, 3, 3>,
+               groov::field<"ewup3", common::bit_value, 2, 2>,
+               groov::field<"ewup2", common::bit_value, 1, 1>,
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // CR3: stm32l431::PWR, stm32l433::PWR, stm32l443::PWR and 7 more
 template <stdx::ct_string name,
@@ -865,17 +865,17 @@ using pwr_cr3_v6_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"ewf", bool, 15, 15>,
+               groov::field<"ewf", common::bit_value, 15, 15>,
                groov::field<"reserved2", std::uint8_t, 14, 11, common::access::ro>,
-               groov::field<"apc", bool, 10, 10>,
+               groov::field<"apc", common::bit_value, 10, 10>,
                groov::field<"reserved1", bool, 9, 9, common::access::ro>,
-               groov::field<"rrs", bool, 8, 8>,
+               groov::field<"rrs", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"ewup5", bool, 4, 4>,
-               groov::field<"ewup4", bool, 3, 3>,
-               groov::field<"ewup3", bool, 2, 2>,
-               groov::field<"ewup2", bool, 1, 1>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup5", common::bit_value, 4, 4>,
+               groov::field<"ewup4", common::bit_value, 3, 3>,
+               groov::field<"ewup3", common::bit_value, 2, 2>,
+               groov::field<"ewup2", common::bit_value, 1, 1>,
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // CR3: stm32l552::PWR, stm32l552::SEC_PWR, stm32l562::PWR and 1 more
 template <stdx::ct_string name,
@@ -888,17 +888,17 @@ using pwr_cr3_v7_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 15, common::access::ro>,
                groov::field<"ucpd_dbdis", common::bit_nenable, 14, 14>,
-               groov::field<"ucpd_stdby", bool, 13, 13>,
+               groov::field<"ucpd_stdby", common::bit_value, 13, 13>,
                groov::field<"reserved1", bool, 12, 12, common::access::ro>,
                groov::field<"ulpmen", common::bit_enable, 11, 11>,
-               groov::field<"apc", bool, 10, 10>,
+               groov::field<"apc", common::bit_value, 10, 10>,
                groov::field<"rrs", std::uint8_t, 9, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"ewup5", bool, 4, 4>,
-               groov::field<"ewup4", bool, 3, 3>,
-               groov::field<"ewup3", bool, 2, 2>,
-               groov::field<"ewup2", bool, 1, 1>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup5", common::bit_value, 4, 4>,
+               groov::field<"ewup4", common::bit_value, 3, 3>,
+               groov::field<"ewup3", common::bit_value, 2, 2>,
+               groov::field<"ewup2", common::bit_value, 1, 1>,
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // CR3: stm32wb10_cm4::PWR, stm32wb30_cm4::PWR, stm32wb35_cm4::PWR and 3 more
 template <stdx::ct_string name,
@@ -910,20 +910,20 @@ using pwr_cr3_v8_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"eiwul", bool, 15, 15>,
-               groov::field<"ec2h", bool, 14, 14>,
-               groov::field<"e802a", bool, 13, 13>,
+               groov::field<"eiwul", common::bit_value, 15, 15>,
+               groov::field<"ec2h", common::bit_value, 14, 14>,
+               groov::field<"e802a", common::bit_value, 13, 13>,
                groov::field<"ecrpe", common::bit_enable, 12, 12>,
-               groov::field<"eblea", bool, 11, 11>,
-               groov::field<"apc", bool, 10, 10>,
-               groov::field<"rrs", bool, 9, 9>,
-               groov::field<"eborhsdfb", bool, 8, 8>,
+               groov::field<"eblea", common::bit_value, 11, 11>,
+               groov::field<"apc", common::bit_value, 10, 10>,
+               groov::field<"rrs", common::bit_value, 9, 9>,
+               groov::field<"eborhsdfb", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"ewup5", bool, 4, 4>,
-               groov::field<"ewup4", bool, 3, 3>,
-               groov::field<"ewup3", bool, 2, 2>,
-               groov::field<"ewup2", bool, 1, 1>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup5", common::bit_value, 4, 4>,
+               groov::field<"ewup4", common::bit_value, 3, 3>,
+               groov::field<"ewup3", common::bit_value, 2, 2>,
+               groov::field<"ewup2", common::bit_value, 1, 1>,
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // CR3: stm32wb15_cm4::PWR
 template <stdx::ct_string name,
@@ -935,18 +935,18 @@ using pwr_cr3_v9_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"eiwul", bool, 15, 15>,
-               groov::field<"ec2h", bool, 14, 14>,
+               groov::field<"eiwul", common::bit_value, 15, 15>,
+               groov::field<"ec2h", common::bit_value, 14, 14>,
                groov::field<"reserved2", bool, 13, 13, common::access::ro>,
-               groov::field<"eblea", bool, 12, 12>,
+               groov::field<"eblea", common::bit_value, 12, 12>,
                groov::field<"ecrpe", common::bit_enable, 11, 11>,
-               groov::field<"apc", bool, 10, 10>,
-               groov::field<"rrs", bool, 9, 9>,
-               groov::field<"eborhsdfb", bool, 8, 8>,
+               groov::field<"apc", common::bit_value, 10, 10>,
+               groov::field<"rrs", common::bit_value, 9, 9>,
+               groov::field<"eborhsdfb", common::bit_value, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"ewup4", bool, 3, 3>,
+               groov::field<"ewup4", common::bit_value, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // CR3: stm32wl5x_cm0p::PWR, stm32wl5x_cm4::PWR
 template <stdx::ct_string name,
@@ -958,19 +958,19 @@ using pwr_cr3_va_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"eiwul", bool, 15, 15>,
-               groov::field<"ec2h", bool, 14, 14>,
-               groov::field<"ewrfirq", bool, 13, 13>,
+               groov::field<"eiwul", common::bit_value, 15, 15>,
+               groov::field<"ec2h", common::bit_value, 14, 14>,
+               groov::field<"ewrfirq", common::bit_value, 13, 13>,
                groov::field<"reserved1", bool, 12, 12, common::access::ro>,
-               groov::field<"ewrfbusy", bool, 11, 11>,
-               groov::field<"apc", bool, 10, 10>,
-               groov::field<"rrs", bool, 9, 9>,
-               groov::field<"ewpvd", bool, 8, 8>,
+               groov::field<"ewrfbusy", common::bit_value, 11, 11>,
+               groov::field<"apc", common::bit_value, 10, 10>,
+               groov::field<"rrs", common::bit_value, 9, 9>,
+               groov::field<"ewpvd", common::bit_value, 8, 8>,
                groov::field<"eulpen", common::bit_enable, 7, 7>,
                groov::field<"reserved0", std::uint8_t, 6, 3, common::access::ro>,
-               groov::field<"ewup3", bool, 2, 2>,
-               groov::field<"ewup2", bool, 1, 1>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup3", common::bit_value, 2, 2>,
+               groov::field<"ewup2", common::bit_value, 1, 1>,
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // CR3: stm32wle5_cm4::PWR
 template <stdx::ct_string name,
@@ -982,19 +982,19 @@ using pwr_cr3_vb_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"eiwul", bool, 15, 15>,
+               groov::field<"eiwul", common::bit_value, 15, 15>,
                groov::field<"reserved2", bool, 14, 14, common::access::ro>,
-               groov::field<"ewrfirq", bool, 13, 13>,
+               groov::field<"ewrfirq", common::bit_value, 13, 13>,
                groov::field<"reserved1", bool, 12, 12, common::access::ro>,
-               groov::field<"ewrfbusy", bool, 11, 11>,
-               groov::field<"apc", bool, 10, 10>,
-               groov::field<"rrs", bool, 9, 9>,
-               groov::field<"ewpvd", bool, 8, 8>,
+               groov::field<"ewrfbusy", common::bit_value, 11, 11>,
+               groov::field<"apc", common::bit_value, 10, 10>,
+               groov::field<"rrs", common::bit_value, 9, 9>,
+               groov::field<"ewpvd", common::bit_value, 8, 8>,
                groov::field<"eulpen", common::bit_enable, 7, 7>,
                groov::field<"reserved0", std::uint8_t, 6, 3, common::access::ro>,
-               groov::field<"ewup3", bool, 2, 2>,
-               groov::field<"ewup2", bool, 1, 1>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup3", common::bit_value, 2, 2>,
+               groov::field<"ewup2", common::bit_value, 1, 1>,
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // CR4: stm32g030::PWR, stm32g031::PWR, stm32g041::PWR and 8 more
 template <stdx::ct_string name,
@@ -1006,15 +1006,15 @@ using pwr_cr4_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"wp6", bool, 5, 5>,
-               groov::field<"wp5", bool, 4, 4>,
-               groov::field<"wp4", bool, 3, 3>,
-               groov::field<"wp3", bool, 2, 2>,
-               groov::field<"wp2", bool, 1, 1>,
-               groov::field<"wp1", bool, 0, 0>>;
+               groov::field<"wp6", common::bit_value, 5, 5>,
+               groov::field<"wp5", common::bit_value, 4, 4>,
+               groov::field<"wp4", common::bit_value, 3, 3>,
+               groov::field<"wp3", common::bit_value, 2, 2>,
+               groov::field<"wp2", common::bit_value, 1, 1>,
+               groov::field<"wp1", common::bit_value, 0, 0>>;
 
 // CR4: stm32g071::PWR
 template <stdx::ct_string name,
@@ -1026,15 +1026,15 @@ using pwr_cr4_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"wp6", bool, 5, 5>,
-               groov::field<"wp5", bool, 4, 4>,
-               groov::field<"wp4", bool, 3, 3>,
+               groov::field<"wp6", common::bit_value, 5, 5>,
+               groov::field<"wp5", common::bit_value, 4, 4>,
+               groov::field<"wp4", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"wp2", bool, 1, 1>,
-               groov::field<"wp1", bool, 0, 0>>;
+               groov::field<"wp2", common::bit_value, 1, 1>,
+               groov::field<"wp1", common::bit_value, 0, 0>>;
 
 // CR4: stm32l412::PWR, stm32l422::PWR, stm32l432::PWR and 3 more
 template <stdx::ct_string name,
@@ -1046,16 +1046,16 @@ using pwr_cr4_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"ext_smps_on", bool, 13, 13>,
+               groov::field<"ext_smps_on", common::bit_value, 13, 13>,
                groov::field<"reserved1", std::uint8_t, 12, 10, common::access::ro>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"wp5", bool, 4, 4>,
-               groov::field<"wp4", bool, 3, 3>,
-               groov::field<"wp3", bool, 2, 2>,
-               groov::field<"wp2", bool, 1, 1>,
-               groov::field<"wp1", bool, 0, 0>>;
+               groov::field<"wp5", common::bit_value, 4, 4>,
+               groov::field<"wp4", common::bit_value, 3, 3>,
+               groov::field<"wp3", common::bit_value, 2, 2>,
+               groov::field<"wp2", common::bit_value, 1, 1>,
+               groov::field<"wp1", common::bit_value, 0, 0>>;
 
 // CR4: stm32l431::PWR, stm32l433::PWR, stm32l443::PWR and 7 more
 template <stdx::ct_string name,
@@ -1067,14 +1067,14 @@ using pwr_cr4_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"wp5", bool, 4, 4>,
-               groov::field<"wp4", bool, 3, 3>,
-               groov::field<"wp3", bool, 2, 2>,
-               groov::field<"wp2", bool, 1, 1>,
-               groov::field<"wp1", bool, 0, 0>>;
+               groov::field<"wp5", common::bit_value, 4, 4>,
+               groov::field<"wp4", common::bit_value, 3, 3>,
+               groov::field<"wp3", common::bit_value, 2, 2>,
+               groov::field<"wp2", common::bit_value, 1, 1>,
+               groov::field<"wp1", common::bit_value, 0, 0>>;
 
 // CR4: stm32l552::PWR, stm32l552::SEC_PWR, stm32l562::PWR and 1 more
 template <stdx::ct_string name,
@@ -1089,16 +1089,16 @@ using pwr_cr4_v4_tt =
                groov::field<"smpslpen", common::bit_enable, 15, 15>,
                groov::field<"smpsfsten", common::bit_enable, 14, 14>,
                groov::field<"extsmpsen", common::bit_enable, 13, 13>,
-               groov::field<"smpsbyp", bool, 12, 12>,
+               groov::field<"smpsbyp", common::bit_value, 12, 12>,
                groov::field<"reserved1", std::uint8_t, 11, 10, common::access::ro>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"wupp5", bool, 4, 4>,
-               groov::field<"wupp4", bool, 3, 3>,
-               groov::field<"wupp3", bool, 2, 2>,
-               groov::field<"wupp2", bool, 1, 1>,
-               groov::field<"wupp1", bool, 0, 0>>;
+               groov::field<"wupp5", common::bit_value, 4, 4>,
+               groov::field<"wupp4", common::bit_value, 3, 3>,
+               groov::field<"wupp3", common::bit_value, 2, 2>,
+               groov::field<"wupp2", common::bit_value, 1, 1>,
+               groov::field<"wupp1", common::bit_value, 0, 0>>;
 
 // CR4: stm32wb10_cm4::PWR, stm32wb30_cm4::PWR, stm32wb35_cm4::PWR and 3 more
 template <stdx::ct_string name,
@@ -1110,16 +1110,16 @@ using pwr_cr4_v5_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"c2boot", bool, 15, 15>,
+               groov::field<"c2boot", common::bit_value, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 10, common::access::ro>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"wp5", bool, 4, 4>,
-               groov::field<"wp4", bool, 3, 3>,
-               groov::field<"wp3", bool, 2, 2>,
-               groov::field<"wp2", bool, 1, 1>,
-               groov::field<"wp1", bool, 0, 0>>;
+               groov::field<"wp5", common::bit_value, 4, 4>,
+               groov::field<"wp4", common::bit_value, 3, 3>,
+               groov::field<"wp3", common::bit_value, 2, 2>,
+               groov::field<"wp2", common::bit_value, 1, 1>,
+               groov::field<"wp1", common::bit_value, 0, 0>>;
 
 // CR4: stm32wb15_cm4::PWR
 template <stdx::ct_string name,
@@ -1131,14 +1131,14 @@ using pwr_cr4_v6_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"c2boot", bool, 15, 15>,
+               groov::field<"c2boot", common::bit_value, 15, 15>,
                groov::field<"reserved2", std::uint8_t, 14, 10, common::access::ro>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"wp4", bool, 3, 3>,
+               groov::field<"wp4", common::bit_value, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"wp1", bool, 0, 0>>;
+               groov::field<"wp1", common::bit_value, 0, 0>>;
 
 // CR4: stm32wl5x_cm0p::PWR, stm32wl5x_cm4::PWR
 template <stdx::ct_string name,
@@ -1150,16 +1150,16 @@ using pwr_cr4_v7_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"c2boot", bool, 15, 15>,
+               groov::field<"c2boot", common::bit_value, 15, 15>,
                groov::field<"reserved2", std::uint8_t, 14, 12, common::access::ro>,
-               groov::field<"wrfbusyp", bool, 11, 11>,
+               groov::field<"wrfbusyp", common::bit_value, 11, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
-               groov::field<"wp3", bool, 2, 2>,
-               groov::field<"wp2", bool, 1, 1>,
-               groov::field<"wp1", bool, 0, 0>>;
+               groov::field<"wp3", common::bit_value, 2, 2>,
+               groov::field<"wp2", common::bit_value, 1, 1>,
+               groov::field<"wp1", common::bit_value, 0, 0>>;
 
 // CR4: stm32wle5_cm4::PWR
 template <stdx::ct_string name,
@@ -1171,14 +1171,14 @@ using pwr_cr4_v8_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"wrfbusyp", bool, 11, 11>,
+               groov::field<"wrfbusyp", common::bit_value, 11, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
-               groov::field<"wp3", bool, 2, 2>,
-               groov::field<"wp2", bool, 1, 1>,
-               groov::field<"wp1", bool, 0, 0>>;
+               groov::field<"wp3", common::bit_value, 2, 2>,
+               groov::field<"wp2", common::bit_value, 1, 1>,
+               groov::field<"wp1", common::bit_value, 0, 0>>;
 
 // CR5: stm32wb10_cm4::PWR, stm32wb30_cm4::PWR, stm32wb50_cm4::PWR
 template <stdx::ct_string name,
@@ -1190,11 +1190,11 @@ using pwr_cr5_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"sdeb", bool, 15, 15>,
+               groov::field<"sdeb", common::bit_value, 15, 15>,
                groov::field<"sdben", common::bit_enable, 14, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 10, common::access::ro>,
-               groov::field<"smpscfg", bool, 9, 9>,
-               groov::field<"borhc", bool, 8, 8>,
+               groov::field<"smpscfg", common::bit_value, 9, 9>,
+               groov::field<"borhc", common::bit_value, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"sdsc", std::uint8_t, 6, 4>,
                groov::field<"sdvos", std::uint8_t, 3, 0>>;
@@ -1211,7 +1211,7 @@ using pwr_cr5_v1_tt =
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"smpsen", common::bit_enable, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 9, common::access::ro>,
-               groov::field<"borhc", bool, 8, 8>,
+               groov::field<"borhc", common::bit_value, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"smpssc", std::uint8_t, 6, 4>,
                groov::field<"smpsvos", std::uint8_t, 3, 0>>;
@@ -1240,16 +1240,16 @@ using pwr_csr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"ewup7", bool, 14, 14>,
-               groov::field<"ewup6", bool, 13, 13>,
-               groov::field<"ewup5", bool, 12, 12>,
-               groov::field<"ewup4", bool, 11, 11>,
+               groov::field<"ewup7", common::bit_value, 14, 14>,
+               groov::field<"ewup6", common::bit_value, 13, 13>,
+               groov::field<"ewup5", common::bit_value, 12, 12>,
+               groov::field<"ewup4", common::bit_value, 11, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"ewup2", bool, 9, 9>,
-               groov::field<"ewup1", bool, 8, 8>,
+               groov::field<"ewup2", common::bit_value, 9, 9>,
+               groov::field<"ewup1", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
-               groov::field<"sbf", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf", bool, 0, 0, common::access::ro>>;
+               groov::field<"sbf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CSR: stm32f0x1::PWR, stm32f0x2::PWR, stm32f0x8::PWR
 template <stdx::ct_string name,
@@ -1261,19 +1261,19 @@ using pwr_csr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"ewup8", bool, 15, 15>,
-               groov::field<"ewup7", bool, 14, 14>,
-               groov::field<"ewup6", bool, 13, 13>,
-               groov::field<"ewup5", bool, 12, 12>,
-               groov::field<"ewup4", bool, 11, 11>,
-               groov::field<"ewup3", bool, 10, 10>,
-               groov::field<"ewup2", bool, 9, 9>,
-               groov::field<"ewup1", bool, 8, 8>,
+               groov::field<"ewup8", common::bit_value, 15, 15>,
+               groov::field<"ewup7", common::bit_value, 14, 14>,
+               groov::field<"ewup6", common::bit_value, 13, 13>,
+               groov::field<"ewup5", common::bit_value, 12, 12>,
+               groov::field<"ewup4", common::bit_value, 11, 11>,
+               groov::field<"ewup3", common::bit_value, 10, 10>,
+               groov::field<"ewup2", common::bit_value, 9, 9>,
+               groov::field<"ewup1", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
                groov::field<"vrefintrdy", common::bit_ready, 3, 3, common::access::ro>,
-               groov::field<"pvdo", bool, 2, 2, common::access::ro>,
-               groov::field<"sbf", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf", bool, 0, 0, common::access::ro>>;
+               groov::field<"pvdo", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CSR: stm32f100::PWR, stm32f101::PWR, stm32f102::PWR and 2 more
 template <stdx::ct_string name,
@@ -1285,11 +1285,11 @@ using pwr_csr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"ewup", bool, 8, 8>,
+               groov::field<"ewup", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
-               groov::field<"pvdo", bool, 2, 2, common::access::ro>,
-               groov::field<"sbf", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf", bool, 0, 0, common::access::ro>>;
+               groov::field<"pvdo", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CSR: stm32f215::PWR, stm32f217::PWR
 template <stdx::ct_string name,
@@ -1301,13 +1301,13 @@ using pwr_csr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"bre", bool, 9, 9>,
-               groov::field<"ewup", bool, 8, 8>,
+               groov::field<"bre", common::bit_value, 9, 9>,
+               groov::field<"ewup", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"brr", bool, 3, 3, common::access::ro>,
-               groov::field<"pvdo", bool, 2, 2, common::access::ro>,
-               groov::field<"sbf", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf", bool, 0, 0, common::access::ro>>;
+               groov::field<"brr", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CSR: stm32f301::PWR, stm32f373::PWR, stm32f3x8::PWR
 template <stdx::ct_string name,
@@ -1319,13 +1319,13 @@ using pwr_csr_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"ewup3", bool, 10, 10>,
-               groov::field<"ewup2", bool, 9, 9>,
-               groov::field<"ewup1", bool, 8, 8>,
+               groov::field<"ewup3", common::bit_value, 10, 10>,
+               groov::field<"ewup2", common::bit_value, 9, 9>,
+               groov::field<"ewup1", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
-               groov::field<"pvdo", bool, 2, 2, common::access::ro>,
-               groov::field<"sbf", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf", bool, 0, 0, common::access::ro>>;
+               groov::field<"pvdo", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CSR: stm32f302::PWR, stm32f303::PWR, stm32f3x4::PWR
 template <stdx::ct_string name,
@@ -1337,12 +1337,12 @@ using pwr_csr_v5_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"ewup2", bool, 9, 9>,
-               groov::field<"ewup1", bool, 8, 8>,
+               groov::field<"ewup2", common::bit_value, 9, 9>,
+               groov::field<"ewup1", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
-               groov::field<"pvdo", bool, 2, 2, common::access::ro>,
-               groov::field<"sbf", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf", bool, 0, 0, common::access::ro>>;
+               groov::field<"pvdo", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CSR: stm32f401::PWR, stm32f405::PWR, stm32f407::PWR and 4 more
 template <stdx::ct_string name,
@@ -1356,13 +1356,13 @@ using pwr_csr_v6_tt =
                groov::field<"reserved2", std::uint32_t, 31, 15, common::access::ro>,
                groov::field<"vosrdy", common::bit_ready, 14, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 10, common::access::ro>,
-               groov::field<"bre", bool, 9, 9>,
-               groov::field<"ewup", bool, 8, 8>,
+               groov::field<"bre", common::bit_value, 9, 9>,
+               groov::field<"ewup", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"brr", bool, 3, 3, common::access::ro>,
-               groov::field<"pvdo", bool, 2, 2, common::access::ro>,
-               groov::field<"sbf", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf", bool, 0, 0, common::access::ro>>;
+               groov::field<"brr", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CSR: stm32f410::PWR
 template <stdx::ct_string name,
@@ -1376,15 +1376,15 @@ using pwr_csr_v7_tt =
                groov::field<"reserved2", std::uint32_t, 31, 15, common::access::ro>,
                groov::field<"vosrdy", common::bit_ready, 14, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 10, common::access::ro>,
-               groov::field<"bre", bool, 9, 9>,
-               groov::field<"ewup1", bool, 8, 8>,
-               groov::field<"ewup2", bool, 7, 7>,
-               groov::field<"ewup3", bool, 6, 6>,
+               groov::field<"bre", common::bit_value, 9, 9>,
+               groov::field<"ewup1", common::bit_value, 8, 8>,
+               groov::field<"ewup2", common::bit_value, 7, 7>,
+               groov::field<"ewup3", common::bit_value, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 4, common::access::ro>,
-               groov::field<"brr", bool, 3, 3, common::access::ro>,
-               groov::field<"pvdo", bool, 2, 2, common::access::ro>,
-               groov::field<"sbf", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf", bool, 0, 0, common::access::ro>>;
+               groov::field<"brr", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CSR: stm32f415::PWR, stm32f417::PWR, stm32f427::PWR and 5 more
 template <stdx::ct_string name,
@@ -1402,13 +1402,13 @@ using pwr_csr_v8_tt =
                groov::field<"reserved2", bool, 15, 15, common::access::ro>,
                groov::field<"vosrdy", common::bit_ready, 14, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 10, common::access::ro>,
-               groov::field<"bre", bool, 9, 9>,
-               groov::field<"ewup", bool, 8, 8>,
+               groov::field<"bre", common::bit_value, 9, 9>,
+               groov::field<"ewup", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"brr", bool, 3, 3, common::access::ro>,
-               groov::field<"pvdo", bool, 2, 2, common::access::ro>,
-               groov::field<"sbf", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf", bool, 0, 0, common::access::ro>>;
+               groov::field<"brr", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CSR: stm32f446::PWR
 template <stdx::ct_string name,
@@ -1426,14 +1426,14 @@ using pwr_csr_v9_tt =
                groov::field<"reserved2", bool, 15, 15, common::access::ro>,
                groov::field<"vosrdy", common::bit_ready, 14, 14, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 13, 10, common::access::ro>,
-               groov::field<"bre", bool, 9, 9>,
-               groov::field<"ewup", bool, 8, 8>,
-               groov::field<"ewup2", bool, 7, 7>,
+               groov::field<"bre", common::bit_value, 9, 9>,
+               groov::field<"ewup", common::bit_value, 8, 8>,
+               groov::field<"ewup2", common::bit_value, 7, 7>,
                groov::field<"reserved0", std::uint8_t, 6, 4, common::access::ro>,
-               groov::field<"brr", bool, 3, 3, common::access::ro>,
-               groov::field<"pvdo", bool, 2, 2, common::access::ro>,
-               groov::field<"sbf", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf", bool, 0, 0, common::access::ro>>;
+               groov::field<"brr", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CSR: stm32l052::PWR, stm32l062::PWR, stm32l0x1::PWR and 5 more
 template <stdx::ct_string name,
@@ -1445,16 +1445,16 @@ using pwr_csr_va_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"ewup3", bool, 10, 10>,
-               groov::field<"ewup2", bool, 9, 9>,
-               groov::field<"ewup1", bool, 8, 8>,
+               groov::field<"ewup3", common::bit_value, 10, 10>,
+               groov::field<"ewup2", common::bit_value, 9, 9>,
+               groov::field<"ewup1", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"reglpf", bool, 5, 5, common::access::ro>,
-               groov::field<"vosf", bool, 4, 4, common::access::ro>,
-               groov::field<"vrefintrdyf", common::bit_ready, 3, 3, common::access::ro>,
-               groov::field<"pvdo", bool, 2, 2, common::access::ro>,
-               groov::field<"sbf", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf", bool, 0, 0, common::access::ro>>;
+               groov::field<"reglpf", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"vosf", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"vrefintrdyf", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CSR: stm32l053::PWR, stm32l063::PWR, stm32l0x0::PWR and 1 more
 template <stdx::ct_string name,
@@ -1466,16 +1466,16 @@ using pwr_csr_vb_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"ewup3", bool, 10, 10>,
-               groov::field<"ewup2", bool, 9, 9>,
-               groov::field<"ewup1", bool, 8, 8>,
+               groov::field<"ewup3", common::bit_value, 10, 10>,
+               groov::field<"ewup2", common::bit_value, 9, 9>,
+               groov::field<"ewup1", common::bit_value, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"reglpf", bool, 5, 5, common::access::ro>,
-               groov::field<"vosf", bool, 4, 4, common::access::ro>,
-               groov::field<"vrefintrdyf", common::bit_ready, 3, 3, common::access::ro>,
+               groov::field<"reglpf", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"vosf", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"vrefintrdyf", common::bit_flag, 3, 3, common::access::ro>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"sbf", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf", bool, 0, 0, common::access::ro>>;
+               groov::field<"sbf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CSR1: stm32f722::PWR, stm32f723::PWR, stm32f730::PWR and 2 more
 template <stdx::ct_string name,
@@ -1493,13 +1493,13 @@ using pwr_csr1_v0_tt =
                groov::field<"reserved2", bool, 15, 15, common::access::ro>,
                groov::field<"vosrdy", common::bit_ready, 14, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 10, common::access::ro>,
-               groov::field<"bre", bool, 9, 9>,
-               groov::field<"eiwup", bool, 8, 8>,
+               groov::field<"bre", common::bit_value, 9, 9>,
+               groov::field<"eiwup", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"brr", bool, 3, 3, common::access::ro>,
-               groov::field<"pvdo", bool, 2, 2, common::access::ro>,
-               groov::field<"sbf", bool, 1, 1, common::access::ro>,
-               groov::field<"wuif", bool, 0, 0, common::access::ro>>;
+               groov::field<"brr", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuif", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CSR1: stm32f745::PWR, stm32f746::PWR, stm32f750::PWR and 6 more
 template <stdx::ct_string name,
@@ -1517,12 +1517,12 @@ using pwr_csr1_v1_tt =
                groov::field<"reserved2", bool, 15, 15, common::access::ro>,
                groov::field<"vosrdy", common::bit_ready, 14, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 10, common::access::ro>,
-               groov::field<"bre", bool, 9, 9>,
+               groov::field<"bre", common::bit_value, 9, 9>,
                groov::field<"reserved0", std::uint8_t, 8, 4, common::access::ro>,
-               groov::field<"brr", bool, 3, 3, common::access::ro>,
-               groov::field<"pvdo", bool, 2, 2, common::access::ro>,
-               groov::field<"sbf", bool, 1, 1, common::access::ro>,
-               groov::field<"wuif", bool, 0, 0, common::access::ro>>;
+               groov::field<"brr", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuif", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CSR1: stm32f767::PWR, stm32f777::PWR
 template <stdx::ct_string name,
@@ -1540,12 +1540,12 @@ using pwr_csr1_v2_tt =
                groov::field<"reserved2", bool, 15, 15, common::access::ro>,
                groov::field<"vosrdy", common::bit_ready, 14, 14, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 13, 10, common::access::ro>,
-               groov::field<"bre", bool, 9, 9>,
+               groov::field<"bre", common::bit_value, 9, 9>,
                groov::field<"reserved0", std::uint8_t, 8, 4, common::access::ro>,
-               groov::field<"brr", bool, 3, 3, common::access::ro>,
-               groov::field<"pvdo", bool, 2, 2, common::access::ro>,
-               groov::field<"sbf", bool, 1, 1, common::access::ro>,
-               groov::field<"wuif", bool, 0, 0, common::access::ro>>;
+               groov::field<"brr", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuif", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CSR1: stm32h723::PWR, stm32h725::PWR, stm32h730::PWR and 15 more
 template <stdx::ct_string name,
@@ -1557,11 +1557,11 @@ using pwr_csr1_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint16_t, 31, 17>,
-               groov::field<"avdo", bool, 16, 16>,
+               groov::field<"avdo", common::bit_flag, 16, 16>,
                groov::field<"actvos", std::uint8_t, 15, 14>,
                groov::field<"actvosrdy", common::bit_ready, 13, 13>,
                groov::field<"reserved1", std::uint8_t, 12, 5>,
-               groov::field<"pvdo", bool, 4, 4>,
+               groov::field<"pvdo", common::bit_flag, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 0>>;
 
 // CSR2: stm32f722::PWR, stm32f723::PWR, stm32f730::PWR and 13 more
@@ -1574,19 +1574,19 @@ using pwr_csr2_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"ewup6", bool, 13, 13>,
-               groov::field<"ewup5", bool, 12, 12>,
-               groov::field<"ewup4", bool, 11, 11>,
-               groov::field<"ewup3", bool, 10, 10>,
-               groov::field<"ewup2", bool, 9, 9>,
-               groov::field<"ewup1", bool, 8, 8>,
+               groov::field<"ewup6", common::bit_value, 13, 13>,
+               groov::field<"ewup5", common::bit_value, 12, 12>,
+               groov::field<"ewup4", common::bit_value, 11, 11>,
+               groov::field<"ewup3", common::bit_value, 10, 10>,
+               groov::field<"ewup2", common::bit_value, 9, 9>,
+               groov::field<"ewup1", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"wupf6", bool, 5, 5, common::access::ro>,
-               groov::field<"wupf5", bool, 4, 4, common::access::ro>,
-               groov::field<"wupf4", bool, 3, 3, common::access::ro>,
-               groov::field<"wupf3", bool, 2, 2, common::access::ro>,
-               groov::field<"wupf2", bool, 1, 1, common::access::ro>,
-               groov::field<"wupf1", bool, 0, 0, common::access::ro>>;
+               groov::field<"wupf6", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"wupf5", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"wupf4", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wupf3", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"wupf2", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wupf1", common::bit_flag, 0, 0, common::access::ro>>;
 
 // D3CR: stm32h723::PWR, stm32h725::PWR, stm32h730::PWR and 18 more
 template <stdx::ct_string name,
@@ -1612,18 +1612,18 @@ using pwr_extscr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"c2ds", bool, 15, 15, common::access::ro>,
-               groov::field<"c1ds", bool, 14, 14, common::access::ro>,
-               groov::field<"crpf", bool, 13, 13, common::access::ro>,
+               groov::field<"c2ds", common::bit_flag, 15, 15, common::access::ro>,
+               groov::field<"c1ds", common::bit_flag, 14, 14, common::access::ro>,
+               groov::field<"crpf", common::bit_flag, 13, 13, common::access::ro>,
                groov::field<"reserved1", bool, 12, 12, common::access::ro>,
-               groov::field<"c2stopf", bool, 11, 11, common::access::ro>,
-               groov::field<"c2sbf", bool, 10, 10, common::access::ro>,
-               groov::field<"c1stopf", bool, 9, 9, common::access::ro>,
-               groov::field<"c1sbf", bool, 8, 8, common::access::ro>,
+               groov::field<"c2stopf", common::bit_flag, 11, 11, common::access::ro>,
+               groov::field<"c2sbf", common::bit_flag, 10, 10, common::access::ro>,
+               groov::field<"c1stopf", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"c1sbf", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
-               groov::field<"ccrpf", bool, 2, 2, common::access::wo>,
-               groov::field<"c2cssf", bool, 1, 1, common::access::wo>,
-               groov::field<"c1cssf", bool, 0, 0, common::access::wo>>;
+               groov::field<"ccrpf", common::bit_value, 2, 2, common::access::wo>,
+               groov::field<"c2cssf", common::bit_value, 1, 1, common::access::wo>,
+               groov::field<"c1cssf", common::bit_value, 0, 0, common::access::wo>>;
 
 // EXTSCR: stm32wl5x_cm0p::PWR, stm32wl5x_cm4::PWR
 template <stdx::ct_string name,
@@ -1635,17 +1635,17 @@ using pwr_extscr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"c2ds", bool, 15, 15, common::access::ro>,
-               groov::field<"c1ds", bool, 14, 14, common::access::ro>,
-               groov::field<"c2stopf", bool, 13, 13, common::access::ro>,
-               groov::field<"c2stop2f", bool, 12, 12, common::access::ro>,
-               groov::field<"c2sbf", bool, 11, 11, common::access::ro>,
-               groov::field<"c1stopf", bool, 10, 10, common::access::ro>,
-               groov::field<"c1stop2f", bool, 9, 9, common::access::ro>,
-               groov::field<"c1sbf", bool, 8, 8, common::access::ro>,
+               groov::field<"c2ds", common::bit_flag, 15, 15, common::access::ro>,
+               groov::field<"c1ds", common::bit_flag, 14, 14, common::access::ro>,
+               groov::field<"c2stopf", common::bit_flag, 13, 13, common::access::ro>,
+               groov::field<"c2stop2f", common::bit_flag, 12, 12, common::access::ro>,
+               groov::field<"c2sbf", common::bit_flag, 11, 11, common::access::ro>,
+               groov::field<"c1stopf", common::bit_flag, 10, 10, common::access::ro>,
+               groov::field<"c1stop2f", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"c1sbf", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
-               groov::field<"c2cssf", bool, 1, 1, common::access::wo>,
-               groov::field<"c1cssf", bool, 0, 0, common::access::wo>>;
+               groov::field<"c2cssf", common::bit_value, 1, 1, common::access::wo>,
+               groov::field<"c1cssf", common::bit_value, 0, 0, common::access::wo>>;
 
 // EXTSCR: stm32wle5_cm4::PWR
 template <stdx::ct_string name,
@@ -1657,13 +1657,13 @@ using pwr_extscr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"c1ds", bool, 14, 14, common::access::ro>,
+               groov::field<"c1ds", common::bit_flag, 14, 14, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 13, 11, common::access::ro>,
-               groov::field<"c1stopf", bool, 10, 10, common::access::ro>,
-               groov::field<"c1stop2f", bool, 9, 9, common::access::ro>,
-               groov::field<"c1sbf", bool, 8, 8, common::access::ro>,
+               groov::field<"c1stopf", common::bit_flag, 10, 10, common::access::ro>,
+               groov::field<"c1stop2f", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"c1sbf", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-               groov::field<"c1cssf", bool, 0, 0, common::access::wo>>;
+               groov::field<"c1cssf", common::bit_value, 0, 0, common::access::wo>>;
 
 // PDCRA: stm32g030::PWR, stm32g031::PWR, stm32g041::PWR and 39 more
 template <stdx::ct_string name,
@@ -1675,22 +1675,22 @@ using pwr_pdcra_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pd15", bool, 15, 15>,
-               groov::field<"pd14", bool, 14, 14>,
-               groov::field<"pd13", bool, 13, 13>,
-               groov::field<"pd12", bool, 12, 12>,
-               groov::field<"pd11", bool, 11, 11>,
-               groov::field<"pd10", bool, 10, 10>,
-               groov::field<"pd9", bool, 9, 9>,
-               groov::field<"pd8", bool, 8, 8>,
-               groov::field<"pd7", bool, 7, 7>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
-               groov::field<"pd4", bool, 4, 4>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd15", common::bit_value, 15, 15>,
+               groov::field<"pd14", common::bit_value, 14, 14>,
+               groov::field<"pd13", common::bit_value, 13, 13>,
+               groov::field<"pd12", common::bit_value, 12, 12>,
+               groov::field<"pd11", common::bit_value, 11, 11>,
+               groov::field<"pd10", common::bit_value, 10, 10>,
+               groov::field<"pd9", common::bit_value, 9, 9>,
+               groov::field<"pd8", common::bit_value, 8, 8>,
+               groov::field<"pd7", common::bit_value, 7, 7>,
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
+               groov::field<"pd4", common::bit_value, 4, 4>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PDCRA: stm32l412::PWR, stm32l422::PWR, stm32l432::PWR and 3 more
 template <stdx::ct_string name,
@@ -1702,19 +1702,19 @@ using pwr_pdcra_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 13, common::access::ro>,
-               groov::field<"pd12", bool, 12, 12>,
-               groov::field<"pd11", bool, 11, 11>,
-               groov::field<"pd10", bool, 10, 10>,
-               groov::field<"pd9", bool, 9, 9>,
-               groov::field<"pd8", bool, 8, 8>,
-               groov::field<"pd7", bool, 7, 7>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
-               groov::field<"pd4", bool, 4, 4>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd12", common::bit_value, 12, 12>,
+               groov::field<"pd11", common::bit_value, 11, 11>,
+               groov::field<"pd10", common::bit_value, 10, 10>,
+               groov::field<"pd9", common::bit_value, 9, 9>,
+               groov::field<"pd8", common::bit_value, 8, 8>,
+               groov::field<"pd7", common::bit_value, 7, 7>,
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
+               groov::field<"pd4", common::bit_value, 4, 4>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PDCRA: stm32wb10_cm4::PWR, stm32wb30_cm4::PWR, stm32wb35_cm4::PWR and 3 more
 template <stdx::ct_string name,
@@ -1726,21 +1726,21 @@ using pwr_pdcra_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"pd14", bool, 14, 14>,
+               groov::field<"pd14", common::bit_value, 14, 14>,
                groov::field<"reserved0", bool, 13, 13, common::access::ro>,
-               groov::field<"pd12", bool, 12, 12>,
-               groov::field<"pd11", bool, 11, 11>,
-               groov::field<"pd10", bool, 10, 10>,
-               groov::field<"pd9", bool, 9, 9>,
-               groov::field<"pd8", bool, 8, 8>,
-               groov::field<"pd7", bool, 7, 7>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
-               groov::field<"pd4", bool, 4, 4>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd12", common::bit_value, 12, 12>,
+               groov::field<"pd11", common::bit_value, 11, 11>,
+               groov::field<"pd10", common::bit_value, 10, 10>,
+               groov::field<"pd9", common::bit_value, 9, 9>,
+               groov::field<"pd8", common::bit_value, 8, 8>,
+               groov::field<"pd7", common::bit_value, 7, 7>,
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
+               groov::field<"pd4", common::bit_value, 4, 4>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PDCRB: stm32l412::PWR, stm32l422::PWR, stm32l432::PWR and 9 more
 template <stdx::ct_string name,
@@ -1752,22 +1752,22 @@ using pwr_pdcrb_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pd15", bool, 15, 15>,
-               groov::field<"pd14", bool, 14, 14>,
-               groov::field<"pd13", bool, 13, 13>,
-               groov::field<"pd12", bool, 12, 12>,
-               groov::field<"pd11", bool, 11, 11>,
-               groov::field<"pd10", bool, 10, 10>,
-               groov::field<"pd9", bool, 9, 9>,
-               groov::field<"pd8", bool, 8, 8>,
-               groov::field<"pd7", bool, 7, 7>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
+               groov::field<"pd15", common::bit_value, 15, 15>,
+               groov::field<"pd14", common::bit_value, 14, 14>,
+               groov::field<"pd13", common::bit_value, 13, 13>,
+               groov::field<"pd12", common::bit_value, 12, 12>,
+               groov::field<"pd11", common::bit_value, 11, 11>,
+               groov::field<"pd10", common::bit_value, 10, 10>,
+               groov::field<"pd9", common::bit_value, 9, 9>,
+               groov::field<"pd8", common::bit_value, 8, 8>,
+               groov::field<"pd7", common::bit_value, 7, 7>,
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
                groov::field<"reserved0", bool, 4, 4, common::access::ro>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PDCRB: stm32wb15_cm4::PWR
 template <stdx::ct_string name,
@@ -1779,18 +1779,18 @@ using pwr_pdcrb_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"pd11", bool, 11, 11>,
+               groov::field<"pd11", common::bit_value, 11, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"pd9", bool, 9, 9>,
-               groov::field<"pd8", bool, 8, 8>,
-               groov::field<"pd7", bool, 7, 7>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
+               groov::field<"pd9", common::bit_value, 9, 9>,
+               groov::field<"pd8", common::bit_value, 8, 8>,
+               groov::field<"pd7", common::bit_value, 7, 7>,
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
                groov::field<"reserved0", bool, 4, 4, common::access::ro>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PDCRC: stm32wb15_cm4::PWR
 template <stdx::ct_string name,
@@ -1802,8 +1802,8 @@ using pwr_pdcrc_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pd15", bool, 15, 15>,
-               groov::field<"pd14", bool, 14, 14>,
+               groov::field<"pd15", common::bit_value, 15, 15>,
+               groov::field<"pd14", common::bit_value, 14, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
 
 // PDCRC: stm32wl5x_cm0p::PWR, stm32wl5x_cm4::PWR, stm32wle5_cm4::PWR
@@ -1816,17 +1816,17 @@ using pwr_pdcrc_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pd15", bool, 15, 15>,
-               groov::field<"pd14", bool, 14, 14>,
-               groov::field<"pd13", bool, 13, 13>,
+               groov::field<"pd15", common::bit_value, 15, 15>,
+               groov::field<"pd14", common::bit_value, 14, 14>,
+               groov::field<"pd13", common::bit_value, 13, 13>,
                groov::field<"reserved0", std::uint8_t, 12, 7, common::access::ro>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
-               groov::field<"pd4", bool, 4, 4>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
+               groov::field<"pd4", common::bit_value, 4, 4>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PDCRD: stm32g071::PWR
 template <stdx::ct_string name,
@@ -1838,16 +1838,16 @@ using pwr_pdcrd_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"pd9", bool, 9, 9>,
-               groov::field<"pd8", bool, 8, 8>,
+               groov::field<"pd9", common::bit_value, 9, 9>,
+               groov::field<"pd8", common::bit_value, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
-               groov::field<"pd4", bool, 4, 4>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
+               groov::field<"pd4", common::bit_value, 4, 4>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PDCRE: stm32wb10_cm4::PWR, stm32wb30_cm4::PWR, stm32wb35_cm4::PWR and 3 more
 template <stdx::ct_string name,
@@ -1859,11 +1859,11 @@ using pwr_pdcre_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"pd4", bool, 4, 4>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd4", common::bit_value, 4, 4>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PDCRE: stm32wb15_cm4::PWR
 template <stdx::ct_string name,
@@ -1875,7 +1875,7 @@ using pwr_pdcre_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"pd4", bool, 4, 4>,
+               groov::field<"pd4", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 0, common::access::ro>>;
 
 // PDCRF: stm32g030::PWR, stm32g031::PWR, stm32g041::PWR and 8 more
@@ -1888,20 +1888,20 @@ using pwr_pdcrf_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"pd13", bool, 13, 13>,
-               groov::field<"pd12", bool, 12, 12>,
-               groov::field<"pd11", bool, 11, 11>,
-               groov::field<"pd10", bool, 10, 10>,
-               groov::field<"pd9", bool, 9, 9>,
-               groov::field<"pd8", bool, 8, 8>,
-               groov::field<"pd7", bool, 7, 7>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
-               groov::field<"pd4", bool, 4, 4>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd13", common::bit_value, 13, 13>,
+               groov::field<"pd12", common::bit_value, 12, 12>,
+               groov::field<"pd11", common::bit_value, 11, 11>,
+               groov::field<"pd10", common::bit_value, 10, 10>,
+               groov::field<"pd9", common::bit_value, 9, 9>,
+               groov::field<"pd8", common::bit_value, 8, 8>,
+               groov::field<"pd7", common::bit_value, 7, 7>,
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
+               groov::field<"pd4", common::bit_value, 4, 4>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PDCRF: stm32g071::PWR
 template <stdx::ct_string name,
@@ -1913,9 +1913,9 @@ using pwr_pdcrf_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PDCRH: stm32l412::PWR, stm32l422::PWR, stm32l432::PWR and 9 more
 template <stdx::ct_string name,
@@ -1927,10 +1927,10 @@ using pwr_pdcrh_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"pd3", bool, 3, 3>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PDCRH: stm32l431::PWR, stm32l433::PWR, stm32l443::PWR and 7 more
 template <stdx::ct_string name,
@@ -1942,8 +1942,8 @@ using pwr_pdcrh_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PDCRH: stm32wb15_cm4::PWR, stm32wl5x_cm0p::PWR, stm32wl5x_cm4::PWR and 1 more
 template <stdx::ct_string name,
@@ -1955,7 +1955,7 @@ using pwr_pdcrh_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"pd3", bool, 3, 3>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // PRIVCFGR: stm32l552::PWR, stm32l552::SEC_PWR, stm32l562::PWR and 1 more
@@ -1968,7 +1968,7 @@ using pwr_privcfgr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"priv", bool, 0, 0>>;
+               groov::field<"priv", common::bit_value, 0, 0>>;
 
 // PUCRA: stm32g030::PWR, stm32g031::PWR, stm32g041::PWR and 55 more
 template <stdx::ct_string name,
@@ -1980,22 +1980,22 @@ using pwr_pucra_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pu15", bool, 15, 15>,
-               groov::field<"pu14", bool, 14, 14>,
-               groov::field<"pu13", bool, 13, 13>,
-               groov::field<"pu12", bool, 12, 12>,
-               groov::field<"pu11", bool, 11, 11>,
-               groov::field<"pu10", bool, 10, 10>,
-               groov::field<"pu9", bool, 9, 9>,
-               groov::field<"pu8", bool, 8, 8>,
-               groov::field<"pu7", bool, 7, 7>,
-               groov::field<"pu6", bool, 6, 6>,
-               groov::field<"pu5", bool, 5, 5>,
-               groov::field<"pu4", bool, 4, 4>,
-               groov::field<"pu3", bool, 3, 3>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu15", common::bit_value, 15, 15>,
+               groov::field<"pu14", common::bit_value, 14, 14>,
+               groov::field<"pu13", common::bit_value, 13, 13>,
+               groov::field<"pu12", common::bit_value, 12, 12>,
+               groov::field<"pu11", common::bit_value, 11, 11>,
+               groov::field<"pu10", common::bit_value, 10, 10>,
+               groov::field<"pu9", common::bit_value, 9, 9>,
+               groov::field<"pu8", common::bit_value, 8, 8>,
+               groov::field<"pu7", common::bit_value, 7, 7>,
+               groov::field<"pu6", common::bit_value, 6, 6>,
+               groov::field<"pu5", common::bit_value, 5, 5>,
+               groov::field<"pu4", common::bit_value, 4, 4>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PUCRA: stm32l412::PWR, stm32l422::PWR, stm32l432::PWR and 9 more
 template <stdx::ct_string name,
@@ -2007,22 +2007,22 @@ using pwr_pucra_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pu15", bool, 15, 15>,
+               groov::field<"pu15", common::bit_value, 15, 15>,
                groov::field<"reserved0", bool, 14, 14, common::access::ro>,
-               groov::field<"pu13", bool, 13, 13>,
-               groov::field<"pu12", bool, 12, 12>,
-               groov::field<"pu11", bool, 11, 11>,
-               groov::field<"pu10", bool, 10, 10>,
-               groov::field<"pu9", bool, 9, 9>,
-               groov::field<"pu8", bool, 8, 8>,
-               groov::field<"pu7", bool, 7, 7>,
-               groov::field<"pu6", bool, 6, 6>,
-               groov::field<"pu5", bool, 5, 5>,
-               groov::field<"pu4", bool, 4, 4>,
-               groov::field<"pu3", bool, 3, 3>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu13", common::bit_value, 13, 13>,
+               groov::field<"pu12", common::bit_value, 12, 12>,
+               groov::field<"pu11", common::bit_value, 11, 11>,
+               groov::field<"pu10", common::bit_value, 10, 10>,
+               groov::field<"pu9", common::bit_value, 9, 9>,
+               groov::field<"pu8", common::bit_value, 8, 8>,
+               groov::field<"pu7", common::bit_value, 7, 7>,
+               groov::field<"pu6", common::bit_value, 6, 6>,
+               groov::field<"pu5", common::bit_value, 5, 5>,
+               groov::field<"pu4", common::bit_value, 4, 4>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PUCRB: stm32wb15_cm4::PWR
 template <stdx::ct_string name,
@@ -2034,18 +2034,18 @@ using pwr_pucrb_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"pu11", bool, 11, 11>,
+               groov::field<"pu11", common::bit_value, 11, 11>,
                groov::field<"reserved0", bool, 10, 10, common::access::ro>,
-               groov::field<"pu9", bool, 9, 9>,
-               groov::field<"pu8", bool, 8, 8>,
-               groov::field<"pu7", bool, 7, 7>,
-               groov::field<"pu6", bool, 6, 6>,
-               groov::field<"pu5", bool, 5, 5>,
-               groov::field<"pu4", bool, 4, 4>,
-               groov::field<"pu3", bool, 3, 3>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu9", common::bit_value, 9, 9>,
+               groov::field<"pu8", common::bit_value, 8, 8>,
+               groov::field<"pu7", common::bit_value, 7, 7>,
+               groov::field<"pu6", common::bit_value, 6, 6>,
+               groov::field<"pu5", common::bit_value, 5, 5>,
+               groov::field<"pu4", common::bit_value, 4, 4>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PUCRC: stm32wb15_cm4::PWR
 template <stdx::ct_string name,
@@ -2057,8 +2057,8 @@ using pwr_pucrc_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pu15", bool, 15, 15>,
-               groov::field<"pu14", bool, 14, 14>,
+               groov::field<"pu15", common::bit_value, 15, 15>,
+               groov::field<"pu14", common::bit_value, 14, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
 
 // PUCRC: stm32wl5x_cm0p::PWR, stm32wl5x_cm4::PWR, stm32wle5_cm4::PWR
@@ -2071,17 +2071,17 @@ using pwr_pucrc_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pu15", bool, 15, 15>,
-               groov::field<"pu14", bool, 14, 14>,
-               groov::field<"pu13", bool, 13, 13>,
+               groov::field<"pu15", common::bit_value, 15, 15>,
+               groov::field<"pu14", common::bit_value, 14, 14>,
+               groov::field<"pu13", common::bit_value, 13, 13>,
                groov::field<"reserved0", std::uint8_t, 12, 7, common::access::ro>,
-               groov::field<"pu6", bool, 6, 6>,
-               groov::field<"pu5", bool, 5, 5>,
-               groov::field<"pu4", bool, 4, 4>,
-               groov::field<"pu3", bool, 3, 3>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu6", common::bit_value, 6, 6>,
+               groov::field<"pu5", common::bit_value, 5, 5>,
+               groov::field<"pu4", common::bit_value, 4, 4>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PUCRD: stm32g071::PWR
 template <stdx::ct_string name,
@@ -2093,16 +2093,16 @@ using pwr_pucrd_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"pu9", bool, 9, 9>,
-               groov::field<"pu8", bool, 8, 8>,
+               groov::field<"pu9", common::bit_value, 9, 9>,
+               groov::field<"pu8", common::bit_value, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
-               groov::field<"pu6", bool, 6, 6>,
-               groov::field<"pu5", bool, 5, 5>,
-               groov::field<"pu4", bool, 4, 4>,
-               groov::field<"pu3", bool, 3, 3>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu6", common::bit_value, 6, 6>,
+               groov::field<"pu5", common::bit_value, 5, 5>,
+               groov::field<"pu4", common::bit_value, 4, 4>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PUCRE: stm32wb10_cm4::PWR, stm32wb30_cm4::PWR, stm32wb35_cm4::PWR and 3 more
 template <stdx::ct_string name,
@@ -2114,11 +2114,11 @@ using pwr_pucre_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"pu4", bool, 4, 4>,
-               groov::field<"pu3", bool, 3, 3>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu4", common::bit_value, 4, 4>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PUCRE: stm32wb15_cm4::PWR
 template <stdx::ct_string name,
@@ -2130,7 +2130,7 @@ using pwr_pucre_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"pu4", bool, 4, 4>,
+               groov::field<"pu4", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 0, common::access::ro>>;
 
 // PUCRF: stm32g030::PWR, stm32g031::PWR, stm32g041::PWR and 8 more
@@ -2143,20 +2143,20 @@ using pwr_pucrf_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"pu13", bool, 13, 13>,
-               groov::field<"pu12", bool, 12, 12>,
-               groov::field<"pu11", bool, 11, 11>,
-               groov::field<"pu10", bool, 10, 10>,
-               groov::field<"pu9", bool, 9, 9>,
-               groov::field<"pu8", bool, 8, 8>,
-               groov::field<"pu7", bool, 7, 7>,
-               groov::field<"pu6", bool, 6, 6>,
-               groov::field<"pu5", bool, 5, 5>,
-               groov::field<"pu4", bool, 4, 4>,
-               groov::field<"pu3", bool, 3, 3>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu13", common::bit_value, 13, 13>,
+               groov::field<"pu12", common::bit_value, 12, 12>,
+               groov::field<"pu11", common::bit_value, 11, 11>,
+               groov::field<"pu10", common::bit_value, 10, 10>,
+               groov::field<"pu9", common::bit_value, 9, 9>,
+               groov::field<"pu8", common::bit_value, 8, 8>,
+               groov::field<"pu7", common::bit_value, 7, 7>,
+               groov::field<"pu6", common::bit_value, 6, 6>,
+               groov::field<"pu5", common::bit_value, 5, 5>,
+               groov::field<"pu4", common::bit_value, 4, 4>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PUCRF: stm32g071::PWR
 template <stdx::ct_string name,
@@ -2168,9 +2168,9 @@ using pwr_pucrf_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PUCRH: stm32l412::PWR, stm32l422::PWR, stm32l432::PWR and 9 more
 template <stdx::ct_string name,
@@ -2182,10 +2182,10 @@ using pwr_pucrh_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"pu3", bool, 3, 3>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PUCRH: stm32l431::PWR, stm32l433::PWR, stm32l443::PWR and 7 more
 template <stdx::ct_string name,
@@ -2197,8 +2197,8 @@ using pwr_pucrh_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PUCRH: stm32wb15_cm4::PWR, stm32wl5x_cm0p::PWR, stm32wl5x_cm4::PWR and 1 more
 template <stdx::ct_string name,
@@ -2210,7 +2210,7 @@ using pwr_pucrh_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"pu3", bool, 3, 3>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // PWR_APCR: stm32h7r::PWR, stm32h7s::PWR
@@ -2222,15 +2222,15 @@ using pwr_pwr_apcr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"i3cpb9_pu", bool, 31, 31>,
-               groov::field<"i3cpb8_pu", bool, 30, 30>,
-               groov::field<"i3cpb7_pu", bool, 29, 29>,
-               groov::field<"i3cpb6_pu", bool, 28, 28>,
+               groov::field<"i3cpb9_pu", common::bit_value, 31, 31>,
+               groov::field<"i3cpb8_pu", common::bit_value, 30, 30>,
+               groov::field<"i3cpb7_pu", common::bit_value, 29, 29>,
+               groov::field<"i3cpb6_pu", common::bit_value, 28, 28>,
                groov::field<"reserved1", std::uint16_t, 27, 18, common::access::ro>,
-               groov::field<"po5_pupd", bool, 17, 17>,
-               groov::field<"pn7_pupd", bool, 16, 16>,
+               groov::field<"po5_pupd", common::bit_value, 17, 17>,
+               groov::field<"pn7_pupd", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 1, common::access::ro>,
-               groov::field<"apc", bool, 0, 0>>;
+               groov::field<"apc", common::bit_value, 0, 0>>;
 
 // PWR_APCR: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 21 more
 template <stdx::ct_string name,
@@ -2242,7 +2242,7 @@ using pwr_pwr_apcr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"apc", bool, 0, 0>>;
+               groov::field<"apc", common::bit_value, 0, 0>>;
 
 // PWR_BDCR: stm32h503::PWR, stm32h523::PWR, stm32h523::PWR_S and 16 more
 template <stdx::ct_string name,
@@ -2254,8 +2254,8 @@ using pwr_pwr_bdcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
                groov::field<"monen", common::bit_enable, 1, 1>,
                groov::field<"bren", common::bit_enable, 0, 0>>;
@@ -2270,8 +2270,8 @@ using pwr_pwr_bdcr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"vbrs", bool, 1, 1>,
-               groov::field<"vbe", bool, 0, 0>>;
+               groov::field<"vbrs", common::bit_value, 1, 1>,
+               groov::field<"vbe", common::bit_value, 0, 0>>;
 
 // PWR_BDCR1: stm32n645::PWR, stm32n645::PWR_S, stm32n647::PWR and 5 more
 template <stdx::ct_string name,
@@ -2283,10 +2283,10 @@ using pwr_pwr_bdcr1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
-               groov::field<"temph", bool, 19, 19, common::access::ro>,
-               groov::field<"templ", bool, 18, 18, common::access::ro>,
-               groov::field<"vbath", bool, 17, 17, common::access::ro>,
-               groov::field<"vbatl", bool, 16, 16, common::access::ro>,
+               groov::field<"temph", common::bit_flag, 19, 19, common::access::ro>,
+               groov::field<"templ", common::bit_flag, 18, 18, common::access::ro>,
+               groov::field<"vbath", common::bit_flag, 17, 17, common::access::ro>,
+               groov::field<"vbatl", common::bit_flag, 16, 16, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 15, 1, common::access::ro>,
                groov::field<"monen", common::bit_enable, 0, 0>>;
 
@@ -2326,10 +2326,10 @@ using pwr_pwr_bdsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"temph", bool, 23, 23, common::access::ro>,
-               groov::field<"templ", bool, 22, 22, common::access::ro>,
-               groov::field<"vbath", bool, 21, 21, common::access::ro>,
-               groov::field<"vbatl", bool, 20, 20, common::access::ro>,
+               groov::field<"temph", common::bit_flag, 23, 23, common::access::ro>,
+               groov::field<"templ", common::bit_flag, 22, 22, common::access::ro>,
+               groov::field<"vbath", common::bit_flag, 21, 21, common::access::ro>,
+               groov::field<"vbatl", common::bit_flag, 20, 20, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 19, 17, common::access::ro>,
                groov::field<"brrdy", common::bit_ready, 16, 16, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 15, 0, common::access::ro>>;
@@ -2344,10 +2344,10 @@ using pwr_pwr_bdsr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint8_t, 31, 24>,
-               groov::field<"temph", bool, 23, 23>,
-               groov::field<"templ", bool, 22, 22>,
-               groov::field<"vbath", bool, 21, 21>,
-               groov::field<"vbatl", bool, 20, 20>,
+               groov::field<"temph", common::bit_flag, 23, 23>,
+               groov::field<"templ", common::bit_flag, 22, 22>,
+               groov::field<"vbath", common::bit_flag, 21, 21>,
+               groov::field<"vbatl", common::bit_flag, 20, 20>,
                groov::field<"reserved1", std::uint8_t, 19, 17>,
                groov::field<"brrdy", common::bit_ready, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 0>>;
@@ -2362,9 +2362,9 @@ using pwr_pwr_bdsr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 4>,
-               groov::field<"temph", bool, 3, 3>,
-               groov::field<"templ", bool, 2, 2>,
-               groov::field<"vbath", bool, 1, 1>,
+               groov::field<"temph", common::bit_flag, 3, 3>,
+               groov::field<"templ", common::bit_flag, 2, 2>,
+               groov::field<"vbath", common::bit_flag, 1, 1>,
                groov::field<"reserved0", bool, 0, 0>>;
 
 // PWR_BDSR: stm32u575::PWR, stm32u575::SEC_PWR, stm32u585::PWR and 1 more
@@ -2377,9 +2377,9 @@ using pwr_pwr_bdsr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"temph", bool, 3, 3, common::access::ro>,
-               groov::field<"templ", bool, 2, 2, common::access::ro>,
-               groov::field<"vbath", bool, 1, 1, common::access::ro>,
+               groov::field<"temph", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"templ", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"vbath", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // PWR_BKP0R: stm32c051::PWR, stm32c071::PWR, stm32c091::PWR and 1 more
@@ -2404,16 +2404,16 @@ using pwr_pwr_cpucr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"run_srd", bool, 11, 11>,
+               groov::field<"run_srd", common::bit_value, 11, 11>,
                groov::field<"reserved3", bool, 10, 10, common::access::ro>,
-               groov::field<"cssf", bool, 9, 9>,
+               groov::field<"cssf", common::bit_value, 9, 9>,
                groov::field<"reserved2", std::uint8_t, 8, 7, common::access::ro>,
-               groov::field<"sbf", bool, 6, 6, common::access::ro>,
-               groov::field<"stopf", bool, 5, 5, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"stopf", common::bit_flag, 5, 5, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 4, 3, common::access::ro>,
-               groov::field<"pdds_srd", bool, 2, 2>,
+               groov::field<"pdds_srd", common::bit_value, 2, 2>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
-               groov::field<"retds_cd", bool, 0, 0>>;
+               groov::field<"retds_cd", common::bit_value, 0, 0>>;
 
 // PWR_CPUCR: stm32n645::PWR, stm32n645::PWR_S, stm32n647::PWR and 5 more
 template <stdx::ct_string name,
@@ -2425,13 +2425,13 @@ using pwr_pwr_cpucr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"svos", bool, 16, 16>,
+               groov::field<"svos", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"sbf", bool, 9, 9, common::access::ro>,
-               groov::field<"stopf", bool, 8, 8, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"stopf", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
-               groov::field<"cssf", bool, 1, 1>,
-               groov::field<"pdds", bool, 0, 0>>;
+               groov::field<"cssf", common::bit_value, 1, 1>,
+               groov::field<"pdds", common::bit_value, 0, 0>>;
 
 // PWR_CR1: stm32c011::PWR, stm32c031::PWR, stm32c051::PWR and 3 more
 template <stdx::ct_string name,
@@ -2443,9 +2443,9 @@ using pwr_pwr_cr1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"fpd_slp", bool, 5, 5>,
+               groov::field<"fpd_slp", common::bit_value, 5, 5>,
                groov::field<"reserved0", bool, 4, 4, common::access::ro>,
-               groov::field<"fpd_stop", bool, 3, 3>,
+               groov::field<"fpd_stop", common::bit_value, 3, 3>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
 // PWR_CR1: stm32g431::PWR, stm32g441::PWR, stm32g471::PWR and 7 more
@@ -2458,12 +2458,12 @@ using pwr_pwr_cr1_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"lpr", bool, 14, 14>,
+               groov::field<"lpr", common::bit_value, 14, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 11, common::access::ro>,
                groov::field<"vos", std::uint8_t, 10, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"fpd_stop", bool, 3, 3>,
+               groov::field<"fpd_stop", common::bit_value, 3, 3>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
 // PWR_CR1: stm32h7a3::PWR, stm32h7b0::PWR, stm32h7b3::PWR
@@ -2476,27 +2476,27 @@ using pwr_pwr_cr1_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"srdramso", bool, 27, 27>,
-               groov::field<"hsitfso", bool, 26, 26>,
-               groov::field<"gfxso", bool, 25, 25>,
-               groov::field<"itcmso", bool, 24, 24>,
-               groov::field<"ahbram2so", bool, 23, 23>,
-               groov::field<"ahbram1so", bool, 22, 22>,
-               groov::field<"axiram3so", bool, 21, 21>,
-               groov::field<"axiram2so", bool, 20, 20>,
-               groov::field<"axiram1so", bool, 19, 19>,
+               groov::field<"srdramso", common::bit_value, 27, 27>,
+               groov::field<"hsitfso", common::bit_value, 26, 26>,
+               groov::field<"gfxso", common::bit_value, 25, 25>,
+               groov::field<"itcmso", common::bit_value, 24, 24>,
+               groov::field<"ahbram2so", common::bit_value, 23, 23>,
+               groov::field<"ahbram1so", common::bit_value, 22, 22>,
+               groov::field<"axiram3so", common::bit_value, 21, 21>,
+               groov::field<"axiram2so", common::bit_value, 20, 20>,
+               groov::field<"axiram1so", common::bit_value, 19, 19>,
                groov::field<"als", std::uint8_t, 18, 17>,
                groov::field<"avden", common::bit_enable, 16, 16>,
                groov::field<"svos", std::uint8_t, 15, 14>,
-               groov::field<"avd_ready", bool, 13, 13>,
-               groov::field<"booste", bool, 12, 12>,
+               groov::field<"avd_ready", common::bit_value, 13, 13>,
+               groov::field<"booste", common::bit_value, 12, 12>,
                groov::field<"reserved1", std::uint8_t, 11, 10, common::access::ro>,
-               groov::field<"flps", bool, 9, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"flps", common::bit_value, 9, 9>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"pls", std::uint8_t, 7, 5>,
                groov::field<"pvde", common::bit_enable, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"lpds", bool, 0, 0>>;
+               groov::field<"lpds", common::bit_value, 0, 0>>;
 
 // PWR_CR1: stm32h7r::PWR, stm32h7s::PWR
 template <stdx::ct_string name,
@@ -2510,15 +2510,15 @@ using pwr_pwr_cr1_v3_tt =
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"als", std::uint8_t, 15, 14>,
                groov::field<"avden", common::bit_enable, 13, 13>,
-               groov::field<"avdready", bool, 12, 12>,
-               groov::field<"booste", bool, 11, 11>,
-               groov::field<"rlpsn", bool, 10, 10>,
-               groov::field<"flps", bool, 9, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"avdready", common::bit_value, 12, 12>,
+               groov::field<"booste", common::bit_value, 11, 11>,
+               groov::field<"rlpsn", common::bit_value, 10, 10>,
+               groov::field<"flps", common::bit_value, 9, 9>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"pls", std::uint8_t, 7, 5>,
                groov::field<"pvde", common::bit_enable, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"svos", bool, 0, 0>>;
+               groov::field<"svos", common::bit_value, 0, 0>>;
 
 // PWR_CR1: stm32l4p5::PWR, stm32l4q5::PWR, stm32l4r5::PWR and 5 more
 template <stdx::ct_string name,
@@ -2530,12 +2530,12 @@ using pwr_pwr_cr1_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"lpr", bool, 14, 14>,
+               groov::field<"lpr", common::bit_value, 14, 14>,
                groov::field<"reserved2", std::uint8_t, 13, 11, common::access::ro>,
                groov::field<"vos", std::uint8_t, 10, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"rrstp", bool, 4, 4>,
+               groov::field<"rrstp", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
@@ -2551,8 +2551,8 @@ using pwr_pwr_cr1_v5_tt =
                groov::field<"reserved3", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"popl", std::uint8_t, 20, 16>,
                groov::field<"reserved2", std::uint16_t, 15, 6, common::access::ro>,
-               groov::field<"lpds08v", bool, 5, 5>,
-               groov::field<"mode_pdn", bool, 4, 4>,
+               groov::field<"lpds08v", common::bit_value, 5, 5>,
+               groov::field<"mode_pdn", common::bit_value, 4, 4>,
                groov::field<"reserved1", bool, 3, 3, common::access::ro>,
                groov::field<"sden", common::bit_enable, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
@@ -2567,14 +2567,14 @@ using pwr_pwr_cr1_v6_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"lpr", bool, 14, 14>,
+               groov::field<"lpr", common::bit_value, 14, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 11, common::access::ro>,
                groov::field<"vos", std::uint8_t, 10, 9>,
-               groov::field<"dbp", bool, 8, 8>,
+               groov::field<"dbp", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"fpd_lpslp", bool, 5, 5>,
-               groov::field<"fpd_lprun", bool, 4, 4>,
-               groov::field<"fpd_stop", bool, 3, 3>,
+               groov::field<"fpd_lpslp", common::bit_value, 5, 5>,
+               groov::field<"fpd_lprun", common::bit_value, 4, 4>,
+               groov::field<"fpd_stop", common::bit_value, 3, 3>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
 // PWR_CR1: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 1 more
@@ -2587,12 +2587,12 @@ using pwr_pwr_cr1_v7_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"sram2pd", bool, 9, 9>,
-               groov::field<"sram1pd", bool, 8, 8>,
+               groov::field<"sram2pd", common::bit_value, 9, 9>,
+               groov::field<"sram1pd", common::bit_value, 8, 8>,
                groov::field<"ulpmen", common::bit_enable, 7, 7>,
-               groov::field<"rrsb3", bool, 6, 6>,
-               groov::field<"rrsb2", bool, 5, 5>,
-               groov::field<"rrsb1", bool, 4, 4>,
+               groov::field<"rrsb3", common::bit_value, 6, 6>,
+               groov::field<"rrsb2", common::bit_value, 5, 5>,
+               groov::field<"rrsb1", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
@@ -2606,14 +2606,14 @@ using pwr_pwr_cr1_v8_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 13, common::access::ro>,
-               groov::field<"sram5pd", bool, 12, 12>,
-               groov::field<"sram4pd", bool, 11, 11>,
+               groov::field<"sram5pd", common::bit_value, 12, 12>,
+               groov::field<"sram4pd", common::bit_value, 11, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"sram2pd", bool, 9, 9>,
-               groov::field<"sram1pd", bool, 8, 8>,
+               groov::field<"sram2pd", common::bit_value, 9, 9>,
+               groov::field<"sram1pd", common::bit_value, 8, 8>,
                groov::field<"ulpmen", common::bit_enable, 7, 7>,
-               groov::field<"rrsb2", bool, 6, 6>,
-               groov::field<"rrsb1", bool, 5, 5>,
+               groov::field<"rrsb2", common::bit_value, 6, 6>,
+               groov::field<"rrsb1", common::bit_value, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
@@ -2627,13 +2627,13 @@ using pwr_pwr_cr1_v9_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"sram4pd", bool, 11, 11>,
-               groov::field<"sram3pd", bool, 10, 10>,
-               groov::field<"sram2pd", bool, 9, 9>,
-               groov::field<"sram1pd", bool, 8, 8>,
+               groov::field<"sram4pd", common::bit_value, 11, 11>,
+               groov::field<"sram3pd", common::bit_value, 10, 10>,
+               groov::field<"sram2pd", common::bit_value, 9, 9>,
+               groov::field<"sram1pd", common::bit_value, 8, 8>,
                groov::field<"ulpmen", common::bit_enable, 7, 7>,
-               groov::field<"rrsb2", bool, 6, 6>,
-               groov::field<"rrsb1", bool, 5, 5>,
+               groov::field<"rrsb2", common::bit_value, 6, 6>,
+               groov::field<"rrsb1", common::bit_value, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
@@ -2647,14 +2647,14 @@ using pwr_pwr_cr1_va_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 13, common::access::ro>,
-               groov::field<"sram5pd", bool, 12, 12>,
-               groov::field<"sram4pd", bool, 11, 11>,
-               groov::field<"sram3pd", bool, 10, 10>,
-               groov::field<"sram2pd", bool, 9, 9>,
-               groov::field<"sram1pd", bool, 8, 8>,
+               groov::field<"sram5pd", common::bit_value, 12, 12>,
+               groov::field<"sram4pd", common::bit_value, 11, 11>,
+               groov::field<"sram3pd", common::bit_value, 10, 10>,
+               groov::field<"sram2pd", common::bit_value, 9, 9>,
+               groov::field<"sram1pd", common::bit_value, 8, 8>,
                groov::field<"ulpmen", common::bit_enable, 7, 7>,
-               groov::field<"rrsb2", bool, 6, 6>,
-               groov::field<"rrsb1", bool, 5, 5>,
+               groov::field<"rrsb2", common::bit_value, 6, 6>,
+               groov::field<"rrsb1", common::bit_value, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
@@ -2668,13 +2668,13 @@ using pwr_pwr_cr1_vb_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint32_t, 31, 13, common::access::ro>,
-               groov::field<"r1rsb1", bool, 12, 12>,
+               groov::field<"r1rsb1", common::bit_value, 12, 12>,
                groov::field<"reserved3", std::uint8_t, 11, 10, common::access::ro>,
-               groov::field<"radiorsb", bool, 9, 9>,
+               groov::field<"radiorsb", common::bit_value, 9, 9>,
                groov::field<"reserved2", bool, 8, 8, common::access::ro>,
                groov::field<"ulpmen", common::bit_enable, 7, 7>,
                groov::field<"reserved1", bool, 6, 6, common::access::ro>,
-               groov::field<"r2rsb1", bool, 5, 5>,
+               groov::field<"r2rsb1", common::bit_value, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
                groov::field<"lpms", std::uint8_t, 2, 0>>;
 
@@ -2701,8 +2701,8 @@ using pwr_pwr_cr2_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"pvmen2", bool, 7, 7>,
-               groov::field<"pvmen1", bool, 6, 6>,
+               groov::field<"pvmen2", common::bit_value, 7, 7>,
+               groov::field<"pvmen1", common::bit_value, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 4, common::access::ro>,
                groov::field<"pvdls", std::uint8_t, 3, 1>,
                groov::field<"pvde", common::bit_enable, 0, 0>>;
@@ -2717,8 +2717,8 @@ using pwr_pwr_cr2_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"temph", bool, 23, 23, common::access::ro>,
-               groov::field<"templ", bool, 22, 22, common::access::ro>,
+               groov::field<"temph", common::bit_flag, 23, 23, common::access::ro>,
+               groov::field<"templ", common::bit_flag, 22, 22, common::access::ro>,
                groov::field<"reserved2", std::uint8_t, 21, 17, common::access::ro>,
                groov::field<"brrdy", common::bit_ready, 16, 16, common::access::ro>,
                groov::field<"reserved1", std::uint16_t, 15, 5, common::access::ro>,
@@ -2736,13 +2736,13 @@ using pwr_pwr_cr2_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"usv", bool, 10, 10>,
-               groov::field<"iosv", bool, 9, 9>,
+               groov::field<"usv", common::bit_value, 10, 10>,
+               groov::field<"iosv", common::bit_value, 9, 9>,
                groov::field<"reserved0", bool, 8, 8, common::access::ro>,
-               groov::field<"pvme4", bool, 7, 7>,
-               groov::field<"pvme3", bool, 6, 6>,
-               groov::field<"pvme2", bool, 5, 5>,
-               groov::field<"pvme1", bool, 4, 4>,
+               groov::field<"pvme4", common::bit_value, 7, 7>,
+               groov::field<"pvme3", common::bit_value, 6, 6>,
+               groov::field<"pvme2", common::bit_value, 5, 5>,
+               groov::field<"pvme1", common::bit_value, 4, 4>,
                groov::field<"pls", std::uint8_t, 3, 1>,
                groov::field<"pvde", common::bit_enable, 0, 0>>;
 
@@ -2756,7 +2756,7 @@ using pwr_pwr_cr2_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"pvdo", bool, 8, 8, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
                groov::field<"pvden", common::bit_enable, 0, 0>>;
 
@@ -2770,11 +2770,11 @@ using pwr_pwr_cr2_v5_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"usv", bool, 10, 10>,
+               groov::field<"usv", common::bit_value, 10, 10>,
                groov::field<"reserved0", std::uint8_t, 9, 7, common::access::ro>,
-               groov::field<"pvme4", bool, 6, 6>,
-               groov::field<"pvme3", bool, 5, 5>,
-               groov::field<"pvme1", bool, 4, 4>,
+               groov::field<"pvme4", common::bit_value, 6, 6>,
+               groov::field<"pvme3", common::bit_value, 5, 5>,
+               groov::field<"pvme1", common::bit_value, 4, 4>,
                groov::field<"pls", std::uint8_t, 3, 1>,
                groov::field<"pvde", common::bit_enable, 0, 0>>;
 
@@ -2788,23 +2788,23 @@ using pwr_pwr_cr2_v6_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
-               groov::field<"flashfwu", bool, 29, 29>,
-               groov::field<"sramfwu", bool, 28, 28>,
-               groov::field<"pkarampds", bool, 27, 27>,
-               groov::field<"prampds", bool, 26, 26>,
-               groov::field<"icrampds", bool, 25, 25>,
+               groov::field<"flashfwu", common::bit_value, 29, 29>,
+               groov::field<"sramfwu", common::bit_value, 28, 28>,
+               groov::field<"pkarampds", common::bit_value, 27, 27>,
+               groov::field<"prampds", common::bit_value, 26, 26>,
+               groov::field<"icrampds", common::bit_value, 25, 25>,
                groov::field<"reserved1", std::uint8_t, 24, 19, common::access::ro>,
-               groov::field<"sram2pds3", bool, 18, 18>,
-               groov::field<"sram2pds2", bool, 17, 17>,
-               groov::field<"sram2pds1", bool, 16, 16>,
+               groov::field<"sram2pds3", common::bit_value, 18, 18>,
+               groov::field<"sram2pds2", common::bit_value, 17, 17>,
+               groov::field<"sram2pds1", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 7, common::access::ro>,
-               groov::field<"sram1pds7", bool, 6, 6>,
-               groov::field<"sram1pds6", bool, 5, 5>,
-               groov::field<"sram1pds5", bool, 4, 4>,
-               groov::field<"sram1pds4", bool, 3, 3>,
-               groov::field<"sram1pds3", bool, 2, 2>,
-               groov::field<"sram1pds2", bool, 1, 1>,
-               groov::field<"sram1pds1", bool, 0, 0>>;
+               groov::field<"sram1pds7", common::bit_value, 6, 6>,
+               groov::field<"sram1pds6", common::bit_value, 5, 5>,
+               groov::field<"sram1pds5", common::bit_value, 4, 4>,
+               groov::field<"sram1pds4", common::bit_value, 3, 3>,
+               groov::field<"sram1pds3", common::bit_value, 2, 2>,
+               groov::field<"sram1pds2", common::bit_value, 1, 1>,
+               groov::field<"sram1pds1", common::bit_value, 0, 0>>;
 
 // PWR_CR2: stm32u535::PWR, stm32u535::SEC_PWR
 template <stdx::ct_string name,
@@ -2815,23 +2815,23 @@ using pwr_pwr_cr2_v7_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"srdrun", bool, 31, 31>,
+               groov::field<"srdrun", common::bit_value, 31, 31>,
                groov::field<"reserved4", std::uint16_t, 30, 15, common::access::ro>,
-               groov::field<"flashfwu", bool, 14, 14>,
-               groov::field<"sram4fwu", bool, 13, 13>,
+               groov::field<"flashfwu", common::bit_value, 14, 14>,
+               groov::field<"sram4fwu", common::bit_value, 13, 13>,
                groov::field<"reserved3", bool, 12, 12, common::access::ro>,
-               groov::field<"prampds", bool, 11, 11>,
+               groov::field<"prampds", common::bit_value, 11, 11>,
                groov::field<"reserved2", bool, 10, 10, common::access::ro>,
-               groov::field<"dc1rampds", bool, 9, 9>,
-               groov::field<"icrampds", bool, 8, 8>,
+               groov::field<"dc1rampds", common::bit_value, 9, 9>,
+               groov::field<"icrampds", common::bit_value, 8, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"sram4pds", bool, 6, 6>,
-               groov::field<"sram2pds2", bool, 5, 5>,
-               groov::field<"sram2pds1", bool, 4, 4>,
+               groov::field<"sram4pds", common::bit_value, 6, 6>,
+               groov::field<"sram2pds2", common::bit_value, 5, 5>,
+               groov::field<"sram2pds1", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"sram1pds3", bool, 2, 2>,
-               groov::field<"sram1pds2", bool, 1, 1>,
-               groov::field<"sram1pds1", bool, 0, 0>>;
+               groov::field<"sram1pds3", common::bit_value, 2, 2>,
+               groov::field<"sram1pds2", common::bit_value, 1, 1>,
+               groov::field<"sram1pds1", common::bit_value, 0, 0>>;
 
 // PWR_CR2: stm32u545::PWR, stm32u545::SEC_PWR
 template <stdx::ct_string name,
@@ -2842,23 +2842,23 @@ using pwr_pwr_cr2_v8_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"srdrun", bool, 31, 31>,
+               groov::field<"srdrun", common::bit_value, 31, 31>,
                groov::field<"reserved3", std::uint16_t, 30, 15, common::access::ro>,
-               groov::field<"flashfwu", bool, 14, 14>,
-               groov::field<"sram4fwu", bool, 13, 13>,
-               groov::field<"pkarampds", bool, 12, 12>,
-               groov::field<"prampds", bool, 11, 11>,
+               groov::field<"flashfwu", common::bit_value, 14, 14>,
+               groov::field<"sram4fwu", common::bit_value, 13, 13>,
+               groov::field<"pkarampds", common::bit_value, 12, 12>,
+               groov::field<"prampds", common::bit_value, 11, 11>,
                groov::field<"reserved2", bool, 10, 10, common::access::ro>,
-               groov::field<"dc1rampds", bool, 9, 9>,
-               groov::field<"icrampds", bool, 8, 8>,
+               groov::field<"dc1rampds", common::bit_value, 9, 9>,
+               groov::field<"icrampds", common::bit_value, 8, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"sram4pds", bool, 6, 6>,
-               groov::field<"sram2pds2", bool, 5, 5>,
-               groov::field<"sram2pds1", bool, 4, 4>,
+               groov::field<"sram4pds", common::bit_value, 6, 6>,
+               groov::field<"sram2pds2", common::bit_value, 5, 5>,
+               groov::field<"sram2pds1", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"sram1pds3", bool, 2, 2>,
-               groov::field<"sram1pds2", bool, 1, 1>,
-               groov::field<"sram1pds1", bool, 0, 0>>;
+               groov::field<"sram1pds3", common::bit_value, 2, 2>,
+               groov::field<"sram1pds2", common::bit_value, 1, 1>,
+               groov::field<"sram1pds1", common::bit_value, 0, 0>>;
 
 // PWR_CR2: stm32u575::PWR, stm32u575::SEC_PWR, stm32u585::PWR and 3 more
 template <stdx::ct_string name,
@@ -2869,32 +2869,32 @@ using pwr_pwr_cr2_v9_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"srdrun", bool, 31, 31>,
+               groov::field<"srdrun", common::bit_value, 31, 31>,
                groov::field<"reserved3", std::uint8_t, 30, 24, common::access::ro>,
-               groov::field<"sram3pds8", bool, 23, 23>,
-               groov::field<"sram3pds7", bool, 22, 22>,
-               groov::field<"sram3pds6", bool, 21, 21>,
-               groov::field<"sram3pds5", bool, 20, 20>,
-               groov::field<"sram3pds4", bool, 19, 19>,
-               groov::field<"sram3pds3", bool, 18, 18>,
-               groov::field<"sram3pds2", bool, 17, 17>,
-               groov::field<"sram3pds1", bool, 16, 16>,
+               groov::field<"sram3pds8", common::bit_value, 23, 23>,
+               groov::field<"sram3pds7", common::bit_value, 22, 22>,
+               groov::field<"sram3pds6", common::bit_value, 21, 21>,
+               groov::field<"sram3pds5", common::bit_value, 20, 20>,
+               groov::field<"sram3pds4", common::bit_value, 19, 19>,
+               groov::field<"sram3pds3", common::bit_value, 18, 18>,
+               groov::field<"sram3pds2", common::bit_value, 17, 17>,
+               groov::field<"sram3pds1", common::bit_value, 16, 16>,
                groov::field<"reserved2", bool, 15, 15, common::access::ro>,
-               groov::field<"flashfwu", bool, 14, 14>,
-               groov::field<"sram4fwu", bool, 13, 13>,
-               groov::field<"pkarampds", bool, 12, 12>,
-               groov::field<"prampds", bool, 11, 11>,
-               groov::field<"dma2drampds", bool, 10, 10>,
-               groov::field<"dc1rampds", bool, 9, 9>,
-               groov::field<"icrampds", bool, 8, 8>,
+               groov::field<"flashfwu", common::bit_value, 14, 14>,
+               groov::field<"sram4fwu", common::bit_value, 13, 13>,
+               groov::field<"pkarampds", common::bit_value, 12, 12>,
+               groov::field<"prampds", common::bit_value, 11, 11>,
+               groov::field<"dma2drampds", common::bit_value, 10, 10>,
+               groov::field<"dc1rampds", common::bit_value, 9, 9>,
+               groov::field<"icrampds", common::bit_value, 8, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"sram4pds", bool, 6, 6>,
-               groov::field<"sram2pds2", bool, 5, 5>,
-               groov::field<"sram2pds1", bool, 4, 4>,
+               groov::field<"sram4pds", common::bit_value, 6, 6>,
+               groov::field<"sram2pds2", common::bit_value, 5, 5>,
+               groov::field<"sram2pds1", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"sram1pds3", bool, 2, 2>,
-               groov::field<"sram1pds2", bool, 1, 1>,
-               groov::field<"sram1pds1", bool, 0, 0>>;
+               groov::field<"sram1pds3", common::bit_value, 2, 2>,
+               groov::field<"sram1pds2", common::bit_value, 1, 1>,
+               groov::field<"sram1pds1", common::bit_value, 0, 0>>;
 
 // PWR_CR2: stm32u595::PWR, stm32u595::SEC_PWR
 template <stdx::ct_string name,
@@ -2905,32 +2905,32 @@ using pwr_pwr_cr2_va_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"srdrun", bool, 31, 31>,
+               groov::field<"srdrun", common::bit_value, 31, 31>,
                groov::field<"reserved4", std::uint8_t, 30, 24, common::access::ro>,
-               groov::field<"sram3pds8", bool, 23, 23>,
-               groov::field<"sram3pds7", bool, 22, 22>,
-               groov::field<"sram3pds6", bool, 21, 21>,
-               groov::field<"sram3pds5", bool, 20, 20>,
-               groov::field<"sram3pds4", bool, 19, 19>,
-               groov::field<"sram3pds3", bool, 18, 18>,
-               groov::field<"sram3pds2", bool, 17, 17>,
-               groov::field<"sram3pds1", bool, 16, 16>,
+               groov::field<"sram3pds8", common::bit_value, 23, 23>,
+               groov::field<"sram3pds7", common::bit_value, 22, 22>,
+               groov::field<"sram3pds6", common::bit_value, 21, 21>,
+               groov::field<"sram3pds5", common::bit_value, 20, 20>,
+               groov::field<"sram3pds4", common::bit_value, 19, 19>,
+               groov::field<"sram3pds3", common::bit_value, 18, 18>,
+               groov::field<"sram3pds2", common::bit_value, 17, 17>,
+               groov::field<"sram3pds1", common::bit_value, 16, 16>,
                groov::field<"reserved3", bool, 15, 15, common::access::ro>,
-               groov::field<"flashfwu", bool, 14, 14>,
-               groov::field<"sram4fwu", bool, 13, 13>,
+               groov::field<"flashfwu", common::bit_value, 14, 14>,
+               groov::field<"sram4fwu", common::bit_value, 13, 13>,
                groov::field<"reserved2", bool, 12, 12, common::access::ro>,
-               groov::field<"prampds", bool, 11, 11>,
-               groov::field<"dma2drampds", bool, 10, 10>,
-               groov::field<"dc1rampds", bool, 9, 9>,
-               groov::field<"icrampds", bool, 8, 8>,
+               groov::field<"prampds", common::bit_value, 11, 11>,
+               groov::field<"dma2drampds", common::bit_value, 10, 10>,
+               groov::field<"dc1rampds", common::bit_value, 9, 9>,
+               groov::field<"icrampds", common::bit_value, 8, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"sram4pds", bool, 6, 6>,
-               groov::field<"sram2pds2", bool, 5, 5>,
-               groov::field<"sram2pds1", bool, 4, 4>,
+               groov::field<"sram4pds", common::bit_value, 6, 6>,
+               groov::field<"sram2pds2", common::bit_value, 5, 5>,
+               groov::field<"sram2pds1", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"sram1pds3", bool, 2, 2>,
-               groov::field<"sram1pds2", bool, 1, 1>,
-               groov::field<"sram1pds1", bool, 0, 0>>;
+               groov::field<"sram1pds3", common::bit_value, 2, 2>,
+               groov::field<"sram1pds2", common::bit_value, 1, 1>,
+               groov::field<"sram1pds1", common::bit_value, 0, 0>>;
 
 // PWR_CR2: stm32u599::PWR, stm32u599::SEC_PWR, stm32u5fx::PWR and 1 more
 template <stdx::ct_string name,
@@ -2941,34 +2941,34 @@ using pwr_pwr_cr2_vb_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"srdrun", bool, 31, 31>,
+               groov::field<"srdrun", common::bit_value, 31, 31>,
                groov::field<"reserved3", std::uint8_t, 30, 26, common::access::ro>,
-               groov::field<"dsirampds", bool, 25, 25>,
-               groov::field<"gprampds", bool, 24, 24>,
-               groov::field<"sram3pds8", bool, 23, 23>,
-               groov::field<"sram3pds7", bool, 22, 22>,
-               groov::field<"sram3pds6", bool, 21, 21>,
-               groov::field<"sram3pds5", bool, 20, 20>,
-               groov::field<"sram3pds4", bool, 19, 19>,
-               groov::field<"sram3pds3", bool, 18, 18>,
-               groov::field<"sram3pds2", bool, 17, 17>,
-               groov::field<"sram3pds1", bool, 16, 16>,
+               groov::field<"dsirampds", common::bit_value, 25, 25>,
+               groov::field<"gprampds", common::bit_value, 24, 24>,
+               groov::field<"sram3pds8", common::bit_value, 23, 23>,
+               groov::field<"sram3pds7", common::bit_value, 22, 22>,
+               groov::field<"sram3pds6", common::bit_value, 21, 21>,
+               groov::field<"sram3pds5", common::bit_value, 20, 20>,
+               groov::field<"sram3pds4", common::bit_value, 19, 19>,
+               groov::field<"sram3pds3", common::bit_value, 18, 18>,
+               groov::field<"sram3pds2", common::bit_value, 17, 17>,
+               groov::field<"sram3pds1", common::bit_value, 16, 16>,
                groov::field<"reserved2", bool, 15, 15, common::access::ro>,
-               groov::field<"flashfwu", bool, 14, 14>,
-               groov::field<"sram4fwu", bool, 13, 13>,
+               groov::field<"flashfwu", common::bit_value, 14, 14>,
+               groov::field<"sram4fwu", common::bit_value, 13, 13>,
                groov::field<"reserved1", bool, 12, 12, common::access::ro>,
-               groov::field<"prampds", bool, 11, 11>,
-               groov::field<"dma2drampds", bool, 10, 10>,
-               groov::field<"dc1rampds", bool, 9, 9>,
-               groov::field<"icrampds", bool, 8, 8>,
-               groov::field<"dc2rampds", bool, 7, 7>,
-               groov::field<"sram4pds", bool, 6, 6>,
-               groov::field<"sram2pds2", bool, 5, 5>,
-               groov::field<"sram2pds1", bool, 4, 4>,
+               groov::field<"prampds", common::bit_value, 11, 11>,
+               groov::field<"dma2drampds", common::bit_value, 10, 10>,
+               groov::field<"dc1rampds", common::bit_value, 9, 9>,
+               groov::field<"icrampds", common::bit_value, 8, 8>,
+               groov::field<"dc2rampds", common::bit_value, 7, 7>,
+               groov::field<"sram4pds", common::bit_value, 6, 6>,
+               groov::field<"sram2pds2", common::bit_value, 5, 5>,
+               groov::field<"sram2pds1", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"sram1pds3", bool, 2, 2>,
-               groov::field<"sram1pds2", bool, 1, 1>,
-               groov::field<"sram1pds1", bool, 0, 0>>;
+               groov::field<"sram1pds3", common::bit_value, 2, 2>,
+               groov::field<"sram1pds2", common::bit_value, 1, 1>,
+               groov::field<"sram1pds1", common::bit_value, 0, 0>>;
 
 // PWR_CR2: stm32u5a9::PWR, stm32u5a9::SEC_PWR, stm32u5gx::PWR and 1 more
 template <stdx::ct_string name,
@@ -2979,34 +2979,34 @@ using pwr_pwr_cr2_vc_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"srdrun", bool, 31, 31>,
+               groov::field<"srdrun", common::bit_value, 31, 31>,
                groov::field<"reserved2", std::uint8_t, 30, 26, common::access::ro>,
-               groov::field<"dsirampds", bool, 25, 25>,
-               groov::field<"gprampds", bool, 24, 24>,
-               groov::field<"sram3pds8", bool, 23, 23>,
-               groov::field<"sram3pds7", bool, 22, 22>,
-               groov::field<"sram3pds6", bool, 21, 21>,
-               groov::field<"sram3pds5", bool, 20, 20>,
-               groov::field<"sram3pds4", bool, 19, 19>,
-               groov::field<"sram3pds3", bool, 18, 18>,
-               groov::field<"sram3pds2", bool, 17, 17>,
-               groov::field<"sram3pds1", bool, 16, 16>,
+               groov::field<"dsirampds", common::bit_value, 25, 25>,
+               groov::field<"gprampds", common::bit_value, 24, 24>,
+               groov::field<"sram3pds8", common::bit_value, 23, 23>,
+               groov::field<"sram3pds7", common::bit_value, 22, 22>,
+               groov::field<"sram3pds6", common::bit_value, 21, 21>,
+               groov::field<"sram3pds5", common::bit_value, 20, 20>,
+               groov::field<"sram3pds4", common::bit_value, 19, 19>,
+               groov::field<"sram3pds3", common::bit_value, 18, 18>,
+               groov::field<"sram3pds2", common::bit_value, 17, 17>,
+               groov::field<"sram3pds1", common::bit_value, 16, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
-               groov::field<"flashfwu", bool, 14, 14>,
-               groov::field<"sram4fwu", bool, 13, 13>,
-               groov::field<"pkarampds", bool, 12, 12>,
-               groov::field<"prampds", bool, 11, 11>,
-               groov::field<"dma2drampds", bool, 10, 10>,
-               groov::field<"dc1rampds", bool, 9, 9>,
-               groov::field<"icrampds", bool, 8, 8>,
-               groov::field<"dc2rampds", bool, 7, 7>,
-               groov::field<"sram4pds", bool, 6, 6>,
-               groov::field<"sram2pds2", bool, 5, 5>,
-               groov::field<"sram2pds1", bool, 4, 4>,
+               groov::field<"flashfwu", common::bit_value, 14, 14>,
+               groov::field<"sram4fwu", common::bit_value, 13, 13>,
+               groov::field<"pkarampds", common::bit_value, 12, 12>,
+               groov::field<"prampds", common::bit_value, 11, 11>,
+               groov::field<"dma2drampds", common::bit_value, 10, 10>,
+               groov::field<"dc1rampds", common::bit_value, 9, 9>,
+               groov::field<"icrampds", common::bit_value, 8, 8>,
+               groov::field<"dc2rampds", common::bit_value, 7, 7>,
+               groov::field<"sram4pds", common::bit_value, 6, 6>,
+               groov::field<"sram2pds2", common::bit_value, 5, 5>,
+               groov::field<"sram2pds1", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"sram1pds3", bool, 2, 2>,
-               groov::field<"sram1pds2", bool, 1, 1>,
-               groov::field<"sram1pds1", bool, 0, 0>>;
+               groov::field<"sram1pds3", common::bit_value, 2, 2>,
+               groov::field<"sram1pds2", common::bit_value, 1, 1>,
+               groov::field<"sram1pds1", common::bit_value, 0, 0>>;
 
 // PWR_CR2: stm32wba50::PWR, stm32wba52::PWR, stm32wba52::SEC_PWR and 4 more
 template <stdx::ct_string name,
@@ -3018,13 +3018,13 @@ using pwr_pwr_cr2_vd_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"flashfwu", bool, 14, 14>,
+               groov::field<"flashfwu", common::bit_value, 14, 14>,
                groov::field<"reserved2", std::uint8_t, 13, 9, common::access::ro>,
-               groov::field<"icrampds", bool, 8, 8>,
+               groov::field<"icrampds", common::bit_value, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"sram2pds1", bool, 4, 4>,
+               groov::field<"sram2pds1", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"sram1pds1", bool, 0, 0>>;
+               groov::field<"sram1pds1", common::bit_value, 0, 0>>;
 
 // PWR_CR3: stm32c011::PWR, stm32c031::PWR
 template <stdx::ct_string name,
@@ -3036,16 +3036,16 @@ using pwr_pwr_cr3_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"eiwul", bool, 15, 15>,
+               groov::field<"eiwul", common::bit_value, 15, 15>,
                groov::field<"reserved2", std::uint8_t, 14, 11, common::access::ro>,
-               groov::field<"apc", bool, 10, 10>,
+               groov::field<"apc", common::bit_value, 10, 10>,
                groov::field<"reserved1", std::uint8_t, 9, 6, common::access::ro>,
-               groov::field<"ewup6", bool, 5, 5>,
+               groov::field<"ewup6", common::bit_value, 5, 5>,
                groov::field<"reserved0", bool, 4, 4, common::access::ro>,
-               groov::field<"ewup4", bool, 3, 3>,
-               groov::field<"ewup3", bool, 2, 2>,
-               groov::field<"ewup2", bool, 1, 1>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup4", common::bit_value, 3, 3>,
+               groov::field<"ewup3", common::bit_value, 2, 2>,
+               groov::field<"ewup2", common::bit_value, 1, 1>,
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // PWR_CR3: stm32c051::PWR, stm32c071::PWR, stm32c091::PWR and 1 more
 template <stdx::ct_string name,
@@ -3057,16 +3057,16 @@ using pwr_pwr_cr3_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"eiwul", bool, 15, 15>,
+               groov::field<"eiwul", common::bit_value, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 11, common::access::ro>,
-               groov::field<"apc", bool, 10, 10>,
+               groov::field<"apc", common::bit_value, 10, 10>,
                groov::field<"reserved0", std::uint8_t, 9, 6, common::access::ro>,
-               groov::field<"ewup6", bool, 5, 5>,
-               groov::field<"ewup5", bool, 4, 4>,
-               groov::field<"ewup4", bool, 3, 3>,
-               groov::field<"ewup3", bool, 2, 2>,
-               groov::field<"ewup2", bool, 1, 1>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup6", common::bit_value, 5, 5>,
+               groov::field<"ewup5", common::bit_value, 4, 4>,
+               groov::field<"ewup4", common::bit_value, 3, 3>,
+               groov::field<"ewup3", common::bit_value, 2, 2>,
+               groov::field<"ewup2", common::bit_value, 1, 1>,
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // PWR_CR3: stm32g431::PWR, stm32g441::PWR, stm32g471::PWR and 7 more
 template <stdx::ct_string name,
@@ -3078,19 +3078,19 @@ using pwr_pwr_cr3_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"eiwul", bool, 15, 15>,
+               groov::field<"eiwul", common::bit_value, 15, 15>,
                groov::field<"ucpd1_dbdis", common::bit_nenable, 14, 14>,
-               groov::field<"ucpd1_stdby", bool, 13, 13>,
+               groov::field<"ucpd1_stdby", common::bit_value, 13, 13>,
                groov::field<"reserved2", std::uint8_t, 12, 11, common::access::ro>,
-               groov::field<"apc", bool, 10, 10>,
+               groov::field<"apc", common::bit_value, 10, 10>,
                groov::field<"reserved1", bool, 9, 9, common::access::ro>,
-               groov::field<"rrs", bool, 8, 8>,
+               groov::field<"rrs", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"ewup5", bool, 4, 4>,
-               groov::field<"ewup4", bool, 3, 3>,
-               groov::field<"ewup3", bool, 2, 2>,
-               groov::field<"ewup2", bool, 1, 1>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup5", common::bit_value, 4, 4>,
+               groov::field<"ewup4", common::bit_value, 3, 3>,
+               groov::field<"ewup3", common::bit_value, 2, 2>,
+               groov::field<"ewup2", common::bit_value, 1, 1>,
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // PWR_CR3: stm32h7a3::PWR, stm32h7b0::PWR, stm32h7b3::PWR
 template <stdx::ct_string name,
@@ -3108,14 +3108,14 @@ using pwr_pwr_cr3_v3_tt =
                groov::field<"reserved2", std::uint8_t, 23, 17, common::access::ro>,
                groov::field<"smpsextrdy", common::bit_ready, 16, 16, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
                groov::field<"smpslevel", std::uint8_t, 5, 4>,
-               groov::field<"smpsexthp", bool, 3, 3>,
+               groov::field<"smpsexthp", common::bit_value, 3, 3>,
                groov::field<"smpsen", common::bit_enable, 2, 2>,
                groov::field<"ldoen", common::bit_enable, 1, 1>,
-               groov::field<"bypass", bool, 0, 0>>;
+               groov::field<"bypass", common::bit_value, 0, 0>>;
 
 // PWR_CR3: stm32l4p5::PWR, stm32l4q5::PWR, stm32l4r5::PWR and 5 more
 template <stdx::ct_string name,
@@ -3127,18 +3127,18 @@ using pwr_pwr_cr3_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"eiwul", bool, 15, 15>,
+               groov::field<"eiwul", common::bit_value, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 13, common::access::ro>,
                groov::field<"dsipden", common::bit_enable, 12, 12>,
-               groov::field<"enulp", bool, 11, 11>,
-               groov::field<"apc", bool, 10, 10>,
+               groov::field<"enulp", common::bit_value, 11, 11>,
+               groov::field<"apc", common::bit_value, 10, 10>,
                groov::field<"rrs", std::uint8_t, 9, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"ewup5", bool, 4, 4>,
-               groov::field<"ewup4", bool, 3, 3>,
-               groov::field<"ewup3", bool, 2, 2>,
-               groov::field<"ewup2", bool, 1, 1>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup5", common::bit_value, 4, 4>,
+               groov::field<"ewup4", common::bit_value, 3, 3>,
+               groov::field<"ewup3", common::bit_value, 2, 2>,
+               groov::field<"ewup2", common::bit_value, 1, 1>,
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // PWR_CR3: stm32n645::PWR, stm32n645::PWR_S, stm32n647::PWR and 5 more
 template <stdx::ct_string name,
@@ -3150,10 +3150,10 @@ using pwr_pwr_cr3_v5_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"vcoreh", bool, 9, 9, common::access::ro>,
-               groov::field<"vcorel", bool, 8, 8, common::access::ro>,
+               groov::field<"vcoreh", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"vcorel", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"vcorells", bool, 4, 4>,
+               groov::field<"vcorells", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
                groov::field<"vcoremonen", common::bit_enable, 0, 0>>;
 
@@ -3167,19 +3167,19 @@ using pwr_pwr_cr3_v6_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"eiwul", bool, 15, 15>,
+               groov::field<"eiwul", common::bit_value, 15, 15>,
                groov::field<"reserved2", std::uint8_t, 14, 11, common::access::ro>,
-               groov::field<"apc", bool, 10, 10>,
-               groov::field<"enulp", bool, 9, 9>,
-               groov::field<"rrs", bool, 8, 8>,
+               groov::field<"apc", common::bit_value, 10, 10>,
+               groov::field<"enulp", common::bit_value, 9, 9>,
+               groov::field<"rrs", common::bit_value, 8, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"ewup7", bool, 6, 6>,
+               groov::field<"ewup7", common::bit_value, 6, 6>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"ewup5", bool, 4, 4>,
-               groov::field<"ewup4", bool, 3, 3>,
-               groov::field<"ewup3", bool, 2, 2>,
-               groov::field<"ewup2", bool, 1, 1>,
-               groov::field<"ewup1", bool, 0, 0>>;
+               groov::field<"ewup5", common::bit_value, 4, 4>,
+               groov::field<"ewup4", common::bit_value, 3, 3>,
+               groov::field<"ewup3", common::bit_value, 2, 2>,
+               groov::field<"ewup2", common::bit_value, 1, 1>,
+               groov::field<"ewup1", common::bit_value, 0, 0>>;
 
 // PWR_CR3: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 28 more
 template <stdx::ct_string name,
@@ -3192,7 +3192,7 @@ using pwr_pwr_cr3_v7_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"fsten", common::bit_enable, 2, 2>,
-               groov::field<"regsel", bool, 1, 1>,
+               groov::field<"regsel", common::bit_value, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // PWR_CR4: stm32c011::PWR, stm32c031::PWR
@@ -3205,12 +3205,12 @@ using pwr_pwr_cr4_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"wp6", bool, 5, 5>,
+               groov::field<"wp6", common::bit_value, 5, 5>,
                groov::field<"reserved0", bool, 4, 4, common::access::ro>,
-               groov::field<"wp4", bool, 3, 3>,
-               groov::field<"wp3", bool, 2, 2>,
-               groov::field<"wp2", bool, 1, 1>,
-               groov::field<"wp1", bool, 0, 0>>;
+               groov::field<"wp4", common::bit_value, 3, 3>,
+               groov::field<"wp3", common::bit_value, 2, 2>,
+               groov::field<"wp2", common::bit_value, 1, 1>,
+               groov::field<"wp1", common::bit_value, 0, 0>>;
 
 // PWR_CR4: stm32c051::PWR, stm32c071::PWR, stm32c091::PWR and 1 more
 template <stdx::ct_string name,
@@ -3222,12 +3222,12 @@ using pwr_pwr_cr4_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"wp6", bool, 5, 5>,
-               groov::field<"wp5", bool, 4, 4>,
-               groov::field<"wp4", bool, 3, 3>,
-               groov::field<"wp3", bool, 2, 2>,
-               groov::field<"wp2", bool, 1, 1>,
-               groov::field<"wp1", bool, 0, 0>>;
+               groov::field<"wp6", common::bit_value, 5, 5>,
+               groov::field<"wp5", common::bit_value, 4, 4>,
+               groov::field<"wp4", common::bit_value, 3, 3>,
+               groov::field<"wp3", common::bit_value, 2, 2>,
+               groov::field<"wp2", common::bit_value, 1, 1>,
+               groov::field<"wp1", common::bit_value, 0, 0>>;
 
 // PWR_CR4: stm32g431::PWR, stm32g441::PWR, stm32g471::PWR and 7 more
 template <stdx::ct_string name,
@@ -3239,14 +3239,14 @@ using pwr_pwr_cr4_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"wp5", bool, 4, 4>,
-               groov::field<"wp4", bool, 3, 3>,
-               groov::field<"wp3", bool, 2, 2>,
-               groov::field<"wp2", bool, 1, 1>,
-               groov::field<"wp1", bool, 0, 0>>;
+               groov::field<"wp5", common::bit_value, 4, 4>,
+               groov::field<"wp4", common::bit_value, 3, 3>,
+               groov::field<"wp3", common::bit_value, 2, 2>,
+               groov::field<"wp2", common::bit_value, 1, 1>,
+               groov::field<"wp1", common::bit_value, 0, 0>>;
 
 // PWR_CR4: stm32l4p5::PWR, stm32l4q5::PWR, stm32l4r5::PWR and 5 more
 template <stdx::ct_string name,
@@ -3258,16 +3258,16 @@ using pwr_pwr_cr4_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"ext_smps_on", bool, 13, 13>,
+               groov::field<"ext_smps_on", common::bit_value, 13, 13>,
                groov::field<"reserved1", std::uint8_t, 12, 10, common::access::ro>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"wp5", bool, 4, 4>,
-               groov::field<"wp4", bool, 3, 3>,
-               groov::field<"wp3", bool, 2, 2>,
-               groov::field<"wp2", bool, 1, 1>,
-               groov::field<"wp1", bool, 0, 0>>;
+               groov::field<"wp5", common::bit_value, 4, 4>,
+               groov::field<"wp4", common::bit_value, 3, 3>,
+               groov::field<"wp3", common::bit_value, 2, 2>,
+               groov::field<"wp2", common::bit_value, 1, 1>,
+               groov::field<"wp1", common::bit_value, 0, 0>>;
 
 // PWR_CR4: stm32n645::PWR, stm32n645::PWR_S, stm32n647::PWR and 5 more
 template <stdx::ct_string name,
@@ -3293,16 +3293,16 @@ using pwr_pwr_cr4_v5_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"wp7", bool, 6, 6>,
+               groov::field<"wp7", common::bit_value, 6, 6>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"wp5", bool, 4, 4>,
-               groov::field<"wp4", bool, 3, 3>,
-               groov::field<"wp3", bool, 2, 2>,
-               groov::field<"wp2", bool, 1, 1>,
-               groov::field<"wp1", bool, 0, 0>>;
+               groov::field<"wp5", common::bit_value, 4, 4>,
+               groov::field<"wp4", common::bit_value, 3, 3>,
+               groov::field<"wp3", common::bit_value, 2, 2>,
+               groov::field<"wp2", common::bit_value, 1, 1>,
+               groov::field<"wp1", common::bit_value, 0, 0>>;
 
 // PWR_CR4: stm32u535::PWR, stm32u535::SEC_PWR, stm32u545::PWR and 1 more
 template <stdx::ct_string name,
@@ -3314,29 +3314,29 @@ using pwr_pwr_cr4_v6_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 29, common::access::ro>,
-               groov::field<"sram5pds13", bool, 28, 28>,
-               groov::field<"sram5pds12", bool, 27, 27>,
-               groov::field<"sram5pds11", bool, 26, 26>,
-               groov::field<"sram5pds10", bool, 25, 25>,
-               groov::field<"sram5pds9", bool, 24, 24>,
-               groov::field<"sram5pds8", bool, 23, 23>,
-               groov::field<"sram5pds7", bool, 22, 22>,
-               groov::field<"sram5pds6", bool, 21, 21>,
-               groov::field<"sram5pds5", bool, 20, 20>,
-               groov::field<"sram5pds4", bool, 19, 19>,
-               groov::field<"sram5pds3", bool, 18, 18>,
-               groov::field<"sram5pds2", bool, 17, 17>,
-               groov::field<"sram5pds1", bool, 16, 16>,
+               groov::field<"sram5pds13", common::bit_value, 28, 28>,
+               groov::field<"sram5pds12", common::bit_value, 27, 27>,
+               groov::field<"sram5pds11", common::bit_value, 26, 26>,
+               groov::field<"sram5pds10", common::bit_value, 25, 25>,
+               groov::field<"sram5pds9", common::bit_value, 24, 24>,
+               groov::field<"sram5pds8", common::bit_value, 23, 23>,
+               groov::field<"sram5pds7", common::bit_value, 22, 22>,
+               groov::field<"sram5pds6", common::bit_value, 21, 21>,
+               groov::field<"sram5pds5", common::bit_value, 20, 20>,
+               groov::field<"sram5pds4", common::bit_value, 19, 19>,
+               groov::field<"sram5pds3", common::bit_value, 18, 18>,
+               groov::field<"sram5pds2", common::bit_value, 17, 17>,
+               groov::field<"sram5pds1", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 9, common::access::ro>,
-               groov::field<"sram1pds12", bool, 8, 8>,
-               groov::field<"sram1pds11", bool, 7, 7>,
-               groov::field<"sram1pds10", bool, 6, 6>,
-               groov::field<"sram1pds9", bool, 5, 5>,
-               groov::field<"sram1pds8", bool, 4, 4>,
-               groov::field<"sram1pds7", bool, 3, 3>,
-               groov::field<"sram1pds6", bool, 2, 2>,
-               groov::field<"sram1pds5", bool, 1, 1>,
-               groov::field<"sram1pds4", bool, 0, 0>>;
+               groov::field<"sram1pds12", common::bit_value, 8, 8>,
+               groov::field<"sram1pds11", common::bit_value, 7, 7>,
+               groov::field<"sram1pds10", common::bit_value, 6, 6>,
+               groov::field<"sram1pds9", common::bit_value, 5, 5>,
+               groov::field<"sram1pds8", common::bit_value, 4, 4>,
+               groov::field<"sram1pds7", common::bit_value, 3, 3>,
+               groov::field<"sram1pds6", common::bit_value, 2, 2>,
+               groov::field<"sram1pds5", common::bit_value, 1, 1>,
+               groov::field<"sram1pds4", common::bit_value, 0, 0>>;
 
 // PWR_CR4: stm32u595::PWR, stm32u595::SEC_PWR, stm32u599::PWR and 9 more
 template <stdx::ct_string name,
@@ -3348,35 +3348,35 @@ using pwr_pwr_cr4_v7_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 29, common::access::ro>,
-               groov::field<"sram5pds13", bool, 28, 28>,
-               groov::field<"sram5pds12", bool, 27, 27>,
-               groov::field<"sram5pds11", bool, 26, 26>,
-               groov::field<"sram5pds10", bool, 25, 25>,
-               groov::field<"sram5pds9", bool, 24, 24>,
-               groov::field<"sram5pds8", bool, 23, 23>,
-               groov::field<"sram5pds7", bool, 22, 22>,
-               groov::field<"sram5pds6", bool, 21, 21>,
-               groov::field<"sram5pds5", bool, 20, 20>,
-               groov::field<"sram5pds4", bool, 19, 19>,
-               groov::field<"sram5pds3", bool, 18, 18>,
-               groov::field<"sram5pds2", bool, 17, 17>,
-               groov::field<"sram5pds1", bool, 16, 16>,
+               groov::field<"sram5pds13", common::bit_value, 28, 28>,
+               groov::field<"sram5pds12", common::bit_value, 27, 27>,
+               groov::field<"sram5pds11", common::bit_value, 26, 26>,
+               groov::field<"sram5pds10", common::bit_value, 25, 25>,
+               groov::field<"sram5pds9", common::bit_value, 24, 24>,
+               groov::field<"sram5pds8", common::bit_value, 23, 23>,
+               groov::field<"sram5pds7", common::bit_value, 22, 22>,
+               groov::field<"sram5pds6", common::bit_value, 21, 21>,
+               groov::field<"sram5pds5", common::bit_value, 20, 20>,
+               groov::field<"sram5pds4", common::bit_value, 19, 19>,
+               groov::field<"sram5pds3", common::bit_value, 18, 18>,
+               groov::field<"sram5pds2", common::bit_value, 17, 17>,
+               groov::field<"sram5pds1", common::bit_value, 16, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
-               groov::field<"sram3pds13", bool, 14, 14>,
-               groov::field<"sram3pds12", bool, 13, 13>,
-               groov::field<"sram3pds11", bool, 12, 12>,
-               groov::field<"sram3pds10", bool, 11, 11>,
-               groov::field<"sram3pds9", bool, 10, 10>,
+               groov::field<"sram3pds13", common::bit_value, 14, 14>,
+               groov::field<"sram3pds12", common::bit_value, 13, 13>,
+               groov::field<"sram3pds11", common::bit_value, 12, 12>,
+               groov::field<"sram3pds10", common::bit_value, 11, 11>,
+               groov::field<"sram3pds9", common::bit_value, 10, 10>,
                groov::field<"reserved0", bool, 9, 9, common::access::ro>,
-               groov::field<"sram1pds12", bool, 8, 8>,
-               groov::field<"sram1pds11", bool, 7, 7>,
-               groov::field<"sram1pds10", bool, 6, 6>,
-               groov::field<"sram1pds9", bool, 5, 5>,
-               groov::field<"sram1pds8", bool, 4, 4>,
-               groov::field<"sram1pds7", bool, 3, 3>,
-               groov::field<"sram1pds6", bool, 2, 2>,
-               groov::field<"sram1pds5", bool, 1, 1>,
-               groov::field<"sram1pds4", bool, 0, 0>>;
+               groov::field<"sram1pds12", common::bit_value, 8, 8>,
+               groov::field<"sram1pds11", common::bit_value, 7, 7>,
+               groov::field<"sram1pds10", common::bit_value, 6, 6>,
+               groov::field<"sram1pds9", common::bit_value, 5, 5>,
+               groov::field<"sram1pds8", common::bit_value, 4, 4>,
+               groov::field<"sram1pds7", common::bit_value, 3, 3>,
+               groov::field<"sram1pds6", common::bit_value, 2, 2>,
+               groov::field<"sram1pds5", common::bit_value, 1, 1>,
+               groov::field<"sram1pds4", common::bit_value, 0, 0>>;
 
 // PWR_CR5: stm32g431::PWR, stm32g441::PWR, stm32g471::PWR and 15 more
 template <stdx::ct_string name,
@@ -3388,7 +3388,7 @@ using pwr_pwr_cr5_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"r1mode", common::bit_enable, 8, 8>,
+               groov::field<"r1mode", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
 // PWR_CSR1: stm32h7a3::PWR, stm32h7b0::PWR, stm32h7b3::PWR
@@ -3401,12 +3401,12 @@ using pwr_pwr_csr1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint16_t, 31, 18>,
-               groov::field<"mmcvdo", bool, 17, 17>,
-               groov::field<"avdo", bool, 16, 16>,
+               groov::field<"mmcvdo", common::bit_flag, 17, 17>,
+               groov::field<"avdo", common::bit_flag, 16, 16>,
                groov::field<"actvos", std::uint8_t, 15, 14>,
                groov::field<"actvosrdy", common::bit_ready, 13, 13>,
                groov::field<"reserved1", std::uint8_t, 12, 5>,
-               groov::field<"pvdo", bool, 4, 4>,
+               groov::field<"pvdo", common::bit_flag, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 0>>;
 
 // PWR_CSR2: stm32h7r::PWR, stm32h7s::PWR
@@ -3425,18 +3425,18 @@ using pwr_pwr_csr2_v0_tt =
                groov::field<"usb33den", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 17, common::access::ro>,
                groov::field<"sdextrdy", common::bit_ready, 16, 16, common::access::ro>,
-               groov::field<"en_xspim2", bool, 15, 15>,
-               groov::field<"en_xspim1", bool, 14, 14>,
+               groov::field<"en_xspim2", common::bit_value, 15, 15>,
+               groov::field<"en_xspim1", common::bit_value, 14, 14>,
                groov::field<"xspicap2", std::uint8_t, 13, 12>,
                groov::field<"xspicap1", std::uint8_t, 11, 10>,
-               groov::field<"vbrs", bool, 9, 9>,
-               groov::field<"vbe", bool, 8, 8>,
+               groov::field<"vbrs", common::bit_value, 9, 9>,
+               groov::field<"vbe", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"sdhilevel", bool, 4, 4>,
-               groov::field<"smpsexthp", bool, 3, 3>,
+               groov::field<"sdhilevel", common::bit_value, 4, 4>,
+               groov::field<"smpsexthp", common::bit_value, 3, 3>,
                groov::field<"sden", common::bit_enable, 2, 2>,
                groov::field<"ldoen", common::bit_enable, 1, 1>,
-               groov::field<"bypass", bool, 0, 0>>;
+               groov::field<"bypass", common::bit_value, 0, 0>>;
 
 // PWR_CSR3: stm32h7r::PWR, stm32h7s::PWR
 template <stdx::ct_string name,
@@ -3448,11 +3448,11 @@ using pwr_pwr_csr3_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"sbf", bool, 9, 9, common::access::ro>,
-               groov::field<"stopf", bool, 8, 8, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"stopf", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
-               groov::field<"cssf", bool, 1, 1>,
-               groov::field<"pdds", bool, 0, 0>>;
+               groov::field<"cssf", common::bit_value, 1, 1>,
+               groov::field<"pdds", common::bit_value, 0, 0>>;
 
 // PWR_CSR4: stm32h7r::PWR, stm32h7s::PWR
 template <stdx::ct_string name,
@@ -3465,7 +3465,7 @@ using pwr_pwr_csr4_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"vosrdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"vos", bool, 0, 0>>;
+               groov::field<"vos", common::bit_value, 0, 0>>;
 
 // PWR_DBPCR: stm32h503::PWR, stm32h523::PWR, stm32h523::PWR_S and 55 more
 template <stdx::ct_string name,
@@ -3477,7 +3477,7 @@ using pwr_pwr_dbpcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"dbp", bool, 0, 0>>;
+               groov::field<"dbp", common::bit_value, 0, 0>>;
 
 // PWR_I3CPUCR1: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 1 more
 template <stdx::ct_string name,
@@ -3489,18 +3489,18 @@ using pwr_pwr_i3cpucr1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"pb14_i3cpu", bool, 11, 11>,
-               groov::field<"pb13_i3cpu", bool, 10, 10>,
-               groov::field<"pb12_i3cpu", bool, 9, 9>,
-               groov::field<"pb10_i3cpu", bool, 8, 8>,
-               groov::field<"pb9_i3cpu", bool, 7, 7>,
-               groov::field<"pb8_i3cpu", bool, 6, 6>,
-               groov::field<"pb6_i3cpu", bool, 5, 5>,
-               groov::field<"pb2_i3cpu", bool, 4, 4>,
+               groov::field<"pb14_i3cpu", common::bit_value, 11, 11>,
+               groov::field<"pb13_i3cpu", common::bit_value, 10, 10>,
+               groov::field<"pb12_i3cpu", common::bit_value, 9, 9>,
+               groov::field<"pb10_i3cpu", common::bit_value, 8, 8>,
+               groov::field<"pb9_i3cpu", common::bit_value, 7, 7>,
+               groov::field<"pb8_i3cpu", common::bit_value, 6, 6>,
+               groov::field<"pb6_i3cpu", common::bit_value, 5, 5>,
+               groov::field<"pb2_i3cpu", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"pa7_i3cpu", bool, 2, 2>,
-               groov::field<"pa6_i3cpu", bool, 1, 1>,
-               groov::field<"pa1_i3cpu", bool, 0, 0>>;
+               groov::field<"pa7_i3cpu", common::bit_value, 2, 2>,
+               groov::field<"pa6_i3cpu", common::bit_value, 1, 1>,
+               groov::field<"pa1_i3cpu", common::bit_value, 0, 0>>;
 
 // PWR_I3CPUCR2: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 1 more
 template <stdx::ct_string name,
@@ -3512,18 +3512,18 @@ using pwr_pwr_i3cpucr2_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"ph3_i3cpu", bool, 11, 11>,
+               groov::field<"ph3_i3cpu", common::bit_value, 11, 11>,
                groov::field<"reserved2", bool, 10, 10, common::access::ro>,
-               groov::field<"pg14_i3cpu", bool, 9, 9>,
-               groov::field<"pg13_i3cpu", bool, 8, 8>,
-               groov::field<"pg8_i3cpu", bool, 7, 7>,
-               groov::field<"pg7_i3cpu", bool, 6, 6>,
+               groov::field<"pg14_i3cpu", common::bit_value, 9, 9>,
+               groov::field<"pg13_i3cpu", common::bit_value, 8, 8>,
+               groov::field<"pg8_i3cpu", common::bit_value, 7, 7>,
+               groov::field<"pg7_i3cpu", common::bit_value, 6, 6>,
                groov::field<"reserved1", bool, 5, 5, common::access::ro>,
-               groov::field<"pd13_i3cpu", bool, 4, 4>,
-               groov::field<"pd12_i3cpu", bool, 3, 3>,
+               groov::field<"pd13_i3cpu", common::bit_value, 4, 4>,
+               groov::field<"pd12_i3cpu", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"pc1_i3cpu", bool, 1, 1>,
-               groov::field<"pc0_i3cpu", bool, 0, 0>>;
+               groov::field<"pc1_i3cpu", common::bit_value, 1, 1>,
+               groov::field<"pc0_i3cpu", common::bit_value, 0, 0>>;
 
 // PWR_IORETENRA: stm32wba50::PWR, stm32wba52::PWR, stm32wba52::SEC_PWR and 4 more
 template <stdx::ct_string name,
@@ -3535,22 +3535,22 @@ using pwr_pwr_ioretenra_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"en15", bool, 15, 15>,
-               groov::field<"en14", bool, 14, 14>,
-               groov::field<"en13", bool, 13, 13>,
-               groov::field<"en12", bool, 12, 12>,
-               groov::field<"en11", bool, 11, 11>,
-               groov::field<"en10", bool, 10, 10>,
-               groov::field<"en9", bool, 9, 9>,
-               groov::field<"en8", bool, 8, 8>,
-               groov::field<"en7", bool, 7, 7>,
-               groov::field<"en6", bool, 6, 6>,
-               groov::field<"en5", bool, 5, 5>,
+               groov::field<"en15", common::bit_value, 15, 15>,
+               groov::field<"en14", common::bit_value, 14, 14>,
+               groov::field<"en13", common::bit_value, 13, 13>,
+               groov::field<"en12", common::bit_value, 12, 12>,
+               groov::field<"en11", common::bit_value, 11, 11>,
+               groov::field<"en10", common::bit_value, 10, 10>,
+               groov::field<"en9", common::bit_value, 9, 9>,
+               groov::field<"en8", common::bit_value, 8, 8>,
+               groov::field<"en7", common::bit_value, 7, 7>,
+               groov::field<"en6", common::bit_value, 6, 6>,
+               groov::field<"en5", common::bit_value, 5, 5>,
                groov::field<"reserved0", bool, 4, 4, common::access::ro>,
-               groov::field<"en3", bool, 3, 3>,
-               groov::field<"en2", bool, 2, 2>,
-               groov::field<"en1", bool, 1, 1>,
-               groov::field<"en0", bool, 0, 0>>;
+               groov::field<"en3", common::bit_value, 3, 3>,
+               groov::field<"en2", common::bit_value, 2, 2>,
+               groov::field<"en1", common::bit_value, 1, 1>,
+               groov::field<"en0", common::bit_value, 0, 0>>;
 
 // PWR_IORETENRB: stm32wba50::PWR, stm32wba52::PWR, stm32wba52::SEC_PWR and 4 more
 template <stdx::ct_string name,
@@ -3562,22 +3562,22 @@ using pwr_pwr_ioretenrb_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"en15", bool, 15, 15>,
-               groov::field<"en14", bool, 14, 14>,
-               groov::field<"en13", bool, 13, 13>,
-               groov::field<"en12", bool, 12, 12>,
-               groov::field<"en11", bool, 11, 11>,
-               groov::field<"en10", bool, 10, 10>,
-               groov::field<"en9", bool, 9, 9>,
-               groov::field<"en8", bool, 8, 8>,
-               groov::field<"en7", bool, 7, 7>,
-               groov::field<"en6", bool, 6, 6>,
-               groov::field<"en5", bool, 5, 5>,
-               groov::field<"en4", bool, 4, 4>,
-               groov::field<"en3", bool, 3, 3>,
-               groov::field<"en2", bool, 2, 2>,
-               groov::field<"en1", bool, 1, 1>,
-               groov::field<"en0", bool, 0, 0>>;
+               groov::field<"en15", common::bit_value, 15, 15>,
+               groov::field<"en14", common::bit_value, 14, 14>,
+               groov::field<"en13", common::bit_value, 13, 13>,
+               groov::field<"en12", common::bit_value, 12, 12>,
+               groov::field<"en11", common::bit_value, 11, 11>,
+               groov::field<"en10", common::bit_value, 10, 10>,
+               groov::field<"en9", common::bit_value, 9, 9>,
+               groov::field<"en8", common::bit_value, 8, 8>,
+               groov::field<"en7", common::bit_value, 7, 7>,
+               groov::field<"en6", common::bit_value, 6, 6>,
+               groov::field<"en5", common::bit_value, 5, 5>,
+               groov::field<"en4", common::bit_value, 4, 4>,
+               groov::field<"en3", common::bit_value, 3, 3>,
+               groov::field<"en2", common::bit_value, 2, 2>,
+               groov::field<"en1", common::bit_value, 1, 1>,
+               groov::field<"en0", common::bit_value, 0, 0>>;
 
 // PWR_IORETENRC: stm32wba50::PWR, stm32wba52::PWR, stm32wba52::SEC_PWR and 4 more
 template <stdx::ct_string name,
@@ -3589,9 +3589,9 @@ using pwr_pwr_ioretenrc_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"en15", bool, 15, 15>,
-               groov::field<"en14", bool, 14, 14>,
-               groov::field<"en13", bool, 13, 13>,
+               groov::field<"en15", common::bit_value, 15, 15>,
+               groov::field<"en14", common::bit_value, 14, 14>,
+               groov::field<"en13", common::bit_value, 13, 13>,
                groov::field<"reserved0", std::uint16_t, 12, 0, common::access::ro>>;
 
 // PWR_IORETENRH: stm32wba50::PWR, stm32wba52::PWR, stm32wba52::SEC_PWR and 4 more
@@ -3604,7 +3604,7 @@ using pwr_pwr_ioretenrh_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"en3", bool, 3, 3>,
+               groov::field<"en3", common::bit_value, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // PWR_IORETR: stm32h503::PWR, stm32h523::PWR, stm32h523::PWR_S and 16 more
@@ -3631,22 +3631,22 @@ using pwr_pwr_ioretra_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"ret15", bool, 15, 15>,
-               groov::field<"ret14", bool, 14, 14>,
-               groov::field<"ret13", bool, 13, 13>,
-               groov::field<"ret12", bool, 12, 12>,
-               groov::field<"ret11", bool, 11, 11>,
-               groov::field<"ret10", bool, 10, 10>,
-               groov::field<"ret9", bool, 9, 9>,
-               groov::field<"ret8", bool, 8, 8>,
-               groov::field<"ret7", bool, 7, 7>,
-               groov::field<"ret6", bool, 6, 6>,
-               groov::field<"ret5", bool, 5, 5>,
+               groov::field<"ret15", common::bit_value, 15, 15>,
+               groov::field<"ret14", common::bit_value, 14, 14>,
+               groov::field<"ret13", common::bit_value, 13, 13>,
+               groov::field<"ret12", common::bit_value, 12, 12>,
+               groov::field<"ret11", common::bit_value, 11, 11>,
+               groov::field<"ret10", common::bit_value, 10, 10>,
+               groov::field<"ret9", common::bit_value, 9, 9>,
+               groov::field<"ret8", common::bit_value, 8, 8>,
+               groov::field<"ret7", common::bit_value, 7, 7>,
+               groov::field<"ret6", common::bit_value, 6, 6>,
+               groov::field<"ret5", common::bit_value, 5, 5>,
                groov::field<"reserved0", bool, 4, 4, common::access::ro>,
-               groov::field<"ret3", bool, 3, 3>,
-               groov::field<"ret2", bool, 2, 2>,
-               groov::field<"ret1", bool, 1, 1>,
-               groov::field<"ret0", bool, 0, 0>>;
+               groov::field<"ret3", common::bit_value, 3, 3>,
+               groov::field<"ret2", common::bit_value, 2, 2>,
+               groov::field<"ret1", common::bit_value, 1, 1>,
+               groov::field<"ret0", common::bit_value, 0, 0>>;
 
 // PWR_IORETRB: stm32wba50::PWR, stm32wba52::PWR, stm32wba52::SEC_PWR and 4 more
 template <stdx::ct_string name,
@@ -3658,22 +3658,22 @@ using pwr_pwr_ioretrb_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"ret15", bool, 15, 15>,
-               groov::field<"ret14", bool, 14, 14>,
-               groov::field<"ret13", bool, 13, 13>,
-               groov::field<"ret12", bool, 12, 12>,
-               groov::field<"ret11", bool, 11, 11>,
-               groov::field<"ret10", bool, 10, 10>,
-               groov::field<"ret9", bool, 9, 9>,
-               groov::field<"ret8", bool, 8, 8>,
-               groov::field<"ret7", bool, 7, 7>,
-               groov::field<"ret6", bool, 6, 6>,
-               groov::field<"ret5", bool, 5, 5>,
-               groov::field<"ret4", bool, 4, 4>,
-               groov::field<"ret3", bool, 3, 3>,
-               groov::field<"ret2", bool, 2, 2>,
-               groov::field<"ret1", bool, 1, 1>,
-               groov::field<"ret0", bool, 0, 0>>;
+               groov::field<"ret15", common::bit_value, 15, 15>,
+               groov::field<"ret14", common::bit_value, 14, 14>,
+               groov::field<"ret13", common::bit_value, 13, 13>,
+               groov::field<"ret12", common::bit_value, 12, 12>,
+               groov::field<"ret11", common::bit_value, 11, 11>,
+               groov::field<"ret10", common::bit_value, 10, 10>,
+               groov::field<"ret9", common::bit_value, 9, 9>,
+               groov::field<"ret8", common::bit_value, 8, 8>,
+               groov::field<"ret7", common::bit_value, 7, 7>,
+               groov::field<"ret6", common::bit_value, 6, 6>,
+               groov::field<"ret5", common::bit_value, 5, 5>,
+               groov::field<"ret4", common::bit_value, 4, 4>,
+               groov::field<"ret3", common::bit_value, 3, 3>,
+               groov::field<"ret2", common::bit_value, 2, 2>,
+               groov::field<"ret1", common::bit_value, 1, 1>,
+               groov::field<"ret0", common::bit_value, 0, 0>>;
 
 // PWR_IORETRC: stm32wba50::PWR, stm32wba52::PWR, stm32wba52::SEC_PWR and 4 more
 template <stdx::ct_string name,
@@ -3685,9 +3685,9 @@ using pwr_pwr_ioretrc_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"ret15", bool, 15, 15>,
-               groov::field<"ret14", bool, 14, 14>,
-               groov::field<"ret13", bool, 13, 13>,
+               groov::field<"ret15", common::bit_value, 15, 15>,
+               groov::field<"ret14", common::bit_value, 14, 14>,
+               groov::field<"ret13", common::bit_value, 13, 13>,
                groov::field<"reserved0", std::uint16_t, 12, 0, common::access::ro>>;
 
 // PWR_IORETRH: stm32wba50::PWR, stm32wba52::PWR, stm32wba52::SEC_PWR and 4 more
@@ -3700,7 +3700,7 @@ using pwr_pwr_ioretrh_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"ret3", bool, 3, 3>,
+               groov::field<"ret3", common::bit_value, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // PWR_PDCRA: stm32c011::PWR, stm32c031::PWR, stm32c051::PWR and 48 more
@@ -3713,22 +3713,22 @@ using pwr_pwr_pdcra_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pd15", bool, 15, 15>,
-               groov::field<"pd14", bool, 14, 14>,
-               groov::field<"pd13", bool, 13, 13>,
-               groov::field<"pd12", bool, 12, 12>,
-               groov::field<"pd11", bool, 11, 11>,
-               groov::field<"pd10", bool, 10, 10>,
-               groov::field<"pd9", bool, 9, 9>,
-               groov::field<"pd8", bool, 8, 8>,
-               groov::field<"pd7", bool, 7, 7>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
-               groov::field<"pd4", bool, 4, 4>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd15", common::bit_value, 15, 15>,
+               groov::field<"pd14", common::bit_value, 14, 14>,
+               groov::field<"pd13", common::bit_value, 13, 13>,
+               groov::field<"pd12", common::bit_value, 12, 12>,
+               groov::field<"pd11", common::bit_value, 11, 11>,
+               groov::field<"pd10", common::bit_value, 10, 10>,
+               groov::field<"pd9", common::bit_value, 9, 9>,
+               groov::field<"pd8", common::bit_value, 8, 8>,
+               groov::field<"pd7", common::bit_value, 7, 7>,
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
+               groov::field<"pd4", common::bit_value, 4, 4>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PWR_PDCRA: stm32g431::PWR, stm32g441::PWR, stm32g471::PWR and 39 more
 template <stdx::ct_string name,
@@ -3740,21 +3740,21 @@ using pwr_pwr_pdcra_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"pd14", bool, 14, 14>,
+               groov::field<"pd14", common::bit_value, 14, 14>,
                groov::field<"reserved0", bool, 13, 13, common::access::ro>,
-               groov::field<"pd12", bool, 12, 12>,
-               groov::field<"pd11", bool, 11, 11>,
-               groov::field<"pd10", bool, 10, 10>,
-               groov::field<"pd9", bool, 9, 9>,
-               groov::field<"pd8", bool, 8, 8>,
-               groov::field<"pd7", bool, 7, 7>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
-               groov::field<"pd4", bool, 4, 4>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd12", common::bit_value, 12, 12>,
+               groov::field<"pd11", common::bit_value, 11, 11>,
+               groov::field<"pd10", common::bit_value, 10, 10>,
+               groov::field<"pd9", common::bit_value, 9, 9>,
+               groov::field<"pd8", common::bit_value, 8, 8>,
+               groov::field<"pd7", common::bit_value, 7, 7>,
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
+               groov::field<"pd4", common::bit_value, 4, 4>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PWR_PDCRB: stm32c011::PWR
 template <stdx::ct_string name,
@@ -3766,8 +3766,8 @@ using pwr_pwr_pdcrb_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"pd7", bool, 7, 7>,
-               groov::field<"pd6", bool, 6, 6>,
+               groov::field<"pd7", common::bit_value, 7, 7>,
+               groov::field<"pd6", common::bit_value, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 0, common::access::ro>>;
 
 // PWR_PDCRB: stm32g431::PWR, stm32g441::PWR, stm32g471::PWR and 39 more
@@ -3780,22 +3780,22 @@ using pwr_pwr_pdcrb_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pd15", bool, 15, 15>,
-               groov::field<"pd14", bool, 14, 14>,
-               groov::field<"pd13", bool, 13, 13>,
-               groov::field<"pd12", bool, 12, 12>,
-               groov::field<"pd11", bool, 11, 11>,
-               groov::field<"pd10", bool, 10, 10>,
-               groov::field<"pd9", bool, 9, 9>,
-               groov::field<"pd8", bool, 8, 8>,
-               groov::field<"pd7", bool, 7, 7>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
+               groov::field<"pd15", common::bit_value, 15, 15>,
+               groov::field<"pd14", common::bit_value, 14, 14>,
+               groov::field<"pd13", common::bit_value, 13, 13>,
+               groov::field<"pd12", common::bit_value, 12, 12>,
+               groov::field<"pd11", common::bit_value, 11, 11>,
+               groov::field<"pd10", common::bit_value, 10, 10>,
+               groov::field<"pd9", common::bit_value, 9, 9>,
+               groov::field<"pd8", common::bit_value, 8, 8>,
+               groov::field<"pd7", common::bit_value, 7, 7>,
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
                groov::field<"reserved0", bool, 4, 4, common::access::ro>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PWR_PDCRC: stm32c011::PWR
 template <stdx::ct_string name,
@@ -3807,8 +3807,8 @@ using pwr_pwr_pdcrc_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pd15", bool, 15, 15>,
-               groov::field<"pd14", bool, 14, 14>,
+               groov::field<"pd15", common::bit_value, 15, 15>,
+               groov::field<"pd14", common::bit_value, 14, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
 
 // PWR_PDCRC: stm32c031::PWR
@@ -3821,12 +3821,12 @@ using pwr_pwr_pdcrc_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pd15", bool, 15, 15>,
-               groov::field<"pd14", bool, 14, 14>,
-               groov::field<"pd13", bool, 13, 13>,
+               groov::field<"pd15", common::bit_value, 15, 15>,
+               groov::field<"pd14", common::bit_value, 14, 14>,
+               groov::field<"pd13", common::bit_value, 13, 13>,
                groov::field<"reserved1", std::uint8_t, 12, 8, common::access::ro>,
-               groov::field<"pd7", bool, 7, 7>,
-               groov::field<"pd6", bool, 6, 6>,
+               groov::field<"pd7", common::bit_value, 7, 7>,
+               groov::field<"pd6", common::bit_value, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 0, common::access::ro>>;
 
 // PWR_PDCRD: stm32c011::PWR, stm32c031::PWR, stm32c051::PWR and 6 more
@@ -3839,10 +3839,10 @@ using pwr_pwr_pdcrd_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PWR_PDCRD: stm32c051::PWR, stm32c071::PWR, stm32c091::PWR and 1 more
 template <stdx::ct_string name,
@@ -3854,16 +3854,16 @@ using pwr_pwr_pdcrd_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"pd9", bool, 9, 9>,
-               groov::field<"pd8", bool, 8, 8>,
+               groov::field<"pd9", common::bit_value, 9, 9>,
+               groov::field<"pd8", common::bit_value, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
-               groov::field<"pd4", bool, 4, 4>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
+               groov::field<"pd4", common::bit_value, 4, 4>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PWR_PDCRD: stm32u031::PWR, stm32u073::PWR, stm32u083::PWR
 template <stdx::ct_string name,
@@ -3875,20 +3875,20 @@ using pwr_pwr_pdcrd_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"pd13", bool, 13, 13>,
-               groov::field<"pd12", bool, 12, 12>,
-               groov::field<"pd11", bool, 11, 11>,
-               groov::field<"pd10", bool, 10, 10>,
-               groov::field<"pd9", bool, 9, 9>,
-               groov::field<"pd8", bool, 8, 8>,
+               groov::field<"pd13", common::bit_value, 13, 13>,
+               groov::field<"pd12", common::bit_value, 12, 12>,
+               groov::field<"pd11", common::bit_value, 11, 11>,
+               groov::field<"pd10", common::bit_value, 10, 10>,
+               groov::field<"pd9", common::bit_value, 9, 9>,
+               groov::field<"pd8", common::bit_value, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
-               groov::field<"pd4", bool, 4, 4>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
+               groov::field<"pd4", common::bit_value, 4, 4>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PWR_PDCRE: stm32u031::PWR, stm32u073::PWR, stm32u083::PWR
 template <stdx::ct_string name,
@@ -3900,11 +3900,11 @@ using pwr_pwr_pdcre_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"pd9", bool, 9, 9>,
-               groov::field<"pd8", bool, 8, 8>,
-               groov::field<"pd7", bool, 7, 7>,
+               groov::field<"pd9", common::bit_value, 9, 9>,
+               groov::field<"pd8", common::bit_value, 8, 8>,
+               groov::field<"pd7", common::bit_value, 7, 7>,
                groov::field<"reserved1", std::uint8_t, 6, 4, common::access::ro>,
-               groov::field<"pd3", bool, 3, 3>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // PWR_PDCRF: stm32c011::PWR
@@ -3917,7 +3917,7 @@ using pwr_pwr_pdcrf_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"pd2", bool, 2, 2>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // PWR_PDCRF: stm32c031::PWR
@@ -3930,9 +3930,9 @@ using pwr_pwr_pdcrf_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PWR_PDCRG: stm32g431::PWR, stm32g441::PWR, stm32g471::PWR and 7 more
 template <stdx::ct_string name,
@@ -3944,17 +3944,17 @@ using pwr_pwr_pdcrg_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"pd10", bool, 10, 10>,
-               groov::field<"pd9", bool, 9, 9>,
-               groov::field<"pd8", bool, 8, 8>,
-               groov::field<"pd7", bool, 7, 7>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
-               groov::field<"pd4", bool, 4, 4>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd10", common::bit_value, 10, 10>,
+               groov::field<"pd9", common::bit_value, 9, 9>,
+               groov::field<"pd8", common::bit_value, 8, 8>,
+               groov::field<"pd7", common::bit_value, 7, 7>,
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
+               groov::field<"pd4", common::bit_value, 4, 4>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PWR_PDCRG: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 1 more
 template <stdx::ct_string name,
@@ -3966,20 +3966,20 @@ using pwr_pwr_pdcrg_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pd15", bool, 15, 15>,
-               groov::field<"pd14", bool, 14, 14>,
-               groov::field<"pd13", bool, 13, 13>,
-               groov::field<"pd12", bool, 12, 12>,
-               groov::field<"pd11", bool, 11, 11>,
-               groov::field<"pd10", bool, 10, 10>,
-               groov::field<"pd9", bool, 9, 9>,
-               groov::field<"pd8", bool, 8, 8>,
-               groov::field<"pd7", bool, 7, 7>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
-               groov::field<"pd4", bool, 4, 4>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
+               groov::field<"pd15", common::bit_value, 15, 15>,
+               groov::field<"pd14", common::bit_value, 14, 14>,
+               groov::field<"pd13", common::bit_value, 13, 13>,
+               groov::field<"pd12", common::bit_value, 12, 12>,
+               groov::field<"pd11", common::bit_value, 11, 11>,
+               groov::field<"pd10", common::bit_value, 10, 10>,
+               groov::field<"pd9", common::bit_value, 9, 9>,
+               groov::field<"pd8", common::bit_value, 8, 8>,
+               groov::field<"pd7", common::bit_value, 7, 7>,
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
+               groov::field<"pd4", common::bit_value, 4, 4>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // PWR_PDCRH: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 1 more
@@ -3992,10 +3992,10 @@ using pwr_pwr_pdcrh_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"pd3", bool, 3, 3>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PWR_PDCRI: stm32l4p5::PWR, stm32l4q5::PWR, stm32l4r5::PWR and 21 more
 template <stdx::ct_string name,
@@ -4007,18 +4007,18 @@ using pwr_pwr_pdcri_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"pd11", bool, 11, 11>,
-               groov::field<"pd10", bool, 10, 10>,
-               groov::field<"pd9", bool, 9, 9>,
-               groov::field<"pd8", bool, 8, 8>,
-               groov::field<"pd7", bool, 7, 7>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
-               groov::field<"pd4", bool, 4, 4>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd11", common::bit_value, 11, 11>,
+               groov::field<"pd10", common::bit_value, 10, 10>,
+               groov::field<"pd9", common::bit_value, 9, 9>,
+               groov::field<"pd8", common::bit_value, 8, 8>,
+               groov::field<"pd7", common::bit_value, 7, 7>,
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
+               groov::field<"pd4", common::bit_value, 4, 4>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PWR_PDCRI: stm32u575::PWR, stm32u575::SEC_PWR, stm32u585::PWR and 1 more
 template <stdx::ct_string name,
@@ -4030,14 +4030,14 @@ using pwr_pwr_pdcri_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"pd7", bool, 7, 7>,
-               groov::field<"pd6", bool, 6, 6>,
-               groov::field<"pd5", bool, 5, 5>,
-               groov::field<"pd4", bool, 4, 4>,
-               groov::field<"pd3", bool, 3, 3>,
-               groov::field<"pd2", bool, 2, 2>,
-               groov::field<"pd1", bool, 1, 1>,
-               groov::field<"pd0", bool, 0, 0>>;
+               groov::field<"pd7", common::bit_value, 7, 7>,
+               groov::field<"pd6", common::bit_value, 6, 6>,
+               groov::field<"pd5", common::bit_value, 5, 5>,
+               groov::field<"pd4", common::bit_value, 4, 4>,
+               groov::field<"pd3", common::bit_value, 3, 3>,
+               groov::field<"pd2", common::bit_value, 2, 2>,
+               groov::field<"pd1", common::bit_value, 1, 1>,
+               groov::field<"pd0", common::bit_value, 0, 0>>;
 
 // PWR_PDCRN: stm32h7r::PWR, stm32h7s::PWR
 template <stdx::ct_string name,
@@ -4049,15 +4049,15 @@ using pwr_pwr_pdcrn_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint32_t, 31, 13, common::access::ro>,
-               groov::field<"pdn12", bool, 12, 12>,
+               groov::field<"pdn12", common::bit_value, 12, 12>,
                groov::field<"reserved2", std::uint8_t, 11, 9, common::access::ro>,
-               groov::field<"pdn8n11", bool, 8, 8>,
+               groov::field<"pdn8n11", common::bit_value, 8, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"pdn6", bool, 6, 6>,
+               groov::field<"pdn6", common::bit_value, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 3, common::access::ro>,
-               groov::field<"pdn2n5", bool, 2, 2>,
-               groov::field<"pdn1", bool, 1, 1>,
-               groov::field<"pdn0", bool, 0, 0>>;
+               groov::field<"pdn2n5", common::bit_value, 2, 2>,
+               groov::field<"pdn1", common::bit_value, 1, 1>,
+               groov::field<"pdn0", common::bit_value, 0, 0>>;
 
 // PWR_PDCRO: stm32h7r::PWR, stm32h7s::PWR
 template <stdx::ct_string name,
@@ -4069,11 +4069,11 @@ using pwr_pwr_pdcro_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"pdo4", bool, 4, 4>,
-               groov::field<"pdo3", bool, 3, 3>,
-               groov::field<"pdo2", bool, 2, 2>,
-               groov::field<"pdo1", bool, 1, 1>,
-               groov::field<"pdo0", bool, 0, 0>>;
+               groov::field<"pdo4", common::bit_value, 4, 4>,
+               groov::field<"pdo3", common::bit_value, 3, 3>,
+               groov::field<"pdo2", common::bit_value, 2, 2>,
+               groov::field<"pdo1", common::bit_value, 1, 1>,
+               groov::field<"pdo0", common::bit_value, 0, 0>>;
 
 // PWR_PDCRP: stm32h7r::PWR, stm32h7s::PWR
 template <stdx::ct_string name,
@@ -4085,13 +4085,13 @@ using pwr_pwr_pdcrp_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint32_t, 31, 13, common::access::ro>,
-               groov::field<"pdp12p15", bool, 12, 12>,
+               groov::field<"pdp12p15", common::bit_value, 12, 12>,
                groov::field<"reserved2", std::uint8_t, 11, 9, common::access::ro>,
-               groov::field<"pdp8p11", bool, 8, 8>,
+               groov::field<"pdp8p11", common::bit_value, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"pdp4p7", bool, 4, 4>,
+               groov::field<"pdp4p7", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"pdp0p3", bool, 0, 0>>;
+               groov::field<"pdp0p3", common::bit_value, 0, 0>>;
 
 // PWR_PDR1: stm32h7r::PWR, stm32h7s::PWR
 template <stdx::ct_string name,
@@ -4103,11 +4103,11 @@ using pwr_pwr_pdr1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"sync_adc", bool, 16, 16>,
+               groov::field<"sync_adc", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint16_t, 15, 4, common::access::ro>,
                groov::field<"sdfpwmen", common::bit_enable, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"unlocked", common::bit_locked, 0, 0>>;
+               groov::field<"unlocked", common::bit_value, 0, 0>>;
 
 // PWR_PMCR: stm32h503::PWR
 template <stdx::ct_string name,
@@ -4119,19 +4119,19 @@ using pwr_pwr_pmcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved5", std::uint8_t, 31, 27, common::access::ro>,
-               groov::field<"sram1so", bool, 26, 26>,
-               groov::field<"sram2so", bool, 25, 25>,
+               groov::field<"sram1so", common::bit_value, 26, 26>,
+               groov::field<"sram2so", common::bit_value, 25, 25>,
                groov::field<"reserved4", std::uint16_t, 24, 14, common::access::ro>,
-               groov::field<"avd_ready", bool, 13, 13>,
-               groov::field<"booste", bool, 12, 12>,
+               groov::field<"avd_ready", common::bit_value, 13, 13>,
+               groov::field<"booste", common::bit_value, 12, 12>,
                groov::field<"reserved3", std::uint8_t, 11, 10, common::access::ro>,
-               groov::field<"flps", bool, 9, 9>,
+               groov::field<"flps", common::bit_value, 9, 9>,
                groov::field<"reserved2", bool, 8, 8, common::access::ro>,
-               groov::field<"cssf", bool, 7, 7>,
+               groov::field<"cssf", common::bit_value, 7, 7>,
                groov::field<"reserved1", std::uint8_t, 6, 4, common::access::ro>,
                groov::field<"svos", std::uint8_t, 3, 2>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
-               groov::field<"lpms", bool, 0, 0>>;
+               groov::field<"lpms", common::bit_value, 0, 0>>;
 
 // PWR_PMCR: stm32h523::PWR, stm32h523::PWR_S, stm32h533::PWR and 5 more
 template <stdx::ct_string name,
@@ -4143,23 +4143,23 @@ using pwr_pwr_pmcr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved6", std::uint8_t, 31, 27, common::access::ro>,
-               groov::field<"sram1so", bool, 26, 26>,
-               groov::field<"sram2_48so", bool, 25, 25>,
-               groov::field<"sram2_16so", bool, 24, 24>,
-               groov::field<"sram3so", bool, 23, 23>,
+               groov::field<"sram1so", common::bit_value, 26, 26>,
+               groov::field<"sram2_48so", common::bit_value, 25, 25>,
+               groov::field<"sram2_16so", common::bit_value, 24, 24>,
+               groov::field<"sram3so", common::bit_value, 23, 23>,
                groov::field<"reserved5", std::uint8_t, 22, 17, common::access::ro>,
-               groov::field<"ethernetso", bool, 16, 16>,
+               groov::field<"ethernetso", common::bit_value, 16, 16>,
                groov::field<"reserved4", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"avd_ready", bool, 13, 13>,
-               groov::field<"booste", bool, 12, 12>,
+               groov::field<"avd_ready", common::bit_value, 13, 13>,
+               groov::field<"booste", common::bit_value, 12, 12>,
                groov::field<"reserved3", std::uint8_t, 11, 10, common::access::ro>,
-               groov::field<"flps", bool, 9, 9>,
+               groov::field<"flps", common::bit_value, 9, 9>,
                groov::field<"reserved2", bool, 8, 8, common::access::ro>,
-               groov::field<"cssf", bool, 7, 7>,
+               groov::field<"cssf", common::bit_value, 7, 7>,
                groov::field<"reserved1", std::uint8_t, 6, 4, common::access::ro>,
                groov::field<"svos", std::uint8_t, 3, 2>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
-               groov::field<"lpms", bool, 0, 0>>;
+               groov::field<"lpms", common::bit_value, 0, 0>>;
 
 // PWR_PMCR: stm32h562::PWR, stm32h562::SEC_PWR
 template <stdx::ct_string name,
@@ -4171,21 +4171,21 @@ using pwr_pwr_pmcr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved5", std::uint8_t, 31, 27, common::access::ro>,
-               groov::field<"sram1so", bool, 26, 26>,
-               groov::field<"sram2_48so", bool, 25, 25>,
-               groov::field<"sram2_16so", bool, 24, 24>,
-               groov::field<"sram3so", bool, 23, 23>,
+               groov::field<"sram1so", common::bit_value, 26, 26>,
+               groov::field<"sram2_48so", common::bit_value, 25, 25>,
+               groov::field<"sram2_16so", common::bit_value, 24, 24>,
+               groov::field<"sram3so", common::bit_value, 23, 23>,
                groov::field<"reserved4", std::uint16_t, 22, 14, common::access::ro>,
-               groov::field<"avd_ready", bool, 13, 13>,
-               groov::field<"booste", bool, 12, 12>,
+               groov::field<"avd_ready", common::bit_value, 13, 13>,
+               groov::field<"booste", common::bit_value, 12, 12>,
                groov::field<"reserved3", std::uint8_t, 11, 10, common::access::ro>,
-               groov::field<"flps", bool, 9, 9>,
+               groov::field<"flps", common::bit_value, 9, 9>,
                groov::field<"reserved2", bool, 8, 8, common::access::ro>,
-               groov::field<"cssf", bool, 7, 7>,
+               groov::field<"cssf", common::bit_value, 7, 7>,
                groov::field<"reserved1", std::uint8_t, 6, 4, common::access::ro>,
                groov::field<"svos", std::uint8_t, 3, 2>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
-               groov::field<"lpms", bool, 0, 0>>;
+               groov::field<"lpms", common::bit_value, 0, 0>>;
 
 // PWR_PMCR: stm32h5e4::PWR, stm32h5e4::PWR_S, stm32h5e5::PWR and 5 more
 template <stdx::ct_string name,
@@ -4196,28 +4196,28 @@ using pwr_pwr_pmcr_v3_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"sram1so", bool, 31, 31>,
-               groov::field<"sram2_48soh", bool, 30, 30>,
-               groov::field<"sram2_48sol", bool, 29, 29>,
-               groov::field<"sram2_16soh", bool, 28, 28>,
-               groov::field<"sram2_16sol", bool, 27, 27>,
-               groov::field<"sram3so", bool, 26, 26>,
-               groov::field<"sram4so", bool, 25, 25>,
-               groov::field<"sram5so", bool, 24, 24>,
+               groov::field<"sram1so", common::bit_value, 31, 31>,
+               groov::field<"sram2_48soh", common::bit_value, 30, 30>,
+               groov::field<"sram2_48sol", common::bit_value, 29, 29>,
+               groov::field<"sram2_16soh", common::bit_value, 28, 28>,
+               groov::field<"sram2_16sol", common::bit_value, 27, 27>,
+               groov::field<"sram3so", common::bit_value, 26, 26>,
+               groov::field<"sram4so", common::bit_value, 25, 25>,
+               groov::field<"sram5so", common::bit_value, 24, 24>,
                groov::field<"reserved5", std::uint8_t, 23, 18, common::access::ro>,
-               groov::field<"ltdcso", bool, 17, 17>,
-               groov::field<"ethernetso", bool, 16, 16>,
+               groov::field<"ltdcso", common::bit_value, 17, 17>,
+               groov::field<"ethernetso", common::bit_value, 16, 16>,
                groov::field<"reserved4", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"avd_ready", bool, 13, 13>,
-               groov::field<"booste", bool, 12, 12>,
+               groov::field<"avd_ready", common::bit_value, 13, 13>,
+               groov::field<"booste", common::bit_value, 12, 12>,
                groov::field<"reserved3", std::uint8_t, 11, 10, common::access::ro>,
-               groov::field<"flps", bool, 9, 9>,
+               groov::field<"flps", common::bit_value, 9, 9>,
                groov::field<"reserved2", bool, 8, 8, common::access::ro>,
-               groov::field<"cssf", bool, 7, 7>,
+               groov::field<"cssf", common::bit_value, 7, 7>,
                groov::field<"reserved1", std::uint8_t, 6, 4, common::access::ro>,
                groov::field<"svos", std::uint8_t, 3, 2>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
-               groov::field<"lpms", bool, 0, 0>>;
+               groov::field<"lpms", common::bit_value, 0, 0>>;
 
 // PWR_PMCR_ALTERNATE1: stm32h523::PWR, stm32h523::PWR_S, stm32h533::PWR and 1 more
 template <stdx::ct_string name,
@@ -4229,22 +4229,22 @@ using pwr_pwr_pmcr_alternate1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved5", std::uint8_t, 31, 28, common::access::ro>,
-               groov::field<"sram1so", bool, 27, 27>,
-               groov::field<"sram2_48so", bool, 26, 26>,
-               groov::field<"sram2_16hso", bool, 25, 25>,
-               groov::field<"sram2_16lso", bool, 24, 24>,
-               groov::field<"sram3so", bool, 23, 23>,
+               groov::field<"sram1so", common::bit_value, 27, 27>,
+               groov::field<"sram2_48so", common::bit_value, 26, 26>,
+               groov::field<"sram2_16hso", common::bit_value, 25, 25>,
+               groov::field<"sram2_16lso", common::bit_value, 24, 24>,
+               groov::field<"sram3so", common::bit_value, 23, 23>,
                groov::field<"reserved4", std::uint16_t, 22, 14, common::access::ro>,
-               groov::field<"avd_ready", bool, 13, 13>,
-               groov::field<"booste", bool, 12, 12>,
+               groov::field<"avd_ready", common::bit_value, 13, 13>,
+               groov::field<"booste", common::bit_value, 12, 12>,
                groov::field<"reserved3", std::uint8_t, 11, 10, common::access::ro>,
-               groov::field<"flps", bool, 9, 9>,
+               groov::field<"flps", common::bit_value, 9, 9>,
                groov::field<"reserved2", bool, 8, 8, common::access::ro>,
-               groov::field<"cssf", bool, 7, 7>,
+               groov::field<"cssf", common::bit_value, 7, 7>,
                groov::field<"reserved1", std::uint8_t, 6, 4, common::access::ro>,
                groov::field<"svos", std::uint8_t, 3, 2>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
-               groov::field<"lpms", bool, 0, 0>>;
+               groov::field<"lpms", common::bit_value, 0, 0>>;
 
 // PWR_PMSR: stm32h503::PWR, stm32h562::PWR, stm32h562::SEC_PWR and 4 more
 template <stdx::ct_string name,
@@ -4256,8 +4256,8 @@ using pwr_pwr_pmsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"sbf", bool, 6, 6, common::access::ro>,
-               groov::field<"stopf", bool, 5, 5, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"stopf", common::bit_flag, 5, 5, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
 
 // PWR_PMSR: stm32h523::PWR, stm32h523::PWR_S, stm32h533::PWR and 9 more
@@ -4270,8 +4270,8 @@ using pwr_pwr_pmsr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 7>,
-               groov::field<"sbf", bool, 6, 6>,
-               groov::field<"stopf", bool, 5, 5>,
+               groov::field<"sbf", common::bit_flag, 6, 6>,
+               groov::field<"stopf", common::bit_flag, 5, 5>,
                groov::field<"reserved0", std::uint8_t, 4, 0>>;
 
 // PWR_PRIVCFGR: stm32h503::PWR
@@ -4284,7 +4284,7 @@ using pwr_pwr_privcfgr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"nspriv", bool, 1, 1>,
+               groov::field<"nspriv", common::bit_value, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // PWR_PRIVCFGR: stm32h523::PWR, stm32h523::PWR_S, stm32h533::PWR and 46 more
@@ -4297,8 +4297,8 @@ using pwr_pwr_privcfgr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"nspriv", bool, 1, 1>,
-               groov::field<"spriv", bool, 0, 0>>;
+               groov::field<"nspriv", common::bit_value, 1, 1>,
+               groov::field<"spriv", common::bit_value, 0, 0>>;
 
 // PWR_PRIVCFGR: stm32n645::PWR, stm32n645::PWR_S, stm32n647::PWR and 5 more
 template <stdx::ct_string name,
@@ -4310,19 +4310,19 @@ using pwr_pwr_privcfgr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
-               groov::field<"wkuppriv4", bool, 19, 19>,
-               groov::field<"wkuppriv3", bool, 18, 18>,
-               groov::field<"wkuppriv2", bool, 17, 17>,
-               groov::field<"wkuppriv1", bool, 16, 16>,
+               groov::field<"wkuppriv4", common::bit_value, 19, 19>,
+               groov::field<"wkuppriv3", common::bit_value, 18, 18>,
+               groov::field<"wkuppriv2", common::bit_value, 17, 17>,
+               groov::field<"wkuppriv1", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 8, common::access::ro>,
-               groov::field<"priv7", bool, 7, 7>,
-               groov::field<"priv6", bool, 6, 6>,
-               groov::field<"priv5", bool, 5, 5>,
-               groov::field<"priv4", bool, 4, 4>,
-               groov::field<"priv3", bool, 3, 3>,
-               groov::field<"priv2", bool, 2, 2>,
-               groov::field<"priv1", bool, 1, 1>,
-               groov::field<"priv0", bool, 0, 0>>;
+               groov::field<"priv7", common::bit_value, 7, 7>,
+               groov::field<"priv6", common::bit_value, 6, 6>,
+               groov::field<"priv5", common::bit_value, 5, 5>,
+               groov::field<"priv4", common::bit_value, 4, 4>,
+               groov::field<"priv3", common::bit_value, 3, 3>,
+               groov::field<"priv2", common::bit_value, 2, 2>,
+               groov::field<"priv1", common::bit_value, 1, 1>,
+               groov::field<"priv0", common::bit_value, 0, 0>>;
 
 // PWR_PUCRA: stm32c011::PWR, stm32c031::PWR, stm32c051::PWR and 48 more
 template <stdx::ct_string name,
@@ -4334,22 +4334,22 @@ using pwr_pwr_pucra_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pu15", bool, 15, 15>,
-               groov::field<"pu14", bool, 14, 14>,
-               groov::field<"pu13", bool, 13, 13>,
-               groov::field<"pu12", bool, 12, 12>,
-               groov::field<"pu11", bool, 11, 11>,
-               groov::field<"pu10", bool, 10, 10>,
-               groov::field<"pu9", bool, 9, 9>,
-               groov::field<"pu8", bool, 8, 8>,
-               groov::field<"pu7", bool, 7, 7>,
-               groov::field<"pu6", bool, 6, 6>,
-               groov::field<"pu5", bool, 5, 5>,
-               groov::field<"pu4", bool, 4, 4>,
-               groov::field<"pu3", bool, 3, 3>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu15", common::bit_value, 15, 15>,
+               groov::field<"pu14", common::bit_value, 14, 14>,
+               groov::field<"pu13", common::bit_value, 13, 13>,
+               groov::field<"pu12", common::bit_value, 12, 12>,
+               groov::field<"pu11", common::bit_value, 11, 11>,
+               groov::field<"pu10", common::bit_value, 10, 10>,
+               groov::field<"pu9", common::bit_value, 9, 9>,
+               groov::field<"pu8", common::bit_value, 8, 8>,
+               groov::field<"pu7", common::bit_value, 7, 7>,
+               groov::field<"pu6", common::bit_value, 6, 6>,
+               groov::field<"pu5", common::bit_value, 5, 5>,
+               groov::field<"pu4", common::bit_value, 4, 4>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PWR_PUCRA: stm32g431::PWR, stm32g441::PWR, stm32g471::PWR and 39 more
 template <stdx::ct_string name,
@@ -4361,22 +4361,22 @@ using pwr_pwr_pucra_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pu15", bool, 15, 15>,
+               groov::field<"pu15", common::bit_value, 15, 15>,
                groov::field<"reserved0", bool, 14, 14, common::access::ro>,
-               groov::field<"pu13", bool, 13, 13>,
-               groov::field<"pu12", bool, 12, 12>,
-               groov::field<"pu11", bool, 11, 11>,
-               groov::field<"pu10", bool, 10, 10>,
-               groov::field<"pu9", bool, 9, 9>,
-               groov::field<"pu8", bool, 8, 8>,
-               groov::field<"pu7", bool, 7, 7>,
-               groov::field<"pu6", bool, 6, 6>,
-               groov::field<"pu5", bool, 5, 5>,
-               groov::field<"pu4", bool, 4, 4>,
-               groov::field<"pu3", bool, 3, 3>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu13", common::bit_value, 13, 13>,
+               groov::field<"pu12", common::bit_value, 12, 12>,
+               groov::field<"pu11", common::bit_value, 11, 11>,
+               groov::field<"pu10", common::bit_value, 10, 10>,
+               groov::field<"pu9", common::bit_value, 9, 9>,
+               groov::field<"pu8", common::bit_value, 8, 8>,
+               groov::field<"pu7", common::bit_value, 7, 7>,
+               groov::field<"pu6", common::bit_value, 6, 6>,
+               groov::field<"pu5", common::bit_value, 5, 5>,
+               groov::field<"pu4", common::bit_value, 4, 4>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PWR_PUCRB: stm32c011::PWR
 template <stdx::ct_string name,
@@ -4388,8 +4388,8 @@ using pwr_pwr_pucrb_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"pu7", bool, 7, 7>,
-               groov::field<"pu6", bool, 6, 6>,
+               groov::field<"pu7", common::bit_value, 7, 7>,
+               groov::field<"pu6", common::bit_value, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 0, common::access::ro>>;
 
 // PWR_PUCRC: stm32c011::PWR
@@ -4402,8 +4402,8 @@ using pwr_pwr_pucrc_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pu15", bool, 15, 15>,
-               groov::field<"pu14", bool, 14, 14>,
+               groov::field<"pu15", common::bit_value, 15, 15>,
+               groov::field<"pu14", common::bit_value, 14, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 0, common::access::ro>>;
 
 // PWR_PUCRC: stm32c031::PWR
@@ -4416,12 +4416,12 @@ using pwr_pwr_pucrc_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pu15", bool, 15, 15>,
-               groov::field<"pu14", bool, 14, 14>,
-               groov::field<"pu13", bool, 13, 13>,
+               groov::field<"pu15", common::bit_value, 15, 15>,
+               groov::field<"pu14", common::bit_value, 14, 14>,
+               groov::field<"pu13", common::bit_value, 13, 13>,
                groov::field<"reserved1", std::uint8_t, 12, 8, common::access::ro>,
-               groov::field<"pu7", bool, 7, 7>,
-               groov::field<"pu6", bool, 6, 6>,
+               groov::field<"pu7", common::bit_value, 7, 7>,
+               groov::field<"pu6", common::bit_value, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 0, common::access::ro>>;
 
 // PWR_PUCRD: stm32c011::PWR, stm32c031::PWR, stm32c051::PWR and 6 more
@@ -4434,10 +4434,10 @@ using pwr_pwr_pucrd_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"pu3", bool, 3, 3>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu3", common::bit_value, 3, 3>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PWR_PUCRD: stm32c051::PWR, stm32c071::PWR, stm32c091::PWR and 1 more
 template <stdx::ct_string name,
@@ -4449,16 +4449,16 @@ using pwr_pwr_pucrd_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"pu9", bool, 9, 9>,
-               groov::field<"pu8", bool, 8, 8>,
+               groov::field<"pu9", common::bit_value, 9, 9>,
+               groov::field<"pu8", common::bit_value, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
-               groov::field<"pu6", bool, 6, 6>,
-               groov::field<"pu5", bool, 5, 5>,
-               groov::field<"pu4", bool, 4, 4>,
-               groov::field<"pu3", bool, 3, 3>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu6", common::bit_value, 6, 6>,
+               groov::field<"pu5", common::bit_value, 5, 5>,
+               groov::field<"pu4", common::bit_value, 4, 4>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PWR_PUCRD: stm32u031::PWR, stm32u073::PWR, stm32u083::PWR
 template <stdx::ct_string name,
@@ -4470,20 +4470,20 @@ using pwr_pwr_pucrd_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"pu13", bool, 13, 13>,
-               groov::field<"pu12", bool, 12, 12>,
-               groov::field<"pu11", bool, 11, 11>,
-               groov::field<"pu10", bool, 10, 10>,
-               groov::field<"pu9", bool, 9, 9>,
-               groov::field<"pu8", bool, 8, 8>,
+               groov::field<"pu13", common::bit_value, 13, 13>,
+               groov::field<"pu12", common::bit_value, 12, 12>,
+               groov::field<"pu11", common::bit_value, 11, 11>,
+               groov::field<"pu10", common::bit_value, 10, 10>,
+               groov::field<"pu9", common::bit_value, 9, 9>,
+               groov::field<"pu8", common::bit_value, 8, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
-               groov::field<"pu6", bool, 6, 6>,
-               groov::field<"pu5", bool, 5, 5>,
-               groov::field<"pu4", bool, 4, 4>,
-               groov::field<"pu3", bool, 3, 3>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu6", common::bit_value, 6, 6>,
+               groov::field<"pu5", common::bit_value, 5, 5>,
+               groov::field<"pu4", common::bit_value, 4, 4>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PWR_PUCRE: stm32u031::PWR, stm32u073::PWR, stm32u083::PWR
 template <stdx::ct_string name,
@@ -4495,11 +4495,11 @@ using pwr_pwr_pucre_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"pu9", bool, 9, 9>,
-               groov::field<"pu8", bool, 8, 8>,
-               groov::field<"pu7", bool, 7, 7>,
+               groov::field<"pu9", common::bit_value, 9, 9>,
+               groov::field<"pu8", common::bit_value, 8, 8>,
+               groov::field<"pu7", common::bit_value, 7, 7>,
                groov::field<"reserved1", std::uint8_t, 6, 4, common::access::ro>,
-               groov::field<"pu3", bool, 3, 3>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 0, common::access::ro>>;
 
 // PWR_PUCRF: stm32c011::PWR
@@ -4512,7 +4512,7 @@ using pwr_pwr_pucrf_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"pu2", bool, 2, 2>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // PWR_PUCRF: stm32c031::PWR
@@ -4525,9 +4525,9 @@ using pwr_pwr_pucrf_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PWR_PUCRG: stm32g431::PWR, stm32g441::PWR, stm32g471::PWR and 7 more
 template <stdx::ct_string name,
@@ -4539,17 +4539,17 @@ using pwr_pwr_pucrg_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"pu10", bool, 10, 10>,
-               groov::field<"pu9", bool, 9, 9>,
-               groov::field<"pu8", bool, 8, 8>,
-               groov::field<"pu7", bool, 7, 7>,
-               groov::field<"pu6", bool, 6, 6>,
-               groov::field<"pu5", bool, 5, 5>,
-               groov::field<"pu4", bool, 4, 4>,
-               groov::field<"pu3", bool, 3, 3>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu10", common::bit_value, 10, 10>,
+               groov::field<"pu9", common::bit_value, 9, 9>,
+               groov::field<"pu8", common::bit_value, 8, 8>,
+               groov::field<"pu7", common::bit_value, 7, 7>,
+               groov::field<"pu6", common::bit_value, 6, 6>,
+               groov::field<"pu5", common::bit_value, 5, 5>,
+               groov::field<"pu4", common::bit_value, 4, 4>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PWR_PUCRG: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 1 more
 template <stdx::ct_string name,
@@ -4561,20 +4561,20 @@ using pwr_pwr_pucrg_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pu15", bool, 15, 15>,
-               groov::field<"pu14", bool, 14, 14>,
-               groov::field<"pu13", bool, 13, 13>,
-               groov::field<"pu12", bool, 12, 12>,
-               groov::field<"pu11", bool, 11, 11>,
-               groov::field<"pu10", bool, 10, 10>,
-               groov::field<"pu9", bool, 9, 9>,
-               groov::field<"pu8", bool, 8, 8>,
-               groov::field<"pu7", bool, 7, 7>,
-               groov::field<"pu6", bool, 6, 6>,
-               groov::field<"pu5", bool, 5, 5>,
-               groov::field<"pu4", bool, 4, 4>,
-               groov::field<"pu3", bool, 3, 3>,
-               groov::field<"pu2", bool, 2, 2>,
+               groov::field<"pu15", common::bit_value, 15, 15>,
+               groov::field<"pu14", common::bit_value, 14, 14>,
+               groov::field<"pu13", common::bit_value, 13, 13>,
+               groov::field<"pu12", common::bit_value, 12, 12>,
+               groov::field<"pu11", common::bit_value, 11, 11>,
+               groov::field<"pu10", common::bit_value, 10, 10>,
+               groov::field<"pu9", common::bit_value, 9, 9>,
+               groov::field<"pu8", common::bit_value, 8, 8>,
+               groov::field<"pu7", common::bit_value, 7, 7>,
+               groov::field<"pu6", common::bit_value, 6, 6>,
+               groov::field<"pu5", common::bit_value, 5, 5>,
+               groov::field<"pu4", common::bit_value, 4, 4>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // PWR_PUCRH: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 1 more
@@ -4587,10 +4587,10 @@ using pwr_pwr_pucrh_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"pu3", bool, 3, 3>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PWR_PUCRI: stm32l4p5::PWR, stm32l4q5::PWR, stm32l4r5::PWR and 21 more
 template <stdx::ct_string name,
@@ -4602,18 +4602,18 @@ using pwr_pwr_pucri_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"pu11", bool, 11, 11>,
-               groov::field<"pu10", bool, 10, 10>,
-               groov::field<"pu9", bool, 9, 9>,
-               groov::field<"pu8", bool, 8, 8>,
-               groov::field<"pu7", bool, 7, 7>,
-               groov::field<"pu6", bool, 6, 6>,
-               groov::field<"pu5", bool, 5, 5>,
-               groov::field<"pu4", bool, 4, 4>,
-               groov::field<"pu3", bool, 3, 3>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu11", common::bit_value, 11, 11>,
+               groov::field<"pu10", common::bit_value, 10, 10>,
+               groov::field<"pu9", common::bit_value, 9, 9>,
+               groov::field<"pu8", common::bit_value, 8, 8>,
+               groov::field<"pu7", common::bit_value, 7, 7>,
+               groov::field<"pu6", common::bit_value, 6, 6>,
+               groov::field<"pu5", common::bit_value, 5, 5>,
+               groov::field<"pu4", common::bit_value, 4, 4>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PWR_PUCRI: stm32u575::PWR, stm32u575::SEC_PWR, stm32u585::PWR and 1 more
 template <stdx::ct_string name,
@@ -4625,14 +4625,14 @@ using pwr_pwr_pucri_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"pu7", bool, 7, 7>,
-               groov::field<"pu6", bool, 6, 6>,
-               groov::field<"pu5", bool, 5, 5>,
-               groov::field<"pu4", bool, 4, 4>,
-               groov::field<"pu3", bool, 3, 3>,
-               groov::field<"pu2", bool, 2, 2>,
-               groov::field<"pu1", bool, 1, 1>,
-               groov::field<"pu0", bool, 0, 0>>;
+               groov::field<"pu7", common::bit_value, 7, 7>,
+               groov::field<"pu6", common::bit_value, 6, 6>,
+               groov::field<"pu5", common::bit_value, 5, 5>,
+               groov::field<"pu4", common::bit_value, 4, 4>,
+               groov::field<"pu3", common::bit_value, 3, 3>,
+               groov::field<"pu2", common::bit_value, 2, 2>,
+               groov::field<"pu1", common::bit_value, 1, 1>,
+               groov::field<"pu0", common::bit_value, 0, 0>>;
 
 // PWR_PUCRN: stm32h7r::PWR, stm32h7s::PWR
 template <stdx::ct_string name,
@@ -4644,11 +4644,11 @@ using pwr_pwr_pucrn_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint32_t, 31, 13, common::access::ro>,
-               groov::field<"pun12", bool, 12, 12>,
+               groov::field<"pun12", common::bit_value, 12, 12>,
                groov::field<"reserved2", std::uint8_t, 11, 7, common::access::ro>,
-               groov::field<"pun6", bool, 6, 6>,
+               groov::field<"pun6", common::bit_value, 6, 6>,
                groov::field<"reserved1", std::uint8_t, 5, 2, common::access::ro>,
-               groov::field<"pun1", bool, 1, 1>,
+               groov::field<"pun1", common::bit_value, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // PWR_PUCRO: stm32h7r::PWR, stm32h7s::PWR
@@ -4661,10 +4661,10 @@ using pwr_pwr_pucro_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"puo4", bool, 4, 4>,
+               groov::field<"puo4", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
-               groov::field<"puo1", bool, 1, 1>,
-               groov::field<"puo0", bool, 0, 0>>;
+               groov::field<"puo1", common::bit_value, 1, 1>,
+               groov::field<"puo0", common::bit_value, 0, 0>>;
 
 // PWR_RADIOSCR: stm32wba50::PWR, stm32wba52::PWR, stm32wba52::SEC_PWR and 4 more
 template <stdx::ct_string name,
@@ -4676,12 +4676,12 @@ using pwr_pwr_radioscr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"regpardyvddrfpa", common::bit_ready, 15, 15, common::access::ro>,
+               groov::field<"regpardyvddrfpa", common::bit_flag, 15, 15, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 14, 13, common::access::ro>,
                groov::field<"rfvddhpa", std::uint8_t, 12, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"encmode", common::bit_enable, 3, 3, common::access::ro>,
-               groov::field<"phymode", common::bit_enable, 2, 2, common::access::ro>,
+               groov::field<"encmode", common::bit_value, 3, 3, common::access::ro>,
+               groov::field<"phymode", common::bit_value, 2, 2, common::access::ro>,
                groov::field<"mode", std::uint8_t, 1, 0, common::access::ro>>;
 
 // PWR_SCCR: stm32h503::PWR
@@ -4696,7 +4696,7 @@ using pwr_pwr_sccr_v0_tt =
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
                groov::field<"ldoen", common::bit_enable, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-               groov::field<"bypass", bool, 0, 0>>;
+               groov::field<"bypass", common::bit_value, 0, 0>>;
 
 // PWR_SCCR: stm32h523::PWR, stm32h523::PWR_S, stm32h533::PWR and 15 more
 template <stdx::ct_string name,
@@ -4711,7 +4711,7 @@ using pwr_pwr_sccr_v1_tt =
                groov::field<"smpsen", common::bit_enable, 9, 9, common::access::ro>,
                groov::field<"ldoen", common::bit_enable, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-               groov::field<"bypass", bool, 0, 0>>;
+               groov::field<"bypass", common::bit_value, 0, 0>>;
 
 // PWR_SCR: stm32c011::PWR, stm32c031::PWR
 template <stdx::ct_string name,
@@ -4723,14 +4723,14 @@ using pwr_pwr_scr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"csbf", bool, 8, 8, common::access::w1c>,
+               groov::field<"csbf", common::bit_flag, 8, 8, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"cwuf6", bool, 5, 5, common::access::w1c>,
+               groov::field<"cwuf6", common::bit_flag, 5, 5, common::access::w1c>,
                groov::field<"reserved0", bool, 4, 4, common::access::ro>,
-               groov::field<"cwuf4", bool, 3, 3, common::access::w1c>,
-               groov::field<"cwuf3", bool, 2, 2, common::access::w1c>,
-               groov::field<"cwuf2", bool, 1, 1, common::access::w1c>,
-               groov::field<"cwuf1", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cwuf4", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cwuf3", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cwuf2", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cwuf1", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // PWR_SCR: stm32c051::PWR, stm32c071::PWR, stm32c091::PWR and 12 more
 template <stdx::ct_string name,
@@ -4742,14 +4742,14 @@ using pwr_pwr_scr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"csbf", bool, 8, 8, common::access::w1c>,
+               groov::field<"csbf", common::bit_flag, 8, 8, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"cwuf6", bool, 5, 5, common::access::w1c>,
-               groov::field<"cwuf5", bool, 4, 4, common::access::w1c>,
-               groov::field<"cwuf4", bool, 3, 3, common::access::w1c>,
-               groov::field<"cwuf3", bool, 2, 2, common::access::w1c>,
-               groov::field<"cwuf2", bool, 1, 1, common::access::w1c>,
-               groov::field<"cwuf1", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cwuf6", common::bit_flag, 5, 5, common::access::w1c>,
+               groov::field<"cwuf5", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"cwuf4", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cwuf3", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cwuf2", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cwuf1", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // PWR_SCR: stm32g431::PWR, stm32g441::PWR, stm32g471::PWR and 15 more
 template <stdx::ct_string name,
@@ -4761,13 +4761,13 @@ using pwr_pwr_scr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"csbf", bool, 8, 8, common::access::w1c>,
+               groov::field<"csbf", common::bit_flag, 8, 8, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"cwuf5", bool, 4, 4, common::access::w1c>,
-               groov::field<"cwuf4", bool, 3, 3, common::access::w1c>,
-               groov::field<"cwuf3", bool, 2, 2, common::access::w1c>,
-               groov::field<"cwuf2", bool, 1, 1, common::access::w1c>,
-               groov::field<"cwuf1", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cwuf5", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"cwuf4", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cwuf3", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cwuf2", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cwuf1", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // PWR_SCR: stm32u031::PWR, stm32u073::PWR, stm32u083::PWR
 template <stdx::ct_string name,
@@ -4779,15 +4779,15 @@ using pwr_pwr_scr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"csbf", bool, 8, 8, common::access::w1c>,
+               groov::field<"csbf", common::bit_flag, 8, 8, common::access::w1c>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"cwuf7", bool, 6, 6, common::access::w1c>,
+               groov::field<"cwuf7", common::bit_flag, 6, 6, common::access::w1c>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"cwuf5", bool, 4, 4, common::access::w1c>,
-               groov::field<"cwuf4", bool, 3, 3, common::access::w1c>,
-               groov::field<"cwuf3", bool, 2, 2, common::access::w1c>,
-               groov::field<"cwuf2", bool, 1, 1, common::access::w1c>,
-               groov::field<"cwuf1", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cwuf5", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"cwuf4", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cwuf3", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cwuf2", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cwuf1", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // PWR_SECCFGR: stm32h523::PWR, stm32h523::PWR_S, stm32h533::PWR and 15 more
 template <stdx::ct_string name,
@@ -4799,20 +4799,20 @@ using pwr_pwr_seccfgr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"vusbsec", bool, 15, 15>,
-               groov::field<"vbsec", bool, 14, 14>,
-               groov::field<"scmsec", bool, 13, 13>,
-               groov::field<"lpmsec", bool, 12, 12>,
-               groov::field<"retsec", bool, 11, 11>,
+               groov::field<"vusbsec", common::bit_value, 15, 15>,
+               groov::field<"vbsec", common::bit_value, 14, 14>,
+               groov::field<"scmsec", common::bit_value, 13, 13>,
+               groov::field<"lpmsec", common::bit_value, 12, 12>,
+               groov::field<"retsec", common::bit_value, 11, 11>,
                groov::field<"reserved0", std::uint8_t, 10, 8, common::access::ro>,
-               groov::field<"wup8sec", bool, 7, 7>,
-               groov::field<"wup7sec", bool, 6, 6>,
-               groov::field<"wup6sec", bool, 5, 5>,
-               groov::field<"wup5sec", bool, 4, 4>,
-               groov::field<"wup4sec", bool, 3, 3>,
-               groov::field<"wup3sec", bool, 2, 2>,
-               groov::field<"wup2sec", bool, 1, 1>,
-               groov::field<"wup1sec", bool, 0, 0>>;
+               groov::field<"wup8sec", common::bit_value, 7, 7>,
+               groov::field<"wup7sec", common::bit_value, 6, 6>,
+               groov::field<"wup6sec", common::bit_value, 5, 5>,
+               groov::field<"wup5sec", common::bit_value, 4, 4>,
+               groov::field<"wup4sec", common::bit_value, 3, 3>,
+               groov::field<"wup3sec", common::bit_value, 2, 2>,
+               groov::field<"wup2sec", common::bit_value, 1, 1>,
+               groov::field<"wup1sec", common::bit_value, 0, 0>>;
 
 // PWR_SECCFGR: stm32n645::PWR, stm32n645::PWR_S, stm32n647::PWR and 5 more
 template <stdx::ct_string name,
@@ -4824,19 +4824,19 @@ using pwr_pwr_seccfgr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
-               groov::field<"wkupsec4", bool, 19, 19>,
-               groov::field<"wkupsec3", bool, 18, 18>,
-               groov::field<"wkupsec2", bool, 17, 17>,
-               groov::field<"wkupsec1", bool, 16, 16>,
+               groov::field<"wkupsec4", common::bit_value, 19, 19>,
+               groov::field<"wkupsec3", common::bit_value, 18, 18>,
+               groov::field<"wkupsec2", common::bit_value, 17, 17>,
+               groov::field<"wkupsec1", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 8, common::access::ro>,
-               groov::field<"sec7", bool, 7, 7>,
-               groov::field<"sec6", bool, 6, 6>,
-               groov::field<"sec5", bool, 5, 5>,
-               groov::field<"sec4", bool, 4, 4>,
-               groov::field<"sec3", bool, 3, 3>,
-               groov::field<"sec2", bool, 2, 2>,
-               groov::field<"sec1", bool, 1, 1>,
-               groov::field<"sec0", bool, 0, 0>>;
+               groov::field<"sec7", common::bit_value, 7, 7>,
+               groov::field<"sec6", common::bit_value, 6, 6>,
+               groov::field<"sec5", common::bit_value, 5, 5>,
+               groov::field<"sec4", common::bit_value, 4, 4>,
+               groov::field<"sec3", common::bit_value, 3, 3>,
+               groov::field<"sec2", common::bit_value, 2, 2>,
+               groov::field<"sec1", common::bit_value, 1, 1>,
+               groov::field<"sec0", common::bit_value, 0, 0>>;
 
 // PWR_SECCFGR: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 1 more
 template <stdx::ct_string name,
@@ -4848,21 +4848,21 @@ using pwr_pwr_seccfgr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"apcsec", bool, 15, 15>,
-               groov::field<"vbsec", bool, 14, 14>,
-               groov::field<"vdmsec", bool, 13, 13>,
-               groov::field<"lpmsec", bool, 12, 12>,
+               groov::field<"apcsec", common::bit_value, 15, 15>,
+               groov::field<"vbsec", common::bit_value, 14, 14>,
+               groov::field<"vdmsec", common::bit_value, 13, 13>,
+               groov::field<"lpmsec", common::bit_value, 12, 12>,
                groov::field<"reserved0", std::uint8_t, 11, 10, common::access::ro>,
-               groov::field<"wup10sec", bool, 9, 9>,
-               groov::field<"wup9sec", bool, 8, 8>,
-               groov::field<"wup8sec", bool, 7, 7>,
-               groov::field<"wup7sec", bool, 6, 6>,
-               groov::field<"wup6sec", bool, 5, 5>,
-               groov::field<"wup5sec", bool, 4, 4>,
-               groov::field<"wup4sec", bool, 3, 3>,
-               groov::field<"wup3sec", bool, 2, 2>,
-               groov::field<"wup2sec", bool, 1, 1>,
-               groov::field<"wup1sec", bool, 0, 0>>;
+               groov::field<"wup10sec", common::bit_value, 9, 9>,
+               groov::field<"wup9sec", common::bit_value, 8, 8>,
+               groov::field<"wup8sec", common::bit_value, 7, 7>,
+               groov::field<"wup7sec", common::bit_value, 6, 6>,
+               groov::field<"wup6sec", common::bit_value, 5, 5>,
+               groov::field<"wup5sec", common::bit_value, 4, 4>,
+               groov::field<"wup4sec", common::bit_value, 3, 3>,
+               groov::field<"wup3sec", common::bit_value, 2, 2>,
+               groov::field<"wup2sec", common::bit_value, 1, 1>,
+               groov::field<"wup1sec", common::bit_value, 0, 0>>;
 
 // PWR_SECCFGR: stm32u535::PWR, stm32u535::SEC_PWR, stm32u545::PWR and 17 more
 template <stdx::ct_string name,
@@ -4874,19 +4874,19 @@ using pwr_pwr_seccfgr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"apcsec", bool, 15, 15>,
-               groov::field<"vbsec", bool, 14, 14>,
-               groov::field<"vdmsec", bool, 13, 13>,
-               groov::field<"lpmsec", bool, 12, 12>,
+               groov::field<"apcsec", common::bit_value, 15, 15>,
+               groov::field<"vbsec", common::bit_value, 14, 14>,
+               groov::field<"vdmsec", common::bit_value, 13, 13>,
+               groov::field<"lpmsec", common::bit_value, 12, 12>,
                groov::field<"reserved0", std::uint8_t, 11, 8, common::access::ro>,
-               groov::field<"wup8sec", bool, 7, 7>,
-               groov::field<"wup7sec", bool, 6, 6>,
-               groov::field<"wup6sec", bool, 5, 5>,
-               groov::field<"wup5sec", bool, 4, 4>,
-               groov::field<"wup4sec", bool, 3, 3>,
-               groov::field<"wup3sec", bool, 2, 2>,
-               groov::field<"wup2sec", bool, 1, 1>,
-               groov::field<"wup1sec", bool, 0, 0>>;
+               groov::field<"wup8sec", common::bit_value, 7, 7>,
+               groov::field<"wup7sec", common::bit_value, 6, 6>,
+               groov::field<"wup6sec", common::bit_value, 5, 5>,
+               groov::field<"wup5sec", common::bit_value, 4, 4>,
+               groov::field<"wup4sec", common::bit_value, 3, 3>,
+               groov::field<"wup3sec", common::bit_value, 2, 2>,
+               groov::field<"wup2sec", common::bit_value, 1, 1>,
+               groov::field<"wup1sec", common::bit_value, 0, 0>>;
 
 // PWR_SECCFGR: stm32wba50::PWR, stm32wba52::PWR, stm32wba52::SEC_PWR and 4 more
 template <stdx::ct_string name,
@@ -4898,18 +4898,18 @@ using pwr_pwr_seccfgr_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"vbsec", bool, 14, 14>,
-               groov::field<"vdmsec", bool, 13, 13>,
-               groov::field<"lpmsec", bool, 12, 12>,
+               groov::field<"vbsec", common::bit_value, 14, 14>,
+               groov::field<"vdmsec", common::bit_value, 13, 13>,
+               groov::field<"lpmsec", common::bit_value, 12, 12>,
                groov::field<"reserved0", std::uint8_t, 11, 8, common::access::ro>,
-               groov::field<"wup8sec", bool, 7, 7>,
-               groov::field<"wup7sec", bool, 6, 6>,
-               groov::field<"wup6sec", bool, 5, 5>,
-               groov::field<"wup5sec", bool, 4, 4>,
-               groov::field<"wup4sec", bool, 3, 3>,
-               groov::field<"wup3sec", bool, 2, 2>,
-               groov::field<"wup2sec", bool, 1, 1>,
-               groov::field<"wup1sec", bool, 0, 0>>;
+               groov::field<"wup8sec", common::bit_value, 7, 7>,
+               groov::field<"wup7sec", common::bit_value, 6, 6>,
+               groov::field<"wup6sec", common::bit_value, 5, 5>,
+               groov::field<"wup5sec", common::bit_value, 4, 4>,
+               groov::field<"wup4sec", common::bit_value, 3, 3>,
+               groov::field<"wup3sec", common::bit_value, 2, 2>,
+               groov::field<"wup2sec", common::bit_value, 1, 1>,
+               groov::field<"wup1sec", common::bit_value, 0, 0>>;
 
 // PWR_SR: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 28 more
 template <stdx::ct_string name,
@@ -4921,9 +4921,9 @@ using pwr_pwr_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"sbf", bool, 2, 2, common::access::ro>,
-               groov::field<"stopf", bool, 1, 1, common::access::ro>,
-               groov::field<"cssf", bool, 0, 0, common::access::wo>>;
+               groov::field<"sbf", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"stopf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"cssf", common::bit_flag, 0, 0, common::access::wo>>;
 
 // PWR_SR1: stm32c011::PWR, stm32c031::PWR
 template <stdx::ct_string name,
@@ -4935,16 +4935,16 @@ using pwr_pwr_sr1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"wufi", bool, 15, 15, common::access::ro>,
+               groov::field<"wufi", common::bit_flag, 15, 15, common::access::ro>,
                groov::field<"reserved2", std::uint8_t, 14, 9, common::access::ro>,
-               groov::field<"sbf", bool, 8, 8, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"wuf6", bool, 5, 5, common::access::ro>,
+               groov::field<"wuf6", common::bit_flag, 5, 5, common::access::ro>,
                groov::field<"reserved0", bool, 4, 4, common::access::ro>,
-               groov::field<"wuf4", bool, 3, 3, common::access::ro>,
-               groov::field<"wuf3", bool, 2, 2, common::access::ro>,
-               groov::field<"wuf2", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf1", bool, 0, 0, common::access::ro>>;
+               groov::field<"wuf4", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wuf3", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"wuf2", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf1", common::bit_flag, 0, 0, common::access::ro>>;
 
 // PWR_SR1: stm32c051::PWR, stm32c071::PWR, stm32c091::PWR and 1 more
 template <stdx::ct_string name,
@@ -4956,16 +4956,16 @@ using pwr_pwr_sr1_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint16_t, 31, 16>,
-               groov::field<"wufi", bool, 15, 15>,
+               groov::field<"wufi", common::bit_flag, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 9>,
-               groov::field<"sbf", bool, 8, 8>,
+               groov::field<"sbf", common::bit_flag, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6>,
-               groov::field<"wuf6", bool, 5, 5>,
-               groov::field<"wuf5", bool, 4, 4>,
-               groov::field<"wuf4", bool, 3, 3>,
-               groov::field<"wuf3", bool, 2, 2>,
-               groov::field<"wuf2", bool, 1, 1>,
-               groov::field<"wuf1", bool, 0, 0>>;
+               groov::field<"wuf6", common::bit_flag, 5, 5>,
+               groov::field<"wuf5", common::bit_flag, 4, 4>,
+               groov::field<"wuf4", common::bit_flag, 3, 3>,
+               groov::field<"wuf3", common::bit_flag, 2, 2>,
+               groov::field<"wuf2", common::bit_flag, 1, 1>,
+               groov::field<"wuf1", common::bit_flag, 0, 0>>;
 
 // PWR_SR1: stm32g431::PWR, stm32g441::PWR, stm32g471::PWR and 7 more
 template <stdx::ct_string name,
@@ -4977,15 +4977,15 @@ using pwr_pwr_sr1_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"wufi", bool, 15, 15, common::access::ro>,
+               groov::field<"wufi", common::bit_flag, 15, 15, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 14, 9, common::access::ro>,
-               groov::field<"sbf", bool, 8, 8, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"wuf5", bool, 4, 4, common::access::ro>,
-               groov::field<"wuf4", bool, 3, 3, common::access::ro>,
-               groov::field<"wuf3", bool, 2, 2, common::access::ro>,
-               groov::field<"wuf2", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf1", bool, 0, 0, common::access::ro>>;
+               groov::field<"wuf5", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"wuf4", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wuf3", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"wuf2", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf1", common::bit_flag, 0, 0, common::access::ro>>;
 
 // PWR_SR1: stm32h7r::PWR, stm32h7s::PWR
 template <stdx::ct_string name,
@@ -4997,12 +4997,12 @@ using pwr_pwr_sr1_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 14, common::access::ro>,
-               groov::field<"avdo", bool, 13, 13, common::access::ro>,
+               groov::field<"avdo", common::bit_flag, 13, 13, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 12, 5, common::access::ro>,
-               groov::field<"pvdo", bool, 4, 4, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 4, 4, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
                groov::field<"actvosrdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"actvos", bool, 0, 0, common::access::ro>>;
+               groov::field<"actvos", common::bit_flag, 0, 0, common::access::ro>>;
 
 // PWR_SR1: stm32l4p5::PWR, stm32l4q5::PWR, stm32l4r5::PWR and 5 more
 template <stdx::ct_string name,
@@ -5014,17 +5014,17 @@ using pwr_pwr_sr1_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"wufi", bool, 15, 15, common::access::ro>,
+               groov::field<"wufi", common::bit_flag, 15, 15, common::access::ro>,
                groov::field<"reserved2", bool, 14, 14, common::access::ro>,
                groov::field<"ext_smps_rdy", common::bit_ready, 13, 13, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 12, 9, common::access::ro>,
-               groov::field<"sbf", bool, 8, 8, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"wuf5", bool, 4, 4, common::access::ro>,
-               groov::field<"wuf4", bool, 3, 3, common::access::ro>,
-               groov::field<"wuf3", bool, 2, 2, common::access::ro>,
-               groov::field<"wuf2", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf1", bool, 0, 0, common::access::ro>>;
+               groov::field<"wuf5", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"wuf4", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wuf3", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"wuf2", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf1", common::bit_flag, 0, 0, common::access::ro>>;
 
 // PWR_SR1: stm32u031::PWR, stm32u073::PWR, stm32u083::PWR
 template <stdx::ct_string name,
@@ -5036,18 +5036,18 @@ using pwr_pwr_sr1_v5_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"wufi", bool, 15, 15, common::access::ro>,
+               groov::field<"wufi", common::bit_flag, 15, 15, common::access::ro>,
                groov::field<"reserved2", std::uint8_t, 14, 12, common::access::ro>,
                groov::field<"stopf", std::uint8_t, 11, 9, common::access::ro>,
-               groov::field<"sbf", bool, 8, 8, common::access::ro>,
+               groov::field<"sbf", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"wuf7", bool, 6, 6, common::access::ro>,
+               groov::field<"wuf7", common::bit_flag, 6, 6, common::access::ro>,
                groov::field<"reserved0", bool, 5, 5, common::access::ro>,
-               groov::field<"wuf5", bool, 4, 4, common::access::ro>,
-               groov::field<"wuf4", bool, 3, 3, common::access::ro>,
-               groov::field<"wuf3", bool, 2, 2, common::access::ro>,
-               groov::field<"wuf2", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf1", bool, 0, 0, common::access::ro>>;
+               groov::field<"wuf5", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"wuf4", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wuf3", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"wuf2", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf1", common::bit_flag, 0, 0, common::access::ro>>;
 
 // PWR_SR2: stm32c011::PWR, stm32c031::PWR
 template <stdx::ct_string name,
@@ -5072,7 +5072,7 @@ using pwr_pwr_sr2_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint32_t, 31, 14>,
-               groov::field<"pvm_vddio2_out", bool, 13, 13>,
+               groov::field<"pvm_vddio2_out", common::bit_flag, 13, 13>,
                groov::field<"reserved1", std::uint8_t, 12, 8>,
                groov::field<"flash_rdy", common::bit_ready, 7, 7>,
                groov::field<"reserved0", std::uint8_t, 6, 0>>;
@@ -5087,13 +5087,13 @@ using pwr_pwr_sr2_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pvmo2", bool, 15, 15, common::access::ro>,
-               groov::field<"pvmo1", bool, 14, 14, common::access::ro>,
+               groov::field<"pvmo2", common::bit_flag, 15, 15, common::access::ro>,
+               groov::field<"pvmo1", common::bit_flag, 14, 14, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 13, 12, common::access::ro>,
-               groov::field<"pvdo", bool, 11, 11, common::access::ro>,
-               groov::field<"vosf", bool, 10, 10, common::access::ro>,
-               groov::field<"reglpf", bool, 9, 9, common::access::ro>,
-               groov::field<"reglps", bool, 8, 8, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 11, 11, common::access::ro>,
+               groov::field<"vosf", common::bit_flag, 10, 10, common::access::ro>,
+               groov::field<"reglpf", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"reglps", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
 // PWR_SR2: stm32l4p5::PWR, stm32l4q5::PWR, stm32l4r5::PWR and 5 more
@@ -5106,14 +5106,14 @@ using pwr_pwr_sr2_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pvmo4", bool, 15, 15, common::access::ro>,
-               groov::field<"pvmo3", bool, 14, 14, common::access::ro>,
-               groov::field<"pvmo2", bool, 13, 13, common::access::ro>,
-               groov::field<"pvmo1", bool, 12, 12, common::access::ro>,
-               groov::field<"pvdo", bool, 11, 11, common::access::ro>,
-               groov::field<"vosf", bool, 10, 10, common::access::ro>,
-               groov::field<"reglpf", bool, 9, 9, common::access::ro>,
-               groov::field<"reglps", bool, 8, 8, common::access::ro>,
+               groov::field<"pvmo4", common::bit_flag, 15, 15, common::access::ro>,
+               groov::field<"pvmo3", common::bit_flag, 14, 14, common::access::ro>,
+               groov::field<"pvmo2", common::bit_flag, 13, 13, common::access::ro>,
+               groov::field<"pvmo1", common::bit_flag, 12, 12, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 11, 11, common::access::ro>,
+               groov::field<"vosf", common::bit_flag, 10, 10, common::access::ro>,
+               groov::field<"reglpf", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"reglps", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
 // PWR_SR2: stm32u031::PWR, stm32u073::PWR, stm32u083::PWR
@@ -5126,14 +5126,14 @@ using pwr_pwr_sr2_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"pvmo4", bool, 15, 15, common::access::ro>,
-               groov::field<"pvmo3", bool, 14, 14, common::access::ro>,
+               groov::field<"pvmo4", common::bit_flag, 15, 15, common::access::ro>,
+               groov::field<"pvmo3", common::bit_flag, 14, 14, common::access::ro>,
                groov::field<"reserved1", bool, 13, 13, common::access::ro>,
-               groov::field<"pvmo1", bool, 12, 12, common::access::ro>,
-               groov::field<"pvdo", bool, 11, 11, common::access::ro>,
-               groov::field<"vosf", bool, 10, 10, common::access::ro>,
-               groov::field<"reglpf", bool, 9, 9, common::access::ro>,
-               groov::field<"reglps", bool, 8, 8, common::access::ro>,
+               groov::field<"pvmo1", common::bit_flag, 12, 12, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 11, 11, common::access::ro>,
+               groov::field<"vosf", common::bit_flag, 10, 10, common::access::ro>,
+               groov::field<"reglpf", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"reglps", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"flash_rdy", common::bit_ready, 7, 7, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 6, 0, common::access::ro>>;
 
@@ -5147,9 +5147,9 @@ using pwr_pwr_svmcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", bool, 31, 31, common::access::ro>,
-               groov::field<"asv", bool, 30, 30>,
-               groov::field<"io2sv", bool, 29, 29>,
-               groov::field<"usv", bool, 28, 28>,
+               groov::field<"asv", common::bit_value, 30, 30>,
+               groov::field<"io2sv", common::bit_value, 29, 29>,
+               groov::field<"usv", common::bit_value, 28, 28>,
                groov::field<"avm2en", common::bit_enable, 27, 27>,
                groov::field<"avm1en", common::bit_enable, 26, 26>,
                groov::field<"io2vmen", common::bit_enable, 25, 25>,
@@ -5183,12 +5183,12 @@ using pwr_pwr_svmcr1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 26, common::access::ro>,
-               groov::field<"vddio4vrstby", bool, 25, 25>,
-               groov::field<"vddio4vrsel", bool, 24, 24>,
+               groov::field<"vddio4vrstby", common::bit_value, 25, 25>,
+               groov::field<"vddio4vrsel", common::bit_value, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 17, common::access::ro>,
                groov::field<"vddio4rdy", common::bit_ready, 16, 16, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 15, 9, common::access::ro>,
-               groov::field<"vddio4sv", bool, 8, 8>,
+               groov::field<"vddio4sv", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
                groov::field<"vddio4vmen", common::bit_enable, 0, 0>>;
 
@@ -5202,12 +5202,12 @@ using pwr_pwr_svmcr2_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 26, common::access::ro>,
-               groov::field<"vddio5vrstby", bool, 25, 25>,
-               groov::field<"vddio5vrsel", bool, 24, 24>,
+               groov::field<"vddio5vrstby", common::bit_value, 25, 25>,
+               groov::field<"vddio5vrsel", common::bit_value, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 17, common::access::ro>,
                groov::field<"vddio5rdy", common::bit_ready, 16, 16, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 15, 9, common::access::ro>,
-               groov::field<"vddio5sv", bool, 8, 8>,
+               groov::field<"vddio5sv", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
                groov::field<"vddio5vmen", common::bit_enable, 0, 0>>;
 
@@ -5221,9 +5221,9 @@ using pwr_pwr_svmcr3_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved6", std::uint8_t, 31, 27, common::access::ro>,
-               groov::field<"vddio3vrsel", bool, 26, 26>,
-               groov::field<"vddio2vrsel", bool, 25, 25>,
-               groov::field<"vddiovrsel", bool, 24, 24>,
+               groov::field<"vddio3vrsel", common::bit_value, 26, 26>,
+               groov::field<"vddio2vrsel", common::bit_value, 25, 25>,
+               groov::field<"vddiovrsel", common::bit_value, 24, 24>,
                groov::field<"reserved5", std::uint8_t, 23, 21, common::access::ro>,
                groov::field<"ardy", common::bit_ready, 20, 20, common::access::ro>,
                groov::field<"reserved4", bool, 19, 19, common::access::ro>,
@@ -5231,11 +5231,11 @@ using pwr_pwr_svmcr3_v0_tt =
                groov::field<"vddio3rdy", common::bit_ready, 17, 17, common::access::ro>,
                groov::field<"vddio2rdy", common::bit_ready, 16, 16, common::access::ro>,
                groov::field<"reserved3", std::uint8_t, 15, 13, common::access::ro>,
-               groov::field<"asv", bool, 12, 12>,
+               groov::field<"asv", common::bit_value, 12, 12>,
                groov::field<"reserved2", bool, 11, 11, common::access::ro>,
-               groov::field<"usb33sv", bool, 10, 10>,
-               groov::field<"vddio3sv", bool, 9, 9>,
-               groov::field<"vddio2sv", bool, 8, 8>,
+               groov::field<"usb33sv", common::bit_value, 10, 10>,
+               groov::field<"vddio3sv", common::bit_value, 9, 9>,
+               groov::field<"vddio2sv", common::bit_value, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 5, common::access::ro>,
                groov::field<"avmen", common::bit_enable, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
@@ -5258,9 +5258,9 @@ using pwr_pwr_svmsr_v0_tt =
                groov::field<"vddio2rdy", common::bit_ready, 25, 25, common::access::ro>,
                groov::field<"vddusbrdy", common::bit_ready, 24, 24, common::access::ro>,
                groov::field<"reserved2", std::uint32_t, 23, 5, common::access::ro>,
-               groov::field<"pvdo", bool, 4, 4, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 4, 4, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 3, 2, common::access::ro>,
-               groov::field<"regs", bool, 1, 1, common::access::ro>,
+               groov::field<"regs", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // PWR_SVMSR: stm32u535::PWR, stm32u535::SEC_PWR, stm32u545::PWR and 13 more
@@ -5281,9 +5281,9 @@ using pwr_pwr_svmsr_v1_tt =
                groov::field<"actvos", std::uint8_t, 17, 16>,
                groov::field<"actvosrdy", common::bit_ready, 15, 15>,
                groov::field<"reserved2", std::uint16_t, 14, 5>,
-               groov::field<"pvdo", bool, 4, 4>,
+               groov::field<"pvdo", common::bit_flag, 4, 4>,
                groov::field<"reserved1", std::uint8_t, 3, 2>,
-               groov::field<"regs", bool, 1, 1>,
+               groov::field<"regs", common::bit_flag, 1, 1>,
                groov::field<"reserved0", bool, 0, 0>>;
 
 // PWR_SVMSR: stm32u575::PWR, stm32u575::SEC_PWR, stm32u585::PWR and 1 more
@@ -5304,9 +5304,9 @@ using pwr_pwr_svmsr_v2_tt =
                groov::field<"actvos", std::uint8_t, 17, 16, common::access::ro>,
                groov::field<"actvosrdy", common::bit_ready, 15, 15, common::access::ro>,
                groov::field<"reserved2", std::uint16_t, 14, 5, common::access::ro>,
-               groov::field<"pvdo", bool, 4, 4, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 4, 4, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 3, 2, common::access::ro>,
-               groov::field<"regs", bool, 1, 1, common::access::ro>,
+               groov::field<"regs", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // PWR_SVMSR: stm32wba50::PWR, stm32wba52::PWR, stm32wba52::SEC_PWR and 4 more
@@ -5319,12 +5319,12 @@ using pwr_pwr_svmsr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"actvos", bool, 16, 16, common::access::ro>,
+               groov::field<"actvos", common::bit_flag, 16, 16, common::access::ro>,
                groov::field<"actvosrdy", common::bit_ready, 15, 15, common::access::ro>,
                groov::field<"reserved2", std::uint16_t, 14, 5, common::access::ro>,
-               groov::field<"pvdo", bool, 4, 4, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 4, 4, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 3, 2, common::access::ro>,
-               groov::field<"regs", bool, 1, 1, common::access::ro>,
+               groov::field<"regs", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // PWR_UCPDR: stm32h523::PWR, stm32h523::PWR_S, stm32h533::PWR and 37 more
@@ -5337,7 +5337,7 @@ using pwr_pwr_ucpdr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"ucpd_stby", bool, 1, 1>,
+               groov::field<"ucpd_stby", common::bit_value, 1, 1>,
                groov::field<"ucpd_dbdis", common::bit_nenable, 0, 0>>;
 
 // PWR_USBSCR: stm32h523::PWR, stm32h523::PWR_S, stm32h533::PWR and 7 more
@@ -5350,7 +5350,7 @@ using pwr_pwr_usbscr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 26, common::access::ro>,
-               groov::field<"usb33sv", bool, 25, 25>,
+               groov::field<"usb33sv", common::bit_value, 25, 25>,
                groov::field<"usb33den", common::bit_enable, 24, 24>,
                groov::field<"reserved0", std::uint32_t, 23, 0, common::access::ro>>;
 
@@ -5366,7 +5366,7 @@ using pwr_pwr_usbscr_v1_tt =
                groov::field<"reserved2", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"otghsen", common::bit_enable, 27, 27>,
                groov::field<"reserved1", bool, 26, 26, common::access::ro>,
-               groov::field<"usb33sv", bool, 25, 25>,
+               groov::field<"usb33sv", common::bit_value, 25, 25>,
                groov::field<"usb33den", common::bit_enable, 24, 24>,
                groov::field<"reserved0", std::uint32_t, 23, 0, common::access::ro>>;
 
@@ -5396,10 +5396,10 @@ using pwr_pwr_vmsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 23, common::access::ro>,
-               groov::field<"pvdo", bool, 22, 22, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 22, 22, common::access::ro>,
                groov::field<"reserved1", bool, 21, 21, common::access::ro>,
                groov::field<"vddio2rdy", common::bit_ready, 20, 20, common::access::ro>,
-               groov::field<"avdo", bool, 19, 19, common::access::ro>,
+               groov::field<"avdo", common::bit_flag, 19, 19, common::access::ro>,
                groov::field<"reserved0", std::uint32_t, 18, 0, common::access::ro>>;
 
 // PWR_VMSR: stm32h523::PWR, stm32h523::PWR_S, stm32h533::PWR and 9 more
@@ -5414,10 +5414,10 @@ using pwr_pwr_vmsr_v1_tt =
                groov::field<"reserved3", std::uint8_t, 31, 25>,
                groov::field<"usb33rdy", common::bit_ready, 24, 24>,
                groov::field<"reserved2", bool, 23, 23>,
-               groov::field<"pvdo", bool, 22, 22>,
+               groov::field<"pvdo", common::bit_flag, 22, 22>,
                groov::field<"reserved1", bool, 21, 21>,
                groov::field<"vddio2rdy", common::bit_ready, 20, 20>,
-               groov::field<"avdo", bool, 19, 19>,
+               groov::field<"avdo", common::bit_flag, 19, 19>,
                groov::field<"reserved0", std::uint32_t, 18, 0>>;
 
 // PWR_VMSR: stm32h562::PWR, stm32h562::SEC_PWR, stm32h563::PWR and 3 more
@@ -5432,10 +5432,10 @@ using pwr_pwr_vmsr_v2_tt =
                groov::field<"reserved3", std::uint8_t, 31, 25, common::access::ro>,
                groov::field<"usb33rdy", common::bit_ready, 24, 24, common::access::ro>,
                groov::field<"reserved2", bool, 23, 23, common::access::ro>,
-               groov::field<"pvdo", bool, 22, 22, common::access::ro>,
+               groov::field<"pvdo", common::bit_flag, 22, 22, common::access::ro>,
                groov::field<"reserved1", bool, 21, 21, common::access::ro>,
                groov::field<"vddio2rdy", common::bit_ready, 20, 20, common::access::ro>,
-               groov::field<"avdo", bool, 19, 19, common::access::ro>,
+               groov::field<"avdo", common::bit_flag, 19, 19, common::access::ro>,
                groov::field<"reserved0", std::uint32_t, 18, 0, common::access::ro>>;
 
 // PWR_VOSCR: stm32h503::PWR, stm32h523::PWR, stm32h523::PWR_S and 16 more
@@ -5462,10 +5462,10 @@ using pwr_pwr_voscr_v1_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 18, common::access::ro>,
                groov::field<"actvosrdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"actvos", bool, 16, 16, common::access::ro>,
+               groov::field<"actvos", common::bit_flag, 16, 16, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 15, 2, common::access::ro>,
                groov::field<"vosrdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"vos", bool, 0, 0>>;
+               groov::field<"vos", common::bit_value, 0, 0>>;
 
 // PWR_VOSR: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 1 more
 template <stdx::ct_string name,
@@ -5532,7 +5532,7 @@ using pwr_pwr_vosr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"vos", bool, 16, 16>,
+               groov::field<"vos", common::bit_value, 16, 16>,
                groov::field<"vosrdy", common::bit_ready, 15, 15, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 14, 0, common::access::ro>>;
 
@@ -5578,12 +5578,12 @@ using pwr_pwr_wkupcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"wkupc6", bool, 5, 5>,
-               groov::field<"wkupc5", bool, 4, 4>,
-               groov::field<"wkupc4", bool, 3, 3>,
-               groov::field<"wkupc3", bool, 2, 2>,
-               groov::field<"wkupc2", bool, 1, 1>,
-               groov::field<"wkupc1", bool, 0, 0>>;
+               groov::field<"wkupc6", common::bit_value, 5, 5>,
+               groov::field<"wkupc5", common::bit_value, 4, 4>,
+               groov::field<"wkupc4", common::bit_value, 3, 3>,
+               groov::field<"wkupc3", common::bit_value, 2, 2>,
+               groov::field<"wkupc2", common::bit_value, 1, 1>,
+               groov::field<"wkupc1", common::bit_value, 0, 0>>;
 
 // PWR_WKUPCR: stm32h7r::PWR, stm32h7s::PWR
 template <stdx::ct_string name,
@@ -5595,10 +5595,10 @@ using pwr_pwr_wkupcr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"wkupc4", bool, 3, 3>,
-               groov::field<"wkupc3", bool, 2, 2>,
-               groov::field<"wkupc2", bool, 1, 1>,
-               groov::field<"wkupc1", bool, 0, 0>>;
+               groov::field<"wkupc4", common::bit_value, 3, 3>,
+               groov::field<"wkupc3", common::bit_value, 2, 2>,
+               groov::field<"wkupc2", common::bit_value, 1, 1>,
+               groov::field<"wkupc1", common::bit_value, 0, 0>>;
 
 // PWR_WKUPCR: stm32n645::PWR, stm32n645::PWR_S, stm32n647::PWR and 5 more
 template <stdx::ct_string name,
@@ -5610,10 +5610,10 @@ using pwr_pwr_wkupcr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"wkupc4", bool, 3, 3, common::access::wo>,
-               groov::field<"wkupc3", bool, 2, 2, common::access::wo>,
-               groov::field<"wkupc2", bool, 1, 1, common::access::wo>,
-               groov::field<"wkupc1", bool, 0, 0, common::access::wo>>;
+               groov::field<"wkupc4", common::bit_value, 3, 3, common::access::wo>,
+               groov::field<"wkupc3", common::bit_value, 2, 2, common::access::wo>,
+               groov::field<"wkupc2", common::bit_value, 1, 1, common::access::wo>,
+               groov::field<"wkupc1", common::bit_value, 0, 0, common::access::wo>>;
 
 // PWR_WKUPEPR: stm32h7r::PWR, stm32h7s::PWR, stm32n645::PWR and 7 more
 template <stdx::ct_string name,
@@ -5630,15 +5630,15 @@ using pwr_pwr_wkupepr_v0_tt =
                groov::field<"wkuppupd2", std::uint8_t, 19, 18>,
                groov::field<"wkuppupd1", std::uint8_t, 17, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 12, common::access::ro>,
-               groov::field<"wkupp4", bool, 11, 11>,
-               groov::field<"wkupp3", bool, 10, 10>,
-               groov::field<"wkupp2", bool, 9, 9>,
-               groov::field<"wkupp1", bool, 8, 8>,
+               groov::field<"wkupp4", common::bit_value, 11, 11>,
+               groov::field<"wkupp3", common::bit_value, 10, 10>,
+               groov::field<"wkupp2", common::bit_value, 9, 9>,
+               groov::field<"wkupp1", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"wkupen4", bool, 3, 3>,
-               groov::field<"wkupen3", bool, 2, 2>,
-               groov::field<"wkupen2", bool, 1, 1>,
-               groov::field<"wkupen1", bool, 0, 0>>;
+               groov::field<"wkupen4", common::bit_value, 3, 3>,
+               groov::field<"wkupen3", common::bit_value, 2, 2>,
+               groov::field<"wkupen2", common::bit_value, 1, 1>,
+               groov::field<"wkupen1", common::bit_value, 0, 0>>;
 
 // PWR_WKUPFR: stm32h7r::PWR, stm32h7s::PWR, stm32n645::PWR and 7 more
 template <stdx::ct_string name,
@@ -5650,10 +5650,10 @@ using pwr_pwr_wkupfr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"wkupf4", bool, 3, 3, common::access::ro>,
-               groov::field<"wkupf3", bool, 2, 2, common::access::ro>,
-               groov::field<"wkupf2", bool, 1, 1, common::access::ro>,
-               groov::field<"wkupf1", bool, 0, 0, common::access::ro>>;
+               groov::field<"wkupf4", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wkupf3", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"wkupf2", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wkupf1", common::bit_flag, 0, 0, common::access::ro>>;
 
 // PWR_WUCR: stm32h503::PWR
 template <stdx::ct_string name,
@@ -5671,17 +5671,17 @@ using pwr_pwr_wucr_v0_tt =
                groov::field<"wuppupd2", std::uint8_t, 19, 18>,
                groov::field<"wuppupd1", std::uint8_t, 17, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 13, common::access::ro>,
-               groov::field<"wupp5", bool, 12, 12>,
-               groov::field<"wupp4", bool, 11, 11>,
-               groov::field<"wupp3", bool, 10, 10>,
-               groov::field<"wupp2", bool, 9, 9>,
-               groov::field<"wupp1", bool, 8, 8>,
+               groov::field<"wupp5", common::bit_value, 12, 12>,
+               groov::field<"wupp4", common::bit_value, 11, 11>,
+               groov::field<"wupp3", common::bit_value, 10, 10>,
+               groov::field<"wupp2", common::bit_value, 9, 9>,
+               groov::field<"wupp1", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"wupen5", bool, 4, 4>,
-               groov::field<"wupen4", bool, 3, 3>,
-               groov::field<"wupen3", bool, 2, 2>,
-               groov::field<"wupen2", bool, 1, 1>,
-               groov::field<"wupen1", bool, 0, 0>>;
+               groov::field<"wupen5", common::bit_value, 4, 4>,
+               groov::field<"wupen4", common::bit_value, 3, 3>,
+               groov::field<"wupen3", common::bit_value, 2, 2>,
+               groov::field<"wupen2", common::bit_value, 1, 1>,
+               groov::field<"wupen1", common::bit_value, 0, 0>>;
 
 // PWR_WUCR: stm32h523::PWR, stm32h523::PWR_S, stm32h533::PWR and 15 more
 template <stdx::ct_string name,
@@ -5700,22 +5700,22 @@ using pwr_pwr_wucr_v1_tt =
                groov::field<"wuppupd3", std::uint8_t, 21, 20>,
                groov::field<"wuppupd2", std::uint8_t, 19, 18>,
                groov::field<"wuppupd1", std::uint8_t, 17, 16>,
-               groov::field<"wupp8", bool, 15, 15>,
-               groov::field<"wupp7", bool, 14, 14>,
-               groov::field<"wupp6", bool, 13, 13>,
-               groov::field<"wupp5", bool, 12, 12>,
-               groov::field<"wupp4", bool, 11, 11>,
-               groov::field<"wupp3", bool, 10, 10>,
-               groov::field<"wupp2", bool, 9, 9>,
-               groov::field<"wupp1", bool, 8, 8>,
-               groov::field<"wupen8", bool, 7, 7>,
-               groov::field<"wupen7", bool, 6, 6>,
-               groov::field<"wupen6", bool, 5, 5>,
-               groov::field<"wupen5", bool, 4, 4>,
-               groov::field<"wupen4", bool, 3, 3>,
-               groov::field<"wupen3", bool, 2, 2>,
-               groov::field<"wupen2", bool, 1, 1>,
-               groov::field<"wupen1", bool, 0, 0>>;
+               groov::field<"wupp8", common::bit_value, 15, 15>,
+               groov::field<"wupp7", common::bit_value, 14, 14>,
+               groov::field<"wupp6", common::bit_value, 13, 13>,
+               groov::field<"wupp5", common::bit_value, 12, 12>,
+               groov::field<"wupp4", common::bit_value, 11, 11>,
+               groov::field<"wupp3", common::bit_value, 10, 10>,
+               groov::field<"wupp2", common::bit_value, 9, 9>,
+               groov::field<"wupp1", common::bit_value, 8, 8>,
+               groov::field<"wupen8", common::bit_value, 7, 7>,
+               groov::field<"wupen7", common::bit_value, 6, 6>,
+               groov::field<"wupen6", common::bit_value, 5, 5>,
+               groov::field<"wupen5", common::bit_value, 4, 4>,
+               groov::field<"wupen4", common::bit_value, 3, 3>,
+               groov::field<"wupen3", common::bit_value, 2, 2>,
+               groov::field<"wupen2", common::bit_value, 1, 1>,
+               groov::field<"wupen1", common::bit_value, 0, 0>>;
 
 // PWR_WUCR1: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 1 more
 template <stdx::ct_string name,
@@ -5727,16 +5727,16 @@ using pwr_pwr_wucr1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"wupen10", bool, 9, 9>,
-               groov::field<"wupen9", bool, 8, 8>,
-               groov::field<"wupen8", bool, 7, 7>,
-               groov::field<"wupen7", bool, 6, 6>,
-               groov::field<"wupen6", bool, 5, 5>,
-               groov::field<"wupen5", bool, 4, 4>,
-               groov::field<"wupen4", bool, 3, 3>,
-               groov::field<"wupen3", bool, 2, 2>,
-               groov::field<"wupen2", bool, 1, 1>,
-               groov::field<"wupen1", bool, 0, 0>>;
+               groov::field<"wupen10", common::bit_value, 9, 9>,
+               groov::field<"wupen9", common::bit_value, 8, 8>,
+               groov::field<"wupen8", common::bit_value, 7, 7>,
+               groov::field<"wupen7", common::bit_value, 6, 6>,
+               groov::field<"wupen6", common::bit_value, 5, 5>,
+               groov::field<"wupen5", common::bit_value, 4, 4>,
+               groov::field<"wupen4", common::bit_value, 3, 3>,
+               groov::field<"wupen3", common::bit_value, 2, 2>,
+               groov::field<"wupen2", common::bit_value, 1, 1>,
+               groov::field<"wupen1", common::bit_value, 0, 0>>;
 
 // PWR_WUCR1: stm32u535::PWR, stm32u535::SEC_PWR, stm32u545::PWR and 24 more
 template <stdx::ct_string name,
@@ -5748,14 +5748,14 @@ using pwr_pwr_wucr1_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"wupen8", bool, 7, 7>,
-               groov::field<"wupen7", bool, 6, 6>,
-               groov::field<"wupen6", bool, 5, 5>,
-               groov::field<"wupen5", bool, 4, 4>,
-               groov::field<"wupen4", bool, 3, 3>,
-               groov::field<"wupen3", bool, 2, 2>,
-               groov::field<"wupen2", bool, 1, 1>,
-               groov::field<"wupen1", bool, 0, 0>>;
+               groov::field<"wupen8", common::bit_value, 7, 7>,
+               groov::field<"wupen7", common::bit_value, 6, 6>,
+               groov::field<"wupen6", common::bit_value, 5, 5>,
+               groov::field<"wupen5", common::bit_value, 4, 4>,
+               groov::field<"wupen4", common::bit_value, 3, 3>,
+               groov::field<"wupen3", common::bit_value, 2, 2>,
+               groov::field<"wupen2", common::bit_value, 1, 1>,
+               groov::field<"wupen1", common::bit_value, 0, 0>>;
 
 // PWR_WUCR2: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 28 more
 template <stdx::ct_string name,
@@ -5767,14 +5767,14 @@ using pwr_pwr_wucr2_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"wupp8", bool, 7, 7>,
-               groov::field<"wupp7", bool, 6, 6>,
-               groov::field<"wupp6", bool, 5, 5>,
-               groov::field<"wupp5", bool, 4, 4>,
-               groov::field<"wupp4", bool, 3, 3>,
-               groov::field<"wupp3", bool, 2, 2>,
-               groov::field<"wupp2", bool, 1, 1>,
-               groov::field<"wupp1", bool, 0, 0>>;
+               groov::field<"wupp8", common::bit_value, 7, 7>,
+               groov::field<"wupp7", common::bit_value, 6, 6>,
+               groov::field<"wupp6", common::bit_value, 5, 5>,
+               groov::field<"wupp5", common::bit_value, 4, 4>,
+               groov::field<"wupp4", common::bit_value, 3, 3>,
+               groov::field<"wupp3", common::bit_value, 2, 2>,
+               groov::field<"wupp2", common::bit_value, 1, 1>,
+               groov::field<"wupp1", common::bit_value, 0, 0>>;
 
 // PWR_WUCR3: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 28 more
 template <stdx::ct_string name,
@@ -5805,11 +5805,11 @@ using pwr_pwr_wuscr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"cwuf5", bool, 4, 4, common::access::w1c>,
-               groov::field<"cwuf4", bool, 3, 3, common::access::w1c>,
-               groov::field<"cwuf3", bool, 2, 2, common::access::w1c>,
-               groov::field<"cwuf2", bool, 1, 1, common::access::w1c>,
-               groov::field<"cwuf1", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cwuf5", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"cwuf4", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cwuf3", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cwuf2", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cwuf1", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // PWR_WUSCR: stm32h523::PWR, stm32h523::PWR_S, stm32h533::PWR and 9 more
 template <stdx::ct_string name,
@@ -5821,14 +5821,14 @@ using pwr_pwr_wuscr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"cwuf8", bool, 7, 7, common::access::w1c>,
-               groov::field<"cwuf7", bool, 6, 6, common::access::w1c>,
-               groov::field<"cwuf6", bool, 5, 5, common::access::w1c>,
-               groov::field<"cwuf5", bool, 4, 4, common::access::w1c>,
-               groov::field<"cwuf4", bool, 3, 3, common::access::w1c>,
-               groov::field<"cwuf3", bool, 2, 2, common::access::w1c>,
-               groov::field<"cwuf2", bool, 1, 1, common::access::w1c>,
-               groov::field<"cwuf1", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cwuf8", common::bit_flag, 7, 7, common::access::w1c>,
+               groov::field<"cwuf7", common::bit_flag, 6, 6, common::access::w1c>,
+               groov::field<"cwuf6", common::bit_flag, 5, 5, common::access::w1c>,
+               groov::field<"cwuf5", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"cwuf4", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cwuf3", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cwuf2", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cwuf1", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // PWR_WUSCR: stm32h562::PWR, stm32h562::SEC_PWR, stm32h563::PWR and 30 more
 template <stdx::ct_string name,
@@ -5840,14 +5840,14 @@ using pwr_pwr_wuscr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"cwuf8", bool, 7, 7, common::access::w1c>,
-               groov::field<"cwuf7", bool, 6, 6, common::access::w1c>,
-               groov::field<"cwuf6", bool, 5, 5, common::access::w1c>,
-               groov::field<"cwuf5", bool, 4, 4, common::access::w1c>,
-               groov::field<"cwuf4", bool, 3, 3, common::access::w1c>,
-               groov::field<"cwuf3", bool, 2, 2, common::access::w1c>,
-               groov::field<"cwuf2", bool, 1, 1, common::access::w1c>,
-               groov::field<"cwuf1", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cwuf8", common::bit_flag, 7, 7, common::access::w1c>,
+               groov::field<"cwuf7", common::bit_flag, 6, 6, common::access::w1c>,
+               groov::field<"cwuf6", common::bit_flag, 5, 5, common::access::w1c>,
+               groov::field<"cwuf5", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"cwuf4", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cwuf3", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cwuf2", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cwuf1", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // PWR_WUSCR: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 1 more
 template <stdx::ct_string name,
@@ -5859,16 +5859,16 @@ using pwr_pwr_wuscr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"cwuf10", bool, 9, 9, common::access::w1c>,
-               groov::field<"cwuf9", bool, 8, 8, common::access::w1c>,
-               groov::field<"cwuf8", bool, 7, 7, common::access::w1c>,
-               groov::field<"cwuf7", bool, 6, 6, common::access::w1c>,
-               groov::field<"cwuf6", bool, 5, 5, common::access::w1c>,
-               groov::field<"cwuf5", bool, 4, 4, common::access::w1c>,
-               groov::field<"cwuf4", bool, 3, 3, common::access::w1c>,
-               groov::field<"cwuf3", bool, 2, 2, common::access::w1c>,
-               groov::field<"cwuf2", bool, 1, 1, common::access::w1c>,
-               groov::field<"cwuf1", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cwuf10", common::bit_flag, 9, 9, common::access::w1c>,
+               groov::field<"cwuf9", common::bit_flag, 8, 8, common::access::w1c>,
+               groov::field<"cwuf8", common::bit_flag, 7, 7, common::access::w1c>,
+               groov::field<"cwuf7", common::bit_flag, 6, 6, common::access::w1c>,
+               groov::field<"cwuf6", common::bit_flag, 5, 5, common::access::w1c>,
+               groov::field<"cwuf5", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"cwuf4", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cwuf3", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cwuf2", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cwuf1", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // PWR_WUSR: stm32h503::PWR
 template <stdx::ct_string name,
@@ -5880,11 +5880,11 @@ using pwr_pwr_wusr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"wuf5", bool, 4, 4, common::access::ro>,
-               groov::field<"wuf4", bool, 3, 3, common::access::ro>,
-               groov::field<"wuf3", bool, 2, 2, common::access::ro>,
-               groov::field<"wuf2", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf1", bool, 0, 0, common::access::ro>>;
+               groov::field<"wuf5", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"wuf4", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wuf3", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"wuf2", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf1", common::bit_flag, 0, 0, common::access::ro>>;
 
 // PWR_WUSR: stm32h523::PWR, stm32h523::PWR_S, stm32h533::PWR and 25 more
 template <stdx::ct_string name,
@@ -5896,14 +5896,14 @@ using pwr_pwr_wusr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 8>,
-               groov::field<"wuf8", bool, 7, 7>,
-               groov::field<"wuf7", bool, 6, 6>,
-               groov::field<"wuf6", bool, 5, 5>,
-               groov::field<"wuf5", bool, 4, 4>,
-               groov::field<"wuf4", bool, 3, 3>,
-               groov::field<"wuf3", bool, 2, 2>,
-               groov::field<"wuf2", bool, 1, 1>,
-               groov::field<"wuf1", bool, 0, 0>>;
+               groov::field<"wuf8", common::bit_flag, 7, 7>,
+               groov::field<"wuf7", common::bit_flag, 6, 6>,
+               groov::field<"wuf6", common::bit_flag, 5, 5>,
+               groov::field<"wuf5", common::bit_flag, 4, 4>,
+               groov::field<"wuf4", common::bit_flag, 3, 3>,
+               groov::field<"wuf3", common::bit_flag, 2, 2>,
+               groov::field<"wuf2", common::bit_flag, 1, 1>,
+               groov::field<"wuf1", common::bit_flag, 0, 0>>;
 
 // PWR_WUSR: stm32h562::PWR, stm32h562::SEC_PWR, stm32h563::PWR and 14 more
 template <stdx::ct_string name,
@@ -5915,14 +5915,14 @@ using pwr_pwr_wusr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"wuf8", bool, 7, 7, common::access::ro>,
-               groov::field<"wuf7", bool, 6, 6, common::access::ro>,
-               groov::field<"wuf6", bool, 5, 5, common::access::ro>,
-               groov::field<"wuf5", bool, 4, 4, common::access::ro>,
-               groov::field<"wuf4", bool, 3, 3, common::access::ro>,
-               groov::field<"wuf3", bool, 2, 2, common::access::ro>,
-               groov::field<"wuf2", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf1", bool, 0, 0, common::access::ro>>;
+               groov::field<"wuf8", common::bit_flag, 7, 7, common::access::ro>,
+               groov::field<"wuf7", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"wuf6", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"wuf5", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"wuf4", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wuf3", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"wuf2", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf1", common::bit_flag, 0, 0, common::access::ro>>;
 
 // PWR_WUSR: stm32u375::PWR, stm32u375::SEC_PWR, stm32u385::PWR and 1 more
 template <stdx::ct_string name,
@@ -5934,16 +5934,16 @@ using pwr_pwr_wusr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"wuf10", bool, 9, 9, common::access::ro>,
-               groov::field<"wuf9", bool, 8, 8, common::access::ro>,
-               groov::field<"wuf8", bool, 7, 7, common::access::ro>,
-               groov::field<"wuf7", bool, 6, 6, common::access::ro>,
-               groov::field<"wuf6", bool, 5, 5, common::access::ro>,
-               groov::field<"wuf5", bool, 4, 4, common::access::ro>,
-               groov::field<"wuf4", bool, 3, 3, common::access::ro>,
-               groov::field<"wuf3", bool, 2, 2, common::access::ro>,
-               groov::field<"wuf2", bool, 1, 1, common::access::ro>,
-               groov::field<"wuf1", bool, 0, 0, common::access::ro>>;
+               groov::field<"wuf10", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"wuf9", common::bit_flag, 8, 8, common::access::ro>,
+               groov::field<"wuf8", common::bit_flag, 7, 7, common::access::ro>,
+               groov::field<"wuf7", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"wuf6", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"wuf5", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"wuf4", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wuf3", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"wuf2", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"wuf1", common::bit_flag, 0, 0, common::access::ro>>;
 
 // RSSCMDR: stm32wl5x_cm0p::PWR, stm32wl5x_cm4::PWR
 template <stdx::ct_string name,
@@ -5967,14 +5967,14 @@ using pwr_scr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"csbf", bool, 8, 8, common::access::w1c>,
+               groov::field<"csbf", common::bit_flag, 8, 8, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"cwuf6", bool, 5, 5, common::access::w1c>,
-               groov::field<"cwuf5", bool, 4, 4, common::access::w1c>,
-               groov::field<"cwuf4", bool, 3, 3, common::access::w1c>,
+               groov::field<"cwuf6", common::bit_flag, 5, 5, common::access::w1c>,
+               groov::field<"cwuf5", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"cwuf4", common::bit_flag, 3, 3, common::access::w1c>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"cwuf2", bool, 1, 1, common::access::w1c>,
-               groov::field<"cwuf1", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cwuf2", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cwuf1", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // SCR: stm32l412::PWR, stm32l422::PWR, stm32l431::PWR and 17 more
 template <stdx::ct_string name,
@@ -5986,13 +5986,13 @@ using pwr_scr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"csbf", bool, 8, 8, common::access::w1c>,
+               groov::field<"csbf", common::bit_flag, 8, 8, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"cwuf5", bool, 4, 4, common::access::w1c>,
-               groov::field<"cwuf4", bool, 3, 3, common::access::w1c>,
-               groov::field<"cwuf3", bool, 2, 2, common::access::w1c>,
-               groov::field<"cwuf2", bool, 1, 1, common::access::w1c>,
-               groov::field<"cwuf1", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cwuf5", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"cwuf4", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cwuf3", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cwuf2", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cwuf1", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // SCR: stm32wb10_cm4::PWR, stm32wb30_cm4::PWR, stm32wb35_cm4::PWR and 3 more
 template <stdx::ct_string name,
@@ -6004,20 +6004,20 @@ using pwr_scr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"cc2hf", bool, 14, 14, common::access::w1c>,
-               groov::field<"c802af", bool, 13, 13, common::access::w1c>,
-               groov::field<"cbleaf", bool, 12, 12, common::access::w1c>,
-               groov::field<"ccrpef", bool, 11, 11, common::access::w1c>,
-               groov::field<"c802wuf", bool, 10, 10, common::access::w1c>,
-               groov::field<"cblewuf", bool, 9, 9, common::access::w1c>,
-               groov::field<"cborhf", bool, 8, 8, common::access::w1c>,
-               groov::field<"csmpsfbf", bool, 7, 7, common::access::w1c>,
+               groov::field<"cc2hf", common::bit_flag, 14, 14, common::access::w1c>,
+               groov::field<"c802af", common::bit_flag, 13, 13, common::access::w1c>,
+               groov::field<"cbleaf", common::bit_flag, 12, 12, common::access::w1c>,
+               groov::field<"ccrpef", common::bit_flag, 11, 11, common::access::w1c>,
+               groov::field<"c802wuf", common::bit_flag, 10, 10, common::access::w1c>,
+               groov::field<"cblewuf", common::bit_flag, 9, 9, common::access::w1c>,
+               groov::field<"cborhf", common::bit_flag, 8, 8, common::access::w1c>,
+               groov::field<"csmpsfbf", common::bit_flag, 7, 7, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 6, 5, common::access::ro>,
-               groov::field<"cwuf5", bool, 4, 4, common::access::w1c>,
-               groov::field<"cwuf4", bool, 3, 3, common::access::w1c>,
-               groov::field<"cwuf3", bool, 2, 2, common::access::w1c>,
-               groov::field<"cwuf2", bool, 1, 1, common::access::w1c>,
-               groov::field<"cwuf1", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cwuf5", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"cwuf4", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cwuf3", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cwuf2", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cwuf1", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // SCR: stm32wb15_cm4::PWR
 template <stdx::ct_string name,
@@ -6029,18 +6029,18 @@ using pwr_scr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved4", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"cc2hf", bool, 14, 14, common::access::w1c>,
+               groov::field<"cc2hf", common::bit_flag, 14, 14, common::access::w1c>,
                groov::field<"reserved3", bool, 13, 13, common::access::ro>,
-               groov::field<"cbleaf", bool, 12, 12, common::access::w1c>,
-               groov::field<"ccrpef", bool, 11, 11, common::access::w1c>,
+               groov::field<"cbleaf", common::bit_flag, 12, 12, common::access::w1c>,
+               groov::field<"ccrpef", common::bit_flag, 11, 11, common::access::w1c>,
                groov::field<"reserved2", bool, 10, 10, common::access::ro>,
-               groov::field<"cblewuf", bool, 9, 9, common::access::w1c>,
-               groov::field<"cborhf", bool, 8, 8, common::access::w1c>,
-               groov::field<"csmpsfbf", bool, 7, 7, common::access::w1c>,
+               groov::field<"cblewuf", common::bit_flag, 9, 9, common::access::w1c>,
+               groov::field<"cborhf", common::bit_flag, 8, 8, common::access::w1c>,
+               groov::field<"csmpsfbf", common::bit_flag, 7, 7, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 6, 4, common::access::ro>,
-               groov::field<"cwuf4", bool, 3, 3, common::access::w1c>,
+               groov::field<"cwuf4", common::bit_flag, 3, 3, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 2, 1, common::access::ro>,
-               groov::field<"cwuf1", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cwuf1", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // SCR: stm32wl5x_cm0p::PWR, stm32wl5x_cm4::PWR
 template <stdx::ct_string name,
@@ -6052,15 +6052,15 @@ using pwr_scr_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved3", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"cc2hf", bool, 14, 14, common::access::w1c>,
+               groov::field<"cc2hf", common::bit_flag, 14, 14, common::access::w1c>,
                groov::field<"reserved2", std::uint8_t, 13, 12, common::access::ro>,
-               groov::field<"cwrfbusyf", bool, 11, 11, common::access::w1c>,
+               groov::field<"cwrfbusyf", common::bit_flag, 11, 11, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 10, 9, common::access::ro>,
-               groov::field<"cwpvdf", bool, 8, 8, common::access::w1c>,
+               groov::field<"cwpvdf", common::bit_flag, 8, 8, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
-               groov::field<"cwuf3", bool, 2, 2, common::access::w1c>,
-               groov::field<"cwuf2", bool, 1, 1, common::access::w1c>,
-               groov::field<"cwuf1", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cwuf3", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cwuf2", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cwuf1", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // SCR: stm32wle5_cm4::PWR
 template <stdx::ct_string name,
@@ -6072,13 +6072,13 @@ using pwr_scr_v5_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"cwrfbusyf", bool, 11, 11, common::access::w1c>,
+               groov::field<"cwrfbusyf", common::bit_flag, 11, 11, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 10, 9, common::access::ro>,
-               groov::field<"cwpvdf", bool, 8, 8, common::access::w1c>,
+               groov::field<"cwpvdf", common::bit_flag, 8, 8, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
-               groov::field<"cwuf3", bool, 2, 2, common::access::w1c>,
-               groov::field<"cwuf2", bool, 1, 1, common::access::w1c>,
-               groov::field<"cwuf1", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cwuf3", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cwuf2", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cwuf1", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // SECCFGR: stm32l552::PWR, stm32l552::SEC_PWR, stm32l562::PWR and 1 more
 template <stdx::ct_string name,
@@ -6090,16 +6090,16 @@ using pwr_seccfgr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"apcsec", bool, 11, 11>,
-               groov::field<"vbsec", bool, 10, 10>,
-               groov::field<"vdmsec", bool, 9, 9>,
-               groov::field<"lpmsec", bool, 8, 8>,
+               groov::field<"apcsec", common::bit_value, 11, 11>,
+               groov::field<"vbsec", common::bit_value, 10, 10>,
+               groov::field<"vdmsec", common::bit_value, 9, 9>,
+               groov::field<"lpmsec", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"wup5sec", bool, 4, 4>,
-               groov::field<"wup4sec", bool, 3, 3>,
-               groov::field<"wup3sec", bool, 2, 2>,
-               groov::field<"wup2sec", bool, 1, 1>,
-               groov::field<"wup1sec", bool, 0, 0>>;
+               groov::field<"wup5sec", common::bit_value, 4, 4>,
+               groov::field<"wup4sec", common::bit_value, 3, 3>,
+               groov::field<"wup3sec", common::bit_value, 2, 2>,
+               groov::field<"wup2sec", common::bit_value, 1, 1>,
+               groov::field<"wup1sec", common::bit_value, 0, 0>>;
 
 // SECCFGR: stm32wl5x_cm0p::PWR, stm32wl5x_cm4::PWR
 template <stdx::ct_string name,
@@ -6111,7 +6111,7 @@ using pwr_seccfgr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"c2ewila", bool, 15, 15>,
+               groov::field<"c2ewila", common::bit_value, 15, 15>,
                groov::field<"reserved0", std::uint16_t, 14, 0, common::access::ro>>;
 
 // SR1: stm32g030::PWR, stm32g031::PWR, stm32g041::PWR and 8 more
@@ -6124,16 +6124,16 @@ using pwr_sr1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint16_t, 31, 16>,
-               groov::field<"wufi", bool, 15, 15>,
+               groov::field<"wufi", common::bit_flag, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 9>,
-               groov::field<"sbf", bool, 8, 8>,
+               groov::field<"sbf", common::bit_flag, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6>,
-               groov::field<"wuf6", bool, 5, 5>,
-               groov::field<"wuf5", bool, 4, 4>,
-               groov::field<"wuf4", bool, 3, 3>,
-               groov::field<"wuf3", bool, 2, 2>,
-               groov::field<"wuf2", bool, 1, 1>,
-               groov::field<"wuf1", bool, 0, 0>>;
+               groov::field<"wuf6", common::bit_flag, 5, 5>,
+               groov::field<"wuf5", common::bit_flag, 4, 4>,
+               groov::field<"wuf4", common::bit_flag, 3, 3>,
+               groov::field<"wuf3", common::bit_flag, 2, 2>,
+               groov::field<"wuf2", common::bit_flag, 1, 1>,
+               groov::field<"wuf1", common::bit_flag, 0, 0>>;
 
 // SR1: stm32g071::PWR
 template <stdx::ct_string name,
@@ -6145,16 +6145,16 @@ using pwr_sr1_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved3", std::uint16_t, 31, 16>,
-               groov::field<"wufi", bool, 15, 15>,
+               groov::field<"wufi", common::bit_flag, 15, 15>,
                groov::field<"reserved2", std::uint8_t, 14, 9>,
-               groov::field<"sbf", bool, 8, 8>,
+               groov::field<"sbf", common::bit_flag, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 6>,
-               groov::field<"wuf6", bool, 5, 5>,
-               groov::field<"wuf5", bool, 4, 4>,
-               groov::field<"wuf4", bool, 3, 3>,
+               groov::field<"wuf6", common::bit_flag, 5, 5>,
+               groov::field<"wuf5", common::bit_flag, 4, 4>,
+               groov::field<"wuf4", common::bit_flag, 3, 3>,
                groov::field<"reserved0", bool, 2, 2>,
-               groov::field<"wuf2", bool, 1, 1>,
-               groov::field<"wuf1", bool, 0, 0>>;
+               groov::field<"wuf2", common::bit_flag, 1, 1>,
+               groov::field<"wuf1", common::bit_flag, 0, 0>>;
 
 // SR1: stm32l412::PWR, stm32l422::PWR, stm32l432::PWR and 3 more
 template <stdx::ct_string name,
@@ -6166,17 +6166,17 @@ using pwr_sr1_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved3", std::uint16_t, 31, 16>,
-               groov::field<"wufi", bool, 15, 15>,
+               groov::field<"wufi", common::bit_flag, 15, 15>,
                groov::field<"reserved2", bool, 14, 14>,
                groov::field<"ext_smps_rdy", common::bit_ready, 13, 13>,
                groov::field<"reserved1", std::uint8_t, 12, 9>,
-               groov::field<"sbf", bool, 8, 8>,
+               groov::field<"sbf", common::bit_flag, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5>,
-               groov::field<"wuf5", bool, 4, 4>,
-               groov::field<"wuf4", bool, 3, 3>,
-               groov::field<"wuf3", bool, 2, 2>,
-               groov::field<"wuf2", bool, 1, 1>,
-               groov::field<"wuf1", bool, 0, 0>>;
+               groov::field<"wuf5", common::bit_flag, 4, 4>,
+               groov::field<"wuf4", common::bit_flag, 3, 3>,
+               groov::field<"wuf3", common::bit_flag, 2, 2>,
+               groov::field<"wuf2", common::bit_flag, 1, 1>,
+               groov::field<"wuf1", common::bit_flag, 0, 0>>;
 
 // SR1: stm32l431::PWR, stm32l433::PWR, stm32l443::PWR and 7 more
 template <stdx::ct_string name,
@@ -6188,15 +6188,15 @@ using pwr_sr1_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint16_t, 31, 16>,
-               groov::field<"wufi", bool, 15, 15>,
+               groov::field<"wufi", common::bit_flag, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 9>,
-               groov::field<"sbf", bool, 8, 8>,
+               groov::field<"sbf", common::bit_flag, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5>,
-               groov::field<"wuf5", bool, 4, 4>,
-               groov::field<"wuf4", bool, 3, 3>,
-               groov::field<"wuf3", bool, 2, 2>,
-               groov::field<"wuf2", bool, 1, 1>,
-               groov::field<"wuf1", bool, 0, 0>>;
+               groov::field<"wuf5", common::bit_flag, 4, 4>,
+               groov::field<"wuf4", common::bit_flag, 3, 3>,
+               groov::field<"wuf3", common::bit_flag, 2, 2>,
+               groov::field<"wuf2", common::bit_flag, 1, 1>,
+               groov::field<"wuf1", common::bit_flag, 0, 0>>;
 
 // SR1: stm32l552::PWR, stm32l552::SEC_PWR, stm32l562::PWR and 1 more
 template <stdx::ct_string name,
@@ -6213,13 +6213,13 @@ using pwr_sr1_v4_tt =
                groov::field<"extsmpsrdy", common::bit_ready, 13, 13>,
                groov::field<"smpsbyprdy", common::bit_ready, 12, 12>,
                groov::field<"reserved1", std::uint8_t, 11, 9>,
-               groov::field<"sbf", bool, 8, 8>,
+               groov::field<"sbf", common::bit_flag, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5>,
-               groov::field<"wuf5", bool, 4, 4>,
-               groov::field<"wuf4", bool, 3, 3>,
-               groov::field<"wuf3", bool, 2, 2>,
-               groov::field<"wuf2", bool, 1, 1>,
-               groov::field<"wuf1", bool, 0, 0>>;
+               groov::field<"wuf5", common::bit_flag, 4, 4>,
+               groov::field<"wuf4", common::bit_flag, 3, 3>,
+               groov::field<"wuf3", common::bit_flag, 2, 2>,
+               groov::field<"wuf2", common::bit_flag, 1, 1>,
+               groov::field<"wuf1", common::bit_flag, 0, 0>>;
 
 // SR1: stm32wb10_cm4::PWR, stm32wb30_cm4::PWR, stm32wb35_cm4::PWR and 3 more
 template <stdx::ct_string name,
@@ -6231,21 +6231,21 @@ using pwr_sr1_v5_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint16_t, 31, 16>,
-               groov::field<"wufi", bool, 15, 15>,
-               groov::field<"c2hf", bool, 14, 14>,
-               groov::field<"af802", bool, 13, 13>,
-               groov::field<"bleaf", bool, 12, 12>,
-               groov::field<"crpef", bool, 11, 11>,
-               groov::field<"wuf802", bool, 10, 10>,
-               groov::field<"blewuf", bool, 9, 9>,
-               groov::field<"borhf", bool, 8, 8>,
-               groov::field<"sdfbf", bool, 7, 7>,
+               groov::field<"wufi", common::bit_flag, 15, 15>,
+               groov::field<"c2hf", common::bit_flag, 14, 14>,
+               groov::field<"af802", common::bit_flag, 13, 13>,
+               groov::field<"bleaf", common::bit_flag, 12, 12>,
+               groov::field<"crpef", common::bit_flag, 11, 11>,
+               groov::field<"wuf802", common::bit_flag, 10, 10>,
+               groov::field<"blewuf", common::bit_flag, 9, 9>,
+               groov::field<"borhf", common::bit_flag, 8, 8>,
+               groov::field<"sdfbf", common::bit_flag, 7, 7>,
                groov::field<"reserved0", std::uint8_t, 6, 5>,
-               groov::field<"cwuf5", bool, 4, 4>,
-               groov::field<"cwuf4", bool, 3, 3>,
-               groov::field<"cwuf3", bool, 2, 2>,
-               groov::field<"cwuf2", bool, 1, 1>,
-               groov::field<"cwuf1", bool, 0, 0>>;
+               groov::field<"cwuf5", common::bit_flag, 4, 4>,
+               groov::field<"cwuf4", common::bit_flag, 3, 3>,
+               groov::field<"cwuf3", common::bit_flag, 2, 2>,
+               groov::field<"cwuf2", common::bit_flag, 1, 1>,
+               groov::field<"cwuf1", common::bit_flag, 0, 0>>;
 
 // SR1: stm32wb15_cm4::PWR
 template <stdx::ct_string name,
@@ -6257,19 +6257,19 @@ using pwr_sr1_v6_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved4", std::uint16_t, 31, 16>,
-               groov::field<"wufi", bool, 15, 15>,
-               groov::field<"c2hf", bool, 14, 14>,
+               groov::field<"wufi", common::bit_flag, 15, 15>,
+               groov::field<"c2hf", common::bit_flag, 14, 14>,
                groov::field<"reserved3", bool, 13, 13>,
-               groov::field<"bleaf", bool, 12, 12>,
-               groov::field<"crpef", bool, 11, 11>,
+               groov::field<"bleaf", common::bit_flag, 12, 12>,
+               groov::field<"crpef", common::bit_flag, 11, 11>,
                groov::field<"reserved2", bool, 10, 10>,
-               groov::field<"blewuf", bool, 9, 9>,
-               groov::field<"borhf", bool, 8, 8>,
-               groov::field<"smpsfbf", bool, 7, 7>,
+               groov::field<"blewuf", common::bit_flag, 9, 9>,
+               groov::field<"borhf", common::bit_flag, 8, 8>,
+               groov::field<"smpsfbf", common::bit_flag, 7, 7>,
                groov::field<"reserved1", std::uint8_t, 6, 4>,
-               groov::field<"wuf4", bool, 3, 3>,
+               groov::field<"wuf4", common::bit_flag, 3, 3>,
                groov::field<"reserved0", std::uint8_t, 2, 1>,
-               groov::field<"wuf1", bool, 0, 0>>;
+               groov::field<"wuf1", common::bit_flag, 0, 0>>;
 
 // SR1: stm32wl5x_cm0p::PWR, stm32wl5x_cm4::PWR
 template <stdx::ct_string name,
@@ -6281,16 +6281,16 @@ using pwr_sr1_v7_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved3", std::uint16_t, 31, 16>,
-               groov::field<"wufi", bool, 15, 15>,
-               groov::field<"c2hf", bool, 14, 14>,
+               groov::field<"wufi", common::bit_flag, 15, 15>,
+               groov::field<"c2hf", common::bit_flag, 14, 14>,
                groov::field<"reserved2", std::uint8_t, 13, 12>,
-               groov::field<"wrfbusyf", bool, 11, 11>,
+               groov::field<"wrfbusyf", common::bit_flag, 11, 11>,
                groov::field<"reserved1", std::uint8_t, 10, 9>,
-               groov::field<"wpvdf", bool, 8, 8>,
+               groov::field<"wpvdf", common::bit_flag, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 3>,
-               groov::field<"wuf3", bool, 2, 2>,
-               groov::field<"wuf2", bool, 1, 1>,
-               groov::field<"wuf1", bool, 0, 0>>;
+               groov::field<"wuf3", common::bit_flag, 2, 2>,
+               groov::field<"wuf2", common::bit_flag, 1, 1>,
+               groov::field<"wuf1", common::bit_flag, 0, 0>>;
 
 // SR1: stm32wle5_cm4::PWR
 template <stdx::ct_string name,
@@ -6302,15 +6302,15 @@ using pwr_sr1_v8_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved3", std::uint16_t, 31, 16>,
-               groov::field<"wufi", bool, 15, 15>,
+               groov::field<"wufi", common::bit_flag, 15, 15>,
                groov::field<"reserved2", std::uint8_t, 14, 12>,
-               groov::field<"wrfbusyf", bool, 11, 11>,
+               groov::field<"wrfbusyf", common::bit_flag, 11, 11>,
                groov::field<"reserved1", std::uint8_t, 10, 9>,
-               groov::field<"wpvdf", bool, 8, 8>,
+               groov::field<"wpvdf", common::bit_flag, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 3>,
-               groov::field<"wuf3", bool, 2, 2>,
-               groov::field<"wuf2", bool, 1, 1>,
-               groov::field<"wuf1", bool, 0, 0>>;
+               groov::field<"wuf3", common::bit_flag, 2, 2>,
+               groov::field<"wuf2", common::bit_flag, 1, 1>,
+               groov::field<"wuf1", common::bit_flag, 0, 0>>;
 
 // SR2: stm32g030::PWR, stm32g050::PWR, stm32g070::PWR and 1 more
 template <stdx::ct_string name,
@@ -6322,9 +6322,9 @@ using pwr_sr2_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 11>,
-               groov::field<"vosf", bool, 10, 10>,
-               groov::field<"reglpf", bool, 9, 9>,
-               groov::field<"reglps", bool, 8, 8>,
+               groov::field<"vosf", common::bit_flag, 10, 10>,
+               groov::field<"reglpf", common::bit_flag, 9, 9>,
+               groov::field<"reglps", common::bit_flag, 8, 8>,
                groov::field<"flash_rdy", common::bit_ready, 7, 7>,
                groov::field<"reserved0", std::uint8_t, 6, 0>>;
 
@@ -6338,13 +6338,13 @@ using pwr_sr2_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint16_t, 31, 16>,
-               groov::field<"pvmodac", bool, 15, 15>,
+               groov::field<"pvmodac", common::bit_flag, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 13>,
-               groov::field<"pvmousb", bool, 12, 12>,
-               groov::field<"pvdo", bool, 11, 11>,
-               groov::field<"vosf", bool, 10, 10>,
-               groov::field<"reglpf", bool, 9, 9>,
-               groov::field<"reglps", bool, 8, 8>,
+               groov::field<"pvmousb", common::bit_flag, 12, 12>,
+               groov::field<"pvdo", common::bit_flag, 11, 11>,
+               groov::field<"vosf", common::bit_flag, 10, 10>,
+               groov::field<"reglpf", common::bit_flag, 9, 9>,
+               groov::field<"reglps", common::bit_flag, 8, 8>,
                groov::field<"flash_rdy", common::bit_ready, 7, 7>,
                groov::field<"reserved0", std::uint8_t, 6, 0>>;
 
@@ -6358,10 +6358,10 @@ using pwr_sr2_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 12>,
-               groov::field<"pvdo", bool, 11, 11>,
-               groov::field<"vosf", bool, 10, 10>,
-               groov::field<"reglpf", bool, 9, 9>,
-               groov::field<"reglps", bool, 8, 8>,
+               groov::field<"pvdo", common::bit_flag, 11, 11>,
+               groov::field<"vosf", common::bit_flag, 10, 10>,
+               groov::field<"reglpf", common::bit_flag, 9, 9>,
+               groov::field<"reglps", common::bit_flag, 8, 8>,
                groov::field<"flash_rdy", common::bit_ready, 7, 7>,
                groov::field<"reserved0", std::uint8_t, 6, 0>>;
 
@@ -6375,14 +6375,14 @@ using pwr_sr2_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint16_t, 31, 16>,
-               groov::field<"pvmo4", bool, 15, 15>,
-               groov::field<"pvmo3", bool, 14, 14>,
+               groov::field<"pvmo4", common::bit_flag, 15, 15>,
+               groov::field<"pvmo3", common::bit_flag, 14, 14>,
                groov::field<"reserved1", bool, 13, 13>,
-               groov::field<"pvmo1", bool, 12, 12>,
-               groov::field<"pvdo", bool, 11, 11>,
-               groov::field<"vosf", bool, 10, 10>,
-               groov::field<"reglpf", bool, 9, 9>,
-               groov::field<"reglps", bool, 8, 8>,
+               groov::field<"pvmo1", common::bit_flag, 12, 12>,
+               groov::field<"pvdo", common::bit_flag, 11, 11>,
+               groov::field<"vosf", common::bit_flag, 10, 10>,
+               groov::field<"reglpf", common::bit_flag, 9, 9>,
+               groov::field<"reglps", common::bit_flag, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 0>>;
 
 // SR2: stm32l431::PWR, stm32l433::PWR, stm32l443::PWR and 11 more
@@ -6395,14 +6395,14 @@ using pwr_sr2_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint16_t, 31, 16>,
-               groov::field<"pvmo4", bool, 15, 15>,
-               groov::field<"pvmo3", bool, 14, 14>,
-               groov::field<"pvmo2", bool, 13, 13>,
-               groov::field<"pvmo1", bool, 12, 12>,
-               groov::field<"pvdo", bool, 11, 11>,
-               groov::field<"vosf", bool, 10, 10>,
-               groov::field<"reglpf", bool, 9, 9>,
-               groov::field<"reglps", bool, 8, 8>,
+               groov::field<"pvmo4", common::bit_flag, 15, 15>,
+               groov::field<"pvmo3", common::bit_flag, 14, 14>,
+               groov::field<"pvmo2", common::bit_flag, 13, 13>,
+               groov::field<"pvmo1", common::bit_flag, 12, 12>,
+               groov::field<"pvdo", common::bit_flag, 11, 11>,
+               groov::field<"vosf", common::bit_flag, 10, 10>,
+               groov::field<"reglpf", common::bit_flag, 9, 9>,
+               groov::field<"reglps", common::bit_flag, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 0>>;
 
 // SR2: stm32wb10_cm4::PWR, stm32wb30_cm4::PWR, stm32wb35_cm4::PWR and 3 more
@@ -6415,16 +6415,16 @@ using pwr_sr2_v5_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint32_t, 31, 15>,
-               groov::field<"pvmo3", bool, 14, 14>,
+               groov::field<"pvmo3", common::bit_flag, 14, 14>,
                groov::field<"reserved1", bool, 13, 13>,
-               groov::field<"pvmo1", bool, 12, 12>,
-               groov::field<"pvdo", bool, 11, 11>,
-               groov::field<"vosf", bool, 10, 10>,
-               groov::field<"reglpf", bool, 9, 9>,
-               groov::field<"reglps", bool, 8, 8>,
+               groov::field<"pvmo1", common::bit_flag, 12, 12>,
+               groov::field<"pvdo", common::bit_flag, 11, 11>,
+               groov::field<"vosf", common::bit_flag, 10, 10>,
+               groov::field<"reglpf", common::bit_flag, 9, 9>,
+               groov::field<"reglps", common::bit_flag, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2>,
-               groov::field<"sdsmpsf", bool, 1, 1>,
-               groov::field<"sdbf", bool, 0, 0>>;
+               groov::field<"sdsmpsf", common::bit_flag, 1, 1>,
+               groov::field<"sdbf", common::bit_flag, 0, 0>>;
 
 // SR2: stm32wb15_cm4::PWR
 template <stdx::ct_string name,
@@ -6436,15 +6436,15 @@ using pwr_sr2_v6_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint32_t, 31, 15>,
-               groov::field<"pvmo3", bool, 14, 14>,
+               groov::field<"pvmo3", common::bit_flag, 14, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 12>,
-               groov::field<"pvdo", bool, 11, 11>,
-               groov::field<"vosf", bool, 10, 10>,
-               groov::field<"reglpf", bool, 9, 9>,
-               groov::field<"reglps", bool, 8, 8>,
+               groov::field<"pvdo", common::bit_flag, 11, 11>,
+               groov::field<"vosf", common::bit_flag, 10, 10>,
+               groov::field<"reglpf", common::bit_flag, 9, 9>,
+               groov::field<"reglps", common::bit_flag, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2>,
-               groov::field<"smpsf", bool, 1, 1>,
-               groov::field<"smpsbf", bool, 0, 0>>;
+               groov::field<"smpsf", common::bit_flag, 1, 1>,
+               groov::field<"smpsbf", common::bit_flag, 0, 0>>;
 
 // SR2: stm32wl5x_cm0p::PWR, stm32wl5x_cm4::PWR
 template <stdx::ct_string name,
@@ -6456,20 +6456,20 @@ using pwr_sr2_v7_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 15>,
-               groov::field<"pvmo3", bool, 14, 14>,
+               groov::field<"pvmo3", common::bit_flag, 14, 14>,
                groov::field<"reserved0", std::uint8_t, 13, 12>,
-               groov::field<"pvdo", bool, 11, 11>,
-               groov::field<"vosf", bool, 10, 10>,
-               groov::field<"reglpf", bool, 9, 9>,
-               groov::field<"reglps", bool, 8, 8>,
+               groov::field<"pvdo", common::bit_flag, 11, 11>,
+               groov::field<"vosf", common::bit_flag, 10, 10>,
+               groov::field<"reglpf", common::bit_flag, 9, 9>,
+               groov::field<"reglps", common::bit_flag, 8, 8>,
                groov::field<"flashrdy", common::bit_ready, 7, 7>,
-               groov::field<"regmrs", bool, 6, 6>,
-               groov::field<"rfeolf", bool, 5, 5>,
+               groov::field<"regmrs", common::bit_flag, 6, 6>,
+               groov::field<"rfeolf", common::bit_flag, 5, 5>,
                groov::field<"ldordy", common::bit_ready, 4, 4>,
                groov::field<"smpsrdy", common::bit_ready, 3, 3>,
-               groov::field<"rfbusyms", bool, 2, 2>,
-               groov::field<"rfbusys", bool, 1, 1>,
-               groov::field<"c2boots", bool, 0, 0>>;
+               groov::field<"rfbusyms", common::bit_flag, 2, 2>,
+               groov::field<"rfbusys", common::bit_flag, 1, 1>,
+               groov::field<"c2boots", common::bit_flag, 0, 0>>;
 
 // SR2: stm32wle5_cm4::PWR
 template <stdx::ct_string name,
@@ -6481,19 +6481,19 @@ using pwr_sr2_v8_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint32_t, 31, 15>,
-               groov::field<"pvmo3", bool, 14, 14>,
+               groov::field<"pvmo3", common::bit_flag, 14, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 12>,
-               groov::field<"pvdo", bool, 11, 11>,
-               groov::field<"vosf", bool, 10, 10>,
-               groov::field<"reglpf", bool, 9, 9>,
-               groov::field<"reglps", bool, 8, 8>,
+               groov::field<"pvdo", common::bit_flag, 11, 11>,
+               groov::field<"vosf", common::bit_flag, 10, 10>,
+               groov::field<"reglpf", common::bit_flag, 9, 9>,
+               groov::field<"reglps", common::bit_flag, 8, 8>,
                groov::field<"flashrdy", common::bit_ready, 7, 7>,
-               groov::field<"regmrs", bool, 6, 6>,
-               groov::field<"rfeolf", bool, 5, 5>,
+               groov::field<"regmrs", common::bit_flag, 6, 6>,
+               groov::field<"rfeolf", common::bit_flag, 5, 5>,
                groov::field<"ldordy", common::bit_ready, 4, 4>,
                groov::field<"smpsrdy", common::bit_ready, 3, 3>,
-               groov::field<"rfbusyms", bool, 2, 2>,
-               groov::field<"rfbusys", bool, 1, 1>,
+               groov::field<"rfbusyms", common::bit_flag, 2, 2>,
+               groov::field<"rfbusys", common::bit_flag, 1, 1>,
                groov::field<"reserved0", bool, 0, 0>>;
 
 // SUBGHZSPICR: stm32wl5x_cm0p::PWR, stm32wl5x_cm4::PWR, stm32wle5_cm4::PWR
@@ -6506,7 +6506,7 @@ using pwr_subghzspicr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"nss", bool, 15, 15>,
+               groov::field<"nss", common::bit_value, 15, 15>,
                groov::field<"reserved0", std::uint16_t, 14, 0, common::access::ro>>;
 
 // WKUPCR: stm32h723::PWR, stm32h725::PWR, stm32h730::PWR and 15 more
@@ -6538,19 +6538,19 @@ using pwr_wkupepr_v0_tt =
                groov::field<"wkuppupd2", std::uint8_t, 19, 18>,
                groov::field<"wkuppupd1", std::uint8_t, 17, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"wkupp6", bool, 13, 13>,
-               groov::field<"wkupp5", bool, 12, 12>,
-               groov::field<"wkupp4", bool, 11, 11>,
-               groov::field<"wkupp3", bool, 10, 10>,
-               groov::field<"wkupp2", bool, 9, 9>,
-               groov::field<"wkupp1", bool, 8, 8>,
+               groov::field<"wkupp6", common::bit_value, 13, 13>,
+               groov::field<"wkupp5", common::bit_value, 12, 12>,
+               groov::field<"wkupp4", common::bit_value, 11, 11>,
+               groov::field<"wkupp3", common::bit_value, 10, 10>,
+               groov::field<"wkupp2", common::bit_value, 9, 9>,
+               groov::field<"wkupp1", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"wkupen6", bool, 5, 5>,
-               groov::field<"wkupen5", bool, 4, 4>,
-               groov::field<"wkupen4", bool, 3, 3>,
-               groov::field<"wkupen3", bool, 2, 2>,
-               groov::field<"wkupen2", bool, 1, 1>,
-               groov::field<"wkupen1", bool, 0, 0>>;
+               groov::field<"wkupen6", common::bit_value, 5, 5>,
+               groov::field<"wkupen5", common::bit_value, 4, 4>,
+               groov::field<"wkupen4", common::bit_value, 3, 3>,
+               groov::field<"wkupen3", common::bit_value, 2, 2>,
+               groov::field<"wkupen2", common::bit_value, 1, 1>,
+               groov::field<"wkupen1", common::bit_value, 0, 0>>;
 
 // WKUPFR: stm32h723::PWR, stm32h725::PWR, stm32h730::PWR and 18 more
 template <stdx::ct_string name,
@@ -6562,11 +6562,11 @@ using pwr_wkupfr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"wkupf6", bool, 5, 5>,
-               groov::field<"wkupf5", bool, 4, 4>,
-               groov::field<"wkupf4", bool, 3, 3>,
-               groov::field<"wkupf3", bool, 2, 2>,
-               groov::field<"wkupf2", bool, 1, 1>,
-               groov::field<"wkupf1", bool, 0, 0>>;
+               groov::field<"wkupf6", common::bit_value, 5, 5>,
+               groov::field<"wkupf5", common::bit_value, 4, 4>,
+               groov::field<"wkupf4", common::bit_value, 3, 3>,
+               groov::field<"wkupf3", common::bit_value, 2, 2>,
+               groov::field<"wkupf2", common::bit_value, 1, 1>,
+               groov::field<"wkupf1", common::bit_value, 0, 0>>;
 
 } // namespace erworks::stm32::registers

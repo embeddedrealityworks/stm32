@@ -14,15 +14,15 @@ using cec_cec_cfgr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"lstn", bool, 31, 31>,
+               groov::field<"lstn", common::bit_value, 31, 31>,
                groov::field<"oar", std::uint16_t, 30, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 9, common::access::ro>,
-               groov::field<"sftop", bool, 8, 8>,
+               groov::field<"sftop", common::bit_value, 8, 8>,
                groov::field<"brdnogen", common::bit_enable, 7, 7>,
                groov::field<"lbpegen", common::bit_enable, 6, 6>,
                groov::field<"bregen", common::bit_enable, 5, 5>,
-               groov::field<"brestp", bool, 4, 4>,
-               groov::field<"rxtol", bool, 3, 3>,
+               groov::field<"brestp", common::bit_value, 4, 4>,
+               groov::field<"rxtol", common::bit_value, 3, 3>,
                groov::field<"sft", std::uint8_t, 2, 0>>;
 
 // CEC_CFGR: stm32g051::HDMI_CEC, stm32g061::HDMI_CEC, stm32g0b1::HDMI_CEC and 11 more
@@ -34,15 +34,15 @@ using cec_cec_cfgr_v1_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"lstn", bool, 31, 31>,
+               groov::field<"lstn", common::bit_value, 31, 31>,
                groov::field<"oar", std::uint16_t, 30, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 9, common::access::ro>,
-               groov::field<"sftop", bool, 8, 8>,
+               groov::field<"sftop", common::bit_value, 8, 8>,
                groov::field<"brdnogen", common::bit_enable, 7, 7>,
                groov::field<"lbpegen", common::bit_enable, 6, 6>,
                groov::field<"bregen", common::bit_enable, 5, 5>,
-               groov::field<"brestp", bool, 4, 4>,
-               groov::field<"rxtol", bool, 3, 3>,
+               groov::field<"brestp", common::bit_value, 4, 4>,
+               groov::field<"rxtol", common::bit_value, 3, 3>,
                groov::field<"sft", std::uint8_t, 2, 0>>;
 
 // CEC_CFGR: stm32g070::HDMI_CEC, stm32g071::HDMI_CEC, stm32g081::HDMI_CEC and 21 more
@@ -54,15 +54,15 @@ using cec_cec_cfgr_v2_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"lstn", bool, 31, 31>,
+               groov::field<"lstn", common::bit_value, 31, 31>,
                groov::field<"oar", std::uint16_t, 30, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 9, common::access::ro>,
-               groov::field<"sftopt", bool, 8, 8>,
+               groov::field<"sftopt", common::bit_value, 8, 8>,
                groov::field<"brdnogen", common::bit_enable, 7, 7>,
                groov::field<"lbpegen", common::bit_enable, 6, 6>,
                groov::field<"bregen", common::bit_enable, 5, 5>,
-               groov::field<"brestp", bool, 4, 4>,
-               groov::field<"rxtol", bool, 3, 3>,
+               groov::field<"brestp", common::bit_value, 4, 4>,
+               groov::field<"rxtol", common::bit_value, 3, 3>,
                groov::field<"sft", std::uint8_t, 2, 0>>;
 
 // CEC_CR: stm32f446::HDMI_CEC
@@ -75,8 +75,8 @@ using cec_cec_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"txeom", bool, 2, 2, common::access::ro>,
-               groov::field<"txsom", bool, 1, 1, common::access::ro>,
+               groov::field<"txeom", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"txsom", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"cecen", common::bit_enable, 0, 0>>;
 
 // CEC_CR: stm32g051::HDMI_CEC, stm32g061::HDMI_CEC, stm32g0b1::HDMI_CEC and 11 more
@@ -89,8 +89,8 @@ using cec_cec_cr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"txeom", bool, 2, 2>,
-               groov::field<"txsom", bool, 1, 1>,
+               groov::field<"txeom", common::bit_value, 2, 2>,
+               groov::field<"txsom", common::bit_value, 1, 1>,
                groov::field<"cecen", common::bit_enable, 0, 0>>;
 
 // CEC_IER: stm32g051::HDMI_CEC, stm32g061::HDMI_CEC, stm32g0b1::HDMI_CEC and 11 more
@@ -177,10 +177,10 @@ using cec_cfgr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
                groov::field<"lbpegen", common::bit_enable, 11, 11>,
                groov::field<"bregen", common::bit_enable, 10, 10>,
-               groov::field<"brestp", bool, 9, 9>,
-               groov::field<"rxtol", bool, 8, 8>,
+               groov::field<"brestp", common::bit_value, 9, 9>,
+               groov::field<"rxtol", common::bit_value, 8, 8>,
                groov::field<"sft", std::uint8_t, 7, 5>,
-               groov::field<"lstn", bool, 4, 4>,
+               groov::field<"lstn", common::bit_value, 4, 4>,
                groov::field<"oar", std::uint8_t, 3, 0>>;
 
 // CFGR: stm32f100::CEC
@@ -193,8 +193,8 @@ using cec_cfgr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"bpem", bool, 3, 3>,
-               groov::field<"btem", bool, 2, 2>,
+               groov::field<"bpem", common::bit_value, 3, 3>,
+               groov::field<"btem", common::bit_value, 2, 2>,
                groov::field<"ie", common::bit_enable, 1, 1>,
                groov::field<"pe", common::bit_enable, 0, 0>>;
 
@@ -208,8 +208,8 @@ using cec_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"txeom", bool, 2, 2>,
-               groov::field<"txsom", bool, 1, 1>,
+               groov::field<"txeom", common::bit_value, 2, 2>,
+               groov::field<"txsom", common::bit_value, 1, 1>,
                groov::field<"cecen", common::bit_enable, 0, 0>>;
 
 // CSR: stm32f100::CEC
@@ -222,14 +222,14 @@ using cec_csr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"rbtf", bool, 7, 7>,
-               groov::field<"rerr", bool, 6, 6>,
-               groov::field<"reom", bool, 5, 5>,
-               groov::field<"rsom", bool, 4, 4>,
-               groov::field<"tbtrf", bool, 3, 3>,
-               groov::field<"terr", bool, 2, 2>,
-               groov::field<"teom", bool, 1, 1>,
-               groov::field<"tsom", bool, 0, 0>>;
+               groov::field<"rbtf", common::bit_value, 7, 7>,
+               groov::field<"rerr", common::bit_value, 6, 6>,
+               groov::field<"reom", common::bit_value, 5, 5>,
+               groov::field<"rsom", common::bit_value, 4, 4>,
+               groov::field<"tbtrf", common::bit_value, 3, 3>,
+               groov::field<"terr", common::bit_value, 2, 2>,
+               groov::field<"teom", common::bit_value, 1, 1>,
+               groov::field<"tsom", common::bit_value, 0, 0>>;
 
 // ESR: stm32f100::CEC
 template <stdx::ct_string name,
@@ -241,13 +241,13 @@ using cec_esr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 7>,
-               groov::field<"tbtfe", common::bit_enable, 6, 6>,
-               groov::field<"line", bool, 5, 5>,
-               groov::field<"acke", bool, 4, 4>,
-               groov::field<"sbe", bool, 3, 3>,
-               groov::field<"rbtfe", common::bit_enable, 2, 2>,
-               groov::field<"bpe", common::bit_enable, 1, 1>,
-               groov::field<"bte", bool, 0, 0>>;
+               groov::field<"tbtfe", common::bit_flag, 6, 6>,
+               groov::field<"line", common::bit_flag, 5, 5>,
+               groov::field<"acke", common::bit_flag, 4, 4>,
+               groov::field<"sbe", common::bit_flag, 3, 3>,
+               groov::field<"rbtfe", common::bit_flag, 2, 2>,
+               groov::field<"bpe", common::bit_flag, 1, 1>,
+               groov::field<"bte", common::bit_flag, 0, 0>>;
 
 // IER: stm32f0x1::CEC, stm32f0x2::CEC, stm32f0x8::CEC and 37 more
 template <stdx::ct_string name,
@@ -283,19 +283,19 @@ using cec_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 13, common::access::ro>,
-               groov::field<"txacke", bool, 12, 12, common::access::rc_w1>,
-               groov::field<"txerr", bool, 11, 11, common::access::rc_w1>,
-               groov::field<"txudr", bool, 10, 10, common::access::rc_w1>,
-               groov::field<"txend", bool, 9, 9, common::access::rc_w1>,
-               groov::field<"txbr", bool, 8, 8, common::access::rc_w1>,
-               groov::field<"arblst", bool, 7, 7, common::access::rc_w1>,
-               groov::field<"rxacke", bool, 6, 6, common::access::rc_w1>,
-               groov::field<"lbpe", common::bit_enable, 5, 5, common::access::rc_w1>,
-               groov::field<"sbpe", common::bit_enable, 4, 4, common::access::rc_w1>,
-               groov::field<"bre", bool, 3, 3, common::access::rc_w1>,
-               groov::field<"rxovr", bool, 2, 2, common::access::rc_w1>,
-               groov::field<"rxend", bool, 1, 1, common::access::rc_w1>,
-               groov::field<"rxbr", bool, 0, 0, common::access::rc_w1>>;
+               groov::field<"txacke", common::bit_flag, 12, 12, common::access::rc_w1>,
+               groov::field<"txerr", common::bit_flag, 11, 11, common::access::rc_w1>,
+               groov::field<"txudr", common::bit_flag, 10, 10, common::access::rc_w1>,
+               groov::field<"txend", common::bit_flag, 9, 9, common::access::rc_w1>,
+               groov::field<"txbr", common::bit_flag, 8, 8, common::access::rc_w1>,
+               groov::field<"arblst", common::bit_flag, 7, 7, common::access::rc_w1>,
+               groov::field<"rxacke", common::bit_flag, 6, 6, common::access::rc_w1>,
+               groov::field<"lbpe", common::bit_flag, 5, 5, common::access::rc_w1>,
+               groov::field<"sbpe", common::bit_flag, 4, 4, common::access::rc_w1>,
+               groov::field<"bre", common::bit_flag, 3, 3, common::access::rc_w1>,
+               groov::field<"rxovr", common::bit_flag, 2, 2, common::access::rc_w1>,
+               groov::field<"rxend", common::bit_flag, 1, 1, common::access::rc_w1>,
+               groov::field<"rxbr", common::bit_flag, 0, 0, common::access::rc_w1>>;
 
 // OAR: stm32f100::CEC
 template <stdx::ct_string name,

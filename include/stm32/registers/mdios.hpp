@@ -15,9 +15,9 @@ using mdios_mdios_clrfr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"cterf", bool, 2, 2, common::access::w1c>,
-               groov::field<"cserf", bool, 1, 1, common::access::w1c>,
-               groov::field<"cperf", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cterf", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cserf", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cperf", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // MDIOS_CR: stm32f767::MDIOS, stm32f768::MDIOS, stm32f769::MDIOS and 24 more
 template <stdx::ct_string name,
@@ -30,7 +30,7 @@ using mdios_mdios_cr_v0_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 13, common::access::ro>,
                groov::field<"port_address", std::uint8_t, 12, 8>,
-               groov::field<"dpc", bool, 7, 7>,
+               groov::field<"dpc", common::bit_value, 7, 7>,
                groov::field<"reserved0", std::uint8_t, 6, 4, common::access::ro>,
                groov::field<"eie", common::bit_enable, 3, 3>,
                groov::field<"rdie", common::bit_enable, 2, 2>,
@@ -48,7 +48,7 @@ using mdios_mdios_cr_v1_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 13, common::access::ro>,
                groov::field<"port_address", std::uint8_t, 12, 8>,
-               groov::field<"dpc", bool, 7, 7>,
+               groov::field<"dpc", common::bit_value, 7, 7>,
                groov::field<"reserved0", std::uint8_t, 6, 4, common::access::ro>,
                groov::field<"eie", common::bit_enable, 3, 3>,
                groov::field<"rdie", common::bit_enable, 2, 2>,
@@ -923,9 +923,9 @@ using mdios_mdios_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
-               groov::field<"terf", bool, 2, 2>,
-               groov::field<"serf", bool, 1, 1>,
-               groov::field<"perf", bool, 0, 0>>;
+               groov::field<"terf", common::bit_flag, 2, 2>,
+               groov::field<"serf", common::bit_flag, 1, 1>,
+               groov::field<"perf", common::bit_flag, 0, 0>>;
 
 // MDIOS_SR: stm32h7r::MDIOS, stm32h7s::MDIOS, stm32n645::MDIOS and 7 more
 template <stdx::ct_string name,
@@ -937,9 +937,9 @@ using mdios_mdios_sr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"terf", bool, 2, 2, common::access::ro>,
-               groov::field<"serf", bool, 1, 1, common::access::ro>,
-               groov::field<"perf", bool, 0, 0, common::access::ro>>;
+               groov::field<"terf", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"serf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"perf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // MDIOS_WRFR: stm32f767::MDIOS, stm32f768::MDIOS, stm32f769::MDIOS and 24 more
 template <stdx::ct_string name,

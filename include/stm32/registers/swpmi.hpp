@@ -40,14 +40,14 @@ using swpmi_cr_v0_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 12, common::access::ro>,
                groov::field<"swpten", common::bit_enable, 11, 11>,
-               groov::field<"deact", bool, 10, 10>,
+               groov::field<"deact", common::bit_value, 10, 10>,
                groov::field<"reserved0", std::uint8_t, 9, 6, common::access::ro>,
-               groov::field<"swpact", bool, 5, 5>,
-               groov::field<"lpbk", bool, 4, 4>,
-               groov::field<"txmode", common::bit_enable, 3, 3>,
-               groov::field<"rxmode", common::bit_enable, 2, 2>,
-               groov::field<"txdma", bool, 1, 1>,
-               groov::field<"rxdma", bool, 0, 0>>;
+               groov::field<"swpact", common::bit_value, 5, 5>,
+               groov::field<"lpbk", common::bit_value, 4, 4>,
+               groov::field<"txmode", common::bit_value, 3, 3>,
+               groov::field<"rxmode", common::bit_value, 2, 2>,
+               groov::field<"txdma", common::bit_value, 1, 1>,
+               groov::field<"rxdma", common::bit_value, 0, 0>>;
 
 // CR: stm32l431::SWPMI1, stm32l432::SWPMI1, stm32l433::SWPMI1 and 13 more
 template <stdx::ct_string name,
@@ -59,14 +59,14 @@ using swpmi_cr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"deact", bool, 10, 10>,
+               groov::field<"deact", common::bit_value, 10, 10>,
                groov::field<"reserved0", std::uint8_t, 9, 6, common::access::ro>,
-               groov::field<"swpme", bool, 5, 5>,
-               groov::field<"lpbk", bool, 4, 4>,
-               groov::field<"txmode", common::bit_enable, 3, 3>,
-               groov::field<"rxmode", common::bit_enable, 2, 2>,
-               groov::field<"txdma", bool, 1, 1>,
-               groov::field<"rxdma", bool, 0, 0>>;
+               groov::field<"swpme", common::bit_value, 5, 5>,
+               groov::field<"lpbk", common::bit_value, 4, 4>,
+               groov::field<"txmode", common::bit_value, 3, 3>,
+               groov::field<"rxmode", common::bit_value, 2, 2>,
+               groov::field<"txdma", common::bit_value, 1, 1>,
+               groov::field<"rxdma", common::bit_value, 0, 0>>;
 
 // CR: stm32l471::SWPMI1, stm32l475::SWPMI1, stm32l476::SWPMI1 and 3 more
 template <stdx::ct_string name,
@@ -78,14 +78,14 @@ using swpmi_cr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 11, common::access::ro>,
-               groov::field<"deact", bool, 10, 10>,
+               groov::field<"deact", common::bit_value, 10, 10>,
                groov::field<"reserved0", std::uint8_t, 9, 6, common::access::ro>,
-               groov::field<"swpact", bool, 5, 5>,
-               groov::field<"lpbk", bool, 4, 4>,
-               groov::field<"txmode", common::bit_enable, 3, 3>,
-               groov::field<"rxmode", common::bit_enable, 2, 2>,
-               groov::field<"txdma", bool, 1, 1>,
-               groov::field<"rxdma", bool, 0, 0>>;
+               groov::field<"swpact", common::bit_value, 5, 5>,
+               groov::field<"lpbk", common::bit_value, 4, 4>,
+               groov::field<"txmode", common::bit_value, 3, 3>,
+               groov::field<"rxmode", common::bit_value, 2, 2>,
+               groov::field<"txdma", common::bit_value, 1, 1>,
+               groov::field<"rxdma", common::bit_value, 0, 0>>;
 
 // ICR: stm32h723::SWPMI, stm32h725::SWPMI, stm32h730::SWPMI and 18 more
 template <stdx::ct_string name,
@@ -97,16 +97,16 @@ using swpmi_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"crdyf", common::bit_ready, 11, 11, common::access::w1c>,
+               groov::field<"crdyf", common::bit_flag, 11, 11, common::access::w1c>,
                groov::field<"reserved1", std::uint8_t, 10, 9, common::access::ro>,
-               groov::field<"csrf", bool, 8, 8, common::access::w1c>,
-               groov::field<"ctcf", bool, 7, 7, common::access::w1c>,
+               groov::field<"csrf", common::bit_flag, 8, 8, common::access::w1c>,
+               groov::field<"ctcf", common::bit_flag, 7, 7, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 6, 5, common::access::ro>,
-               groov::field<"ctxunrf", bool, 4, 4, common::access::w1c>,
-               groov::field<"crxovrf", bool, 3, 3, common::access::w1c>,
-               groov::field<"crxberf", bool, 2, 2, common::access::w1c>,
-               groov::field<"ctxbef", bool, 1, 1, common::access::w1c>,
-               groov::field<"crxbff", bool, 0, 0, common::access::w1c>>;
+               groov::field<"ctxunrf", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"crxovrf", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"crxberf", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"ctxbef", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"crxbff", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // ICR: stm32l431::SWPMI1, stm32l432::SWPMI1, stm32l433::SWPMI1 and 19 more
 template <stdx::ct_string name,
@@ -118,14 +118,14 @@ using swpmi_icr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"csrf", bool, 8, 8, common::access::w1c>,
-               groov::field<"ctcf", bool, 7, 7, common::access::w1c>,
+               groov::field<"csrf", common::bit_flag, 8, 8, common::access::w1c>,
+               groov::field<"ctcf", common::bit_flag, 7, 7, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 6, 5, common::access::ro>,
-               groov::field<"ctxunrf", bool, 4, 4, common::access::w1c>,
-               groov::field<"crxovrf", bool, 3, 3, common::access::w1c>,
-               groov::field<"crxberf", bool, 2, 2, common::access::w1c>,
-               groov::field<"ctxbef", bool, 1, 1, common::access::w1c>,
-               groov::field<"crxbff", bool, 0, 0, common::access::w1c>>;
+               groov::field<"ctxunrf", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"crxovrf", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"crxberf", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"ctxbef", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"crxbff", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // IER: stm32h723::SWPMI, stm32h725::SWPMI, stm32h730::SWPMI and 18 more
 template <stdx::ct_string name,
@@ -137,7 +137,7 @@ using swpmi_ier_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"rdyie", common::bit_ready, 11, 11>,
+               groov::field<"rdyie", common::bit_enable, 11, 11>,
                groov::field<"reserved0", std::uint8_t, 10, 9, common::access::ro>,
                groov::field<"srie", common::bit_enable, 8, 8>,
                groov::field<"tcie", common::bit_enable, 7, 7>,
@@ -179,18 +179,18 @@ using swpmi_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 12>,
-               groov::field<"rdyf", common::bit_ready, 11, 11>,
-               groov::field<"deactf", bool, 10, 10>,
-               groov::field<"susp", bool, 9, 9>,
-               groov::field<"srf", bool, 8, 8>,
-               groov::field<"tcf", bool, 7, 7>,
-               groov::field<"txe", bool, 6, 6>,
-               groov::field<"rxne", bool, 5, 5>,
-               groov::field<"txunrf", bool, 4, 4>,
-               groov::field<"rxovrf", bool, 3, 3>,
-               groov::field<"rxberf", bool, 2, 2>,
-               groov::field<"txbef", bool, 1, 1>,
-               groov::field<"rxbff", bool, 0, 0>>;
+               groov::field<"rdyf", common::bit_flag, 11, 11>,
+               groov::field<"deactf", common::bit_flag, 10, 10>,
+               groov::field<"susp", common::bit_flag, 9, 9>,
+               groov::field<"srf", common::bit_flag, 8, 8>,
+               groov::field<"tcf", common::bit_flag, 7, 7>,
+               groov::field<"txe", common::bit_flag, 6, 6>,
+               groov::field<"rxne", common::bit_flag, 5, 5>,
+               groov::field<"txunrf", common::bit_flag, 4, 4>,
+               groov::field<"rxovrf", common::bit_flag, 3, 3>,
+               groov::field<"rxberf", common::bit_flag, 2, 2>,
+               groov::field<"txbef", common::bit_flag, 1, 1>,
+               groov::field<"rxbff", common::bit_flag, 0, 0>>;
 
 // ISR: stm32l431::SWPMI1, stm32l432::SWPMI1, stm32l433::SWPMI1 and 19 more
 template <stdx::ct_string name,
@@ -202,17 +202,17 @@ using swpmi_isr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 11>,
-               groov::field<"deactf", bool, 10, 10>,
-               groov::field<"susp", bool, 9, 9>,
-               groov::field<"srf", bool, 8, 8>,
-               groov::field<"tcf", bool, 7, 7>,
-               groov::field<"txe", bool, 6, 6>,
-               groov::field<"rxne", bool, 5, 5>,
-               groov::field<"txunrf", bool, 4, 4>,
-               groov::field<"rxovrf", bool, 3, 3>,
-               groov::field<"rxberf", bool, 2, 2>,
-               groov::field<"txbef", bool, 1, 1>,
-               groov::field<"rxbff", bool, 0, 0>>;
+               groov::field<"deactf", common::bit_flag, 10, 10>,
+               groov::field<"susp", common::bit_flag, 9, 9>,
+               groov::field<"srf", common::bit_flag, 8, 8>,
+               groov::field<"tcf", common::bit_flag, 7, 7>,
+               groov::field<"txe", common::bit_flag, 6, 6>,
+               groov::field<"rxne", common::bit_flag, 5, 5>,
+               groov::field<"txunrf", common::bit_flag, 4, 4>,
+               groov::field<"rxovrf", common::bit_flag, 3, 3>,
+               groov::field<"rxberf", common::bit_flag, 2, 2>,
+               groov::field<"txbef", common::bit_flag, 1, 1>,
+               groov::field<"rxbff", common::bit_flag, 0, 0>>;
 
 // OR: stm32h723::SWPMI, stm32h725::SWPMI, stm32h730::SWPMI and 24 more
 template <stdx::ct_string name,
@@ -224,8 +224,8 @@ using swpmi_or_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"swp_class", bool, 1, 1>,
-               groov::field<"swp_tbyp", bool, 0, 0>>;
+               groov::field<"swp_class", common::bit_value, 1, 1>,
+               groov::field<"swp_tbyp", common::bit_value, 0, 0>>;
 
 // RDR: stm32h723::SWPMI, stm32h725::SWPMI, stm32h730::SWPMI and 40 more
 template <stdx::ct_string name,

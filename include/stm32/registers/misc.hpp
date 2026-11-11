@@ -41,7 +41,7 @@ using misc_rrm_udra_ctrl_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"rrm_cmd_req", bool, 0, 0>>;
+               groov::field<"rrm_cmd_req", common::bit_value, 0, 0>>;
 
 // SCM_COUNTER_VAL: stm32wl33::MISC
 template <stdx::ct_string name,
@@ -64,7 +64,7 @@ using misc_scm_min_max_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"clear_min_max", bool, 31, 31, common::access::wo>,
+               groov::field<"clear_min_max", common::bit_value, 31, 31, common::access::wo>,
                groov::field<"scm_counter_maxval", std::uint16_t, 30, 16, common::access::ro>,
                groov::field<"reserved0", bool, 15, 15, common::access::ro>,
                groov::field<"scm_counter_minval", std::uint16_t, 14, 0, common::access::ro>>;
@@ -79,8 +79,8 @@ using misc_sequencer_ctrl_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"disable_seq", bool, 1, 1>,
-               groov::field<"gen_seq_trigger", bool, 0, 0, common::access::wo>>;
+               groov::field<"disable_seq", common::bit_value, 1, 1>,
+               groov::field<"gen_seq_trigger", common::bit_value, 0, 0, common::access::wo>>;
 
 // WAKEUP_IRQ_STATUS: stm32wl33::MISC
 template <stdx::ct_string name,
@@ -92,7 +92,7 @@ using misc_wakeup_irq_status_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"rfip_wakeup_f", bool, 1, 1>,
-               groov::field<"cpu_wakeup_f", bool, 0, 0>>;
+               groov::field<"rfip_wakeup_f", common::bit_value, 1, 1>,
+               groov::field<"cpu_wakeup_f", common::bit_value, 0, 0>>;
 
 } // namespace erworks::stm32::registers

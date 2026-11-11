@@ -40,9 +40,9 @@ using mr_subg_afc2_config_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"afc_freeze_on_sync", bool, 7, 7>,
+               groov::field<"afc_freeze_on_sync", common::bit_value, 7, 7>,
                groov::field<"afc_en", common::bit_enable, 6, 6>,
-               groov::field<"afc_mode", common::bit_enable, 5, 5>,
+               groov::field<"afc_mode", common::bit_value, 5, 5>,
                groov::field<"afc_pd_leakage", std::uint8_t, 4, 0>>;
 
 // AFC3_CONFIG: stm32wl33::MR_SUBG
@@ -57,8 +57,8 @@ using mr_subg_afc3_config_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"afc_reinit_option", std::uint8_t, 7, 6>,
                groov::field<"afc_th_sign_perm", std::uint8_t, 5, 2>,
-               groov::field<"afc_sign_perm_check", bool, 1, 1>,
-               groov::field<"afc_init_mode", common::bit_enable, 0, 0>>;
+               groov::field<"afc_sign_perm_check", common::bit_value, 1, 1>,
+               groov::field<"afc_init_mode", common::bit_value, 0, 0>>;
 
 // AGC0_CTRL: stm32wl33::MR_SUBG
 template <stdx::ct_string name,
@@ -71,7 +71,7 @@ using mr_subg_agc0_ctrl_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"agc_en", common::bit_enable, 7, 7>,
-               groov::field<"agc_start_onhold", bool, 6, 6>,
+               groov::field<"agc_start_onhold", common::bit_value, 6, 6>,
                groov::field<"agc_hold_time", std::uint8_t, 5, 0>>;
 
 // AGC1_CTRL: stm32wl33::MR_SUBG
@@ -97,9 +97,9 @@ using mr_subg_agc2_ctrl_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"agc_high_atten_mode", common::bit_enable, 7, 7>,
-               groov::field<"agc_freeze_on_steady", bool, 6, 6>,
-               groov::field<"agc_freeze_on_sync", bool, 5, 5>,
+               groov::field<"agc_high_atten_mode", common::bit_value, 7, 7>,
+               groov::field<"agc_freeze_on_steady", common::bit_value, 6, 6>,
+               groov::field<"agc_freeze_on_sync", common::bit_value, 5, 5>,
                groov::field<"agc_start_max_atten", common::bit_enable, 4, 4>,
                groov::field<"agc_meas_time", std::uint8_t, 3, 0>>;
 
@@ -140,7 +140,7 @@ using mr_subg_agc_ana_eng_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"rfd_rx_pga_agcgain", std::uint8_t, 7, 5>,
                groov::field<"rfd_rx_atten_agcgain", std::uint8_t, 4, 1>,
-               groov::field<"force_agc_gains", bool, 0, 0>>;
+               groov::field<"force_agc_gains", common::bit_value, 0, 0>>;
 
 // AGC_PGA_HWTRIM_OUT: stm32wl33::MR_SUBG
 template <stdx::ct_string name,
@@ -178,7 +178,7 @@ using mr_subg_clkrec_ctrl1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"clkrec_algo_sel", bool, 7, 7>,
+               groov::field<"clkrec_algo_sel", common::bit_value, 7, 7>,
                groov::field<"clkrec_p_gain_slow", std::uint8_t, 6, 4>,
                groov::field<"clkrec_i_gain_slow", std::uint8_t, 3, 0>>;
 
@@ -192,7 +192,7 @@ using mr_subg_dcrem_ctrl0_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"track_gain", bool, 7, 7>,
+               groov::field<"track_gain", common::bit_value, 7, 7>,
                groov::field<"reserved0", std::uint8_t, 6, 5, common::access::ro>,
                groov::field<"start_gain", std::uint8_t, 4, 0>>;
 
@@ -280,7 +280,7 @@ using mr_subg_pa_reg_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"pa_degen_on", bool, 3, 3>,
+               groov::field<"pa_degen_on", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
                groov::field<"cfg_filt", std::uint8_t, 1, 0>>;
 
@@ -464,8 +464,8 @@ using mr_subg_rx_chain_eng_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"pga_prech_ena", bool, 1, 1>,
-               groov::field<"lna_isol_ena", bool, 0, 0>>;
+               groov::field<"pga_prech_ena", common::bit_value, 1, 1>,
+               groov::field<"lna_isol_ena", common::bit_value, 0, 0>>;
 
 // RXADC_HWDELAYTRIM_OUT: stm32wl33::MR_SUBG
 template <stdx::ct_string name,
@@ -490,9 +490,9 @@ using mr_subg_singen_ana_eng_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"rfd_singen_lbe", bool, 2, 2>,
-               groov::field<"rfd_singen_div2_pup", bool, 1, 1>,
-               groov::field<"rfd_singen_ena", bool, 0, 0>>;
+               groov::field<"rfd_singen_lbe", common::bit_value, 2, 2>,
+               groov::field<"rfd_singen_div2_pup", common::bit_value, 1, 1>,
+               groov::field<"rfd_singen_ena", common::bit_value, 0, 0>>;
 
 // SUBG_DIG_CTRL0: stm32wl33::MR_SUBG
 template <stdx::ct_string name,
@@ -504,7 +504,7 @@ using mr_subg_subg_dig_ctrl0_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"force_gpio_output", bool, 0, 0>>;
+               groov::field<"force_gpio_output", common::bit_value, 0, 0>>;
 
 // SYNTH2_ANA_ENG: stm32wl33::MR_SUBG
 template <stdx::ct_string name,
@@ -516,7 +516,7 @@ using mr_subg_synth2_ana_eng_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"rfd_pll_ld_win_acc", bool, 3, 3>,
+               groov::field<"rfd_pll_ld_win_acc", common::bit_value, 3, 3>,
                groov::field<"rfd_pll_vco_alc_amp", std::uint8_t, 2, 0>>;
 
 } // namespace erworks::stm32::registers

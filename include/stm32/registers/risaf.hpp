@@ -27,8 +27,8 @@ using risaf_risaf_iacr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"iaef", bool, 1, 1, common::access::wo>,
-               groov::field<"caef", bool, 0, 0, common::access::wo>>;
+               groov::field<"iaef", common::bit_value, 1, 1, common::access::wo>,
+               groov::field<"caef", common::bit_value, 0, 0, common::access::wo>>;
 
 // RISAF_IADDR: stm32n645::RISAF, stm32n645::RISAF_S, stm32n647::RISAF and 5 more
 template <stdx::ct_string name,
@@ -51,10 +51,10 @@ using risaf_risaf_iaesr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"ianrw", bool, 7, 7, common::access::ro>,
+               groov::field<"ianrw", common::bit_flag, 7, 7, common::access::ro>,
                groov::field<"reserved1", bool, 6, 6, common::access::ro>,
-               groov::field<"iasec", bool, 5, 5, common::access::ro>,
-               groov::field<"iapriv", bool, 4, 4, common::access::ro>,
+               groov::field<"iasec", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"iapriv", common::bit_flag, 4, 4, common::access::ro>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"iacid", std::uint8_t, 2, 0, common::access::ro>>;
 
@@ -68,8 +68,8 @@ using risaf_risaf_iasr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"iaef", bool, 1, 1, common::access::ro>,
-               groov::field<"caef", bool, 0, 0, common::access::ro>>;
+               groov::field<"iaef", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"caef", common::bit_flag, 0, 0, common::access::ro>>;
 
 // RISAF_REG1_ACFGR: stm32n645::RISAF, stm32n645::RISAF_S, stm32n647::RISAF and 5 more
 template <stdx::ct_string name,
@@ -84,8 +84,8 @@ using risaf_risaf_reg1_acfgr_v0_tt =
                groov::field<"wren", common::bit_enable, 13, 13>,
                groov::field<"rden", common::bit_enable, 12, 12>,
                groov::field<"reserved2", std::uint8_t, 11, 10, common::access::ro>,
-               groov::field<"priv", bool, 9, 9>,
-               groov::field<"sec", bool, 8, 8>,
+               groov::field<"priv", common::bit_value, 9, 9>,
+               groov::field<"sec", common::bit_value, 8, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
                groov::field<"srcid", std::uint8_t, 6, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
@@ -137,16 +137,16 @@ using risaf_risaf_reg1_cfgr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"privc7", bool, 23, 23>,
-               groov::field<"privc6", bool, 22, 22>,
-               groov::field<"privc5", bool, 21, 21>,
-               groov::field<"privc4", bool, 20, 20>,
-               groov::field<"privc3", bool, 19, 19>,
-               groov::field<"privc2", bool, 18, 18>,
-               groov::field<"privc1", bool, 17, 17>,
-               groov::field<"privc0", bool, 16, 16>,
+               groov::field<"privc7", common::bit_value, 23, 23>,
+               groov::field<"privc6", common::bit_value, 22, 22>,
+               groov::field<"privc5", common::bit_value, 21, 21>,
+               groov::field<"privc4", common::bit_value, 20, 20>,
+               groov::field<"privc3", common::bit_value, 19, 19>,
+               groov::field<"privc2", common::bit_value, 18, 18>,
+               groov::field<"privc1", common::bit_value, 17, 17>,
+               groov::field<"privc0", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 9, common::access::ro>,
-               groov::field<"sec", bool, 8, 8>,
+               groov::field<"sec", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
                groov::field<"bren", common::bit_enable, 0, 0>>;
 
@@ -160,23 +160,23 @@ using risaf_risaf_reg1_cidcfgr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
-               groov::field<"wrenc7", bool, 23, 23>,
-               groov::field<"wrenc6", bool, 22, 22>,
-               groov::field<"wrenc5", bool, 21, 21>,
-               groov::field<"wrenc4", bool, 20, 20>,
-               groov::field<"wrenc3", bool, 19, 19>,
-               groov::field<"wrenc2", bool, 18, 18>,
-               groov::field<"wrenc1", bool, 17, 17>,
-               groov::field<"wrenc0", bool, 16, 16>,
+               groov::field<"wrenc7", common::bit_value, 23, 23>,
+               groov::field<"wrenc6", common::bit_value, 22, 22>,
+               groov::field<"wrenc5", common::bit_value, 21, 21>,
+               groov::field<"wrenc4", common::bit_value, 20, 20>,
+               groov::field<"wrenc3", common::bit_value, 19, 19>,
+               groov::field<"wrenc2", common::bit_value, 18, 18>,
+               groov::field<"wrenc1", common::bit_value, 17, 17>,
+               groov::field<"wrenc0", common::bit_value, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 8, common::access::ro>,
-               groov::field<"rdenc7", bool, 7, 7>,
-               groov::field<"rdenc6", bool, 6, 6>,
-               groov::field<"rdenc5", bool, 5, 5>,
-               groov::field<"rdenc4", bool, 4, 4>,
-               groov::field<"rdenc3", bool, 3, 3>,
-               groov::field<"rdenc2", bool, 2, 2>,
-               groov::field<"rdenc1", bool, 1, 1>,
-               groov::field<"rdenc0", bool, 0, 0>>;
+               groov::field<"rdenc7", common::bit_value, 7, 7>,
+               groov::field<"rdenc6", common::bit_value, 6, 6>,
+               groov::field<"rdenc5", common::bit_value, 5, 5>,
+               groov::field<"rdenc4", common::bit_value, 4, 4>,
+               groov::field<"rdenc3", common::bit_value, 3, 3>,
+               groov::field<"rdenc2", common::bit_value, 2, 2>,
+               groov::field<"rdenc1", common::bit_value, 1, 1>,
+               groov::field<"rdenc0", common::bit_value, 0, 0>>;
 
 // RISAF_REG1_ENDR: stm32n645::RISAF, stm32n645::RISAF_S, stm32n647::RISAF and 5 more
 template <stdx::ct_string name,

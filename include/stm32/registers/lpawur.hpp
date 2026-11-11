@@ -15,8 +15,8 @@ using lpawur_agc_config_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"agc_reset_mode", common::bit_enable, 3, 3>,
-               groov::field<"agc_hold_mode", common::bit_enable, 2, 2>,
+               groov::field<"agc_reset_mode", common::bit_value, 3, 3>,
+               groov::field<"agc_hold_mode", common::bit_value, 2, 2>,
                groov::field<"agc_mode", std::uint8_t, 1, 0>>;
 
 // FRAME_CONFIG0: stm32wl33::LPAWUR
@@ -34,7 +34,7 @@ using lpawur_frame_config0_v0_tt =
                groov::field<"payload_length", std::uint8_t, 19, 16>,
                groov::field<"sync_threshold_count", std::uint8_t, 15, 10>,
                groov::field<"reserved0", bool, 9, 9, common::access::ro>,
-               groov::field<"sync_length", bool, 8, 8>,
+               groov::field<"sync_length", common::bit_value, 8, 8>,
                groov::field<"preamble_threshold_count", std::uint8_t, 7, 0>>;
 
 // FRAME_CONFIG1: stm32wl33::LPAWUR
@@ -47,8 +47,8 @@ using lpawur_frame_config1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 19, common::access::ro>,
-               groov::field<"trec_loop_algo_sel", bool, 18, 18>,
-               groov::field<"preamble_enable", bool, 17, 17>,
+               groov::field<"trec_loop_algo_sel", common::bit_value, 18, 18>,
+               groov::field<"preamble_enable", common::bit_value, 17, 17>,
                groov::field<"reserved0", bool, 16, 16, common::access::ro>,
                groov::field<"frame_sync_counter_timeout", std::uint8_t, 15, 8>,
                groov::field<"kp", std::uint8_t, 7, 4>,
@@ -98,14 +98,14 @@ using lpawur_rf_config_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 22, common::access::ro>,
-               groov::field<"lpf3_cal", bool, 21, 21>,
+               groov::field<"lpf3_cal", common::bit_value, 21, 21>,
                groov::field<"ed_ical", std::uint8_t, 20, 18>,
                groov::field<"agc_high_lvl", std::uint8_t, 17, 14>,
-               groov::field<"ed_dc_ctrl", bool, 13, 13>,
+               groov::field<"ed_dc_ctrl", common::bit_value, 13, 13>,
                groov::field<"agc_low_lvl", std::uint8_t, 12, 11>,
                groov::field<"reserved0", std::uint8_t, 10, 5, common::access::ro>,
                groov::field<"clkdiv", std::uint8_t, 4, 1>,
-               groov::field<"ed_switch", bool, 0, 0>>;
+               groov::field<"ed_switch", common::bit_value, 0, 0>>;
 
 // RFIP_CONFIG: stm32wl33::LPAWUR
 template <stdx::ct_string name,
@@ -118,6 +118,6 @@ using lpawur_rfip_config_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"wakeup_level", std::uint8_t, 2, 1>,
-               groov::field<"lpawur_enable", bool, 0, 0>>;
+               groov::field<"lpawur_enable", common::bit_value, 0, 0>>;
 
 } // namespace erworks::stm32::registers

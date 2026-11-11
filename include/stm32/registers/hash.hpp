@@ -15,15 +15,15 @@ using hash_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"lkey", bool, 16, 16>,
+               groov::field<"lkey", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 13, common::access::ro>,
-               groov::field<"dinne", bool, 12, 12, common::access::ro>,
+               groov::field<"dinne", common::bit_flag, 12, 12, common::access::ro>,
                groov::field<"nbw", std::uint8_t, 11, 8, common::access::ro>,
-               groov::field<"algo", bool, 7, 7>,
-               groov::field<"mode", common::bit_enable, 6, 6>,
+               groov::field<"algo", common::bit_value, 7, 7>,
+               groov::field<"mode", common::bit_value, 6, 6>,
                groov::field<"datatype", std::uint8_t, 5, 4>,
-               groov::field<"dmae", bool, 3, 3>,
-               groov::field<"init", bool, 2, 2, common::access::wo>,
+               groov::field<"dmae", common::bit_value, 3, 3>,
+               groov::field<"init", common::bit_value, 2, 2, common::access::wo>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // CR: stm32f405::HASH, stm32f407::HASH, stm32f415::HASH and 41 more
@@ -36,18 +36,18 @@ using hash_cr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 19, common::access::ro>,
-               groov::field<"algo1", bool, 18, 18>,
+               groov::field<"algo1", common::bit_value, 18, 18>,
                groov::field<"reserved2", bool, 17, 17, common::access::ro>,
-               groov::field<"lkey", bool, 16, 16>,
+               groov::field<"lkey", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"mdmat", bool, 13, 13>,
-               groov::field<"dinne", bool, 12, 12, common::access::ro>,
+               groov::field<"mdmat", common::bit_value, 13, 13>,
+               groov::field<"dinne", common::bit_flag, 12, 12, common::access::ro>,
                groov::field<"nbw", std::uint8_t, 11, 8, common::access::ro>,
-               groov::field<"algo0", bool, 7, 7>,
-               groov::field<"mode", common::bit_enable, 6, 6>,
+               groov::field<"algo0", common::bit_value, 7, 7>,
+               groov::field<"mode", common::bit_value, 6, 6>,
                groov::field<"datatype", std::uint8_t, 5, 4>,
-               groov::field<"dmae", bool, 3, 3>,
-               groov::field<"init", bool, 2, 2, common::access::wo>,
+               groov::field<"dmae", common::bit_value, 3, 3>,
+               groov::field<"init", common::bit_value, 2, 2, common::access::wo>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // CR: stm32u535::HASH, stm32u535::SEC_HASH, stm32u545::HASH and 17 more
@@ -61,16 +61,16 @@ using hash_cr_v2_tt =
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 19, common::access::ro>,
                groov::field<"algo", std::uint8_t, 18, 17>,
-               groov::field<"lkey", bool, 16, 16>,
+               groov::field<"lkey", common::bit_value, 16, 16>,
                groov::field<"reserved2", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"mdmat", bool, 13, 13>,
-               groov::field<"dinne", bool, 12, 12, common::access::ro>,
+               groov::field<"mdmat", common::bit_value, 13, 13>,
+               groov::field<"dinne", common::bit_flag, 12, 12, common::access::ro>,
                groov::field<"nbw", std::uint8_t, 11, 8, common::access::ro>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"mode", common::bit_enable, 6, 6>,
+               groov::field<"mode", common::bit_value, 6, 6>,
                groov::field<"datatype", std::uint8_t, 5, 4>,
-               groov::field<"dmae", bool, 3, 3>,
-               groov::field<"init", bool, 2, 2, common::access::wo>,
+               groov::field<"dmae", common::bit_value, 3, 3>,
+               groov::field<"init", common::bit_value, 2, 2, common::access::wo>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // CSR0: stm32f215::HASH, stm32f217::HASH, stm32f405::HASH and 47 more
@@ -1294,16 +1294,16 @@ using hash_hash_cr_v0_tt =
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 19, common::access::ro>,
                groov::field<"algo", std::uint8_t, 18, 17>,
-               groov::field<"lkey", bool, 16, 16>,
+               groov::field<"lkey", common::bit_value, 16, 16>,
                groov::field<"reserved2", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"mdmat", bool, 13, 13>,
-               groov::field<"dinne", bool, 12, 12, common::access::ro>,
+               groov::field<"mdmat", common::bit_value, 13, 13>,
+               groov::field<"dinne", common::bit_flag, 12, 12, common::access::ro>,
                groov::field<"nbw", std::uint8_t, 11, 8, common::access::ro>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"mode", common::bit_enable, 6, 6>,
+               groov::field<"mode", common::bit_value, 6, 6>,
                groov::field<"datatype", std::uint8_t, 5, 4>,
-               groov::field<"dmae", bool, 3, 3>,
-               groov::field<"init", bool, 2, 2>,
+               groov::field<"dmae", common::bit_value, 3, 3>,
+               groov::field<"init", common::bit_value, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // HASH_CR: stm32h523::HASH, stm32h523::HASH_S, stm32h533::HASH and 29 more
@@ -1317,16 +1317,16 @@ using hash_hash_cr_v1_tt =
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"algo", std::uint8_t, 20, 17>,
-               groov::field<"lkey", bool, 16, 16>,
+               groov::field<"lkey", common::bit_value, 16, 16>,
                groov::field<"reserved2", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"mdmat", bool, 13, 13>,
-               groov::field<"dinne", bool, 12, 12, common::access::ro>,
+               groov::field<"mdmat", common::bit_value, 13, 13>,
+               groov::field<"dinne", common::bit_flag, 12, 12, common::access::ro>,
                groov::field<"nbw", std::uint8_t, 11, 8, common::access::ro>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"mode", common::bit_enable, 6, 6>,
+               groov::field<"mode", common::bit_value, 6, 6>,
                groov::field<"datatype", std::uint8_t, 5, 4>,
-               groov::field<"dmae", bool, 3, 3>,
-               groov::field<"init", bool, 2, 2>,
+               groov::field<"dmae", common::bit_value, 3, 3>,
+               groov::field<"init", common::bit_value, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // HASH_CR: stm32h730::HASH, stm32h733::HASH, stm32h735::HASH and 1 more
@@ -1339,18 +1339,18 @@ using hash_hash_cr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 19, common::access::ro>,
-               groov::field<"algo1", bool, 18, 18>,
+               groov::field<"algo1", common::bit_value, 18, 18>,
                groov::field<"reserved2", bool, 17, 17, common::access::ro>,
-               groov::field<"lkey", bool, 16, 16>,
+               groov::field<"lkey", common::bit_value, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 14, common::access::ro>,
-               groov::field<"mdmat", bool, 13, 13>,
-               groov::field<"dinne", bool, 12, 12, common::access::ro>,
+               groov::field<"mdmat", common::bit_value, 13, 13>,
+               groov::field<"dinne", common::bit_flag, 12, 12, common::access::ro>,
                groov::field<"nbw", std::uint8_t, 11, 8, common::access::ro>,
-               groov::field<"algo0", bool, 7, 7>,
-               groov::field<"mode", common::bit_enable, 6, 6>,
+               groov::field<"algo0", common::bit_value, 7, 7>,
+               groov::field<"mode", common::bit_value, 6, 6>,
                groov::field<"datatype", std::uint8_t, 5, 4>,
-               groov::field<"dmae", bool, 3, 3>,
-               groov::field<"init", bool, 2, 2>,
+               groov::field<"dmae", common::bit_value, 3, 3>,
+               groov::field<"init", common::bit_value, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // HASH_CSR0: stm32h503::HASH, stm32h523::HASH, stm32h523::HASH_S and 35 more
@@ -3324,14 +3324,14 @@ using hash_hash_sr_v0_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"nbwe", std::uint8_t, 20, 16, common::access::ro>,
-               groov::field<"dinne", bool, 15, 15, common::access::ro>,
+               groov::field<"dinne", common::bit_flag, 15, 15, common::access::ro>,
                groov::field<"reserved1", bool, 14, 14, common::access::ro>,
                groov::field<"nbwp", std::uint8_t, 13, 9, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 8, 4, common::access::ro>,
-               groov::field<"busy", bool, 3, 3, common::access::ro>,
-               groov::field<"dmas", bool, 2, 2, common::access::ro>,
-               groov::field<"dcis", bool, 1, 1, common::access::rc_w0>,
-               groov::field<"dinis", bool, 0, 0, common::access::rc_w0>>;
+               groov::field<"busy", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"dmas", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"dcis", common::bit_flag, 1, 1, common::access::rc_w0>,
+               groov::field<"dinis", common::bit_flag, 0, 0, common::access::rc_w0>>;
 
 // HASH_SR: stm32h5e4::HASH, stm32h5e4::HASH_S, stm32h5e5::HASH and 5 more
 template <stdx::ct_string name,
@@ -3344,13 +3344,13 @@ using hash_hash_sr_v1_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 22, common::access::ro>,
                groov::field<"nbwe", std::uint8_t, 21, 16, common::access::ro>,
-               groov::field<"dinne", bool, 15, 15, common::access::ro>,
+               groov::field<"dinne", common::bit_flag, 15, 15, common::access::ro>,
                groov::field<"nbwp", std::uint8_t, 14, 9, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 8, 4, common::access::ro>,
-               groov::field<"busy", bool, 3, 3, common::access::ro>,
-               groov::field<"dmas", bool, 2, 2, common::access::ro>,
-               groov::field<"dcis", bool, 1, 1, common::access::rc_w0>,
-               groov::field<"dinis", bool, 0, 0, common::access::rc_w0>>;
+               groov::field<"busy", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"dmas", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"dcis", common::bit_flag, 1, 1, common::access::rc_w0>,
+               groov::field<"dinis", common::bit_flag, 0, 0, common::access::rc_w0>>;
 
 // HASH_STR: stm32h503::HASH, stm32h523::HASH, stm32h523::HASH_S and 45 more
 template <stdx::ct_string name,
@@ -3362,7 +3362,7 @@ using hash_hash_str_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"dcal", bool, 8, 8>,
+               groov::field<"dcal", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
                groov::field<"nblw", std::uint8_t, 4, 0>>;
 
@@ -3444,10 +3444,10 @@ using hash_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"busy", bool, 3, 3, common::access::ro>,
-               groov::field<"dmas", bool, 2, 2, common::access::ro>,
-               groov::field<"dcis", bool, 1, 1, common::access::rc_w0>,
-               groov::field<"dinis", bool, 0, 0, common::access::rc_w0>>;
+               groov::field<"busy", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"dmas", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"dcis", common::bit_flag, 1, 1, common::access::rc_w0>,
+               groov::field<"dinis", common::bit_flag, 0, 0, common::access::rc_w0>>;
 
 // STR: stm32f215::HASH, stm32f217::HASH
 template <stdx::ct_string name,
@@ -3459,7 +3459,7 @@ using hash_str_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"dcal", bool, 8, 8>,
+               groov::field<"dcal", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
                groov::field<"nblw", std::uint8_t, 4, 0>>;
 
@@ -3473,7 +3473,7 @@ using hash_str_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"dcal", bool, 8, 8, common::access::wo>,
+               groov::field<"dcal", common::bit_value, 8, 8, common::access::wo>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
                groov::field<"nblw", std::uint8_t, 4, 0>>;
 

@@ -16,7 +16,7 @@ using iwdg_ewcr_v0_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"ewie", common::bit_enable, 15, 15>,
-               groov::field<"ewic", bool, 14, 14>,
+               groov::field<"ewic", common::bit_value, 14, 14>,
                groov::field<"reserved0", std::uint8_t, 13, 12, common::access::ro>,
                groov::field<"ewit", std::uint16_t, 11, 0>>;
 
@@ -55,7 +55,7 @@ using iwdg_iwdg_ewcr_v0_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
                groov::field<"ewie", common::bit_enable, 15, 15>,
-               groov::field<"ewic", bool, 14, 14, common::access::wo>,
+               groov::field<"ewic", common::bit_value, 14, 14, common::access::wo>,
                groov::field<"reserved0", std::uint8_t, 13, 12, common::access::ro>,
                groov::field<"ewit", std::uint16_t, 11, 0>>;
 
@@ -83,7 +83,7 @@ using iwdg_iwdg_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"ewic", bool, 15, 15, common::access::w1c>,
+               groov::field<"ewic", common::bit_flag, 15, 15, common::access::w1c>,
                groov::field<"reserved0", std::uint16_t, 14, 0, common::access::ro>>;
 
 // IWDG_KR: stm32c011::IWDG, stm32c031::IWDG, stm32h503::IWDG and 31 more
@@ -156,9 +156,9 @@ using iwdg_iwdg_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"wvu", bool, 2, 2, common::access::ro>,
-               groov::field<"rvu", bool, 1, 1, common::access::ro>,
-               groov::field<"pvu", bool, 0, 0, common::access::ro>>;
+               groov::field<"wvu", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"rvu", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"pvu", common::bit_flag, 0, 0, common::access::ro>>;
 
 // IWDG_SR: stm32c051::IWDG, stm32c071::IWDG, stm32c091::IWDG and 12 more
 template <stdx::ct_string name,
@@ -170,9 +170,9 @@ using iwdg_iwdg_sr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
-               groov::field<"wvu", bool, 2, 2>,
-               groov::field<"rvu", bool, 1, 1>,
-               groov::field<"pvu", bool, 0, 0>>;
+               groov::field<"wvu", common::bit_flag, 2, 2>,
+               groov::field<"rvu", common::bit_flag, 1, 1>,
+               groov::field<"pvu", common::bit_flag, 0, 0>>;
 
 // IWDG_SR: stm32h503::IWDG, stm32h562::IWDG, stm32h562::SEC_IWDG and 4 more
 template <stdx::ct_string name,
@@ -184,12 +184,12 @@ using iwdg_iwdg_sr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"ewif", bool, 14, 14, common::access::ro>,
+               groov::field<"ewif", common::bit_flag, 14, 14, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 13, 4, common::access::ro>,
-               groov::field<"ewu", bool, 3, 3, common::access::ro>,
-               groov::field<"wvu", bool, 2, 2, common::access::ro>,
-               groov::field<"rvu", bool, 1, 1, common::access::ro>,
-               groov::field<"pvu", bool, 0, 0, common::access::ro>>;
+               groov::field<"ewu", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wvu", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"rvu", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"pvu", common::bit_flag, 0, 0, common::access::ro>>;
 
 // IWDG_SR: stm32h523::IWDG, stm32h523::IWDG_S, stm32h533::IWDG and 9 more
 template <stdx::ct_string name,
@@ -201,14 +201,14 @@ using iwdg_iwdg_sr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint32_t, 31, 15>,
-               groov::field<"ewif", bool, 14, 14>,
+               groov::field<"ewif", common::bit_flag, 14, 14>,
                groov::field<"reserved1", std::uint8_t, 13, 9>,
-               groov::field<"onf", bool, 8, 8>,
+               groov::field<"onf", common::bit_flag, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 4>,
-               groov::field<"ewu", bool, 3, 3>,
-               groov::field<"wvu", bool, 2, 2>,
-               groov::field<"rvu", bool, 1, 1>,
-               groov::field<"pvu", bool, 0, 0>>;
+               groov::field<"ewu", common::bit_flag, 3, 3>,
+               groov::field<"wvu", common::bit_flag, 2, 2>,
+               groov::field<"rvu", common::bit_flag, 1, 1>,
+               groov::field<"pvu", common::bit_flag, 0, 0>>;
 
 // IWDG_SR: stm32h7r::IWDG, stm32h7s::IWDG, stm32u031::IWDG and 9 more
 template <stdx::ct_string name,
@@ -220,14 +220,14 @@ using iwdg_iwdg_sr_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"ewif", bool, 14, 14, common::access::ro>,
+               groov::field<"ewif", common::bit_flag, 14, 14, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 13, 9, common::access::ro>,
-               groov::field<"onf", bool, 8, 8, common::access::ro>,
+               groov::field<"onf", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"ewu", bool, 3, 3, common::access::ro>,
-               groov::field<"wvu", bool, 2, 2, common::access::ro>,
-               groov::field<"rvu", bool, 1, 1, common::access::ro>,
-               groov::field<"pvu", bool, 0, 0, common::access::ro>>;
+               groov::field<"ewu", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wvu", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"rvu", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"pvu", common::bit_flag, 0, 0, common::access::ro>>;
 
 // IWDG_SR: stm32n645::IWDG, stm32n645::IWDG_S, stm32n647::IWDG and 5 more
 template <stdx::ct_string name,
@@ -239,14 +239,14 @@ using iwdg_iwdg_sr_v5_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"ewif", bool, 15, 15, common::access::ro>,
+               groov::field<"ewif", common::bit_flag, 15, 15, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 14, 9, common::access::ro>,
-               groov::field<"onf", bool, 8, 8, common::access::ro>,
+               groov::field<"onf", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"ewu", bool, 3, 3, common::access::ro>,
-               groov::field<"wvu", bool, 2, 2, common::access::ro>,
-               groov::field<"rvu", bool, 1, 1, common::access::ro>,
-               groov::field<"pvu", bool, 0, 0, common::access::ro>>;
+               groov::field<"ewu", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wvu", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"rvu", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"pvu", common::bit_flag, 0, 0, common::access::ro>>;
 
 // IWDG_SR: stm32u375::IWDG, stm32u375::SEC_IWDG, stm32u385::IWDG and 1 more
 template <stdx::ct_string name,
@@ -258,12 +258,12 @@ using iwdg_iwdg_sr_v6_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 15>,
-               groov::field<"ewif", bool, 14, 14>,
+               groov::field<"ewif", common::bit_flag, 14, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 4>,
-               groov::field<"ewu", bool, 3, 3>,
-               groov::field<"wvu", bool, 2, 2>,
-               groov::field<"rvu", bool, 1, 1>,
-               groov::field<"pvu", bool, 0, 0>>;
+               groov::field<"ewu", common::bit_flag, 3, 3>,
+               groov::field<"wvu", common::bit_flag, 2, 2>,
+               groov::field<"rvu", common::bit_flag, 1, 1>,
+               groov::field<"pvu", common::bit_flag, 0, 0>>;
 
 // IWDG_WINR: stm32c011::IWDG, stm32c031::IWDG, stm32c051::IWDG and 51 more
 template <stdx::ct_string name,
@@ -346,9 +346,9 @@ using iwdg_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
-               groov::field<"wvu", bool, 2, 2>,
-               groov::field<"rvu", bool, 1, 1>,
-               groov::field<"pvu", bool, 0, 0>>;
+               groov::field<"wvu", common::bit_flag, 2, 2>,
+               groov::field<"rvu", common::bit_flag, 1, 1>,
+               groov::field<"pvu", common::bit_flag, 0, 0>>;
 
 // SR: stm32f100::IWDG, stm32f101::IWDG, stm32f102::IWDG and 36 more
 template <stdx::ct_string name,
@@ -360,8 +360,8 @@ using iwdg_sr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 2>,
-               groov::field<"rvu", bool, 1, 1>,
-               groov::field<"pvu", bool, 0, 0>>;
+               groov::field<"rvu", common::bit_flag, 1, 1>,
+               groov::field<"pvu", common::bit_flag, 0, 0>>;
 
 // SR: stm32u535::IWDG, stm32u535::SEC_IWDG, stm32u545::IWDG and 17 more
 template <stdx::ct_string name,
@@ -373,12 +373,12 @@ using iwdg_sr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 15>,
-               groov::field<"ewif", bool, 14, 14>,
+               groov::field<"ewif", common::bit_flag, 14, 14>,
                groov::field<"reserved0", std::uint16_t, 13, 4>,
-               groov::field<"ewu", bool, 3, 3>,
-               groov::field<"wvu", bool, 2, 2>,
-               groov::field<"rvu", bool, 1, 1>,
-               groov::field<"pvu", bool, 0, 0>>;
+               groov::field<"ewu", common::bit_flag, 3, 3>,
+               groov::field<"wvu", common::bit_flag, 2, 2>,
+               groov::field<"rvu", common::bit_flag, 1, 1>,
+               groov::field<"pvu", common::bit_flag, 0, 0>>;
 
 // VERR: stm32g070::IWDG, stm32g071::IWDG, stm32g081::IWDG
 template <stdx::ct_string name,

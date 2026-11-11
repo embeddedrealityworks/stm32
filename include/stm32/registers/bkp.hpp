@@ -15,7 +15,7 @@ using bkp_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"tpal", bool, 1, 1>,
+               groov::field<"tpal", common::bit_value, 1, 1>,
                groov::field<"tpe", common::bit_enable, 0, 0>>;
 
 // CSR: stm32f100::BKP, stm32f101::BKP, stm32f102::BKP and 2 more
@@ -28,12 +28,12 @@ using bkp_csr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"tif", bool, 9, 9, common::access::ro>,
-               groov::field<"tef", bool, 8, 8, common::access::ro>,
+               groov::field<"tif", common::bit_flag, 9, 9, common::access::ro>,
+               groov::field<"tef", common::bit_flag, 8, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
                groov::field<"tpie", common::bit_enable, 2, 2>,
-               groov::field<"cti", bool, 1, 1, common::access::w1c>,
-               groov::field<"cte", bool, 0, 0, common::access::w1c>>;
+               groov::field<"cti", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"cte", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // DR1: stm32f100::BKP, stm32f101::BKP, stm32f102::BKP and 2 more
 template <stdx::ct_string name,
@@ -549,9 +549,9 @@ using bkp_rtccr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"asos", bool, 9, 9>,
-               groov::field<"asoe", bool, 8, 8>,
-               groov::field<"cco", bool, 7, 7>,
+               groov::field<"asos", common::bit_value, 9, 9>,
+               groov::field<"asoe", common::bit_value, 8, 8>,
+               groov::field<"cco", common::bit_value, 7, 7>,
                groov::field<"cal", std::uint8_t, 6, 0>>;
 
 } // namespace erworks::stm32::registers

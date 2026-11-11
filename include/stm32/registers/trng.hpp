@@ -16,10 +16,10 @@ using trng_trng_cr_v0_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"clkdiv", std::uint16_t, 23, 8>,
-               groov::field<"rst_health_flags", bool, 7, 7>,
-               groov::field<"clr_revclk_flag", bool, 6, 6>,
+               groov::field<"rst_health_flags", common::bit_value, 7, 7>,
+               groov::field<"clr_revclk_flag", common::bit_value, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 1, common::access::ro>,
-               groov::field<"disable", bool, 0, 0>>;
+               groov::field<"disable", common::bit_value, 0, 0>>;
 
 // TRNG_DEFKEY0: stm32wb09::TRNG
 template <stdx::ct_string name,
@@ -105,12 +105,12 @@ using trng_trng_health_osc1_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 6>,
-               groov::field<"to3_adapt_error", bool, 5, 5>,
-               groov::field<"to3_repet_error", bool, 4, 4>,
-               groov::field<"to2_adapt_error", bool, 3, 3>,
-               groov::field<"to2_repet_error", bool, 2, 2>,
-               groov::field<"to1_adapt_error", bool, 1, 1>,
-               groov::field<"to1_repet_error", bool, 0, 0>>;
+               groov::field<"to3_adapt_error", common::bit_flag, 5, 5>,
+               groov::field<"to3_repet_error", common::bit_flag, 4, 4>,
+               groov::field<"to2_adapt_error", common::bit_flag, 3, 3>,
+               groov::field<"to2_repet_error", common::bit_flag, 2, 2>,
+               groov::field<"to1_adapt_error", common::bit_flag, 1, 1>,
+               groov::field<"to1_repet_error", common::bit_flag, 0, 0>>;
 
 // TRNG_HEALTH_OSC2_CR: stm32wb09::TRNG
 template <stdx::ct_string name,
@@ -150,9 +150,9 @@ using trng_trng_irq_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 9, common::access::ro>,
-               groov::field<"en_error_irq", bool, 8, 8>,
+               groov::field<"en_error_irq", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-               groov::field<"en_ff_full_irq", bool, 0, 0>>;
+               groov::field<"en_ff_full_irq", common::bit_value, 0, 0>>;
 
 // TRNG_IRQ_SR: stm32wb09::TRNG
 template <stdx::ct_string name,
@@ -164,9 +164,9 @@ using trng_trng_irq_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 9>,
-               groov::field<"error_irq", bool, 8, 8>,
+               groov::field<"error_irq", common::bit_flag, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1>,
-               groov::field<"ff_full_irq", bool, 0, 0>>;
+               groov::field<"ff_full_irq", common::bit_flag, 0, 0>>;
 
 // TRNG_OSCS_CR: stm32wb09::TRNG
 template <stdx::ct_string name,
@@ -177,7 +177,7 @@ using trng_trng_oscs_cr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"sync_oscs", bool, 31, 31>,
+               groov::field<"sync_oscs", common::bit_value, 31, 31>,
                groov::field<"reserved1", std::uint32_t, 30, 10, common::access::ro>,
                groov::field<"pwrd3", std::uint8_t, 9, 7>,
                groov::field<"pwrd2", std::uint8_t, 6, 4>,
@@ -197,7 +197,7 @@ using trng_trng_postp_cr_v0_tt =
                groov::field<"reserved1", std::uint8_t, 15, 12, common::access::ro>,
                groov::field<"nb_loop_aes", std::uint8_t, 11, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-               groov::field<"aes_reset", bool, 0, 0>>;
+               groov::field<"aes_reset", common::bit_value, 0, 0>>;
 
 // TRNG_POSTP_SR: stm32wb09::TRNG
 template <stdx::ct_string name,
@@ -209,12 +209,12 @@ using trng_trng_postp_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 7>,
-               groov::field<"aes_dout_error", bool, 6, 6>,
-               groov::field<"aes_k12_error", bool, 5, 5>,
-               groov::field<"aes_health_done", bool, 4, 4>,
-               groov::field<"aes_busy", bool, 3, 3>,
-               groov::field<"aes_key_ld", bool, 2, 2>,
-               groov::field<"aes_init", bool, 1, 1>,
+               groov::field<"aes_dout_error", common::bit_flag, 6, 6>,
+               groov::field<"aes_k12_error", common::bit_flag, 5, 5>,
+               groov::field<"aes_health_done", common::bit_flag, 4, 4>,
+               groov::field<"aes_busy", common::bit_flag, 3, 3>,
+               groov::field<"aes_key_ld", common::bit_flag, 2, 2>,
+               groov::field<"aes_init", common::bit_flag, 1, 1>,
                groov::field<"reserved0", bool, 0, 0>>;
 
 // TRNG_SR: stm32wb09::TRNG
@@ -227,19 +227,19 @@ using trng_trng_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint8_t, 31, 26>,
-               groov::field<"oscs_adapt_error", bool, 25, 25>,
-               groov::field<"oscs_repet_error", bool, 24, 24>,
-               groov::field<"oscs_health_done", bool, 23, 23>,
-               groov::field<"adapt_error", bool, 22, 22>,
-               groov::field<"repet_error", bool, 21, 21>,
-               groov::field<"src_health_done", bool, 20, 20>,
+               groov::field<"oscs_adapt_error", common::bit_flag, 25, 25>,
+               groov::field<"oscs_repet_error", common::bit_flag, 24, 24>,
+               groov::field<"oscs_health_done", common::bit_flag, 23, 23>,
+               groov::field<"adapt_error", common::bit_flag, 22, 22>,
+               groov::field<"repet_error", common::bit_flag, 21, 21>,
+               groov::field<"src_health_done", common::bit_flag, 20, 20>,
                groov::field<"reserved0", std::uint16_t, 19, 6>,
-               groov::field<"fifo_full", bool, 5, 5>,
-               groov::field<"val_ready", bool, 4, 4>,
-               groov::field<"entropy_err", bool, 3, 3>,
-               groov::field<"reveal_clk_err", bool, 2, 2>,
-               groov::field<"all_oscs_down", bool, 1, 1>,
-               groov::field<"trng_disabled", bool, 0, 0>>;
+               groov::field<"fifo_full", common::bit_flag, 5, 5>,
+               groov::field<"val_ready", common::bit_flag, 4, 4>,
+               groov::field<"entropy_err", common::bit_flag, 3, 3>,
+               groov::field<"reveal_clk_err", common::bit_flag, 2, 2>,
+               groov::field<"all_oscs_down", common::bit_flag, 1, 1>,
+               groov::field<"trng_disabled", common::bit_flag, 0, 0>>;
 
 // TRNG_VAL: stm32wb09::TRNG
 template <stdx::ct_string name,

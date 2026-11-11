@@ -76,7 +76,7 @@ using radio_reg_agc0_dig_eng_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"agc_enable", bool, 6, 6>,
+               groov::field<"agc_enable", common::bit_value, 6, 6>,
                groov::field<"agc_thr_high", std::uint8_t, 5, 0>>;
 
 // AGC10_DIG_ENG: stm32wb05::RADIO_REG_REG
@@ -90,7 +90,7 @@ using radio_reg_agc10_dig_eng_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"att_ant_0", std::uint8_t, 5, 4>,
-               groov::field<"att_lna_0", bool, 3, 3>,
+               groov::field<"att_lna_0", common::bit_value, 3, 3>,
                groov::field<"att_if_0", std::uint8_t, 2, 0>>;
 
 // AGC11_DIG_ENG: stm32wb05::RADIO_REG_REG
@@ -104,7 +104,7 @@ using radio_reg_agc11_dig_eng_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"att_ant_1", std::uint8_t, 5, 4>,
-               groov::field<"att_lna_1", bool, 3, 3>,
+               groov::field<"att_lna_1", common::bit_value, 3, 3>,
                groov::field<"att_if_1", std::uint8_t, 2, 0>>;
 
 // AGC12_DIG_ENG: stm32wb05::RADIO_REG_REG
@@ -118,7 +118,7 @@ using radio_reg_agc12_dig_eng_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"att_ant_2", std::uint8_t, 5, 4>,
-               groov::field<"att_lna_2", bool, 3, 3>,
+               groov::field<"att_lna_2", common::bit_value, 3, 3>,
                groov::field<"att_if_2", std::uint8_t, 2, 0>>;
 
 // AGC13_DIG_ENG: stm32wb05::RADIO_REG_REG
@@ -132,7 +132,7 @@ using radio_reg_agc13_dig_eng_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"att_ant_3", std::uint8_t, 5, 4>,
-               groov::field<"att_lna_3", bool, 3, 3>,
+               groov::field<"att_lna_3", common::bit_value, 3, 3>,
                groov::field<"att_if_3", std::uint8_t, 2, 0>>;
 
 // AGC14_DIG_ENG: stm32wb05::RADIO_REG_REG
@@ -146,7 +146,7 @@ using radio_reg_agc14_dig_eng_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"att_ant_4", std::uint8_t, 5, 4>,
-               groov::field<"att_lna_4", bool, 3, 3>,
+               groov::field<"att_lna_4", common::bit_value, 3, 3>,
                groov::field<"att_if_4", std::uint8_t, 2, 0>>;
 
 // AGC15_DIG_ENG: stm32wb05::RADIO_REG_REG
@@ -160,7 +160,7 @@ using radio_reg_agc15_dig_eng_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"att_ant_5", std::uint8_t, 5, 4>,
-               groov::field<"att_lna_5", bool, 3, 3>,
+               groov::field<"att_lna_5", common::bit_value, 3, 3>,
                groov::field<"att_if_5", std::uint8_t, 2, 0>>;
 
 // AGC16_DIG_ENG: stm32wb05::RADIO_REG_REG
@@ -174,7 +174,7 @@ using radio_reg_agc16_dig_eng_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"att_ant_6", std::uint8_t, 5, 4>,
-               groov::field<"att_lna_6", bool, 3, 3>,
+               groov::field<"att_lna_6", common::bit_value, 3, 3>,
                groov::field<"att_if_6", std::uint8_t, 2, 0>>;
 
 // AGC17_DIG_ENG: stm32wb05::RADIO_REG_REG
@@ -188,7 +188,7 @@ using radio_reg_agc17_dig_eng_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"att_ant_7", std::uint8_t, 5, 4>,
-               groov::field<"att_lna_7", bool, 3, 3>,
+               groov::field<"att_lna_7", common::bit_value, 3, 3>,
                groov::field<"att_if_7", std::uint8_t, 2, 0>>;
 
 // AGC18_DIG_ENG: stm32wb05::RADIO_REG_REG
@@ -202,7 +202,7 @@ using radio_reg_agc18_dig_eng_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"att_ant_8", std::uint8_t, 5, 4>,
-               groov::field<"att_lna_8", bool, 3, 3>,
+               groov::field<"att_lna_8", common::bit_value, 3, 3>,
                groov::field<"att_if_8", std::uint8_t, 2, 0>>;
 
 // AGC19_DIG_ENG: stm32wb05::RADIO_REG_REG
@@ -216,7 +216,7 @@ using radio_reg_agc19_dig_eng_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
                groov::field<"att_ant_9", std::uint8_t, 5, 4>,
-               groov::field<"att_lna_9", bool, 3, 3>,
+               groov::field<"att_lna_9", common::bit_value, 3, 3>,
                groov::field<"att_if_9", std::uint8_t, 2, 0>>;
 
 // AGC1_DIG_ENG: stm32wb05::RADIO_REG_REG
@@ -229,7 +229,7 @@ using radio_reg_agc1_dig_eng_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"agc_lock_sync", common::bit_locked, 7, 7>,
+               groov::field<"agc_lock_sync", common::bit_value, 7, 7>,
                groov::field<"agc_autolock", common::bit_locked, 6, 6>,
                groov::field<"agc_thr_low_6", std::uint8_t, 5, 0>>;
 
@@ -244,7 +244,7 @@ using radio_reg_agc2_ana_tst_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"agc_antennae_usr_trim", std::uint8_t, 3, 1>,
-               groov::field<"agc2_ana_tst_sel", bool, 0, 0>>;
+               groov::field<"agc2_ana_tst_sel", common::bit_value, 0, 0>>;
 
 // AGC_DIG_OUT: stm32wb05::RADIO_REG_REG
 template <stdx::ct_string name,
@@ -355,7 +355,7 @@ using radio_reg_cbias1_ana_eng_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"cbias0_trim_tst_sel", bool, 7, 7>,
+               groov::field<"cbias0_trim_tst_sel", common::bit_value, 7, 7>,
                groov::field<"reserved0", std::uint8_t, 6, 0, common::access::ro>>;
 
 // CR0_DIG_ENG: stm32wb05::RADIO_REG_REG
@@ -407,9 +407,9 @@ using radio_reg_demod_dig_out_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 5>,
-               groov::field<"rx_end", bool, 4, 4>,
-               groov::field<"pd_found", bool, 3, 3>,
-               groov::field<"aac_found", bool, 2, 2>,
+               groov::field<"rx_end", common::bit_flag, 4, 4>,
+               groov::field<"pd_found", common::bit_flag, 3, 3>,
+               groov::field<"aac_found", common::bit_flag, 2, 2>,
                groov::field<"ci_field", std::uint8_t, 1, 0>>;
 
 // DEMOD_IQ2_DIG_TST: stm32wb05::RADIO_REG_REG
@@ -435,12 +435,12 @@ using radio_reg_dtb5_dig_eng_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"port_selected_0", bool, 5, 5>,
+               groov::field<"port_selected_0", common::bit_value, 5, 5>,
                groov::field<"port_selected_en", common::bit_enable, 4, 4>,
-               groov::field<"initialize", bool, 3, 3>,
-               groov::field<"rx_active", bool, 2, 2>,
-               groov::field<"tx_active", bool, 1, 1>,
-               groov::field<"rxtx_start_sel", bool, 0, 0>>;
+               groov::field<"initialize", common::bit_value, 3, 3>,
+               groov::field<"rx_active", common::bit_value, 2, 2>,
+               groov::field<"tx_active", common::bit_value, 1, 1>,
+               groov::field<"rxtx_start_sel", common::bit_value, 0, 0>>;
 
 // FSM_STATUS_DIG_OUT: stm32wb05::RADIO_REG_REG
 template <stdx::ct_string name,
@@ -452,7 +452,7 @@ using radio_reg_fsm_status_dig_out_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 8>,
-               groov::field<"synth_cal_error", bool, 7, 7>,
+               groov::field<"synth_cal_error", common::bit_flag, 7, 7>,
                groov::field<"reserved0", std::uint8_t, 6, 5>,
                groov::field<"status", std::uint8_t, 4, 0>>;
 
@@ -466,7 +466,7 @@ using radio_reg_ldo_ana_eng_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"rfd_rf_reg_bypass", bool, 0, 0>>;
+               groov::field<"rfd_rf_reg_bypass", common::bit_value, 0, 0>>;
 
 // LR_AAC_THR_DIG_ENG: stm32wb05::RADIO_REG_REG
 template <stdx::ct_string name,
@@ -527,8 +527,8 @@ using radio_reg_radio_fsm_usr_v0_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"pa_power", std::uint8_t, 7, 3>,
-               groov::field<"en_calib_synth", bool, 2, 2>,
-               groov::field<"en_calib_cbp", bool, 1, 1>,
+               groov::field<"en_calib_synth", common::bit_value, 2, 2>,
+               groov::field<"en_calib_cbp", common::bit_value, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // RSSI0_DIG_OUT: stm32wb05::RADIO_REG_REG
@@ -565,8 +565,8 @@ using radio_reg_rxadc_ana_usr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"rxadc_delaytrim_q_tst_sel", bool, 7, 7>,
-               groov::field<"rxadc_delaytrim_i_tst_sel", bool, 6, 6>,
+               groov::field<"rxadc_delaytrim_q_tst_sel", common::bit_value, 7, 7>,
+               groov::field<"rxadc_delaytrim_i_tst_sel", common::bit_value, 6, 6>,
                groov::field<"rfd_rxadc_delaytrim_q", std::uint8_t, 5, 3>,
                groov::field<"rfd_rxadc_delaytrim_i", std::uint8_t, 2, 0>>;
 

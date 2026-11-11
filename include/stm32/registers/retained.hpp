@@ -37,7 +37,7 @@ using retained_rrm_cmdlist_ptr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"cmdlist_ptr_valid", bool, 31, 31>,
+               groov::field<"cmdlist_ptr_valid", common::bit_value, 31, 31>,
                groov::field<"reserved0", std::uint16_t, 30, 16, common::access::ro>,
                groov::field<"cmdlist_ptr_offset", std::uint16_t, 15, 0>>;
 

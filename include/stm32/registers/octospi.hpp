@@ -47,23 +47,23 @@ using octospi_ccr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"sioo", bool, 31, 31>,
+               groov::field<"sioo", common::bit_value, 31, 31>,
                groov::field<"reserved4", bool, 30, 30, common::access::ro>,
-               groov::field<"dqse", bool, 29, 29>,
+               groov::field<"dqse", common::bit_value, 29, 29>,
                groov::field<"reserved3", bool, 28, 28, common::access::ro>,
-               groov::field<"ddtr", bool, 27, 27>,
+               groov::field<"ddtr", common::bit_value, 27, 27>,
                groov::field<"dmode", std::uint8_t, 26, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
                groov::field<"absize", std::uint8_t, 21, 20>,
-               groov::field<"abdtr", bool, 19, 19>,
+               groov::field<"abdtr", common::bit_value, 19, 19>,
                groov::field<"abmode", std::uint8_t, 18, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"adsize", std::uint8_t, 13, 12>,
-               groov::field<"addtr", bool, 11, 11>,
+               groov::field<"addtr", common::bit_value, 11, 11>,
                groov::field<"admode", std::uint8_t, 10, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
                groov::field<"isize", std::uint8_t, 5, 4>,
-               groov::field<"idtr", bool, 3, 3>,
+               groov::field<"idtr", common::bit_value, 3, 3>,
                groov::field<"imode", std::uint8_t, 2, 0>>;
 
 // CCR: stm32u535::OCTOSPI1, stm32u535::SEC_OCTOSPI1, stm32u545::OCTOSPI1 and 1 more
@@ -75,22 +75,22 @@ using octospi_ccr_v1_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"sioo", bool, 31, 31>,
+               groov::field<"sioo", common::bit_value, 31, 31>,
                groov::field<"reserved4", bool, 30, 30, common::access::ro>,
-               groov::field<"dqse", bool, 29, 29>,
+               groov::field<"dqse", common::bit_value, 29, 29>,
                groov::field<"reserved3", bool, 28, 28, common::access::ro>,
-               groov::field<"ddtr", bool, 27, 27>,
+               groov::field<"ddtr", common::bit_value, 27, 27>,
                groov::field<"dmode", std::uint8_t, 26, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
                groov::field<"absize", std::uint8_t, 21, 20>,
-               groov::field<"abdtr", bool, 19, 19>,
+               groov::field<"abdtr", common::bit_value, 19, 19>,
                groov::field<"abmode", std::uint8_t, 18, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 12, common::access::ro>,
-               groov::field<"addtr", bool, 11, 11>,
+               groov::field<"addtr", common::bit_value, 11, 11>,
                groov::field<"admode", std::uint8_t, 10, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
                groov::field<"isize", std::uint8_t, 5, 4>,
-               groov::field<"idtr", bool, 3, 3>,
+               groov::field<"idtr", common::bit_value, 3, 3>,
                groov::field<"imode", std::uint8_t, 2, 0>>;
 
 // CR: stm32h723::OCTOSPI1, stm32h723::OCTOSPI2, stm32h725::OCTOSPI1 and 71 more
@@ -105,8 +105,8 @@ using octospi_cr_v0_tt =
                groov::field<"reserved4", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"fmode", std::uint8_t, 29, 28>,
                groov::field<"reserved3", std::uint8_t, 27, 24, common::access::ro>,
-               groov::field<"pmm", bool, 23, 23>,
-               groov::field<"apms", bool, 22, 22>,
+               groov::field<"pmm", common::bit_value, 23, 23>,
+               groov::field<"apms", common::bit_value, 22, 22>,
                groov::field<"reserved2", bool, 21, 21, common::access::ro>,
                groov::field<"toie", common::bit_enable, 20, 20>,
                groov::field<"smie", common::bit_enable, 19, 19>,
@@ -115,12 +115,12 @@ using octospi_cr_v0_tt =
                groov::field<"teie", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 13, common::access::ro>,
                groov::field<"fthres", std::uint8_t, 12, 8>,
-               groov::field<"fsel", bool, 7, 7>,
-               groov::field<"dqm", bool, 6, 6>,
+               groov::field<"fsel", common::bit_value, 7, 7>,
+               groov::field<"dqm", common::bit_value, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 4, common::access::ro>,
                groov::field<"tcen", common::bit_enable, 3, 3>,
                groov::field<"dmaen", common::bit_enable, 2, 2>,
-               groov::field<"abort", bool, 1, 1>,
+               groov::field<"abort", common::bit_value, 1, 1>,
                groov::field<"en", common::bit_enable, 0, 0>>;
 
 // CR: stm32u575::OCTOSPIM, stm32u575::SEC_OCTOSPIM, stm32u585::OCTOSPIM and 13 more
@@ -153,10 +153,10 @@ using octospi_dcr1_v0_tt =
                groov::field<"reserved2", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"csht", std::uint8_t, 13, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"dlybyp", bool, 3, 3>,
+               groov::field<"dlybyp", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"frck", bool, 1, 1>,
-               groov::field<"ckmode", common::bit_enable, 0, 0>>;
+               groov::field<"frck", common::bit_value, 1, 1>,
+               groov::field<"ckmode", common::bit_value, 0, 0>>;
 
 // DCR1: stm32h7a3::OCTOSPI2, stm32h7a3::OCTOSPI1, stm32h7b0::OCTOSPI2 and 17 more
 template <stdx::ct_string name,
@@ -174,8 +174,8 @@ using octospi_dcr1_v1_tt =
                groov::field<"reserved1", std::uint8_t, 15, 11, common::access::ro>,
                groov::field<"csht", std::uint8_t, 10, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
-               groov::field<"frck", bool, 1, 1>,
-               groov::field<"ckmode", common::bit_enable, 0, 0>>;
+               groov::field<"frck", common::bit_value, 1, 1>,
+               groov::field<"ckmode", common::bit_value, 0, 0>>;
 
 // DCR1: stm32l552::OCTOSPI1, stm32l552::SEC_OCTOSPI1, stm32l562::OCTOSPI1 and 1 more
 template <stdx::ct_string name,
@@ -193,10 +193,10 @@ using octospi_dcr1_v2_tt =
                groov::field<"reserved2", std::uint8_t, 15, 11, common::access::ro>,
                groov::field<"csht", std::uint8_t, 10, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"dlybyp", bool, 3, 3>,
+               groov::field<"dlybyp", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"frck", bool, 1, 1>,
-               groov::field<"ckmode", common::bit_enable, 0, 0>>;
+               groov::field<"frck", common::bit_value, 1, 1>,
+               groov::field<"ckmode", common::bit_value, 0, 0>>;
 
 // DCR2: stm32h723::OCTOSPI1, stm32h723::OCTOSPI2, stm32h725::OCTOSPI1 and 69 more
 template <stdx::ct_string name,
@@ -309,8 +309,8 @@ using octospi_hlcr_v0_tt =
                groov::field<"trwr", std::uint8_t, 23, 16>,
                groov::field<"tacc", std::uint8_t, 15, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
-               groov::field<"wzl", bool, 1, 1>,
-               groov::field<"lm", bool, 0, 0>>;
+               groov::field<"wzl", common::bit_value, 1, 1>,
+               groov::field<"lm", common::bit_value, 0, 0>>;
 
 // HWCFGR: stm32l4p5::OCTOSPI1, stm32l4p5::OCTOSPI2, stm32l4q5::OCTOSPI1 and 11 more
 template <stdx::ct_string name,
@@ -383,13 +383,13 @@ using octospi_octospi1_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved5", bool, 31, 31, common::access::ro>,
-               groov::field<"msel", bool, 30, 30>,
+               groov::field<"msel", common::bit_value, 30, 30>,
                groov::field<"fmode", std::uint8_t, 29, 28>,
                groov::field<"reserved4", std::uint8_t, 27, 26, common::access::ro>,
-               groov::field<"nopref", bool, 25, 25>,
-               groov::field<"cssel", bool, 24, 24>,
-               groov::field<"pmm", bool, 23, 23>,
-               groov::field<"apms", bool, 22, 22>,
+               groov::field<"nopref", common::bit_value, 25, 25>,
+               groov::field<"cssel", common::bit_value, 24, 24>,
+               groov::field<"pmm", common::bit_value, 23, 23>,
+               groov::field<"apms", common::bit_value, 22, 22>,
                groov::field<"reserved3", bool, 21, 21, common::access::ro>,
                groov::field<"toie", common::bit_enable, 20, 20>,
                groov::field<"smie", common::bit_enable, 19, 19>,
@@ -399,11 +399,11 @@ using octospi_octospi1_cr_v0_tt =
                groov::field<"reserved2", std::uint8_t, 15, 13, common::access::ro>,
                groov::field<"fthres", std::uint8_t, 12, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
-               groov::field<"dmm", bool, 6, 6>,
+               groov::field<"dmm", common::bit_value, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 4, common::access::ro>,
                groov::field<"tcen", common::bit_enable, 3, 3>,
                groov::field<"dmaen", common::bit_enable, 2, 2>,
-               groov::field<"abort", bool, 1, 1>,
+               groov::field<"abort", common::bit_value, 1, 1>,
                groov::field<"en", common::bit_enable, 0, 0>>;
 
 // OCTOSPI1_DCR1: stm32h5e4::OCTOSPI1, stm32h5e4::OCTOSPI1_S, stm32h5e4::OCTOSPI2 and 13 more
@@ -418,15 +418,15 @@ using octospi_octospi1_dcr1_v0_tt =
                groov::field<"reserved4", std::uint8_t, 31, 27, common::access::ro>,
                groov::field<"mtyp", std::uint8_t, 26, 24>,
                groov::field<"reserved3", std::uint8_t, 23, 22, common::access::ro>,
-               groov::field<"extendmem", bool, 21, 21>,
+               groov::field<"extendmem", common::bit_value, 21, 21>,
                groov::field<"devsize", std::uint8_t, 20, 16>,
                groov::field<"reserved2", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"csht", std::uint8_t, 13, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"dlybyp", bool, 3, 3>,
+               groov::field<"dlybyp", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"frck", bool, 1, 1>,
-               groov::field<"ckmode", common::bit_enable, 0, 0>>;
+               groov::field<"frck", common::bit_value, 1, 1>,
+               groov::field<"ckmode", common::bit_value, 0, 0>>;
 
 // OCTOSPI1_DCR3: stm32h5e4::OCTOSPI1, stm32h5e4::OCTOSPI1_S, stm32h5e4::OCTOSPI2 and 13 more
 template <stdx::ct_string name,
@@ -474,21 +474,21 @@ using octospi_octospi_ccr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 30, common::access::ro>,
-               groov::field<"dqse", bool, 29, 29>,
+               groov::field<"dqse", common::bit_value, 29, 29>,
                groov::field<"reserved3", bool, 28, 28, common::access::ro>,
-               groov::field<"ddtr", bool, 27, 27>,
+               groov::field<"ddtr", common::bit_value, 27, 27>,
                groov::field<"dmode", std::uint8_t, 26, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
                groov::field<"absize", std::uint8_t, 21, 20>,
-               groov::field<"abdtr", bool, 19, 19>,
+               groov::field<"abdtr", common::bit_value, 19, 19>,
                groov::field<"abmode", std::uint8_t, 18, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"adsize", std::uint8_t, 13, 12>,
-               groov::field<"addtr", bool, 11, 11>,
+               groov::field<"addtr", common::bit_value, 11, 11>,
                groov::field<"admode", std::uint8_t, 10, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
                groov::field<"isize", std::uint8_t, 5, 4>,
-               groov::field<"idtr", bool, 3, 3>,
+               groov::field<"idtr", common::bit_value, 3, 3>,
                groov::field<"imode", std::uint8_t, 2, 0>>;
 
 // OCTOSPI_CCR: stm32u375::OCTOSPI, stm32u375::SEC_OCTOSPI, stm32u385::OCTOSPI and 1 more
@@ -500,23 +500,23 @@ using octospi_octospi_ccr_v1_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"sioo", bool, 31, 31>,
+               groov::field<"sioo", common::bit_value, 31, 31>,
                groov::field<"reserved4", bool, 30, 30, common::access::ro>,
-               groov::field<"dqse", bool, 29, 29>,
+               groov::field<"dqse", common::bit_value, 29, 29>,
                groov::field<"reserved3", bool, 28, 28, common::access::ro>,
-               groov::field<"ddtr", bool, 27, 27>,
+               groov::field<"ddtr", common::bit_value, 27, 27>,
                groov::field<"dmode", std::uint8_t, 26, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
                groov::field<"absize", std::uint8_t, 21, 20>,
-               groov::field<"abdtr", bool, 19, 19>,
+               groov::field<"abdtr", common::bit_value, 19, 19>,
                groov::field<"abmode", std::uint8_t, 18, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"adsize", std::uint8_t, 13, 12>,
-               groov::field<"addtr", bool, 11, 11>,
+               groov::field<"addtr", common::bit_value, 11, 11>,
                groov::field<"admode", std::uint8_t, 10, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
                groov::field<"isize", std::uint8_t, 5, 4>,
-               groov::field<"idtr", bool, 3, 3>,
+               groov::field<"idtr", common::bit_value, 3, 3>,
                groov::field<"imode", std::uint8_t, 2, 0>>;
 
 // OCTOSPI_CR: stm32h523::OCTOSPI, stm32h523::OCTOSPI_S, stm32h533::OCTOSPI and 5 more
@@ -531,8 +531,8 @@ using octospi_octospi_cr_v0_tt =
                groov::field<"reserved4", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"fmode", std::uint8_t, 29, 28>,
                groov::field<"reserved3", std::uint8_t, 27, 24, common::access::ro>,
-               groov::field<"pmm", bool, 23, 23>,
-               groov::field<"apms", bool, 22, 22>,
+               groov::field<"pmm", common::bit_value, 23, 23>,
+               groov::field<"apms", common::bit_value, 22, 22>,
                groov::field<"reserved2", bool, 21, 21, common::access::ro>,
                groov::field<"toie", common::bit_enable, 20, 20>,
                groov::field<"smie", common::bit_enable, 19, 19>,
@@ -541,12 +541,12 @@ using octospi_octospi_cr_v0_tt =
                groov::field<"teie", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 13, common::access::ro>,
                groov::field<"fthres", std::uint8_t, 12, 8>,
-               groov::field<"msel", bool, 7, 7>,
-               groov::field<"dmm", bool, 6, 6>,
+               groov::field<"msel", common::bit_value, 7, 7>,
+               groov::field<"dmm", common::bit_value, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 4, common::access::ro>,
                groov::field<"tcen", common::bit_enable, 3, 3>,
                groov::field<"dmaen", common::bit_enable, 2, 2>,
-               groov::field<"abort", bool, 1, 1>,
+               groov::field<"abort", common::bit_value, 1, 1>,
                groov::field<"en", common::bit_enable, 0, 0>>;
 
 // OCTOSPI_CR: stm32h562::OCTOSPI, stm32h562::SEC_OCTOSPI, stm32h563::OCTOSPI and 3 more
@@ -561,8 +561,8 @@ using octospi_octospi_cr_v1_tt =
                groov::field<"reserved4", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"fmode", std::uint8_t, 29, 28>,
                groov::field<"reserved3", std::uint8_t, 27, 24, common::access::ro>,
-               groov::field<"pmm", bool, 23, 23>,
-               groov::field<"apms", bool, 22, 22>,
+               groov::field<"pmm", common::bit_value, 23, 23>,
+               groov::field<"apms", common::bit_value, 22, 22>,
                groov::field<"reserved2", bool, 21, 21, common::access::ro>,
                groov::field<"toie", common::bit_enable, 20, 20>,
                groov::field<"smie", common::bit_enable, 19, 19>,
@@ -571,12 +571,12 @@ using octospi_octospi_cr_v1_tt =
                groov::field<"teie", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 13, common::access::ro>,
                groov::field<"fthres", std::uint8_t, 12, 8>,
-               groov::field<"fsel", bool, 7, 7>,
-               groov::field<"dmm", bool, 6, 6>,
+               groov::field<"fsel", common::bit_value, 7, 7>,
+               groov::field<"dmm", common::bit_value, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 4, common::access::ro>,
                groov::field<"tcen", common::bit_enable, 3, 3>,
                groov::field<"dmaen", common::bit_enable, 2, 2>,
-               groov::field<"abort", bool, 1, 1>,
+               groov::field<"abort", common::bit_value, 1, 1>,
                groov::field<"en", common::bit_enable, 0, 0>>;
 
 // OCTOSPI_DCR1: stm32h523::OCTOSPI, stm32h523::OCTOSPI_S, stm32h533::OCTOSPI and 11 more
@@ -595,10 +595,10 @@ using octospi_octospi_dcr1_v0_tt =
                groov::field<"reserved2", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"csht", std::uint8_t, 13, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"dlybyp", bool, 3, 3>,
+               groov::field<"dlybyp", common::bit_value, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"frck", bool, 1, 1>,
-               groov::field<"ckmode", common::bit_enable, 0, 0>>;
+               groov::field<"frck", common::bit_value, 1, 1>,
+               groov::field<"ckmode", common::bit_value, 0, 0>>;
 
 // OCTOSPI_DCR2: stm32h523::OCTOSPI, stm32h523::OCTOSPI_S, stm32h533::OCTOSPI and 27 more
 template <stdx::ct_string name,
@@ -670,11 +670,11 @@ using octospi_octospi_fcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"ctof", bool, 4, 4, common::access::w1c>,
-               groov::field<"csmf", bool, 3, 3, common::access::w1c>,
+               groov::field<"ctof", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"csmf", common::bit_flag, 3, 3, common::access::w1c>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"ctcf", bool, 1, 1, common::access::w1c>,
-               groov::field<"ctef", bool, 0, 0, common::access::w1c>>;
+               groov::field<"ctcf", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"ctef", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // OCTOSPI_FCR: stm32h562::OCTOSPI, stm32h562::SEC_OCTOSPI, stm32h563::OCTOSPI and 3 more
 template <stdx::ct_string name,
@@ -686,11 +686,11 @@ using octospi_octospi_fcr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"ctof", bool, 4, 4, common::access::w1c>,
-               groov::field<"csmf", bool, 3, 3, common::access::w1c>,
+               groov::field<"ctof", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"csmf", common::bit_flag, 3, 3, common::access::w1c>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
-               groov::field<"ctcf", bool, 1, 1, common::access::w1c>,
-               groov::field<"ctef", bool, 0, 0, common::access::w1c>>;
+               groov::field<"ctcf", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"ctef", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // OCTOSPI_HLCR: stm32h523::OCTOSPI, stm32h523::OCTOSPI_S, stm32h533::OCTOSPI and 27 more
 template <stdx::ct_string name,
@@ -705,8 +705,8 @@ using octospi_octospi_hlcr_v0_tt =
                groov::field<"trwr", std::uint8_t, 23, 16>,
                groov::field<"tacc", std::uint8_t, 15, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
-               groov::field<"wzl", bool, 1, 1>,
-               groov::field<"lm", bool, 0, 0>>;
+               groov::field<"wzl", common::bit_value, 1, 1>,
+               groov::field<"lm", common::bit_value, 0, 0>>;
 
 // OCTOSPI_IR: stm32h523::OCTOSPI, stm32h523::OCTOSPI_S, stm32h533::OCTOSPI and 39 more
 template <stdx::ct_string name,
@@ -777,12 +777,12 @@ using octospi_octospi_sr_v0_tt =
                groov::field<"reserved1", std::uint32_t, 31, 14>,
                groov::field<"flevel", std::uint8_t, 13, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6>,
-               groov::field<"busy", bool, 5, 5>,
-               groov::field<"tof", bool, 4, 4>,
-               groov::field<"smf", bool, 3, 3>,
-               groov::field<"ftf", bool, 2, 2>,
-               groov::field<"tcf", bool, 1, 1>,
-               groov::field<"tef", bool, 0, 0>>;
+               groov::field<"busy", common::bit_flag, 5, 5>,
+               groov::field<"tof", common::bit_flag, 4, 4>,
+               groov::field<"smf", common::bit_flag, 3, 3>,
+               groov::field<"ftf", common::bit_flag, 2, 2>,
+               groov::field<"tcf", common::bit_flag, 1, 1>,
+               groov::field<"tef", common::bit_flag, 0, 0>>;
 
 // OCTOSPI_SR: stm32h562::OCTOSPI, stm32h562::SEC_OCTOSPI, stm32h563::OCTOSPI and 3 more
 template <stdx::ct_string name,
@@ -796,12 +796,12 @@ using octospi_octospi_sr_v1_tt =
                groov::field<"reserved1", std::uint32_t, 31, 14, common::access::ro>,
                groov::field<"flevel", std::uint8_t, 13, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"busy", bool, 5, 5, common::access::ro>,
-               groov::field<"tof", bool, 4, 4, common::access::ro>,
-               groov::field<"smf", bool, 3, 3, common::access::ro>,
-               groov::field<"ftf", bool, 2, 2, common::access::ro>,
-               groov::field<"tcf", bool, 1, 1, common::access::ro>,
-               groov::field<"tef", bool, 0, 0, common::access::ro>>;
+               groov::field<"busy", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"tof", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"smf", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"ftf", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"tcf", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"tef", common::bit_flag, 0, 0, common::access::ro>>;
 
 // OCTOSPI_TCR: stm32h523::OCTOSPI, stm32h523::OCTOSPI_S, stm32h533::OCTOSPI and 27 more
 template <stdx::ct_string name,
@@ -813,9 +813,9 @@ using octospi_octospi_tcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", bool, 31, 31, common::access::ro>,
-               groov::field<"sshift", bool, 30, 30>,
+               groov::field<"sshift", common::bit_value, 30, 30>,
                groov::field<"reserved1", bool, 29, 29, common::access::ro>,
-               groov::field<"dhqc", bool, 28, 28>,
+               groov::field<"dhqc", common::bit_value, 28, 28>,
                groov::field<"reserved0", std::uint32_t, 27, 5, common::access::ro>,
                groov::field<"dcyc", std::uint8_t, 4, 0>>;
 
@@ -847,13 +847,13 @@ using octospi_p1cr_v0_tt =
                groov::field<"iolsrc", std::uint8_t, 18, 17>,
                groov::field<"iolen", common::bit_enable, 16, 16>,
                groov::field<"reserved2", std::uint8_t, 15, 10, common::access::ro>,
-               groov::field<"ncssrc", bool, 9, 9>,
+               groov::field<"ncssrc", common::bit_value, 9, 9>,
                groov::field<"ncsen", common::bit_enable, 8, 8>,
                groov::field<"reserved1", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"dqssrc", bool, 5, 5>,
+               groov::field<"dqssrc", common::bit_value, 5, 5>,
                groov::field<"dqsen", common::bit_enable, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
-               groov::field<"clksrc", bool, 1, 1>,
+               groov::field<"clksrc", common::bit_value, 1, 1>,
                groov::field<"clken", common::bit_enable, 0, 0>>;
 
 // PIR: stm32h723::OCTOSPI1, stm32h723::OCTOSPI2, stm32h725::OCTOSPI1 and 71 more
@@ -902,12 +902,12 @@ using octospi_sr_v0_tt =
                groov::field<"reserved1", std::uint32_t, 31, 14>,
                groov::field<"flevel", std::uint8_t, 13, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6>,
-               groov::field<"busy", bool, 5, 5>,
-               groov::field<"tof", bool, 4, 4>,
-               groov::field<"smf", bool, 3, 3>,
-               groov::field<"ftf", bool, 2, 2>,
-               groov::field<"tcf", bool, 1, 1>,
-               groov::field<"tef", bool, 0, 0>>;
+               groov::field<"busy", common::bit_flag, 5, 5>,
+               groov::field<"tof", common::bit_flag, 4, 4>,
+               groov::field<"smf", common::bit_flag, 3, 3>,
+               groov::field<"ftf", common::bit_flag, 2, 2>,
+               groov::field<"tcf", common::bit_flag, 1, 1>,
+               groov::field<"tef", common::bit_flag, 0, 0>>;
 
 // SR: stm32l4p5::OCTOSPI1, stm32l4p5::OCTOSPI2, stm32l4q5::OCTOSPI1 and 15 more
 template <stdx::ct_string name,
@@ -921,12 +921,12 @@ using octospi_sr_v1_tt =
                groov::field<"reserved1", std::uint32_t, 31, 14, common::access::ro>,
                groov::field<"flevel", std::uint8_t, 13, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"busy", bool, 5, 5>,
-               groov::field<"tof", bool, 4, 4>,
-               groov::field<"smf", bool, 3, 3>,
-               groov::field<"ftf", bool, 2, 2>,
-               groov::field<"tcf", bool, 1, 1>,
-               groov::field<"tef", bool, 0, 0>>;
+               groov::field<"busy", common::bit_flag, 5, 5>,
+               groov::field<"tof", common::bit_flag, 4, 4>,
+               groov::field<"smf", common::bit_flag, 3, 3>,
+               groov::field<"ftf", common::bit_flag, 2, 2>,
+               groov::field<"tcf", common::bit_flag, 1, 1>,
+               groov::field<"tef", common::bit_flag, 0, 0>>;
 
 // TCR: stm32h723::OCTOSPI1, stm32h723::OCTOSPI2, stm32h725::OCTOSPI1 and 71 more
 template <stdx::ct_string name,
@@ -938,9 +938,9 @@ using octospi_tcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", bool, 31, 31, common::access::ro>,
-               groov::field<"sshift", bool, 30, 30>,
+               groov::field<"sshift", common::bit_value, 30, 30>,
                groov::field<"reserved1", bool, 29, 29, common::access::ro>,
-               groov::field<"dhqc", bool, 28, 28>,
+               groov::field<"dhqc", common::bit_value, 28, 28>,
                groov::field<"reserved0", std::uint32_t, 27, 5, common::access::ro>,
                groov::field<"dcyc", std::uint8_t, 4, 0>>;
 
@@ -966,21 +966,21 @@ using octospi_wccr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 30, common::access::ro>,
-               groov::field<"dqse", bool, 29, 29>,
+               groov::field<"dqse", common::bit_value, 29, 29>,
                groov::field<"reserved3", bool, 28, 28, common::access::ro>,
-               groov::field<"ddtr", bool, 27, 27>,
+               groov::field<"ddtr", common::bit_value, 27, 27>,
                groov::field<"dmode", std::uint8_t, 26, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
                groov::field<"absize", std::uint8_t, 21, 20>,
-               groov::field<"abdtr", bool, 19, 19>,
+               groov::field<"abdtr", common::bit_value, 19, 19>,
                groov::field<"abmode", std::uint8_t, 18, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"adsize", std::uint8_t, 13, 12>,
-               groov::field<"addtr", bool, 11, 11>,
+               groov::field<"addtr", common::bit_value, 11, 11>,
                groov::field<"admode", std::uint8_t, 10, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 4, common::access::ro>,
-               groov::field<"isize", bool, 3, 3>,
-               groov::field<"idtr", bool, 2, 2>,
+               groov::field<"isize", common::bit_value, 3, 3>,
+               groov::field<"idtr", common::bit_value, 2, 2>,
                groov::field<"imode", std::uint8_t, 1, 0>>;
 
 // WPCCR: stm32h723::OCTOSPI1, stm32h723::OCTOSPI2, stm32h725::OCTOSPI1 and 53 more
@@ -993,21 +993,21 @@ using octospi_wpccr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 30, common::access::ro>,
-               groov::field<"dqse", bool, 29, 29>,
+               groov::field<"dqse", common::bit_value, 29, 29>,
                groov::field<"reserved3", bool, 28, 28, common::access::ro>,
-               groov::field<"ddtr", bool, 27, 27>,
+               groov::field<"ddtr", common::bit_value, 27, 27>,
                groov::field<"dmode", std::uint8_t, 26, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
                groov::field<"absize", std::uint8_t, 21, 20>,
-               groov::field<"abdtr", bool, 19, 19>,
+               groov::field<"abdtr", common::bit_value, 19, 19>,
                groov::field<"abmode", std::uint8_t, 18, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"adsize", std::uint8_t, 13, 12>,
-               groov::field<"addtr", bool, 11, 11>,
+               groov::field<"addtr", common::bit_value, 11, 11>,
                groov::field<"admode", std::uint8_t, 10, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
                groov::field<"isize", std::uint8_t, 5, 4>,
-               groov::field<"idtr", bool, 3, 3>,
+               groov::field<"idtr", common::bit_value, 3, 3>,
                groov::field<"imode", std::uint8_t, 2, 0>>;
 
 // WPCCR: stm32u535::OCTOSPI1, stm32u535::SEC_OCTOSPI1, stm32u545::OCTOSPI1 and 1 more
@@ -1020,20 +1020,20 @@ using octospi_wpccr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 30, common::access::ro>,
-               groov::field<"dqse", bool, 29, 29>,
+               groov::field<"dqse", common::bit_value, 29, 29>,
                groov::field<"reserved3", bool, 28, 28, common::access::ro>,
-               groov::field<"ddtr", bool, 27, 27>,
+               groov::field<"ddtr", common::bit_value, 27, 27>,
                groov::field<"dmode", std::uint8_t, 26, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
                groov::field<"absize", std::uint8_t, 21, 20>,
-               groov::field<"abdtr", bool, 19, 19>,
+               groov::field<"abdtr", common::bit_value, 19, 19>,
                groov::field<"abmode", std::uint8_t, 18, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 12, common::access::ro>,
-               groov::field<"addtr", bool, 11, 11>,
+               groov::field<"addtr", common::bit_value, 11, 11>,
                groov::field<"admode", std::uint8_t, 10, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
                groov::field<"isize", std::uint8_t, 5, 4>,
-               groov::field<"idtr", bool, 3, 3>,
+               groov::field<"idtr", common::bit_value, 3, 3>,
                groov::field<"imode", std::uint8_t, 2, 0>>;
 
 // WTCR: stm32h723::OCTOSPI1, stm32h723::OCTOSPI2, stm32h725::OCTOSPI1 and 71 more

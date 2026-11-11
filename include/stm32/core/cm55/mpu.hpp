@@ -22,7 +22,7 @@ using type_tt =
                groov::field<"iregion", std::uint8_t, 23, 16>,
                groov::field<"dregion", std::uint8_t, 15, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-               groov::field<"separate", bool, 0, 0>>;
+               groov::field<"separate", common::bit_flag, 0, 0>>;
 
 template <stdx::ct_string Name,
           std::uint32_t   Baseaddress,
@@ -59,7 +59,7 @@ using rbar_tt =
                groov::field<"base", std::uint32_t, 31, 5>,
                groov::field<"sh", std::uint8_t, 4, 3>,
                groov::field<"ap", std::uint8_t, 2, 1>,
-               groov::field<"xn", bool, 0, 0>>;
+               groov::field<"xn", common::bit_value, 0, 0>>;
 
 template <stdx::ct_string Name,
           std::uint32_t   Baseaddress,
@@ -70,7 +70,7 @@ using rlar_tt =
              static_cast<std::uintptr_t>(Baseaddress + Offset),
              common::access::rw,
                groov::field<"limit", std::uint32_t, 31, 5>,
-               groov::field<"pxn", bool, 4, 4>,
+               groov::field<"pxn", common::bit_value, 4, 4>,
                groov::field<"attrindx", std::uint8_t, 3, 1>,
                groov::field<"en", common::bit_enable, 0, 0>>;
 

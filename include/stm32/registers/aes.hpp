@@ -17,17 +17,17 @@ using aes_aes_cr_v0_tt =
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
                groov::field<"reserved2", bool, 19, 19, common::access::ro>,
-               groov::field<"keysize", bool, 18, 18>,
+               groov::field<"keysize", common::bit_value, 18, 18>,
                groov::field<"reserved1", bool, 17, 17, common::access::ro>,
-               groov::field<"chmod2", bool, 16, 16>,
+               groov::field<"chmod2", common::bit_value, 16, 16>,
                groov::field<"reserved0", bool, 15, 15, common::access::ro>,
                groov::field<"gcmph", std::uint8_t, 14, 13>,
                groov::field<"dmaouten", common::bit_enable, 12, 12>,
                groov::field<"dmainen", common::bit_enable, 11, 11>,
                groov::field<"errie", common::bit_enable, 10, 10>,
                groov::field<"ccfie", common::bit_enable, 9, 9>,
-               groov::field<"errc", bool, 8, 8>,
-               groov::field<"ccfc", bool, 7, 7>,
+               groov::field<"errc", common::bit_value, 8, 8>,
+               groov::field<"ccfc", common::bit_value, 7, 7>,
                groov::field<"chmod1", std::uint8_t, 6, 5>,
                groov::field<"mode", std::uint8_t, 4, 3>,
                groov::field<"datatype", std::uint8_t, 2, 1>,
@@ -47,9 +47,9 @@ using aes_aes_cr_v1_tt =
                groov::field<"kmod", std::uint8_t, 25, 24>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
                groov::field<"reserved3", bool, 19, 19, common::access::ro>,
-               groov::field<"keysize", bool, 18, 18>,
+               groov::field<"keysize", common::bit_value, 18, 18>,
                groov::field<"reserved2", bool, 17, 17, common::access::ro>,
-               groov::field<"chmod_1", bool, 16, 16>,
+               groov::field<"chmod_1", common::bit_value, 16, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"gcmph", std::uint8_t, 14, 13>,
                groov::field<"dmaouten", common::bit_enable, 12, 12>,
@@ -74,9 +74,9 @@ using aes_aes_cr_v2_tt =
                groov::field<"kmod", std::uint8_t, 25, 24>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
                groov::field<"reserved3", bool, 19, 19, common::access::ro>,
-               groov::field<"keysize", bool, 18, 18>,
+               groov::field<"keysize", common::bit_value, 18, 18>,
                groov::field<"reserved2", bool, 17, 17, common::access::ro>,
-               groov::field<"chmod2", bool, 16, 16>,
+               groov::field<"chmod2", common::bit_value, 16, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"gcmph", std::uint8_t, 14, 13>,
                groov::field<"dmaouten", common::bit_enable, 12, 12>,
@@ -100,9 +100,9 @@ using aes_aes_cr_v3_tt =
                groov::field<"reserved4", std::uint8_t, 30, 24, common::access::ro>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
                groov::field<"reserved3", bool, 19, 19, common::access::ro>,
-               groov::field<"keysize", bool, 18, 18>,
+               groov::field<"keysize", common::bit_value, 18, 18>,
                groov::field<"reserved2", bool, 17, 17, common::access::ro>,
-               groov::field<"chmod_1", bool, 16, 16>,
+               groov::field<"chmod_1", common::bit_value, 16, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"gcmph", std::uint8_t, 14, 13>,
                groov::field<"dmaouten", common::bit_enable, 12, 12>,
@@ -125,17 +125,17 @@ using aes_aes_cr_v4_tt =
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
                groov::field<"reserved2", bool, 19, 19, common::access::ro>,
-               groov::field<"keysize", bool, 18, 18>,
+               groov::field<"keysize", common::bit_value, 18, 18>,
                groov::field<"reserved1", bool, 17, 17, common::access::ro>,
-               groov::field<"chmod_2", bool, 16, 16>,
+               groov::field<"chmod_2", common::bit_value, 16, 16>,
                groov::field<"reserved0", bool, 15, 15, common::access::ro>,
                groov::field<"gcmph", std::uint8_t, 14, 13>,
                groov::field<"dmaouten", common::bit_enable, 12, 12>,
                groov::field<"dmainen", common::bit_enable, 11, 11>,
                groov::field<"errie", common::bit_enable, 10, 10>,
                groov::field<"ccfie", common::bit_enable, 9, 9>,
-               groov::field<"errc", bool, 8, 8>,
-               groov::field<"ccfc", bool, 7, 7>,
+               groov::field<"errc", common::bit_value, 8, 8>,
+               groov::field<"ccfc", common::bit_value, 7, 7>,
                groov::field<"chmod_1_0", std::uint8_t, 6, 5>,
                groov::field<"mode", std::uint8_t, 4, 3>,
                groov::field<"datatype", std::uint8_t, 2, 1>,
@@ -228,9 +228,9 @@ using aes_aes_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"keif", bool, 2, 2, common::access::w1c>,
-               groov::field<"rweif", bool, 1, 1, common::access::w1c>,
-               groov::field<"ccf", bool, 0, 0, common::access::w1c>>;
+               groov::field<"keif", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"rweif", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"ccf", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // AES_ICR: stm32h573::AES, stm32h573::SEC_AES, stm32u083::AES and 7 more
 template <stdx::ct_string name,
@@ -242,9 +242,9 @@ using aes_aes_icr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"keif", bool, 2, 2, common::access::w1c>,
-               groov::field<"rweif", bool, 1, 1, common::access::w1c>,
-               groov::field<"ccf", bool, 0, 0, common::access::w1c>>;
+               groov::field<"keif", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"rweif", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"ccf", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // AES_IER: stm32h533::AES, stm32h533::AES_S, stm32h573::AES and 19 more
 template <stdx::ct_string name,
@@ -270,9 +270,9 @@ using aes_aes_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
-               groov::field<"keif", bool, 2, 2>,
-               groov::field<"rweif", bool, 1, 1>,
-               groov::field<"ccf", bool, 0, 0>>;
+               groov::field<"keif", common::bit_flag, 2, 2>,
+               groov::field<"rweif", common::bit_flag, 1, 1>,
+               groov::field<"ccf", common::bit_flag, 0, 0>>;
 
 // AES_ISR: stm32h573::AES, stm32h573::SEC_AES, stm32u083::AES and 7 more
 template <stdx::ct_string name,
@@ -284,9 +284,9 @@ using aes_aes_isr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"keif", bool, 2, 2, common::access::ro>,
-               groov::field<"rweif", bool, 1, 1, common::access::ro>,
-               groov::field<"ccf", bool, 0, 0, common::access::ro>>;
+               groov::field<"keif", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"rweif", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"ccf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // AES_IVR0: stm32g061::AES, stm32g0c1::AES, stm32h533::AES and 22 more
 template <stdx::ct_string name,
@@ -342,10 +342,10 @@ using aes_aes_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"busy", bool, 3, 3, common::access::ro>,
-               groov::field<"wrerr", bool, 2, 2, common::access::ro>,
-               groov::field<"rderr", bool, 1, 1, common::access::ro>,
-               groov::field<"ccf", bool, 0, 0, common::access::ro>>;
+               groov::field<"busy", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wrerr", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"rderr", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"ccf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // AES_SR: stm32h533::AES, stm32h533::AES_S, stm32h5f4::AES and 9 more
 template <stdx::ct_string name,
@@ -357,11 +357,11 @@ using aes_aes_sr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint32_t, 31, 8>,
-               groov::field<"keyvalid", bool, 7, 7>,
+               groov::field<"keyvalid", common::bit_flag, 7, 7>,
                groov::field<"reserved1", std::uint8_t, 6, 4>,
-               groov::field<"busy", bool, 3, 3>,
-               groov::field<"wrerrf", bool, 2, 2>,
-               groov::field<"rderrf", bool, 1, 1>,
+               groov::field<"busy", common::bit_flag, 3, 3>,
+               groov::field<"wrerrf", common::bit_flag, 2, 2>,
+               groov::field<"rderrf", common::bit_flag, 1, 1>,
                groov::field<"reserved0", bool, 0, 0>>;
 
 // AES_SR: stm32h573::AES, stm32h573::SEC_AES
@@ -374,12 +374,12 @@ using aes_aes_sr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"keyvalid", bool, 7, 7, common::access::ro>,
+               groov::field<"keyvalid", common::bit_flag, 7, 7, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 6, 4, common::access::ro>,
-               groov::field<"busy", bool, 3, 3, common::access::ro>,
-               groov::field<"wrerr", bool, 2, 2, common::access::ro>,
-               groov::field<"rderr", bool, 1, 1, common::access::ro>,
-               groov::field<"ccf", bool, 0, 0, common::access::ro>>;
+               groov::field<"busy", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wrerr", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"rderr", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"ccf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // AES_SR: stm32u083::AES, stm32wba50::AES, stm32wba52::AES and 5 more
 template <stdx::ct_string name,
@@ -391,11 +391,11 @@ using aes_aes_sr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"keyvalid", bool, 7, 7, common::access::ro>,
+               groov::field<"keyvalid", common::bit_flag, 7, 7, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 6, 4, common::access::ro>,
-               groov::field<"busy", bool, 3, 3, common::access::ro>,
-               groov::field<"wrerrf", bool, 2, 2, common::access::ro>,
-               groov::field<"rderrf", bool, 1, 1, common::access::ro>,
+               groov::field<"busy", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wrerrf", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"rderrf", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // AES_SR: stm32wl33::AES
@@ -408,10 +408,10 @@ using aes_aes_sr_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
-               groov::field<"busy", bool, 3, 3>,
-               groov::field<"wrerr", bool, 2, 2>,
-               groov::field<"rderr", bool, 1, 1>,
-               groov::field<"ccf", bool, 0, 0>>;
+               groov::field<"busy", common::bit_flag, 3, 3>,
+               groov::field<"wrerr", common::bit_flag, 2, 2>,
+               groov::field<"rderr", common::bit_flag, 1, 1>,
+               groov::field<"ccf", common::bit_flag, 0, 0>>;
 
 // AES_SUSP0R: stm32g061::AES, stm32g0c1::AES, stm32h533::AES and 21 more
 template <stdx::ct_string name,
@@ -438,8 +438,8 @@ using aes_cr_v0_tt =
                groov::field<"dmainen", common::bit_enable, 11, 11>,
                groov::field<"errie", common::bit_enable, 10, 10>,
                groov::field<"ccfie", common::bit_enable, 9, 9>,
-               groov::field<"errc", bool, 8, 8>,
-               groov::field<"ccfc", bool, 7, 7>,
+               groov::field<"errc", common::bit_value, 8, 8>,
+               groov::field<"ccfc", common::bit_value, 7, 7>,
                groov::field<"chmod", std::uint8_t, 6, 5>,
                groov::field<"mode", std::uint8_t, 4, 3>,
                groov::field<"datatype", std::uint8_t, 2, 1>,
@@ -455,17 +455,17 @@ using aes_cr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 19, common::access::ro>,
-               groov::field<"keysize", bool, 18, 18>,
+               groov::field<"keysize", common::bit_value, 18, 18>,
                groov::field<"reserved1", bool, 17, 17, common::access::ro>,
-               groov::field<"chmod2", bool, 16, 16>,
+               groov::field<"chmod2", common::bit_value, 16, 16>,
                groov::field<"reserved0", bool, 15, 15, common::access::ro>,
                groov::field<"gcmph", std::uint8_t, 14, 13>,
                groov::field<"dmaouten", common::bit_enable, 12, 12>,
                groov::field<"dmainen", common::bit_enable, 11, 11>,
                groov::field<"errie", common::bit_enable, 10, 10>,
                groov::field<"ccfie", common::bit_enable, 9, 9>,
-               groov::field<"errc", bool, 8, 8>,
-               groov::field<"ccfc", bool, 7, 7>,
+               groov::field<"errc", common::bit_value, 8, 8>,
+               groov::field<"ccfc", common::bit_value, 7, 7>,
                groov::field<"chmod10", std::uint8_t, 6, 5>,
                groov::field<"mode", std::uint8_t, 4, 3>,
                groov::field<"datatype", std::uint8_t, 2, 1>,
@@ -483,17 +483,17 @@ using aes_cr_v2_tt =
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
                groov::field<"reserved2", bool, 19, 19, common::access::ro>,
-               groov::field<"keysize", bool, 18, 18>,
+               groov::field<"keysize", common::bit_value, 18, 18>,
                groov::field<"reserved1", bool, 17, 17, common::access::ro>,
-               groov::field<"chmod2", bool, 16, 16>,
+               groov::field<"chmod2", common::bit_value, 16, 16>,
                groov::field<"reserved0", bool, 15, 15, common::access::ro>,
                groov::field<"gcmph", std::uint8_t, 14, 13>,
                groov::field<"dmaouten", common::bit_enable, 12, 12>,
                groov::field<"dmainen", common::bit_enable, 11, 11>,
                groov::field<"errie", common::bit_enable, 10, 10>,
                groov::field<"ccfie", common::bit_enable, 9, 9>,
-               groov::field<"errc", bool, 8, 8>,
-               groov::field<"ccfc", bool, 7, 7>,
+               groov::field<"errc", common::bit_value, 8, 8>,
+               groov::field<"ccfc", common::bit_value, 7, 7>,
                groov::field<"chmod10", std::uint8_t, 6, 5>,
                groov::field<"mode", std::uint8_t, 4, 3>,
                groov::field<"datatype", std::uint8_t, 2, 1>,
@@ -511,17 +511,17 @@ using aes_cr_v3_tt =
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
                groov::field<"reserved2", bool, 19, 19, common::access::ro>,
-               groov::field<"keysize", bool, 18, 18>,
+               groov::field<"keysize", common::bit_value, 18, 18>,
                groov::field<"reserved1", bool, 17, 17, common::access::ro>,
-               groov::field<"chmod_2", bool, 16, 16>,
+               groov::field<"chmod_2", common::bit_value, 16, 16>,
                groov::field<"reserved0", bool, 15, 15, common::access::ro>,
                groov::field<"gcmph", std::uint8_t, 14, 13>,
                groov::field<"dmaouten", common::bit_enable, 12, 12>,
                groov::field<"dmainen", common::bit_enable, 11, 11>,
                groov::field<"errie", common::bit_enable, 10, 10>,
                groov::field<"ccfie", common::bit_enable, 9, 9>,
-               groov::field<"errc", bool, 8, 8>,
-               groov::field<"ccfc", bool, 7, 7>,
+               groov::field<"errc", common::bit_value, 8, 8>,
+               groov::field<"ccfc", common::bit_value, 7, 7>,
                groov::field<"chmod", std::uint8_t, 6, 5>,
                groov::field<"mode", std::uint8_t, 4, 3>,
                groov::field<"datatype", std::uint8_t, 2, 1>,
@@ -539,17 +539,17 @@ using aes_cr_v4_tt =
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
                groov::field<"reserved2", bool, 19, 19, common::access::ro>,
-               groov::field<"keysize", bool, 18, 18>,
+               groov::field<"keysize", common::bit_value, 18, 18>,
                groov::field<"reserved1", bool, 17, 17, common::access::ro>,
-               groov::field<"chmod2", bool, 16, 16>,
+               groov::field<"chmod2", common::bit_value, 16, 16>,
                groov::field<"reserved0", bool, 15, 15, common::access::ro>,
                groov::field<"gcmph", std::uint8_t, 14, 13>,
                groov::field<"dmaouten", common::bit_enable, 12, 12>,
                groov::field<"dmainen", common::bit_enable, 11, 11>,
                groov::field<"errie", common::bit_enable, 10, 10>,
                groov::field<"ccfie", common::bit_enable, 9, 9>,
-               groov::field<"errc", bool, 8, 8>,
-               groov::field<"ccfc", bool, 7, 7>,
+               groov::field<"errc", common::bit_value, 8, 8>,
+               groov::field<"ccfc", common::bit_value, 7, 7>,
                groov::field<"chmod", std::uint8_t, 6, 5>,
                groov::field<"mode", std::uint8_t, 4, 3>,
                groov::field<"datatype", std::uint8_t, 2, 1>,
@@ -569,9 +569,9 @@ using aes_cr_v5_tt =
                groov::field<"kmod", std::uint8_t, 25, 24>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
                groov::field<"reserved3", bool, 19, 19, common::access::ro>,
-               groov::field<"keysize", bool, 18, 18>,
+               groov::field<"keysize", common::bit_value, 18, 18>,
                groov::field<"reserved2", bool, 17, 17, common::access::ro>,
-               groov::field<"chmod_2", bool, 16, 16>,
+               groov::field<"chmod_2", common::bit_value, 16, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"gcmph", std::uint8_t, 14, 13>,
                groov::field<"dmaouten", common::bit_enable, 12, 12>,
@@ -735,9 +735,9 @@ using aes_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
-               groov::field<"keif", bool, 2, 2>,
-               groov::field<"rweif", bool, 1, 1>,
-               groov::field<"ccf", bool, 0, 0>>;
+               groov::field<"keif", common::bit_flag, 2, 2>,
+               groov::field<"rweif", common::bit_flag, 1, 1>,
+               groov::field<"ccf", common::bit_flag, 0, 0>>;
 
 // ISR: stm32u585::AES, stm32u585::SEC_AES
 template <stdx::ct_string name,
@@ -749,10 +749,10 @@ using aes_isr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
-               groov::field<"rngeif", bool, 3, 3>,
-               groov::field<"keif", bool, 2, 2>,
-               groov::field<"rweif", bool, 1, 1>,
-               groov::field<"ccf", bool, 0, 0>>;
+               groov::field<"rngeif", common::bit_flag, 3, 3>,
+               groov::field<"keif", common::bit_flag, 2, 2>,
+               groov::field<"rweif", common::bit_flag, 1, 1>,
+               groov::field<"ccf", common::bit_flag, 0, 0>>;
 
 // IVR0: stm32f413::AES, stm32f423::AES, stm32f730::AES and 48 more
 template <stdx::ct_string name,
@@ -1116,9 +1116,9 @@ using aes_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
-               groov::field<"wrerr", bool, 2, 2>,
-               groov::field<"rderr", bool, 1, 1>,
-               groov::field<"ccf", bool, 0, 0>>;
+               groov::field<"wrerr", common::bit_flag, 2, 2>,
+               groov::field<"rderr", common::bit_flag, 1, 1>,
+               groov::field<"ccf", common::bit_flag, 0, 0>>;
 
 // SR: stm32f730::AES, stm32g041::AES, stm32g081::AES and 22 more
 template <stdx::ct_string name,
@@ -1130,10 +1130,10 @@ using aes_sr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
-               groov::field<"busy", bool, 3, 3>,
-               groov::field<"wrerr", bool, 2, 2>,
-               groov::field<"rderr", bool, 1, 1>,
-               groov::field<"ccf", bool, 0, 0>>;
+               groov::field<"busy", common::bit_flag, 3, 3>,
+               groov::field<"wrerr", common::bit_flag, 2, 2>,
+               groov::field<"rderr", common::bit_flag, 1, 1>,
+               groov::field<"ccf", common::bit_flag, 0, 0>>;
 
 // SR: stm32u545::AES, stm32u545::SEC_AES, stm32u585::AES and 7 more
 template <stdx::ct_string name,
@@ -1145,12 +1145,12 @@ using aes_sr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 8>,
-               groov::field<"keyvalid", bool, 7, 7>,
+               groov::field<"keyvalid", common::bit_flag, 7, 7>,
                groov::field<"reserved0", std::uint8_t, 6, 4>,
-               groov::field<"busy", bool, 3, 3>,
-               groov::field<"wrerr", bool, 2, 2>,
-               groov::field<"rderr", bool, 1, 1>,
-               groov::field<"ccf", bool, 0, 0>>;
+               groov::field<"busy", common::bit_flag, 3, 3>,
+               groov::field<"wrerr", common::bit_flag, 2, 2>,
+               groov::field<"rderr", common::bit_flag, 1, 1>,
+               groov::field<"ccf", common::bit_flag, 0, 0>>;
 
 // SUSP0R: stm32f730::AES, stm32g041::AES, stm32g081::AES and 13 more
 template <stdx::ct_string name,

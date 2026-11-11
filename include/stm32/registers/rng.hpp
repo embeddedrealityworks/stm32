@@ -29,8 +29,8 @@ using rng_cr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"byp", bool, 6, 6>,
-               groov::field<"ced", bool, 5, 5>,
+               groov::field<"byp", common::bit_value, 6, 6>,
+               groov::field<"ced", common::bit_value, 5, 5>,
                groov::field<"reserved1", bool, 4, 4, common::access::ro>,
                groov::field<"ie", common::bit_enable, 3, 3>,
                groov::field<"rngen", common::bit_enable, 2, 2>,
@@ -46,7 +46,7 @@ using rng_cr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"ced", bool, 5, 5>,
+               groov::field<"ced", common::bit_value, 5, 5>,
                groov::field<"reserved1", bool, 4, 4, common::access::ro>,
                groov::field<"ie", common::bit_enable, 3, 3>,
                groov::field<"rngen", common::bit_enable, 2, 2>,
@@ -67,11 +67,11 @@ using rng_cr_v3_tt =
                groov::field<"rng_config1", std::uint8_t, 25, 20>,
                groov::field<"clkdiv", std::uint8_t, 19, 16>,
                groov::field<"rng_config2", std::uint8_t, 15, 13>,
-               groov::field<"nistc", bool, 12, 12>,
+               groov::field<"nistc", common::bit_value, 12, 12>,
                groov::field<"rng_config3", std::uint8_t, 11, 8>,
                groov::field<"ardis", common::bit_nenable, 7, 7>,
                groov::field<"reserved2", bool, 6, 6, common::access::ro>,
-               groov::field<"ced", bool, 5, 5>,
+               groov::field<"ced", common::bit_value, 5, 5>,
                groov::field<"reserved1", bool, 4, 4, common::access::ro>,
                groov::field<"ie", common::bit_enable, 3, 3>,
                groov::field<"rngen", common::bit_enable, 2, 2>,
@@ -87,7 +87,7 @@ using rng_cr_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"byp", bool, 6, 6>,
+               groov::field<"byp", common::bit_value, 6, 6>,
                groov::field<"reserved1", std::uint8_t, 5, 4, common::access::ro>,
                groov::field<"ie", common::bit_enable, 3, 3>,
                groov::field<"rngen", common::bit_enable, 2, 2>,
@@ -114,7 +114,7 @@ using rng_rng_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"ced", bool, 5, 5>,
+               groov::field<"ced", common::bit_value, 5, 5>,
                groov::field<"reserved1", bool, 4, 4, common::access::ro>,
                groov::field<"ie", common::bit_enable, 3, 3>,
                groov::field<"rngen", common::bit_enable, 2, 2>,
@@ -135,11 +135,11 @@ using rng_rng_cr_v1_tt =
                groov::field<"rng_config1", std::uint8_t, 25, 20>,
                groov::field<"clkdiv", std::uint8_t, 19, 16>,
                groov::field<"rng_config2", std::uint8_t, 15, 13>,
-               groov::field<"nistc", bool, 12, 12>,
+               groov::field<"nistc", common::bit_value, 12, 12>,
                groov::field<"rng_config3", std::uint8_t, 11, 8>,
                groov::field<"ardis", common::bit_nenable, 7, 7>,
                groov::field<"reserved2", bool, 6, 6, common::access::ro>,
-               groov::field<"ced", bool, 5, 5>,
+               groov::field<"ced", common::bit_value, 5, 5>,
                groov::field<"reserved1", bool, 4, 4, common::access::ro>,
                groov::field<"ie", common::bit_enable, 3, 3>,
                groov::field<"rngen", common::bit_enable, 2, 2>,
@@ -160,10 +160,10 @@ using rng_rng_cr_v2_tt =
                groov::field<"rng_config1", std::uint8_t, 25, 20>,
                groov::field<"clkdiv", std::uint8_t, 19, 16>,
                groov::field<"rng_config2", std::uint8_t, 15, 13>,
-               groov::field<"nistc", bool, 12, 12>,
+               groov::field<"nistc", common::bit_value, 12, 12>,
                groov::field<"rng_config3", std::uint8_t, 11, 8>,
                groov::field<"reserved2", std::uint8_t, 7, 6, common::access::ro>,
-               groov::field<"ced", bool, 5, 5>,
+               groov::field<"ced", common::bit_value, 5, 5>,
                groov::field<"reserved1", bool, 4, 4, common::access::ro>,
                groov::field<"ie", common::bit_enable, 3, 3>,
                groov::field<"rngen", common::bit_enable, 2, 2>,
@@ -179,7 +179,7 @@ using rng_rng_cr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"tst_clk", bool, 3, 3>,
+               groov::field<"tst_clk", common::bit_value, 3, 3>,
                groov::field<"rng_dis", common::bit_nenable, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
@@ -193,7 +193,7 @@ using rng_rng_cr_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"tst_clk", bool, 3, 3>,
+               groov::field<"tst_clk", common::bit_value, 3, 3>,
                groov::field<"reserved1", bool, 2, 2, common::access::ro>,
                groov::field<"rng_dis", common::bit_nenable, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
@@ -252,7 +252,7 @@ using rng_rng_itip_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"itip", bool, 0, 0>>;
+               groov::field<"itip", common::bit_value, 0, 0>>;
 
 // RNG_NSCR: stm32h523::RNG, stm32h523::RNG_S, stm32h533::RNG and 15 more
 template <stdx::ct_string name,
@@ -295,12 +295,12 @@ using rng_rng_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"seis", bool, 6, 6, common::access::rc_w0>,
-               groov::field<"ceis", bool, 5, 5, common::access::rc_w0>,
-               groov::field<"busy", bool, 4, 4, common::access::ro>,
+               groov::field<"seis", common::bit_flag, 6, 6, common::access::rc_w0>,
+               groov::field<"ceis", common::bit_flag, 5, 5, common::access::rc_w0>,
+               groov::field<"busy", common::bit_flag, 4, 4, common::access::ro>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
-               groov::field<"secs", bool, 2, 2, common::access::ro>,
-               groov::field<"cecs", bool, 1, 1, common::access::ro>,
+               groov::field<"secs", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"cecs", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"drdy", common::bit_ready, 0, 0, common::access::ro>>;
 
 // RNG_SR: stm32wb05::RNG, stm32wl33::RNG
@@ -313,8 +313,8 @@ using rng_rng_sr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"fault", bool, 2, 2>,
-               groov::field<"revclk", bool, 1, 1, common::access::ro>,
+               groov::field<"fault", common::bit_flag, 2, 2>,
+               groov::field<"revclk", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"rngrdy", common::bit_ready, 0, 0, common::access::ro>>;
 
 // RNG_SR: stm32wb06::RNG, stm32wb07::RNG
@@ -327,8 +327,8 @@ using rng_rng_sr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
-               groov::field<"fault", bool, 2, 2>,
-               groov::field<"revclk", bool, 1, 1>,
+               groov::field<"fault", common::bit_flag, 2, 2>,
+               groov::field<"revclk", common::bit_flag, 1, 1>,
                groov::field<"rngrdy", common::bit_ready, 0, 0>>;
 
 // RNG_TCR: stm32wl33::RNG
@@ -341,7 +341,7 @@ using rng_rng_tcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"tcr", bool, 0, 0>>;
+               groov::field<"tcr", common::bit_value, 0, 0>>;
 
 // RNG_VAL: stm32wb05::RNG, stm32wl33::RNG
 template <stdx::ct_string name,
@@ -475,11 +475,11 @@ using rng_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"seis", bool, 6, 6, common::access::rc_w0>,
-               groov::field<"ceis", bool, 5, 5, common::access::rc_w0>,
+               groov::field<"seis", common::bit_flag, 6, 6, common::access::rc_w0>,
+               groov::field<"ceis", common::bit_flag, 5, 5, common::access::rc_w0>,
                groov::field<"reserved0", std::uint8_t, 4, 3, common::access::ro>,
-               groov::field<"secs", bool, 2, 2, common::access::ro>,
-               groov::field<"cecs", bool, 1, 1, common::access::ro>,
+               groov::field<"secs", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"cecs", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"drdy", common::bit_ready, 0, 0, common::access::ro>>;
 
 } // namespace erworks::stm32::registers

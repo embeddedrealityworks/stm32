@@ -15,7 +15,7 @@ using wwdg_cfr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"ewi", bool, 9, 9>,
+               groov::field<"ewi", common::bit_value, 9, 9>,
                groov::field<"wdgtb", std::uint8_t, 8, 7>,
                groov::field<"w", std::uint8_t, 6, 0>>;
 
@@ -29,9 +29,9 @@ using wwdg_cfr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"ewi", bool, 9, 9>,
-               groov::field<"wdgtb1", bool, 8, 8>,
-               groov::field<"wdgtb0", bool, 7, 7>,
+               groov::field<"ewi", common::bit_value, 9, 9>,
+               groov::field<"wdgtb1", common::bit_value, 8, 8>,
+               groov::field<"wdgtb0", common::bit_value, 7, 7>,
                groov::field<"w", std::uint8_t, 6, 0>>;
 
 // CFR: stm32g030::WWDG, stm32g031::WWDG, stm32g041::WWDG and 42 more
@@ -46,7 +46,7 @@ using wwdg_cfr_v2_tt =
                groov::field<"reserved2", std::uint32_t, 31, 14, common::access::ro>,
                groov::field<"wdgtb", std::uint8_t, 13, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"ewi", bool, 9, 9>,
+               groov::field<"ewi", common::bit_value, 9, 9>,
                groov::field<"reserved0", std::uint8_t, 8, 7, common::access::ro>,
                groov::field<"w", std::uint8_t, 6, 0>>;
 
@@ -62,7 +62,7 @@ using wwdg_cfr_v3_tt =
                groov::field<"reserved2", std::uint32_t, 31, 13, common::access::ro>,
                groov::field<"wdgtb", std::uint8_t, 12, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"ewi", bool, 9, 9>,
+               groov::field<"ewi", common::bit_value, 9, 9>,
                groov::field<"reserved0", std::uint8_t, 8, 7, common::access::ro>,
                groov::field<"w", std::uint8_t, 6, 0>>;
 
@@ -76,9 +76,9 @@ using wwdg_cfr_v4_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
-               groov::field<"ewi", bool, 9, 9, common::access::wo>,
-               groov::field<"wdgtb1", bool, 8, 8>,
-               groov::field<"wdgtb0", bool, 7, 7>,
+               groov::field<"ewi", common::bit_value, 9, 9, common::access::wo>,
+               groov::field<"wdgtb1", common::bit_value, 8, 8>,
+               groov::field<"wdgtb0", common::bit_value, 7, 7>,
                groov::field<"w", std::uint8_t, 6, 0>>;
 
 // CFR: stm32wl5x_cm0p::WWDG, stm32wl5x_cm4::WWDG, stm32wle5_cm4::WWDG
@@ -93,7 +93,7 @@ using wwdg_cfr_v5_tt =
                groov::field<"reserved2", std::uint32_t, 31, 14, common::access::ro>,
                groov::field<"wdgtb", std::uint8_t, 13, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"ewi", bool, 9, 9, common::access::wo>,
+               groov::field<"ewi", common::bit_value, 9, 9, common::access::wo>,
                groov::field<"reserved0", std::uint8_t, 8, 7, common::access::ro>,
                groov::field<"w", std::uint8_t, 6, 0>>;
 
@@ -107,7 +107,7 @@ using wwdg_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"wdga", bool, 7, 7>,
+               groov::field<"wdga", common::bit_value, 7, 7>,
                groov::field<"t", std::uint8_t, 6, 0>>;
 
 // CR: stm32l100::WWDG, stm32l151::WWDG, stm32l152::WWDG and 1 more
@@ -120,7 +120,7 @@ using wwdg_cr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"wdga", bool, 7, 7, common::access::wo>,
+               groov::field<"wdga", common::bit_value, 7, 7, common::access::wo>,
                groov::field<"t", std::uint8_t, 6, 0>>;
 
 // SR: stm32f100::WWDG, stm32f101::WWDG, stm32f102::WWDG and 2 more
@@ -133,7 +133,7 @@ using wwdg_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"ewi", bool, 0, 0, common::access::rc_w0>>;
+               groov::field<"ewi", common::bit_flag, 0, 0, common::access::rc_w0>>;
 
 // WWDG_CFR: stm32c011::WWDG, stm32c031::WWDG, stm32c051::WWDG and 50 more
 template <stdx::ct_string name,
@@ -147,7 +147,7 @@ using wwdg_wwdg_cfr_v0_tt =
                groov::field<"reserved2", std::uint32_t, 31, 14, common::access::ro>,
                groov::field<"wdgtb", std::uint8_t, 13, 11>,
                groov::field<"reserved1", bool, 10, 10, common::access::ro>,
-               groov::field<"ewi", bool, 9, 9>,
+               groov::field<"ewi", common::bit_value, 9, 9>,
                groov::field<"reserved0", std::uint8_t, 8, 7, common::access::ro>,
                groov::field<"w", std::uint8_t, 6, 0>>;
 
@@ -161,7 +161,7 @@ using wwdg_wwdg_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"wdga", bool, 7, 7>,
+               groov::field<"wdga", common::bit_value, 7, 7>,
                groov::field<"t", std::uint8_t, 6, 0>>;
 
 // WWDG_SR: stm32c011::WWDG, stm32c031::WWDG, stm32c051::WWDG and 212 more
@@ -174,6 +174,6 @@ using wwdg_wwdg_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"ewif", bool, 0, 0, common::access::rc_w0>>;
+               groov::field<"ewif", common::bit_flag, 0, 0, common::access::rc_w0>>;
 
 } // namespace erworks::stm32::registers

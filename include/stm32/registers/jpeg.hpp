@@ -15,8 +15,8 @@ using jpeg_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"off", bool, 14, 14>,
-               groov::field<"iff", bool, 13, 13>,
+               groov::field<"off", common::bit_value, 14, 14>,
+               groov::field<"iff", common::bit_value, 13, 13>,
                groov::field<"odmaen", common::bit_enable, 12, 12>,
                groov::field<"idmaen", common::bit_enable, 11, 11>,
                groov::field<"reserved0", std::uint8_t, 10, 7, common::access::ro>,
@@ -85,8 +85,8 @@ using jpeg_jpeg_cfr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"chpdf", bool, 6, 6, common::access::w1c>,
-               groov::field<"ceocf", bool, 5, 5, common::access::w1c>,
+               groov::field<"chpdf", common::bit_flag, 6, 6, common::access::w1c>,
+               groov::field<"ceocf", common::bit_flag, 5, 5, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
 
 // JPEG_CFR: stm32h5e4::JPEG, stm32h5e4::JPEG_S, stm32h5e5::JPEG and 34 more
@@ -99,8 +99,8 @@ using jpeg_jpeg_cfr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"chpdf", bool, 6, 6, common::access::w1c>,
-               groov::field<"ceocf", bool, 5, 5, common::access::w1c>,
+               groov::field<"chpdf", common::bit_flag, 6, 6, common::access::w1c>,
+               groov::field<"ceocf", common::bit_flag, 5, 5, common::access::w1c>,
                groov::field<"reserved0", std::uint8_t, 4, 0, common::access::ro>>;
 
 // JPEG_CONFR0: stm32f767::JPEG, stm32f768::JPEG, stm32f769::JPEG and 18 more
@@ -113,7 +113,7 @@ using jpeg_jpeg_confr0_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"start", bool, 0, 0>>;
+               groov::field<"start", common::bit_value, 0, 0>>;
 
 // JPEG_CONFR0: stm32h5e4::JPEG, stm32h5e4::JPEG_S, stm32h5e5::JPEG and 5 more
 template <stdx::ct_string name,
@@ -125,7 +125,7 @@ using jpeg_jpeg_confr0_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"start", bool, 0, 0>>;
+               groov::field<"start", common::bit_value, 0, 0>>;
 
 // JPEG_CONFR0: stm32h7r::JPEG, stm32h7s::JPEG, stm32n645::JPEG and 11 more
 template <stdx::ct_string name,
@@ -137,7 +137,7 @@ using jpeg_jpeg_confr0_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"start", bool, 0, 0, common::access::wo>>;
+               groov::field<"start", common::bit_value, 0, 0, common::access::wo>>;
 
 // JPEG_CONFR1: stm32f767::JPEG, stm32f768::JPEG, stm32f769::JPEG and 18 more
 template <stdx::ct_string name,
@@ -150,7 +150,7 @@ using jpeg_jpeg_confr1_v0_tt =
              common::access::rw,
                groov::field<"ysize", std::uint16_t, 31, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 9, common::access::ro>,
-               groov::field<"hdr", bool, 8, 8>,
+               groov::field<"hdr", common::bit_value, 8, 8>,
                groov::field<"ns", std::uint8_t, 7, 6>,
                groov::field<"colorspace", std::uint8_t, 5, 4>,
                groov::field<"de", common::bit_enable, 3, 3>,
@@ -168,7 +168,7 @@ using jpeg_jpeg_confr1_v1_tt =
              common::access::rw,
                groov::field<"ysize", std::uint16_t, 31, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 9, common::access::ro>,
-               groov::field<"hdr", bool, 8, 8>,
+               groov::field<"hdr", common::bit_value, 8, 8>,
                groov::field<"ns", std::uint8_t, 7, 6>,
                groov::field<"colspace", std::uint8_t, 5, 4>,
                groov::field<"de", common::bit_enable, 3, 3>,
@@ -237,8 +237,8 @@ using jpeg_jpeg_confr4_v0_tt =
                groov::field<"vsf", std::uint8_t, 11, 8>,
                groov::field<"nb", std::uint8_t, 7, 4>,
                groov::field<"qt", std::uint8_t, 3, 2>,
-               groov::field<"ha", bool, 1, 1>,
-               groov::field<"hd", bool, 0, 0>>;
+               groov::field<"ha", common::bit_value, 1, 1>,
+               groov::field<"hd", common::bit_value, 0, 0>>;
 
 // JPEG_CONFR4: stm32h5e4::JPEG, stm32h5e4::JPEG_S, stm32h5e5::JPEG and 19 more
 template <stdx::ct_string name,
@@ -254,8 +254,8 @@ using jpeg_jpeg_confr4_v1_tt =
                groov::field<"vsf", std::uint8_t, 11, 8>,
                groov::field<"nb", std::uint8_t, 7, 4>,
                groov::field<"qt", std::uint8_t, 3, 2>,
-               groov::field<"ha", bool, 1, 1>,
-               groov::field<"hd", bool, 0, 0>>;
+               groov::field<"ha", common::bit_value, 1, 1>,
+               groov::field<"hd", common::bit_value, 0, 0>>;
 
 // JPEG_CR: stm32f767::JPEG, stm32f768::JPEG, stm32f769::JPEG and 3 more
 template <stdx::ct_string name,
@@ -267,8 +267,8 @@ using jpeg_jpeg_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"off", bool, 14, 14, common::access::ro>,
-               groov::field<"iff", bool, 13, 13, common::access::ro>,
+               groov::field<"off", common::bit_flag, 14, 14, common::access::ro>,
+               groov::field<"iff", common::bit_flag, 13, 13, common::access::ro>,
                groov::field<"odmaen", common::bit_enable, 12, 12>,
                groov::field<"idmaen", common::bit_enable, 11, 11>,
                groov::field<"reserved0", std::uint8_t, 10, 7, common::access::ro>,
@@ -290,8 +290,8 @@ using jpeg_jpeg_cr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"off", bool, 14, 14, common::access::wo>,
-               groov::field<"iff", bool, 13, 13, common::access::wo>,
+               groov::field<"off", common::bit_value, 14, 14, common::access::wo>,
+               groov::field<"iff", common::bit_value, 13, 13, common::access::wo>,
                groov::field<"odmaen", common::bit_enable, 12, 12>,
                groov::field<"idmaen", common::bit_enable, 11, 11>,
                groov::field<"reserved0", std::uint8_t, 10, 7, common::access::ro>,
@@ -3993,13 +3993,13 @@ using jpeg_jpeg_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 8>,
-               groov::field<"cof", bool, 7, 7>,
-               groov::field<"hpdf", bool, 6, 6>,
-               groov::field<"eocf", bool, 5, 5>,
-               groov::field<"ofnef", bool, 4, 4>,
-               groov::field<"oftf", bool, 3, 3>,
-               groov::field<"ifnff", bool, 2, 2>,
-               groov::field<"iftf", bool, 1, 1>,
+               groov::field<"cof", common::bit_flag, 7, 7>,
+               groov::field<"hpdf", common::bit_flag, 6, 6>,
+               groov::field<"eocf", common::bit_flag, 5, 5>,
+               groov::field<"ofnef", common::bit_flag, 4, 4>,
+               groov::field<"oftf", common::bit_flag, 3, 3>,
+               groov::field<"ifnff", common::bit_flag, 2, 2>,
+               groov::field<"iftf", common::bit_flag, 1, 1>,
                groov::field<"reserved0", bool, 0, 0>>;
 
 // JPEG_SR: stm32h5e4::JPEG, stm32h5e4::JPEG_S, stm32h5e5::JPEG and 5 more
@@ -4012,13 +4012,13 @@ using jpeg_jpeg_sr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 8>,
-               groov::field<"cof", bool, 7, 7>,
-               groov::field<"hpdf", bool, 6, 6>,
-               groov::field<"eocf", bool, 5, 5>,
-               groov::field<"ofnef", bool, 4, 4>,
-               groov::field<"oftf", bool, 3, 3>,
-               groov::field<"ifnff", bool, 2, 2>,
-               groov::field<"iftf", bool, 1, 1>,
+               groov::field<"cof", common::bit_flag, 7, 7>,
+               groov::field<"hpdf", common::bit_flag, 6, 6>,
+               groov::field<"eocf", common::bit_flag, 5, 5>,
+               groov::field<"ofnef", common::bit_flag, 4, 4>,
+               groov::field<"oftf", common::bit_flag, 3, 3>,
+               groov::field<"ifnff", common::bit_flag, 2, 2>,
+               groov::field<"iftf", common::bit_flag, 1, 1>,
                groov::field<"reserved0", bool, 0, 0>>;
 
 // JPEG_SR: stm32h7r::JPEG, stm32h7s::JPEG, stm32n645::JPEG and 11 more
@@ -4031,13 +4031,13 @@ using jpeg_jpeg_sr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"cof", bool, 7, 7, common::access::ro>,
-               groov::field<"hpdf", bool, 6, 6, common::access::ro>,
-               groov::field<"eocf", bool, 5, 5, common::access::ro>,
-               groov::field<"ofnef", bool, 4, 4, common::access::ro>,
-               groov::field<"oftf", bool, 3, 3, common::access::ro>,
-               groov::field<"ifnff", bool, 2, 2, common::access::ro>,
-               groov::field<"iftf", bool, 1, 1, common::access::ro>,
+               groov::field<"cof", common::bit_flag, 7, 7, common::access::ro>,
+               groov::field<"hpdf", common::bit_flag, 6, 6, common::access::ro>,
+               groov::field<"eocf", common::bit_flag, 5, 5, common::access::ro>,
+               groov::field<"ofnef", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"oftf", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"ifnff", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"iftf", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // QMEM0_0: stm32f767::JPEG, stm32f768::JPEG, stm32f769::JPEG and 3 more

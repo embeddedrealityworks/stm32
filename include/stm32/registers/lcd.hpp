@@ -57,10 +57,10 @@ using lcd_cdsr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
-               groov::field<"hsyncs", bool, 3, 3>,
-               groov::field<"vsyncs", bool, 2, 2>,
-               groov::field<"hdes", bool, 1, 1>,
-               groov::field<"vdes", bool, 0, 0>>;
+               groov::field<"hsyncs", common::bit_flag, 3, 3>,
+               groov::field<"vsyncs", common::bit_flag, 2, 2>,
+               groov::field<"hdes", common::bit_flag, 1, 1>,
+               groov::field<"vdes", common::bit_flag, 0, 0>>;
 
 // CLR: stm32l053::LCD, stm32l063::LCD, stm32l0x3::LCD and 14 more
 template <stdx::ct_string name,
@@ -72,9 +72,9 @@ using lcd_clr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved2", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"uddc", bool, 3, 3, common::access::w1c>,
+               groov::field<"uddc", common::bit_flag, 3, 3, common::access::w1c>,
                groov::field<"reserved1", bool, 2, 2, common::access::ro>,
-               groov::field<"sofc", bool, 1, 1, common::access::w1c>,
+               groov::field<"sofc", common::bit_flag, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // CPSR: stm32l4p5::LTCD, stm32l4q5::LTCD, stm32l4r5::LTCD and 5 more
@@ -99,10 +99,10 @@ using lcd_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"mux_seg", bool, 7, 7>,
+               groov::field<"mux_seg", common::bit_value, 7, 7>,
                groov::field<"bias", std::uint8_t, 6, 5>,
                groov::field<"duty", std::uint8_t, 4, 2>,
-               groov::field<"vsel", bool, 1, 1>,
+               groov::field<"vsel", common::bit_value, 1, 1>,
                groov::field<"lcden", common::bit_enable, 0, 0>>;
 
 // CR: stm32l431::LCD, stm32l432::LCD, stm32l433::LCD and 7 more
@@ -116,10 +116,10 @@ using lcd_cr_v1_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 9, common::access::ro>,
                groov::field<"bufen", common::bit_enable, 8, 8>,
-               groov::field<"mux_seg", bool, 7, 7>,
+               groov::field<"mux_seg", common::bit_value, 7, 7>,
                groov::field<"bias", std::uint8_t, 6, 5>,
                groov::field<"duty", std::uint8_t, 4, 2>,
-               groov::field<"vsel", bool, 1, 1>,
+               groov::field<"vsel", common::bit_value, 1, 1>,
                groov::field<"lcden", common::bit_enable, 0, 0>>;
 
 // FCR: stm32l053::LCD, stm32l063::LCD, stm32l0x3::LCD and 14 more
@@ -142,7 +142,7 @@ using lcd_fcr_v0_tt =
                groov::field<"uddie", common::bit_enable, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
                groov::field<"sofie", common::bit_enable, 1, 1>,
-               groov::field<"hd", bool, 0, 0>>;
+               groov::field<"hd", common::bit_value, 0, 0>>;
 
 // GCR: stm32l4p5::LTCD, stm32l4q5::LTCD, stm32l4r5::LTCD and 5 more
 template <stdx::ct_string name,
@@ -153,10 +153,10 @@ using lcd_gcr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"hspol", bool, 31, 31>,
-               groov::field<"vspol", bool, 30, 30>,
-               groov::field<"depol", bool, 29, 29>,
-               groov::field<"pcpol", bool, 28, 28>,
+               groov::field<"hspol", common::bit_value, 31, 31>,
+               groov::field<"vspol", common::bit_value, 30, 30>,
+               groov::field<"depol", common::bit_value, 29, 29>,
+               groov::field<"pcpol", common::bit_value, 28, 28>,
                groov::field<"reserved4", std::uint16_t, 27, 17, common::access::ro>,
                groov::field<"den", common::bit_enable, 16, 16>,
                groov::field<"reserved3", bool, 15, 15, common::access::ro>,
@@ -178,10 +178,10 @@ using lcd_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"crrif", bool, 3, 3, common::access::w1c>,
-               groov::field<"cterrif", bool, 2, 2, common::access::w1c>,
-               groov::field<"cfuif", bool, 1, 1, common::access::w1c>,
-               groov::field<"clif", bool, 0, 0, common::access::w1c>>;
+               groov::field<"crrif", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"cterrif", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"cfuif", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"clif", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // IER: stm32l4p5::LTCD, stm32l4q5::LTCD, stm32l4r5::LTCD and 5 more
 template <stdx::ct_string name,
@@ -208,10 +208,10 @@ using lcd_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
-               groov::field<"rrif", bool, 3, 3>,
-               groov::field<"terrif", bool, 2, 2>,
-               groov::field<"fuif", bool, 1, 1>,
-               groov::field<"lif", bool, 0, 0>>;
+               groov::field<"rrif", common::bit_flag, 3, 3>,
+               groov::field<"terrif", common::bit_flag, 2, 2>,
+               groov::field<"fuif", common::bit_flag, 1, 1>,
+               groov::field<"lif", common::bit_flag, 0, 0>>;
 
 // L1BFCR: stm32l4p5::LTCD, stm32l4q5::LTCD, stm32l4r5::LTCD and 5 more
 template <stdx::ct_string name,
@@ -383,9 +383,9 @@ using lcd_lcd_clr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"uddc", bool, 3, 3, common::access::w1c>,
+               groov::field<"uddc", common::bit_flag, 3, 3, common::access::w1c>,
                groov::field<"reserved1", bool, 2, 2, common::access::ro>,
-               groov::field<"sofc", bool, 1, 1, common::access::w1c>,
+               groov::field<"sofc", common::bit_flag, 1, 1, common::access::w1c>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // LCD_CR: stm32l471::LCD, stm32l475::LCD, stm32l476::LCD and 3 more
@@ -399,10 +399,10 @@ using lcd_lcd_cr_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 9, common::access::ro>,
                groov::field<"bufen", common::bit_enable, 8, 8>,
-               groov::field<"mux_seg", bool, 7, 7>,
+               groov::field<"mux_seg", common::bit_value, 7, 7>,
                groov::field<"bias", std::uint8_t, 6, 5>,
                groov::field<"duty", std::uint8_t, 4, 2>,
-               groov::field<"vsel", bool, 1, 1>,
+               groov::field<"vsel", common::bit_value, 1, 1>,
                groov::field<"lcden", common::bit_enable, 0, 0>>;
 
 // LCD_CR: stm32wl33::LCD
@@ -419,7 +419,7 @@ using lcd_lcd_cr_v1_tt =
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"bias", std::uint8_t, 6, 5>,
                groov::field<"duty", std::uint8_t, 4, 2>,
-               groov::field<"vsel", bool, 1, 1>,
+               groov::field<"vsel", common::bit_value, 1, 1>,
                groov::field<"lcden", common::bit_enable, 0, 0>>;
 
 // LCD_FCR: stm32l471::LCD, stm32l475::LCD, stm32l476::LCD and 4 more
@@ -442,7 +442,7 @@ using lcd_lcd_fcr_v0_tt =
                groov::field<"uddie", common::bit_enable, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
                groov::field<"sofie", common::bit_enable, 1, 1>,
-               groov::field<"hd", bool, 0, 0>>;
+               groov::field<"hd", common::bit_value, 0, 0>>;
 
 // LCD_RAM0: stm32l471::LCD, stm32l475::LCD, stm32l476::LCD and 3 more
 template <stdx::ct_string name,
@@ -501,12 +501,12 @@ using lcd_lcd_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 6>,
-               groov::field<"fcrsf", bool, 5, 5>,
+               groov::field<"fcrsf", common::bit_flag, 5, 5>,
                groov::field<"rdy", common::bit_ready, 4, 4>,
-               groov::field<"udd", bool, 3, 3>,
-               groov::field<"udr", bool, 2, 2>,
-               groov::field<"sof", bool, 1, 1>,
-               groov::field<"ens", bool, 0, 0>>;
+               groov::field<"udd", common::bit_flag, 3, 3>,
+               groov::field<"udr", common::bit_flag, 2, 2>,
+               groov::field<"sof", common::bit_flag, 1, 1>,
+               groov::field<"ens", common::bit_flag, 0, 0>>;
 
 // LIPCR: stm32l4p5::LTCD, stm32l4q5::LTCD, stm32l4r5::LTCD and 5 more
 template <stdx::ct_string name,
@@ -530,37 +530,37 @@ using lcd_ram_com0_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", bool, 31, 31, common::access::ro>,
-               groov::field<"s30", bool, 30, 30>,
-               groov::field<"s29", bool, 29, 29>,
-               groov::field<"s28", bool, 28, 28>,
-               groov::field<"s27", bool, 27, 27>,
-               groov::field<"s26", bool, 26, 26>,
-               groov::field<"s25", bool, 25, 25>,
-               groov::field<"s24", bool, 24, 24>,
-               groov::field<"s23", bool, 23, 23>,
-               groov::field<"s22", bool, 22, 22>,
-               groov::field<"s21", bool, 21, 21>,
-               groov::field<"s20", bool, 20, 20>,
-               groov::field<"s19", bool, 19, 19>,
-               groov::field<"s18", bool, 18, 18>,
-               groov::field<"s17", bool, 17, 17>,
-               groov::field<"s16", bool, 16, 16>,
-               groov::field<"s15", bool, 15, 15>,
-               groov::field<"s14", bool, 14, 14>,
-               groov::field<"s13", bool, 13, 13>,
-               groov::field<"s12", bool, 12, 12>,
-               groov::field<"s11", bool, 11, 11>,
-               groov::field<"s10", bool, 10, 10>,
-               groov::field<"s09", bool, 9, 9>,
-               groov::field<"s08", bool, 8, 8>,
-               groov::field<"s07", bool, 7, 7>,
-               groov::field<"s06", bool, 6, 6>,
-               groov::field<"s05", bool, 5, 5>,
-               groov::field<"s04", bool, 4, 4>,
-               groov::field<"s03", bool, 3, 3>,
-               groov::field<"s02", bool, 2, 2>,
-               groov::field<"s01", bool, 1, 1>,
-               groov::field<"s00", bool, 0, 0>>;
+               groov::field<"s30", common::bit_value, 30, 30>,
+               groov::field<"s29", common::bit_value, 29, 29>,
+               groov::field<"s28", common::bit_value, 28, 28>,
+               groov::field<"s27", common::bit_value, 27, 27>,
+               groov::field<"s26", common::bit_value, 26, 26>,
+               groov::field<"s25", common::bit_value, 25, 25>,
+               groov::field<"s24", common::bit_value, 24, 24>,
+               groov::field<"s23", common::bit_value, 23, 23>,
+               groov::field<"s22", common::bit_value, 22, 22>,
+               groov::field<"s21", common::bit_value, 21, 21>,
+               groov::field<"s20", common::bit_value, 20, 20>,
+               groov::field<"s19", common::bit_value, 19, 19>,
+               groov::field<"s18", common::bit_value, 18, 18>,
+               groov::field<"s17", common::bit_value, 17, 17>,
+               groov::field<"s16", common::bit_value, 16, 16>,
+               groov::field<"s15", common::bit_value, 15, 15>,
+               groov::field<"s14", common::bit_value, 14, 14>,
+               groov::field<"s13", common::bit_value, 13, 13>,
+               groov::field<"s12", common::bit_value, 12, 12>,
+               groov::field<"s11", common::bit_value, 11, 11>,
+               groov::field<"s10", common::bit_value, 10, 10>,
+               groov::field<"s09", common::bit_value, 9, 9>,
+               groov::field<"s08", common::bit_value, 8, 8>,
+               groov::field<"s07", common::bit_value, 7, 7>,
+               groov::field<"s06", common::bit_value, 6, 6>,
+               groov::field<"s05", common::bit_value, 5, 5>,
+               groov::field<"s04", common::bit_value, 4, 4>,
+               groov::field<"s03", common::bit_value, 3, 3>,
+               groov::field<"s02", common::bit_value, 2, 2>,
+               groov::field<"s01", common::bit_value, 1, 1>,
+               groov::field<"s00", common::bit_value, 0, 0>>;
 
 // RAM_COM0_0: stm32l053::LCD, stm32l063::LCD, stm32l0x3::LCD and 14 more
 template <stdx::ct_string name,
@@ -571,38 +571,38 @@ using lcd_ram_com0_0_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"s31", bool, 31, 31>,
-               groov::field<"s30", bool, 30, 30>,
-               groov::field<"s29", bool, 29, 29>,
-               groov::field<"s28", bool, 28, 28>,
-               groov::field<"s27", bool, 27, 27>,
-               groov::field<"s26", bool, 26, 26>,
-               groov::field<"s25", bool, 25, 25>,
-               groov::field<"s24", bool, 24, 24>,
-               groov::field<"s23", bool, 23, 23>,
-               groov::field<"s22", bool, 22, 22>,
-               groov::field<"s21", bool, 21, 21>,
-               groov::field<"s20", bool, 20, 20>,
-               groov::field<"s19", bool, 19, 19>,
-               groov::field<"s18", bool, 18, 18>,
-               groov::field<"s17", bool, 17, 17>,
-               groov::field<"s16", bool, 16, 16>,
-               groov::field<"s15", bool, 15, 15>,
-               groov::field<"s14", bool, 14, 14>,
-               groov::field<"s13", bool, 13, 13>,
-               groov::field<"s12", bool, 12, 12>,
-               groov::field<"s11", bool, 11, 11>,
-               groov::field<"s10", bool, 10, 10>,
-               groov::field<"s09", bool, 9, 9>,
-               groov::field<"s08", bool, 8, 8>,
-               groov::field<"s07", bool, 7, 7>,
-               groov::field<"s06", bool, 6, 6>,
-               groov::field<"s05", bool, 5, 5>,
-               groov::field<"s04", bool, 4, 4>,
-               groov::field<"s03", bool, 3, 3>,
-               groov::field<"s02", bool, 2, 2>,
-               groov::field<"s01", bool, 1, 1>,
-               groov::field<"s00", bool, 0, 0>>;
+               groov::field<"s31", common::bit_value, 31, 31>,
+               groov::field<"s30", common::bit_value, 30, 30>,
+               groov::field<"s29", common::bit_value, 29, 29>,
+               groov::field<"s28", common::bit_value, 28, 28>,
+               groov::field<"s27", common::bit_value, 27, 27>,
+               groov::field<"s26", common::bit_value, 26, 26>,
+               groov::field<"s25", common::bit_value, 25, 25>,
+               groov::field<"s24", common::bit_value, 24, 24>,
+               groov::field<"s23", common::bit_value, 23, 23>,
+               groov::field<"s22", common::bit_value, 22, 22>,
+               groov::field<"s21", common::bit_value, 21, 21>,
+               groov::field<"s20", common::bit_value, 20, 20>,
+               groov::field<"s19", common::bit_value, 19, 19>,
+               groov::field<"s18", common::bit_value, 18, 18>,
+               groov::field<"s17", common::bit_value, 17, 17>,
+               groov::field<"s16", common::bit_value, 16, 16>,
+               groov::field<"s15", common::bit_value, 15, 15>,
+               groov::field<"s14", common::bit_value, 14, 14>,
+               groov::field<"s13", common::bit_value, 13, 13>,
+               groov::field<"s12", common::bit_value, 12, 12>,
+               groov::field<"s11", common::bit_value, 11, 11>,
+               groov::field<"s10", common::bit_value, 10, 10>,
+               groov::field<"s09", common::bit_value, 9, 9>,
+               groov::field<"s08", common::bit_value, 8, 8>,
+               groov::field<"s07", common::bit_value, 7, 7>,
+               groov::field<"s06", common::bit_value, 6, 6>,
+               groov::field<"s05", common::bit_value, 5, 5>,
+               groov::field<"s04", common::bit_value, 4, 4>,
+               groov::field<"s03", common::bit_value, 3, 3>,
+               groov::field<"s02", common::bit_value, 2, 2>,
+               groov::field<"s01", common::bit_value, 1, 1>,
+               groov::field<"s00", common::bit_value, 0, 0>>;
 
 // RAM_COM0_1: stm32l053::LCD, stm32l063::LCD, stm32l0x3::LCD
 template <stdx::ct_string name,
@@ -614,26 +614,26 @@ using lcd_ram_com0_1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 20, common::access::ro>,
-               groov::field<"s51", bool, 19, 19>,
-               groov::field<"s50", bool, 18, 18>,
-               groov::field<"s49", bool, 17, 17>,
-               groov::field<"s48", bool, 16, 16>,
-               groov::field<"s47", bool, 15, 15>,
-               groov::field<"s46", bool, 14, 14>,
-               groov::field<"s45", bool, 13, 13>,
-               groov::field<"s44", bool, 12, 12>,
-               groov::field<"s43", bool, 11, 11>,
-               groov::field<"s42", bool, 10, 10>,
-               groov::field<"s41", bool, 9, 9>,
-               groov::field<"s40", bool, 8, 8>,
-               groov::field<"s39", bool, 7, 7>,
-               groov::field<"s38", bool, 6, 6>,
-               groov::field<"s37", bool, 5, 5>,
-               groov::field<"s36", bool, 4, 4>,
-               groov::field<"s35", bool, 3, 3>,
-               groov::field<"s34", bool, 2, 2>,
-               groov::field<"s33", bool, 1, 1>,
-               groov::field<"s32", bool, 0, 0>>;
+               groov::field<"s51", common::bit_value, 19, 19>,
+               groov::field<"s50", common::bit_value, 18, 18>,
+               groov::field<"s49", common::bit_value, 17, 17>,
+               groov::field<"s48", common::bit_value, 16, 16>,
+               groov::field<"s47", common::bit_value, 15, 15>,
+               groov::field<"s46", common::bit_value, 14, 14>,
+               groov::field<"s45", common::bit_value, 13, 13>,
+               groov::field<"s44", common::bit_value, 12, 12>,
+               groov::field<"s43", common::bit_value, 11, 11>,
+               groov::field<"s42", common::bit_value, 10, 10>,
+               groov::field<"s41", common::bit_value, 9, 9>,
+               groov::field<"s40", common::bit_value, 8, 8>,
+               groov::field<"s39", common::bit_value, 7, 7>,
+               groov::field<"s38", common::bit_value, 6, 6>,
+               groov::field<"s37", common::bit_value, 5, 5>,
+               groov::field<"s36", common::bit_value, 4, 4>,
+               groov::field<"s35", common::bit_value, 3, 3>,
+               groov::field<"s34", common::bit_value, 2, 2>,
+               groov::field<"s33", common::bit_value, 1, 1>,
+               groov::field<"s32", common::bit_value, 0, 0>>;
 
 // RAM_COM4_1: stm32l053::LCD, stm32l063::LCD, stm32l0x3::LCD
 template <stdx::ct_string name,
@@ -645,22 +645,22 @@ using lcd_ram_com4_1_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"s47", bool, 15, 15>,
-               groov::field<"s46", bool, 14, 14>,
-               groov::field<"s45", bool, 13, 13>,
-               groov::field<"s44", bool, 12, 12>,
-               groov::field<"s43", bool, 11, 11>,
-               groov::field<"s42", bool, 10, 10>,
-               groov::field<"s41", bool, 9, 9>,
-               groov::field<"s40", bool, 8, 8>,
-               groov::field<"s39", bool, 7, 7>,
-               groov::field<"s38", bool, 6, 6>,
-               groov::field<"s37", bool, 5, 5>,
-               groov::field<"s36", bool, 4, 4>,
-               groov::field<"s35", bool, 3, 3>,
-               groov::field<"s34", bool, 2, 2>,
-               groov::field<"s33", bool, 1, 1>,
-               groov::field<"s32", bool, 0, 0>>;
+               groov::field<"s47", common::bit_value, 15, 15>,
+               groov::field<"s46", common::bit_value, 14, 14>,
+               groov::field<"s45", common::bit_value, 13, 13>,
+               groov::field<"s44", common::bit_value, 12, 12>,
+               groov::field<"s43", common::bit_value, 11, 11>,
+               groov::field<"s42", common::bit_value, 10, 10>,
+               groov::field<"s41", common::bit_value, 9, 9>,
+               groov::field<"s40", common::bit_value, 8, 8>,
+               groov::field<"s39", common::bit_value, 7, 7>,
+               groov::field<"s38", common::bit_value, 6, 6>,
+               groov::field<"s37", common::bit_value, 5, 5>,
+               groov::field<"s36", common::bit_value, 4, 4>,
+               groov::field<"s35", common::bit_value, 3, 3>,
+               groov::field<"s34", common::bit_value, 2, 2>,
+               groov::field<"s33", common::bit_value, 1, 1>,
+               groov::field<"s32", common::bit_value, 0, 0>>;
 
 // SR: stm32l053::LCD, stm32l063::LCD, stm32l0x3::LCD and 8 more
 template <stdx::ct_string name,
@@ -672,12 +672,12 @@ using lcd_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"fcrsf", bool, 5, 5, common::access::ro>,
+               groov::field<"fcrsf", common::bit_flag, 5, 5, common::access::ro>,
                groov::field<"rdy", common::bit_ready, 4, 4, common::access::ro>,
-               groov::field<"udd", bool, 3, 3, common::access::ro>,
-               groov::field<"udr", bool, 2, 2, common::access::wo>,
-               groov::field<"sof", bool, 1, 1, common::access::ro>,
-               groov::field<"ens", bool, 0, 0, common::access::ro>>;
+               groov::field<"udd", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"udr", common::bit_flag, 2, 2, common::access::wo>,
+               groov::field<"sof", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"ens", common::bit_flag, 0, 0, common::access::ro>>;
 
 // SR: stm32l100::LCD, stm32l151::LCD, stm32l152::LCD and 9 more
 template <stdx::ct_string name,
@@ -689,12 +689,12 @@ using lcd_sr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 6, common::access::ro>,
-               groov::field<"fcrsf", bool, 5, 5, common::access::ro>,
+               groov::field<"fcrsf", common::bit_flag, 5, 5, common::access::ro>,
                groov::field<"rdy", common::bit_ready, 4, 4, common::access::ro>,
-               groov::field<"udd", bool, 3, 3, common::access::ro>,
-               groov::field<"udr", bool, 2, 2>,
-               groov::field<"sof", bool, 1, 1, common::access::ro>,
-               groov::field<"ens", bool, 0, 0, common::access::ro>>;
+               groov::field<"udd", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"udr", common::bit_flag, 2, 2>,
+               groov::field<"sof", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"ens", common::bit_flag, 0, 0, common::access::ro>>;
 
 // SRCR: stm32l4p5::LTCD, stm32l4q5::LTCD, stm32l4r5::LTCD and 5 more
 template <stdx::ct_string name,
@@ -706,8 +706,8 @@ using lcd_srcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"vbr", bool, 1, 1>,
-               groov::field<"imr", bool, 0, 0>>;
+               groov::field<"vbr", common::bit_value, 1, 1>,
+               groov::field<"imr", common::bit_value, 0, 0>>;
 
 // SSCR: stm32l4p5::LTCD, stm32l4q5::LTCD, stm32l4r5::LTCD and 5 more
 template <stdx::ct_string name,

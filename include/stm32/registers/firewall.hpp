@@ -16,8 +16,8 @@ using firewall_firewall_cr_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"vde", common::bit_enable, 2, 2>,
-               groov::field<"vds", bool, 1, 1>,
-               groov::field<"fpa", bool, 0, 0>>;
+               groov::field<"vds", common::bit_value, 1, 1>,
+               groov::field<"fpa", common::bit_value, 0, 0>>;
 
 // FIREWALL_CSL: stm32l052::Firewall, stm32l053::Firewall, stm32l062::Firewall and 29 more
 template <stdx::ct_string name,

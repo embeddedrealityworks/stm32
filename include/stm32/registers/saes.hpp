@@ -19,8 +19,8 @@ using saes_cr_v0_tt =
                groov::field<"kshareid", std::uint8_t, 27, 26>,
                groov::field<"kmod", std::uint8_t, 25, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"keyprot", bool, 19, 19>,
-               groov::field<"keysize", bool, 18, 18>,
+               groov::field<"keyprot", common::bit_value, 19, 19>,
+               groov::field<"keysize", common::bit_value, 18, 18>,
                groov::field<"reserved1", std::uint8_t, 17, 13, common::access::ro>,
                groov::field<"dmaouten", common::bit_enable, 12, 12>,
                groov::field<"dmainen", common::bit_enable, 11, 11>,
@@ -64,8 +64,8 @@ using saes_dpacfgr_v0_tt =
                groov::field<"configlock", common::bit_locked, 31, 31, common::access::ro>,
                groov::field<"reserved1", std::uint32_t, 30, 5, common::access::ro>,
                groov::field<"trimcfg", std::uint8_t, 4, 3>,
-               groov::field<"reseed", bool, 2, 2>,
-               groov::field<"redcfg", bool, 1, 1>,
+               groov::field<"reseed", common::bit_value, 2, 2>,
+               groov::field<"redcfg", common::bit_value, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // IER: stm32u545::SAES, stm32u545::SEC_SAES, stm32u575::SAES and 9 more
@@ -93,10 +93,10 @@ using saes_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
-               groov::field<"rngeif", bool, 3, 3>,
-               groov::field<"keif", bool, 2, 2>,
-               groov::field<"rweif", bool, 1, 1>,
-               groov::field<"ccf", bool, 0, 0>>;
+               groov::field<"rngeif", common::bit_flag, 3, 3>,
+               groov::field<"keif", common::bit_flag, 2, 2>,
+               groov::field<"rweif", common::bit_flag, 1, 1>,
+               groov::field<"ccf", common::bit_flag, 0, 0>>;
 
 // IVR0: stm32u545::SAES, stm32u545::SEC_SAES, stm32u575::SAES and 9 more
 template <stdx::ct_string name,
@@ -156,10 +156,10 @@ using saes_saes_cr_v0_tt =
                groov::field<"kshareid", std::uint8_t, 27, 26>,
                groov::field<"kmod", std::uint8_t, 25, 24>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
-               groov::field<"keyprot", bool, 19, 19>,
-               groov::field<"keysize", bool, 18, 18>,
+               groov::field<"keyprot", common::bit_value, 19, 19>,
+               groov::field<"keysize", common::bit_value, 18, 18>,
                groov::field<"reserved2", bool, 17, 17, common::access::ro>,
-               groov::field<"chmod_1", bool, 16, 16>,
+               groov::field<"chmod_1", common::bit_value, 16, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"gcmph", std::uint8_t, 14, 13>,
                groov::field<"dmaouten", common::bit_enable, 12, 12>,
@@ -184,10 +184,10 @@ using saes_saes_cr_v1_tt =
                groov::field<"kshareid", std::uint8_t, 27, 26>,
                groov::field<"kmod", std::uint8_t, 25, 24>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
-               groov::field<"keyprot", bool, 19, 19>,
-               groov::field<"keysize", bool, 18, 18>,
+               groov::field<"keyprot", common::bit_value, 19, 19>,
+               groov::field<"keysize", common::bit_value, 18, 18>,
                groov::field<"reserved2", bool, 17, 17, common::access::ro>,
-               groov::field<"chmod2", bool, 16, 16>,
+               groov::field<"chmod2", common::bit_value, 16, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"gcmph", std::uint8_t, 14, 13>,
                groov::field<"dmaouten", common::bit_enable, 12, 12>,
@@ -213,9 +213,9 @@ using saes_saes_cr_v2_tt =
                groov::field<"kmod", std::uint8_t, 25, 24>,
                groov::field<"npblb", std::uint8_t, 23, 20>,
                groov::field<"reserved3", bool, 19, 19, common::access::ro>,
-               groov::field<"keysize", bool, 18, 18>,
+               groov::field<"keysize", common::bit_value, 18, 18>,
                groov::field<"reserved2", bool, 17, 17, common::access::ro>,
-               groov::field<"chmod_1", bool, 16, 16>,
+               groov::field<"chmod_1", common::bit_value, 16, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"gcmph", std::uint8_t, 14, 13>,
                groov::field<"dmaouten", common::bit_enable, 12, 12>,
@@ -280,10 +280,10 @@ using saes_saes_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"rngeif", bool, 3, 3, common::access::w1c>,
-               groov::field<"keif", bool, 2, 2, common::access::w1c>,
-               groov::field<"rweif", bool, 1, 1, common::access::w1c>,
-               groov::field<"ccf", bool, 0, 0, common::access::w1c>>;
+               groov::field<"rngeif", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"keif", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"rweif", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"ccf", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // SAES_ICR: stm32h573::SAES, stm32h573::SEC_SAES, stm32h7s::SAES and 10 more
 template <stdx::ct_string name,
@@ -295,10 +295,10 @@ using saes_saes_icr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"rngeif", bool, 3, 3, common::access::w1c>,
-               groov::field<"keif", bool, 2, 2, common::access::w1c>,
-               groov::field<"rweif", bool, 1, 1, common::access::w1c>,
-               groov::field<"ccf", bool, 0, 0, common::access::w1c>>;
+               groov::field<"rngeif", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"keif", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"rweif", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"ccf", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // SAES_IER: stm32h533::SAES, stm32h533::SAES_S, stm32h573::SAES and 14 more
 template <stdx::ct_string name,
@@ -325,10 +325,10 @@ using saes_saes_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 4>,
-               groov::field<"rngeif", bool, 3, 3>,
-               groov::field<"keif", bool, 2, 2>,
-               groov::field<"rweif", bool, 1, 1>,
-               groov::field<"ccf", bool, 0, 0>>;
+               groov::field<"rngeif", common::bit_flag, 3, 3>,
+               groov::field<"keif", common::bit_flag, 2, 2>,
+               groov::field<"rweif", common::bit_flag, 1, 1>,
+               groov::field<"ccf", common::bit_flag, 0, 0>>;
 
 // SAES_ISR: stm32h573::SAES, stm32h573::SEC_SAES, stm32h7s::SAES and 10 more
 template <stdx::ct_string name,
@@ -340,10 +340,10 @@ using saes_saes_isr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"rngeif", bool, 3, 3, common::access::ro>,
-               groov::field<"keif", bool, 2, 2, common::access::ro>,
-               groov::field<"rweif", bool, 1, 1, common::access::ro>,
-               groov::field<"ccf", bool, 0, 0, common::access::ro>>;
+               groov::field<"rngeif", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"keif", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"rweif", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"ccf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // SAES_IVR0: stm32h533::SAES, stm32h533::SAES_S, stm32h573::SAES and 14 more
 template <stdx::ct_string name,
@@ -388,11 +388,11 @@ using saes_saes_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved2", std::uint32_t, 31, 8>,
-               groov::field<"keyvalid", bool, 7, 7>,
+               groov::field<"keyvalid", common::bit_flag, 7, 7>,
                groov::field<"reserved1", std::uint8_t, 6, 4>,
-               groov::field<"busy", bool, 3, 3>,
-               groov::field<"wrerrf", bool, 2, 2>,
-               groov::field<"rderrf", bool, 1, 1>,
+               groov::field<"busy", common::bit_flag, 3, 3>,
+               groov::field<"wrerrf", common::bit_flag, 2, 2>,
+               groov::field<"rderrf", common::bit_flag, 1, 1>,
                groov::field<"reserved0", bool, 0, 0>>;
 
 // SAES_SR: stm32h573::SAES, stm32h573::SEC_SAES, stm32h7s::SAES
@@ -405,12 +405,12 @@ using saes_saes_sr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"keyvalid", bool, 7, 7, common::access::ro>,
+               groov::field<"keyvalid", common::bit_flag, 7, 7, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 6, 4, common::access::ro>,
-               groov::field<"busy", bool, 3, 3, common::access::ro>,
-               groov::field<"wrerr", bool, 2, 2, common::access::ro>,
-               groov::field<"rderr", bool, 1, 1, common::access::ro>,
-               groov::field<"ccf", bool, 0, 0, common::access::ro>>;
+               groov::field<"busy", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wrerr", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"rderr", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"ccf", common::bit_flag, 0, 0, common::access::ro>>;
 
 // SAES_SR: stm32n655::SAES, stm32n655::SAES_S, stm32n657::SAES and 7 more
 template <stdx::ct_string name,
@@ -422,11 +422,11 @@ using saes_saes_sr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"keyvalid", bool, 7, 7, common::access::ro>,
+               groov::field<"keyvalid", common::bit_flag, 7, 7, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 6, 4, common::access::ro>,
-               groov::field<"busy", bool, 3, 3, common::access::ro>,
-               groov::field<"wrerrf", bool, 2, 2, common::access::ro>,
-               groov::field<"rderrf", bool, 1, 1, common::access::ro>,
+               groov::field<"busy", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"wrerrf", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"rderrf", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;
 
 // SAES_SUSPR0: stm32h533::SAES, stm32h533::SAES_S, stm32h573::SAES and 14 more
@@ -450,11 +450,11 @@ using saes_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved1", std::uint32_t, 31, 8>,
-               groov::field<"keyvalid", bool, 7, 7>,
+               groov::field<"keyvalid", common::bit_flag, 7, 7>,
                groov::field<"reserved0", std::uint8_t, 6, 4>,
-               groov::field<"busy", bool, 3, 3>,
-               groov::field<"wrerr", bool, 2, 2>,
-               groov::field<"rderr", bool, 1, 1>,
-               groov::field<"ccf", bool, 0, 0>>;
+               groov::field<"busy", common::bit_flag, 3, 3>,
+               groov::field<"wrerr", common::bit_flag, 2, 2>,
+               groov::field<"rderr", common::bit_flag, 1, 1>,
+               groov::field<"ccf", common::bit_flag, 0, 0>>;
 
 } // namespace erworks::stm32::registers

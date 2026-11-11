@@ -40,7 +40,7 @@ using usbsram_usbsram_chep_txrxbd_0_alternate_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"blsize", bool, 31, 31>,
+               groov::field<"blsize", common::bit_value, 31, 31>,
                groov::field<"num_block", std::uint8_t, 30, 26>,
                groov::field<"count_rx", std::uint16_t, 25, 16, common::access::ro>,
                groov::field<"addr_rx", std::uint16_t, 15, 0>>;
@@ -54,7 +54,7 @@ using usbsram_usbsram_chep_txrxbd_0_alternate1_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"blsize", bool, 31, 31>,
+               groov::field<"blsize", common::bit_value, 31, 31>,
                groov::field<"num_block", std::uint8_t, 30, 26>,
                groov::field<"count_rx", std::uint16_t, 25, 16, common::access::ro>,
                groov::field<"addr_rx", std::uint16_t, 15, 0>>;

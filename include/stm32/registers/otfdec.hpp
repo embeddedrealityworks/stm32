@@ -15,7 +15,7 @@ using otfdec_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"enc", bool, 0, 0>>;
+               groov::field<"enc", common::bit_value, 0, 0>>;
 
 // ICR: stm32h7b0::OTFDEC1, stm32h7b0::OTFDEC2, stm32h7b3::OTFDEC1 and 23 more
 template <stdx::ct_string name,
@@ -27,9 +27,9 @@ using otfdec_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
-               groov::field<"keif", bool, 2, 2, common::access::w1c>,
-               groov::field<"xoneif", bool, 1, 1, common::access::w1c>,
-               groov::field<"seif", bool, 0, 0, common::access::w1c>>;
+               groov::field<"keif", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"xoneif", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"seif", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // IER: stm32h7b0::OTFDEC1, stm32h7b0::OTFDEC2, stm32h7b3::OTFDEC1 and 25 more
 template <stdx::ct_string name,
@@ -55,9 +55,9 @@ using otfdec_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
-               groov::field<"keif", bool, 2, 2>,
-               groov::field<"xoneif", bool, 1, 1>,
-               groov::field<"seif", bool, 0, 0>>;
+               groov::field<"keif", common::bit_flag, 2, 2>,
+               groov::field<"xoneif", common::bit_flag, 1, 1>,
+               groov::field<"seif", common::bit_flag, 0, 0>>;
 
 // OTFDEC_CR: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h573::OTFDEC1 and 9 more
 template <stdx::ct_string name,
@@ -69,7 +69,7 @@ using otfdec_otfdec_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"enc", bool, 0, 0>>;
+               groov::field<"enc", common::bit_value, 0, 0>>;
 
 // OTFDEC_ICR: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h5f4::OTFDEC1 and 9 more
 template <stdx::ct_string name,
@@ -81,9 +81,9 @@ using otfdec_otfdec_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"keif", bool, 2, 2, common::access::w1c>,
-               groov::field<"xoneif", bool, 1, 1, common::access::w1c>,
-               groov::field<"seif", bool, 0, 0, common::access::w1c>>;
+               groov::field<"keif", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"xoneif", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"seif", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // OTFDEC_ICR: stm32h573::OTFDEC1, stm32h573::SEC_OTFDEC1, stm32h725::OTFDEC1 and 9 more
 template <stdx::ct_string name,
@@ -95,9 +95,9 @@ using otfdec_otfdec_icr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"keif", bool, 2, 2, common::access::w1c>,
-               groov::field<"xoneif", bool, 1, 1, common::access::w1c>,
-               groov::field<"seif", bool, 0, 0, common::access::w1c>>;
+               groov::field<"keif", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"xoneif", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"seif", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // OTFDEC_IER: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h573::OTFDEC1 and 19 more
 template <stdx::ct_string name,
@@ -123,9 +123,9 @@ using otfdec_otfdec_isr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
-               groov::field<"keif", bool, 2, 2>,
-               groov::field<"xoneif", bool, 1, 1>,
-               groov::field<"seif", bool, 0, 0>>;
+               groov::field<"keif", common::bit_flag, 2, 2>,
+               groov::field<"xoneif", common::bit_flag, 1, 1>,
+               groov::field<"seif", common::bit_flag, 0, 0>>;
 
 // OTFDEC_ISR: stm32h573::OTFDEC1, stm32h573::SEC_OTFDEC1, stm32h725::OTFDEC1 and 9 more
 template <stdx::ct_string name,
@@ -137,9 +137,9 @@ using otfdec_otfdec_isr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"keif", bool, 2, 2, common::access::ro>,
-               groov::field<"xoneif", bool, 1, 1, common::access::ro>,
-               groov::field<"seif", bool, 0, 0, common::access::ro>>;
+               groov::field<"keif", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"xoneif", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"seif", common::bit_flag, 0, 0, common::access::ro>>;
 
 // OTFDEC_PRIVCFGR: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h573::OTFDEC1 and 9 more
 template <stdx::ct_string name,
@@ -151,7 +151,7 @@ using otfdec_otfdec_privcfgr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"priv", bool, 0, 0>>;
+               groov::field<"priv", common::bit_value, 0, 0>>;
 
 // OTFDEC_R1CFGR: stm32h533::OTFDEC, stm32h533::OTFDEC_S, stm32h5f4::OTFDEC1 and 7 more
 template <stdx::ct_string name,
@@ -287,7 +287,7 @@ using otfdec_privcfgr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"priv", bool, 0, 0>>;
+               groov::field<"priv", common::bit_value, 0, 0>>;
 
 // R1CFGR: stm32u545::OTFDEC1, stm32u545::SEC_OTFDEC1, stm32u5a5::OTFDEC1 and 11 more
 template <stdx::ct_string name,

@@ -15,18 +15,18 @@ using dcmi_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 15, common::access::ro>,
-               groov::field<"enable", bool, 14, 14>,
+               groov::field<"enable", common::bit_value, 14, 14>,
                groov::field<"reserved0", std::uint8_t, 13, 12, common::access::ro>,
                groov::field<"edm", std::uint8_t, 11, 10>,
                groov::field<"fcrc", std::uint8_t, 9, 8>,
-               groov::field<"vspol", bool, 7, 7>,
-               groov::field<"hspol", bool, 6, 6>,
-               groov::field<"pckpol", bool, 5, 5>,
-               groov::field<"ess", bool, 4, 4>,
-               groov::field<"jpeg", bool, 3, 3>,
-               groov::field<"crop", bool, 2, 2>,
-               groov::field<"cm", bool, 1, 1>,
-               groov::field<"capture", bool, 0, 0>>;
+               groov::field<"vspol", common::bit_value, 7, 7>,
+               groov::field<"hspol", common::bit_value, 6, 6>,
+               groov::field<"pckpol", common::bit_value, 5, 5>,
+               groov::field<"ess", common::bit_value, 4, 4>,
+               groov::field<"jpeg", common::bit_value, 3, 3>,
+               groov::field<"crop", common::bit_value, 2, 2>,
+               groov::field<"cm", common::bit_value, 1, 1>,
+               groov::field<"capture", common::bit_value, 0, 0>>;
 
 // CR: stm32f446::DCMI
 template <stdx::ct_string name,
@@ -38,23 +38,23 @@ using dcmi_cr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"oels", bool, 20, 20, common::access::ro>,
-               groov::field<"lsm", bool, 19, 19, common::access::ro>,
-               groov::field<"oebs", bool, 18, 18, common::access::ro>,
+               groov::field<"oels", common::bit_flag, 20, 20, common::access::ro>,
+               groov::field<"lsm", common::bit_flag, 19, 19, common::access::ro>,
+               groov::field<"oebs", common::bit_flag, 18, 18, common::access::ro>,
                groov::field<"bsm", std::uint8_t, 17, 16, common::access::ro>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
-               groov::field<"enable", bool, 14, 14>,
+               groov::field<"enable", common::bit_value, 14, 14>,
                groov::field<"reserved0", std::uint8_t, 13, 12, common::access::ro>,
                groov::field<"edm", std::uint8_t, 11, 10>,
                groov::field<"fcrc", std::uint8_t, 9, 8>,
-               groov::field<"vspol", bool, 7, 7>,
-               groov::field<"hspol", bool, 6, 6>,
-               groov::field<"pckpol", bool, 5, 5>,
-               groov::field<"ess", bool, 4, 4>,
-               groov::field<"jpeg", bool, 3, 3>,
-               groov::field<"crop", bool, 2, 2>,
-               groov::field<"cm", bool, 1, 1>,
-               groov::field<"capture", bool, 0, 0, common::access::ro>>;
+               groov::field<"vspol", common::bit_value, 7, 7>,
+               groov::field<"hspol", common::bit_value, 6, 6>,
+               groov::field<"pckpol", common::bit_value, 5, 5>,
+               groov::field<"ess", common::bit_value, 4, 4>,
+               groov::field<"jpeg", common::bit_value, 3, 3>,
+               groov::field<"crop", common::bit_value, 2, 2>,
+               groov::field<"cm", common::bit_value, 1, 1>,
+               groov::field<"capture", common::bit_flag, 0, 0, common::access::ro>>;
 
 // CR: stm32h723::DCMI, stm32h725::DCMI, stm32h730::DCMI and 52 more
 template <stdx::ct_string name,
@@ -66,23 +66,23 @@ using dcmi_cr_v2_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"oels", bool, 20, 20>,
-               groov::field<"lsm", bool, 19, 19>,
-               groov::field<"oebs", bool, 18, 18>,
+               groov::field<"oels", common::bit_value, 20, 20>,
+               groov::field<"lsm", common::bit_value, 19, 19>,
+               groov::field<"oebs", common::bit_value, 18, 18>,
                groov::field<"bsm", std::uint8_t, 17, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
-               groov::field<"enable", bool, 14, 14>,
+               groov::field<"enable", common::bit_value, 14, 14>,
                groov::field<"reserved0", std::uint8_t, 13, 12, common::access::ro>,
                groov::field<"edm", std::uint8_t, 11, 10>,
                groov::field<"fcrc", std::uint8_t, 9, 8>,
-               groov::field<"vspol", bool, 7, 7>,
-               groov::field<"hspol", bool, 6, 6>,
-               groov::field<"pckpol", bool, 5, 5>,
-               groov::field<"ess", bool, 4, 4>,
-               groov::field<"jpeg", bool, 3, 3>,
-               groov::field<"crop", bool, 2, 2>,
-               groov::field<"cm", bool, 1, 1>,
-               groov::field<"capture", bool, 0, 0>>;
+               groov::field<"vspol", common::bit_value, 7, 7>,
+               groov::field<"hspol", common::bit_value, 6, 6>,
+               groov::field<"pckpol", common::bit_value, 5, 5>,
+               groov::field<"ess", common::bit_value, 4, 4>,
+               groov::field<"jpeg", common::bit_value, 3, 3>,
+               groov::field<"crop", common::bit_value, 2, 2>,
+               groov::field<"cm", common::bit_value, 1, 1>,
+               groov::field<"capture", common::bit_value, 0, 0>>;
 
 // CWSIZE: stm32f215::DCMI, stm32f217::DCMI, stm32f405::DCMI and 76 more
 template <stdx::ct_string name,
@@ -122,23 +122,23 @@ using dcmi_dcmi_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 21, common::access::ro>,
-               groov::field<"oels", bool, 20, 20>,
-               groov::field<"lsm", bool, 19, 19>,
-               groov::field<"oebs", bool, 18, 18>,
+               groov::field<"oels", common::bit_value, 20, 20>,
+               groov::field<"lsm", common::bit_value, 19, 19>,
+               groov::field<"oebs", common::bit_value, 18, 18>,
                groov::field<"bsm", std::uint8_t, 17, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
-               groov::field<"enable", bool, 14, 14>,
+               groov::field<"enable", common::bit_value, 14, 14>,
                groov::field<"reserved0", std::uint8_t, 13, 12, common::access::ro>,
                groov::field<"edm", std::uint8_t, 11, 10>,
                groov::field<"fcrc", std::uint8_t, 9, 8>,
-               groov::field<"vspol", bool, 7, 7>,
-               groov::field<"hspol", bool, 6, 6>,
-               groov::field<"pckpol", bool, 5, 5>,
-               groov::field<"ess", bool, 4, 4>,
-               groov::field<"jpeg", bool, 3, 3>,
-               groov::field<"crop", bool, 2, 2>,
-               groov::field<"cm", bool, 1, 1>,
-               groov::field<"capture", bool, 0, 0>>;
+               groov::field<"vspol", common::bit_value, 7, 7>,
+               groov::field<"hspol", common::bit_value, 6, 6>,
+               groov::field<"pckpol", common::bit_value, 5, 5>,
+               groov::field<"ess", common::bit_value, 4, 4>,
+               groov::field<"jpeg", common::bit_value, 3, 3>,
+               groov::field<"crop", common::bit_value, 2, 2>,
+               groov::field<"cm", common::bit_value, 1, 1>,
+               groov::field<"capture", common::bit_value, 0, 0>>;
 
 // DCMI_CWSIZE: stm32h523::DCMI, stm32h523::DCMI_S, stm32h533::DCMI and 23 more
 template <stdx::ct_string name,
@@ -234,11 +234,11 @@ using dcmi_dcmi_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"line_isc", bool, 4, 4, common::access::w1c>,
-               groov::field<"vsync_isc", bool, 3, 3, common::access::w1c>,
-               groov::field<"err_isc", bool, 2, 2, common::access::w1c>,
-               groov::field<"ovr_isc", bool, 1, 1, common::access::w1c>,
-               groov::field<"frame_isc", bool, 0, 0, common::access::w1c>>;
+               groov::field<"line_isc", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"vsync_isc", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"err_isc", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"ovr_isc", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"frame_isc", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // DCMI_IER: stm32h523::DCMI, stm32h523::DCMI_S, stm32h533::DCMI and 23 more
 template <stdx::ct_string name,
@@ -266,11 +266,11 @@ using dcmi_dcmi_mis_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 5>,
-               groov::field<"line_mis", bool, 4, 4>,
-               groov::field<"vsync_mis", bool, 3, 3>,
-               groov::field<"err_mis", bool, 2, 2>,
-               groov::field<"ovr_mis", bool, 1, 1>,
-               groov::field<"frame_mis", bool, 0, 0>>;
+               groov::field<"line_mis", common::bit_flag, 4, 4>,
+               groov::field<"vsync_mis", common::bit_flag, 3, 3>,
+               groov::field<"err_mis", common::bit_flag, 2, 2>,
+               groov::field<"ovr_mis", common::bit_flag, 1, 1>,
+               groov::field<"frame_mis", common::bit_flag, 0, 0>>;
 
 // DCMI_MIS: stm32h562::DCMI, stm32h562::SEC_DCMI, stm32h563::DCMI and 11 more
 template <stdx::ct_string name,
@@ -282,11 +282,11 @@ using dcmi_dcmi_mis_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"line_mis", bool, 4, 4, common::access::ro>,
-               groov::field<"vsync_mis", bool, 3, 3, common::access::ro>,
-               groov::field<"err_mis", bool, 2, 2, common::access::ro>,
-               groov::field<"ovr_mis", bool, 1, 1, common::access::ro>,
-               groov::field<"frame_mis", bool, 0, 0, common::access::ro>>;
+               groov::field<"line_mis", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"vsync_mis", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"err_mis", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"ovr_mis", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"frame_mis", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DCMI_RIS: stm32h523::DCMI, stm32h523::DCMI_S, stm32h533::DCMI and 9 more
 template <stdx::ct_string name,
@@ -298,11 +298,11 @@ using dcmi_dcmi_ris_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 5>,
-               groov::field<"line_ris", bool, 4, 4>,
-               groov::field<"vsync_ris", bool, 3, 3>,
-               groov::field<"err_ris", bool, 2, 2>,
-               groov::field<"ovr_ris", bool, 1, 1>,
-               groov::field<"frame_ris", bool, 0, 0>>;
+               groov::field<"line_ris", common::bit_flag, 4, 4>,
+               groov::field<"vsync_ris", common::bit_flag, 3, 3>,
+               groov::field<"err_ris", common::bit_flag, 2, 2>,
+               groov::field<"ovr_ris", common::bit_flag, 1, 1>,
+               groov::field<"frame_ris", common::bit_flag, 0, 0>>;
 
 // DCMI_RIS: stm32h562::DCMI, stm32h562::SEC_DCMI, stm32h563::DCMI and 11 more
 template <stdx::ct_string name,
@@ -314,11 +314,11 @@ using dcmi_dcmi_ris_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"line_ris", bool, 4, 4, common::access::ro>,
-               groov::field<"vsync_ris", bool, 3, 3, common::access::ro>,
-               groov::field<"err_ris", bool, 2, 2, common::access::ro>,
-               groov::field<"ovr_ris", bool, 1, 1, common::access::ro>,
-               groov::field<"frame_ris", bool, 0, 0, common::access::ro>>;
+               groov::field<"line_ris", common::bit_flag, 4, 4, common::access::ro>,
+               groov::field<"vsync_ris", common::bit_flag, 3, 3, common::access::ro>,
+               groov::field<"err_ris", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"ovr_ris", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"frame_ris", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DCMI_SR: stm32h523::DCMI, stm32h523::DCMI_S, stm32h533::DCMI and 9 more
 template <stdx::ct_string name,
@@ -330,9 +330,9 @@ using dcmi_dcmi_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
-               groov::field<"fne", bool, 2, 2>,
-               groov::field<"vsync", bool, 1, 1>,
-               groov::field<"hsync", bool, 0, 0>>;
+               groov::field<"fne", common::bit_flag, 2, 2>,
+               groov::field<"vsync", common::bit_flag, 1, 1>,
+               groov::field<"hsync", common::bit_flag, 0, 0>>;
 
 // DCMI_SR: stm32h562::DCMI, stm32h562::SEC_DCMI, stm32h563::DCMI and 11 more
 template <stdx::ct_string name,
@@ -344,9 +344,9 @@ using dcmi_dcmi_sr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"fne", bool, 2, 2, common::access::ro>,
-               groov::field<"vsync", bool, 1, 1, common::access::ro>,
-               groov::field<"hsync", bool, 0, 0, common::access::ro>>;
+               groov::field<"fne", common::bit_flag, 2, 2, common::access::ro>,
+               groov::field<"vsync", common::bit_flag, 1, 1, common::access::ro>,
+               groov::field<"hsync", common::bit_flag, 0, 0, common::access::ro>>;
 
 // DR: stm32f215::DCMI, stm32f217::DCMI, stm32f405::DCMI and 56 more
 template <stdx::ct_string name,
@@ -414,11 +414,11 @@ using dcmi_icr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::wo,
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
-               groov::field<"line_isc", bool, 4, 4, common::access::w1c>,
-               groov::field<"vsync_isc", bool, 3, 3, common::access::w1c>,
-               groov::field<"err_isc", bool, 2, 2, common::access::w1c>,
-               groov::field<"ovr_isc", bool, 1, 1, common::access::w1c>,
-               groov::field<"frame_isc", bool, 0, 0, common::access::w1c>>;
+               groov::field<"line_isc", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"vsync_isc", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"err_isc", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"ovr_isc", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"frame_isc", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // IER: stm32f215::DCMI, stm32f217::DCMI, stm32f405::DCMI and 76 more
 template <stdx::ct_string name,
@@ -446,11 +446,11 @@ using dcmi_mis_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 5>,
-               groov::field<"line_mis", bool, 4, 4>,
-               groov::field<"vsync_mis", bool, 3, 3>,
-               groov::field<"err_mis", bool, 2, 2>,
-               groov::field<"ovr_mis", bool, 1, 1>,
-               groov::field<"frame_mis", bool, 0, 0>>;
+               groov::field<"line_mis", common::bit_flag, 4, 4>,
+               groov::field<"vsync_mis", common::bit_flag, 3, 3>,
+               groov::field<"err_mis", common::bit_flag, 2, 2>,
+               groov::field<"ovr_mis", common::bit_flag, 1, 1>,
+               groov::field<"frame_mis", common::bit_flag, 0, 0>>;
 
 // RIS: stm32f215::DCMI, stm32f217::DCMI, stm32f405::DCMI and 76 more
 template <stdx::ct_string name,
@@ -462,11 +462,11 @@ using dcmi_ris_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 5>,
-               groov::field<"line_ris", bool, 4, 4>,
-               groov::field<"vsync_ris", bool, 3, 3>,
-               groov::field<"err_ris", bool, 2, 2>,
-               groov::field<"ovr_ris", bool, 1, 1>,
-               groov::field<"frame_ris", bool, 0, 0>>;
+               groov::field<"line_ris", common::bit_flag, 4, 4>,
+               groov::field<"vsync_ris", common::bit_flag, 3, 3>,
+               groov::field<"err_ris", common::bit_flag, 2, 2>,
+               groov::field<"ovr_ris", common::bit_flag, 1, 1>,
+               groov::field<"frame_ris", common::bit_flag, 0, 0>>;
 
 // SR: stm32f215::DCMI, stm32f217::DCMI, stm32f405::DCMI and 76 more
 template <stdx::ct_string name,
@@ -478,8 +478,8 @@ using dcmi_sr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint32_t, 31, 3>,
-               groov::field<"fne", bool, 2, 2>,
-               groov::field<"vsync", bool, 1, 1>,
-               groov::field<"hsync", bool, 0, 0>>;
+               groov::field<"fne", common::bit_flag, 2, 2>,
+               groov::field<"vsync", common::bit_flag, 1, 1>,
+               groov::field<"hsync", common::bit_flag, 0, 0>>;
 
 } // namespace erworks::stm32::registers

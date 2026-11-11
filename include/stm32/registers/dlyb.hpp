@@ -14,7 +14,7 @@ using dlyb_cfgr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"lngf", bool, 31, 31>,
+               groov::field<"lngf", common::bit_value, 31, 31>,
                groov::field<"reserved2", std::uint8_t, 30, 28, common::access::ro>,
                groov::field<"lng", std::uint16_t, 27, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
@@ -31,7 +31,7 @@ using dlyb_dlyb_cfgr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"lngf", bool, 31, 31, common::access::ro>,
+               groov::field<"lngf", common::bit_flag, 31, 31, common::access::ro>,
                groov::field<"reserved2", std::uint8_t, 30, 28, common::access::ro>,
                groov::field<"lng", std::uint16_t, 27, 16, common::access::ro>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
@@ -92,7 +92,7 @@ using dlyb_dlybsd_status_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"sdmmc_rx_tap_sel_ack", bool, 1, 1>,
+               groov::field<"sdmmc_rx_tap_sel_ack", common::bit_value, 1, 1>,
                groov::field<"sdmmc_dll_lock", common::bit_locked, 0, 0>>;
 
 } // namespace erworks::stm32::registers
