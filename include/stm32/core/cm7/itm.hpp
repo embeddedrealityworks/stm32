@@ -4,7 +4,6 @@
 
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "../../common/bus.hpp"
 
 // NOLINTBEGIN(*-magic-numbers)
 
@@ -152,7 +151,7 @@ using cid3_tt = groov::reg<Name,
 
 template <std::uint32_t Baseaddress>
 using itm_t = groov::group<"itm",
-                           common::word_bus<>,
+                           groov::mmio_bus<>,
                            u32_tt<"u32", Baseaddress, 0x0>,
                            ter_tt<"ter", Baseaddress, 0xe00>,
                            tpr_tt<"tpr", Baseaddress, 0xe40>,

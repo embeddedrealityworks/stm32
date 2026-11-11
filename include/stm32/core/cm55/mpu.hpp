@@ -4,7 +4,6 @@
 
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "../../common/bus.hpp"
 
 // NOLINTBEGIN(*-magic-numbers)
 
@@ -163,7 +162,7 @@ using mair1_tt =
 template <std::uint32_t Baseaddress>
 using mpu_t =
   groov::group<"mpu",
-               common::word_bus<>,
+               groov::mmio_bus<>,
                type_tt<"type", Baseaddress, 0x0>,
                ctrl_tt<"ctrl", Baseaddress, 0x4>,
                rnr_tt<"rnr", Baseaddress, 0x8>,

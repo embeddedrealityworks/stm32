@@ -4,7 +4,6 @@
 
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "../../common/bus.hpp"
 
 // NOLINTBEGIN(*-magic-numbers)
 namespace erworks::stm32::core::fpu {
@@ -94,7 +93,7 @@ using mvfr2_tt = groov::reg<Name,
 
 template <std::uint32_t Baseaddress>
 using fpu_t = groov::group<"fpu",
-                           common::word_bus<>,
+                           groov::mmio_bus<>,
                            fpccr_tt<"fpccr", Baseaddress, 0x4>,
                            fpcar_tt<"fpcar", Baseaddress, 0x8>,
                            fpdscr_tt<"fpdscr", Baseaddress, 0xc>,

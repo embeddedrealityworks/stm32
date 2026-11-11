@@ -314,14 +314,17 @@ anyone relies on the API.
   write needs a read-modify-write; only ETH `MACPCSR` and `MACFPECSR` mix
   `rc_r` with writable fields. Fields that clear on a read sequence (F1 USART
   `SR`, I2C `SR1`/`SR2`) or on a data register read are not marked.
-* (done) Peripheral groups use `common::word_bus` (`common/bus.hpp`) instead
-  of `groov::mmio_bus<>`: every write is a full 32-bit store, with no read back
-  when the other bits have identities. `mmio_bus` narrowed one-flag writes to a
-  byte (`BSRR.BR5`, `EXTI PR`), and STM32 APB bridges replicate a byte on every
-  lane, so on F1 `BSRR.BR5` also set BS5 (confirmed on an F103RB).
+* (done) Peripheral groups use `groov::mmio_bus<>` with word-aligned access
+  only (the fork carries upstream PR #198; the old narrowing bus is now
+  `groov::byte_enabled_mmio_bus<>`): every write is a full 32-bit store, with
+  no read back when the other bits have identities. The old `mmio_bus`
+  narrowed one-flag writes to a byte (`BSRR.BR5`, `EXTI PR`), and STM32 APB
+  bridges replicate a byte on every lane, so on F1 `BSRR.BR5` also set BS5
+  (confirmed on an F103RB). An interim `common::word_bus` did the same until
+  the fork had the patch.
   `tests/bus.cpp` checks it. The hand-written core peripherals (`core/cm*`)
   use it too: the architecture allows only word access to most core registers, and
-  `mmio_bus` narrowed MPU/SAU `RNR`, SCB `STIR`, the DWT event counters and
+  the old `mmio_bus` narrowed MPU/SAU `RNR`, SCB `STIR`, the DWT event counters and
   ITM `TPR` (cm55). The byte-accessible ones (NVIC `IPR`, SCB `SHPR`) still
   work as word read-modify-writes.
   Left: `<size>` is still ignored and there is no 8/16-bit access, so FIFO

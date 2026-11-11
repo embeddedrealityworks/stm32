@@ -4,7 +4,6 @@
 
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "../../common/bus.hpp"
 
 namespace erworks::stm32::core::scb {
 
@@ -117,7 +116,7 @@ template<stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 template<std::uint32_t Baseaddress>
 using scb_t =
 groov::group<"scb",
-  common::word_bus<>,
+  groov::mmio_bus<>,
   cpuid_tt<"cpuid", Baseaddress, 0x0>,
   icsr_tt<"icsr", Baseaddress, 0x4>,
   vtor_tt<"vtor", Baseaddress, 0x8>,

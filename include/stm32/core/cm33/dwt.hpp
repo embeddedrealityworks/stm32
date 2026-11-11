@@ -4,7 +4,6 @@
 
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
-#include "../../common/bus.hpp"
 
 // NOLINTBEGIN(*-magic-numbers)
 namespace erworks::stm32::core::dwt {
@@ -345,7 +344,7 @@ using devarch_tt = groov::reg<Name,
 
 template <std::uint32_t Baseaddress>
 using dwt_t = groov::group<"dwt",
-                           common::word_bus<>,
+                           groov::mmio_bus<>,
                            ctrl_tt<"ctrl", Baseaddress, 0x0>,
                            cyccnt_tt<"cyccnt", Baseaddress, 0x4>,
                            cpicnt_tt<"cpicnt", Baseaddress, 0x8>,
