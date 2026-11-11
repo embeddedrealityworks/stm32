@@ -5094,7 +5094,7 @@ using adc_cr2_v0_tt =
                groov::field<"rstcal", common::bit_value, 3, 3>,
                groov::field<"cal", common::bit_value, 2, 2>,
                groov::field<"cont", common::bit_value, 1, 1>,
-               groov::field<"adon", common::bit_value, 0, 0>>;
+               groov::field<"adon", common::bit_enable, 0, 0>>;
 
 // CR2: stm32f215::ADC1, stm32f215::ADC2, stm32f215::ADC3 and 90 more
 template <stdx::ct_string name,
@@ -5120,7 +5120,7 @@ using adc_cr2_v1_tt =
                groov::field<"dma", common::bit_value, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
                groov::field<"cont", common::bit_value, 1, 1>,
-               groov::field<"adon", common::bit_value, 0, 0>>;
+               groov::field<"adon", common::bit_enable, 0, 0>>;
 
 // CR2: stm32l100::ADC, stm32l151::ADC, stm32l152::ADC and 1 more
 template <stdx::ct_string name,
@@ -5149,7 +5149,7 @@ using adc_cr2_v2_tt =
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"adc_cfg", common::bit_value, 2, 2>,
                groov::field<"cont", common::bit_value, 1, 1>,
-               groov::field<"adon", common::bit_value, 0, 0>>;
+               groov::field<"adon", common::bit_enable, 0, 0>>;
 
 // CRR: stm32f301::ADC
 template <stdx::ct_string name,
@@ -6769,7 +6769,7 @@ using adc_test_conf_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 23, common::access::ro>,
-               groov::field<"adc_enable", common::bit_value, 22, 22>,
+               groov::field<"adc_enable", common::bit_enable, 22, 22>,
                groov::field<"adc_run", common::bit_value, 21, 21>,
                groov::field<"reserved1", bool, 20, 20, common::access::ro>,
                groov::field<"sel_vin_type", std::uint8_t, 19, 18>,

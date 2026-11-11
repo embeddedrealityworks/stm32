@@ -390,6 +390,9 @@ def family_from_mcu(mcu: str) -> str:
 STATUS_REG = re.compile(r'(?:\w+_)?(?:i?sr\d*|ir|esr|gintsts|\w*int\d*|\w+fbsr|'
                         r'\w+isr\d*|\w*gpsr)', re.I)
 FLAG_ACCESS = {'rc_w0', 'rc_w1', 'rc_r', 'w1c', 'w1s'}
+# Enables whose names end in no enable suffix (USART UE/TE/RE, TIM BKE, RTC).
+ENABLE_NAMES = {'UE', 'TE', 'RE', 'PCE', 'CTSE', 'RTSE', 'BKE', 'BK2E', 'ALRAE',
+                'ALRBE', 'WUTE', 'TSE', 'ECE', 'I2SE'}
 
 
 def classify_bittype(field_name: str, reg_name: str = '',
@@ -413,7 +416,9 @@ def classify_bittype(field_name: str, reg_name: str = '',
     # Words that end in an enable or reset suffix: CKMODE, LSBFIRST, CHSIDE.
     if re.search(r'(MODE|TYPE|CODE|SIDE|FIRST|BURST)$', name):
         return value
-    if name.endswith(('EN', 'IE')):
+    if name.endswith('DISABLE'):
+        return f'{prefix}bit_nenable'
+    if name.endswith(('EN', 'IE', 'ENABLE')):
         return f'{prefix}bit_enable'
     if 'UNLOCK' in name:
         return value
@@ -431,7 +436,12 @@ def classify_bittype(field_name: str, reg_name: str = '',
     # and read-only fields they are flags (USART SR.PE, TXFE).
     if access == 'ro' or STATUS_REG.fullmatch(reg_name):
         return flag
-    if name.endswith(('DE', 'PE', 'FE')):
+    if name.endswith(('DE', 'PE', 'FE', 'OE')) or name in ENABLE_NAMES:
+        return f'{prefix}bit_enable'
+    # HSEON, PLLON, CSSON; not REUSE_CORRECTION, START_CON, BACK2LOCKON.
+    if name.endswith('ON') and not name.endswith(('TION', '_CON', 'LOCKON')):
+        return f'{prefix}bit_enable'
+    if re.fullmatch(r'CC\d+NE|OC\d+CE', name):  # timer output/clear enables
         return f'{prefix}bit_enable'
     if len(name) >= 2 and name[-1] == 'E' and name[-2].isdigit():
         return f'{prefix}bit_enable'

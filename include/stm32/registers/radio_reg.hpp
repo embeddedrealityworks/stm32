@@ -76,7 +76,7 @@ using radio_reg_agc0_dig_eng_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 7, common::access::ro>,
-               groov::field<"agc_enable", common::bit_value, 6, 6>,
+               groov::field<"agc_enable", common::bit_enable, 6, 6>,
                groov::field<"agc_thr_high", std::uint8_t, 5, 0>>;
 
 // AGC10_DIG_ENG: stm32wb05::RADIO_REG_REG

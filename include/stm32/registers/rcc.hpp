@@ -11502,7 +11502,7 @@ using rcc_bdcr_v0_tt =
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // BDCR: stm32f100::RCC, stm32f101::RCC, stm32f102::RCC and 2 more
 template <stdx::ct_string name,
@@ -11521,7 +11521,7 @@ using rcc_bdcr_v1_tt =
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // BDCR: stm32f215::RCC, stm32f217::RCC, stm32f401::RCC and 26 more
 template <stdx::ct_string name,
@@ -11541,7 +11541,7 @@ using rcc_bdcr_v2_tt =
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // BDCR: stm32f412::RCC, stm32f413::RCC, stm32f423::RCC and 2 more
 template <stdx::ct_string name,
@@ -11562,7 +11562,7 @@ using rcc_bdcr_v3_tt =
                groov::field<"lsemod", common::bit_value, 3, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // BDCR: stm32f446::RCC
 template <stdx::ct_string name,
@@ -11582,7 +11582,7 @@ using rcc_bdcr_v4_tt =
                groov::field<"lsemod", common::bit_value, 3, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // BDCR: stm32g030::RCC, stm32g050::RCC, stm32g070::RCC and 3 more
 template <stdx::ct_string name,
@@ -11603,11 +11603,11 @@ using rcc_bdcr_v5_tt =
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"lsecssd", common::bit_flag, 6, 6, common::access::ro>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // BDCR: stm32g031::RCC, stm32g041::RCC, stm32g051::RCC and 3 more
 template <stdx::ct_string name,
@@ -11628,11 +11628,11 @@ using rcc_bdcr_v6_tt =
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"lsecssd", common::bit_value, 6, 6>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // BDCR: stm32h723::RCC, stm32h725::RCC, stm32h730::RCC and 3 more
 template <stdx::ct_string name,
@@ -11650,11 +11650,11 @@ using rcc_bdcr_v7_tt =
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"lsecssd", common::bit_value, 6, 6>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // BDCR: stm32h742::RCC, stm32h743::RCC, stm32h745_cm4::RCC and 9 more
 template <stdx::ct_string name,
@@ -11672,11 +11672,11 @@ using rcc_bdcr_v8_tt =
                groov::field<"rtcsrc", std::uint8_t, 9, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"lsecssd", common::bit_value, 6, 6>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // BDCR: stm32l552::RCC, stm32l552::SEC_RCC, stm32l562::RCC and 1 more
 template <stdx::ct_string name,
@@ -11699,11 +11699,11 @@ using rcc_bdcr_v9_tt =
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"lsesysen", common::bit_enable, 7, 7>,
                groov::field<"lsecssd", common::bit_flag, 6, 6, common::access::ro>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // BDCR: stm32wb10_cm4::RCC, stm32wb15_cm4::RCC
 template <stdx::ct_string name,
@@ -11724,11 +11724,11 @@ using rcc_bdcr_va_tt =
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"lsecssd_", common::bit_flag, 6, 6, common::access::ro>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // BDCR: stm32wb30_cm4::RCC, stm32wb35_cm4::RCC, stm32wb50_cm4::RCC and 2 more
 template <stdx::ct_string name,
@@ -11749,11 +11749,11 @@ using rcc_bdcr_vb_tt =
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"lsecssd_", common::bit_flag, 6, 6, common::access::ro>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // C1_AHB1LPENR: stm32h742::RCC, stm32h743::RCC, stm32h745_cm4::RCC and 9 more
 template <stdx::ct_string name,
@@ -14623,17 +14623,17 @@ using rcc_cr_v00_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 26, common::access::ro>,
                groov::field<"pllrdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"csson", common::bit_value, 19, 19>,
+               groov::field<"csson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"hsical", std::uint8_t, 15, 8, common::access::ro>,
                groov::field<"hsitrim", std::uint8_t, 7, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
                groov::field<"hsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"hsion", common::bit_value, 0, 0>>;
+               groov::field<"hsion", common::bit_enable, 0, 0>>;
 
 // CR: stm32f107::RCC
 template <stdx::ct_string name,
@@ -14646,21 +14646,21 @@ using rcc_cr_v01_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"pll3rdy", common::bit_ready, 29, 29, common::access::ro>,
-               groov::field<"pll3on", common::bit_value, 28, 28>,
+               groov::field<"pll3on", common::bit_enable, 28, 28>,
                groov::field<"pll2rdy", common::bit_ready, 27, 27, common::access::ro>,
-               groov::field<"pll2on", common::bit_value, 26, 26>,
+               groov::field<"pll2on", common::bit_enable, 26, 26>,
                groov::field<"pllrdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"csson", common::bit_value, 19, 19>,
+               groov::field<"csson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"hsical", std::uint8_t, 15, 8, common::access::ro>,
                groov::field<"hsitrim", std::uint8_t, 7, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
                groov::field<"hsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"hsion", common::bit_value, 0, 0>>;
+               groov::field<"hsion", common::bit_enable, 0, 0>>;
 
 // CR: stm32f215::RCC, stm32f217::RCC, stm32f401::RCC and 18 more
 template <stdx::ct_string name,
@@ -14673,19 +14673,19 @@ using rcc_cr_v02_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"plli2srdy", common::bit_ready, 27, 27, common::access::ro>,
-               groov::field<"plli2son", common::bit_value, 26, 26>,
+               groov::field<"plli2son", common::bit_enable, 26, 26>,
                groov::field<"pllrdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"csson", common::bit_value, 19, 19>,
+               groov::field<"csson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"hsical", std::uint8_t, 15, 8, common::access::ro>,
                groov::field<"hsitrim", std::uint8_t, 7, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
                groov::field<"hsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"hsion", common::bit_value, 0, 0>>;
+               groov::field<"hsion", common::bit_enable, 0, 0>>;
 
 // CR: stm32f413::RCC, stm32f423::RCC
 template <stdx::ct_string name,
@@ -14698,19 +14698,19 @@ using rcc_cr_v03_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"plli2srdy", common::bit_ready, 27, 27>,
-               groov::field<"plli2son", common::bit_value, 26, 26>,
+               groov::field<"plli2son", common::bit_enable, 26, 26>,
                groov::field<"pllrdy", common::bit_ready, 25, 25>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"csson", common::bit_value, 19, 19>,
+               groov::field<"csson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"hsical", std::uint8_t, 15, 8>,
                groov::field<"hsitrim", std::uint8_t, 7, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
                groov::field<"hsirdy", common::bit_ready, 1, 1>,
-               groov::field<"hsion", common::bit_value, 0, 0>>;
+               groov::field<"hsion", common::bit_enable, 0, 0>>;
 
 // CR: stm32f427::RCC, stm32f429::RCC, stm32f437::RCC and 6 more
 template <stdx::ct_string name,
@@ -14723,21 +14723,21 @@ using rcc_cr_v04_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"pllsairdy", common::bit_ready, 29, 29>,
-               groov::field<"pllsaion", common::bit_value, 28, 28>,
+               groov::field<"pllsaion", common::bit_enable, 28, 28>,
                groov::field<"plli2srdy", common::bit_ready, 27, 27, common::access::ro>,
-               groov::field<"plli2son", common::bit_value, 26, 26>,
+               groov::field<"plli2son", common::bit_enable, 26, 26>,
                groov::field<"pllrdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"csson", common::bit_value, 19, 19>,
+               groov::field<"csson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"hsical", std::uint8_t, 15, 8, common::access::ro>,
                groov::field<"hsitrim", std::uint8_t, 7, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
                groov::field<"hsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"hsion", common::bit_value, 0, 0>>;
+               groov::field<"hsion", common::bit_enable, 0, 0>>;
 
 // CR: stm32f469::RCC, stm32f479::RCC
 template <stdx::ct_string name,
@@ -14750,21 +14750,21 @@ using rcc_cr_v05_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"pllsairdy", common::bit_ready, 29, 29, common::access::ro>,
-               groov::field<"pllsaion", common::bit_value, 28, 28>,
+               groov::field<"pllsaion", common::bit_enable, 28, 28>,
                groov::field<"plli2srdy", common::bit_ready, 27, 27, common::access::ro>,
-               groov::field<"plli2son", common::bit_value, 26, 26>,
+               groov::field<"plli2son", common::bit_enable, 26, 26>,
                groov::field<"pllrdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"csson", common::bit_value, 19, 19>,
+               groov::field<"csson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"hsical", std::uint8_t, 15, 8, common::access::ro>,
                groov::field<"hsitrim", std::uint8_t, 7, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
                groov::field<"hsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"hsion", common::bit_value, 0, 0>>;
+               groov::field<"hsion", common::bit_enable, 0, 0>>;
 
 // CR: stm32g030::RCC, stm32g031::RCC, stm32g041::RCC and 7 more
 template <stdx::ct_string name,
@@ -14777,17 +14777,17 @@ using rcc_cr_v06_tt =
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 26, common::access::ro>,
                groov::field<"pllrdy", common::bit_ready, 25, 25>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"csson", common::bit_value, 19, 19>,
+               groov::field<"csson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"hsidiv", std::uint8_t, 13, 11>,
                groov::field<"hsirdy", common::bit_ready, 10, 10>,
-               groov::field<"hsikeron", common::bit_value, 9, 9>,
-               groov::field<"hsion", common::bit_value, 8, 8>,
+               groov::field<"hsikeron", common::bit_enable, 9, 9>,
+               groov::field<"hsion", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
 // CR: stm32g0b1::RCC, stm32g0c1::RCC
@@ -14801,19 +14801,19 @@ using rcc_cr_v07_tt =
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 26, common::access::ro>,
                groov::field<"pllrdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"hsi48rdy", common::bit_ready, 23, 23, common::access::ro>,
-               groov::field<"hsi48on", common::bit_value, 22, 22>,
+               groov::field<"hsi48on", common::bit_enable, 22, 22>,
                groov::field<"reserved2", std::uint8_t, 21, 20, common::access::ro>,
-               groov::field<"csson", common::bit_value, 19, 19>,
+               groov::field<"csson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"hsidiv", std::uint8_t, 13, 11>,
                groov::field<"hsirdy", common::bit_ready, 10, 10, common::access::ro>,
-               groov::field<"hsikeron", common::bit_value, 9, 9>,
-               groov::field<"hsion", common::bit_value, 8, 8>,
+               groov::field<"hsikeron", common::bit_enable, 9, 9>,
+               groov::field<"hsion", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
 // CR: stm32h723::RCC, stm32h725::RCC, stm32h730::RCC and 15 more
@@ -14827,30 +14827,30 @@ using rcc_cr_v08_tt =
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"pll3rdy", common::bit_ready, 29, 29>,
-               groov::field<"pll3on", common::bit_value, 28, 28>,
+               groov::field<"pll3on", common::bit_enable, 28, 28>,
                groov::field<"pll2rdy", common::bit_ready, 27, 27>,
-               groov::field<"pll2on", common::bit_value, 26, 26>,
+               groov::field<"pll2on", common::bit_enable, 26, 26>,
                groov::field<"pll1rdy", common::bit_ready, 25, 25>,
-               groov::field<"pll1on", common::bit_value, 24, 24>,
+               groov::field<"pll1on", common::bit_enable, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"hsecsson", common::bit_value, 19, 19>,
+               groov::field<"hsecsson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"d2ckrdy", common::bit_ready, 15, 15>,
                groov::field<"d1ckrdy", common::bit_ready, 14, 14>,
                groov::field<"rc48rdy", common::bit_ready, 13, 13>,
-               groov::field<"rc48on", common::bit_value, 12, 12>,
+               groov::field<"rc48on", common::bit_enable, 12, 12>,
                groov::field<"reserved1", std::uint8_t, 11, 10, common::access::ro>,
-               groov::field<"csikeron", common::bit_value, 9, 9>,
+               groov::field<"csikeron", common::bit_enable, 9, 9>,
                groov::field<"csirdy", common::bit_ready, 8, 8>,
-               groov::field<"csion", common::bit_value, 7, 7>,
+               groov::field<"csion", common::bit_enable, 7, 7>,
                groov::field<"reserved0", bool, 6, 6, common::access::ro>,
                groov::field<"hsidivf", common::bit_value, 5, 5>,
                groov::field<"hsidiv", std::uint8_t, 4, 3>,
                groov::field<"hsirdy", common::bit_ready, 2, 2>,
-               groov::field<"hsikeron", common::bit_value, 1, 1>,
-               groov::field<"hsion", common::bit_value, 0, 0>>;
+               groov::field<"hsikeron", common::bit_enable, 1, 1>,
+               groov::field<"hsion", common::bit_enable, 0, 0>>;
 
 // CR: stm32l052::RCC, stm32l053::RCC, stm32l062::RCC and 5 more
 template <stdx::ct_string name,
@@ -14863,23 +14863,23 @@ using rcc_cr_v09_tt =
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 26, common::access::ro>,
                groov::field<"pllrdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
                groov::field<"rtcpre", std::uint8_t, 21, 20>,
-               groov::field<"csslseon", common::bit_value, 19, 19>,
+               groov::field<"csslseon", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
                groov::field<"msirdy", common::bit_ready, 9, 9, common::access::ro>,
-               groov::field<"msion", common::bit_value, 8, 8>,
+               groov::field<"msion", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
                groov::field<"hsi16outen", common::bit_enable, 5, 5>,
                groov::field<"hsi16divf", common::bit_flag, 4, 4, common::access::ro>,
                groov::field<"hsi16diven", common::bit_enable, 3, 3>,
                groov::field<"hsi16rdyf", common::bit_value, 2, 2>,
                groov::field<"hsi16keron", common::bit_flag, 1, 1, common::access::ro>,
-               groov::field<"hsi16on", common::bit_value, 0, 0>>;
+               groov::field<"hsi16on", common::bit_enable, 0, 0>>;
 
 // CR: stm32l100::RCC, stm32l151::RCC, stm32l152::RCC and 1 more
 template <stdx::ct_string name,
@@ -14893,20 +14893,20 @@ using rcc_cr_v0a_tt =
                groov::field<"reserved4", bool, 31, 31, common::access::ro>,
                groov::field<"rtcpre1", common::bit_value, 30, 30>,
                groov::field<"rtcpre0", common::bit_value, 29, 29>,
-               groov::field<"csson", common::bit_value, 28, 28>,
+               groov::field<"csson", common::bit_enable, 28, 28>,
                groov::field<"reserved3", std::uint8_t, 27, 26, common::access::ro>,
                groov::field<"pllrdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 19, common::access::ro>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 10, common::access::ro>,
                groov::field<"msirdy", common::bit_ready, 9, 9, common::access::ro>,
-               groov::field<"msion", common::bit_value, 8, 8>,
+               groov::field<"msion", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
                groov::field<"hsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"hsion", common::bit_value, 0, 0>>;
+               groov::field<"hsion", common::bit_enable, 0, 0>>;
 
 // CR: stm32l412::RCC, stm32l422::RCC
 template <stdx::ct_string name,
@@ -14919,22 +14919,22 @@ using rcc_cr_v0b_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 26, common::access::ro>,
                groov::field<"pllrdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"csson", common::bit_value, 19, 19, common::access::wo>,
+               groov::field<"csson", common::bit_enable, 19, 19, common::access::wo>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 12, common::access::ro>,
                groov::field<"hsiasfs", common::bit_value, 11, 11>,
                groov::field<"hsirdy", common::bit_ready, 10, 10, common::access::ro>,
-               groov::field<"hsikeron", common::bit_value, 9, 9>,
-               groov::field<"hsion", common::bit_value, 8, 8>,
+               groov::field<"hsikeron", common::bit_enable, 9, 9>,
+               groov::field<"hsion", common::bit_enable, 8, 8>,
                groov::field<"msirange", std::uint8_t, 7, 4>,
                groov::field<"msirgsel", common::bit_value, 3, 3, common::access::wo>,
                groov::field<"msipllen", common::bit_enable, 2, 2>,
                groov::field<"msirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"msion", common::bit_value, 0, 0>>;
+               groov::field<"msion", common::bit_enable, 0, 0>>;
 
 // CR: stm32l431::RCC, stm32l432::RCC, stm32l433::RCC and 5 more
 template <stdx::ct_string name,
@@ -14947,24 +14947,24 @@ using rcc_cr_v0c_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"pllsai1rdy", common::bit_ready, 27, 27, common::access::ro>,
-               groov::field<"pllsai1on", common::bit_value, 26, 26>,
+               groov::field<"pllsai1on", common::bit_enable, 26, 26>,
                groov::field<"pllrdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"csson", common::bit_value, 19, 19, common::access::wo>,
+               groov::field<"csson", common::bit_enable, 19, 19, common::access::wo>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 12, common::access::ro>,
                groov::field<"hsiasfs", common::bit_value, 11, 11>,
                groov::field<"hsirdy", common::bit_ready, 10, 10, common::access::ro>,
-               groov::field<"hsikeron", common::bit_value, 9, 9>,
-               groov::field<"hsion", common::bit_value, 8, 8>,
+               groov::field<"hsikeron", common::bit_enable, 9, 9>,
+               groov::field<"hsion", common::bit_enable, 8, 8>,
                groov::field<"msirange", std::uint8_t, 7, 4>,
                groov::field<"msirgsel", common::bit_value, 3, 3, common::access::wo>,
                groov::field<"msipllen", common::bit_enable, 2, 2>,
                groov::field<"msirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"msion", common::bit_value, 0, 0>>;
+               groov::field<"msion", common::bit_enable, 0, 0>>;
 
 // CR: stm32l471::RCC, stm32l475::RCC, stm32l476::RCC and 11 more
 template <stdx::ct_string name,
@@ -14977,26 +14977,26 @@ using rcc_cr_v0d_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"pllsai2rdy", common::bit_ready, 29, 29, common::access::ro>,
-               groov::field<"pllsai2on", common::bit_value, 28, 28>,
+               groov::field<"pllsai2on", common::bit_enable, 28, 28>,
                groov::field<"pllsai1rdy", common::bit_ready, 27, 27, common::access::ro>,
-               groov::field<"pllsai1on", common::bit_value, 26, 26>,
+               groov::field<"pllsai1on", common::bit_enable, 26, 26>,
                groov::field<"pllrdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"csson", common::bit_value, 19, 19, common::access::wo>,
+               groov::field<"csson", common::bit_enable, 19, 19, common::access::wo>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 12, common::access::ro>,
                groov::field<"hsiasfs", common::bit_value, 11, 11>,
                groov::field<"hsirdy", common::bit_ready, 10, 10, common::access::ro>,
-               groov::field<"hsikeron", common::bit_value, 9, 9>,
-               groov::field<"hsion", common::bit_value, 8, 8>,
+               groov::field<"hsikeron", common::bit_enable, 9, 9>,
+               groov::field<"hsion", common::bit_enable, 8, 8>,
                groov::field<"msirange", std::uint8_t, 7, 4>,
                groov::field<"msirgsel", common::bit_value, 3, 3, common::access::wo>,
                groov::field<"msipllen", common::bit_enable, 2, 2>,
                groov::field<"msirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"msion", common::bit_value, 0, 0>>;
+               groov::field<"msion", common::bit_enable, 0, 0>>;
 
 // CR: stm32l552::RCC, stm32l552::SEC_RCC, stm32l562::RCC and 1 more
 template <stdx::ct_string name,
@@ -15010,26 +15010,26 @@ using rcc_cr_v0e_tt =
                groov::field<"priv", common::bit_value, 31, 31>,
                groov::field<"reserved2", bool, 30, 30, common::access::ro>,
                groov::field<"pllsai2rdy", common::bit_ready, 29, 29, common::access::ro>,
-               groov::field<"pllsai2on", common::bit_value, 28, 28>,
+               groov::field<"pllsai2on", common::bit_enable, 28, 28>,
                groov::field<"pllsai1rdy", common::bit_ready, 27, 27, common::access::ro>,
-               groov::field<"pllsai1on", common::bit_value, 26, 26>,
+               groov::field<"pllsai1on", common::bit_enable, 26, 26>,
                groov::field<"pllrdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"csson", common::bit_value, 19, 19, common::access::wo>,
+               groov::field<"csson", common::bit_enable, 19, 19, common::access::wo>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 12, common::access::ro>,
                groov::field<"hsiasfs", common::bit_value, 11, 11>,
                groov::field<"hsirdy", common::bit_ready, 10, 10, common::access::ro>,
-               groov::field<"hsikeron", common::bit_value, 9, 9>,
-               groov::field<"hsion", common::bit_value, 8, 8>,
+               groov::field<"hsikeron", common::bit_enable, 9, 9>,
+               groov::field<"hsion", common::bit_enable, 8, 8>,
                groov::field<"msirange", std::uint8_t, 7, 4>,
                groov::field<"msirgsel", common::bit_value, 3, 3, common::access::wo>,
                groov::field<"msipllen", common::bit_enable, 2, 2>,
                groov::field<"msirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"msion", common::bit_value, 0, 0>>;
+               groov::field<"msion", common::bit_enable, 0, 0>>;
 
 // CR: stm32wb05::RCC, stm32wb09::RCC, stm32wl33::RCC
 template <stdx::ct_string name,
@@ -15042,19 +15042,19 @@ using rcc_cr_v0f_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 18, common::access::ro>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"fmrat", common::bit_value, 15, 15>,
                groov::field<"hsipllrdy", common::bit_ready, 14, 14, common::access::ro>,
-               groov::field<"hsipllon", common::bit_value, 13, 13>,
-               groov::field<"hsepllbufon", common::bit_value, 12, 12>,
+               groov::field<"hsipllon", common::bit_enable, 13, 13>,
+               groov::field<"hsepllbufon", common::bit_enable, 12, 12>,
                groov::field<"reserved1", bool, 11, 11, common::access::ro>,
                groov::field<"hsirdy", common::bit_ready, 10, 10, common::access::ro>,
                groov::field<"lockdet_nstop", std::uint8_t, 9, 7>,
                groov::field<"lsebyp", common::bit_value, 6, 6>,
                groov::field<"lserdy", common::bit_ready, 5, 5, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 4, 4>,
+               groov::field<"lseon", common::bit_enable, 4, 4>,
                groov::field<"lsirdy", common::bit_ready, 3, 3, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 2, 2>,
+               groov::field<"lsion", common::bit_enable, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // CR: stm32wb06::RCC, stm32wb07::RCC
@@ -15068,19 +15068,19 @@ using rcc_cr_v10_tt =
              common::access::rw,
                groov::field<"reserved3", std::uint16_t, 31, 18, common::access::ro>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved2", bool, 15, 15, common::access::ro>,
                groov::field<"hsipllrdy", common::bit_ready, 14, 14, common::access::ro>,
-               groov::field<"hsipllon", common::bit_value, 13, 13>,
-               groov::field<"hsepllbufon", common::bit_value, 12, 12>,
+               groov::field<"hsipllon", common::bit_enable, 13, 13>,
+               groov::field<"hsepllbufon", common::bit_enable, 12, 12>,
                groov::field<"reserved1", bool, 11, 11, common::access::ro>,
                groov::field<"hsirdy", common::bit_ready, 10, 10, common::access::ro>,
                groov::field<"lockdet_nstop", std::uint8_t, 9, 7>,
                groov::field<"lsebyp", common::bit_value, 6, 6>,
                groov::field<"lserdy", common::bit_ready, 5, 5, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 4, 4>,
+               groov::field<"lseon", common::bit_enable, 4, 4>,
                groov::field<"lsirdy", common::bit_ready, 3, 3, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 2, 2>,
+               groov::field<"lsion", common::bit_enable, 2, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
 
 // CR: stm32wb10_cm4::RCC, stm32wb15_cm4::RCC, stm32wb30_cm4::RCC and 4 more
@@ -15094,26 +15094,26 @@ using rcc_cr_v11_tt =
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"pllsai1rdy", common::bit_ready, 27, 27, common::access::ro>,
-               groov::field<"pllsai1on", common::bit_value, 26, 26>,
+               groov::field<"pllsai1on", common::bit_enable, 26, 26>,
                groov::field<"pllrdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 21, common::access::ro>,
                groov::field<"hsepre", common::bit_value, 20, 20>,
-               groov::field<"csson", common::bit_value, 19, 19, common::access::wo>,
+               groov::field<"csson", common::bit_enable, 19, 19, common::access::wo>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 13, common::access::ro>,
                groov::field<"hsikerdy", common::bit_ready, 12, 12, common::access::ro>,
                groov::field<"hsiasfs", common::bit_value, 11, 11>,
                groov::field<"hsirdy", common::bit_ready, 10, 10, common::access::ro>,
-               groov::field<"hsikeron", common::bit_value, 9, 9>,
-               groov::field<"hsion", common::bit_value, 8, 8>,
+               groov::field<"hsikeron", common::bit_enable, 9, 9>,
+               groov::field<"hsion", common::bit_enable, 8, 8>,
                groov::field<"msirange", std::uint8_t, 7, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"msipllen", common::bit_enable, 2, 2>,
                groov::field<"msirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"msion", common::bit_value, 0, 0>>;
+               groov::field<"msion", common::bit_enable, 0, 0>>;
 
 // CR: stm32wl5x_cm0p::RCC, stm32wl5x_cm4::RCC, stm32wle5_cm4::RCC
 template <stdx::ct_string name,
@@ -15126,25 +15126,25 @@ using rcc_cr_v12_tt =
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 26, common::access::ro>,
                groov::field<"pllrdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 22, common::access::ro>,
                groov::field<"hsebyppwr", common::bit_value, 21, 21>,
                groov::field<"hsepre", common::bit_value, 20, 20>,
-               groov::field<"csson", common::bit_value, 19, 19>,
+               groov::field<"csson", common::bit_enable, 19, 19>,
                groov::field<"reserved1", bool, 18, 18, common::access::ro>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 13, common::access::ro>,
                groov::field<"hsikerdy", common::bit_ready, 12, 12, common::access::ro>,
                groov::field<"hsiasfs", common::bit_value, 11, 11>,
                groov::field<"hsirdy", common::bit_ready, 10, 10, common::access::ro>,
-               groov::field<"hsikeron", common::bit_value, 9, 9>,
-               groov::field<"hsion", common::bit_value, 8, 8>,
+               groov::field<"hsikeron", common::bit_enable, 9, 9>,
+               groov::field<"hsion", common::bit_enable, 8, 8>,
                groov::field<"msirange", std::uint8_t, 7, 4>,
                groov::field<"msirgsel", common::bit_value, 3, 3>,
                groov::field<"msipllen", common::bit_enable, 2, 2>,
                groov::field<"msirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"msion", common::bit_value, 0, 0>>;
+               groov::field<"msion", common::bit_enable, 0, 0>>;
 
 // CR2: stm32f0x0::RCC, stm32f0x1::RCC, stm32f0x2::RCC and 1 more
 template <stdx::ct_string name,
@@ -15159,12 +15159,12 @@ using rcc_cr2_v0_tt =
                groov::field<"hsi48cal", common::bit_flag, 24, 24, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 23, 18, common::access::ro>,
                groov::field<"hsi48rdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hsi48on", common::bit_value, 16, 16>,
+               groov::field<"hsi48on", common::bit_enable, 16, 16>,
                groov::field<"hsi14cal", std::uint8_t, 15, 8, common::access::ro>,
                groov::field<"hsi14trim", std::uint8_t, 7, 3>,
                groov::field<"hsi14dis", common::bit_nenable, 2, 2>,
                groov::field<"hsi14rdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"hsi14on", common::bit_value, 0, 0>>;
+               groov::field<"hsi14on", common::bit_enable, 0, 0>>;
 
 // CRRCR: stm32g0b1::RCC, stm32g0c1::RCC
 template <stdx::ct_string name,
@@ -15204,7 +15204,7 @@ using rcc_crrcr_v2_tt =
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
                groov::field<"hsi48div6en", common::bit_enable, 2, 2>,
                groov::field<"hsi48rdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"hsi48on", common::bit_value, 0, 0>>;
+               groov::field<"hsi48on", common::bit_enable, 0, 0>>;
 
 // CSCMDR: stm32wb05::RCC, stm32wb06::RCC, stm32wb07::RCC and 2 more
 template <stdx::ct_string name,
@@ -15255,7 +15255,7 @@ using rcc_csr_v00_tt =
                groov::field<"rmvf", common::bit_value, 24, 24>,
                groov::field<"reserved0", std::uint32_t, 23, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // CSR: stm32f100::RCC, stm32f101::RCC, stm32f102::RCC and 2 more
 template <stdx::ct_string name,
@@ -15276,7 +15276,7 @@ using rcc_csr_v01_tt =
                groov::field<"rmvf", common::bit_value, 24, 24>,
                groov::field<"reserved0", std::uint32_t, 23, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // CSR: stm32f215::RCC, stm32f217::RCC, stm32f401::RCC and 32 more
 template <stdx::ct_string name,
@@ -15297,7 +15297,7 @@ using rcc_csr_v02_tt =
                groov::field<"rmvf", common::bit_value, 24, 24>,
                groov::field<"reserved0", std::uint32_t, 23, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // CSR: stm32g030::RCC, stm32g050::RCC, stm32g070::RCC and 3 more
 template <stdx::ct_string name,
@@ -15319,7 +15319,7 @@ using rcc_csr_v03_tt =
                groov::field<"rmvf", common::bit_value, 23, 23>,
                groov::field<"reserved0", std::uint32_t, 22, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // CSR: stm32g031::RCC, stm32g041::RCC, stm32g051::RCC and 3 more
 template <stdx::ct_string name,
@@ -15341,7 +15341,7 @@ using rcc_csr_v04_tt =
                groov::field<"rmvf", common::bit_value, 23, 23>,
                groov::field<"reserved0", std::uint32_t, 22, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // CSR: stm32h723::RCC, stm32h725::RCC, stm32h730::RCC and 15 more
 template <stdx::ct_string name,
@@ -15354,7 +15354,7 @@ using rcc_csr_v05_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // CSR: stm32l052::RCC, stm32l062::RCC, stm32l0x2::RCC
 template <stdx::ct_string name,
@@ -15380,14 +15380,14 @@ using rcc_csr_v06_tt =
                groov::field<"rtcsel", std::uint8_t, 17, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"csslsed", common::bit_flag, 14, 14, common::access::ro>,
-               groov::field<"csslseon", common::bit_value, 13, 13>,
+               groov::field<"csslseon", common::bit_enable, 13, 13>,
                groov::field<"lsedrv", std::uint8_t, 12, 11>,
                groov::field<"lsebyp", common::bit_value, 10, 10>,
                groov::field<"lserdy", common::bit_ready, 9, 9, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 8, 8>,
+               groov::field<"lseon", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // CSR: stm32l053::RCC, stm32l063::RCC, stm32l0x3::RCC
 template <stdx::ct_string name,
@@ -15412,14 +15412,14 @@ using rcc_csr_v07_tt =
                groov::field<"rtcsel", std::uint8_t, 17, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"csslsed", common::bit_value, 14, 14>,
-               groov::field<"csslseon", common::bit_value, 13, 13>,
+               groov::field<"csslseon", common::bit_enable, 13, 13>,
                groov::field<"lsedrv", std::uint8_t, 12, 11>,
                groov::field<"lsebyp", common::bit_value, 10, 10>,
                groov::field<"lserdy", common::bit_ready, 9, 9, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 8, 8>,
+               groov::field<"lseon", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // CSR: stm32l0x0::RCC, stm32l0x1::RCC
 template <stdx::ct_string name,
@@ -15445,15 +15445,15 @@ using rcc_csr_v08_tt =
                groov::field<"rtcsel", std::uint8_t, 17, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"csslsed", common::bit_value, 14, 14>,
-               groov::field<"csslseon", common::bit_value, 13, 13>,
+               groov::field<"csslseon", common::bit_enable, 13, 13>,
                groov::field<"lsedrv", std::uint8_t, 12, 11>,
                groov::field<"lsebyp", common::bit_value, 10, 10>,
                groov::field<"lserdy", common::bit_ready, 9, 9, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 8, 8>,
+               groov::field<"lseon", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
                groov::field<"lsiiwdglp", common::bit_value, 2, 2>,
                groov::field<"lsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // CSR: stm32l100::RCC, stm32l151::RCC, stm32l162::RCC
 template <stdx::ct_string name,
@@ -15479,10 +15479,10 @@ using rcc_csr_v09_tt =
                groov::field<"reserved1", std::uint8_t, 15, 11, common::access::ro>,
                groov::field<"lsebyp", common::bit_value, 10, 10>,
                groov::field<"lserdy", common::bit_ready, 9, 9, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 8, 8>,
+               groov::field<"lseon", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // CSR: stm32l152::RCC
 template <stdx::ct_string name,
@@ -15507,13 +15507,13 @@ using rcc_csr_v0a_tt =
                groov::field<"rtcsel", std::uint8_t, 17, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 13, common::access::ro>,
                groov::field<"lsecssd", common::bit_value, 12, 12>,
-               groov::field<"lsecsson", common::bit_value, 11, 11>,
+               groov::field<"lsecsson", common::bit_enable, 11, 11>,
                groov::field<"lsebyp", common::bit_value, 10, 10>,
                groov::field<"lserdy", common::bit_ready, 9, 9, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 8, 8>,
+               groov::field<"lseon", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // CSR: stm32l412::RCC, stm32l422::RCC, stm32l431::RCC and 13 more
 template <stdx::ct_string name,
@@ -15537,7 +15537,7 @@ using rcc_csr_v0b_tt =
                groov::field<"msisrange", std::uint8_t, 11, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // CSR: stm32l4p5::RCC, stm32l4q5::RCC, stm32l4r5::RCC and 5 more
 template <stdx::ct_string name,
@@ -15561,7 +15561,7 @@ using rcc_csr_v0c_tt =
                groov::field<"msisrange", std::uint8_t, 11, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // CSR: stm32l552::RCC, stm32l552::SEC_RCC, stm32l562::RCC and 1 more
 template <stdx::ct_string name,
@@ -15587,7 +15587,7 @@ using rcc_csr_v0d_tt =
                groov::field<"lsiprediv", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // CSR: stm32wb05::RCC, stm32wb06::RCC, stm32wb07::RCC and 2 more
 template <stdx::ct_string name,
@@ -15635,9 +15635,9 @@ using rcc_csr_v0f_tt =
                groov::field<"lsi2trimok", common::bit_flag, 5, 5, common::access::ro>,
                groov::field<"lsi2trimen", common::bit_enable, 4, 4>,
                groov::field<"lsi2rdy", common::bit_ready, 3, 3, common::access::ro>,
-               groov::field<"lsi2on", common::bit_value, 2, 2>,
+               groov::field<"lsi2on", common::bit_enable, 2, 2>,
                groov::field<"lsi1rdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsi1on", common::bit_value, 0, 0>>;
+               groov::field<"lsi1on", common::bit_enable, 0, 0>>;
 
 // CSR: stm32wl5x_cm0p::RCC, stm32wl5x_cm4::RCC, stm32wle5_cm4::RCC
 template <stdx::ct_string name,
@@ -15666,7 +15666,7 @@ using rcc_csr_v10_tt =
                groov::field<"lsipre", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // CSSWCR: stm32wl33::RCC
 template <stdx::ct_string name,
@@ -26499,11 +26499,11 @@ using rcc_rcc_bdcr_v0_tt =
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"lsecssd", common::bit_flag, 6, 6, common::access::ro>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // RCC_BDCR: stm32h503::RCC, stm32h523::RCC, stm32h523::RCC_S and 8 more
 template <stdx::ct_string name,
@@ -26516,7 +26516,7 @@ using rcc_rcc_bdcr_v1_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 27, 27>,
-               groov::field<"lsion", common::bit_value, 26, 26>,
+               groov::field<"lsion", common::bit_enable, 26, 26>,
                groov::field<"lscosel", common::bit_value, 25, 25>,
                groov::field<"lscoen", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 17, common::access::ro>,
@@ -26526,11 +26526,11 @@ using rcc_rcc_bdcr_v1_tt =
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"lseext", common::bit_value, 7, 7>,
                groov::field<"lsecssd", common::bit_value, 6, 6>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // RCC_BDCR: stm32h5e4::RCC, stm32h5e4::RCC_S, stm32h5e5::RCC and 5 more
 template <stdx::ct_string name,
@@ -26543,7 +26543,7 @@ using rcc_rcc_bdcr_v2_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 27, 27, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 26, 26>,
+               groov::field<"lsion", common::bit_enable, 26, 26>,
                groov::field<"lscosel", common::bit_value, 25, 25>,
                groov::field<"lscoen", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 17, common::access::ro>,
@@ -26553,7 +26553,7 @@ using rcc_rcc_bdcr_v2_tt =
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"lseext", common::bit_value, 7, 7>,
                groov::field<"lsecssd", common::bit_flag, 6, 6, common::access::ro>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1>,
@@ -26575,11 +26575,11 @@ using rcc_rcc_bdcr_v3_tt =
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"lseext", common::bit_value, 7, 7>,
                groov::field<"lsecssd", common::bit_flag, 6, 6, common::access::ro>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // RCC_BDCR: stm32h7r::RCC, stm32h7s::RCC
 template <stdx::ct_string name,
@@ -26599,11 +26599,11 @@ using rcc_rcc_bdcr_v4_tt =
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"lseext", common::bit_value, 7, 7>,
                groov::field<"lsecssd", common::bit_flag, 6, 6, common::access::ro>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // RCC_BDCR: stm32n645::RCC, stm32n645::RCC_S, stm32n647::RCC and 5 more
 template <stdx::ct_string name,
@@ -26638,11 +26638,11 @@ using rcc_rcc_bdcr_v6_tt =
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"lsesysen", common::bit_enable, 7, 7>,
                groov::field<"lsecssd", common::bit_flag, 6, 6, common::access::ro>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // RCC_BDCR: stm32u375::RCC, stm32u375::SEC_RCC, stm32u385::RCC and 1 more
 template <stdx::ct_string name,
@@ -26660,17 +26660,17 @@ using rcc_rcc_bdcr_v7_tt =
                groov::field<"bdrst", common::bit_reset, 16, 16>,
                groov::field<"rtcen", common::bit_enable, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 13, common::access::ro>,
-               groov::field<"lsegfon", common::bit_value, 12, 12>,
+               groov::field<"lsegfon", common::bit_enable, 12, 12>,
                groov::field<"lsesysrdy", common::bit_ready, 11, 11>,
                groov::field<"reserved0", bool, 10, 10, common::access::ro>,
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"lsesysen", common::bit_enable, 7, 7>,
                groov::field<"lsecssd", common::bit_value, 6, 6>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // RCC_BDCR: stm32u535::RCC, stm32u535::SEC_RCC, stm32u545::RCC and 17 more
 template <stdx::ct_string name,
@@ -26684,24 +26684,24 @@ using rcc_rcc_bdcr_v8_tt =
                groov::field<"reserved3", std::uint8_t, 31, 29, common::access::ro>,
                groov::field<"lsiprediv", common::bit_value, 28, 28>,
                groov::field<"lsirdy", common::bit_ready, 27, 27>,
-               groov::field<"lsion", common::bit_value, 26, 26>,
+               groov::field<"lsion", common::bit_enable, 26, 26>,
                groov::field<"lscosel", common::bit_value, 25, 25>,
                groov::field<"lscoen", common::bit_enable, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 17, common::access::ro>,
                groov::field<"bdrst", common::bit_reset, 16, 16>,
                groov::field<"rtcen", common::bit_enable, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 13, common::access::ro>,
-               groov::field<"lsegfon", common::bit_value, 12, 12>,
+               groov::field<"lsegfon", common::bit_enable, 12, 12>,
                groov::field<"lsesysrdy", common::bit_ready, 11, 11, common::access::ro>,
                groov::field<"reserved0", bool, 10, 10, common::access::ro>,
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"lsesysen", common::bit_enable, 7, 7>,
                groov::field<"lsecssd", common::bit_flag, 6, 6, common::access::ro>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // RCC_BDCR1: stm32wba50::RCC, stm32wba52::RCC, stm32wba52::SEC_RCC and 4 more
 template <stdx::ct_string name,
@@ -26714,10 +26714,10 @@ using rcc_rcc_bdcr1_v0_tt =
              common::access::rw,
                groov::field<"reserved4", bool, 31, 31, common::access::ro>,
                groov::field<"lsi2rdy", common::bit_ready, 30, 30, common::access::ro>,
-               groov::field<"lsi2on", common::bit_value, 29, 29>,
+               groov::field<"lsi2on", common::bit_enable, 29, 29>,
                groov::field<"lsi1prediv", common::bit_value, 28, 28>,
                groov::field<"lsi1rdy", common::bit_ready, 27, 27, common::access::ro>,
-               groov::field<"lsi1on", common::bit_value, 26, 26>,
+               groov::field<"lsi1on", common::bit_enable, 26, 26>,
                groov::field<"lscosel", common::bit_value, 25, 25>,
                groov::field<"lscoen", common::bit_enable, 24, 24>,
                groov::field<"reserved3", std::uint8_t, 23, 20, common::access::ro>,
@@ -26726,17 +26726,17 @@ using rcc_rcc_bdcr1_v0_tt =
                groov::field<"bdrst", common::bit_reset, 16, 16>,
                groov::field<"reserved1", bool, 15, 15, common::access::ro>,
                groov::field<"lsetrim", std::uint8_t, 14, 13>,
-               groov::field<"lsegfon", common::bit_value, 12, 12>,
+               groov::field<"lsegfon", common::bit_enable, 12, 12>,
                groov::field<"lsesysrdy", common::bit_ready, 11, 11, common::access::ro>,
                groov::field<"reserved0", bool, 10, 10, common::access::ro>,
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"lsesysen", common::bit_enable, 7, 7>,
                groov::field<"lsecssd", common::bit_flag, 6, 6, common::access::ro>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // RCC_BMCFGR: stm32h7r::RCC, stm32h7s::RCC
 template <stdx::ct_string name,
@@ -29341,15 +29341,15 @@ using rcc_rcc_cr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 20, common::access::ro>,
-               groov::field<"csson", common::bit_value, 19, 19>,
+               groov::field<"csson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"hsidiv", std::uint8_t, 13, 11>,
                groov::field<"hsirdy", common::bit_ready, 10, 10, common::access::ro>,
-               groov::field<"hsikeron", common::bit_value, 9, 9>,
-               groov::field<"hsion", common::bit_value, 8, 8>,
+               groov::field<"hsikeron", common::bit_enable, 9, 9>,
+               groov::field<"hsion", common::bit_enable, 8, 8>,
                groov::field<"hsikerdiv", std::uint8_t, 7, 5>,
                groov::field<"sysdiv", std::uint8_t, 4, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
@@ -29365,17 +29365,17 @@ using rcc_rcc_cr_v1_tt =
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 24, common::access::ro>,
                groov::field<"hsiusb48rdy", common::bit_ready, 23, 23>,
-               groov::field<"hsiusb48on", common::bit_value, 22, 22>,
+               groov::field<"hsiusb48on", common::bit_enable, 22, 22>,
                groov::field<"reserved2", std::uint8_t, 21, 20, common::access::ro>,
-               groov::field<"csson", common::bit_value, 19, 19>,
+               groov::field<"csson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"hsidiv", std::uint8_t, 13, 11>,
                groov::field<"hsirdy", common::bit_ready, 10, 10, common::access::ro>,
-               groov::field<"hsikeron", common::bit_value, 9, 9>,
-               groov::field<"hsion", common::bit_value, 8, 8>,
+               groov::field<"hsikeron", common::bit_enable, 9, 9>,
+               groov::field<"hsion", common::bit_enable, 8, 8>,
                groov::field<"hsikerdiv", std::uint8_t, 7, 5>,
                groov::field<"sysdiv", std::uint8_t, 4, 2>,
                groov::field<"reserved0", std::uint8_t, 1, 0, common::access::ro>>;
@@ -29391,16 +29391,16 @@ using rcc_rcc_cr_v2_tt =
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 26, common::access::ro>,
                groov::field<"pllrdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"csson", common::bit_value, 19, 19>,
+               groov::field<"csson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 11, common::access::ro>,
                groov::field<"hsirdy", common::bit_ready, 10, 10, common::access::ro>,
-               groov::field<"hsikeron", common::bit_value, 9, 9>,
-               groov::field<"hsion", common::bit_value, 8, 8>,
+               groov::field<"hsikeron", common::bit_enable, 9, 9>,
+               groov::field<"hsion", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
 // RCC_CR: stm32h503::RCC
@@ -29414,28 +29414,28 @@ using rcc_rcc_cr_v3_tt =
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 28, common::access::ro>,
                groov::field<"pll2rdy", common::bit_ready, 27, 27, common::access::ro>,
-               groov::field<"pll2on", common::bit_value, 26, 26>,
+               groov::field<"pll2on", common::bit_enable, 26, 26>,
                groov::field<"pll1rdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pll1on", common::bit_value, 24, 24>,
+               groov::field<"pll1on", common::bit_enable, 24, 24>,
                groov::field<"reserved3", std::uint8_t, 23, 21, common::access::ro>,
                groov::field<"hseext", common::bit_value, 20, 20>,
-               groov::field<"hsecsson", common::bit_value, 19, 19>,
+               groov::field<"hsecsson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved2", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"hsi48rdy", common::bit_ready, 13, 13, common::access::ro>,
-               groov::field<"hsi48on", common::bit_value, 12, 12>,
+               groov::field<"hsi48on", common::bit_enable, 12, 12>,
                groov::field<"reserved1", bool, 11, 11, common::access::ro>,
-               groov::field<"csikeron", common::bit_value, 10, 10>,
+               groov::field<"csikeron", common::bit_enable, 10, 10>,
                groov::field<"csirdy", common::bit_ready, 9, 9, common::access::ro>,
-               groov::field<"csion", common::bit_value, 8, 8>,
+               groov::field<"csion", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
                groov::field<"hsidivf", common::bit_flag, 5, 5, common::access::ro>,
                groov::field<"hsidiv", std::uint8_t, 4, 3>,
-               groov::field<"hsikeron", common::bit_value, 2, 2>,
+               groov::field<"hsikeron", common::bit_enable, 2, 2>,
                groov::field<"hsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"hsion", common::bit_value, 0, 0>>;
+               groov::field<"hsion", common::bit_enable, 0, 0>>;
 
 // RCC_CR: stm32h523::RCC, stm32h523::RCC_S, stm32h533::RCC and 15 more
 template <stdx::ct_string name,
@@ -29448,30 +29448,30 @@ using rcc_rcc_cr_v4_tt =
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"pll3rdy", common::bit_ready, 29, 29, common::access::ro>,
-               groov::field<"pll3on", common::bit_value, 28, 28>,
+               groov::field<"pll3on", common::bit_enable, 28, 28>,
                groov::field<"pll2rdy", common::bit_ready, 27, 27, common::access::ro>,
-               groov::field<"pll2on", common::bit_value, 26, 26>,
+               groov::field<"pll2on", common::bit_enable, 26, 26>,
                groov::field<"pll1rdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pll1on", common::bit_value, 24, 24>,
+               groov::field<"pll1on", common::bit_enable, 24, 24>,
                groov::field<"reserved3", std::uint8_t, 23, 21, common::access::ro>,
                groov::field<"hseext", common::bit_value, 20, 20>,
-               groov::field<"hsecsson", common::bit_value, 19, 19>,
+               groov::field<"hsecsson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved2", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"hsi48rdy", common::bit_ready, 13, 13, common::access::ro>,
-               groov::field<"hsi48on", common::bit_value, 12, 12>,
+               groov::field<"hsi48on", common::bit_enable, 12, 12>,
                groov::field<"reserved1", bool, 11, 11, common::access::ro>,
-               groov::field<"csikeron", common::bit_value, 10, 10>,
+               groov::field<"csikeron", common::bit_enable, 10, 10>,
                groov::field<"csirdy", common::bit_ready, 9, 9, common::access::ro>,
-               groov::field<"csion", common::bit_value, 8, 8>,
+               groov::field<"csion", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
                groov::field<"hsidivf", common::bit_flag, 5, 5, common::access::ro>,
                groov::field<"hsidiv", std::uint8_t, 4, 3>,
-               groov::field<"hsikeron", common::bit_value, 2, 2>,
+               groov::field<"hsikeron", common::bit_enable, 2, 2>,
                groov::field<"hsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"hsion", common::bit_value, 0, 0>>;
+               groov::field<"hsion", common::bit_enable, 0, 0>>;
 
 // RCC_CR: stm32h7a3::RCC, stm32h7b0::RCC, stm32h7b3::RCC
 template <stdx::ct_string name,
@@ -29484,31 +29484,31 @@ using rcc_rcc_cr_v5_tt =
              common::access::rw,
                groov::field<"reserved3", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"pll3rdy", common::bit_ready, 29, 29, common::access::ro>,
-               groov::field<"pll3on", common::bit_value, 28, 28>,
+               groov::field<"pll3on", common::bit_enable, 28, 28>,
                groov::field<"pll2rdy", common::bit_ready, 27, 27, common::access::ro>,
-               groov::field<"pll2on", common::bit_value, 26, 26>,
+               groov::field<"pll2on", common::bit_enable, 26, 26>,
                groov::field<"pll1rdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pll1on", common::bit_value, 24, 24>,
+               groov::field<"pll1on", common::bit_enable, 24, 24>,
                groov::field<"reserved2", std::uint8_t, 23, 21, common::access::ro>,
                groov::field<"hseext", common::bit_value, 20, 20>,
-               groov::field<"hsecsson", common::bit_value, 19, 19>,
+               groov::field<"hsecsson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"cdckrdy", common::bit_ready, 15, 15, common::access::ro>,
                groov::field<"cpuckrdy", common::bit_ready, 14, 14, common::access::ro>,
                groov::field<"hsi48rdy", common::bit_ready, 13, 13, common::access::ro>,
-               groov::field<"hsi48on", common::bit_value, 12, 12>,
+               groov::field<"hsi48on", common::bit_enable, 12, 12>,
                groov::field<"reserved1", std::uint8_t, 11, 10, common::access::ro>,
-               groov::field<"csikeron", common::bit_value, 9, 9>,
+               groov::field<"csikeron", common::bit_enable, 9, 9>,
                groov::field<"csirdy", common::bit_ready, 8, 8, common::access::ro>,
-               groov::field<"csion", common::bit_value, 7, 7>,
+               groov::field<"csion", common::bit_enable, 7, 7>,
                groov::field<"reserved0", bool, 6, 6, common::access::ro>,
                groov::field<"hsidivf", common::bit_flag, 5, 5, common::access::ro>,
                groov::field<"hsidiv", std::uint8_t, 4, 3>,
                groov::field<"hsirdy", common::bit_ready, 2, 2, common::access::ro>,
-               groov::field<"hsikeron", common::bit_value, 1, 1>,
-               groov::field<"hsion", common::bit_value, 0, 0>>;
+               groov::field<"hsikeron", common::bit_enable, 1, 1>,
+               groov::field<"hsion", common::bit_enable, 0, 0>>;
 
 // RCC_CR: stm32h7r::RCC, stm32h7s::RCC
 template <stdx::ct_string name,
@@ -29521,30 +29521,30 @@ using rcc_rcc_cr_v6_tt =
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"pll3rdy", common::bit_ready, 29, 29, common::access::ro>,
-               groov::field<"pll3on", common::bit_value, 28, 28>,
+               groov::field<"pll3on", common::bit_enable, 28, 28>,
                groov::field<"pll2rdy", common::bit_ready, 27, 27, common::access::ro>,
-               groov::field<"pll2on", common::bit_value, 26, 26>,
+               groov::field<"pll2on", common::bit_enable, 26, 26>,
                groov::field<"pll1rdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pll1on", common::bit_value, 24, 24>,
+               groov::field<"pll1on", common::bit_enable, 24, 24>,
                groov::field<"reserved3", std::uint8_t, 23, 21, common::access::ro>,
-               groov::field<"hsecsson", common::bit_value, 20, 20>,
+               groov::field<"hsecsson", common::bit_enable, 20, 20>,
                groov::field<"hseext", common::bit_value, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved2", std::uint8_t, 15, 14, common::access::ro>,
                groov::field<"hsi48rdy", common::bit_ready, 13, 13, common::access::ro>,
-               groov::field<"hsi48on", common::bit_value, 12, 12>,
+               groov::field<"hsi48on", common::bit_enable, 12, 12>,
                groov::field<"reserved1", std::uint8_t, 11, 10, common::access::ro>,
-               groov::field<"csikeron", common::bit_value, 9, 9>,
+               groov::field<"csikeron", common::bit_enable, 9, 9>,
                groov::field<"csirdy", common::bit_ready, 8, 8, common::access::ro>,
-               groov::field<"csion", common::bit_value, 7, 7>,
+               groov::field<"csion", common::bit_enable, 7, 7>,
                groov::field<"reserved0", bool, 6, 6, common::access::ro>,
                groov::field<"hsidivf", common::bit_flag, 5, 5, common::access::ro>,
                groov::field<"hsidiv", std::uint8_t, 4, 3>,
                groov::field<"hsirdy", common::bit_ready, 2, 2, common::access::ro>,
-               groov::field<"hsikeron", common::bit_value, 1, 1>,
-               groov::field<"hsion", common::bit_value, 0, 0>>;
+               groov::field<"hsikeron", common::bit_enable, 1, 1>,
+               groov::field<"hsion", common::bit_enable, 0, 0>>;
 
 // RCC_CR: stm32n645::RCC, stm32n645::RCC_S, stm32n647::RCC and 5 more
 template <stdx::ct_string name,
@@ -29556,16 +29556,16 @@ using rcc_rcc_cr_v7_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 12, common::access::ro>,
-               groov::field<"pll4on", common::bit_value, 11, 11>,
-               groov::field<"pll3on", common::bit_value, 10, 10>,
-               groov::field<"pll2on", common::bit_value, 9, 9>,
-               groov::field<"pll1on", common::bit_value, 8, 8>,
+               groov::field<"pll4on", common::bit_enable, 11, 11>,
+               groov::field<"pll3on", common::bit_enable, 10, 10>,
+               groov::field<"pll2on", common::bit_enable, 9, 9>,
+               groov::field<"pll1on", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 4, 4>,
-               groov::field<"hsion", common::bit_value, 3, 3>,
-               groov::field<"msion", common::bit_value, 2, 2>,
-               groov::field<"lseon", common::bit_value, 1, 1>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"hseon", common::bit_enable, 4, 4>,
+               groov::field<"hsion", common::bit_enable, 3, 3>,
+               groov::field<"msion", common::bit_enable, 2, 2>,
+               groov::field<"lseon", common::bit_enable, 1, 1>,
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // RCC_CR: stm32u031::RCC, stm32u073::RCC, stm32u083::RCC
 template <stdx::ct_string name,
@@ -29578,22 +29578,22 @@ using rcc_rcc_cr_v8_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 26, common::access::ro>,
                groov::field<"pllrdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pllon", common::bit_value, 24, 24>,
+               groov::field<"pllon", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 20, common::access::ro>,
-               groov::field<"csson", common::bit_value, 19, 19>,
+               groov::field<"csson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 12, common::access::ro>,
                groov::field<"hsiasfs", common::bit_flag, 11, 11, common::access::ro>,
                groov::field<"hsirdy", common::bit_ready, 10, 10, common::access::ro>,
-               groov::field<"hsikeron", common::bit_value, 9, 9>,
-               groov::field<"hsion", common::bit_value, 8, 8>,
+               groov::field<"hsikeron", common::bit_enable, 9, 9>,
+               groov::field<"hsion", common::bit_enable, 8, 8>,
                groov::field<"msirange", std::uint8_t, 7, 4>,
                groov::field<"msirgsel", common::bit_value, 3, 3>,
                groov::field<"msipllen", common::bit_enable, 2, 2>,
                groov::field<"msirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"msion", common::bit_value, 0, 0>>;
+               groov::field<"msion", common::bit_enable, 0, 0>>;
 
 // RCC_CR: stm32u375::RCC, stm32u375::SEC_RCC, stm32u385::RCC and 1 more
 template <stdx::ct_string name,
@@ -29606,15 +29606,15 @@ using rcc_rcc_cr_v9_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 21, common::access::ro>,
                groov::field<"hseext", common::bit_value, 20, 20>,
-               groov::field<"hsecsson", common::bit_value, 19, 19>,
+               groov::field<"hsecsson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"hsi48rdy", common::bit_ready, 15, 15, common::access::ro>,
-               groov::field<"hsi48on", common::bit_value, 14, 14>,
+               groov::field<"hsi48on", common::bit_enable, 14, 14>,
                groov::field<"hsirdy", common::bit_ready, 13, 13, common::access::ro>,
-               groov::field<"hsikeron", common::bit_value, 12, 12>,
-               groov::field<"hsion", common::bit_value, 11, 11>,
+               groov::field<"hsikeron", common::bit_enable, 12, 12>,
+               groov::field<"hsion", common::bit_enable, 11, 11>,
                groov::field<"msipll0rdy", common::bit_ready, 10, 10, common::access::ro>,
                groov::field<"msipll1rdy", common::bit_ready, 9, 9, common::access::ro>,
                groov::field<"msipll0fast", common::bit_value, 8, 8>,
@@ -29622,10 +29622,10 @@ using rcc_rcc_cr_v9_tt =
                groov::field<"msipll0en", common::bit_enable, 6, 6>,
                groov::field<"msipll1en", common::bit_enable, 5, 5>,
                groov::field<"msikrdy", common::bit_ready, 4, 4, common::access::ro>,
-               groov::field<"msikon", common::bit_value, 3, 3>,
+               groov::field<"msikon", common::bit_enable, 3, 3>,
                groov::field<"msisrdy", common::bit_ready, 2, 2, common::access::ro>,
-               groov::field<"msikeron", common::bit_value, 1, 1>,
-               groov::field<"msison", common::bit_value, 0, 0>>;
+               groov::field<"msikeron", common::bit_enable, 1, 1>,
+               groov::field<"msison", common::bit_enable, 0, 0>>;
 
 // RCC_CR: stm32u535::RCC, stm32u535::SEC_RCC, stm32u545::RCC and 17 more
 template <stdx::ct_string name,
@@ -29638,33 +29638,33 @@ using rcc_rcc_cr_va_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint8_t, 31, 30, common::access::ro>,
                groov::field<"pll3rdy", common::bit_ready, 29, 29, common::access::ro>,
-               groov::field<"pll3on", common::bit_value, 28, 28>,
+               groov::field<"pll3on", common::bit_enable, 28, 28>,
                groov::field<"pll2rdy", common::bit_ready, 27, 27, common::access::ro>,
-               groov::field<"pll2on", common::bit_value, 26, 26>,
+               groov::field<"pll2on", common::bit_enable, 26, 26>,
                groov::field<"pll1rdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pll1on", common::bit_value, 24, 24>,
+               groov::field<"pll1on", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint8_t, 23, 21, common::access::ro>,
                groov::field<"hseext", common::bit_value, 20, 20>,
-               groov::field<"csson", common::bit_value, 19, 19>,
+               groov::field<"csson", common::bit_enable, 19, 19>,
                groov::field<"hsebyp", common::bit_value, 18, 18>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"shsirdy", common::bit_ready, 15, 15, common::access::ro>,
-               groov::field<"shsion", common::bit_value, 14, 14>,
+               groov::field<"shsion", common::bit_enable, 14, 14>,
                groov::field<"hsi48rdy", common::bit_ready, 13, 13, common::access::ro>,
-               groov::field<"hsi48on", common::bit_value, 12, 12>,
+               groov::field<"hsi48on", common::bit_enable, 12, 12>,
                groov::field<"reserved0", bool, 11, 11, common::access::ro>,
                groov::field<"hsirdy", common::bit_ready, 10, 10, common::access::ro>,
-               groov::field<"hsikeron", common::bit_value, 9, 9>,
-               groov::field<"hsion", common::bit_value, 8, 8>,
+               groov::field<"hsikeron", common::bit_enable, 9, 9>,
+               groov::field<"hsion", common::bit_enable, 8, 8>,
                groov::field<"msipllfast", common::bit_value, 7, 7>,
                groov::field<"msipllsel", common::bit_value, 6, 6>,
                groov::field<"msikrdy", common::bit_ready, 5, 5, common::access::ro>,
-               groov::field<"msikon", common::bit_value, 4, 4>,
+               groov::field<"msikon", common::bit_enable, 4, 4>,
                groov::field<"msipllen", common::bit_enable, 3, 3>,
                groov::field<"msisrdy", common::bit_ready, 2, 2, common::access::ro>,
-               groov::field<"msikeron", common::bit_value, 1, 1>,
-               groov::field<"msison", common::bit_value, 0, 0>>;
+               groov::field<"msikeron", common::bit_enable, 1, 1>,
+               groov::field<"msison", common::bit_enable, 0, 0>>;
 
 // RCC_CR: stm32wba50::RCC, stm32wba52::RCC, stm32wba52::SEC_RCC and 4 more
 template <stdx::ct_string name,
@@ -29677,17 +29677,17 @@ using rcc_rcc_cr_vb_tt =
              common::access::rw,
                groov::field<"reserved4", std::uint8_t, 31, 26, common::access::ro>,
                groov::field<"pll1rdy", common::bit_ready, 25, 25, common::access::ro>,
-               groov::field<"pll1on", common::bit_value, 24, 24>,
+               groov::field<"pll1on", common::bit_enable, 24, 24>,
                groov::field<"reserved3", std::uint8_t, 23, 21, common::access::ro>,
                groov::field<"hsepre", common::bit_value, 20, 20>,
-               groov::field<"hsecsson", common::bit_value, 19, 19>,
+               groov::field<"hsecsson", common::bit_enable, 19, 19>,
                groov::field<"reserved2", bool, 18, 18, common::access::ro>,
                groov::field<"hserdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"hseon", common::bit_value, 16, 16>,
+               groov::field<"hseon", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint8_t, 15, 11, common::access::ro>,
                groov::field<"hsirdy", common::bit_ready, 10, 10, common::access::ro>,
-               groov::field<"hsikeron", common::bit_value, 9, 9>,
-               groov::field<"hsion", common::bit_value, 8, 8>,
+               groov::field<"hsikeron", common::bit_enable, 9, 9>,
+               groov::field<"hsion", common::bit_enable, 8, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 0, common::access::ro>>;
 
 // RCC_CRRCR: stm32c051::RCC, stm32c071::RCC, stm32c091::RCC and 1 more
@@ -29715,7 +29715,7 @@ using rcc_rcc_crrcr_v1_tt =
                groov::field<"hsi48cal", std::uint16_t, 15, 7, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 6, 2, common::access::ro>,
                groov::field<"hsi48rdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"hsi48on", common::bit_value, 0, 0>>;
+               groov::field<"hsi48on", common::bit_enable, 0, 0>>;
 
 // RCC_CRRCR: stm32h503::RCC, stm32h562::RCC, stm32h562::SEC_RCC and 13 more
 template <stdx::ct_string name,
@@ -29813,7 +29813,7 @@ using rcc_rcc_csr_v0_tt =
                groov::field<"rmvf", common::bit_value, 23, 23>,
                groov::field<"reserved0", std::uint32_t, 22, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // RCC_CSR: stm32h7a3::RCC, stm32h7b0::RCC, stm32h7b3::RCC and 2 more
 template <stdx::ct_string name,
@@ -29826,7 +29826,7 @@ using rcc_rcc_csr_v1_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // RCC_CSR: stm32n645::RCC, stm32n645::RCC_S, stm32n647::RCC and 5 more
 template <stdx::ct_string name,
@@ -29872,7 +29872,7 @@ using rcc_rcc_csr_v3_tt =
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
                groov::field<"lsiprediv", common::bit_value, 2, 2>,
                groov::field<"lsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // RCC_CSR: stm32u375::RCC, stm32u375::SEC_RCC, stm32u385::RCC and 1 more
 template <stdx::ct_string name,
@@ -29899,7 +29899,7 @@ using rcc_rcc_csr_v4_tt =
                groov::field<"reserved0", std::uint8_t, 7, 3, common::access::ro>,
                groov::field<"lsiprediv", common::bit_value, 2, 2>,
                groov::field<"lsirdy", common::bit_ready, 1, 1>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // RCC_CSR: stm32u535::RCC, stm32u535::SEC_RCC, stm32u545::RCC and 17 more
 template <stdx::ct_string name,
@@ -29963,11 +29963,11 @@ using rcc_rcc_csr1_v0_tt =
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"reserved0", bool, 7, 7, common::access::ro>,
                groov::field<"lsecssd", common::bit_flag, 6, 6, common::access::ro>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"lsedrv", std::uint8_t, 4, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // RCC_CSR1: stm32c051::RCC, stm32c071::RCC, stm32c091::RCC and 1 more
 template <stdx::ct_string name,
@@ -29988,12 +29988,12 @@ using rcc_rcc_csr1_v1_tt =
                groov::field<"rtcsel", std::uint8_t, 9, 8>,
                groov::field<"reserved1", bool, 7, 7, common::access::ro>,
                groov::field<"lsecssd", common::bit_flag, 6, 6, common::access::ro>,
-               groov::field<"lsecsson", common::bit_value, 5, 5>,
+               groov::field<"lsecsson", common::bit_enable, 5, 5>,
                groov::field<"reserved0", bool, 4, 4, common::access::ro>,
                groov::field<"lsedrv", common::bit_value, 3, 3>,
                groov::field<"lsebyp", common::bit_value, 2, 2>,
                groov::field<"lserdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lseon", common::bit_value, 0, 0>>;
+               groov::field<"lseon", common::bit_enable, 0, 0>>;
 
 // RCC_CSR2: stm32c011::RCC, stm32c031::RCC, stm32c051::RCC and 3 more
 template <stdx::ct_string name,
@@ -30015,7 +30015,7 @@ using rcc_rcc_csr2_v0_tt =
                groov::field<"rmvf", common::bit_value, 23, 23>,
                groov::field<"reserved0", std::uint32_t, 22, 2, common::access::ro>,
                groov::field<"lsirdy", common::bit_ready, 1, 1, common::access::ro>,
-               groov::field<"lsion", common::bit_value, 0, 0>>;
+               groov::field<"lsion", common::bit_enable, 0, 0>>;
 
 // RCC_DBGCFGR: stm32u031::RCC, stm32u073::RCC, stm32u083::RCC
 template <stdx::ct_string name,
@@ -30240,14 +30240,14 @@ using rcc_rcc_hsecfgr_v0_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"hsedrv", std::uint8_t, 19, 18>,
-               groov::field<"hsegfon", common::bit_value, 17, 17>,
+               groov::field<"hsegfon", common::bit_enable, 17, 17>,
                groov::field<"hseext", common::bit_value, 16, 16>,
                groov::field<"hsebyp", common::bit_value, 15, 15>,
                groov::field<"hsecssbpre", std::uint8_t, 14, 11>,
                groov::field<"hsecssbyp", common::bit_value, 10, 10>,
                groov::field<"hsecssd", common::bit_flag, 9, 9, common::access::ro>,
                groov::field<"hsecssra", common::bit_value, 8, 8>,
-               groov::field<"hsecsson", common::bit_value, 7, 7>,
+               groov::field<"hsecsson", common::bit_enable, 7, 7>,
                groov::field<"hsediv2byp", common::bit_value, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 0, common::access::ro>>;
 
@@ -30979,13 +30979,13 @@ using rcc_rcc_lsecfgr_v0_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 20, common::access::ro>,
                groov::field<"lsedrv", std::uint8_t, 19, 18>,
-               groov::field<"lsegfon", common::bit_value, 17, 17>,
+               groov::field<"lsegfon", common::bit_enable, 17, 17>,
                groov::field<"lseext", common::bit_value, 16, 16>,
                groov::field<"lsebyp", common::bit_value, 15, 15>,
                groov::field<"reserved1", std::uint8_t, 14, 10, common::access::ro>,
                groov::field<"lsecssd", common::bit_flag, 9, 9, common::access::ro>,
                groov::field<"lsecssra", common::bit_value, 8, 8>,
-               groov::field<"lsecsson", common::bit_value, 7, 7, common::access::wo>,
+               groov::field<"lsecsson", common::bit_enable, 7, 7, common::access::wo>,
                groov::field<"reserved0", std::uint8_t, 6, 0, common::access::ro>>;
 
 // RCC_MEMENCR: stm32n645::RCC, stm32n645::RCC_S, stm32n647::RCC and 5 more
@@ -32911,7 +32911,7 @@ using rcc_rcc_radioenr_v0_tt =
              common::access::rw,
                groov::field<"reserved2", std::uint16_t, 31, 18, common::access::ro>,
                groov::field<"radioclkrdy", common::bit_ready, 17, 17, common::access::ro>,
-               groov::field<"stradioclkon", common::bit_value, 16, 16>,
+               groov::field<"stradioclkon", common::bit_enable, 16, 16>,
                groov::field<"reserved1", std::uint16_t, 15, 2, common::access::ro>,
                groov::field<"bbclken", common::bit_enable, 1, 1>,
                groov::field<"reserved0", bool, 0, 0, common::access::ro>>;

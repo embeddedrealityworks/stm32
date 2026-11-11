@@ -162,7 +162,7 @@ using sdadc_cr2_v0_tt =
                groov::field<"startcalib", common::bit_value, 4, 4>,
                groov::field<"reserved0", bool, 3, 3, common::access::ro>,
                groov::field<"calibcnt", std::uint8_t, 2, 1>,
-               groov::field<"adon", common::bit_value, 0, 0>>;
+               groov::field<"adon", common::bit_enable, 0, 0>>;
 
 // ISR: stm32f373::SDADC1, stm32f373::SDADC2, stm32f373::SDADC3
 template <stdx::ct_string name,

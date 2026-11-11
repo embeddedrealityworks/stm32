@@ -15,7 +15,7 @@ using usbphyc_ldo_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-               groov::field<"ldo_disable", common::bit_value, 2, 2>,
+               groov::field<"ldo_disable", common::bit_nenable, 2, 2>,
                groov::field<"ldo_status", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"ldo_used", common::bit_flag, 0, 0, common::access::ro>>;
 

@@ -15,7 +15,7 @@ using afio_evcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-               groov::field<"evoe", common::bit_value, 7, 7>,
+               groov::field<"evoe", common::bit_enable, 7, 7>,
                groov::field<"port", std::uint8_t, 6, 4>,
                groov::field<"pin", std::uint8_t, 3, 0>>;
 

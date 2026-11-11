@@ -14,7 +14,7 @@ using dynamic_reg_additional_ctrl_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"as_enable", common::bit_value, 31, 31>,
+               groov::field<"as_enable", common::bit_enable, 31, 31>,
                groov::field<"reserved1", std::uint8_t, 30, 23, common::access::ro>,
                groov::field<"time_capturesel", std::uint8_t, 22, 20>,
                groov::field<"reserved0", std::uint8_t, 19, 18, common::access::ro>,

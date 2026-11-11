@@ -48,7 +48,7 @@ using lpawur_frame_config1_v0_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 19, common::access::ro>,
                groov::field<"trec_loop_algo_sel", common::bit_value, 18, 18>,
-               groov::field<"preamble_enable", common::bit_value, 17, 17>,
+               groov::field<"preamble_enable", common::bit_enable, 17, 17>,
                groov::field<"reserved0", bool, 16, 16, common::access::ro>,
                groov::field<"frame_sync_counter_timeout", std::uint8_t, 15, 8>,
                groov::field<"kp", std::uint8_t, 7, 4>,
@@ -118,6 +118,6 @@ using lpawur_rfip_config_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"wakeup_level", std::uint8_t, 2, 1>,
-               groov::field<"lpawur_enable", common::bit_value, 0, 0>>;
+               groov::field<"lpawur_enable", common::bit_enable, 0, 0>>;
 
 } // namespace erworks::stm32::registers

@@ -445,7 +445,7 @@ using ramcfg_ramcfg_m2cr_v0_tt =
                groov::field<"reserved1", std::uint8_t, 7, 5, common::access::ro>,
                groov::field<"ale", common::bit_value, 4, 4>,
                groov::field<"reserved0", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"pce", common::bit_value, 0, 0>>;
+               groov::field<"pce", common::bit_enable, 0, 0>>;
 
 // RAMCFG_M2CR: stm32wba50::RAMCFG, stm32wba52::RAMCFG, stm32wba52::SEC_RAMCFG and 4 more
 template <stdx::ct_string name,

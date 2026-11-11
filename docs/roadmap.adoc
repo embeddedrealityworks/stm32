@@ -355,8 +355,10 @@ registers (`rs` by CAN `TSR.ABRQ0`).
   headers. `scripts/bittype_report.py` writes `docs/bittype-report.txt` (35360
   fields, 0 suspects, and a check that no other field is `bool`); it lists 91
   read-only `EN`/`IE`/`DIS` fields whose SVD access is wrong or that mirror a
-  setting. Enables the names do not show (`UE`, `TE`, `HSION`) are
-  `bit_value`.
+  setting. Enables are also `...ON` (`HSEON`, `PLLON`), `...OE`, `...ENABLE`,
+  timer `CCxNE`/`OCxCE` and a short list of names (`UE`, `TE`, `RE`, `BKE`,
+  `ALRAE`, `WUTE`...); `...DISABLE` is `bit_nenable`. Other `...E` names stay
+  `bit_value` (`WAKE`, `MUTE`, `PECBYTE`); add exceptions to `ENABLE_NAMES`.
 * Generate field enums from `enumeratedValues` for the 113 SVDs that have them, as
   an addition rather than a requirement. Check header size and compile cost first.
 

@@ -550,7 +550,7 @@ using bkp_rtccr_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"asos", common::bit_value, 9, 9>,
-               groov::field<"asoe", common::bit_value, 8, 8>,
+               groov::field<"asoe", common::bit_enable, 8, 8>,
                groov::field<"cco", common::bit_value, 7, 7>,
                groov::field<"cal", std::uint8_t, 6, 0>>;
 

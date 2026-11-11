@@ -280,7 +280,7 @@ using mr_subg_pa_reg_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 4, common::access::ro>,
-               groov::field<"pa_degen_on", common::bit_value, 3, 3>,
+               groov::field<"pa_degen_on", common::bit_enable, 3, 3>,
                groov::field<"reserved0", bool, 2, 2, common::access::ro>,
                groov::field<"cfg_filt", std::uint8_t, 1, 0>>;
 

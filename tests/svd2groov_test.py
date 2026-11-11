@@ -109,6 +109,13 @@ assert cb('LCK5', 'LCKR') == 'common::bit_locked'
 assert cb('UNLOCK', 'CR') == 'common::bit_value'
 assert cb('BSYENDF', 'SR', 'ro') == 'common::bit_flag'
 assert cb('RESERVED3', 'CR') == 'bool'
+assert cb('HSEON', 'CR') == 'common::bit_enable'
+assert cb('UE', 'CR1') == 'common::bit_enable'
+assert cb('MOE', 'BDTR') == 'common::bit_enable'
+assert cb('CC1NE', 'CCER') == 'common::bit_enable'
+assert cb('CLKDETR_DISABLE', 'CR') == 'common::bit_nenable'
+assert cb('REUSE_CORRECTION', 'CR') == 'common::bit_value'
+assert cb('WAKE', 'CR1') == 'common::bit_value'
 
 # bittype report rules
 import bittype_report  # noqa: E402

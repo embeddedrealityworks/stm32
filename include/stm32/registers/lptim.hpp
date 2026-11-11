@@ -202,7 +202,7 @@ using lptim_cr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"cntstrt", common::bit_value, 2, 2>,
                groov::field<"sngstrt", common::bit_value, 1, 1>,
-               groov::field<"enable", common::bit_value, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // CR: stm32g031::LPTIM1, stm32g031::LPTIM2, stm32g041::LPTIM1 and 231 more
 template <stdx::ct_string name,
@@ -218,7 +218,7 @@ using lptim_cr_v1_tt =
                groov::field<"countrst", common::bit_reset, 3, 3>,
                groov::field<"cntstrt", common::bit_value, 2, 2>,
                groov::field<"sngstrt", common::bit_value, 1, 1>,
-               groov::field<"enable", common::bit_value, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // CR: stm32l552::LPTIM1, stm32l552::LPTIM2, stm32l552::LPTIM3 and 9 more
 template <stdx::ct_string name,
@@ -234,7 +234,7 @@ using lptim_cr_v2_tt =
                groov::field<"rstare", common::bit_value, 3, 3>,
                groov::field<"cntstrt", common::bit_value, 2, 2>,
                groov::field<"sngstrt", common::bit_value, 1, 1>,
-               groov::field<"enable", common::bit_value, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // DIER: stm32u535::LPTIM4, stm32u535::SEC_LPTIM4, stm32u545::LPTIM4 and 17 more
 template <stdx::ct_string name,
@@ -1383,7 +1383,7 @@ using lptim_lptim_cr_v0_tt =
                groov::field<"countrst", common::bit_reset, 3, 3>,
                groov::field<"cntstrt", common::bit_value, 2, 2>,
                groov::field<"sngstrt", common::bit_value, 1, 1>,
-               groov::field<"enable", common::bit_value, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // LPTIM_DIER_INTPUT: stm32h503::LPTIM1, stm32h503::LPTIM2, stm32h523::LPTIM1 and 126 more
 template <stdx::ct_string name,

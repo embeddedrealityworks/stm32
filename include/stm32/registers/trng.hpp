@@ -19,7 +19,7 @@ using trng_trng_cr_v0_tt =
                groov::field<"rst_health_flags", common::bit_value, 7, 7>,
                groov::field<"clr_revclk_flag", common::bit_value, 6, 6>,
                groov::field<"reserved0", std::uint8_t, 5, 1, common::access::ro>,
-               groov::field<"disable", common::bit_value, 0, 0>>;
+               groov::field<"disable", common::bit_nenable, 0, 0>>;
 
 // TRNG_DEFKEY0: stm32wb09::TRNG
 template <stdx::ct_string name,

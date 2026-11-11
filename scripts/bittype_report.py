@@ -45,10 +45,10 @@ def suspects(t: str, access: str, reg: str, field: str) -> list[str]:
     if kw and not lead and not re.fullmatch(rf'.*{kw}', field):
         why.append('keyword not at the end (suffix decides: IE enable, F/C flag)')
     if t in ('bit_enable', 'bit_nenable', 'bit_reset') and access == 'ro' \
-            and not field.endswith(('en', 'ie', 'dis')):
+            and not field.endswith(('en', 'ie', 'dis', 'enable', 'disable')):
         why.append('read-only')
     if t == 'bit_enable' and STATUS_REG.fullmatch(reg) and not field.endswith(
-            ('ie', 'en')):
+            ('ie', 'en', 'enable')):
         why.append('status register')
     if FALSE_SUFFIX.fullmatch(field) and t in ('bit_enable', 'bit_reset'):
         why.append('word, not a suffix')
@@ -83,7 +83,7 @@ def main() -> int:
     # EN/IE/DIS named fields marked read-only: the type is right, the SVD
     # access is wrong (I3C IER) or the field mirrors a setting (option bytes).
     ro_named = sorted(r for r in rows if r[4] == 'ro' and r[0] in (
-        'bit_enable', 'bit_nenable') and r[1].endswith(('en', 'ie', 'dis')))
+        'bit_enable', 'bit_nenable') and r[1].endswith(('en', 'ie', 'dis', 'enable', 'disable')))
     counts = defaultdict(int)
     for r in rows:
         counts[r[0]] += 1

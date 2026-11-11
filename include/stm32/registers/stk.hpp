@@ -45,7 +45,7 @@ using stk_csr_v0_tt =
                groov::field<"reserved0", std::uint16_t, 15, 3, common::access::ro>,
                groov::field<"clksource", common::bit_value, 2, 2>,
                groov::field<"tickint", common::bit_value, 1, 1>,
-               groov::field<"enable", common::bit_value, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // CVR: stm32f0x0::STK, stm32f0x1::STK, stm32f0x2::STK and 16 more
 template <stdx::ct_string name,

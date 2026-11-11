@@ -475,7 +475,7 @@ using dcmipp_dcmipp_p0cscszr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"enable", common::bit_flag, 31, 31, common::access::ro>,
+               groov::field<"enable", common::bit_enable, 31, 31, common::access::ro>,
                groov::field<"posneg", common::bit_flag, 30, 30, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 29, 28, common::access::ro>,
                groov::field<"vsize", std::uint16_t, 27, 16, common::access::ro>,
@@ -503,7 +503,7 @@ using dcmipp_dcmipp_p0dclmtr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"enable", common::bit_value, 31, 31>,
+               groov::field<"enable", common::bit_enable, 31, 31>,
                groov::field<"reserved0", std::uint8_t, 30, 24, common::access::ro>,
                groov::field<"limit", std::uint32_t, 23, 0>>;
 
@@ -663,7 +663,7 @@ using dcmipp_dcmipp_p0scszr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"enable", common::bit_value, 31, 31>,
+               groov::field<"enable", common::bit_enable, 31, 31>,
                groov::field<"posneg", common::bit_value, 30, 30>,
                groov::field<"reserved1", std::uint8_t, 29, 28, common::access::ro>,
                groov::field<"vsize", std::uint16_t, 27, 16>,
@@ -724,7 +724,7 @@ using dcmipp_dcmipp_p1blccr_v0_tt =
                groov::field<"blcg", std::uint8_t, 23, 16>,
                groov::field<"blcb", std::uint8_t, 15, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-               groov::field<"enable", common::bit_value, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // DCMIPP_P1BPRCR: stm32n645::DCMIPP, stm32n645::DCMIPP_S, stm32n647::DCMIPP and 5 more
 template <stdx::ct_string name,
@@ -737,7 +737,7 @@ using dcmipp_dcmipp_p1bprcr_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"strength", std::uint8_t, 3, 1>,
-               groov::field<"enable", common::bit_value, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // DCMIPP_P1BPRSR: stm32n645::DCMIPP, stm32n645::DCMIPP_S, stm32n647::DCMIPP and 5 more
 template <stdx::ct_string name,
@@ -764,7 +764,7 @@ using dcmipp_dcmipp_p1cblccr_v0_tt =
                groov::field<"blcg", std::uint8_t, 23, 16, common::access::ro>,
                groov::field<"blcb", std::uint8_t, 15, 8, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-               groov::field<"enable", common::bit_flag, 0, 0, common::access::ro>>;
+               groov::field<"enable", common::bit_enable, 0, 0, common::access::ro>>;
 
 // DCMIPP_P1CBPRCR: stm32n645::DCMIPP, stm32n645::DCMIPP_S, stm32n647::DCMIPP and 5 more
 template <stdx::ct_string name,
@@ -777,7 +777,7 @@ using dcmipp_dcmipp_p1cbprcr_v0_tt =
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 4, common::access::ro>,
                groov::field<"strength", std::uint8_t, 3, 1, common::access::ro>,
-               groov::field<"enable", common::bit_flag, 0, 0, common::access::ro>>;
+               groov::field<"enable", common::bit_enable, 0, 0, common::access::ro>>;
 
 // DCMIPP_P1CCBR1: stm32n645::DCMIPP, stm32n645::DCMIPP_S, stm32n647::DCMIPP and 5 more
 template <stdx::ct_string name,
@@ -847,7 +847,7 @@ using dcmipp_dcmipp_p1ccccr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"clamp", common::bit_flag, 2, 2, common::access::ro>,
                groov::field<"type", common::bit_value, 1, 1, common::access::ro>,
-               groov::field<"enable", common::bit_flag, 0, 0, common::access::ro>>;
+               groov::field<"enable", common::bit_enable, 0, 0, common::access::ro>>;
 
 // DCMIPP_P1CCCGR1: stm32n645::DCMIPP, stm32n645::DCMIPP_S, stm32n647::DCMIPP and 5 more
 template <stdx::ct_string name,
@@ -889,7 +889,7 @@ using dcmipp_dcmipp_p1cccr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"clamp", common::bit_value, 2, 2>,
                groov::field<"type", common::bit_value, 1, 1>,
-               groov::field<"enable", common::bit_value, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // DCMIPP_P1CCCRR1: stm32n645::DCMIPP, stm32n645::DCMIPP_S, stm32n647::DCMIPP and 5 more
 template <stdx::ct_string name,
@@ -1005,7 +1005,7 @@ using dcmipp_dcmipp_p1ccrszr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"enable", common::bit_flag, 31, 31, common::access::ro>,
+               groov::field<"enable", common::bit_enable, 31, 31, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 30, 28, common::access::ro>,
                groov::field<"vsize", std::uint16_t, 27, 16, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 15, 12, common::access::ro>,
@@ -1023,7 +1023,7 @@ using dcmipp_dcmipp_p1cctcr1_v0_tt =
                groov::field<"reserved1", std::uint32_t, 31, 15, common::access::ro>,
                groov::field<"lum0", std::uint8_t, 14, 9, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 8, 1, common::access::ro>,
-               groov::field<"enable", common::bit_flag, 0, 0, common::access::ro>>;
+               groov::field<"enable", common::bit_enable, 0, 0, common::access::ro>>;
 
 // DCMIPP_P1CCTCR2: stm32n645::DCMIPP, stm32n645::DCMIPP_S, stm32n647::DCMIPP and 5 more
 template <stdx::ct_string name,
@@ -1072,7 +1072,7 @@ using dcmipp_dcmipp_p1cdscr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"enable", common::bit_flag, 31, 31, common::access::ro>,
+               groov::field<"enable", common::bit_enable, 31, 31, common::access::ro>,
                groov::field<"reserved1", std::uint8_t, 30, 26, common::access::ro>,
                groov::field<"vdiv", std::uint16_t, 25, 16, common::access::ro>,
                groov::field<"reserved0", std::uint8_t, 15, 10, common::access::ro>,
@@ -1117,7 +1117,7 @@ using dcmipp_dcmipp_p1cexcr1_v0_tt =
                groov::field<"shfr", std::uint8_t, 30, 28, common::access::ro>,
                groov::field<"multr", std::uint8_t, 27, 20, common::access::ro>,
                groov::field<"reserved0", std::uint32_t, 19, 1, common::access::ro>,
-               groov::field<"enable", common::bit_flag, 0, 0, common::access::ro>>;
+               groov::field<"enable", common::bit_enable, 0, 0, common::access::ro>>;
 
 // DCMIPP_P1CEXCR2: stm32n645::DCMIPP, stm32n645::DCMIPP_S, stm32n647::DCMIPP and 5 more
 template <stdx::ct_string name,
@@ -1233,7 +1233,7 @@ using dcmipp_dcmipp_p1crszr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"enable", common::bit_value, 31, 31>,
+               groov::field<"enable", common::bit_enable, 31, 31>,
                groov::field<"reserved1", std::uint8_t, 30, 28, common::access::ro>,
                groov::field<"vsize", std::uint16_t, 27, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 12, common::access::ro>,
@@ -1253,7 +1253,7 @@ using dcmipp_dcmipp_p1cst1cr_v0_tt =
                groov::field<"src", std::uint8_t, 6, 4, common::access::ro>,
                groov::field<"bins", std::uint8_t, 3, 2, common::access::ro>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
-               groov::field<"enable", common::bit_flag, 0, 0, common::access::ro>>;
+               groov::field<"enable", common::bit_enable, 0, 0, common::access::ro>>;
 
 // DCMIPP_P1CSTSZR: stm32n645::DCMIPP, stm32n645::DCMIPP_S, stm32n647::DCMIPP and 5 more
 template <stdx::ct_string name,
@@ -1282,7 +1282,7 @@ using dcmipp_dcmipp_p1ctcr1_v0_tt =
                groov::field<"reserved1", std::uint32_t, 31, 15, common::access::ro>,
                groov::field<"lum0", std::uint8_t, 14, 9>,
                groov::field<"reserved0", std::uint8_t, 8, 1, common::access::ro>,
-               groov::field<"enable", common::bit_value, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // DCMIPP_P1CTCR2: stm32n645::DCMIPP, stm32n645::DCMIPP_S, stm32n647::DCMIPP and 5 more
 template <stdx::ct_string name,
@@ -1334,7 +1334,7 @@ using dcmipp_dcmipp_p1decr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 5, common::access::ro>,
                groov::field<"vdec", std::uint8_t, 4, 3>,
                groov::field<"hdec", std::uint8_t, 2, 1>,
-               groov::field<"enable", common::bit_value, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // DCMIPP_P1DMCR: stm32n645::DCMIPP, stm32n645::DCMIPP_S, stm32n647::DCMIPP and 5 more
 template <stdx::ct_string name,
@@ -1355,7 +1355,7 @@ using dcmipp_dcmipp_p1dmcr_v0_tt =
                groov::field<"peak", std::uint8_t, 18, 16>,
                groov::field<"reserved0", std::uint16_t, 15, 3, common::access::ro>,
                groov::field<"type", std::uint8_t, 2, 1>,
-               groov::field<"enable", common::bit_value, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // DCMIPP_P1DSCR: stm32n645::DCMIPP, stm32n645::DCMIPP_S, stm32n647::DCMIPP and 5 more
 template <stdx::ct_string name,
@@ -1366,7 +1366,7 @@ using dcmipp_dcmipp_p1dscr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"enable", common::bit_value, 31, 31>,
+               groov::field<"enable", common::bit_enable, 31, 31>,
                groov::field<"reserved1", std::uint8_t, 30, 26, common::access::ro>,
                groov::field<"vdiv", std::uint16_t, 25, 16>,
                groov::field<"reserved0", std::uint8_t, 15, 10, common::access::ro>,
@@ -1411,7 +1411,7 @@ using dcmipp_dcmipp_p1excr1_v0_tt =
                groov::field<"shfr", std::uint8_t, 30, 28>,
                groov::field<"multr", std::uint8_t, 27, 20>,
                groov::field<"reserved0", std::uint32_t, 19, 1, common::access::ro>,
-               groov::field<"enable", common::bit_value, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // DCMIPP_P1EXCR2: stm32n645::DCMIPP, stm32n645::DCMIPP_S, stm32n647::DCMIPP and 5 more
 template <stdx::ct_string name,
@@ -1477,7 +1477,7 @@ using dcmipp_dcmipp_p1gmcr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 1, common::access::ro>,
-               groov::field<"enable", common::bit_value, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // DCMIPP_P1IER: stm32n645::DCMIPP, stm32n645::DCMIPP_S, stm32n647::DCMIPP and 5 more
 template <stdx::ct_string name,
@@ -1612,7 +1612,7 @@ using dcmipp_dcmipp_p1st1cr_v0_tt =
                groov::field<"src", std::uint8_t, 6, 4>,
                groov::field<"bins", std::uint8_t, 3, 2>,
                groov::field<"reserved0", bool, 1, 1, common::access::ro>,
-               groov::field<"enable", common::bit_value, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // DCMIPP_P1ST1SR: stm32n645::DCMIPP, stm32n645::DCMIPP_S, stm32n647::DCMIPP and 5 more
 template <stdx::ct_string name,
@@ -1712,7 +1712,7 @@ using dcmipp_dcmipp_prcr_v0_tt =
                groov::field<"reserved4", bool, 24, 24, common::access::ro>,
                groov::field<"format", std::uint8_t, 23, 16>,
                groov::field<"reserved3", bool, 15, 15, common::access::ro>,
-               groov::field<"enable", common::bit_value, 14, 14>,
+               groov::field<"enable", common::bit_enable, 14, 14>,
                groov::field<"reserved2", bool, 13, 13, common::access::ro>,
                groov::field<"edm", std::uint8_t, 12, 10>,
                groov::field<"reserved1", std::uint8_t, 9, 8, common::access::ro>,

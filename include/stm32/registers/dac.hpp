@@ -183,7 +183,7 @@ using dac_cr_v6_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 17, common::access::ro>,
-               groov::field<"vcmon", common::bit_value, 16, 16>,
+               groov::field<"vcmon", common::bit_enable, 16, 16>,
                groov::field<"vcmen", common::bit_enable, 15, 15>,
                groov::field<"cmpen", common::bit_enable, 14, 14>,
                groov::field<"dmaudrie", common::bit_enable, 13, 13>,
@@ -192,7 +192,7 @@ using dac_cr_v6_tt =
                groov::field<"wave", std::uint8_t, 7, 6>,
                groov::field<"tsel", std::uint8_t, 5, 3>,
                groov::field<"ten", common::bit_enable, 2, 2>,
-               groov::field<"bon", common::bit_value, 1, 1>,
+               groov::field<"bon", common::bit_enable, 1, 1>,
                groov::field<"en", common::bit_enable, 0, 0>>;
 
 // CR: stm32wl5x_cm0p::DAC, stm32wl5x_cm4::DAC, stm32wle5_cm4::DAC

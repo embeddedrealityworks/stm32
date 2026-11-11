@@ -3123,8 +3123,8 @@ using dbgmcu_dbgmcu_sr_v3_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved1", std::uint16_t, 31, 18, common::access::ro>,
-               groov::field<"ap1_enable", common::bit_flag, 17, 17, common::access::ro>,
-               groov::field<"ap0_enable", common::bit_flag, 16, 16, common::access::ro>,
+               groov::field<"ap1_enable", common::bit_enable, 17, 17, common::access::ro>,
+               groov::field<"ap0_enable", common::bit_enable, 16, 16, common::access::ro>,
                groov::field<"reserved0", std::uint16_t, 15, 2, common::access::ro>,
                groov::field<"ap1_present", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"ap0_present", common::bit_flag, 0, 0, common::access::ro>>;

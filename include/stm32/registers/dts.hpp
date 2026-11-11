@@ -139,8 +139,8 @@ using dts_dts_pvt_ier_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"ts_irq_enable", common::bit_value, 1, 1>,
-               groov::field<"tmr_irq_enable", common::bit_value, 0, 0>>;
+               groov::field<"ts_irq_enable", common::bit_enable, 1, 1>,
+               groov::field<"tmr_irq_enable", common::bit_enable, 0, 0>>;
 
 // DTS_PVTIRQTRMASKR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -561,8 +561,8 @@ using dts_dts_tscsdifdisabler_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint32_t, 31, 2, common::access::ro>,
-               groov::field<"ts1_sdif_disable", common::bit_value, 1, 1>,
-               groov::field<"ts0_sdif_disable", common::bit_value, 0, 0>>;
+               groov::field<"ts1_sdif_disable", common::bit_nenable, 1, 1>,
+               groov::field<"ts0_sdif_disable", common::bit_nenable, 0, 0>>;
 
 // DTS_TSCSDIFHALTR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,
@@ -600,7 +600,7 @@ using dts_dts_tscsmpl_cr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"smpl_discard", common::bit_value, 2, 2>,
                groov::field<"smpl_ctr_hold", common::bit_value, 1, 1>,
-               groov::field<"smpl_ctr_disable", common::bit_value, 0, 0>>;
+               groov::field<"smpl_ctr_disable", common::bit_nenable, 0, 0>>;
 
 // DTS_TSCSMPLCNTR: stm32n645::DTS, stm32n645::DTS_S, stm32n647::DTS and 5 more
 template <stdx::ct_string name,

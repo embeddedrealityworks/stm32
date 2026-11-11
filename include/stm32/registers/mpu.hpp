@@ -17,7 +17,7 @@ using mpu_mpu_ctrl_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 3>,
                groov::field<"privdefena", common::bit_flag, 2, 2>,
                groov::field<"hfnmiena", common::bit_flag, 1, 1>,
-               groov::field<"enable", common::bit_flag, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // MPU_CTRL: stm32l052::MPU, stm32l053::MPU, stm32l062::MPU and 5 more
 template <stdx::ct_string name,
@@ -31,7 +31,7 @@ using mpu_mpu_ctrl_v1_tt =
                groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
                groov::field<"privdefena", common::bit_value, 2, 2>,
                groov::field<"hfnmiena", common::bit_value, 1, 1>,
-               groov::field<"enable", common::bit_value, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // MPU_RASR: stm32f100::MPU, stm32f101::MPU, stm32f102::MPU and 13 more
 template <stdx::ct_string name,
@@ -54,7 +54,7 @@ using mpu_mpu_rasr_v0_tt =
                groov::field<"srd", std::uint8_t, 15, 8>,
                groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
                groov::field<"size", std::uint8_t, 5, 1>,
-               groov::field<"enable", common::bit_value, 0, 0>>;
+               groov::field<"enable", common::bit_enable, 0, 0>>;
 
 // MPU_RBAR: stm32f100::MPU, stm32f101::MPU, stm32f102::MPU and 13 more
 template <stdx::ct_string name,
