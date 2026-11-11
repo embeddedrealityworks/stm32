@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // SBS_BKLOCKR: stm32h7r::SBS, stm32h7s::SBS

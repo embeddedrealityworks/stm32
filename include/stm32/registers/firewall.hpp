@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // FIREWALL_CR: stm32l052::Firewall, stm32l053::Firewall, stm32l062::Firewall and 29 more

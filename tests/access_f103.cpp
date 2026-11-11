@@ -6,9 +6,21 @@
 #include <stm32/common/concurrency.hpp>
 #include <stm32/f1/stm32f103.hpp>
 
+#include <type_traits>
+
 using groov::literals::operator""_f;
 namespace mcu = erworks::stm32;
 using expect::on;
+namespace common = erworks::stm32::common;
+
+// F1 GPIO CRL/CRH field types from the overlay (common/fieldtypes.hpp).
+template <auto Path>
+using field_t =
+  typename groov::resolve_t<std::remove_cvref_t<decltype(mcu::gpioa)>,
+                            decltype(Path)>::type_t;
+static_assert(std::is_same_v<field_t<"crl.mode5"_f>, common::gpio_f1_mode>);
+static_assert(std::is_same_v<field_t<"crh.cnf9"_f>, common::gpio_f1_cnf>);
+static_assert(std::is_same_v<field_t<"idr.idr5"_f>, common::gpio_level>);
 
 void access_f103_test() {
   // GPIO BSRR/BRR: write-only set/reset, no read back.

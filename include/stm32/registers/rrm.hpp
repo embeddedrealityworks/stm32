@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // BLE_IRQ_ENABLE: stm32wb05::RRM_REG, stm32wb06::RRM, stm32wb07::RRM and 1 more

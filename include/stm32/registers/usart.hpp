@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // AUTOCR: stm32u535::USART1, stm32u535::SEC_USART1, stm32u535::USART3 and 105 more

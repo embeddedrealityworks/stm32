@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CFG1: stm32g070::UCPD1, stm32g070::UCPD2, stm32g071::UCPD1 and 29 more

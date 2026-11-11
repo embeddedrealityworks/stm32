@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // ABSOLUTE_TIME: stm32wb05::WAKEUP_REG, stm32wb06::WAKEUP, stm32wb07::WAKEUP and 1 more

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // IAC_ICR0: stm32n645::IAC, stm32n645::IAC_S, stm32n647::IAC and 5 more

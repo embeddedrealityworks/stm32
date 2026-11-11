@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // C1EMR1: stm32wb30_cm4::EXTI, stm32wb35_cm4::EXTI, stm32wb50_cm4::EXTI and 2 more

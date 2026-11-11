@@ -240,21 +240,21 @@ inline constexpr auto flash = instance_t<config::enabled("flash"), "flash", stm3
 
 inline constexpr auto fmc = instance_t<config::enabled("fmc"), "fmc", stm32l562::fmc::FMC_BASE, peripherals::fmc_v9_t>{};
 
-inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32l562::gpioa::GPIOA_BASE, peripherals::gpio_v31_t>{};
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32l562::gpioa::GPIOA_BASE, peripherals::gpio_v32_t>{};
 
-inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32l562::gpiob::GPIOB_BASE, peripherals::gpio_v31_t>{};
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32l562::gpiob::GPIOB_BASE, peripherals::gpio_v32_t>{};
 
-inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32l562::gpioc::GPIOC_BASE, peripherals::gpio_v31_t>{};
+inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32l562::gpioc::GPIOC_BASE, peripherals::gpio_v32_t>{};
 
-inline constexpr auto gpiod = instance_t<config::enabled("gpiod"), "gpiod", stm32l562::gpiod::GPIOD_BASE, peripherals::gpio_v31_t>{};
+inline constexpr auto gpiod = instance_t<config::enabled("gpiod"), "gpiod", stm32l562::gpiod::GPIOD_BASE, peripherals::gpio_v32_t>{};
 
-inline constexpr auto gpioe = instance_t<config::enabled("gpioe"), "gpioe", stm32l562::gpioe::GPIOE_BASE, peripherals::gpio_v31_t>{};
+inline constexpr auto gpioe = instance_t<config::enabled("gpioe"), "gpioe", stm32l562::gpioe::GPIOE_BASE, peripherals::gpio_v32_t>{};
 
-inline constexpr auto gpiof = instance_t<config::enabled("gpiof"), "gpiof", stm32l562::gpiof::GPIOF_BASE, peripherals::gpio_v31_t>{};
+inline constexpr auto gpiof = instance_t<config::enabled("gpiof"), "gpiof", stm32l562::gpiof::GPIOF_BASE, peripherals::gpio_v32_t>{};
 
-inline constexpr auto gpiog = instance_t<config::enabled("gpiog"), "gpiog", stm32l562::gpiog::GPIOG_BASE, peripherals::gpio_v31_t>{};
+inline constexpr auto gpiog = instance_t<config::enabled("gpiog"), "gpiog", stm32l562::gpiog::GPIOG_BASE, peripherals::gpio_v32_t>{};
 
-inline constexpr auto gpioh = instance_t<config::enabled("gpioh"), "gpioh", stm32l562::gpioh::GPIOH_BASE, peripherals::gpio_v31_t>{};
+inline constexpr auto gpioh = instance_t<config::enabled("gpioh"), "gpioh", stm32l562::gpioh::GPIOH_BASE, peripherals::gpio_v32_t>{};
 
 inline constexpr auto gtzc_mpcbb1 = instance_t<config::enabled("gtzc_mpcbb1"), "gtzc_mpcbb1", stm32l562::gtzc_mpcbb1::GTZC_MPCBB1_BASE, peripherals::gtzc_v0f_t>{};
 
@@ -340,21 +340,21 @@ inline constexpr auto sec_flash = instance_t<config::enabled("sec_flash"), "sec_
 
 inline constexpr auto sec_fmc = instance_t<config::enabled("sec_fmc"), "sec_fmc", stm32l562::sec_fmc::SEC_FMC_BASE, peripherals::fmc_v9_t>{};
 
-inline constexpr auto sec_gpioa = instance_t<config::enabled("sec_gpioa"), "sec_gpioa", stm32l562::sec_gpioa::SEC_GPIOA_BASE, peripherals::gpio_v31_t>{};
+inline constexpr auto sec_gpioa = instance_t<config::enabled("sec_gpioa"), "sec_gpioa", stm32l562::sec_gpioa::SEC_GPIOA_BASE, peripherals::gpio_v32_t>{};
 
-inline constexpr auto sec_gpiob = instance_t<config::enabled("sec_gpiob"), "sec_gpiob", stm32l562::sec_gpiob::SEC_GPIOB_BASE, peripherals::gpio_v31_t>{};
+inline constexpr auto sec_gpiob = instance_t<config::enabled("sec_gpiob"), "sec_gpiob", stm32l562::sec_gpiob::SEC_GPIOB_BASE, peripherals::gpio_v32_t>{};
 
-inline constexpr auto sec_gpioc = instance_t<config::enabled("sec_gpioc"), "sec_gpioc", stm32l562::sec_gpioc::SEC_GPIOC_BASE, peripherals::gpio_v31_t>{};
+inline constexpr auto sec_gpioc = instance_t<config::enabled("sec_gpioc"), "sec_gpioc", stm32l562::sec_gpioc::SEC_GPIOC_BASE, peripherals::gpio_v32_t>{};
 
-inline constexpr auto sec_gpiod = instance_t<config::enabled("sec_gpiod"), "sec_gpiod", stm32l562::sec_gpiod::SEC_GPIOD_BASE, peripherals::gpio_v31_t>{};
+inline constexpr auto sec_gpiod = instance_t<config::enabled("sec_gpiod"), "sec_gpiod", stm32l562::sec_gpiod::SEC_GPIOD_BASE, peripherals::gpio_v32_t>{};
 
-inline constexpr auto sec_gpioe = instance_t<config::enabled("sec_gpioe"), "sec_gpioe", stm32l562::sec_gpioe::SEC_GPIOE_BASE, peripherals::gpio_v31_t>{};
+inline constexpr auto sec_gpioe = instance_t<config::enabled("sec_gpioe"), "sec_gpioe", stm32l562::sec_gpioe::SEC_GPIOE_BASE, peripherals::gpio_v32_t>{};
 
-inline constexpr auto sec_gpiof = instance_t<config::enabled("sec_gpiof"), "sec_gpiof", stm32l562::sec_gpiof::SEC_GPIOF_BASE, peripherals::gpio_v31_t>{};
+inline constexpr auto sec_gpiof = instance_t<config::enabled("sec_gpiof"), "sec_gpiof", stm32l562::sec_gpiof::SEC_GPIOF_BASE, peripherals::gpio_v32_t>{};
 
-inline constexpr auto sec_gpiog = instance_t<config::enabled("sec_gpiog"), "sec_gpiog", stm32l562::sec_gpiog::SEC_GPIOG_BASE, peripherals::gpio_v31_t>{};
+inline constexpr auto sec_gpiog = instance_t<config::enabled("sec_gpiog"), "sec_gpiog", stm32l562::sec_gpiog::SEC_GPIOG_BASE, peripherals::gpio_v32_t>{};
 
-inline constexpr auto sec_gpioh = instance_t<config::enabled("sec_gpioh"), "sec_gpioh", stm32l562::sec_gpioh::SEC_GPIOH_BASE, peripherals::gpio_v31_t>{};
+inline constexpr auto sec_gpioh = instance_t<config::enabled("sec_gpioh"), "sec_gpioh", stm32l562::sec_gpioh::SEC_GPIOH_BASE, peripherals::gpio_v32_t>{};
 
 inline constexpr auto sec_gtzc_mpcbb1 = instance_t<config::enabled("sec_gtzc_mpcbb1"), "sec_gtzc_mpcbb1", stm32l562::sec_gtzc_mpcbb1::SEC_GTZC_MPCBB1_BASE, peripherals::gtzc_v0f_t>{};
 

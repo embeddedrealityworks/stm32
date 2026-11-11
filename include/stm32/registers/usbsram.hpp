@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // USBSRAM_CHEP_TXRXBD_0: stm32h523::USBSRAM, stm32h523::USBSRAM_S, stm32h533::USBSRAM and 1 more

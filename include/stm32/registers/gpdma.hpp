@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // GPDMA_C0BR1: stm32h503::GPDMA1, stm32h503::GPDMA2, stm32h523::GPDMA and 60 more

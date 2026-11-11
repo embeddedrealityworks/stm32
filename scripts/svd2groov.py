@@ -471,30 +471,50 @@ class OverlayRule:
     kinds: set[str]
     registers: re.Pattern
     fields: re.Pattern
-    access: str
+    access: str | None
     writable_only: bool = False
     families: set[str] | None = None
+    type: str | None = None  # an enum from common/fieldtypes.hpp
+
+
+FIELDTYPES_PATH = (Path(__file__).resolve().parent.parent / 'include' / 'stm32'
+                   / 'common' / 'fieldtypes.hpp')
+
+
+def field_enums(path: Path = FIELDTYPES_PATH) -> dict[str, str]:
+    """Enum name -> underlying type, from common/fieldtypes.hpp."""
+    return dict(re.findall(r'enum class (\w+) : ([\w:]+)', path.read_text()))
+
+
+FIELD_ENUMS = field_enums()
 
 
 def load_overlay(path: Path = OVERLAY_PATH) -> list[OverlayRule]:
+    enums = FIELD_ENUMS
     rules = []
     for r in tomllib.loads(path.read_text())['rule']:
-        if r['access'] not in OVERLAY_ACCESS:
+        if 'access' not in r and 'type' not in r:
+            raise ValueError(f'{path}: rule needs access or type: {r}')
+        if 'access' in r and r['access'] not in OVERLAY_ACCESS:
             raise ValueError(f'{path}: unknown access {r["access"]!r}')
+        if 'type' in r and r['type'] not in enums:
+            raise ValueError(f'{path}: {r["type"]!r} is not an enum in '
+                             f'{FIELDTYPES_PATH.name}')
         rules.append(OverlayRule(
             kinds=set(r['kinds']),
             # peripheral prefixes ("gpioa_", "otg_hs_") may precede the name
             registers=re.compile(rf'(?:[a-z0-9]+_)*(?:{r["registers"]})'),
             fields=re.compile(r.get('fields', '.*')),
-            access=r['access'],
+            access=r.get('access'),
             writable_only=r.get('writable_only', False),
-            families=set(r['families']) if 'families' in r else None))
+            families=set(r['families']) if 'families' in r else None,
+            type=r.get('type')))
     return rules
 
 
 def apply_overlay(rules: list[OverlayRule], kind: str, family: str,
                   reg: 'Register') -> None:
-    """Set field access from the matching rules; a later rule wins."""
+    """Set field access and type from the matching rules; a later rule wins."""
     name = reg.name.lower()
     for rule in rules:
         if (kind not in rule.kinds or not rule.registers.fullmatch(name)
@@ -506,7 +526,14 @@ def apply_overlay(rules: list[OverlayRule], kind: str, family: str,
                 continue
             if rule.writable_only and map_access(f.access or reg.access) == 'ro':
                 continue
-            f.access = rule.access
+            if rule.access:
+                f.access = rule.access
+            if rule.type:
+                width = f.msb - f.lsb + 1
+                if (width == 1) != (FIELD_ENUMS[rule.type] == 'bool') or width > 8:
+                    raise ValueError(f'{rule.type} does not fit {reg.name}.'
+                                     f'{f.name} ({width} bits)')
+                f.cpp_type = f'common::{rule.type}'
 
 
 # ---------------------------------------------------------------------------
@@ -548,6 +575,8 @@ def generate_reserved_fields(defined_fields: list[Field],
 
 def resolve_field_types(reg: Register) -> None:
     for f in reg.fields:
+        if f.cpp_type:  # set by the overlay
+            continue
         f.cpp_type = bit_width_to_type(f.msb - f.lsb + 1, f.name, reg.name,
                                        map_access(f.access or reg.access))
 
@@ -679,6 +708,7 @@ def generate_registers_file(templates: list[RegisterTemplate], registry: Registe
         '#include <groov/groov.hpp>',
         '#include "../common/access.hpp"',
         '#include "../common/bittypes.hpp"',
+        '#include "../common/fieldtypes.hpp"',
         'namespace erworks::stm32::registers {',
     ]
     for tmpl in templates:

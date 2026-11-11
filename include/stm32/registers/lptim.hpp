@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // ARR: stm32f410::LPTIM1, stm32f413::LPTIM, stm32f423::LPTIM and 314 more

@@ -116,15 +116,15 @@ inline constexpr auto gpdma1 = instance_t<config::enabled("gpdma1"), "gpdma1", s
 
 inline constexpr auto gpdma2 = instance_t<config::enabled("gpdma2"), "gpdma2", stm32h503::gpdma2::GPDMA2_BASE, peripherals::gpdma_v0_t>{};
 
-inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32h503::gpioa::GPIOA_BASE, peripherals::gpio_v10_t>{};
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32h503::gpioa::GPIOA_BASE, peripherals::gpio_v11_t>{};
 
-inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32h503::gpiob::GPIOB_BASE, peripherals::gpio_v11_t>{};
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32h503::gpiob::GPIOB_BASE, peripherals::gpio_v12_t>{};
 
-inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32h503::gpioc::GPIOC_BASE, peripherals::gpio_v12_t>{};
+inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32h503::gpioc::GPIOC_BASE, peripherals::gpio_v13_t>{};
 
-inline constexpr auto gpiod = instance_t<config::enabled("gpiod"), "gpiod", stm32h503::gpiod::GPIOD_BASE, peripherals::gpio_v12_t>{};
+inline constexpr auto gpiod = instance_t<config::enabled("gpiod"), "gpiod", stm32h503::gpiod::GPIOD_BASE, peripherals::gpio_v13_t>{};
 
-inline constexpr auto gpioh = instance_t<config::enabled("gpioh"), "gpioh", stm32h503::gpioh::GPIOH_BASE, peripherals::gpio_v13_t>{};
+inline constexpr auto gpioh = instance_t<config::enabled("gpioh"), "gpioh", stm32h503::gpioh::GPIOH_BASE, peripherals::gpio_v14_t>{};
 
 inline constexpr auto gtzc1 = instance_t<config::enabled("gtzc1"), "gtzc1", stm32h503::gtzc1::GTZC1_BASE, peripherals::gtzc_v00_t>{};
 

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CKGCR: stm32u535::MDF1, stm32u535::SEC_MDF1, stm32u545::MDF1 and 17 more

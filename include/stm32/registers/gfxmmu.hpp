@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // B0CR: stm32l4r5::GFXMMU, stm32l4r7::GFXMMU, stm32l4r9::GFXMMU and 3 more

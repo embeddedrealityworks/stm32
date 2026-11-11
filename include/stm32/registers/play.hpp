@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // PLAY_CFGCR: stm32h5e4::PLAY, stm32h5e4::PLAY_S, stm32h5e5::PLAY and 5 more

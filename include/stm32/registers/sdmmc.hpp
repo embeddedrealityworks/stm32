@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // ARG: stm32f722::SDMMC1, stm32f722::SDMMC2, stm32f723::SDMMC1 and 106 more

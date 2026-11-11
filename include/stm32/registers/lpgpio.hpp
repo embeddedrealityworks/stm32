@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // LPGPIO_BRR: stm32u535::LPGPIO1, stm32u535::SEC_LPGPIO1, stm32u545::LPGPIO1 and 13 more
@@ -153,22 +154,22 @@ using lpgpio_lpgpio_idr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
-               groov::field<"id15", common::bit_flag, 15, 15>,
-               groov::field<"id14", common::bit_flag, 14, 14>,
-               groov::field<"id13", common::bit_flag, 13, 13>,
-               groov::field<"id12", common::bit_flag, 12, 12>,
-               groov::field<"id11", common::bit_flag, 11, 11>,
-               groov::field<"id10", common::bit_flag, 10, 10>,
-               groov::field<"id9", common::bit_flag, 9, 9>,
-               groov::field<"id8", common::bit_flag, 8, 8>,
-               groov::field<"id7", common::bit_flag, 7, 7>,
-               groov::field<"id6", common::bit_flag, 6, 6>,
-               groov::field<"id5", common::bit_flag, 5, 5>,
-               groov::field<"id4", common::bit_flag, 4, 4>,
-               groov::field<"id3", common::bit_flag, 3, 3>,
-               groov::field<"id2", common::bit_flag, 2, 2>,
-               groov::field<"id1", common::bit_flag, 1, 1>,
-               groov::field<"id0", common::bit_flag, 0, 0>>;
+               groov::field<"id15", common::gpio_level, 15, 15>,
+               groov::field<"id14", common::gpio_level, 14, 14>,
+               groov::field<"id13", common::gpio_level, 13, 13>,
+               groov::field<"id12", common::gpio_level, 12, 12>,
+               groov::field<"id11", common::gpio_level, 11, 11>,
+               groov::field<"id10", common::gpio_level, 10, 10>,
+               groov::field<"id9", common::gpio_level, 9, 9>,
+               groov::field<"id8", common::gpio_level, 8, 8>,
+               groov::field<"id7", common::gpio_level, 7, 7>,
+               groov::field<"id6", common::gpio_level, 6, 6>,
+               groov::field<"id5", common::gpio_level, 5, 5>,
+               groov::field<"id4", common::gpio_level, 4, 4>,
+               groov::field<"id3", common::gpio_level, 3, 3>,
+               groov::field<"id2", common::gpio_level, 2, 2>,
+               groov::field<"id1", common::gpio_level, 1, 1>,
+               groov::field<"id0", common::gpio_level, 0, 0>>;
 
 // LPGPIO_IDR: stm32u575::LPGPIO1, stm32u575::SEC_LPGPIO1, stm32u585::LPGPIO1 and 1 more
 template <stdx::ct_string name,
@@ -219,22 +220,22 @@ using lpgpio_lpgpio_odr_v0_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
                groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
-               groov::field<"od15", common::bit_value, 15, 15>,
-               groov::field<"od14", common::bit_value, 14, 14>,
-               groov::field<"od13", common::bit_value, 13, 13>,
-               groov::field<"od12", common::bit_value, 12, 12>,
-               groov::field<"od11", common::bit_value, 11, 11>,
-               groov::field<"od10", common::bit_value, 10, 10>,
-               groov::field<"od9", common::bit_value, 9, 9>,
-               groov::field<"od8", common::bit_value, 8, 8>,
-               groov::field<"od7", common::bit_value, 7, 7>,
-               groov::field<"od6", common::bit_value, 6, 6>,
-               groov::field<"od5", common::bit_value, 5, 5>,
-               groov::field<"od4", common::bit_value, 4, 4>,
-               groov::field<"od3", common::bit_value, 3, 3>,
-               groov::field<"od2", common::bit_value, 2, 2>,
-               groov::field<"od1", common::bit_value, 1, 1>,
-               groov::field<"od0", common::bit_value, 0, 0>>;
+               groov::field<"od15", common::gpio_level, 15, 15>,
+               groov::field<"od14", common::gpio_level, 14, 14>,
+               groov::field<"od13", common::gpio_level, 13, 13>,
+               groov::field<"od12", common::gpio_level, 12, 12>,
+               groov::field<"od11", common::gpio_level, 11, 11>,
+               groov::field<"od10", common::gpio_level, 10, 10>,
+               groov::field<"od9", common::gpio_level, 9, 9>,
+               groov::field<"od8", common::gpio_level, 8, 8>,
+               groov::field<"od7", common::gpio_level, 7, 7>,
+               groov::field<"od6", common::gpio_level, 6, 6>,
+               groov::field<"od5", common::gpio_level, 5, 5>,
+               groov::field<"od4", common::gpio_level, 4, 4>,
+               groov::field<"od3", common::gpio_level, 3, 3>,
+               groov::field<"od2", common::gpio_level, 2, 2>,
+               groov::field<"od1", common::gpio_level, 1, 1>,
+               groov::field<"od0", common::gpio_level, 0, 0>>;
 
 // LPGPIO_ODR: stm32u575::LPGPIO1, stm32u575::SEC_LPGPIO1, stm32u585::LPGPIO1 and 1 more
 template <stdx::ct_string name,

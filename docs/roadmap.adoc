@@ -359,8 +359,17 @@ registers (`rs` by CAN `TSR.ABRQ0`).
   timer `CCxNE`/`OCxCE` and a short list of names (`UE`, `TE`, `RE`, `BKE`,
   `ALRAE`, `WUTE`...); `...DISABLE` is `bit_nenable`. Other `...E` names stay
   `bit_value` (`WAKE`, `MUTE`, `PECBYTE`); add exceptions to `ENABLE_NAMES`.
-* Generate field enums from `enumeratedValues` for the 113 SVDs that have them, as
-  an addition rather than a requirement. Check header size and compile cost first.
+* (done, by hand) Multi-value field enums. The SVDs' `enumeratedValues`
+  (314,059 fields in 113 SVDs, 280 distinct value sets) name 99.5% of their
+  values only by number (`B_0x0`), so generated enums would be no better than
+  integers. Instead `common/fieldtypes.hpp` holds enums written from the
+  reference manuals, and the overlay assigns them with `type` (checked against
+  the header and the field width). GPIO has them: `gpio_mode`, `gpio_otype`,
+  `gpio_speed` (`gpio_speed_f0` on F0/F3), `gpio_pull`, `gpio_af`,
+  `gpio_level` (IDR/ODR) and, on F1, `gpio_f1_mode`/`gpio_f1_cnf`.
+  `tests/access_f103.cpp` and `access_f411.cpp` check the types.
+  Left: other peripherals (RCC `SW`/`PLLSRC`, TIM `CMS`/`OCxM`, USART `M`...);
+  add enums and rules as drivers need them.
 
 *Exit (met for the report's rules):* a checked-in report of 1-bit field types
 across all SVDs has no known false `bit_reset`, `bit_ready` or `bit_enable`

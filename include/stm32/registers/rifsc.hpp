@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // RIFSC_PPSR0: stm32n645::RIFSC, stm32n645::RIFSC_S, stm32n647::RIFSC and 5 more

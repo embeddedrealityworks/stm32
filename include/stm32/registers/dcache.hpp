@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // DCACHE_CMDREADDRR: stm32h523::DCACHE, stm32h523::DCACHE_S, stm32h533::DCACHE and 15 more

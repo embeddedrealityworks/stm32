@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CCR1: stm32f0x0::DMA1, stm32f0x1::DMA1, stm32f0x1::DMA2 and 118 more

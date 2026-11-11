@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // ADDR0_RX: stm32l412::USB_SRAM, stm32l412::USB_FS, stm32l422::USB_SRAM and 4 more

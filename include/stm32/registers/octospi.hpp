@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // ABR: stm32h723::OCTOSPI1, stm32h723::OCTOSPI2, stm32h725::OCTOSPI1 and 71 more

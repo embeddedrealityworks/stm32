@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CCB_CR: stm32h5e4::CCB, stm32h5e4::CCB_S, stm32h5e5::CCB and 9 more

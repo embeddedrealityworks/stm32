@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // LPDMA_C0BR1: stm32u535::LPDMA1, stm32u535::SEC_LPDMA1, stm32u545::LPDMA1 and 13 more

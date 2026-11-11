@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // VENC_SWREG0: stm32n645::VENC, stm32n645::VENC_S, stm32n647::VENC and 5 more

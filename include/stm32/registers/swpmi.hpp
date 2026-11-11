@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // BRR: stm32h723::SWPMI, stm32h725::SWPMI, stm32h730::SWPMI and 18 more

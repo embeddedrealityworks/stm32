@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // C2IMR1: stm32wb10_cm4::SYSCFG, stm32wb15_cm4::SYSCFG, stm32wb30_cm4::SYSCFG and 4 more

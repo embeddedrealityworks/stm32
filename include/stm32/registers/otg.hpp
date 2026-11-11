@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // DIEPCTL0: stm32u575::OTG_FS, stm32u575::SEC_OTG_FS, stm32u585::OTG_FS and 13 more

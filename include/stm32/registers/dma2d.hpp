@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CR: stm32u575::DMA2D, stm32u575::SEC_DMA2D, stm32u585::DMA2D and 1 more

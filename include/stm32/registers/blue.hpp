@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // AESLEPRIVCMDREG: stm32wb05::BLUE_REG, stm32wb06::BLUE, stm32wb07::BLUE and 1 more

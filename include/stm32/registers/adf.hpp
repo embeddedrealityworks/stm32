@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // ADF_BSMX0CR: stm32h5e4::ADF, stm32h5e4::ADF_S, stm32h5e5::ADF and 15 more

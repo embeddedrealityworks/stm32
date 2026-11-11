@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CR: stm32h723::OctoSPII_O_Manager, stm32h725::OctoSPII_O_Manager, stm32h730::OctoSPII_O_Manager and 6 more

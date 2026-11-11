@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // M1CR: stm32u535::RAMCFG, stm32u535::SEC_RAMCFG, stm32u545::RAMCFG and 17 more

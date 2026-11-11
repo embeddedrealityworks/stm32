@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // RISAF_CR: stm32n645::RISAF, stm32n645::RISAF_S, stm32n647::RISAF and 5 more

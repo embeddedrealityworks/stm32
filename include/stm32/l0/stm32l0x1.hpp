@@ -91,17 +91,17 @@ inline constexpr auto firewall = instance_t<config::enabled("firewall"), "firewa
 
 inline constexpr auto flash = instance_t<config::enabled("flash"), "flash", stm32l0x1::flash::FLASH_BASE, peripherals::flash_v28_t>{};
 
-inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32l0x1::gpioa::GPIOA_BASE, peripherals::gpio_v2d_t>{};
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32l0x1::gpioa::GPIOA_BASE, peripherals::gpio_v2e_t>{};
 
-inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32l0x1::gpiob::GPIOB_BASE, peripherals::gpio_v2d_t>{};
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32l0x1::gpiob::GPIOB_BASE, peripherals::gpio_v2e_t>{};
 
-inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32l0x1::gpioc::GPIOC_BASE, peripherals::gpio_v2d_t>{};
+inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32l0x1::gpioc::GPIOC_BASE, peripherals::gpio_v2e_t>{};
 
-inline constexpr auto gpiod = instance_t<config::enabled("gpiod"), "gpiod", stm32l0x1::gpiod::GPIOD_BASE, peripherals::gpio_v2d_t>{};
+inline constexpr auto gpiod = instance_t<config::enabled("gpiod"), "gpiod", stm32l0x1::gpiod::GPIOD_BASE, peripherals::gpio_v2e_t>{};
 
-inline constexpr auto gpioe = instance_t<config::enabled("gpioe"), "gpioe", stm32l0x1::gpioe::GPIOE_BASE, peripherals::gpio_v2d_t>{};
+inline constexpr auto gpioe = instance_t<config::enabled("gpioe"), "gpioe", stm32l0x1::gpioe::GPIOE_BASE, peripherals::gpio_v2e_t>{};
 
-inline constexpr auto gpioh = instance_t<config::enabled("gpioh"), "gpioh", stm32l0x1::gpioh::GPIOH_BASE, peripherals::gpio_v2d_t>{};
+inline constexpr auto gpioh = instance_t<config::enabled("gpioh"), "gpioh", stm32l0x1::gpioh::GPIOH_BASE, peripherals::gpio_v2e_t>{};
 
 inline constexpr auto i2c1 = instance_t<config::enabled("i2c1"), "i2c1", stm32l0x1::i2c1::I2C1_BASE, peripherals::i2c_v04_t>{};
 

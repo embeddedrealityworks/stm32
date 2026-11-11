@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // DTS_CFGR1: stm32h503::DTS, stm32h523::DTS, stm32h523::DTS_S and 18 more

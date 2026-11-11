@@ -249,25 +249,25 @@ inline constexpr auto fmac = instance_t<config::enabled("fmac"), "fmac", stm32h7
 
 inline constexpr auto fmc = instance_t<config::enabled("fmc"), "fmc", stm32h725::fmc::FMC_BASE, peripherals::fmc_v5_t>{};
 
-inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32h725::gpioa::GPIOA_BASE, peripherals::gpio_v24_t>{};
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32h725::gpioa::GPIOA_BASE, peripherals::gpio_v25_t>{};
 
-inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32h725::gpiob::GPIOB_BASE, peripherals::gpio_v24_t>{};
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32h725::gpiob::GPIOB_BASE, peripherals::gpio_v25_t>{};
 
-inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32h725::gpioc::GPIOC_BASE, peripherals::gpio_v24_t>{};
+inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32h725::gpioc::GPIOC_BASE, peripherals::gpio_v25_t>{};
 
-inline constexpr auto gpiod = instance_t<config::enabled("gpiod"), "gpiod", stm32h725::gpiod::GPIOD_BASE, peripherals::gpio_v24_t>{};
+inline constexpr auto gpiod = instance_t<config::enabled("gpiod"), "gpiod", stm32h725::gpiod::GPIOD_BASE, peripherals::gpio_v25_t>{};
 
-inline constexpr auto gpioe = instance_t<config::enabled("gpioe"), "gpioe", stm32h725::gpioe::GPIOE_BASE, peripherals::gpio_v24_t>{};
+inline constexpr auto gpioe = instance_t<config::enabled("gpioe"), "gpioe", stm32h725::gpioe::GPIOE_BASE, peripherals::gpio_v25_t>{};
 
-inline constexpr auto gpiof = instance_t<config::enabled("gpiof"), "gpiof", stm32h725::gpiof::GPIOF_BASE, peripherals::gpio_v24_t>{};
+inline constexpr auto gpiof = instance_t<config::enabled("gpiof"), "gpiof", stm32h725::gpiof::GPIOF_BASE, peripherals::gpio_v25_t>{};
 
-inline constexpr auto gpiog = instance_t<config::enabled("gpiog"), "gpiog", stm32h725::gpiog::GPIOG_BASE, peripherals::gpio_v24_t>{};
+inline constexpr auto gpiog = instance_t<config::enabled("gpiog"), "gpiog", stm32h725::gpiog::GPIOG_BASE, peripherals::gpio_v25_t>{};
 
-inline constexpr auto gpioh = instance_t<config::enabled("gpioh"), "gpioh", stm32h725::gpioh::GPIOH_BASE, peripherals::gpio_v24_t>{};
+inline constexpr auto gpioh = instance_t<config::enabled("gpioh"), "gpioh", stm32h725::gpioh::GPIOH_BASE, peripherals::gpio_v25_t>{};
 
-inline constexpr auto gpioj = instance_t<config::enabled("gpioj"), "gpioj", stm32h725::gpioj::GPIOJ_BASE, peripherals::gpio_v24_t>{};
+inline constexpr auto gpioj = instance_t<config::enabled("gpioj"), "gpioj", stm32h725::gpioj::GPIOJ_BASE, peripherals::gpio_v25_t>{};
 
-inline constexpr auto gpiok = instance_t<config::enabled("gpiok"), "gpiok", stm32h725::gpiok::GPIOK_BASE, peripherals::gpio_v24_t>{};
+inline constexpr auto gpiok = instance_t<config::enabled("gpiok"), "gpiok", stm32h725::gpiok::GPIOK_BASE, peripherals::gpio_v25_t>{};
 
 inline constexpr auto hsem = instance_t<config::enabled("hsem"), "hsem", stm32h725::hsem::HSEM_BASE, peripherals::hsem_v0_t>{};
 

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // ABR: stm32f412::QUADSPI, stm32f413::QUADSPI, stm32f423::QUADSPI and 52 more

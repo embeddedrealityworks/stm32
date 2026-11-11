@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CTR: stm32h745_cm4::ART, stm32h745_cm7::ART, stm32h747_cm4::ART and 5 more

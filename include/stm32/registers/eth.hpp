@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // DMABMR: stm32f101::ETHERNET_DMA, stm32f103::ETHERNET_DMA, stm32f107::ETHERNET_DMA

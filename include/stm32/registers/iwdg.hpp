@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // EWCR: stm32u535::IWDG, stm32u535::SEC_IWDG, stm32u545::IWDG and 17 more

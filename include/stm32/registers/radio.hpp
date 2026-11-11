@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // AA0_DIG_USR: stm32wb06::RADIO, stm32wb07::RADIO, stm32wb09::RADIO

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // MDMA_C0BNDTR: stm32h723::MDMA, stm32h725::MDMA, stm32h730::MDMA and 18 more

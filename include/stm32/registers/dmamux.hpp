@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // C0CR: stm32g030::DMAMUX, stm32g031::DMAMUX, stm32g041::DMAMUX and 13 more

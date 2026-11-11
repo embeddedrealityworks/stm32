@@ -78,6 +78,28 @@ assert overlaid('ISR', 'f1')['TC'] is None  # full match: isr is not sr
 assert svd2groov.map_access('rc_w0') == 'rc_w0'
 assert len(svd2groov.load_overlay()) > 0  # the real overlay parses
 
+# Overlay types: only enums from common/fieldtypes.hpp, of the field's width.
+assert svd2groov.FIELD_ENUMS['gpio_mode'] == 'std::uint8_t'
+bad = Path(tempfile.mkdtemp()) / 'bad.toml'
+bad.write_text('[[rule]]\nkinds = ["gpio"]\nregisters = "moder"\ntype = "nope"\n')
+try:
+    svd2groov.load_overlay(bad)
+except ValueError:
+    pass
+else:
+    raise AssertionError('unknown overlay type was accepted')
+bad.write_text('[[rule]]\nkinds = ["gpio"]\nregisters = "moder"\ntype = "gpio_otype"\n')
+reg = svd2groov.Register('MODER', 0, 'read-write', [F('MODE0', 1, 0)])
+try:
+    svd2groov.apply_overlay(svd2groov.load_overlay(bad), 'gpio', 'f4', reg)
+except ValueError:
+    pass
+else:
+    raise AssertionError('1-bit enum on a 2-bit field was accepted')
+bad.write_text('[[rule]]\nkinds = ["gpio"]\nregisters = "moder"\ntype = "gpio_mode"\n')
+svd2groov.apply_overlay(svd2groov.load_overlay(bad), 'gpio', 'f4', reg)
+assert reg.fields[0].cpp_type == 'common::gpio_mode'
+
 # readAction "clear" makes the field rc_r whatever its access says.
 fields = svd2groov.parse_fields(svd2groov.ET.fromstring('''<register><fields>
 <field><name>CNT</name><bitOffset>0</bitOffset><bitWidth>8</bitWidth>

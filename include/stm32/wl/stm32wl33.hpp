@@ -96,9 +96,9 @@ inline constexpr auto dynamic_reg = instance_t<config::enabled("dynamic_reg"), "
 
 inline constexpr auto flash_ctrl = instance_t<config::enabled("flash_ctrl"), "flash_ctrl", stm32wl33::flash_ctrl::FLASH_CTRL_BASE, peripherals::flash_v39_t>{};
 
-inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32wl33::gpioa::GPIOA_BASE, peripherals::gpio_v48_t>{};
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32wl33::gpioa::GPIOA_BASE, peripherals::gpio_v49_t>{};
 
-inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32wl33::gpiob::GPIOB_BASE, peripherals::gpio_v48_t>{};
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32wl33::gpiob::GPIOB_BASE, peripherals::gpio_v49_t>{};
 
 inline constexpr auto i2c1 = instance_t<config::enabled("i2c1"), "i2c1", stm32wl33::i2c1::I2C1_BASE, peripherals::i2c_v17_t>{};
 

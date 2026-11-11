@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // HDP_CTRL: stm32n645::HDP, stm32n645::HDP_S, stm32n647::HDP and 5 more

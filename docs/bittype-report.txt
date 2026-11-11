@@ -18,14 +18,14 @@ Suspect rules (a suspect is not always wrong):
 
 == Counts
 bit_enable   5899
-bit_flag     8732
+bit_flag     8648
 bit_locked   1741
 bit_nenable  147
 bit_nready   46
 bit_ready    198
 bit_reset    977
-bit_value    17620
-total        35360
+bit_value    17500
+total        35156
 
 == Suspects (0 entries)
 

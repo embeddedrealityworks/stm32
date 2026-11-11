@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CAN_TTGTP: stm32h723::FDCAN1, stm32h723::FDCAN2, stm32h723::FDCAN3 and 47 more

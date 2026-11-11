@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // MDIOS_CLRFR: stm32f767::MDIOS, stm32f768::MDIOS, stm32f769::MDIOS and 34 more

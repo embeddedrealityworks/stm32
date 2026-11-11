@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // XSPI_ABR: stm32h7r::XSPI1, stm32h7r::XSPI2, stm32h7s::XSPI1 and 25 more

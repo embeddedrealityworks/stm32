@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // ICACHE_CR: stm32h503::ICACHE, stm32h523::ICACHE, stm32h523::ICACHE_S and 57 more

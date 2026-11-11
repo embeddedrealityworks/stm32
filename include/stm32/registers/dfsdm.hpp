@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // AWSCD0R: stm32f412::DFSDM, stm32f413::DFSDM2, stm32f413::DFSDM1 and 50 more

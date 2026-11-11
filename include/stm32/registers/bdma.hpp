@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // BDMA_CCR0: stm32h723::BDMA, stm32h725::BDMA, stm32h730::BDMA and 7 more

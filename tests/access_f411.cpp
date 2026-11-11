@@ -6,9 +6,25 @@
 #include <stm32/common/concurrency.hpp>
 #include <stm32/f4/stm32f411.hpp>
 
+#include <type_traits>
+
 using groov::literals::operator""_f;
 namespace mcu = erworks::stm32;
 using expect::on;
+namespace common = erworks::stm32::common;
+
+// GPIO field types from the overlay (common/fieldtypes.hpp).
+template <auto Path>
+using field_t =
+  typename groov::resolve_t<std::remove_cvref_t<decltype(mcu::gpioa)>,
+                            decltype(Path)>::type_t;
+static_assert(std::is_same_v<field_t<"moder.moder5"_f>, common::gpio_mode>);
+static_assert(std::is_same_v<field_t<"otyper.ot5"_f>, common::gpio_otype>);
+static_assert(
+  std::is_same_v<field_t<"ospeedr.ospeedr5"_f>, common::gpio_speed>);
+static_assert(std::is_same_v<field_t<"pupdr.pupdr5"_f>, common::gpio_pull>);
+static_assert(std::is_same_v<field_t<"afrl.afrl5"_f>, common::gpio_af>);
+static_assert(std::is_same_v<field_t<"idr.idr5"_f>, common::gpio_level>);
 
 void access_f411_test() {
   // GPIO BSRR: write-only reset bit, no read back.

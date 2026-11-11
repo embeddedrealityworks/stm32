@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // PTACONV_ACTCR: stm32wba54::PTACONV, stm32wba54::SEC_PTACONV, stm32wba55::PTACONV and 1 more

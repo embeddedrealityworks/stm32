@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CEC_CFGR: stm32f446::HDMI_CEC, stm32f745::CEC, stm32f746::CEC and 9 more

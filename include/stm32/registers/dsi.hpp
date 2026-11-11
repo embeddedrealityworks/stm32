@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // DSI_BCFGR: stm32u599::DSI, stm32u599::SEC_DSI, stm32u5a9::DSI and 5 more

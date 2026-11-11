@@ -198,7 +198,7 @@ using gpio_v0c_t =
                common::word_bus<>,
                registers::gpio_moder_v0_tt<"moder", baseaddress, 0x0>,
                registers::gpio_otyper_v0_tt<"otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v0_tt<"ospeedr", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v1_tt<"ospeedr", baseaddress, 0x8>,
                registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
@@ -228,7 +228,7 @@ using gpio_v0e_t =
                common::word_bus<>,
                registers::gpio_moder_v0_tt<"moder", baseaddress, 0x0>,
                registers::gpio_otyper_v0_tt<"otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v0_tt<"ospeedr", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v1_tt<"ospeedr", baseaddress, 0x8>,
                registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
@@ -244,7 +244,7 @@ using gpio_v0f_t =
                common::word_bus<>,
                registers::gpio_moder_v0_tt<"moder", baseaddress, 0x0>,
                registers::gpio_otyper_v0_tt<"otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v0_tt<"ospeedr", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v1_tt<"ospeedr", baseaddress, 0x8>,
                registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
@@ -256,6 +256,22 @@ using gpio_v0f_t =
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
 using gpio_v10_t =
+  groov::group<name,
+               common::word_bus<>,
+               registers::gpio_moder_v0_tt<"moder", baseaddress, 0x0>,
+               registers::gpio_otyper_v0_tt<"otyper", baseaddress, 0x4>,
+               registers::gpio_ospeedr_v1_tt<"ospeedr", baseaddress, 0x8>,
+               registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
+               registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
+               registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
+               registers::gpio_gpioa_bsrr_v1_tt<"bsrr", baseaddress, 0x18>,
+               registers::gpio_lckr_v0_tt<"lckr", baseaddress, 0x1c>,
+               registers::gpio_afrl_v0_tt<"afrl", baseaddress, 0x20>,
+               registers::gpio_afrh_v0_tt<"afrh", baseaddress, 0x24>,
+               registers::gpio_gpioa_brr_v1_tt<"brr", baseaddress, 0x28>>;
+
+template <stdx::ct_string name, std::uint32_t baseaddress>
+using gpio_v11_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioa_moder", baseaddress, 0x0>,
@@ -272,7 +288,7 @@ using gpio_v10_t =
                registers::gpio_gpioa_hslvr_v0_tt<"gpioa_hslvr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v11_t =
+using gpio_v12_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpiob_moder", baseaddress, 0x0>,
@@ -289,7 +305,7 @@ using gpio_v11_t =
                registers::gpio_gpioa_hslvr_v0_tt<"gpiob_hslvr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v12_t =
+using gpio_v13_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpio_moder", baseaddress, 0x0>,
@@ -306,7 +322,7 @@ using gpio_v12_t =
                registers::gpio_gpioa_hslvr_v0_tt<"gpio_hslvr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v13_t =
+using gpio_v14_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioh_moder", baseaddress, 0x0>,
@@ -323,7 +339,7 @@ using gpio_v13_t =
                registers::gpio_gpioa_hslvr_v0_tt<"gpioh_hslvr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v14_t =
+using gpio_v15_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioa_moder", baseaddress, 0x0>,
@@ -341,7 +357,7 @@ using gpio_v14_t =
                registers::gpio_gpioa_seccfgr_v0_tt<"gpioa_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v15_t =
+using gpio_v16_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpiob_moder", baseaddress, 0x0>,
@@ -359,7 +375,7 @@ using gpio_v15_t =
                registers::gpio_gpioa_seccfgr_v0_tt<"gpiob_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v16_t =
+using gpio_v17_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioc_moder", baseaddress, 0x0>,
@@ -377,7 +393,7 @@ using gpio_v16_t =
                registers::gpio_gpioa_seccfgr_v0_tt<"gpioc_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v17_t =
+using gpio_v18_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpiod_moder", baseaddress, 0x0>,
@@ -395,7 +411,7 @@ using gpio_v17_t =
                registers::gpio_gpioa_seccfgr_v0_tt<"gpiod_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v18_t =
+using gpio_v19_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioe_moder", baseaddress, 0x0>,
@@ -413,7 +429,7 @@ using gpio_v18_t =
                registers::gpio_gpioa_seccfgr_v0_tt<"gpioe_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v19_t =
+using gpio_v1a_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpiof_moder", baseaddress, 0x0>,
@@ -431,7 +447,7 @@ using gpio_v19_t =
                registers::gpio_gpioa_seccfgr_v0_tt<"gpiof_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v1a_t =
+using gpio_v1b_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpiog_moder", baseaddress, 0x0>,
@@ -449,7 +465,7 @@ using gpio_v1a_t =
                registers::gpio_gpioa_seccfgr_v0_tt<"gpiog_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v1b_t =
+using gpio_v1c_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioh_moder", baseaddress, 0x0>,
@@ -467,7 +483,7 @@ using gpio_v1b_t =
                registers::gpio_gpioa_seccfgr_v0_tt<"gpioh_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v1c_t =
+using gpio_v1d_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioa_moder", baseaddress, 0x0>,
@@ -485,7 +501,7 @@ using gpio_v1c_t =
                registers::gpio_gpioa_seccfgr_v0_tt<"gpioa_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v1d_t =
+using gpio_v1e_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpiob_moder", baseaddress, 0x0>,
@@ -503,7 +519,7 @@ using gpio_v1d_t =
                registers::gpio_gpioa_seccfgr_v0_tt<"gpiob_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v1e_t =
+using gpio_v1f_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpio_moder", baseaddress, 0x0>,
@@ -521,7 +537,7 @@ using gpio_v1e_t =
                registers::gpio_gpioa_seccfgr_v0_tt<"gpio_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v1f_t =
+using gpio_v20_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioh_moder", baseaddress, 0x0>,
@@ -539,7 +555,7 @@ using gpio_v1f_t =
                registers::gpio_gpioa_seccfgr_v0_tt<"gpioh_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v20_t =
+using gpio_v21_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioi_moder", baseaddress, 0x0>,
@@ -556,7 +572,7 @@ using gpio_v20_t =
                registers::gpio_gpioa_seccfgr_v0_tt<"gpioi_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v21_t =
+using gpio_v22_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioi_moder", baseaddress, 0x0>,
@@ -574,7 +590,7 @@ using gpio_v21_t =
                registers::gpio_gpioa_seccfgr_v0_tt<"gpioi_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v22_t =
+using gpio_v23_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioj_moder", baseaddress, 0x0>,
@@ -592,7 +608,7 @@ using gpio_v22_t =
                registers::gpio_gpioa_seccfgr_v0_tt<"gpioj_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v23_t =
+using gpio_v24_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpiok_moder", baseaddress, 0x0>,
@@ -610,12 +626,12 @@ using gpio_v23_t =
                registers::gpio_gpioa_seccfgr_v0_tt<"gpiok_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v24_t =
+using gpio_v25_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_moder_v1_tt<"moder", baseaddress, 0x0>,
                registers::gpio_otyper_v0_tt<"otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v1_tt<"ospeedr", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v2_tt<"ospeedr", baseaddress, 0x8>,
                registers::gpio_pupdr_v1_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v1_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v1_tt<"odr", baseaddress, 0x14>,
@@ -625,12 +641,12 @@ using gpio_v24_t =
                registers::gpio_afrh_v1_tt<"afrh", baseaddress, 0x24>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v25_t =
+using gpio_v26_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_moder_v1_tt<"gpio_moder", baseaddress, 0x0>,
                registers::gpio_otyper_v0_tt<"gpio_otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v1_tt<"gpio_ospeedr", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v2_tt<"gpio_ospeedr", baseaddress, 0x8>,
                registers::gpio_pupdr_v1_tt<"gpio_pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v1_tt<"gpio_idr", baseaddress, 0x10>,
                registers::gpio_odr_v1_tt<"gpio_odr", baseaddress, 0x14>,
@@ -640,7 +656,7 @@ using gpio_v25_t =
                registers::gpio_afrh_v1_tt<"gpio_afrh", baseaddress, 0x24>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v26_t =
+using gpio_v27_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioe_moder", baseaddress, 0x0>,
@@ -656,7 +672,7 @@ using gpio_v26_t =
                registers::gpio_gpioa_brr_v0_tt<"gpioe_brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v27_t =
+using gpio_v28_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpiog_moder", baseaddress, 0x0>,
@@ -672,7 +688,7 @@ using gpio_v27_t =
                registers::gpio_gpioa_brr_v0_tt<"gpiog_brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v28_t =
+using gpio_v29_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioh_moder", baseaddress, 0x0>,
@@ -688,7 +704,7 @@ using gpio_v28_t =
                registers::gpio_gpioa_brr_v0_tt<"gpioh_brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v29_t =
+using gpio_v2a_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpiom_moder", baseaddress, 0x0>,
@@ -704,7 +720,7 @@ using gpio_v29_t =
                registers::gpio_gpioa_brr_v0_tt<"gpiom_brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v2a_t =
+using gpio_v2b_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpion_moder", baseaddress, 0x0>,
@@ -720,7 +736,7 @@ using gpio_v2a_t =
                registers::gpio_gpioa_brr_v0_tt<"gpion_brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v2b_t =
+using gpio_v2c_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioo_moder", baseaddress, 0x0>,
@@ -736,7 +752,7 @@ using gpio_v2b_t =
                registers::gpio_gpioa_brr_v0_tt<"gpioo_brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v2c_t =
+using gpio_v2d_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpiop_moder", baseaddress, 0x0>,
@@ -752,12 +768,12 @@ using gpio_v2c_t =
                registers::gpio_gpioa_brr_v0_tt<"gpiop_brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v2d_t =
+using gpio_v2e_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_moder_v1_tt<"moder", baseaddress, 0x0>,
                registers::gpio_otyper_v0_tt<"otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v1_tt<"ospeedr", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v2_tt<"ospeedr", baseaddress, 0x8>,
                registers::gpio_pupdr_v1_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v1_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v1_tt<"odr", baseaddress, 0x14>,
@@ -768,12 +784,12 @@ using gpio_v2d_t =
                registers::gpio_gpioa_brr_v1_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v2e_t =
+using gpio_v2f_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_moder_v0_tt<"moder", baseaddress, 0x0>,
                registers::gpio_otyper_v0_tt<"otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v0_tt<"ospeeder", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v1_tt<"ospeeder", baseaddress, 0x8>,
                registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
@@ -783,12 +799,12 @@ using gpio_v2e_t =
                registers::gpio_afrh_v0_tt<"afrh", baseaddress, 0x24>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v2f_t =
+using gpio_v30_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_moder_v0_tt<"moder", baseaddress, 0x0>,
                registers::gpio_otyper_v0_tt<"otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v0_tt<"ospeedr", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v1_tt<"ospeedr", baseaddress, 0x8>,
                registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
@@ -799,12 +815,12 @@ using gpio_v2f_t =
                registers::gpio_brr_v0_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v30_t =
+using gpio_v31_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_moder_v0_tt<"moder", baseaddress, 0x0>,
                registers::gpio_otyper_v0_tt<"otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v0_tt<"ospeedr", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v1_tt<"ospeedr", baseaddress, 0x8>,
                registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
@@ -816,12 +832,12 @@ using gpio_v30_t =
                registers::gpio_ascr_v0_tt<"ascr", baseaddress, 0x2c>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v31_t =
+using gpio_v32_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_moder_v0_tt<"moder", baseaddress, 0x0>,
                registers::gpio_otyper_v0_tt<"otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v0_tt<"ospeedr", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v1_tt<"ospeedr", baseaddress, 0x8>,
                registers::gpio_pupdr_v0_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v0_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v0_tt<"odr", baseaddress, 0x14>,
@@ -833,7 +849,7 @@ using gpio_v31_t =
                registers::gpio_seccfgr_v0_tt<"seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v32_t =
+using gpio_v33_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioa_moder", baseaddress, 0x0>,
@@ -870,7 +886,7 @@ using gpio_v32_t =
                registers::gpio_gpioa_sidr_v0_tt<"gpioa_sidr", baseaddress, 0x3fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v33_t =
+using gpio_v34_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpiob_moder", baseaddress, 0x0>,
@@ -907,7 +923,7 @@ using gpio_v33_t =
                registers::gpio_gpioa_sidr_v0_tt<"gpiob_sidr", baseaddress, 0x3fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v34_t =
+using gpio_v35_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioc_moder", baseaddress, 0x0>,
@@ -944,7 +960,7 @@ using gpio_v34_t =
                registers::gpio_gpioa_sidr_v0_tt<"gpioc_sidr", baseaddress, 0x3fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v35_t =
+using gpio_v36_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpiod_moder", baseaddress, 0x0>,
@@ -981,7 +997,7 @@ using gpio_v35_t =
                registers::gpio_gpioa_sidr_v0_tt<"gpiod_sidr", baseaddress, 0x3fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v36_t =
+using gpio_v37_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioe_moder", baseaddress, 0x0>,
@@ -1018,7 +1034,7 @@ using gpio_v36_t =
                registers::gpio_gpioa_sidr_v0_tt<"gpioe_sidr", baseaddress, 0x3fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v37_t =
+using gpio_v38_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpiof_moder", baseaddress, 0x0>,
@@ -1055,7 +1071,7 @@ using gpio_v37_t =
                registers::gpio_gpioa_sidr_v0_tt<"gpiof_sidr", baseaddress, 0x3fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v38_t =
+using gpio_v39_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpiog_moder", baseaddress, 0x0>,
@@ -1092,7 +1108,7 @@ using gpio_v38_t =
                registers::gpio_gpioa_sidr_v0_tt<"gpiog_sidr", baseaddress, 0x3fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v39_t =
+using gpio_v3a_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioh_moder", baseaddress, 0x0>,
@@ -1129,7 +1145,7 @@ using gpio_v39_t =
                registers::gpio_gpioa_sidr_v0_tt<"gpioh_sidr", baseaddress, 0x3fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v3a_t =
+using gpio_v3b_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpion_moder", baseaddress, 0x0>,
@@ -1166,7 +1182,7 @@ using gpio_v3a_t =
                registers::gpio_gpioa_sidr_v0_tt<"gpion_sidr", baseaddress, 0x3fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v3b_t =
+using gpio_v3c_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioo_moder", baseaddress, 0x0>,
@@ -1203,7 +1219,7 @@ using gpio_v3b_t =
                registers::gpio_gpioa_sidr_v0_tt<"gpioo_sidr", baseaddress, 0x3fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v3c_t =
+using gpio_v3d_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpiop_moder", baseaddress, 0x0>,
@@ -1240,7 +1256,7 @@ using gpio_v3c_t =
                registers::gpio_gpioa_sidr_v0_tt<"gpiop_sidr", baseaddress, 0x3fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v3d_t =
+using gpio_v3e_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpioq_moder", baseaddress, 0x0>,
@@ -1277,12 +1293,12 @@ using gpio_v3d_t =
                registers::gpio_gpioa_sidr_v0_tt<"gpioq_sidr", baseaddress, 0x3fc>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v3e_t =
+using gpio_v3f_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_moder_v2_tt<"moder", baseaddress, 0x0>,
                registers::gpio_otyper_v1_tt<"otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v2_tt<"ospeedr", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v3_tt<"ospeedr", baseaddress, 0x8>,
                registers::gpio_pupdr_v2_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v2_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v2_tt<"odr", baseaddress, 0x14>,
@@ -1293,12 +1309,12 @@ using gpio_v3e_t =
                registers::gpio_brr_v1_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v3f_t =
+using gpio_v40_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_moder_v3_tt<"moder", baseaddress, 0x0>,
                registers::gpio_otyper_v2_tt<"otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v3_tt<"ospeedr", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v4_tt<"ospeedr", baseaddress, 0x8>,
                registers::gpio_pupdr_v3_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v3_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v3_tt<"odr", baseaddress, 0x14>,
@@ -1309,7 +1325,7 @@ using gpio_v3f_t =
                registers::gpio_brr_v2_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v40_t =
+using gpio_v41_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v1_tt<"gpioa_moder", baseaddress, 0x0>,
@@ -1325,12 +1341,12 @@ using gpio_v40_t =
                registers::gpio_gpioa_brr_v1_tt<"gpioa_brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v41_t =
+using gpio_v42_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_moder_v3_tt<"moder", baseaddress, 0x0>,
                registers::gpio_otyper_v2_tt<"otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v3_tt<"ospeedr", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v4_tt<"ospeedr", baseaddress, 0x8>,
                registers::gpio_pupdr_v3_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v3_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v3_tt<"odr", baseaddress, 0x14>,
@@ -1341,12 +1357,12 @@ using gpio_v41_t =
                registers::gpio_brr_v2_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v42_t =
+using gpio_v43_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_moder_v4_tt<"moder", baseaddress, 0x0>,
                registers::gpio_otyper_v3_tt<"otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v4_tt<"ospeedr", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v5_tt<"ospeedr", baseaddress, 0x8>,
                registers::gpio_pupdr_v4_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v4_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v4_tt<"odr", baseaddress, 0x14>,
@@ -1357,12 +1373,12 @@ using gpio_v42_t =
                registers::gpio_brr_v3_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v43_t =
+using gpio_v44_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_moder_v5_tt<"moder", baseaddress, 0x0>,
                registers::gpio_otyper_v4_tt<"otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v5_tt<"ospeedr", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v6_tt<"ospeedr", baseaddress, 0x8>,
                registers::gpio_pupdr_v5_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v5_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v5_tt<"odr", baseaddress, 0x14>,
@@ -1373,7 +1389,7 @@ using gpio_v43_t =
                registers::gpio_brr_v4_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v44_t =
+using gpio_v45_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v2_tt<"gpioa_moder", baseaddress, 0x0>,
@@ -1390,7 +1406,7 @@ using gpio_v44_t =
                registers::gpio_gpioa_seccfgr_v1_tt<"gpioa_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v45_t =
+using gpio_v46_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"gpiob_moder", baseaddress, 0x0>,
@@ -1407,7 +1423,7 @@ using gpio_v45_t =
                registers::gpio_gpiob_seccfgr_v0_tt<"gpiob_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v46_t =
+using gpio_v47_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioc_moder_v0_tt<"gpioc_moder", baseaddress, 0x0>,
@@ -1423,7 +1439,7 @@ using gpio_v46_t =
                registers::gpio_gpioc_seccfgr_v0_tt<"gpioc_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v47_t =
+using gpio_v48_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioh_moder_v0_tt<"gpioh_moder", baseaddress, 0x0>,
@@ -1439,7 +1455,7 @@ using gpio_v47_t =
                registers::gpio_gpioh_seccfgr_v0_tt<"gpioh_seccfgr", baseaddress, 0x30>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v48_t =
+using gpio_v49_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_gpioa_moder_v0_tt<"moder", baseaddress, 0x0>,
@@ -1455,12 +1471,12 @@ using gpio_v48_t =
                registers::gpio_gpioa_brr_v0_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v49_t =
+using gpio_v4a_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_moder_v6_tt<"moder", baseaddress, 0x0>,
                registers::gpio_otyper_v5_tt<"otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v6_tt<"ospeedr", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v7_tt<"ospeedr", baseaddress, 0x8>,
                registers::gpio_pupdr_v6_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v6_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v6_tt<"odr", baseaddress, 0x14>,
@@ -1471,12 +1487,12 @@ using gpio_v49_t =
                registers::gpio_brr_v5_tt<"brr", baseaddress, 0x28>>;
 
 template <stdx::ct_string name, std::uint32_t baseaddress>
-using gpio_v4a_t =
+using gpio_v4b_t =
   groov::group<name,
                common::word_bus<>,
                registers::gpio_moder_v7_tt<"moder", baseaddress, 0x0>,
                registers::gpio_otyper_v6_tt<"otyper", baseaddress, 0x4>,
-               registers::gpio_ospeedr_v7_tt<"ospeedr", baseaddress, 0x8>,
+               registers::gpio_ospeedr_v8_tt<"ospeedr", baseaddress, 0x8>,
                registers::gpio_pupdr_v7_tt<"pupdr", baseaddress, 0xc>,
                registers::gpio_idr_v7_tt<"idr", baseaddress, 0x10>,
                registers::gpio_odr_v7_tt<"odr", baseaddress, 0x14>,

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CACHEAXI_CMDREADDRR: stm32n645::CACHEAXI, stm32n645::CACHEAXI_S, stm32n647::CACHEAXI and 5 more

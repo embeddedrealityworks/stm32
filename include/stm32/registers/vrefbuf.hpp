@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CCR: stm32g030::VREFBUF, stm32g031::VREFBUF, stm32g041::VREFBUF and 79 more

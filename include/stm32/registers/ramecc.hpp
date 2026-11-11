@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // IER: stm32h723::RAMECC1, stm32h723::RAMECC2, stm32h723::RAMECC3 and 54 more

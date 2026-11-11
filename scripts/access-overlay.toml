@@ -366,3 +366,61 @@ kinds = ["fdcan"]
 registers = 'ecr'
 fields = 'cel'
 access = "rc_r"
+
+# --- GPIO field types (enums in common/fieldtypes.hpp; the SVDs name values
+# only by number).
+[[rule]]
+kinds = ["gpio"]  # not lpgpio: its MODER has 1 bit per pin
+registers = 'moder'
+fields = 'moder?\d+'
+type = "gpio_mode"
+
+[[rule]]
+kinds = ["gpio"]
+registers = 'otyper'
+fields = 'ot\d+'
+type = "gpio_otype"
+
+[[rule]]
+kinds = ["gpio"]
+registers = 'ospeede?r'  # OSPEEDER: the L1 SVDs' spelling
+fields = 'ospeedr?\d+'
+type = "gpio_speed"
+
+[[rule]]
+kinds = ["gpio"]
+registers = 'ospeedr'
+fields = 'ospeedr?\d+'
+families = ["f0", "f3"]
+type = "gpio_speed_f0"
+
+[[rule]]
+kinds = ["gpio"]
+registers = 'pupdr'
+fields = 'pupdr?\d+'
+type = "gpio_pull"
+
+[[rule]]
+kinds = ["gpio"]
+registers = 'afr[lh]?'
+fields = '(afsel|afr[lh]?)\d+'
+type = "gpio_af"
+
+[[rule]]
+kinds = ["gpio", "lpgpio"]
+registers = 'idr|odr'
+fields = '(id|od)r?\d+'
+type = "gpio_level"
+
+# F1: CRL/CRH configure each pin with MODE and CNF.
+[[rule]]
+kinds = ["gpio"]
+registers = 'cr[lh]'
+fields = 'mode\d+'
+type = "gpio_f1_mode"
+
+[[rule]]
+kinds = ["gpio"]
+registers = 'cr[lh]'
+fields = 'cnf\d+'
+type = "gpio_f1_cnf"

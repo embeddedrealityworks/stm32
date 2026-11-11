@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // WORD0: stm32wb05::GLOBALSTATMACH_REG, stm32wb06::GLOBALSTATMACH, stm32wb07::GLOBALSTATMACH and 1 more

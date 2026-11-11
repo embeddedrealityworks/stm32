@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // ACKTIMER: stm32l4p5::SDMMC1, stm32l4p5::SDMMC2, stm32l4q5::SDMMC1 and 1 more

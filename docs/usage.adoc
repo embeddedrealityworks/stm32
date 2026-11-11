@@ -40,13 +40,20 @@ read back first. Every access is a full 32-bit word.
 [source,cpp]
 ----
 using groov::literals::operator""_f;
+namespace common = erworks::stm32::common;
 
 auto write_now(auto... fields) { async::just(fields...) | groov::sync_write(); }
 
-write_now(mcu::rcc("apb2enr.iopaen"_f = groov::enable));
+write_now(mcu::rcc("ahb1enr.gpioaen"_f = groov::enable));
+write_now(mcu::gpioa("moder.moder5"_f = common::gpio_mode::OUTPUT));
 write_now(mcu::gpioa("bsrr.bs5"_f = groov::set));   // PA5 high
 write_now(mcu::gpioa("bsrr.br5"_f = groov::clear)); // PA5 low
 ----
+
+Field types: reserved 1-bit fields are `bool`; other 1-bit fields are enums
+from `<stm32/common/bittypes.hpp>` (`bit_enable`, `bit_flag`, `bit_value`...),
+and GPIO mode, speed, pull, alternate function and level fields use the enums
+in `<stm32/common/fieldtypes.hpp>`.
 
 Write set and clear bits (`BSRR`, `IFCR`, `ICR` and other `w1s`/`w1c` fields,
 see `<stm32/common/access.hpp>`) with `groov::set` or `groov::clear`: the

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // AWCR: stm32l4p5::LTCD, stm32l4q5::LTCD, stm32l4r5::LTCD and 5 more

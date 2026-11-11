@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // GFXTIM_AFCR: stm32h5e4::GFXTIM, stm32h5e4::GFXTIM_S, stm32h5e5::GFXTIM and 19 more

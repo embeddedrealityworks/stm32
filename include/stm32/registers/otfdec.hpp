@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CR: stm32h7b0::OTFDEC1, stm32h7b0::OTFDEC2, stm32h7b3::OTFDEC1 and 25 more

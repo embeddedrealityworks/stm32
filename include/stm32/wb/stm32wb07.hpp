@@ -76,9 +76,9 @@ inline constexpr auto flash_ctrl = instance_t<config::enabled("flash_ctrl"), "fl
 
 inline constexpr auto globalstatmach = instance_t<config::enabled("globalstatmach"), "globalstatmach", stm32wb07::globalstatmach::GLOBALSTATMACH_BASE, peripherals::globalstatmach_v0_t>{};
 
-inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32wb07::gpioa::GPIOA_BASE, peripherals::gpio_v40_t>{};
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32wb07::gpioa::GPIOA_BASE, peripherals::gpio_v41_t>{};
 
-inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32wb07::gpiob::GPIOB_BASE, peripherals::gpio_v41_t>{};
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32wb07::gpiob::GPIOB_BASE, peripherals::gpio_v42_t>{};
 
 inline constexpr auto i2c1 = instance_t<config::enabled("i2c1"), "i2c1", stm32wb07::i2c1::I2C1_BASE, peripherals::i2c_v01_t>{};
 

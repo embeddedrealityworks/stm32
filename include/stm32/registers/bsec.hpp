@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // BSEC_AP_UNLOCK: stm32n645::BSEC, stm32n645::BSEC_S, stm32n647::BSEC and 5 more

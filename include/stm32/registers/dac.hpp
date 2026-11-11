@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CCR: stm32wl5x_cm0p::DAC, stm32wl5x_cm4::DAC, stm32wle5_cm4::DAC

@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CFGR: stm32h723::DELAY_Block_SDMMC1, stm32h723::DELAY_Block_SDMMC2, stm32h723::Delay_Block_OCTOSPI1 and 69 more

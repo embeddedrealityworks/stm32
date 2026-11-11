@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // I3C1_CFGR: stm32h5e4::I3C1, stm32h5e4::I3C1_S, stm32h5e4::I3C2 and 13 more

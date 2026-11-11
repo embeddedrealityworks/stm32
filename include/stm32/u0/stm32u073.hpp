@@ -123,7 +123,7 @@ inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm3
 
 inline constexpr auto gpiod = instance_t<config::enabled("gpiod"), "gpiod", stm32u073::gpiod::GPIOD_BASE, peripherals::gpio_v03_t>{};
 
-inline constexpr auto gpioe = instance_t<config::enabled("gpioe"), "gpioe", stm32u073::gpioe::GPIOE_BASE, peripherals::gpio_v26_t>{};
+inline constexpr auto gpioe = instance_t<config::enabled("gpioe"), "gpioe", stm32u073::gpioe::GPIOE_BASE, peripherals::gpio_v27_t>{};
 
 inline constexpr auto gpiof = instance_t<config::enabled("gpiof"), "gpiof", stm32u073::gpiof::GPIOF_BASE, peripherals::gpio_v04_t>{};
 

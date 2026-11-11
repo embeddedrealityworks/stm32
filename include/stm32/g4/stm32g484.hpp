@@ -186,19 +186,19 @@ inline constexpr auto fmac = instance_t<config::enabled("fmac"), "fmac", stm32g4
 
 inline constexpr auto fmc = instance_t<config::enabled("fmc"), "fmc", stm32g484::fmc::FMC_BASE, peripherals::fmc_v1_t>{};
 
-inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32g484::gpioa::GPIOA_BASE, peripherals::gpio_v0a_t>{};
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32g484::gpioa::GPIOA_BASE, peripherals::gpio_v10_t>{};
 
-inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32g484::gpiob::GPIOB_BASE, peripherals::gpio_v0a_t>{};
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32g484::gpiob::GPIOB_BASE, peripherals::gpio_v10_t>{};
 
-inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32g484::gpioc::GPIOC_BASE, peripherals::gpio_v0a_t>{};
+inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32g484::gpioc::GPIOC_BASE, peripherals::gpio_v10_t>{};
 
-inline constexpr auto gpiod = instance_t<config::enabled("gpiod"), "gpiod", stm32g484::gpiod::GPIOD_BASE, peripherals::gpio_v0a_t>{};
+inline constexpr auto gpiod = instance_t<config::enabled("gpiod"), "gpiod", stm32g484::gpiod::GPIOD_BASE, peripherals::gpio_v10_t>{};
 
-inline constexpr auto gpioe = instance_t<config::enabled("gpioe"), "gpioe", stm32g484::gpioe::GPIOE_BASE, peripherals::gpio_v0a_t>{};
+inline constexpr auto gpioe = instance_t<config::enabled("gpioe"), "gpioe", stm32g484::gpioe::GPIOE_BASE, peripherals::gpio_v10_t>{};
 
-inline constexpr auto gpiof = instance_t<config::enabled("gpiof"), "gpiof", stm32g484::gpiof::GPIOF_BASE, peripherals::gpio_v0a_t>{};
+inline constexpr auto gpiof = instance_t<config::enabled("gpiof"), "gpiof", stm32g484::gpiof::GPIOF_BASE, peripherals::gpio_v10_t>{};
 
-inline constexpr auto gpiog = instance_t<config::enabled("gpiog"), "gpiog", stm32g484::gpiog::GPIOG_BASE, peripherals::gpio_v0a_t>{};
+inline constexpr auto gpiog = instance_t<config::enabled("gpiog"), "gpiog", stm32g484::gpiog::GPIOG_BASE, peripherals::gpio_v10_t>{};
 
 inline constexpr auto hrtim_common = instance_t<config::enabled("hrtim_common"), "hrtim_common", stm32g484::hrtim_common::HRTIM_COMMON_BASE, peripherals::hrtim_v0e_t>{};
 

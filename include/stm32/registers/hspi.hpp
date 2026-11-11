@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // HSPI_ABR: stm32u599::HSPI1, stm32u599::SEC_HSPI1, stm32u5a9::HSPI1 and 5 more

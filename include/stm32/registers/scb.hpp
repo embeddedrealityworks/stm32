@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // ACTRL: stm32f100::SCB_ACTRL, stm32f101::SCB_ACTRL, stm32f102::SCB_ACTRL and 4 more

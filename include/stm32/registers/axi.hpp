@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // AXI_COMP_ID_0: stm32h723::AXI, stm32h725::AXI, stm32h730::AXI and 18 more

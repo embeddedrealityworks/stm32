@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CORDIC_CSR: stm32h562::CORDIC, stm32h562::SEC_CORDIC, stm32h563::CORDIC and 39 more

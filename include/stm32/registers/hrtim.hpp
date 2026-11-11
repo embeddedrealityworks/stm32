@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // ADC1R: stm32f3x4::HRTIM_Common, stm32g474::HRTIM_Common, stm32g484::HRTIM_Common and 15 more

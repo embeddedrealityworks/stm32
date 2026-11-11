@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // FCR1: stm32l552::GTZC_TZIC, stm32l552::SEC_GTZC_TZIC, stm32l562::GTZC_TZIC and 1 more

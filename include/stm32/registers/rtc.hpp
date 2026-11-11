@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // ALRABINR: stm32l4p5::RTC, stm32l4q5::RTC, stm32u535::RTC and 22 more

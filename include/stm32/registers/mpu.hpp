@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // MPU_CTRL: stm32f100::MPU, stm32f101::MPU, stm32f102::MPU and 5 more

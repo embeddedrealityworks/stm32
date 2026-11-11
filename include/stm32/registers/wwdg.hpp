@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CFR: stm32f0x0::WWDG, stm32f0x1::WWDG, stm32f0x2::WWDG and 42 more

@@ -9,6 +9,9 @@ using groov::literals::operator""_f;
 using groov::literals::operator""_r;
 using erworks::stm32::common::bit_enable;
 using erworks::stm32::common::bit_flag;
+using erworks::stm32::common::gpio_f1_cnf;
+using erworks::stm32::common::gpio_f1_mode;
+using erworks::stm32::common::gpio_mode;
 
 namespace {
 constexpr auto family = mcu::config::mcu_family;
@@ -44,11 +47,11 @@ void wait_half_second() {
 auto const setup = [](auto rcc, auto gpioa) {
   if constexpr (family == "f1") {
     write_now(rcc("apb2enr.iopaen"_f = bit_enable::ON));
-    write_now(gpioa("crl.mode5"_f = 0b10,
-                    "crl.cnf5"_f  = 0b00)); // 2 MHz push-pull output
+    write_now(gpioa("crl.mode5"_f = gpio_f1_mode::OUTPUT_2MHZ,
+                    "crl.cnf5"_f  = gpio_f1_cnf::PUSH_PULL));
   } else if constexpr (family == "f4") {
     write_now(rcc("ahb1enr.gpioaen"_f = bit_enable::ON));
-    write_now(gpioa("moder.moder5"_f = 0b01)); // general-purpose output
+    write_now(gpioa("moder.moder5"_f = gpio_mode::OUTPUT));
   } else {
     static_assert(family == "f1",
                   "blinky: add this family's RCC and GPIO setup");

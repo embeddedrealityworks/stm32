@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // CLK32COUNT_REG: stm32wb05::RADIO_CONTROL_REG, stm32wb06::RADIO_CONTROL, stm32wb07::RADIO_CONTROL and 1 more

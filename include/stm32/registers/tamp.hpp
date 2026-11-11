@@ -3,6 +3,7 @@
 #include <groov/groov.hpp>
 #include "../common/access.hpp"
 #include "../common/bittypes.hpp"
+#include "../common/fieldtypes.hpp"
 namespace erworks::stm32::registers {
 
 // ATCR1: stm32l552::TAMP, stm32l552::SEC_TAMP, stm32l562::TAMP and 1 more

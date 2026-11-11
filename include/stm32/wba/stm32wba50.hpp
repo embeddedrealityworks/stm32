@@ -85,13 +85,13 @@ inline constexpr auto flash = instance_t<config::enabled("flash"), "flash", stm3
 
 inline constexpr auto gpdma = instance_t<config::enabled("gpdma"), "gpdma", stm32wba50::gpdma::GPDMA_BASE, peripherals::gpdma_v9_t>{};
 
-inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32wba50::gpioa::GPIOA_BASE, peripherals::gpio_v44_t>{};
+inline constexpr auto gpioa = instance_t<config::enabled("gpioa"), "gpioa", stm32wba50::gpioa::GPIOA_BASE, peripherals::gpio_v45_t>{};
 
-inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32wba50::gpiob::GPIOB_BASE, peripherals::gpio_v45_t>{};
+inline constexpr auto gpiob = instance_t<config::enabled("gpiob"), "gpiob", stm32wba50::gpiob::GPIOB_BASE, peripherals::gpio_v46_t>{};
 
-inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32wba50::gpioc::GPIOC_BASE, peripherals::gpio_v46_t>{};
+inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm32wba50::gpioc::GPIOC_BASE, peripherals::gpio_v47_t>{};
 
-inline constexpr auto gpioh = instance_t<config::enabled("gpioh"), "gpioh", stm32wba50::gpioh::GPIOH_BASE, peripherals::gpio_v47_t>{};
+inline constexpr auto gpioh = instance_t<config::enabled("gpioh"), "gpioh", stm32wba50::gpioh::GPIOH_BASE, peripherals::gpio_v48_t>{};
 
 inline constexpr auto hash = instance_t<config::enabled("hash"), "hash", stm32wba50::hash::HASH_BASE, peripherals::hash_vd_t>{};
 

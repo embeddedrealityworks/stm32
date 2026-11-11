@@ -118,9 +118,9 @@ inline constexpr auto gpioc = instance_t<config::enabled("gpioc"), "gpioc", stm3
 
 inline constexpr auto gpiod = instance_t<config::enabled("gpiod"), "gpiod", stm32wb55_cm0p::gpiod::GPIOD_BASE, peripherals::gpio_v0f_t>{};
 
-inline constexpr auto gpioe = instance_t<config::enabled("gpioe"), "gpioe", stm32wb55_cm0p::gpioe::GPIOE_BASE, peripherals::gpio_v42_t>{};
+inline constexpr auto gpioe = instance_t<config::enabled("gpioe"), "gpioe", stm32wb55_cm0p::gpioe::GPIOE_BASE, peripherals::gpio_v43_t>{};
 
-inline constexpr auto gpioh = instance_t<config::enabled("gpioh"), "gpioh", stm32wb55_cm0p::gpioh::GPIOH_BASE, peripherals::gpio_v43_t>{};
+inline constexpr auto gpioh = instance_t<config::enabled("gpioh"), "gpioh", stm32wb55_cm0p::gpioh::GPIOH_BASE, peripherals::gpio_v44_t>{};
 
 inline constexpr auto hsem = instance_t<config::enabled("hsem"), "hsem", stm32wb55_cm0p::hsem::HSEM_BASE, peripherals::hsem_v4_t>{};
 
