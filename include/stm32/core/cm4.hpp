@@ -1,6 +1,7 @@
 #pragma once
 
 #include "cm4/systick.hpp"
+#include "cm4/nvic.hpp"
 #include "cm4/scb.hpp"
 #include "cm4/mpu.hpp"
 #include "cm4/fpu.hpp"
@@ -11,6 +12,7 @@
 namespace erworks::stm32 {
   inline constexpr auto systick = core::systick::systick_t<core::systick::SYSTICK_BASE>{};
   inline constexpr auto scb = core::scb::scb_t<core::scb::SCB_BASE>{};
+  inline constexpr auto nvic = core::nvic::nvic_t<core::nvic::NVIC_BASE>{};
   inline constexpr auto mpu = core::mpu::mpu_t<core::mpu::MPU_BASE>{};
   inline constexpr auto fpu = core::fpu::fpu_t<core::fpu::FPU_BASE>{};
   inline constexpr auto coredebug = core::coredebug::coredebug_t<core::coredebug::COREDEBUG_BASE>{};

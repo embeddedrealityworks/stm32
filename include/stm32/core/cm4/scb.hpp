@@ -187,6 +187,14 @@ using cpacr_tt = groov::reg<Name,
                             common::access::rw,
                             groov::field<"cpacr", std::uint32_t, 31, 0>>;
 
+template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
+using stir_tt = groov::reg<Name,
+                           std::uint32_t,
+                           static_cast<std::uintptr_t>(Baseaddress + Offset),
+                           common::access::wo,
+                           groov::field<"reserved0", std::uint32_t, 31, 9, common::access::ro>,
+                           groov::field<"intid", std::uint16_t, 8, 0>>;
+
 template <std::uint32_t Baseaddress>
 using scb_t = groov::group<"scb",
                            groov::mmio_bus<>,
@@ -205,7 +213,8 @@ using scb_t = groov::group<"scb",
                            afsr_tt<"afsr", Baseaddress, 0x3c>,
                            dfr_tt<"dfr", Baseaddress, 0x48>,
                            adr_tt<"adr", Baseaddress, 0x4c>,
-                           cpacr_tt<"cpacr", Baseaddress, 0x88>>;
+                           cpacr_tt<"cpacr", Baseaddress, 0x88>,
+                           stir_tt<"stir", Baseaddress, 0x200>>;
 
 inline constexpr std::uint32_t SCB_BASE = 0xE000'ED00U;
 

@@ -17,8 +17,6 @@
 #include "../peripherals/hash.hpp"
 #include "../peripherals/i2c.hpp"
 #include "../peripherals/iwdg.hpp"
-#include "../peripherals/mpu.hpp"
-#include "../peripherals/nvic.hpp"
 #include "../peripherals/otg.hpp"
 #include "../peripherals/pwr.hpp"
 #include "../peripherals/rcc.hpp"
@@ -27,7 +25,6 @@
 #include "../peripherals/scb.hpp"
 #include "../peripherals/sdio.hpp"
 #include "../peripherals/spi.hpp"
-#include "../peripherals/stk.hpp"
 #include "../peripherals/syscfg.hpp"
 #include "../peripherals/tim.hpp"
 #include "../peripherals/usart.hpp"
@@ -187,10 +184,6 @@ inline constexpr auto i2c3 = instance_t<config::enabled("i2c3"), "i2c3", stm32f2
 
 inline constexpr auto iwdg = instance_t<config::enabled("iwdg"), "iwdg", stm32f217::iwdg::IWDG_BASE, peripherals::iwdg_v3_t>{};
 
-inline constexpr auto nvic = instance_t<config::enabled("nvic"), "nvic", stm32f217::nvic::NVIC_BASE, peripherals::nvic_v3_t>{};
-
-inline constexpr auto nvic_stir = instance_t<config::enabled("nvic_stir"), "nvic_stir", stm32f217::nvic_stir::NVIC_STIR_BASE, peripherals::nvic_v2_t>{};
-
 inline constexpr auto otg_fs_device = instance_t<config::enabled("otg_fs_device"), "otg_fs_device", stm32f217::otg_fs_device::OTG_FS_DEVICE_BASE, peripherals::otg_v00_t>{};
 
 inline constexpr auto otg_fs_global = instance_t<config::enabled("otg_fs_global"), "otg_fs_global", stm32f217::otg_fs_global::OTG_FS_GLOBAL_BASE, peripherals::otg_v01_t>{};
@@ -215,7 +208,7 @@ inline constexpr auto rng = instance_t<config::enabled("rng"), "rng", stm32f217:
 
 inline constexpr auto rtc = instance_t<config::enabled("rtc"), "rtc", stm32f217::rtc::RTC_BASE, peripherals::rtc_v05_t>{};
 
-inline constexpr auto scb_actrl = instance_t<config::enabled("scb_actrl"), "scb_actrl", stm32f217::scb_actrl::SCB_ACTRL_BASE, peripherals::scb_v1_t>{};
+inline constexpr auto scb_actrl = instance_t<config::enabled("scb_actrl"), "scb_actrl", stm32f217::scb_actrl::SCB_ACTRL_BASE, peripherals::scb_v0_t>{};
 
 inline constexpr auto sdio = instance_t<config::enabled("sdio"), "sdio", stm32f217::sdio::SDIO_BASE, peripherals::sdio_v1_t>{};
 
@@ -224,8 +217,6 @@ inline constexpr auto spi1 = instance_t<config::enabled("spi1"), "spi1", stm32f2
 inline constexpr auto spi2 = instance_t<config::enabled("spi2"), "spi2", stm32f217::spi2::SPI2_BASE, peripherals::spi_v05_t>{};
 
 inline constexpr auto spi3 = instance_t<config::enabled("spi3"), "spi3", stm32f217::spi3::SPI3_BASE, peripherals::spi_v05_t>{};
-
-inline constexpr auto stk = instance_t<config::enabled("stk"), "stk", stm32f217::stk::STK_BASE, peripherals::stk_v1_t>{};
 
 inline constexpr auto syscfg = instance_t<config::enabled("syscfg"), "syscfg", stm32f217::syscfg::SYSCFG_BASE, peripherals::syscfg_v04_t>{};
 

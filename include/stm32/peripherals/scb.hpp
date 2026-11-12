@@ -7,50 +7,6 @@ template <stdx::ct_string name, std::uint32_t baseaddress>
 using scb_v0_t =
   groov::group<name,
                groov::mmio_bus<>,
-               registers::scb_cpuid_v0_tt<"cpuid", baseaddress, 0x0>,
-               registers::scb_icsr_v0_tt<"icsr", baseaddress, 0x4>,
-               registers::scb_aircr_v0_tt<"aircr", baseaddress, 0xc>,
-               registers::scb_scr_v0_tt<"scr", baseaddress, 0x10>,
-               registers::scb_ccr_v0_tt<"ccr", baseaddress, 0x14>,
-               registers::scb_shpr2_v0_tt<"shpr2", baseaddress, 0x1c>,
-               registers::scb_shpr3_v0_tt<"shpr3", baseaddress, 0x20>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
-using scb_v1_t =
-  groov::group<name,
-               groov::mmio_bus<>,
                registers::scb_actrl_v0_tt<"actrl", baseaddress, 0x0>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
-using scb_v2_t =
-  groov::group<name,
-               groov::mmio_bus<>,
-               registers::scb_cpuid_v0_tt<"cpuid", baseaddress, 0x0>,
-               registers::scb_icsr_v1_tt<"icsr", baseaddress, 0x4>,
-               registers::scb_vtor_v0_tt<"vtor", baseaddress, 0x8>,
-               registers::scb_aircr_v1_tt<"aircr", baseaddress, 0xc>,
-               registers::scb_scr_v0_tt<"scr", baseaddress, 0x10>,
-               registers::scb_ccr_v1_tt<"ccr", baseaddress, 0x14>,
-               registers::scb_shpr1_v0_tt<"shpr1", baseaddress, 0x18>,
-               registers::scb_shpr2_v0_tt<"shpr2", baseaddress, 0x1c>,
-               registers::scb_shpr3_v0_tt<"shpr3", baseaddress, 0x20>,
-               registers::scb_shcrs_v0_tt<"shcrs", baseaddress, 0x24>,
-               registers::scb_cfsr_ufsr_bfsr_mmfsr_v0_tt<"cfsr_ufsr_bfsr_mmfsr", baseaddress, 0x28>,
-               registers::scb_hfsr_v0_tt<"hfsr", baseaddress, 0x2c>,
-               registers::scb_mmfar_v0_tt<"mmfar", baseaddress, 0x34>,
-               registers::scb_bfar_v0_tt<"bfar", baseaddress, 0x38>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
-using scb_v3_t =
-  groov::group<name,
-               groov::mmio_bus<>,
-               registers::scb_cpuid_v1_tt<"cpuid", baseaddress, 0x0>,
-               registers::scb_icsr_v1_tt<"icsr", baseaddress, 0x4>,
-               registers::scb_vtor_v1_tt<"vtor", baseaddress, 0x8>,
-               registers::scb_aircr_v0_tt<"aircr", baseaddress, 0xc>,
-               registers::scb_scr_v0_tt<"scr", baseaddress, 0x10>,
-               registers::scb_ccr_v1_tt<"ccr", baseaddress, 0x14>,
-               registers::scb_shpr2_v0_tt<"shpr2", baseaddress, 0x1c>,
-               registers::scb_shpr3_v0_tt<"shpr3", baseaddress, 0x20>>;
 
 } // namespace erworks::stm32::peripherals

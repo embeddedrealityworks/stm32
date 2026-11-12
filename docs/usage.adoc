@@ -60,6 +60,23 @@ see `<stm32/common/access.hpp>`) with `groov::set` or `groov::clear`: the
 wrong one fails to compile. A plain value compiles too, and `false` silently
 does nothing.
 
+The core blocks (`mcu::nvic`, `mcu::scb`, `mcu::systick`, and `mpu`, `fpu`,
+`dwt`... where the core has them) come from `<stm32/core/<cpu>/*.hpp>`, not the
+SVD. NVIC fields are named by IRQ number, the position in
+`src/<family>/<mcu>/irq_vector.cpp` (IRQ 28 is `iser0.setena28`, its priority
+`ipr7.pri28`). Define the handler with its vector table name to replace the
+weak default:
+
+[source,cpp]
+----
+extern "C" void TIM2_IRQHandler() { /* ... */ }
+
+write_now(mcu::nvic("ipr7.pri28"_f = std::uint8_t{0x80}));
+write_now(mcu::nvic("iser0.setena28"_f = groov::set));   // enable
+write_now(mcu::nvic("icer0.clrena28"_f = groov::clear)); // disable
+write_now(mcu::scb("stir.intid"_f = std::uint16_t{28})); // pend from software (M3 and up)
+----
+
 Meson also generates `<stm32/config.hpp>` from the `.ioc`: the part, memory and
 clock tree as `inline constexpr` values in `erworks::stm32::config`. Its
 `config::instances` lists the peripherals the `.ioc` configures (`Mcu.IP0` to

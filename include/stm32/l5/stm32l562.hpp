@@ -8,7 +8,6 @@
 #include "../peripherals/crs.hpp"
 #include "../peripherals/dac.hpp"
 #include "../peripherals/dbgmcu.hpp"
-#include "../peripherals/dcb.hpp"
 #include "../peripherals/dfsdm.hpp"
 #include "../peripherals/dma.hpp"
 #include "../peripherals/dmamux.hpp"

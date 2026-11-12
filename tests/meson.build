@@ -12,6 +12,16 @@ static_library(
     dependencies: stm32_dep,
 )
 
+# Every core header, whatever the configured part's core.
+foreach core : ['cm0', 'cm0p', 'cm3', 'cm4', 'cm7', 'cm33', 'cm55']
+    static_library(
+        'core_test_' + core,
+        'core.cpp',
+        cpp_args: ['-DCORE_HEADER=<stm32/core/' + core + '.hpp>', '-DCORE_' + core],
+        dependencies: stm32_dep,
+    )
+endforeach
+
 executable('smoke', 'smoke.cpp', dependencies: stm32_dep, name_suffix: 'elf')
 
 # shortcut: blinky knows the F1 and F4 RCC/GPIO only, add families as boards need them.
@@ -21,6 +31,13 @@ objcopy = find_program('objcopy', required: true)
 bin = custom_target('blinky.bin',
     input: exe,
     output: 'blinky.bin',
+    command: [objcopy, '-O', 'binary', '@INPUT@', '@OUTPUT@'],
+    build_by_default: true,
+    )
+exe_irq = executable('blinky_irq', 'blinky_irq.cpp', dependencies: stm32_dep, name_suffix: 'elf')
+custom_target('blinky_irq.bin',
+    input: exe_irq,
+    output: 'blinky_irq.bin',
     command: [objcopy, '-O', 'binary', '@INPUT@', '@OUTPUT@'],
     build_by_default: true,
     )

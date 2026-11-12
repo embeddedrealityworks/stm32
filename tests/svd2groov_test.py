@@ -149,4 +149,12 @@ assert not bittype_report.suspects('bit_enable', 'rw', 'cr1', 'ue')
 assert not bittype_report.suspects('bit_ready', 'ro', 'cr', 'hserdy')
 assert not bittype_report.suspects('bit_locked', 'rw', 'cslckr', 'locksau')
 
+# Core headers: the instances collect_mcu skips, and the NVIC size it checks
+# every SVD's IRQs against.
+core_dir = Path(__file__).resolve().parent.parent / 'include' / 'stm32' / 'core'
+names, irqs = svd2groov.core_info(core_dir, 'cm3')
+assert {'nvic', 'scb', 'systick', 'mpu'} <= names and irqs == 96, (names, irqs)
+assert svd2groov.core_info(core_dir, 'cm0')[1] == 32
+assert svd2groov.core_info(core_dir, '') == (set(), 0)
+
 print('svd2groov: ok')

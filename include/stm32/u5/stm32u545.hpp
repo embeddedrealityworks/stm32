@@ -11,7 +11,6 @@
 #include "../peripherals/dac.hpp"
 #include "../peripherals/dbgmcu.hpp"
 #include "../peripherals/dcache.hpp"
-#include "../peripherals/dcb.hpp"
 #include "../peripherals/dcmi.hpp"
 #include "../peripherals/dlyb.hpp"
 #include "../peripherals/exti.hpp"

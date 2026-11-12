@@ -260,30 +260,42 @@ Current hand-written coverage:
 |===
 |Core |Have |SVDs using it, after the M1 correction
 
-|`cm0` |`systick`, `scb` |4 (F0)
-|`cm0p` |`systick`, `scb`, `mpu` |36
-|`cm3` |`systick`, `scb`, `mpu`, `itm`, `dwt`, `coredebug` |11
+|`cm0` |`systick`, `scb`, `nvic` |4 (F0)
+|`cm0p` |`systick`, `scb`, `nvic`, `mpu` |36
+|`cm3` |`systick`, `scb` (with `stir`), `nvic`, `mpu`, `itm`, `dwt`, `coredebug` |11
 |`cm4` |as `cm3`, plus `fpu` |69
 |`cm7` |as `cm4`, including cache and TCM control in `scb` |35
 |`cm33` |as `cm4`, plus `dcb`, `sau` |28
 |`cm55` |as `cm33` |4
 |===
 
-* Add `nvic` to every core. Check per-architecture differences: ARMv6-M has no
-  `IABR` or `STIR` and word-only `IPR`; ARMv8-M adds `ITNS`.
+* (done) `nvic` on every core (`core/<cpu>/nvic.hpp`, written once by a
+  script, not kept): `ISER`/`ICER`/`ISPR`/`ICPR`, `IABR` from ARMv7-M,
+  `ITNS` on ARMv8-M, `IPR`; fields named by IRQ number (`iser1.setena37`,
+  `pri37`). Each core is sized to its largest STM32 IRQ rounded up to 32 (cm0/cm0p
+  32, cm3 96, cm4 160, cm7 and cm33 192, cm55 224) instead of the
+  architecture maximum; `NVIC_IRQS` holds it and svd2groov fails if an SVD's IRQ
+  does not fit. An unused `nvic` costs no compile time (blinky: same time and
+  memory). `stir` added to the cm3/cm4 `scb`, so STIR is `scb.stir` on every
+  core that has it.
+  `tests/core.cpp` builds once per core: the instance list and NVIC/STIR write
+  masks. `tests/blinky_irq.cpp` (F1, F4) toggles PA5 from `TIM2_IRQHandler`,
+  pended through `ISPR` and `STIR`.
 * Add the remaining blocks each core defines, checked against its Technical
   Reference Manual: `fpb`, `tpiu` and `icb` (`ICTR`, `ACTLR`) on M3 and above;
-  `stir` on M3/M4 where `scb` lacks it; `pmu` and the other M55 additions; and the
-  ARMv6-M debug blocks.
+  `pmu` and the other M55 additions; and the ARMv6-M debug blocks.
 * Decide how to handle ARMv8-M non-secure aliases at `0xE002'xxxx`.
 * Make presence per part: add a table of FPU, MPU and optional blocks, and emit
   instances from it instead of from CPU alone. Check it against datasheets because
   of the unreliable SVD flags.
-* Remove duplicates of core blocks that SVDs emit under other names (`stk` on 19
-  MCUs, `nvic_stir` and `scb_actrl` on 7), so each block has one spelling everywhere.
+* (done, except `scb_actrl`) SVD copies of core blocks are no longer generated:
+  svd2groov skips every SVD peripheral the core header defines (`nvic`, `scb`,
+  `mpu`, `dcb`...) and the aliases `stk` (19 MCUs) and `nvic_stir` (7). Their
+  interrupts stay in the vector table. Left: `scb_actrl` (7 MCUs) stays until
+  `icb` exists, since no core header has `ACTLR` yet.
 
-*Exit:* `mcu::nvic`, `mcu::scb` and `mcu::systick` exist on all 187 SVDs, and
-compile tests assert each core's instance list.
+*Exit (met):* `mcu::nvic`, `mcu::scb` and `mcu::systick` exist on all 187 SVDs, and
+compile tests assert each core's instance list (`tests/core.cpp`).
 
 ==== Milestone 3: correct write and access behaviour
 

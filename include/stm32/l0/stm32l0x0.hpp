@@ -12,14 +12,10 @@
 #include "../peripherals/i2c.hpp"
 #include "../peripherals/iwdg.hpp"
 #include "../peripherals/lptim.hpp"
-#include "../peripherals/mpu.hpp"
-#include "../peripherals/nvic.hpp"
 #include "../peripherals/pwr.hpp"
 #include "../peripherals/rcc.hpp"
 #include "../peripherals/rtc.hpp"
-#include "../peripherals/scb.hpp"
 #include "../peripherals/spi.hpp"
-#include "../peripherals/stk.hpp"
 #include "../peripherals/syscfg.hpp"
 #include "../peripherals/tim.hpp"
 #include "../peripherals/usart.hpp"
@@ -98,8 +94,6 @@ inline constexpr auto lptim = instance_t<config::enabled("lptim"), "lptim", stm3
 
 inline constexpr auto lpuart1 = instance_t<config::enabled("lpuart1"), "lpuart1", stm32l0x0::lpuart1::LPUART1_BASE, peripherals::usart_v19_t>{};
 
-inline constexpr auto nvic = instance_t<config::enabled("nvic"), "nvic", stm32l0x0::nvic::NVIC_BASE, peripherals::nvic_v5_t>{};
-
 inline constexpr auto pwr = instance_t<config::enabled("pwr"), "pwr", stm32l0x0::pwr::PWR_BASE, peripherals::pwr_v22_t>{};
 
 inline constexpr auto rcc = instance_t<config::enabled("rcc"), "rcc", stm32l0x0::rcc::RCC_BASE, peripherals::rcc_v34_t>{};
@@ -107,8 +101,6 @@ inline constexpr auto rcc = instance_t<config::enabled("rcc"), "rcc", stm32l0x0:
 inline constexpr auto rtc = instance_t<config::enabled("rtc"), "rtc", stm32l0x0::rtc::RTC_BASE, peripherals::rtc_v15_t>{};
 
 inline constexpr auto spi1 = instance_t<config::enabled("spi1"), "spi1", stm32l0x0::spi1::SPI1_BASE, peripherals::spi_v05_t>{};
-
-inline constexpr auto stk = instance_t<config::enabled("stk"), "stk", stm32l0x0::stk::STK_BASE, peripherals::stk_v0_t>{};
 
 inline constexpr auto syscfg = instance_t<config::enabled("syscfg"), "syscfg", stm32l0x0::syscfg::SYSCFG_BASE, peripherals::syscfg_v1a_t>{};
 

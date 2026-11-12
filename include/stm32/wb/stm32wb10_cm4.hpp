@@ -14,7 +14,6 @@
 #include "../peripherals/ipcc.hpp"
 #include "../peripherals/iwdg.hpp"
 #include "../peripherals/lptim.hpp"
-#include "../peripherals/mpu.hpp"
 #include "../peripherals/pka.hpp"
 #include "../peripherals/pwr.hpp"
 #include "../peripherals/rcc.hpp"
