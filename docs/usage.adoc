@@ -121,3 +121,5 @@ python3 scripts/conformance.py build -j 2       # every instance matches its SVD
 `conformance.py` reads each SVD with its own small parser and static_asserts
 that the compiled instances hold exactly its registers and fields (address,
 name, msb, lsb); a failure names the first entry that differs.
+Each MCU is split into TUs of about 3000 SVD entries (`--batch`), roughly
+1.5–3 GB of compiler memory each; `-j` multiplies that.

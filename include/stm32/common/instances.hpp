@@ -17,10 +17,15 @@
 
 namespace erworks::stm32 {
 namespace config {
-// Without a generated config (or with STM32_ALL_PERIPHERALS) every instance is enabled.
+// Without a generated config (or with STM32_ALL_PERIPHERALS) every instance is
+// enabled. A test can name its own: #define STM32_ENABLED_INSTANCES "rcc,gpioa".
 consteval auto enabled([[maybe_unused]] std::string_view name) -> bool {
-#ifdef STM32_HAS_CONFIG
+#if defined(STM32_ENABLED_INSTANCES) || defined(STM32_HAS_CONFIG)
+#ifdef STM32_ENABLED_INSTANCES
+  std::string_view list = STM32_ENABLED_INSTANCES;
+#else
   std::string_view list = instances;
+#endif
   while (not list.empty()) {
     auto const comma = list.find(',');
     if (list.substr(0, comma) == name) {

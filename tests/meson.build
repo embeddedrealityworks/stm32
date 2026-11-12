@@ -62,6 +62,10 @@ if add_languages('cpp', native: true, required: get_option('host-tests'))
             # the cross compiler.
             '-USIMULATE_FREESTANDING',
             '-Wno-missing-braces',
+            # Meson's debug libstdc++ checks make groov's always-formatted
+            # STATIC_ASSERT messages (30k+ chars on F4 RCC) hit clang's
+            # constexpr step limit.
+            '-U_GLIBCXX_ASSERTIONS',
         ],
         override_options: ['b_lto=false', 'cpp_std=c++23'],
         native: true,

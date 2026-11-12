@@ -2,7 +2,7 @@
 """Check every generated MCU header against its SVD at compile time.
 
 Usage: conformance.py <meson build dir> [--mcu stm32f103 ...] [-j N] [--budget-gb G]
-                      [--keep DIR]
+                      [--batch ENTRIES] [--keep DIR]
 
 For each SVD, reads every peripheral's registers and fields straight from the
 XML (its own small reader, not svd2groov's parser) and writes a TU that
@@ -53,8 +53,8 @@ def bits(f: ET.Element) -> tuple[int, int] | None:
     return None
 
 
-def svd_entries(svd: Path, skip: set[str]) -> list[tuple]:
-    """Sorted (address, register, field, msb, lsb); field '' is the register."""
+def svd_entries(svd: Path, skip: set[str]) -> dict[str, list[tuple]]:
+    """Per peripheral: (address, register, field, msb, lsb); field '' is the register."""
     root = ET.parse(svd).getroot()
     elems = {p.findtext('name'): p for p in root.iter('peripheral')}
 
@@ -63,28 +63,59 @@ def svd_entries(svd: Path, skip: set[str]) -> list[tuple]:
             return registers(elems[p.get('derivedFrom')])
         return p.findall('registers/register')
 
-    out = []
+    out = {}
     for name, p in elems.items():
         if name.lower() in skip:
             continue
+        rows = out.setdefault(name.lower(), [])
         base = svd_int(p.findtext('baseAddress'))
         for r in registers(p):
             addr, reg = base + svd_int(r.findtext('addressOffset')), r.findtext('name').lower()
-            out.append((addr, reg, '', 0, 0))
+            rows.append((addr, reg, '', 0, 0))
             fields = [(f.findtext('name').lower(), bits(f)) for f in r.findall('fields/field')]
             if not fields:  # svd2groov's convention: one field over <size> bits
                 fields = [('value', (svd_int(r.findtext('size') or '32') - 1, 0))]
-            out += [(addr, reg, n, *b) for n, b in fields
-                    if b is not None and not n.startswith('reserved')]
-    return sorted(out)
+            rows += [(addr, reg, n, *b) for n, b in fields
+                     if b is not None and not n.startswith('reserved')]
+    return out
 
 
-def translation_unit(family: str, stem: str, entries: list[tuple]) -> str:
-    header = (HEADERS / family / f'{stem}.hpp').read_text()
-    instances = re.findall(r'inline constexpr auto (\w+) = instance_t<', header)
+def svd_key(instance: str) -> str:
+    """The SVD peripheral an instance comes from: svd2groov splits a LUT off
+    into <name>_lut at the same base, and appends _ to C++ keywords."""
+    return instance.removesuffix('_lut').rstrip('_')
+
+
+def batches(instances: list[str], per_periph: dict[str, list[tuple]],
+            size: int) -> list[tuple[list[str], list[tuple]]]:
+    """Instances in groups of about size SVD entries, each with its entries:
+    one TU per MCU needs over 8 GB on the large parts."""
+    groups: dict[str, list[str]] = {}
+    for i in instances:
+        groups.setdefault(svd_key(i), []).append(i)
+    if (lost := sorted(per_periph.keys() - groups.keys())):
+        raise SystemExit(f'SVD peripherals with no instance in the header: {lost}')
+    out, cur, rows = [], [], []
+    for key, insts in groups.items():
+        cur += insts
+        rows += per_periph.get(key, [])
+        if len(rows) >= size:
+            out.append((cur, sorted(rows)))
+            cur, rows = [], []
+    if cur and out and len(rows) < size // 2:  # a small rest joins the last TU
+        out[-1] = (out[-1][0] + cur, sorted(out[-1][1] + rows))
+    elif cur:
+        out.append((cur, sorted(rows)))
+    return out
+
+
+def translation_unit(family: str, stem: str, instances: list[str],
+                     entries: list[tuple]) -> str:
     rows = ',\n'.join(f'  {{{a:#x}u, "{r}", "{f}", {m}, {l}}}' for a, r, f, m, l in entries)
     args = ',\n  '.join(f'mcu::{i}' for i in instances)
-    return (f'#include <stm32/common/concurrency.hpp>\n'
+    # Only this batch's instances become groups; the rest cost nothing.
+    return (f'#define STM32_ENABLED_INSTANCES "{",".join(instances)}"\n'
+            f'#include <stm32/common/concurrency.hpp>\n'
             f'#include <stm32/{family}/{stem}.hpp>\n'
             f'#include "conformance.hpp"\n'
             f'namespace mcu = erworks::stm32;\n'
@@ -100,6 +131,8 @@ def main() -> int:
     ap.add_argument('--budget-gb', type=float, default=8.0,
                     help='fail a TU whose peak memory exceeds this')
     ap.add_argument('--keep', type=Path, help='also write the TUs to this directory')
+    ap.add_argument('--batch', type=int, default=3000,
+                    help='SVD entries per TU (memory grows with it)')
     args = ap.parse_args()
 
     base, cwd = check_headers.base_command(args.build)
@@ -116,21 +149,26 @@ def main() -> int:
         family = svd2groov.family_from_mcu(stem)
         cpu = re.search(r'core/(cm\w+)\.hpp', (HEADERS / family / f'{stem}.hpp').read_text())
         names, _ = svd2groov.core_info(HEADERS / 'core', cpu[1] if cpu else '')
-        entries = svd_entries(svd, names | svd2groov.CORE_ALIASES)
-        tu = translation_unit(family, stem, entries)
-        if args.keep:
-            args.keep.mkdir(parents=True, exist_ok=True)
-            (args.keep / f'{stem}.cpp').write_text(tu)
+        per_periph = svd_entries(svd, names | svd2groov.CORE_ALIASES)
+        instances = re.findall(r'inline constexpr auto (\w+) = instance_t<',
+                               (HEADERS / family / f'{stem}.hpp').read_text())
         cmd = base + check_headers.core_flags(family, stem) + [
             '-DSTM32_ALL_PERIPHERALS', f'-I{ROOT / "tests"}', '-fsyntax-only', '-x', 'c++', '-']
-        jobs.append((stem, cmd, tu, entries))
+        parts = batches(instances, per_periph, args.batch)
+        for n, (insts, entries) in enumerate(parts):
+            name = stem if len(parts) == 1 else f'{stem}/{n + 1}of{len(parts)}'
+            tu = translation_unit(family, stem, insts, entries)
+            if args.keep:
+                args.keep.mkdir(parents=True, exist_ok=True)
+                (args.keep / f'{name.replace("/", "_")}.cpp').write_text(tu)
+            jobs.append((name, cmd, tu, entries))
 
     failed = 0
     with ThreadPoolExecutor(args.j) as pool:
         for (stem, _, _, entries), (rc, secs, rss, out) in zip(
                 jobs, pool.map(lambda j: check_headers.run(j[1], cwd, j[2]), jobs)):
             over = rss > args.budget_gb
-            print(f'{"FAIL" if rc else "OVER" if over else "ok":4} {stem:25} {len(entries):7} '
+            print(f'{"FAIL" if rc else "OVER" if over else "ok":4} {stem:30} {len(entries):7} '
                   f'entries {secs:7.1f} s {rss:5.2f} GB', flush=True)
             if rc or over:
                 failed += 1
@@ -143,7 +181,7 @@ def main() -> int:
                     print('     the header has entries past the end of the SVD list', flush=True)
                 else:
                     print(out[-3000:], end='', flush=True)
-    print(f'{len(jobs) - failed} of {len(jobs)} conform (budget {args.budget_gb} GB per TU)')
+    print(f'{len(jobs) - failed} of {len(jobs)} TUs conform (budget {args.budget_gb} GB per TU)')
     return 1 if failed else 0
 
 
