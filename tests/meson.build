@@ -45,5 +45,29 @@ endif
 
 
 
+# Host unit tests: the native compiler, mock peripherals instead of the bus
+# (host/mock_bus.hpp, force-included so it comes before every groov header),
+# and the family's clockconfig.cpp from src/.
+if add_languages('cpp', native: true, required: get_option('host-tests'))
+    host_test = executable(
+        'host_test',
+        'host/host_test.cpp',
+        '..' / 'src' / ioc['mcu_family'] / 'clockconfig.cpp',
+        include_directories: [inc, include_directories('../src')],
+        dependencies: [groov_dep, ut_dep],
+        cpp_args: [
+            '-include', meson.current_source_dir() / 'host' / 'mock_bus.hpp',
+            # The deps are set up for the target: conc's freestanding switch
+            # would hide its <mutex> policy, and stdx picks its clang flag by
+            # the cross compiler.
+            '-USIMULATE_FREESTANDING',
+            '-Wno-missing-braces',
+        ],
+        override_options: ['b_lto=false', 'cpp_std=c++23'],
+        native: true,
+    )
+    test('host', host_test)
+endif
+
 test('svd2groov', python3, args: files('svd2groov_test.py'))
 test('ioc-parse', python3, args: files('ioc_parse_test.py'))

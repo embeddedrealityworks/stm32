@@ -95,3 +95,29 @@ the AHB and APB dividers, and the system clock switch. Settings CubeMX leaves ou
 of the `.ioc` take the family's reset or CubeMX default. F1 and F4 are supported;
 other families keep the reset clock (HSI) for now. Peripheral clock dividers
 (ADC, USB), the RTC and MCO sources, and F4 voltage scaling are not set.
+
+==== Tests
+
+`meson test` runs the generator and `.ioc` parser self-checks, and, when a
+native C++ compiler is found (option `host-tests`, `auto`), `host_test`: unit
+tests built for the build machine with mock peripherals. `tests/host/mock_bus.hpp`
+swaps a mock bus in for the groups it lists (groov's test-bus hook). Registers
+live in a map, every load and store is logged, and `mock::on_store` hooks play the
+hardware, so code from `src/` (the family's `clockconfig()`) runs unchanged and
+the test checks its writes and their order. Add a group to the list before a
+test touches it; an unlisted group still writes real addresses. With a compiler
+meson does not find by name, pass a native file (`[binaries] cpp = 'clang++-23'`).
+
+Compile-time checks are built with the firmware: `tests/access*.cpp` (write
+masks per access type), `tests/bus.cpp` (word stores) and `tests/core.cpp` (each
+core header). Two scripts check every generated header, by hand or in CI:
+
+[source, sh]
+----
+python3 scripts/check-headers.py build -j 2     # every MCU header compiles
+python3 scripts/conformance.py build -j 2       # every instance matches its SVD
+----
+
+`conformance.py` reads each SVD with its own small parser and static_asserts
+that the compiled instances hold exactly its registers and fields (address,
+name, msb, lsb); a failure names the first entry that differs.

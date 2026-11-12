@@ -1,2 +1,4 @@
 option('ioc', type: 'string', description: 'Path to the IOC file', yield: true)
 option('build-tests', type: 'boolean', description: 'Build tests', value: true)
+option('host-tests', type: 'feature', value: 'auto',
+       description: 'Build tests/host with the native C++ compiler (mock peripherals)')

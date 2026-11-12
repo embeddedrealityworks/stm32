@@ -6,6 +6,9 @@
 #include <cstdint>
 #include <utility>
 
+// On the host (tests/host) none of this applies: conc falls back to its
+// <mutex> policy.
+#if defined(__arm__)
 namespace erworks::stm32 {
 
 // Saves PRIMASK and restores it on exit, so nested critical sections are safe.
@@ -42,3 +45,4 @@ struct concurrency_policy {
 
 template <>
 inline auto conc::injected_policy<> = erworks::stm32::concurrency_policy{};
+#endif
