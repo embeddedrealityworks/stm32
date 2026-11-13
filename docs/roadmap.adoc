@@ -392,14 +392,23 @@ entries.
 
 ==== Milestone 5: verification and release
 
-* Add a conformance test generated from each SVD that compares every instance's
-  base address, register offsets and field masks to the SVD with `static_assert`.
+* (done) Add a conformance test generated from each SVD that compares every
+  instance's base address, register offsets and field masks to the SVD with
+  `static_assert` (`scripts/conformance.py`, `tests/conformance.hpp`). All 187
+  MCUs conform: 3.28 million entries in 965 TUs of about 3000 entries, each
+  enabling only its own instances; 4.4 GB peak per TU, about 4.4 h of compile
+  time in total. Not in CI yet.
+* (done) Add host unit tests on mock peripherals (`tests/host/`): NVIC enable,
+  disable and priority writes, and `clockconfig()` ordering for F1 and F4.
+  Checked on F103RB, F411RE and F446RE with clang; not yet with CI's g++.
 * Add golden-file tests of the generator using a small hand-written SVD, covering
   derivation, reserved gaps, keywords and shared namespaces.
 * Add a CI matrix with one MCU per family per core on LLVM 23, building a real
   firmware image.
 * Run a hardware smoke test on at least one board per core (M0, M0+, M3, M4, M7,
   M33, M55): clock setup, GPIO toggle, interrupt through the generated vector table.
+  M3 done: `blinky` and `blinky_irq` (SysTick, NVIC pend, STIR) on NUCLEO-F103RB
+  and F103RE.
 * Document dual-core parts: each core has its own SVD, but `concurrency_policy`
   masks interrupts on one core only, so it does not protect registers shared
   between cores.
