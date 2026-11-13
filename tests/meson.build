@@ -66,7 +66,11 @@ if add_languages('cpp', native: true, required: get_option('host-tests'))
             # STATIC_ASSERT messages (30k+ chars on F4 RCC) hit clang's
             # constexpr step limit.
             '-U_GLIBCXX_ASSERTIONS',
-        ],
+        ] + meson.get_compiler('cpp', native: true).get_supported_arguments(
+            # GCC: groov::test's bus map (stdx::type_map) has a lambda base,
+            # flagged when instantiated in a header (mock_bus.hpp).
+            '-Wno-subobject-linkage',
+        ),
         override_options: ['b_lto=false', 'cpp_std=c++23'],
         native: true,
     )

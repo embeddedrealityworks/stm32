@@ -400,7 +400,8 @@ entries.
   time in total. Not in CI yet.
 * (done) Add host unit tests on mock peripherals (`tests/host/`): NVIC enable,
   disable and priority writes, and `clockconfig()` ordering for F1 and F4.
-  Checked on F103RB, F411RE and F446RE with clang; not yet with CI's g++.
+  Checked on F103RB, F411RE and F446RE with clang, and with g++ 13.3 (CI's
+  ubuntu-24.04 compiler) on F103RB and F411RE with both cross toolchains.
 * Add golden-file tests of the generator using a small hand-written SVD, covering
   derivation, reserved gaps, keywords and shared namespaces.
 * Add a CI matrix with one MCU per family per core on LLVM 23, building a real
