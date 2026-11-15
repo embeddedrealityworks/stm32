@@ -1,4 +1,31 @@
-option('ioc', type: 'string', description: 'Path to the IOC file', yield: true)
+option('mcu', type: 'string', description: 'STM32 part number, e.g. STM32F411RETx')
+option('peripherals', type: 'array', value: [],
+       description: 'Instances to instantiate besides RCC, FLASH, PWR and the GPIO ports, e.g. usart2,tim2')
+
+# Linker. 0 or '' takes the part's value.
+option('flash_origin', type: 'string', value: '', description: 'Flash start address')
+option('flash_kb', type: 'integer', min: 0, value: 0, description: 'Flash size in KiB')
+option('ram_origin', type: 'string', value: '', description: 'RAM start address')
+option('ram_kb', type: 'integer', min: 0, value: 0, description: 'RAM size in KiB')
+option('stack_size', type: 'integer', min: 0, value: 1024, description: 'Stack size in bytes')
+
+# Clock tree, set by clockconfig() before constructors. hclk_hz 0 keeps the reset
+# clock; any other 0 takes the family's reset value.
+option('hclk_hz', type: 'integer', min: 0, value: 0, description: 'Resulting AHB clock (flash wait states)')
+option('sysclk_source', type: 'combo', choices: ['hsi', 'hse', 'pll'], value: 'hsi')
+option('pll_source', type: 'combo', choices: ['hsi', 'hse'], value: 'hsi')
+option('hse_mode', type: 'combo', choices: ['crystal', 'bypass'], value: 'crystal')
+option('hse_prediv', type: 'integer', min: 0, value: 0, description: 'F1: HSE divider before the PLL (1 or 2)')
+option('pll_mul', type: 'integer', min: 0, value: 0, description: 'F1: PLL multiplier')
+option('pll_m', type: 'integer', min: 0, value: 0)
+option('pll_n', type: 'integer', min: 0, value: 0)
+option('pll_p', type: 'integer', min: 0, value: 0)
+option('pll_q', type: 'integer', min: 0, value: 0)
+option('pll_r', type: 'integer', min: 0, value: 0)
+option('ahb_div', type: 'integer', min: 0, value: 0)
+option('apb1_div', type: 'integer', min: 0, value: 0)
+option('apb2_div', type: 'integer', min: 0, value: 0)
+
 option('build-tests', type: 'boolean', description: 'Build tests', value: true)
 option('host-tests', type: 'feature', value: 'auto',
        description: 'Build tests/host with the native C++ compiler (mock peripherals)')
