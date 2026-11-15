@@ -19,7 +19,7 @@ extern auto main() -> int;
 
 extern "C" void _reset();
 namespace erworks::stm32 {
-void clockconfig(); // src/<family>/clockconfig.cpp, from the .ioc
+void clockconfig(); // src/clockconfig.cpp, from the clock options
 }
 extern "C" void _default();
 
@@ -84,7 +84,12 @@ extern "C" void _reset() {
 }
 
 extern "C" void _default() {
-  while (true) {}
+  // The asm keeps the loop: an empty infinite loop is UB, and under LTO the
+  // weak IRQ handlers calling this compiled to nothing and ran into the next
+  // function.
+  while (true) {
+    asm volatile("");
+  }
 }
 
 
