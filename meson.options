@@ -9,22 +9,27 @@ option('ram_origin', type: 'string', value: '', description: 'RAM start address'
 option('ram_kb', type: 'integer', min: 0, value: 0, description: 'RAM size in KiB')
 option('stack_size', type: 'integer', min: 0, value: 1024, description: 'Stack size in bytes')
 
-# Clock tree, set by clockconfig() before constructors. hclk_hz 0 keeps the reset
-# clock; any other 0 takes the family's reset value.
-option('hclk_hz', type: 'integer', min: 0, value: 0, description: 'Resulting AHB clock (flash wait states)')
-option('sysclk_source', type: 'combo', choices: ['hsi', 'hse', 'pll'], value: 'hsi')
-option('pll_source', type: 'combo', choices: ['hsi', 'hse'], value: 'hsi')
+# Clock tree, set by clockconfig() before constructors (<stm32/clock.hpp>).
+# Frequencies are computed and checked against the part's limits at compile
+# time. A PLL or divider option left at 0 takes the family default.
+option('sysclk_source', type: 'combo', choices: ['reset', 'hsi', 'hse', 'pll', 'msi', 'hsi48'],
+       value: 'reset', description: 'SYSCLK source; reset keeps the clock the part starts with')
+option('pll_source', type: 'combo', choices: ['hsi', 'hse', 'msi', 'hsi48'], value: 'hsi')
+option('hse_hz', type: 'integer', min: 0, value: 0, description: 'HSE crystal or external clock frequency')
 option('hse_mode', type: 'combo', choices: ['crystal', 'bypass'], value: 'crystal')
-option('hse_prediv', type: 'integer', min: 0, value: 0, description: 'F1: HSE divider before the PLL (1 or 2)')
-option('pll_mul', type: 'integer', min: 0, value: 0, description: 'F1: PLL multiplier')
-option('pll_m', type: 'integer', min: 0, value: 0)
-option('pll_n', type: 'integer', min: 0, value: 0)
+option('msi_hz', type: 'integer', min: 0, value: 0, description: 'MSI frequency, one of the family\'s MSI ranges')
+option('hsi_div', type: 'integer', min: 0, value: 0, description: 'HSI divider where the family has one (C0, H5, H7, N6, L0)')
+option('pll_m', type: 'integer', min: 0, value: 0, description: 'PLL input divider (PREDIV on F0/F1/F3)')
+option('pll_n', type: 'integer', min: 0, value: 0, description: 'PLL multiplier (PLLMUL on F0/F1/F3/L0/L1)')
 option('pll_p', type: 'integer', min: 0, value: 0)
 option('pll_q', type: 'integer', min: 0, value: 0)
-option('pll_r', type: 'integer', min: 0, value: 0)
+option('pll_r', type: 'integer', min: 0, value: 0, description: 'PLL R divider (PLLDIV on L0/L1)')
 option('ahb_div', type: 'integer', min: 0, value: 0)
 option('apb1_div', type: 'integer', min: 0, value: 0)
 option('apb2_div', type: 'integer', min: 0, value: 0)
+option('apb3_div', type: 'integer', min: 0, value: 0, description: 'APB3 (H5, U5), APB7 (WBA), D1 and D3 APBs (H7)')
+option('supply', type: 'combo', choices: ['default', 'ldo', 'direct-smps'], value: 'default',
+       description: 'H7 power supply as the board is wired; needed on SMPS parts above VOS3')
 
 option('build-tests', type: 'boolean', description: 'Build tests', value: true)
 option('host-tests', type: 'feature', value: 'auto',

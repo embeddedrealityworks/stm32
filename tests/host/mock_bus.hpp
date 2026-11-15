@@ -9,6 +9,8 @@
 #include <async/just_result_of.hpp>
 
 #include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <functional>
 #include <map>
 #include <vector>
@@ -27,6 +29,15 @@ inline std::vector<access>                     log;
 inline std::map<std::uintptr_t, std::function<void(std::uint32_t &)>>
   on_store;
 
+// A wait loop the mock never satisfies would grow the log without end.
+inline void logged(access a) {
+  if (log.size() > 1'000'000) {
+    std::fputs("mock: over a million accesses, a wait loop never ends\n", stderr);
+    std::abort();
+  }
+  log.push_back(a);
+}
+
 inline void reset() {
   regs.clear();
   log.clear();
@@ -41,7 +52,7 @@ struct bus {
   static auto read(auto addr) -> async::sender auto {
     return async::just_result_of([=] {
       auto const a = static_cast<std::uintptr_t>(addr);
-      log.push_back({a, 0, false});
+      logged({a, 0, false});
       return static_cast<decltype(Mask)>(regs[a]);
     });
   }
@@ -53,10 +64,10 @@ struct bus {
       auto const a = static_cast<std::uintptr_t>(addr);
       T          v = static_cast<T>((value & Mask) | IdValue);
       if constexpr (static_cast<T>(Mask | IdMask) != static_cast<T>(~T{})) {
-        log.push_back({a, 0, false});
+        logged({a, 0, false});
         v |= static_cast<T>(regs[a]) & ~Mask & ~IdMask;
       }
-      log.push_back({a, v, true});
+      logged({a, v, true});
       regs[a] = v;
       if (auto const h = on_store.find(a); h != on_store.end()) {
         h->second(regs[a]);
@@ -79,6 +90,8 @@ namespace groov::test {
 using test_bus_list = make_test_bus_list<test_bus<"rcc", mock::bus<"rcc">>,
                                          test_bus<"flash", mock::bus<"flash">>,
                                          test_bus<"pwr", mock::bus<"pwr">>,
+                                         test_bus<"flash_ctrl", mock::bus<"flash_ctrl">>,
+                                         test_bus<"pwrc", mock::bus<"pwrc">>,
                                          test_bus<"gpioa", mock::bus<"gpioa">>,
                                          test_bus<"nvic", mock::bus<"nvic">>,
                                          test_bus<"scb", mock::bus<"scb">>,

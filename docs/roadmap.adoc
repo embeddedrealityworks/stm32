@@ -6,8 +6,9 @@ registers behave correctly on hardware.
 
 *Done means:*
 
-* A build selected only by a `.ioc` file configures, compiles and links with no
-  generated files checked in.
+* A build selected only by meson options (part, peripherals, clock, linker)
+  configures, compiles and links with no generated files checked in. `.ioc`
+  parsing lives in the HAL that uses this project.
 * All 187 SVDs compile on the target toolchain in CI.
 * Every SVD instance and every core peripheral present on the part exists as
   `mcu::<name>`.
@@ -402,6 +403,12 @@ entries.
   disable and priority writes, and `clockconfig()` ordering for F1 and F4.
   Checked on F103RB, F411RE and F446RE with clang, and with g++ 13.3 (CI's
   ubuntu-24.04 compiler) on F103RB and F411RE with both cross toolchains.
+* (done) Clock tree as a type (`include/stm32/clock/`): meson options become
+  `clock::tree<family, sysclk, dividers...>`, frequencies computed and checked
+  against each part's limits at compile time, applied by `src/clockconfig.cpp`
+  for every family (U3, H7R/S, N6 and WB0x/WL3x reduced). One sample per family
+  in `tests/data/clock/` runs on the mock bus (`scripts/clock-matrix.sh`, CI job
+  `clock`). Only F1 and F4 checked on hardware.
 * Add golden-file tests of the generator using a small hand-written SVD, covering
   derivation, reserved gaps, keywords and shared namespaces.
 * Add a CI matrix with one MCU per family per core on LLVM 23, building a real

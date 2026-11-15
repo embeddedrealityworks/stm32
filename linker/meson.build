@@ -1,9 +1,10 @@
+# Each setting from its option, or from the part when the option is 0 or ''.
 ld_config = configuration_data()
-ld_config.set('flash_origin', ioc['flash_origin'])
-ld_config.set('flash_kb', ioc['flash_kb'])
-ld_config.set('ram_origin', ioc['ram_origin'])
-ld_config.set('ram_kb', ioc['ram_kb'])
-ld_config.set('stack_size', ioc['stack_size'])
+foreach key : ['flash_origin', 'flash_kb', 'ram_origin', 'ram_kb']
+    value = '@0@'.format(get_option(key))
+    ld_config.set(key, value in ['', '0'] ? part[key] : value)
+endforeach
+ld_config.set('stack_size', get_option('stack_size'))
 
 ld_script = configure_file(
     input: 'stm32.ld.in',

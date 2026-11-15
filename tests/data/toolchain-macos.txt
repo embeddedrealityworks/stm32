@@ -1,7 +1,7 @@
 [constants]
 toolchain = '/Users/azo/Toolchains/arm-toolchain'
 sys_root = toolchain / 'lib/clang-runtimes'
-# -mcpu/-mfpu/-mfloat-abi are added by meson.build from the .ioc part.
+# -mcpu/-mfpu/-mfloat-abi are added by meson.build from the mcu option.
 common_args = ['--target=arm-none-eabi', '--sysroot=' + sys_root]
 link_args = ['-rtlib=compiler-rt', '-stdlib=libc++', '-nostartfiles']
 

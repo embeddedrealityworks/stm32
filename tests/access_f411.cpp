@@ -1,6 +1,6 @@
 // The access overlay on real STM32F411 registers (RM0383): a one-field write
 // leaves the other flags untouched. Building this file is the test.
-#define STM32_ALL_PERIPHERALS // every instance, whatever the .ioc enables
+#define STM32_ALL_PERIPHERALS // every instance, whatever the peripherals option enables
 #include "expect_bus.hpp"
 
 #include <stm32/common/concurrency.hpp>

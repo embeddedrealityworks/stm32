@@ -803,7 +803,7 @@ using pwr_cr3_v3_tt =
                groov::field<"reserved2", std::uint8_t, 31, 27, common::access::ro>,
                groov::field<"usb33rdy", common::bit_ready, 26, 26, common::access::ro>,
                groov::field<"usbregen", common::bit_enable, 25, 25>,
-               groov::field<"usb33den", common::bit_enable, 24, 24, common::access::wo>,
+               groov::field<"usb33den", common::bit_enable, 24, 24>,
                groov::field<"reserved1", std::uint16_t, 23, 10, common::access::ro>,
                groov::field<"vbrs", common::bit_value, 9, 9>,
                groov::field<"vbe", common::bit_value, 8, 8>,

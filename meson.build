@@ -24,45 +24,44 @@ if not meson.is_cross_build()
     error('This project is intended to be cross compiled for STM32 targets.')
 endif
 
-fs = import('fs')
-
 groov_sub = subproject('generic-register-operation-optimizer')
 groov_dep = groov_sub.get_variable('groov_dep')
 
-ioc_file = get_option('ioc')
-if not fs.is_absolute(ioc_file)
-    error('The path to the .ioc file must be absolute. :' + ioc_file)
-endif
-if not fs.is_file(ioc_file)
-    error('The .ioc file does not exist. :' + ioc_file)
+if get_option('mcu') == ''
+    error('Set the part with -Dmcu=, e.g. -Dmcu=STM32F411RETx')
 endif
 
 python3 = import('python').find_installation('python3')
 
-ioc_parse = files('scripts/ioc-parse.py')
-fs.read(ioc_file)
-
-ioc = {}
-ioc_kv = run_command(python3, ioc_parse, ioc_file, check: true)
-foreach line : ioc_kv.stdout().split('\n')
+# Header, core, FPU, memory and instances for the part.
+part = {}
+part_kv = run_command(
+    python3,
+    files('scripts/part-info.py'),
+    get_option('mcu'),
+    ','.join(get_option('peripherals')),
+    check: false,
+)
+if part_kv.returncode() != 0
+    error(part_kv.stderr().strip())
+endif
+foreach line : part_kv.stdout().split('\n')
     if line == ''
         continue
     endif
     kv = line.split('=')
-    ioc += {kv[0]: '='.join(kv.slice(1, kv.length()))}
+    part += {kv[0]: '='.join(kv.slice(1, kv.length()))}
 endforeach
-
-ioc_conf = configuration_data(ioc)
 
 # CPU flags come from the part. They also go on stm32_dep, because a subproject
 # may not use add_global_arguments.
-mcu_args = ['-mcpu=' + ioc['mcu_core']]
-if ioc['mcu_fpu'] == 'none'
+mcu_args = ['-mcpu=' + part['mcu_core']]
+if part['mcu_fpu'] == 'none'
     mcu_args += '-mfloat-abi=soft'
-elif ioc['mcu_fpu'] == 'auto'
+elif part['mcu_fpu'] == 'auto'
     mcu_args += '-mfloat-abi=hard'    # the FPU -mcpu implies
 else
-    mcu_args += ['-mfpu=' + ioc['mcu_fpu'], '-mfloat-abi=hard']
+    mcu_args += ['-mfpu=' + part['mcu_fpu'], '-mfloat-abi=hard']
 endif
 add_project_arguments(mcu_args, language: 'cpp')
 

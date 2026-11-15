@@ -2,6 +2,7 @@
 // the main loop pends IRQ 28 (TIM2 on F1 and F4; the timer itself is never
 // started) through NVIC ISPR, then through SCB STIR, and TIM2_IRQHandler
 // toggles the LED. A steady LED means one of the two paths does not fire.
+#include <stm32/clock.hpp>
 #include <stm32/mcu.hpp>
 
 #include <async/just.hpp>
@@ -23,10 +24,7 @@ void write_now(auto... fields) {
   async::just(fields...) | groov::sync_write();
 }
 
-constexpr std::uint32_t hclk_hz     = mcu::config::hclk_hz != 0
-                                        ? mcu::config::hclk_hz
-                                      : family == "f1" ? 800'0000
-                                                       : 1600'0000;
+constexpr std::uint32_t hclk_hz     = mcu::config::clocks::hclk_hz;
 constexpr std::uint32_t half_second = hclk_hz / 8 / 2;
 static_assert(half_second - 1 <= 0xff'ffff,
               "0.5 s exceeds SysTick's 24-bit reload");

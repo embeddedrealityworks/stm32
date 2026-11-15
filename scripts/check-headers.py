@@ -22,9 +22,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-_spec = importlib.util.spec_from_file_location('ioc_parse', ROOT / 'scripts' / 'ioc-parse.py')
-ioc_parse = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(ioc_parse)
+_spec = importlib.util.spec_from_file_location('part_info', ROOT / 'scripts' / 'part-info.py')
+part_info = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(part_info)
 
 
 def base_command(build: Path) -> tuple[list[str], str]:
@@ -44,9 +44,9 @@ def base_command(build: Path) -> tuple[list[str], str]:
 
 
 def core_flags(family: str, stem: str) -> list[str]:
-    header = (ioc_parse.HEADER_ROOT / family / f'{stem}.hpp').read_text()
-    core = ioc_parse.HEADER_CORES[re.search(r'core/(cm\w+)\.hpp', header).group(1)]
-    fpu = ioc_parse.fpu_for(core, stem.removeprefix('stm32'), stem)
+    header = (part_info.HEADER_ROOT / family / f'{stem}.hpp').read_text()
+    core = part_info.HEADER_CORES[re.search(r'core/(cm\w+)\.hpp', header).group(1)]
+    fpu = part_info.fpu_for(core, stem.removeprefix('stm32'), stem)
     if fpu == 'none':
         return [f'-mcpu={core}', '-mfloat-abi=soft']
     if fpu == 'auto':
@@ -79,15 +79,15 @@ def main() -> int:
     args = ap.parse_args()
 
     base, cwd = base_command(args.build)
-    families = args.family or sorted(p.name for p in ioc_parse.HEADER_ROOT.iterdir()
+    families = args.family or sorted(p.name for p in part_info.HEADER_ROOT.iterdir()
                                      if p.is_dir() and p.name not in ('common', 'core'))
     jobs = []
     for family in families:
-        for header in sorted((ioc_parse.HEADER_ROOT / family).glob('stm32*.hpp')):
+        for header in sorted((part_info.HEADER_ROOT / family).glob('stm32*.hpp')):
             stem, flags = header.stem, core_flags(family, header.stem)
             tu = (f'#include <stm32/common/concurrency.hpp>\n'
                   f'#include <stm32/{family}/{stem}.hpp>\n')
-            # Every instance, not only those the build's .ioc enables.
+            # Every instance, not only those the build's peripherals option enables.
             jobs.append((f'{family}/{stem}.hpp',
                          base + flags + ['-DSTM32_ALL_PERIPHERALS', '-fsyntax-only', '-x', 'c++', '-'], tu))
             irq = ROOT / 'src' / family / stem / 'irq_vector.cpp'

@@ -1,4 +1,5 @@
 // Blinks the user LED on PA5 (LD2 on Nucleo-64 boards): 0.5 s on, 0.5 s off.
+#include <stm32/clock.hpp>
 #include <stm32/mcu.hpp>
 
 #include <async/just.hpp>
@@ -20,12 +21,8 @@ void write_now(auto... fields) {
   async::just(fields...) | groov::sync_write();
 }
 
-// SysTick from AHB/8 reloads every 0.5 s. Without a clock in the .ioc the part
-// runs on its reset HSI.
-constexpr std::uint32_t hclk_hz     = mcu::config::hclk_hz != 0
-                                        ? mcu::config::hclk_hz
-                                      : family == "f1" ? 800'0000
-                                                       : 1600'0000;
+// SysTick from AHB/8 reloads every 0.5 s.
+constexpr std::uint32_t hclk_hz     = mcu::config::clocks::hclk_hz;
 constexpr std::uint32_t half_second = hclk_hz / 8 / 2;
 static_assert(half_second - 1 <= 0xff'ffff,
               "0.5 s exceeds SysTick's 24-bit reload");

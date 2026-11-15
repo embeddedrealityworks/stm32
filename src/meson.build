@@ -1,7 +1,5 @@
 stm32_src = files(
+    'clockconfig.cpp',
     'startup.cpp',
-    ioc['mcu_family'] / ioc['stm32_mcu'] / 'irq_vector.cpp',
+    part['mcu_family'] / part['stm32_mcu'] / 'irq_vector.cpp',
 )
-
-# Clock tree from the .ioc, one file per family.
-stm32_src += files(ioc['mcu_family'] / 'clockconfig.cpp')

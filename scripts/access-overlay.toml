@@ -424,3 +424,24 @@ kinds = ["gpio"]
 registers = 'cr[lh]'
 fields = 'cnf\d+'
 type = "gpio_f1_cnf"
+
+# --- RCC CR: CSSON and MSIRGSEL are "rs" in the manuals (set by writing 1,
+# writing 0 has no effect, readable); the L4, L5 and WB SVDs say write-only,
+# which blocks every partial write to CR (HSEON, PLLON, MSIRANGE...).
+[[rule]]
+kinds = ["rcc"]
+registers = 'cr'
+fields = 'csson|msirgsel'
+writable_only = true
+access = "rs"
+families = ["l4", "l5", "wb"]
+
+# --- PWR CR3: USB33DEN is read-write in RM0468; the H72x/H73x SVD says
+# write-only, which blocks the supply configuration write.
+[[rule]]
+kinds = ["pwr"]
+registers = 'cr3'
+fields = 'usb33den'
+writable_only = true
+access = "rw"
+families = ["h7"]

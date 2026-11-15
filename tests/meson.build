@@ -25,7 +25,7 @@ endforeach
 executable('smoke', 'smoke.cpp', dependencies: stm32_dep, name_suffix: 'elf')
 
 # shortcut: blinky knows the F1 and F4 RCC/GPIO only, add families as boards need them.
-if ioc['mcu_family'] in ['f1', 'f4']
+if part['mcu_family'] in ['f1', 'f4']
 exe = executable('blinky', 'blinky.cpp', dependencies: stm32_dep, name_suffix: 'elf')
 objcopy = find_program('objcopy', required: true)
 bin = custom_target('blinky.bin',
@@ -47,13 +47,13 @@ endif
 
 # Host unit tests: the native compiler, mock peripherals instead of the bus
 # (host/mock_bus.hpp, force-included so it comes before every groov header),
-# and the family's clockconfig.cpp from src/.
+# and src/clockconfig.cpp.
 if add_languages('cpp', native: true, required: get_option('host-tests'))
     host_test = executable(
         'host_test',
         'host/host_test.cpp',
-        '..' / 'src' / ioc['mcu_family'] / 'clockconfig.cpp',
-        include_directories: [inc, include_directories('../src')],
+        '..' / 'src' / 'clockconfig.cpp',
+        include_directories: inc,
         dependencies: [groov_dep, ut_dep],
         cpp_args: [
             '-include', meson.current_source_dir() / 'host' / 'mock_bus.hpp',
@@ -78,4 +78,4 @@ if add_languages('cpp', native: true, required: get_option('host-tests'))
 endif
 
 test('svd2groov', python3, args: files('svd2groov_test.py'))
-test('ioc-parse', python3, args: files('ioc_parse_test.py'))
+test('part-info', python3, args: files('part_info_test.py'))
