@@ -47,7 +47,7 @@ namespace detail {
 template <stdx::ct_string Name> struct disabled {
   template <typename... Ts> constexpr auto operator()(Ts const &...) const {
     static_assert(stdx::always_false_v<Ts...>,
-                  "peripheral not in the peripherals option (see <stm32/config.hpp>)");
+                  "peripheral not in stm32_peripherals (see <stm32/config.hpp>)");
   }
 };
 

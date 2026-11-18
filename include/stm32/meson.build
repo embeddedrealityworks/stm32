@@ -38,24 +38,49 @@ configure_file(
     configuration: {'CONFIG': '\n'.join(config_lines)},
 )
 
-# <stm32/clock.hpp>: the clock options as a clock::tree type.
+# <stm32/clock.hpp>: the stm32_* clock properties as a clock::tree type. A PLL
+# or divider left at 0 takes the family default.
+clk = {}
+foreach k, default : {
+    'sysclk_source': 'reset',    # reset, hsi, hse, pll, msi, hsi48
+    'pll_source': 'hsi',    # hsi, hse, msi, hsi48
+    'hse_hz': 0,
+    'hse_mode': 'crystal',    # crystal, bypass
+    'msi_hz': 0,
+    'hsi_div': 0,
+    'pll_m': 0,
+    'pll_n': 0,
+    'pll_p': 0,
+    'pll_q': 0,
+    'pll_r': 0,
+    'ahb_div': 0,
+    'apb1_div': 0,
+    'apb2_div': 0,
+    'apb3_div': 0,
+    'supply': 'default',    # default, ldo, direct-smps
+}
+    clk += {k: meson.get_external_property('stm32_' + k, default)}
+endforeach
+if clk['hse_mode'] not in ['crystal', 'bypass']
+    error('stm32_hse_mode must be crystal or bypass')
+endif
 oscillators = {
-    'hsi': 'clock::hsi<@0@>'.format(get_option('hsi_div')),
+    'hsi': 'clock::hsi<@0@>'.format(clk['hsi_div']),
     'hse': 'clock::hse<@0@u, @1@>'.format(
-        get_option('hse_hz'),
-        get_option('hse_mode') == 'bypass' ? 'true' : 'false',
+        clk['hse_hz'],
+        clk['hse_mode'] == 'bypass' ? 'true' : 'false',
     ),
-    'msi': 'clock::msi<@0@u>'.format(get_option('msi_hz')),
+    'msi': 'clock::msi<@0@u>'.format(clk['msi_hz']),
     'hsi48': 'clock::hsi48',
 }
-sysclk = get_option('sysclk_source')
+sysclk = clk['sysclk_source']
 if sysclk == 'reset'
     sysclk_type = 'clock::reset'
 elif sysclk == 'pll'
-    pll_args = [oscillators[get_option('pll_source')]]
+    pll_args = [oscillators[clk['pll_source']]]
     foreach k : ['m', 'n', 'p', 'q', 'r']
-        if get_option('pll_' + k) != 0
-            pll_args += 'clock::@0@<@1@>'.format(k, get_option('pll_' + k))
+        if clk['pll_' + k] != 0
+            pll_args += 'clock::@0@<@1@>'.format(k, clk['pll_' + k])
         endif
     endforeach
     sysclk_type = 'clock::pll<' + ', '.join(pll_args) + '>'
@@ -64,14 +89,14 @@ else
 endif
 tree_args = ['clock::@0@<"@1@">'.format(part['mcu_family'], part['mcu_line']), sysclk_type]
 foreach k : ['ahb', 'apb1', 'apb2', 'apb3']
-    if get_option(k + '_div') != 0
-        tree_args += 'clock::@0@<@1@>'.format(k, get_option(k + '_div'))
+    if clk[k + '_div'] != 0
+        tree_args += 'clock::@0@<@1@>'.format(k, clk[k + '_div'])
     endif
 endforeach
 
 supply_values = {'default': 0, 'ldo': 1, 'direct-smps': 2}
-if get_option('supply') != 'default'
-    tree_args += 'clock::supply<@0@>'.format(supply_values[get_option('supply')])
+if clk['supply'] != 'default'
+    tree_args += 'clock::supply<@0@>'.format(supply_values[clk['supply']])
 endif
 
 instances = part['instances'].split(',')

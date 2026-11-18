@@ -4,7 +4,7 @@
 Usage: part-info.py <part> [instance,instance,...]
 
 meson.build reads the lines into the `part` dict; include/stm32/meson.build turns
-them, with the clock options, into <stm32/config.hpp>.
+them, with the clock properties, into <stm32/config.hpp>.
 """
 
 import argparse
@@ -66,7 +66,7 @@ def fpu_for(core: str, line: str, stem: str) -> str:
     return {"cortex-m4": "fpv4-sp-d16", "cortex-m33": "fpv5-sp-d16"}.get(core, "auto")
 
 
-# Clock setup needs these even when the peripherals option leaves them out.
+# Clock setup needs these even when stm32_peripherals leaves them out.
 ALWAYS_USED = ("rcc", "flash", "pwr", "flash_ctrl", "pwrc")  # WB0x, WL3x: the last two
 
 
@@ -91,7 +91,7 @@ def part_info(name: str, wanted: list[str]) -> dict[str, str]:
     # e.g. STM32F103C8Tx, STM32G0B1RETx, STM32WLE5JCIx, STM32WBA55CGUx
     m = re.match(r"STM32(WBA|WB|WL|GB|[A-Z]\d)([0-9A-Z]{2})([A-Z])([A-Z0-9])([A-Z])", name)
     if not m:
-        sys.exit(f"Error: cannot parse STM32 part number {name!r} (option mcu)")
+        sys.exit(f"Error: cannot parse STM32 part number {name!r} (stm32_mcu)")
     family = m.group(1).lower()
     info["mcu_family"] = family
     info["mcu_line"] = f"{family}{m.group(2).lower()}"
@@ -117,7 +117,7 @@ def part_info(name: str, wanted: list[str]) -> dict[str, str]:
     # config::instances in <stm32/config.hpp>; the aggregate instantiates only these
     used, unknown = used_instances(HEADER_ROOT / family / f"{stem}.hpp", wanted)
     if unknown:
-        sys.exit(f"Error: {stem}.hpp has no instance {', '.join(unknown)} (option peripherals)")
+        sys.exit(f"Error: {stem}.hpp has no instance {', '.join(unknown)} (stm32_peripherals)")
     info["instances"] = ",".join(used)
 
     info["mcu_core"] = part["core"]

@@ -79,3 +79,4 @@ endif
 
 test('svd2groov', python3, args: files('svd2groov_test.py'))
 test('part-info', python3, args: files('part_info_test.py'))
+test('ioc2cross', python3, args: files('ioc2cross_test.py'))

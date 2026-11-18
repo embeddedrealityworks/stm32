@@ -1,7 +1,7 @@
 [constants]
 toolchain = '/opt/toolchain/gnu-13'
 prefix = toolchain / 'bin/arm-none-eabi-'
-# -mcpu/-mfpu/-mfloat-abi are added by meson.build from the mcu option.
+# -mcpu/-mfpu/-mfloat-abi are added by meson.build from the stm32_mcu property.
 link_args = ['-nostartfiles', '--specs=nano.specs', '--specs=nosys.specs']
 
 [built-in options]

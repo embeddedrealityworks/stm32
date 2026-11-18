@@ -1,10 +1,9 @@
-# Each setting from its option, or from the part when the option is 0 or ''.
+# Each setting from its stm32_* property, or from the part.
 ld_config = configuration_data()
 foreach key : ['flash_origin', 'flash_kb', 'ram_origin', 'ram_kb']
-    value = '@0@'.format(get_option(key))
-    ld_config.set(key, value in ['', '0'] ? part[key] : value)
+    ld_config.set(key, '@0@'.format(meson.get_external_property('stm32_' + key, part[key])))
 endforeach
-ld_config.set('stack_size', get_option('stack_size'))
+ld_config.set('stack_size', meson.get_external_property('stm32_stack_size', 1024))
 
 ld_script = configure_file(
     input: 'stm32.ld.in',

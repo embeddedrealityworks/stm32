@@ -27,8 +27,11 @@ endif
 groov_sub = subproject('generic-register-operation-optimizer')
 groov_dep = groov_sub.get_variable('groov_dep')
 
-if get_option('mcu') == ''
-    error('Set the part with -Dmcu=, e.g. -Dmcu=STM32F411RETx')
+# Settings come from [properties] in a machine file, all named stm32_*; see
+# docs/usage.adoc. scripts/ioc2cross.py writes one from a CubeMX .ioc.
+mcu = meson.get_external_property('stm32_mcu', '')
+if mcu == ''
+    error('Set stm32_mcu in a cross file [properties], e.g. stm32_mcu = \'STM32F411RETx\'')
 endif
 
 python3 = import('python').find_installation('python3')
@@ -38,8 +41,8 @@ part = {}
 part_kv = run_command(
     python3,
     files('scripts/part-info.py'),
-    get_option('mcu'),
-    ','.join(get_option('peripherals')),
+    mcu,
+    ','.join(meson.get_external_property('stm32_peripherals', [])),
     check: false,
 )
 if part_kv.returncode() != 0

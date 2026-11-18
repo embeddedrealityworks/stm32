@@ -9,27 +9,38 @@ subprojects/stm32.wrap:
 url = https://github.com/embeddedrealityworks/stm32.git
 ----
 
-meson.build: the part, the instances to use, the clock tree and the linker
-settings are meson options (`meson.options`). A HAL that reads them from a `.ioc`
-passes them on:
+The part, the instances to use, the clock tree and the linker settings are
+`[properties]` in a meson machine file, each named `stm32_*`. Every setting is
+readable with `meson.get_external_property('stm32_<name>')`, also from the
+project that uses this one as a subproject:
 
+[source, ini]
+----
+[properties]
+stm32_mcu = 'STM32F411RETx'
+stm32_peripherals = ['usart2', 'tim2']
+stm32_sysclk_source = 'pll'
+stm32_pll_source = 'hsi'
+stm32_pll_n = 336
+stm32_pll_p = 4
+stm32_apb1_div = 2
+----
+
+`scripts/ioc2cross.py board.ioc board.ini` writes this file from a STM32CubeMX
+`.ioc`. Settings the `.ioc` leaves out are left out of the file and take the
+family default.
+
+meson.build:
 [source, meson]
 ----
-stm32_sub = subproject('stm32', default_options: {
-  'mcu': 'STM32F411RETx',
-  'peripherals': ['usart2', 'tim2'],
-  'sysclk_source': 'pll', 'pll_source': 'hsi', 'pll_n': 336, 'pll_p': 4,
-  'apb1_div': 2,
-})
-stm32_dep = stm32_sub.get_variable('stm32_dep')
+stm32_dep = subproject('stm32').get_variable('stm32_dep')
 ----
 
 Configure with `tests/data/toolchain.txt` (LLVM, ATfE) or
 `tests/data/toolchain-gnu.txt` (Arm GNU Toolchain 13, newlib-nano). They hold
-only the toolchain; `-mcpu`, `-mfpu` and `-mfloat-abi` come from the `mcu`
-option, through `stm32_dep`. Options can also come from a second machine file,
-as `tests/data/nucleo-f411re.ini` does (`[project options]`, or
-`[stm32:project options]` when this is a subproject):
+only the toolchain; `-mcpu`, `-mfpu` and `-mfloat-abi` come from `stm32_mcu`,
+through `stm32_dep`. Layer the board file on top, as with
+`tests/data/nucleo-f411re.ini`:
 
 [source, sh]
 ----
@@ -86,26 +97,26 @@ write_now(mcu::nvic("icer0.clrena28"_f = groov::clear)); // disable
 write_now(mcu::scb("stir.intid"_f = std::uint16_t{28})); // pend from software (M3 and up)
 ----
 
-Meson also generates `<stm32/config.hpp>` from the options: the part and memory
+Meson also generates `<stm32/config.hpp>` from the properties: the part and memory
 as `inline constexpr` values in `erworks::stm32::config`. Its
 `config::instances` lists the instances named in `peripherals`, plus RCC, FLASH,
 PWR and the GPIO ports; a name the part does not have stops configuration. Only
 those are instantiated as `mcu::<name>`, which keeps compile time low; any other
 instance is a placeholder that fails to compile when used, with
-`peripheral not in the peripherals option`. Define `STM32_ALL_PERIPHERALS` to
+`peripheral not in stm32_peripherals`. Define `STM32_ALL_PERIPHERALS` to
 instantiate every peripheral on the part, at a much higher compile cost.
 
-The linker script takes `stack_size` (default 1024) and, when set,
-`flash_origin`, `flash_kb`, `ram_origin` and `ram_kb`; otherwise memory comes
+The linker script takes `stm32_stack_size` (default 1024) and, when set,
+`stm32_flash_origin`, `stm32_flash_kb`, `stm32_ram_origin` and `stm32_ram_kb`; otherwise memory comes
 from the part (`scripts/stm32-parts.csv`).
 
 ===== Clock tree
 
-The clock options become a type in the generated `<stm32/clock.hpp>`:
+The clock properties become a type in the generated `<stm32/clock.hpp>`:
 
 [source,cpp]
 ----
-// -Dmcu=STM32F411RETx -Dsysclk_source=pll -Dpll_source=hsi -Dpll_n=336 -Dpll_p=4 -Dapb1_div=2
+// the [properties] above
 using clocks = clock::tree<clock::f4<"f411">,
                            clock::pll<clock::hsi<0>, clock::n<336>, clock::p<4>>,
                            clock::apb1<2>>;
@@ -120,9 +131,9 @@ code calls `clockconfig()` (`src/clockconfig.cpp`) before constructors and
 `main()`, which applies the tree in a safe order: voltage scale (and F4/F7
 over-drive, G4/L4+ boost, U5 EPOD booster) and flash wait states up first, then
 the oscillator, the PLL, the bus dividers, and the SYSCLK switch last.
-`sysclk_source=reset` (the default) keeps the reset clock and writes nothing.
+`stm32_sysclk_source = 'reset'` (the default) keeps the reset clock and writes nothing.
 
-The PLL options are uniform: `pll_m` divides the input, `pll_n` multiplies,
+The PLL properties are uniform (named here without `stm32_`): `pll_m` divides the input, `pll_n` multiplies,
 `pll_p`/`pll_q`/`pll_r` divide the outputs; F0/F1/F3 take `pll_m` as PREDIV and
 `pll_n` as PLLMUL, L0/L1 `pll_n` as PLLMUL and `pll_r` as PLLDIV. SYSCLK comes from
 P (F2/F4/F7, H5, H7) or R (G0/G4/L4/L5/U0/WB/WL, U5, WBA). A parameter the
