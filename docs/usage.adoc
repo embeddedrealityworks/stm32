@@ -79,7 +79,7 @@ does nothing.
 The core blocks (`mcu::nvic`, `mcu::scb`, `mcu::systick`, and `mpu`, `fpu`,
 `dwt`... where the core has them) come from `<stm32/core/<cpu>/*.hpp>`, not the
 SVD. NVIC fields are named by IRQ number, the position in
-`src/<family>/<mcu>/irq_vector.cpp` (IRQ 28 is `iser0.setena28`, its priority
+stm32hal's `src/<family>/<mcu>/irq_vector.cpp` (IRQ 28 is `iser0.setena28`, its priority
 `ipr7.pri28`). Define the handler with its vector table name to replace the
 weak default:
 
@@ -123,7 +123,7 @@ static_assert(mcu::config::clocks::hclk_hz == 84'000'000);
 compile time (for baud rates and timers) and static_asserts them against the
 part's limits: PLL input and VCO ranges, divider values, SYSCLK, HCLK and APB
 maxima. A wrong setting fails to compile with a `clock: ...` message. The startup
-code calls `clockconfig()` (`src/clockconfig.cpp`) before constructors and
+code calls `clockconfig()` (stm32hal's `src/clockconfig.cpp`) before constructors and
 `main()`, which applies the tree in a safe order: voltage scale (and F4/F7
 over-drive, G4/L4+ boost, U5 EPOD booster) and flash wait states up first, then
 the oscillator, the PLL, the bus dividers, and the SYSCLK switch last.
@@ -155,7 +155,7 @@ native C++ compiler is found (option `host-tests`, `auto`), `host_test`: unit
 tests built for the build machine with mock peripherals. `tests/host/mock_bus.hpp`
 swaps a mock bus in for the groups it lists (groov's test-bus hook). Registers
 live in a map, every load and store is logged, and `mock::on_store` hooks play the
-hardware, so `src/clockconfig.cpp` runs unchanged and the test checks its writes
+hardware, so the clock tree's `apply()` (what stm32hal's `clockconfig()` runs) runs unchanged and the test checks its writes
 and their order: wait states, voltage, oscillator and PLL before the SYSCLK
 switch. Add a group to the list before a
 test touches it; an unlisted group still writes real addresses. With a compiler

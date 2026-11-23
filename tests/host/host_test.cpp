@@ -21,10 +21,6 @@ using groov::literals::operator""_r;
 namespace mcu   = erworks::stm32;
 namespace clk = erworks::stm32::clock;
 
-namespace erworks::stm32 {
-void clockconfig();
-}
-
 namespace {
 void write_now(auto... specs) { async::just(specs...) | groov::sync_write(); }
 
@@ -244,7 +240,7 @@ auto main() -> int {
     play_pwr<P>();
     install_rules();
 
-    mcu::clockconfig();
+    mcu::config::clocks::apply(STM32_CLOCK_GROUPS); // what stm32hal's clockconfig() runs
 
     if constexpr (not clocks::configured) {
       expect(mock::log.empty()) << "reset clock: no access";

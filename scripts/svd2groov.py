@@ -968,7 +968,7 @@ def main() -> int:
         description='Generate GROOV C++ headers from STM32 SVD files')
     parser.add_argument('svd_files', nargs='+', help='Input SVD file(s)')
     parser.add_argument('-o', '--output', help='Output base directory (e.g. include/stm32/)')
-    parser.add_argument('--src-output', help='Output base directory for .cpp files (e.g. src/)')
+    parser.add_argument('--src-output', help='Output base directory for the irq_vector .cpp files (stm32hal/src/)')
     parser.add_argument('--verbose', action='store_true', help='Print per-file progress')
     parser.add_argument('--stats', action='store_true',
                          help='Print deduplication statistics at end')

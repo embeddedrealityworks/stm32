@@ -66,21 +66,12 @@ gcc_args = meson.get_compiler('cpp').get_id() == 'gcc' ? ['-Wno-subobject-linkag
 add_project_arguments(gcc_args, language: 'cpp')
 
 subdir('include/stm32')
-subdir('src')
 
 inc = include_directories('include')
-
-stm32_lib = library(
-    'stm32_lib',
-    stm32_src,
-    include_directories: inc,
-    dependencies: groov_dep,
-)
 
 stm32_dep = declare_dependency(
     include_directories: inc,
     dependencies: [groov_dep],
-    link_with: stm32_lib,
     compile_args: atomic_cfg + gcc_args,
     # meson applies these only when compiling; clang picks the runtime variant from them at link.
     link_args: (get_option('cpp_eh') == 'none' ? ['-fno-exceptions'] : []) + (

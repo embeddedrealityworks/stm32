@@ -33,12 +33,11 @@ endif
 
 # Host unit tests: the native compiler, mock peripherals instead of the bus
 # (host/mock_bus.hpp, force-included so it comes before every groov header),
-# and src/clockconfig.cpp.
+# and the clock tree's apply().
 if add_languages('cpp', native: true, required: get_option('host-tests'))
     host_test = executable(
         'host_test',
         'host/host_test.cpp',
-        '..' / 'src' / 'clockconfig.cpp',
         include_directories: inc,
         dependencies: [groov_dep, ut_dep],
         cpp_args: [
