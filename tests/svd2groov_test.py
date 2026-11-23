@@ -139,16 +139,6 @@ assert cb('CLKDETR_DISABLE', 'CR') == 'common::bit_nenable'
 assert cb('REUSE_CORRECTION', 'CR') == 'common::bit_value'
 assert cb('WAKE', 'CR1') == 'common::bit_value'
 
-# bittype report rules
-import bittype_report  # noqa: E402
-assert bittype_report.suspects('bit_enable', 'ro', 'sr', 'fe')
-assert not bittype_report.suspects('bit_enable', 'ro', 'ier', 'errie')
-assert bittype_report.suspects('bit_ready', 'rw', 'cir', 'lsirdyie')
-assert bittype_report.suspects('bit_reset', 'rw', 'cr1', 'lsbfirst')
-assert not bittype_report.suspects('bit_enable', 'rw', 'cr1', 'ue')
-assert not bittype_report.suspects('bit_ready', 'ro', 'cr', 'hserdy')
-assert not bittype_report.suspects('bit_locked', 'rw', 'cslckr', 'locksau')
-
 # Core headers: the instances collect_mcu skips, and the NVIC size it checks
 # every SVD's IRQs against.
 core_dir = Path(__file__).resolve().parent.parent / 'include' / 'stm32' / 'core'

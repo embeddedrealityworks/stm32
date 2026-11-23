@@ -22,28 +22,14 @@ foreach core : ['cm0', 'cm0p', 'cm3', 'cm4', 'cm7', 'cm33', 'cm55']
     )
 endforeach
 
-executable('smoke', 'smoke.cpp', dependencies: stm32_dep, name_suffix: 'elf')
+# Compile checks only: linking needs a linker script, which stm32hal provides.
+static_library('smoke', 'smoke.cpp', dependencies: stm32_dep)
 
 # shortcut: blinky knows the F1 and F4 RCC/GPIO only, add families as boards need them.
 if part['mcu_family'] in ['f1', 'f4']
-exe = executable('blinky', 'blinky.cpp', dependencies: stm32_dep, name_suffix: 'elf')
-objcopy = find_program('objcopy', required: true)
-bin = custom_target('blinky.bin',
-    input: exe,
-    output: 'blinky.bin',
-    command: [objcopy, '-O', 'binary', '@INPUT@', '@OUTPUT@'],
-    build_by_default: true,
-    )
-exe_irq = executable('blinky_irq', 'blinky_irq.cpp', dependencies: stm32_dep, name_suffix: 'elf')
-custom_target('blinky_irq.bin',
-    input: exe_irq,
-    output: 'blinky_irq.bin',
-    command: [objcopy, '-O', 'binary', '@INPUT@', '@OUTPUT@'],
-    build_by_default: true,
-    )
+    static_library('blinky', 'blinky.cpp', dependencies: stm32_dep)
+    static_library('blinky_irq', 'blinky_irq.cpp', dependencies: stm32_dep)
 endif
-
-
 
 # Host unit tests: the native compiler, mock peripherals instead of the bus
 # (host/mock_bus.hpp, force-included so it comes before every groov header),
@@ -79,4 +65,3 @@ endif
 
 test('svd2groov', python3, args: files('svd2groov_test.py'))
 test('part-info', python3, args: files('part_info_test.py'))
-test('ioc2cross', python3, args: files('ioc2cross_test.py'))

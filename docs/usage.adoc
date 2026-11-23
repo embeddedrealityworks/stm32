@@ -26,10 +26,6 @@ stm32_pll_p = 4
 stm32_apb1_div = 2
 ----
 
-`scripts/ioc2cross.py board.ioc board.ini` writes this file from a STM32CubeMX
-`.ioc`. Settings the `.ioc` leaves out are left out of the file and take the
-family default.
-
 meson.build:
 [source, meson]
 ----
@@ -38,8 +34,8 @@ stm32_dep = subproject('stm32').get_variable('stm32_dep')
 
 Configure with `tests/data/toolchain.txt` (LLVM, ATfE) or
 `tests/data/toolchain-gnu.txt` (Arm GNU Toolchain 13, newlib-nano). They hold
-only the toolchain; `-mcpu`, `-mfpu` and `-mfloat-abi` come from `stm32_mcu`,
-through `stm32_dep`. Layer the board file on top, as with
+only the toolchain; the board file adds `-mcpu`, `-mfpu` and `-mfloat-abi`
+(`cpu_args`) and the memory layout. Layer the board file on top, as with
 `tests/data/nucleo-f411re.ini`:
 
 [source, sh]
@@ -106,9 +102,9 @@ instance is a placeholder that fails to compile when used, with
 `peripheral not in stm32_peripherals`. Define `STM32_ALL_PERIPHERALS` to
 instantiate every peripheral on the part, at a much higher compile cost.
 
-The linker script takes `stm32_stack_size` (default 1024) and, when set,
-`stm32_flash_origin`, `stm32_flash_kb`, `stm32_ram_origin` and `stm32_ram_kb`; otherwise memory comes
-from the part (`scripts/stm32-parts.csv`).
+This project has no linker script; stm32hal's takes `stm32_flash_origin`,
+`stm32_flash_kb`, `stm32_ram_origin`, `stm32_ram_kb` and `stm32_stack_size`
+(default 1024) from the board file.
 
 ===== Clock tree
 
@@ -148,11 +144,9 @@ wait states and voltage scaling. Not set: PLL2/PLL3 and SAI/I2S PLLs, CSI,
 peripheral kernel clocks, LSE/LSI, RTC and MCO. These run reduced for now:
 U3 (HSI16, or HSE up to 24 MHz), H7R/H7S (HSI or HSE, no PLL1), N6 (HSI, MSI or
 HSE, no PLLs or IC dividers), WB0x/WL3x (HSI64 divided, HSE 32 MHz, PLL 64 MHz),
-the H7 classic line up to VOS1 (400 MHz). N6, WL3x and GB are not in
-`scripts/stm32-parts.csv` or have no internal flash, so they do not configure
-yet. The limits come from the reference manuals and datasheets and are checked
-against mock peripherals only (`scripts/clock-matrix.sh`), not on hardware
-beyond the F1 and F4 Nucleo boards.
+the H7 classic line up to VOS1 (400 MHz). The limits come from the reference
+manuals and datasheets and are checked against mock peripherals only, not on
+hardware beyond the F1 and F4 Nucleo boards.
 
 ==== Tests
 
@@ -163,23 +157,10 @@ swaps a mock bus in for the groups it lists (groov's test-bus hook). Registers
 live in a map, every load and store is logged, and `mock::on_store` hooks play the
 hardware, so `src/clockconfig.cpp` runs unchanged and the test checks its writes
 and their order: wait states, voltage, oscillator and PLL before the SYSCLK
-switch. `scripts/clock-matrix.sh` builds and runs it for every sample in
-`tests/data/clock/` (one part and clock setting per family). Add a group to the list before a
+switch. Add a group to the list before a
 test touches it; an unlisted group still writes real addresses. With a compiler
 meson does not find by name, pass a native file (`[binaries] cpp = 'clang++-23'`).
 
 Compile-time checks are built with the firmware: `tests/access*.cpp` (write
 masks per access type), `tests/bus.cpp` (word stores) and `tests/core.cpp` (each
-core header). Two scripts check every generated header, by hand or in CI:
-
-[source, sh]
-----
-python3 scripts/check-headers.py build -j 2     # every MCU header compiles
-python3 scripts/conformance.py build -j 2       # every instance matches its SVD
-----
-
-`conformance.py` reads each SVD with its own small parser and static_asserts
-that the compiled instances hold exactly its registers and fields (address,
-name, msb, lsb); a failure names the first entry that differs.
-Each MCU is split into TUs of about 3000 SVD entries (`--batch`), roughly
-1.5–3 GB of compiler memory each; `-j` multiplies that.
+core header).

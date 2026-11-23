@@ -1,7 +1,7 @@
 [constants]
 toolchain = '/opt/toolchain/llvm-23'
 sys_root = toolchain / 'lib/clang-runtimes'
-# -mcpu/-mfpu/-mfloat-abi are added by meson.build from the stm32_mcu property.
+# -mcpu/-mfpu/-mfloat-abi come from the board file (cpu_args).
 common_args = ['--target=arm-none-eabi', '--sysroot=' + sys_root]
 link_args = ['-rtlib=compiler-rt', '-stdlib=libc++', '-nostartfiles']
 
