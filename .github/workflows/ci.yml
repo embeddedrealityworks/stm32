@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        toolchain: [llvm, gnu]
+        toolchain: [llvm]
         board: [F103RB, F411RE]
         include:
           - board: F103RB
@@ -23,11 +23,6 @@ jobs:
             cross: toolchain.txt
             version: ATfE 23.1.0
             url: https://github.com/arm/arm-toolchain/releases/download/release-23.1.0-ATfE/ATfE-23.1.0-Linux-x86_64.tar.xz
-          - toolchain: gnu
-            dir: gnu-13
-            cross: toolchain-gnu.txt
-            version: Arm GNU 13.3.rel1
-            url: https://developer.arm.com/-/media/Files/downloads/gnu/13.3.rel1/binrel/arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi.tar.xz
     steps:
       - uses: actions/checkout@v7
 

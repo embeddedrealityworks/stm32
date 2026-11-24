@@ -63,4 +63,3 @@ if add_languages('cpp', native: true, required: get_option('host-tests'))
 endif
 
 test('svd2groov', python3, args: files('svd2groov_test.py'))
-test('part-info', python3, args: files('part_info_test.py'))

@@ -33,7 +33,7 @@ stm32_dep = subproject('stm32').get_variable('stm32_dep')
 ----
 
 Configure with `tests/data/toolchain.txt` (LLVM, ATfE) or
-`tests/data/toolchain-gnu.txt` (Arm GNU Toolchain 13, newlib-nano). They hold
+`tests/data/toolchain-gnu.txt` (Arm GNU Toolchain, newlib-nano; not in CI, and hal needs GCC 14+). They hold
 only the toolchain; the board file adds `-mcpu`, `-mfpu` and `-mfloat-abi`
 (`cpu_args`) and the memory layout. Layer the board file on top, as with
 `tests/data/nucleo-f411re.ini`:

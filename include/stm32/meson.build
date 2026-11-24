@@ -8,7 +8,7 @@ configure_file(
     configuration: conf,
 )
 
-# <stm32/config.hpp>: every part-info.py value as an inline constexpr. Decimal and hex numbers become unsigned literals, everything else a
+# <stm32/config.hpp>: every part value as an inline constexpr. Decimal and hex numbers become unsigned literals, everything else a
 # std::string_view.
 config_lines = []
 foreach key, value : part

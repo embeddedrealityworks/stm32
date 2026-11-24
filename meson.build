@@ -34,27 +34,93 @@ if mcu == ''
     error('Set stm32_mcu in a cross file [properties], e.g. stm32_mcu = \'STM32F411RETx\'')
 endif
 
-python3 = import('python').find_installation('python3')
+python3 = import('python').find_installation('python3') # tests only
+fs = import('fs')
 
-# Header and instances for the part.
-part = {}
-part_kv = run_command(
-    python3,
-    files('scripts/part-info.py'),
-    mcu,
-    ','.join(meson.get_external_property('stm32_peripherals', [])),
-    check: false,
-)
-if part_kv.returncode() != 0
-    error(part_kv.stderr().strip())
-endif
-foreach line : part_kv.stdout().split('\n')
-    if line == ''
-        continue
+# Part number -> family and line: STM32F411RETx -> f4, f411; STM32WBA55CGUx -> wba, wba55.
+name = mcu.to_lower()
+family = name.substring(5, 7)
+flen = 2 # meson strings have no length()
+foreach f, l : {'wba': 3, 'wb': 2, 'wl': 2, 'gb': 2}
+    if flen == 2 and family == name.substring(5, 7) and name.startswith('stm32' + f)
+        family = f
+        flen = l
     endif
-    kv = line.split('=')
-    part += {kv[0]: '='.join(kv.slice(1, kv.length()))}
 endforeach
+line = name.substring(5, 7 + flen)
+
+# Header include/stm32/<family>/<stem>.hpp. A stem names a line, an 'x' covering
+# lines that share registers (f030 -> f0x0, h735 -> h73x); dual-core parts take
+# the main core.
+candidates = [
+    line,
+    line.substring(0, -2) + 'x' + line.substring(-1),
+    line.substring(0, -1) + 'x',
+    line.substring(0, -1),
+    name.substring(5), # GBK1CBT6
+]
+stem = ''
+foreach c : candidates
+    foreach core : ['', '_cm7', '_cm4', '_cm0p']
+        if stem == '' and fs.is_file('include/stm32' / family / 'stm32' + c + core + '.hpp')
+            stem = 'stm32' + c + core
+        endif
+    endforeach
+endforeach
+if stem == ''
+    error('No header under include/stm32/' + family + '/ for ' + mcu + ' (stm32_mcu)')
+endif
+
+# Instances the aggregate instantiates (config::instances): GPIO ports and the
+# clock groups always, the stm32_peripherals names, and their secure aliases (_s).
+# A name the part lacks takes what it stands for: can -> can1, can2 (numberless),
+# otg_fs -> otg_fs_device, otg_fs_global... (split).
+names = []
+foreach l : fs.read('include/stm32' / family / stem + '.hpp').split('\n')
+    if l.startswith('inline constexpr auto ')
+        names += l.split(' ')[3]
+    endif
+endforeach
+used = []
+foreach n : names
+    if (n.startswith('gpio') and n.substring(4) != '' and n.substring(5) == '') or n in ['rcc', 'flash', 'pwr', 'flash_ctrl', 'pwrc']
+        used += n
+    endif
+endforeach
+foreach w : meson.get_external_property('stm32_peripherals', [])
+    found = w in names ? [w] : []
+    if found.length() == 0
+        foreach n : names
+            rest = '-'
+            if n.startswith(w)
+                pieces = n.split(w)
+                rest = w.join(pieces.slice(1, pieces.length()))
+            endif
+            # tim1 must not take tim15
+            rest = w.strip('0123456789') == w ? rest.strip('0123456789') : rest
+            if rest == '' or (rest.startswith('_') and rest not in ['_s', '_ns'])
+                found += n
+            endif
+        endforeach
+    endif
+    if found.length() == 0
+        error(stem + '.hpp has no instance ' + w + ' (stm32_peripherals)')
+    endif
+    used += found
+endforeach
+foreach n : used
+    if n + '_s' in names
+        used += n + '_s'
+    endif
+endforeach
+
+part = {
+    'mcu_name': mcu.to_upper(),
+    'mcu_family': family,
+    'mcu_line': line,
+    'stm32_mcu': stem,
+    'instances': ','.join(used),
+}
 
 # conc/atomic.hpp includes this header at its end, so the Armv6-M atomic policy
 # reaches every TU using atomics. Also on stm32_dep, for code outside this project.
