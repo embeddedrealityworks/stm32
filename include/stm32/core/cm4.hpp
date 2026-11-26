@@ -8,6 +8,7 @@
 #include "cm4/coredebug.hpp"
 #include "cm4/dwt.hpp"
 #include "cm4/itm.hpp"
+#include "cm4/tpiu.hpp"
 
 namespace erworks::stm32 {
   inline constexpr auto systick = core::systick::systick_t<core::systick::SYSTICK_BASE>{};
@@ -18,5 +19,6 @@ namespace erworks::stm32 {
   inline constexpr auto coredebug = core::coredebug::coredebug_t<core::coredebug::COREDEBUG_BASE>{};
   inline constexpr auto dwt = core::dwt::dwt_t<core::dwt::DWT_BASE>{};
   inline constexpr auto itm = core::itm::itm_t<core::itm::ITM_BASE>{};
+  inline constexpr auto tpiu = core::tpiu::tpiu_t<core::tpiu::TPIU_BASE>{};
 
 }

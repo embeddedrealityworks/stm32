@@ -71,8 +71,8 @@ if stem == ''
     error('No header under include/stm32/' + family + '/ for ' + mcu + ' (stm32_mcu)')
 endif
 
-# Instances the aggregate instantiates (config::instances): GPIO ports and the
-# clock groups always, the stm32_peripherals names, and their secure aliases (_s).
+# Instances the aggregate instantiates (config::instances): GPIO ports, the
+# clock groups and the debug unit (dbg or dbgmcu, for SWO) always, the stm32_peripherals names, and their secure aliases (_s).
 # A name the part lacks takes what it stands for: can -> can1, can2 (numberless),
 # otg_fs -> otg_fs_device, otg_fs_global... (split).
 names = []
@@ -83,7 +83,7 @@ foreach l : fs.read('include/stm32' / family / stem + '.hpp').split('\n')
 endforeach
 used = []
 foreach n : names
-    if (n.startswith('gpio') and n.substring(4) != '' and n.substring(5) == '') or n in ['rcc', 'flash', 'pwr', 'flash_ctrl', 'pwrc']
+    if (n.startswith('gpio') and n.substring(4) != '' and n.substring(5) == '') or n in ['rcc', 'flash', 'pwr', 'flash_ctrl', 'pwrc', 'dbg', 'dbgmcu']
         used += n
     endif
 endforeach

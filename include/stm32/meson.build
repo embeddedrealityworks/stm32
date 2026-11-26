@@ -1,6 +1,15 @@
 conf = configuration_data()
 conf.set('MCU', part['stm32_mcu'])
 conf.set('FAMILY', part['mcu_family'])
+# The debug unit's instance (dbg or dbgmcu by part) as mcu::debug; left out on
+# parts with neither.
+debug_decl = ''
+foreach n : part['instances'].split(',')
+    if n in ['dbg', 'dbgmcu']
+        debug_decl = 'inline constexpr auto debug = ' + n + ';'
+    endif
+endforeach
+conf.set('DEBUG_DECL', debug_decl)
 
 configure_file(
     input: 'mcu.hpp.in',

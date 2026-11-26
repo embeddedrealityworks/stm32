@@ -16,6 +16,15 @@ using u32_tt = groov::reg<Name,
                           common::access::wo,
                           groov::field<"u32", std::uint32_t, 31, 0>>;
 
+// Stimulus port 0 as a byte: a byte store sends one byte (u32 sends four), a
+// load reads FIFOREADY in bit 0.
+template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
+using u8_tt = groov::reg<Name,
+                         std::uint8_t,
+                         static_cast<std::uintptr_t>(Baseaddress + Offset),
+                         common::access::rw,
+                         groov::field<"u8", std::uint8_t, 7, 0>>;
+
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using ter_tt = groov::reg<Name,
                           std::uint32_t,
@@ -153,6 +162,7 @@ template <std::uint32_t Baseaddress>
 using itm_t = groov::group<"itm",
                            groov::mmio_bus<>,
                            u32_tt<"u32", Baseaddress, 0x0>,
+                           u8_tt<"u8", Baseaddress, 0x0>,
                            ter_tt<"ter", Baseaddress, 0xe00>,
                            tpr_tt<"tpr", Baseaddress, 0xe40>,
                            tcr_tt<"tcr", Baseaddress, 0xe80>,
