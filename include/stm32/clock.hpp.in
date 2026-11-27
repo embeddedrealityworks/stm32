@@ -11,4 +11,5 @@
 
 namespace erworks::stm32::config {
 using clocks = @TREE@;
+@SYSCLK_CHECK@
 } // namespace erworks::stm32::config

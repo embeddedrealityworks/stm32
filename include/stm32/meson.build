@@ -10,14 +10,15 @@ foreach n : part['instances'].split(',')
     endif
 endforeach
 conf.set('DEBUG_DECL', debug_decl)
-# The F2/F4 ADC common block (prescaler) as mcu::adc_common: c_adc on some
-# parts; a disabled instance on parts without one (F1), so code can name it.
+# The ADC common block (F2/F4 prescaler, F3 clock mode) as mcu::adc_common:
+# c_adc on some F4s, adc1_2 (ADC1 and ADC2's) on F3; a disabled instance on
+# parts without one (F1), so code can name it.
 adc_common_decl = 'inline constexpr detail::disabled<"adc_common"> adc_common{};'
 foreach n : part['instances'].split(',')
     if n == 'adc_common'
         adc_common_decl = ''
-    elif n == 'c_adc'
-        adc_common_decl = 'inline constexpr auto adc_common = c_adc;'
+    elif n in ['c_adc', 'adc1_2']
+        adc_common_decl = 'inline constexpr auto adc_common = @0@;'.format(n)
     endif
 endforeach
 conf.set('ADC_COMMON_DECL', adc_common_decl)
@@ -78,6 +79,7 @@ foreach k, default : {
     'apb2_div': 0,
     'apb3_div': 0,
     'supply': 'default',    # default, ldo, direct-smps
+    'sysclk_hz': 0,    # expected SYSCLK (CubeMX's), checked when set
 }
     clk += {k: meson.get_external_property('stm32_' + k, default)}
 endforeach
@@ -137,5 +139,10 @@ configure_file(
         'PWR': clock_groups['PWR'],
         'FAMILY': part['mcu_family'],
         'TREE': 'clock::tree<' + ', '.join(tree_args) + '>',
+        'SYSCLK_CHECK': clk['sysclk_hz'] == 0 ? '' : (
+            'static_assert(clocks::sysclk_hz == @0@u, "clock: SYSCLK differs from stm32_sysclk_hz (a clock setting missing from the board file?)");'.format(
+                clk['sysclk_hz'],
+            )
+        ),
     },
 )

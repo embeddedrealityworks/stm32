@@ -73,7 +73,7 @@ endif
 
 # Instances the aggregate instantiates (config::instances): GPIO ports, the
 # clock groups, the debug unit (dbg or dbgmcu, for SWO) and the ADC common
-# block (adc_common or c_adc: F2/F4 ADC prescaler) always, the
+# block (adc_common or c_adc: F2/F4 ADC prescaler; adc1_2: F3 ADC clock) always, the
 # stm32_peripherals names, and their secure aliases (_s).
 # A name the part lacks takes what it stands for: can -> can1, can2 (numberless),
 # otg_fs -> otg_fs_device, otg_fs_global... (split).
@@ -85,7 +85,7 @@ foreach l : fs.read('include/stm32' / family / stem + '.hpp').split('\n')
 endforeach
 used = []
 foreach n : names
-    if (n.startswith('gpio') and n.substring(4) != '' and n.substring(5) == '') or n in ['rcc', 'flash', 'pwr', 'flash_ctrl', 'pwrc', 'dbg', 'dbgmcu', 'adc_common', 'c_adc']
+    if (n.startswith('gpio') and n.substring(4) != '' and n.substring(5) == '') or n in ['rcc', 'flash', 'pwr', 'flash_ctrl', 'pwrc', 'dbg', 'dbgmcu', 'adc_common', 'c_adc', 'adc1_2']
         used += n
     endif
 endforeach

@@ -135,6 +135,9 @@ The PLL properties are uniform (named here without `stm32_`): `pll_m` divides th
 P (F2/F4/F7, H5, H7) or R (G0/G4/L4/L5/U0/WB/WL, U5, WBA). A parameter the
 family's PLL does not have fails to compile; one left at 0 takes the family
 default. `hsi_div` divides HSI where the family can (C0, G0, H5, H7, L0, WB0x).
+`sysclk_hz`, when set, must equal the computed SYSCLK (stm32hal's `ioc2cross.py`
+copies CubeMX's value): a board file that lost a setting fails to compile
+instead of running at the wrong speed.
 `apb3_div` sets APB3 (H5, U5), APB7 (WBA) or the D1 and D3 APBs (H7). H7 parts
 with an SMPS need `supply` (`ldo` or `direct-smps`, as the board is wired) before
 they leave VOS3: the supply locks once written.
