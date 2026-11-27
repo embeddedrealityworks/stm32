@@ -10,6 +10,17 @@ foreach n : part['instances'].split(',')
     endif
 endforeach
 conf.set('DEBUG_DECL', debug_decl)
+# The F2/F4 ADC common block (prescaler) as mcu::adc_common: c_adc on some
+# parts; a disabled instance on parts without one (F1), so code can name it.
+adc_common_decl = 'inline constexpr detail::disabled<"adc_common"> adc_common{};'
+foreach n : part['instances'].split(',')
+    if n == 'adc_common'
+        adc_common_decl = ''
+    elif n == 'c_adc'
+        adc_common_decl = 'inline constexpr auto adc_common = c_adc;'
+    endif
+endforeach
+conf.set('ADC_COMMON_DECL', adc_common_decl)
 
 configure_file(
     input: 'mcu.hpp.in',

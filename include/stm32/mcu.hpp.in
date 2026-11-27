@@ -8,4 +8,6 @@ namespace mcu = erworks::stm32;
 namespace erworks::stm32 {
 // The debug unit (SWO pins, freeze bits) under one name: dbg or dbgmcu by part.
 @DEBUG_DECL@
+// The ADC common block (F2/F4 prescaler) under one name.
+@ADC_COMMON_DECL@
 } // namespace erworks::stm32
