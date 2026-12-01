@@ -47,4 +47,20 @@ using store_only_t =
 static_assert(std::is_same_v<write_t<1u << 21, ~(1u << 21)>, store_only_t>);
 // A field with no identities around it is a read-modify-write.
 static_assert(not std::is_same_v<write_t<0xffu, 0u>, store_only_t>);
+
+// ITM stimulus port as a byte register: no word spec fits it, and the full
+// write still stores one byte without reading first.
+struct byte_iface : iface {
+  template <std::unsigned_integral T>
+  static auto store(std::uintptr_t) {
+    return async::then([](T) {});
+  }
+};
+using byte_bus = groov::mmio_bus<byte_iface>;
+static_assert(std::is_same_v<
+              decltype(byte_bus::write<"u8", std::uint8_t{0xff},
+                                       std::uint8_t{}, std::uint8_t{}>(
+                std::uintptr_t{}, std::uint8_t{})),
+              decltype(async::just(std::uint8_t{}) |
+                       byte_iface::store<std::uint8_t>(0))>);
 } // namespace
