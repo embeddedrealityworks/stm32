@@ -10,4 +10,12 @@ namespace erworks::stm32 {
 @DEBUG_DECL@
 // The ADC common block (F2/F4 prescaler) under one name.
 @ADC_COMMON_DECL@
+// The EXTI port select (EXTICR1-4) under one name: afio or syscfg by part.
+@EXTICR_DECL@
+// F1's backup registers; a disabled instance elsewhere.
+@BKP_DECL@
+// The DMA request multiplexers under one name each.
+@DMA_MUX_DECL@
+// Instances the HAL names by default; disabled ones on parts without them.
+@DEFAULT_DECL@
 } // namespace erworks::stm32

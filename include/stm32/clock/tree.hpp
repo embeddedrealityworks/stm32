@@ -16,8 +16,13 @@
 
 #include <stdx/ct_string.hpp>
 
+#include <boost/mp11/list.hpp>
+
 #include <array>
+#include <cstddef>
 #include <cstdint>
+#include <span>
+#include <string_view>
 #include <tuple>
 #include <type_traits>
 #include <utility>
@@ -256,16 +261,183 @@ consteval auto wait_states(std::uint32_t hz,
 
 // --- Register access by SVD name -----------------------------------------
 //
-// SVDs name the same register "cr" or "rcc_cr", and some split a field into
-// bits ("hpre0".."hpre3", "sw0", "sw1"). A field is named once, as
-// <"rcc", "cfgr", "hpre">, and resolved against the group at compile time.
+// SVDs name the same register "cr", "rcc_cr" or, after the instance,
+// "gpioa_moder"; some split a field into bits ("hpre0".."hpre3", "sw0",
+// "sw1"). A field is named once, as <"rcc", "cfgr", "hpre">, and resolved
+// against the group at compile time.
 
+// An instance's name without its security alias: sec_gpioa, gpioa_s -> gpioa.
+template <stdx::ct_string N>
+constexpr auto plain_name = [] {
+  constexpr std::string_view s{N};
+  constexpr std::size_t      a = s.starts_with("sec_") ? 4 : 0;
+  constexpr std::size_t      b = s.ends_with("_ns") ? 3 : s.ends_with("_s") ? 2 : 0;
+  constexpr auto             v = s.substr(a, s.size() - a - b);
+  return stdx::ct_string<v.size() + 1>{v.data(), v.size()};
+}();
+
+// --- Name index -------------------------------------------------------------
+//
+// Resolving a groov path through a group instantiates a template for every
+// register and field the walk tries, once per distinct path; probing names
+// (has_reg, has_field, reg_name's spellings, hal's enable search) made that
+// gigabytes on large groups (N6 RCC: 250 registers, 2910 fields). Instead
+// each group's names are flattened once into a constexpr array, and probes
+// walk it the way groov::detail::recursive_resolve walks the types: a node
+// whose name is the path's root takes the rest of the path, else each child
+// tries the whole path; one resolving child is a match, none or several fail.
+// Only the final access resolves through groov.
+namespace index {
+struct node {
+  std::string_view name;
+  std::size_t      size; // this node and its descendants (children follow it)
+  bool             reg;  // has an address: a register
+};
+
+template <class L> struct kids;
+template <class T> struct subtree {
+  using k                            = kids<typename T::children_t>;
+  static constexpr std::size_t size = 1 + k::size;
+  static constexpr void fill(node *out, std::size_t &i) {
+    out[i++] = {std::string_view{T::name}, size, requires { T::address; }};
+    k::fill(out, i);
+  }
+};
+template <class... Ts> struct kids<boost::mp11::mp_list<Ts...>> {
+  static constexpr std::size_t size = (std::size_t{0} + ... + subtree<Ts>::size);
+  static constexpr void fill([[maybe_unused]] node *out, [[maybe_unused]] std::size_t &i) {
+    (subtree<Ts>::fill(out, i), ...);
+  }
+};
+
+// The group's tree, depth first: node 0 is the group.
+template <class G>
+constexpr auto tree = [] {
+  std::array<node, subtree<G>::size> t{};
+  std::size_t                        i = 0;
+  subtree<G>::fill(t.data(), i);
+  return t;
+}();
+
+inline constexpr std::size_t none = ~std::size_t{0};
+
+// The node the path p resolves to under node i, or none (no match, or ambiguous).
+constexpr auto resolve(std::span<node const> t, std::size_t i, std::span<std::string_view const> p)
+  -> std::size_t {
+  if (p.front() == t[i].name) {
+    p = p.subspan(1);
+    if (p.empty()) {
+      return i;
+    }
+  }
+  std::size_t found = none;
+  for (std::size_t c = i + 1; c < i + t[i].size; c += t[c].size) {
+    if (auto const r = resolve(t, c, p); r != none) {
+      if (found != none) {
+        return none; // ambiguous
+      }
+      found = r;
+    }
+  }
+  return found;
+}
+
+template <class G, stdx::ct_string... Ps>
+constexpr std::size_t find(groov::path<Ps...>) {
+  std::array<std::string_view, sizeof...(Ps)> const p{std::string_view{Ps}...};
+  return resolve(tree<G>, 0, p);
+}
+} // namespace index
+
+// groov::can_resolve<G, Path>, through the index for a group (a disabled
+// instance or clock::none resolves nothing).
+template <class G, class Path>
+constexpr bool resolvable = [] {
+  if constexpr (groov::containerlike<G>) {
+    return index::find<G>(Path{}) != index::none;
+  } else {
+    return groov::can_resolve<G, Path>;
+  }
+}();
+
+// A register by that name: a path can also end at a field ("keyr" is
+// flash_keyr's only field on G4).
+template <class G, stdx::ct_string Name>
+constexpr bool is_reg = [] {
+  if constexpr (groov::containerlike<G>) {
+    constexpr auto i = index::find<G>(groov::path<Name>{});
+    return i != index::none and index::tree<G>[i].reg;
+  } else {
+    return false;
+  }
+}();
+
+// The prefix the group's registers carry ("tim2" when TIM5's are tim2_cr1):
+// up to the first '_' of its first register, or empty.
+template <class G>
+struct layout_prefix_of {
+  static constexpr auto value = stdx::ct_string{""};
+};
+template <stdx::ct_string N, typename B, typename R, typename... Rs>
+struct layout_prefix_of<groov::group<N, B, R, Rs...>> {
+  static constexpr auto value = [] {
+    constexpr std::string_view s{R::name};
+    constexpr auto             v = s.substr(0, s.find('_') == s.npos ? 0 : s.find('_'));
+    return stdx::ct_string<v.size() + 1>{v.data(), v.size()};
+  }();
+};
+
+// A name without its trailing digits: lpuart1 -> lpuart.
+template <stdx::ct_string N>
+constexpr auto stem_name = [] {
+  constexpr std::string_view s{N};
+  constexpr auto             v = s.substr(0, s.find_last_not_of("0123456789") + 1);
+  return stdx::ct_string<v.size() + 1>{v.data(), v.size()};
+}();
+
+// Name, or where the SVD splits a register by mode its plain view:
+// cr1_disabled / cr1_fifo_disabled (USART with FIFO off; same address).
+template <class G, stdx::ct_string Name>
+constexpr auto view_name = [] {
+  constexpr auto off      = Name + stdx::ct_string{"_disabled"};
+  constexpr auto fifo_off = Name + stdx::ct_string{"_fifo_disabled"};
+  if constexpr (is_reg<G, Name>) {
+    return Name;
+  } else if constexpr (is_reg<G, off>) {
+    return off;
+  } else if constexpr (is_reg<G, fifo_off>) {
+    return fifo_off;
+  } else {
+    return Name;
+  }
+}();
+template <class G, stdx::ct_string Name>
+constexpr bool has_view = is_reg<G, view_name<G, Name>>;
+
+// The register's name in this SVD: Reg, or prefixed by the peripheral
+// (rcc_cr), the instance (gpioa_moder), the instance without its number
+// (lpuart_isr on lpuart1) or another instance sharing the layout (usart1_isr
+// on uart12, tim2_cr1 on G4's tim5);
+// each possibly split by mode.
 template <class G, stdx::ct_string Periph, stdx::ct_string Reg>
 constexpr auto reg_name = [] {
-  if constexpr (groov::can_resolve<G, groov::path<Reg>>) {
-    return Reg;
+  constexpr auto u           = stdx::ct_string{"_"};
+  constexpr auto by_periph   = Periph + u + Reg;
+  constexpr auto by_instance = plain_name<G::name> + u + Reg;
+  constexpr auto by_stem     = stem_name<plain_name<G::name>> + u + Reg;
+  constexpr auto by_first    = layout_prefix_of<G>::value + u + Reg;
+  if constexpr (has_view<G, Reg>) {
+    return view_name<G, Reg>;
+  } else if constexpr (has_view<G, by_periph>) {
+    return view_name<G, by_periph>;
+  } else if constexpr (has_view<G, by_instance>) {
+    return view_name<G, by_instance>;
+  } else if constexpr (has_view<G, by_stem>) {
+    return view_name<G, by_stem>;
+  } else if constexpr (has_view<G, by_first>) {
+    return view_name<G, by_first>;
   } else {
-    return Periph + stdx::ct_string{"_"} + Reg;
+    return by_periph; // not there: has_reg is false, access fails to compile
   }
 }();
 
@@ -287,7 +459,7 @@ template <class G, stdx::ct_string Periph, stdx::ct_string Reg,
 using bit_path = groov::path<reg_name<G, Periph, Reg>, Field + digit<I>>;
 
 template <class G, stdx::ct_string Periph, stdx::ct_string Reg>
-constexpr bool has_reg = groov::can_resolve<G, reg_path<G, Periph, Reg>>;
+constexpr bool has_reg = is_reg<G, reg_name<G, Periph, Reg>>;
 
 // Width when split into bits, else 0. Stops at the first missing bit, so a
 // field that is not split costs one lookup.
@@ -295,7 +467,7 @@ template <class G, stdx::ct_string Periph, stdx::ct_string Reg,
           stdx::ct_string Field, unsigned I = 0>
 constexpr unsigned split_width = [] {
   if constexpr (I < 10 and
-                groov::can_resolve<G, bit_path<G, Periph, Reg, Field, I>>) {
+                resolvable<G, bit_path<G, Periph, Reg, Field, I>>) {
     return 1 + split_width<G, Periph, Reg, Field, I + 1>;
   } else {
     return 0u;
@@ -305,7 +477,7 @@ constexpr unsigned split_width = [] {
 template <class G, stdx::ct_string Periph, stdx::ct_string Reg,
           stdx::ct_string Field>
 constexpr bool has_field =
-  groov::can_resolve<G, field_path<G, Periph, Reg, Field>> or
+  resolvable<G, field_path<G, Periph, Reg, Field>> or
   split_width<G, Periph, Reg, Field> != 0;
 
 // Single-bit masks of a field, low bit first (test helper: the mock bus uses
@@ -315,7 +487,7 @@ template <class G, stdx::ct_string Periph, stdx::ct_string Reg,
 constexpr auto bit_masks = [] {
   std::array<std::uint32_t, 32> out{};
   unsigned                      w = 0;
-  if constexpr (groov::can_resolve<G, field_path<G, Periph, Reg, Field>>) {
+  if constexpr (resolvable<G, field_path<G, Periph, Reg, Field>>) {
     constexpr auto mask = decltype(G::resolve(
       field_path<G, Periph, Reg, Field>{}))::template mask<std::uint32_t>;
     for (unsigned b = 0; b < 32; ++b) {
@@ -347,7 +519,7 @@ template <class G, stdx::ct_string Periph, stdx::ct_string Reg,
           stdx::ct_string Field>
 constexpr auto specs(std::uint32_t v) {
   using path = field_path<G, Periph, Reg, Field>;
-  if constexpr (groov::can_resolve<G, path>) {
+  if constexpr (resolvable<G, path>) {
     using type = typename decltype(G::resolve(path{}))::type_t;
     return std::tuple{path{} = static_cast<type>(v)};
   } else {
@@ -392,7 +564,7 @@ template <stdx::ct_string Periph, stdx::ct_string Reg, stdx::ct_string Field,
           class G>
 auto read(G group) -> std::uint32_t {
   using path = field_path<G, Periph, Reg, Field>;
-  if constexpr (groov::can_resolve<G, path>) {
+  if constexpr (resolvable<G, path>) {
     return as_uint<G, path>(groov::sync_read(group / path{}));
   } else {
     constexpr unsigned w = split_width<G, Periph, Reg, Field>;

@@ -28,6 +28,9 @@ inline std::map<std::uintptr_t, std::uint32_t> regs; // unset reads as 0
 inline std::vector<access>                     log;
 inline std::map<std::uintptr_t, std::function<void(std::uint32_t &)>>
   on_store;
+// After a load returns: read-to-clear flags (a data register clearing RXNE).
+inline std::map<std::uintptr_t, std::function<void(std::uint32_t &)>>
+  on_load;
 
 // A wait loop the mock never satisfies would grow the log without end.
 inline void logged(access a) {
@@ -42,6 +45,7 @@ inline void reset() {
   regs.clear();
   log.clear();
   on_store.clear();
+  on_load.clear();
 }
 
 // Like groov::mmio_bus: full-width stores, with no load when the written and
@@ -53,7 +57,11 @@ struct bus {
     return async::just_result_of([=] {
       auto const a = static_cast<std::uintptr_t>(addr);
       logged({a, 0, false});
-      return static_cast<decltype(Mask)>(regs[a]);
+      auto const v = static_cast<decltype(Mask)>(regs[a]);
+      if (auto const h = on_load.find(a); h != on_load.end()) {
+        h->second(regs[a]);
+      }
+      return v;
     });
   }
 

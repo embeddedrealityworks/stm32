@@ -24,6 +24,33 @@ namespace clk = erworks::stm32::clock;
 namespace {
 void write_now(auto... specs) { async::just(specs...) | groov::sync_write(); }
 
+// The name index (clock::index) answers as groov's own resolve does: hits,
+// misses, fields reached without their register, two-part paths and
+// ambiguous names (a field name in several registers), and is_reg for a
+// register but not a field.
+template <class G, stdx::ct_string... Ps>
+constexpr bool index_agrees = clk::resolvable<G, groov::path<Ps...>> == groov::can_resolve<G, groov::path<Ps...>>;
+template <class G, stdx::ct_string N>
+constexpr bool reg_agrees = clk::is_reg<G, N> == [] {
+  if constexpr (groov::can_resolve<G, groov::path<N>>) {
+    return requires { decltype(G::resolve(groov::path<N>{}))::address; };
+  } else {
+    return false;
+  }
+}();
+using rcc_t   = decltype(mcu::rcc);
+using gpioa_t = decltype(mcu::gpioa);
+static_assert(index_agrees<rcc_t, "cr"> and index_agrees<rcc_t, "rcc_cr"> and index_agrees<rcc_t, "cfgr"> and
+              index_agrees<rcc_t, "rcc_cfgr"> and index_agrees<rcc_t, "hsion"> and index_agrees<rcc_t, "pllon"> and
+              index_agrees<rcc_t, "sw"> and index_agrees<rcc_t, "rcc"> and index_agrees<rcc_t, "nosuch">);
+static_assert(index_agrees<rcc_t, "cfgr", "sw"> and index_agrees<rcc_t, "rcc_cfgr", "sw"> and
+              index_agrees<rcc_t, "cr", "hsion"> and index_agrees<rcc_t, "rcc", "cr", "hsion"> and
+              index_agrees<rcc_t, "cr", "nosuch"> and index_agrees<rcc_t, "nosuch", "hsion">);
+static_assert(index_agrees<gpioa_t, "moder"> and index_agrees<gpioa_t, "gpioa_moder"> and
+              index_agrees<gpioa_t, "moder0"> and index_agrees<gpioa_t, "mode0"> and index_agrees<gpioa_t, "odr", "odr0">);
+static_assert(reg_agrees<rcc_t, "cr"> and reg_agrees<rcc_t, "rcc_cr"> and reg_agrees<rcc_t, "hsion"> and
+              reg_agrees<gpioa_t, "moder"> and reg_agrees<gpioa_t, "gpioa_moder"> and reg_agrees<gpioa_t, "nosuch">);
+
 // A field by SVD name (see clock::set), for reading the mock registers.
 template <class G, stdx::ct_string P, stdx::ct_string R, stdx::ct_string F>
 struct field {

@@ -85,7 +85,7 @@ foreach l : fs.read('include/stm32' / family / stem + '.hpp').split('\n')
 endforeach
 used = []
 foreach n : names
-    if (n.startswith('gpio') and n.substring(4) != '' and n.substring(5) == '') or n in ['rcc', 'flash', 'pwr', 'flash_ctrl', 'pwrc', 'dbg', 'dbgmcu', 'adc_common', 'c_adc', 'adc1_2']
+    if (n.startswith('gpio') and n.substring(4) != '' and n.substring(5) == '') or n in ['rcc', 'flash', 'pwr', 'flash_ctrl', 'pwrc', 'dbg', 'dbgmcu', 'adc_common', 'c_adc', 'adc1_2', 'adc12_common', 'adc123_common', 'adcc', 'adc12']
         used += n
     endif
 endforeach
@@ -122,6 +122,7 @@ part = {
     'mcu_line': line,
     'stm32_mcu': stem,
     'instances': ','.join(used),
+    'names': ','.join(names), # every instance the part has, enabled or not
 }
 
 # conc/atomic.hpp includes this header at its end, so the Armv6-M atomic policy
