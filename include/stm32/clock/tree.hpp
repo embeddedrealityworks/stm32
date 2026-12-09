@@ -12,6 +12,7 @@
 // oscillators and the PLL, sets the bus dividers and switches SYSCLK. It runs
 // once from reset, so nothing is ever lowered or switched back.
 #include <async/just.hpp>
+#include <async/sync_wait.hpp>
 #include <groov/groov.hpp>
 
 #include <stdx/ct_string.hpp>
@@ -19,6 +20,7 @@
 #include <boost/mp11/list.hpp>
 
 #include <array>
+#include <bit>
 #include <cstddef>
 #include <cstdint>
 #include <span>
@@ -553,27 +555,38 @@ void set_reg(G group, std::uint32_t v) {
   write_now(group, reg_path<G, Periph, Reg>{} = v);
 }
 
-// A one-field read result as a number (it converts to the field's type).
+// One whole-register read straight from the group's bus: groov::sync_read's
+// checks format the whole group into a message, which on large groups (H5's
+// RCC) is more than a constant expression may take.
+template <class G, stdx::ct_string Periph, stdx::ct_string Reg>
+auto read_reg(G /*group*/) -> std::uint32_t {
+  using reg = decltype(G::resolve(reg_path<G, Periph, Reg>{}));
+  using T   = typename reg::type_t;
+  auto r    = G::bus_t::template read<reg::name, static_cast<T>(~T{})>(
+                groov::get_address<reg>()) |
+              async::sync_wait();
+  return static_cast<std::uint32_t>(stdx::get<0>(*r));
+}
+
+// The bits of field Path in a value of its register.
 template <class G, class Path>
-auto as_uint(auto const &result) -> std::uint32_t {
-  typename decltype(G::resolve(Path{}))::type_t const v = result;
-  return static_cast<std::uint32_t>(v);
+constexpr auto field_of(std::uint32_t v) -> std::uint32_t {
+  constexpr std::uint32_t mask = decltype(G::resolve(Path{}))::template mask<std::uint32_t>;
+  return (v & mask) >> std::countr_zero(mask);
 }
 
 template <stdx::ct_string Periph, stdx::ct_string Reg, stdx::ct_string Field,
           class G>
 auto read(G group) -> std::uint32_t {
-  using path = field_path<G, Periph, Reg, Field>;
+  using path           = field_path<G, Periph, Reg, Field>;
+  std::uint32_t const v = read_reg<G, Periph, Reg>(group);
   if constexpr (resolvable<G, path>) {
-    return as_uint<G, path>(groov::sync_read(group / path{}));
+    return field_of<G, path>(v);
   } else {
     constexpr unsigned w = split_width<G, Periph, Reg, Field>;
     static_assert(w != 0, "clock: no such register field on this part");
     return [&]<unsigned... I>(std::integer_sequence<unsigned, I...>) {
-      return ((as_uint<G, bit_path<G, Periph, Reg, Field, I>>(groov::sync_read(
-                 group / bit_path<G, Periph, Reg, Field, I>{}))
-               << I) |
-              ...);
+      return ((field_of<G, bit_path<G, Periph, Reg, Field, I>>(v) << I) | ...);
     }(std::make_integer_sequence<unsigned, w>{});
   }
 }
