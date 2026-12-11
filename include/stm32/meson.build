@@ -37,6 +37,15 @@ conf.set('EXTICR_DECL', exticr_decl)
 # keep them in the RTC, so code can name it.
 conf.set('BKP_DECL', 'bkp' in part['names'].split(',') ? ''
          : 'inline constexpr detail::disabled<"bkp"> bkp{};')
+# HRTIM's master and common blocks (F334, G4, H7); disabled instances on parts
+# without HRTIM, so the timer header can name them.
+hrtim_decl = ''
+foreach n : ['hrtim_master', 'hrtim_common']
+    if n not in part['names'].split(',')
+        hrtim_decl += 'inline constexpr detail::disabled<"' + n + '"> ' + n + '{};\n'
+    endif
+endforeach
+conf.set('HRTIM_DECL', hrtim_decl)
 # Instances the HAL names by default (tim3 paces F2/F4 ADC scans; dma1: DMAMUX channel numbering; exti,
 # system_ctrl and pwrc: pin interrupts and low power): a
 # disabled one on parts that lack them, so headers parse everywhere.
