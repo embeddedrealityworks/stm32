@@ -5,7 +5,7 @@
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
 
-namespace erworks::stm32::core::coredebug {
+namespace erworks::stm32::core::cm3::coredebug {
 
 // NOLINTBEGIN(*-magic-numbers)
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
@@ -83,4 +83,4 @@ inline constexpr std::uint32_t COREDEBUG_BASE = 0xE000'EDF0U;
 
 // NOLINTEND(*-magic-numbers)
 
-} // namespace erworks::stm32::core::coredebug
+} // namespace erworks::stm32::core::cm3::coredebug

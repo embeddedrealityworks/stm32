@@ -7,7 +7,7 @@
 
 // NOLINTBEGIN(*-magic-numbers)
 
-namespace erworks::stm32::core::dwt {
+namespace erworks::stm32::core::cm55::dwt {
 
   template <stdx::ct_string Name,
             std::uint32_t   Baseaddress,
@@ -475,6 +475,6 @@ namespace erworks::stm32::core::dwt {
 
   inline constexpr std::uint32_t DWT_BASE = 0xE000'1000U;
 
-} // namespace erworks::stm32::core::dwt
+} // namespace erworks::stm32::core::cm55::dwt
 
   // NOLINTEND(*-magic-numbers)

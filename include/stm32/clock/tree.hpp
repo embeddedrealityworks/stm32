@@ -14,6 +14,7 @@
 #include <async/just.hpp>
 #include <async/sync_wait.hpp>
 #include <groov/groov.hpp>
+#include <stm32/common/instances.hpp>
 
 #include <stdx/ct_string.hpp>
 
@@ -37,11 +38,26 @@ struct reset {}; // SYSCLK stays as it comes out of reset; apply() does nothing
 
 // Stands in for a group the part does not have (N6 FLASH); resolves nothing.
 struct none {
-  template <class P> static constexpr auto resolve(P) { return groov::mismatch_t{}; }
+  template <class P>
+  static constexpr auto resolve(P) {
+    return groov::mismatch_t{};
+  }
 };
 
+// The group, or none for a placeholder (mcu::clock_flash on a part without
+// one).
+template <class G>
+constexpr auto or_none(G g) {
+  if constexpr (detail::is_placeholder<G>) {
+    return none{};
+  } else {
+    return g;
+  }
+}
+
 // Div 0: the family's reset divider (C0 HSISYS /4, H5 /2, H7 /1...).
-template <unsigned Div = 0> struct hsi {
+template <unsigned Div = 0>
+struct hsi {
   static constexpr unsigned div = Div;
 };
 

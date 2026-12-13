@@ -6,7 +6,7 @@
 #include "../../common/bittypes.hpp"
 
 // NOLINTBEGIN(*-magic-numbers)
-namespace erworks::stm32::core::coredebug {
+namespace erworks::stm32::core::cm7::coredebug {
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using dhcsr_tt =
@@ -79,6 +79,6 @@ using coredebug_t = groov::group<"coredebug",
 
 inline constexpr std::uint32_t COREDEBUG_BASE = 0xE000'EDF0U;
 
-} // namespace erworks::stm32::core::coredebug
+} // namespace erworks::stm32::core::cm7::coredebug
 
 // NOLINTEND(*-magic-numbers)

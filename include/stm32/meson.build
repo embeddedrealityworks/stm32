@@ -1,77 +1,5 @@
 conf = configuration_data()
-conf.set('MCU', part['stm32_mcu'])
 conf.set('FAMILY', part['mcu_family'])
-# The debug unit's instance (dbg or dbgmcu by part) as mcu::debug; left out on
-# parts with neither.
-debug_decl = ''
-foreach n : part['instances'].split(',')
-    if n in ['dbg', 'dbgmcu']
-        debug_decl = 'inline constexpr auto debug = ' + n + ';'
-    endif
-endforeach
-conf.set('DEBUG_DECL', debug_decl)
-# The ADC common block (F2/F4 prescaler, F3 clock mode) as mcu::adc_common:
-# c_adc on some F4s, adc1_2 / adc12_common / adc12 (ADC1 and ADC2's) on F3,
-# G4, U5, adc123_common on L4, adcc on H5; a disabled instance on parts
-# without one (F1), so code can name it.
-adc_common_decl = 'inline constexpr detail::disabled<"adc_common"> adc_common{};'
-foreach n : part['instances'].split(',')
-    if n == 'adc_common'
-        adc_common_decl = ''
-    elif n in ['c_adc', 'adc1_2', 'adc12_common', 'adc123_common', 'adcc', 'adc12'] and adc_common_decl.contains('disabled')
-        adc_common_decl = 'inline constexpr auto adc_common = @0@;'.format(n)
-    endif
-endforeach
-conf.set('ADC_COMMON_DECL', adc_common_decl)
-# The block with EXTICR1-4 (which port drives each EXTI line) as mcu::exticr:
-# afio on F1, sbs on H7R/S (EXTICR0-3), syscfg (or syscfg_comp_opamp on F3...) elsewhere; a disabled
-# instance when neither is in stm32_peripherals.
-exticr_decl = 'inline constexpr detail::disabled<"exticr"> exticr{};'
-foreach n : part['instances'].split(',')
-    if n == 'afio' or n == 'syscfg' or n == 'sbs' or (n.startswith('syscfg_') and n not in ['syscfg_s', 'syscfg_ns'])
-        exticr_decl = 'inline constexpr auto exticr = @0@;'.format(n)
-    endif
-endforeach
-conf.set('EXTICR_DECL', exticr_decl)
-# F1's backup registers (BKP) as mcu::bkp; a disabled instance on parts that
-# keep them in the RTC, so code can name it.
-conf.set('BKP_DECL', 'bkp' in part['names'].split(',') ? ''
-         : 'inline constexpr detail::disabled<"bkp"> bkp{};')
-# HRTIM's master and common blocks (F334, G4, H7); disabled instances on parts
-# without HRTIM, so the timer header can name them.
-hrtim_decl = ''
-foreach n : ['hrtim_master', 'hrtim_common']
-    if n not in part['names'].split(',')
-        hrtim_decl += 'inline constexpr detail::disabled<"' + n + '"> ' + n + '{};\n'
-    endif
-endforeach
-conf.set('HRTIM_DECL', hrtim_decl)
-# Instances the HAL names by default (tim3 paces F2/F4 ADC scans; dma1: DMAMUX channel numbering; exti,
-# system_ctrl and pwrc: pin interrupts and low power): a
-# disabled one on parts that lack them, so headers parse everywhere.
-default_decl = ''
-# exti, system_ctrl and pwrc: the pin interrupt and low-power blocks, one or
-# the other by part (WB0x/WL3x have no EXTI or PWR).
-foreach n : ['tim3', 'dma1', 'exti', 'system_ctrl', 'pwrc']
-    if n not in part['names'].split(',')
-        default_decl += 'inline constexpr detail::disabled<"@0@"> @0@{};\n'.format(n)
-    endif
-endforeach
-conf.set('DEFAULT_DECL', default_decl)
-
-# The DMA request multiplexers as mcu::dma_mux (dmamux or dmamux1: DMA1/DMA2)
-# and mcu::dma_mux2 (dmamux2: H7's BDMA); disabled ones on parts without.
-dma_mux_decl = 'inline constexpr detail::disabled<"dma_mux"> dma_mux{};\n'
-dma_mux2_decl = 'inline constexpr detail::disabled<"dma_mux2"> dma_mux2{};'
-foreach n : part['names'].split(',')
-    if n in ['dmamux', 'dmamux1'] and dma_mux_decl.contains('disabled')
-        dma_mux_decl = 'inline constexpr auto dma_mux = @0@;\n'.format(n)
-    elif n == 'dmamux2'
-        dma_mux2_decl = 'inline constexpr auto dma_mux2 = dmamux2;'
-    endif
-endforeach
-conf.set('DMA_MUX_DECL', dma_mux_decl + dma_mux2_decl)
-
 configure_file(
     input: 'mcu.hpp.in',
     output: 'mcu.hpp',
@@ -170,22 +98,10 @@ if clk['supply'] != 'default'
     tree_args += 'clock::supply<@0@>'.format(supply_values[clk['supply']])
 endif
 
-instances = part['instances'].split(',')
-clock_groups = {}
-foreach role, names : {'FLASH': ['flash', 'flash_ctrl'], 'PWR': ['pwr', 'pwrc']}
-    clock_groups += {role: 'erworks::stm32::clock::none{}'}
-    foreach name : names
-        if name in instances and clock_groups[role].contains('none')
-            clock_groups += {role: 'mcu::' + name}
-        endif
-    endforeach
-endforeach
 configure_file(
     input: 'clock.hpp.in',
     output: 'clock.hpp',
     configuration: {
-        'FLASH': clock_groups['FLASH'],
-        'PWR': clock_groups['PWR'],
         'FAMILY': part['mcu_family'],
         'TREE': 'clock::tree<' + ', '.join(tree_args) + '>',
         'SYSCLK_CHECK': clk['sysclk_hz'] == 0 ? '' : (

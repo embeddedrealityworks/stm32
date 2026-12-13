@@ -7,7 +7,7 @@
 
 // NOLINTBEGIN(*-magic-numbers)
 
-namespace erworks::stm32::core::mpu {
+namespace erworks::stm32::core::cm55::mpu {
 
 template <stdx::ct_string Name,
           std::uint32_t   Baseaddress,
@@ -179,6 +179,6 @@ using mpu_t =
 
 inline constexpr std::uint32_t MPU_BASE = 0xE000ED90U;
 
-} // namespace erworks::stm32::core::mpu
+} // namespace erworks::stm32::core::cm55::mpu
 
   // NOLINTEND(*-magic-numbers)

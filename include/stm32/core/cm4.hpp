@@ -10,15 +10,15 @@
 #include "cm4/itm.hpp"
 #include "cm4/tpiu.hpp"
 
-namespace erworks::stm32 {
-  inline constexpr auto systick = core::systick::systick_t<core::systick::SYSTICK_BASE>{};
-  inline constexpr auto scb = core::scb::scb_t<core::scb::SCB_BASE>{};
-  inline constexpr auto nvic = core::nvic::nvic_t<core::nvic::NVIC_BASE>{};
-  inline constexpr auto mpu = core::mpu::mpu_t<core::mpu::MPU_BASE>{};
-  inline constexpr auto fpu = core::fpu::fpu_t<core::fpu::FPU_BASE>{};
-  inline constexpr auto coredebug = core::coredebug::coredebug_t<core::coredebug::COREDEBUG_BASE>{};
-  inline constexpr auto dwt = core::dwt::dwt_t<core::dwt::DWT_BASE>{};
-  inline constexpr auto itm = core::itm::itm_t<core::itm::ITM_BASE>{};
-  inline constexpr auto tpiu = core::tpiu::tpiu_t<core::tpiu::TPIU_BASE>{};
+namespace erworks::stm32::cores::cm4 {
+  inline constexpr auto systick = core::cm4::systick::systick_t<core::cm4::systick::SYSTICK_BASE>{};
+  inline constexpr auto scb = core::cm4::scb::scb_t<core::cm4::scb::SCB_BASE>{};
+  inline constexpr auto nvic = core::cm4::nvic::nvic_t<core::cm4::nvic::NVIC_BASE>{};
+  inline constexpr auto mpu = core::cm4::mpu::mpu_t<core::cm4::mpu::MPU_BASE>{};
+  inline constexpr auto fpu = core::cm4::fpu::fpu_t<core::cm4::fpu::FPU_BASE>{};
+  inline constexpr auto coredebug = core::cm4::coredebug::coredebug_t<core::cm4::coredebug::COREDEBUG_BASE>{};
+  inline constexpr auto dwt = core::cm4::dwt::dwt_t<core::cm4::dwt::DWT_BASE>{};
+  inline constexpr auto itm = core::cm4::itm::itm_t<core::cm4::itm::ITM_BASE>{};
+  inline constexpr auto tpiu = core::cm4::tpiu::tpiu_t<core::cm4::tpiu::TPIU_BASE>{};
 
 }

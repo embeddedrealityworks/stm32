@@ -78,7 +78,23 @@ using gpio_brr_v0_tt =
              std::uint32_t,
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::rw,
-               groov::field<"value", std::uint32_t, 31, 0, common::access::w1c>>;
+               groov::field<"reserved0", std::uint16_t, 31, 16, common::access::ro>,
+               groov::field<"br15", common::bit_flag, 15, 15, common::access::w1c>,
+               groov::field<"br14", common::bit_flag, 14, 14, common::access::w1c>,
+               groov::field<"br13", common::bit_flag, 13, 13, common::access::w1c>,
+               groov::field<"br12", common::bit_flag, 12, 12, common::access::w1c>,
+               groov::field<"br11", common::bit_flag, 11, 11, common::access::w1c>,
+               groov::field<"br10", common::bit_flag, 10, 10, common::access::w1c>,
+               groov::field<"br9", common::bit_flag, 9, 9, common::access::w1c>,
+               groov::field<"br8", common::bit_flag, 8, 8, common::access::w1c>,
+               groov::field<"br7", common::bit_flag, 7, 7, common::access::w1c>,
+               groov::field<"br6", common::bit_flag, 6, 6, common::access::w1c>,
+               groov::field<"br5", common::bit_flag, 5, 5, common::access::w1c>,
+               groov::field<"br4", common::bit_flag, 4, 4, common::access::w1c>,
+               groov::field<"br3", common::bit_flag, 3, 3, common::access::w1c>,
+               groov::field<"br2", common::bit_flag, 2, 2, common::access::w1c>,
+               groov::field<"br1", common::bit_flag, 1, 1, common::access::w1c>,
+               groov::field<"br0", common::bit_flag, 0, 0, common::access::w1c>>;
 
 // BRR: stm32l471::GPIOA, stm32l471::GPIOB, stm32l471::GPIOC and 120 more
 template <stdx::ct_string name,

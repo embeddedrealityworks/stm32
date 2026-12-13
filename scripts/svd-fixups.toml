@@ -1,0 +1,68 @@
+# Corrections to ST's SVDs, read by svd2groov.py before registers are shared.
+# Only real mistakes go here (wrong or missing fields), not representation
+# choices such as a channel bitmap that another SVD splits into bits.
+#
+# Each [[fixup]] has:
+#   op           copy:  a register with one field or none takes the fields of a
+#                       sibling of the same kind in the same SVD that has more
+#                drop:  remove the fields matching `fields` (they become reserved)
+#                split: turn the field matching `fields` into `count` 1-bit
+#                       fields named `name` ('{}' is the bit index from its lsb)
+#   why          the reason, with the reference
+#   kinds        peripheral kinds (registers/<kind>.hpp)
+#   registers    regex, full match on the register name (prefix already stripped)
+#   peripherals  regex, full match on the SVD instance name (default: all)
+#   fields       regex, full match on the field name (default: every field)
+#   families     only these families (default: all)
+#   mcus         only these MCUs, as svd2groov names them (default: all)
+# Matching ignores case.
+
+# --- F1 ADC (RM0008 section 11.12)
+
+[[fixup]]
+op = "copy"
+why = "Some F1 SVDs give ADC2/ADC3 (and F102's ADC1) SMPR1/SMPR2 as one SMPx_x word instead of SMP0..SMP17"
+kinds = ["adc"]
+families = ["f1"]
+registers = 'smpr[12]'
+
+[[fixup]]
+op = "drop"
+why = "CR1.DUALMOD exists on ADC1 only; it is reserved on ADC2 and ADC3"
+kinds = ["adc"]
+families = ["f1"]
+peripherals = 'adc[23]'
+registers = 'cr1'
+fields = 'dualmod'
+
+[[fixup]]
+op = "drop"
+why = "F101 and F102 have a single ADC, so ADC1 has no dual mode (DR has no ADC2DATA either)"
+kinds = ["adc"]
+mcus = ["stm32f101", "stm32f102"]
+peripherals = 'adc1'
+registers = 'cr1'
+fields = 'dualmod'
+
+# --- L4 GPIO (RM0394 section 8.4.11)
+
+[[fixup]]
+op = "split"
+why = "The L412/L422 SVDs give BRR no fields; every other L4 SVD has BR0..BR15"
+kinds = ["gpio"]
+mcus = ["stm32l412", "stm32l422"]
+registers = 'brr'
+fields = 'value'
+name = "br{}"
+count = 16
+
+# --- U5 LPGPIO (RM0456, LPGPIO_IDR)
+
+[[fixup]]
+op = "split"
+why = "LPGPIO IDR is one 16-bit IDy field, while MODER, ODR and BRR have one field per pin"
+kinds = ["lpgpio"]
+registers = 'idr'
+fields = 'idy'
+name = "idy{}"
+count = 16

@@ -7,7 +7,7 @@
 
 // NOLINTBEGIN(*-magic-numbers)
 
-namespace erworks::stm32::core::dcb {
+namespace erworks::stm32::core::cm55::dcb {
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using dhcsr_tt =
@@ -136,6 +136,6 @@ using dcb_t = groov::group<"dcb",
 
 inline constexpr std::uint32_t DCB_BASE = 0xE000'EDF0U;
 
-} // namespace erworks::stm32::core::dcb
+} // namespace erworks::stm32::core::cm55::dcb
 
 // NOLINTEND(*-magic-numbers)

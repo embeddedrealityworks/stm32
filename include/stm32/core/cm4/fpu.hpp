@@ -6,7 +6,7 @@
 #include "../../common/bittypes.hpp"
 
 // NOLINTBEGIN(*-magic-numbers)
-namespace erworks::stm32::core::fpu {
+namespace erworks::stm32::core::cm4::fpu {
 
   template <stdx::ct_string Name,
             std::uint32_t   Baseaddress,
@@ -106,6 +106,6 @@ namespace erworks::stm32::core::fpu {
 
   inline constexpr std::uint32_t FPU_BASE = 0xE000'EF30U;
 
-} // namespace erworks::stm32::core::fpu
+} // namespace erworks::stm32::core::cm4::fpu
 
 // NOLINTEND(*-magic-numbers)

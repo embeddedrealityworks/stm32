@@ -56,9 +56,17 @@ if not fs.is_dir(family_dir)
     error('No families/' + family + '/ for ' + mcu + ' (stm32_mcu)')
 endif
 
-# Header <family_dir>/stm32/<family>/<stem>.hpp. A stem names a line, an 'x' covering
+# The family header <family_dir>/stm32/stm32<family>.hpp covers every line;
+# its "// lines:" comment names them. A line's stem may have an 'x' covering
 # lines that share registers (f030 -> f0x0, h735 -> h73x); dual-core parts take
-# the main core.
+# the main core. The header picks the line from config::stm32_mcu.
+family_header = family_dir / 'stm32' / 'stm32' + family + '.hpp'
+lines = []
+foreach l : fs.read(family_header).split('\n')
+    if l.startswith('// lines: ')
+        lines = l.substring(10).split(' ')
+    endif
+endforeach
 candidates = [
     line,
     line.substring(0, -2) + 'x' + line.substring(-1),
@@ -69,67 +77,23 @@ candidates = [
 stem = ''
 foreach c : candidates
     foreach core : ['', '_cm7', '_cm4', '_cm0p']
-        if stem == '' and fs.is_file(family_dir / 'stm32' / family / 'stm32' + c + core + '.hpp')
+        if stem == '' and 'stm32' + c + core in lines
             stem = 'stm32' + c + core
         endif
     endforeach
 endforeach
 if stem == ''
-    error('No header under ' + family_dir / 'stm32' / family + '/ for ' + mcu + ' (stm32_mcu)')
+    error('No line of ' + family_header + ' for ' + mcu + ' (stm32_mcu)')
 endif
-
-# Instances the aggregate instantiates (config::instances): GPIO ports, the
-# clock groups, the debug unit (dbg or dbgmcu, for SWO) and the ADC common
-# block (adc_common or c_adc: F2/F4 ADC prescaler; adc1_2: F3 ADC clock) always, the
-# stm32_peripherals names, and their secure aliases (_s).
-# A name the part lacks takes what it stands for: can -> can1, can2 (numberless),
-# otg_fs -> otg_fs_device, otg_fs_global... (split).
-names = []
-foreach l : fs.read(family_dir / 'stm32' / family / stem + '.hpp').split('\n')
-    if l.startswith('inline constexpr auto ')
-        names += l.split(' ')[3]
-    endif
-endforeach
-used = []
-foreach n : names
-    if (n.startswith('gpio') and n.substring(4) != '' and n.substring(5) == '') or n in ['rcc', 'flash', 'pwr', 'flash_ctrl', 'pwrc', 'dbg', 'dbgmcu', 'adc_common', 'c_adc', 'adc1_2', 'adc12_common', 'adc123_common', 'adcc', 'adc12']
-        used += n
-    endif
-endforeach
-foreach w : meson.get_external_property('stm32_peripherals', [])
-    found = w in names ? [w] : []
-    if found.length() == 0
-        foreach n : names
-            rest = '-'
-            if n.startswith(w)
-                pieces = n.split(w)
-                rest = w.join(pieces.slice(1, pieces.length()))
-            endif
-            # tim1 must not take tim15
-            rest = w.strip('0123456789') == w ? rest.strip('0123456789') : rest
-            if rest == '' or (rest.startswith('_') and rest not in ['_s', '_ns'])
-                found += n
-            endif
-        endforeach
-    endif
-    if found.length() == 0
-        error(stem + '.hpp has no instance ' + w + ' (stm32_peripherals)')
-    endif
-    used += found
-endforeach
-foreach n : used
-    if n + '_s' in names
-        used += n + '_s'
-    endif
-endforeach
 
 part = {
     'mcu_name': mcu.to_upper(),
     'mcu_family': family,
     'mcu_line': line,
     'stm32_mcu': stem,
-    'instances': ','.join(used),
-    'names': ','.join(names), # every instance the part has, enabled or not
+    # Instances that become real groups besides the always-on ones; expanded
+    # (can -> can1, can2) and checked by the family header.
+    'peripherals': ','.join(meson.get_external_property('stm32_peripherals', [])),
 }
 
 # conc/atomic.hpp includes this header at its end, so the Armv6-M atomic policy

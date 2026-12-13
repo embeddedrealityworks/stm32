@@ -6,7 +6,7 @@
 #include "../../common/bittypes.hpp"
 
 // NOLINTBEGIN(*-magic-numbers)
-namespace erworks::stm32::core::mpu {
+namespace erworks::stm32::core::cm33::mpu {
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using type_tt = groov::reg<Name,
@@ -138,6 +138,6 @@ using mpu_t = groov::group<"mpu",
 
 inline constexpr std::uint32_t MPU_BASE = 0xE000'ED90U;
 
-} // namespace erworks::stm32::core::mpu
+} // namespace erworks::stm32::core::cm33::mpu
 
 // NOLINTEND(*-magic-numbers)

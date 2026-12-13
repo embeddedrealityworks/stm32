@@ -7,7 +7,7 @@
 
 // NOLINTBEGIN(*-magic-numbers)
 
-namespace erworks::stm32::core::scb {
+namespace erworks::stm32::core::cm55::scb {
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using cpuid_tt = groov::reg<Name,
@@ -450,6 +450,6 @@ using scb_t = groov::group<"scb",
 
 inline constexpr std::uint32_t SCB_BASE = 0xE000'ED00U;
 
-} // namespace erworks::stm32::core::scb
+} // namespace erworks::stm32::core::cm55::scb
 
 // NOLINTEND(*-magic-numbers)

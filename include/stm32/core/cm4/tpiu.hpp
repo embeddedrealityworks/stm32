@@ -8,7 +8,7 @@
 // NOLINTBEGIN(*-magic-numbers)
 
 // Trace port interface unit (ARMv7-M): the SWO baud rate and protocol.
-namespace erworks::stm32::core::tpiu {
+namespace erworks::stm32::core::cm4::tpiu {
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using cspsr_tt = groov::reg<Name,
@@ -56,6 +56,6 @@ using tpiu_t = groov::group<"tpiu",
 
 inline constexpr std::uint32_t TPIU_BASE = 0xE004'0000U;
 
-} // namespace erworks::stm32::core::tpiu
+} // namespace erworks::stm32::core::cm4::tpiu
 
 // NOLINTEND(*-magic-numbers)

@@ -6,7 +6,7 @@
 #include <stm32/common/fieldtypes.hpp>
 namespace erworks::stm32::registers {
 
-// CR1: stm32f100::ADC1, stm32f102::ADC2, stm32f103::ADC2 and 2 more
+// CR1: stm32f100::ADC1, stm32f101::ADC1, stm32f101::ADC2 and 8 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -30,7 +30,7 @@ using adc_cr1_v0_tt =
                groov::field<"eocie", common::bit_enable, 5, 5>,
                groov::field<"awdch", std::uint8_t, 4, 0>>;
 
-// CR1: stm32f101::ADC1, stm32f101::ADC2, stm32f101::ADC3 and 5 more
+// CR1: stm32f103::ADC1, stm32f107::ADC1
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -206,7 +206,7 @@ using adc_ltr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 12, common::access::ro>,
                groov::field<"lt", std::uint16_t, 11, 0>>;
 
-// SMPR1: stm32f100::ADC1, stm32f101::ADC1, stm32f102::ADC2 and 5 more
+// SMPR1: stm32f100::ADC1, stm32f101::ADC1, stm32f101::ADC2 and 10 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -225,18 +225,7 @@ using adc_smpr1_v0_tt =
                groov::field<"smp11", std::uint8_t, 5, 3>,
                groov::field<"smp10", std::uint8_t, 2, 0>>;
 
-// SMPR1: stm32f101::ADC2, stm32f101::ADC3, stm32f102::ADC1 and 2 more
-template <stdx::ct_string name,
-          std::uint32_t   baseaddress,
-          std::uint32_t   offset>
-using adc_smpr1_v1_tt =
-  groov::reg<name,
-             std::uint32_t,
-             static_cast<std::uintptr_t>(baseaddress + offset),
-             common::access::rw,
-               groov::field<"smpx_x", std::uint32_t, 31, 0>>;
-
-// SMPR2: stm32f100::ADC1, stm32f101::ADC1, stm32f102::ADC2 and 5 more
+// SMPR2: stm32f100::ADC1, stm32f101::ADC1, stm32f101::ADC2 and 10 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

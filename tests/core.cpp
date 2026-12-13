@@ -1,6 +1,6 @@
-// Built once per core (tests/meson.build sets CORE_HEADER and CORE_<cpu>):
-// the core's instance list, and NVIC writes that touch only the named IRQ.
-// Building this file is the test.
+// Built once per core (tests/meson.build sets CORE_HEADER, CORE_NAME and
+// CORE_<cpu>): the core's instance list, and NVIC writes that touch only the
+// named IRQ. Building this file is the test.
 #include "expect_bus.hpp"
 
 #include <stm32/common/concurrency.hpp>
@@ -13,7 +13,7 @@
 
 using groov::literals::operator""_f;
 using groov::literals::operator""_r;
-namespace mcu = erworks::stm32;
+namespace mcu = erworks::stm32::cores::CORE_NAME;
 
 // Every instance the core header must define.
 [[maybe_unused]] constexpr auto instances = std::tuple{
@@ -33,8 +33,8 @@ namespace mcu = erworks::stm32;
 #endif
 };
 
-namespace nvic = erworks::stm32::core::nvic;
-namespace scb  = erworks::stm32::core::scb;
+namespace nvic = erworks::stm32::core::CORE_NAME::nvic;
+namespace scb  = erworks::stm32::core::CORE_NAME::scb;
 
 // The registers under test on a bus expecting E: a small group, since
 // rebinding the whole NVIC (up to 98 registers) per write costs ~200 MB each.

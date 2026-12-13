@@ -18,13 +18,15 @@ foreach core : ['cm0', 'cm0p', 'cm3', 'cm4', 'cm7', 'cm33', 'cm55']
     static_library(
         'core_test_' + core,
         'core.cpp',
-        cpp_args: ['-DCORE_HEADER=<stm32/core/' + core + '.hpp>', '-DCORE_' + core],
+        cpp_args: ['-DCORE_HEADER=<stm32/core/' + core + '.hpp>', '-DCORE_NAME=' + core, '-DCORE_' + core],
         dependencies: stm32_dep,
     )
 endforeach
 
 # Compile checks only: linking needs a linker script, which stm32hal provides.
 static_library('smoke', 'smoke.cpp', dependencies: stm32_dep)
+# The family header's line and instance selection (common/instances.hpp).
+static_library('family', 'family.cpp', dependencies: stm32_dep)
 
 # shortcut: blinky knows the F1 and F4 RCC/GPIO only, add families as boards need them.
 if part['mcu_family'] in ['f1', 'f4']

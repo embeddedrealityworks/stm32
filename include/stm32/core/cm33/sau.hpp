@@ -7,7 +7,7 @@
 
 // NOLINTBEGIN(*-magic-numbers)
 
-namespace erworks::stm32::core::sau {
+namespace erworks::stm32::core::cm33::sau {
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using ctrl_tt = groov::reg<Name,
@@ -87,6 +87,6 @@ using sau_t = groov::group<"sau",
 
 inline constexpr std::uint32_t SAU_BASE = 0xE000'EDD0U;
 
-} // namespace erworks::stm32::core::sau
+} // namespace erworks::stm32::core::cm33::sau
 
 // NOLINTEND(*-magic-numbers)

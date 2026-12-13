@@ -7,7 +7,9 @@
 
 // The groups clockconfig() writes, as this part names them (needs
 // <stm32/mcu.hpp>): RCC, FLASH (FLASH_CTRL) and PWR (PWRC), or clock::none.
-#define STM32_CLOCK_GROUPS mcu::rcc, @FLASH@, @PWR@
+#define STM32_CLOCK_GROUPS                                                     \
+  mcu::rcc, erworks::stm32::clock::or_none(mcu::clock_flash),                  \
+    erworks::stm32::clock::or_none(mcu::clock_pwr)
 
 namespace erworks::stm32::config {
 using clocks = @TREE@;

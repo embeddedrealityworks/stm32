@@ -6,7 +6,7 @@
 #include "../../common/bittypes.hpp"
 
 // NOLINTBEGIN(*-magic-numbers)
-namespace erworks::stm32::core::systick {
+namespace erworks::stm32::core::cm7::systick {
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using ctrl_tt = groov::reg<Name,
@@ -56,6 +56,6 @@ using systick_t = groov::group<"systick",
 
 inline constexpr std::uint32_t SYSTICK_BASE = 0xE000'E010U;
 
-} // namespace erworks::stm32::core::systick
+} // namespace erworks::stm32::core::cm7::systick
 
 // NOLINTEND(*-magic-numbers)

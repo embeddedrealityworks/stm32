@@ -4,7 +4,7 @@
 #include "expect_bus.hpp"
 
 #include <stm32/common/concurrency.hpp>
-#include <stm32/f4/stm32f411.hpp>
+#include <stm32/stm32f4.hpp>
 
 #include <type_traits>
 

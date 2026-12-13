@@ -51,56 +51,6 @@ using adc_v1_t =
                registers::adc_jdr1_v0_tt<"jdr2", baseaddress, 0x40>,
                registers::adc_jdr1_v0_tt<"jdr3", baseaddress, 0x44>,
                registers::adc_jdr1_v0_tt<"jdr4", baseaddress, 0x48>,
-               registers::adc_dr_v0_tt<"dr", baseaddress, 0x4c>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
-using adc_v2_t =
-  groov::group<name,
-               groov::mmio_bus<>,
-               registers::adc_sr_v0_tt<"sr", baseaddress, 0x0>,
-               registers::adc_cr1_v1_tt<"cr1", baseaddress, 0x4>,
-               registers::adc_cr2_v0_tt<"cr2", baseaddress, 0x8>,
-               registers::adc_smpr1_v1_tt<"smpr1", baseaddress, 0xc>,
-               registers::adc_smpr1_v1_tt<"smpr2", baseaddress, 0x10>,
-               registers::adc_jofr1_v0_tt<"jofr1", baseaddress, 0x14>,
-               registers::adc_jofr2_v0_tt<"jofr2", baseaddress, 0x18>,
-               registers::adc_jofr3_v0_tt<"jofr3", baseaddress, 0x1c>,
-               registers::adc_jofr4_v0_tt<"jofr4", baseaddress, 0x20>,
-               registers::adc_htr_v0_tt<"htr", baseaddress, 0x24>,
-               registers::adc_ltr_v0_tt<"ltr", baseaddress, 0x28>,
-               registers::adc_sqr1_v0_tt<"sqr1", baseaddress, 0x2c>,
-               registers::adc_sqr2_v0_tt<"sqr2", baseaddress, 0x30>,
-               registers::adc_sqr3_v0_tt<"sqr3", baseaddress, 0x34>,
-               registers::adc_jsqr_v0_tt<"jsqr", baseaddress, 0x38>,
-               registers::adc_jdr1_v0_tt<"jdr1", baseaddress, 0x3c>,
-               registers::adc_jdr1_v0_tt<"jdr2", baseaddress, 0x40>,
-               registers::adc_jdr1_v0_tt<"jdr3", baseaddress, 0x44>,
-               registers::adc_jdr1_v0_tt<"jdr4", baseaddress, 0x48>,
-               registers::adc_dr_v0_tt<"dr", baseaddress, 0x4c>>;
-
-template <stdx::ct_string name, std::uint32_t baseaddress>
-using adc_v3_t =
-  groov::group<name,
-               groov::mmio_bus<>,
-               registers::adc_sr_v0_tt<"sr", baseaddress, 0x0>,
-               registers::adc_cr1_v1_tt<"cr1", baseaddress, 0x4>,
-               registers::adc_cr2_v0_tt<"cr2", baseaddress, 0x8>,
-               registers::adc_smpr1_v0_tt<"smpr1", baseaddress, 0xc>,
-               registers::adc_smpr2_v0_tt<"smpr2", baseaddress, 0x10>,
-               registers::adc_jofr1_v0_tt<"jofr1", baseaddress, 0x14>,
-               registers::adc_jofr2_v0_tt<"jofr2", baseaddress, 0x18>,
-               registers::adc_jofr3_v0_tt<"jofr3", baseaddress, 0x1c>,
-               registers::adc_jofr4_v0_tt<"jofr4", baseaddress, 0x20>,
-               registers::adc_htr_v0_tt<"htr", baseaddress, 0x24>,
-               registers::adc_ltr_v0_tt<"ltr", baseaddress, 0x28>,
-               registers::adc_sqr1_v0_tt<"sqr1", baseaddress, 0x2c>,
-               registers::adc_sqr2_v0_tt<"sqr2", baseaddress, 0x30>,
-               registers::adc_sqr3_v0_tt<"sqr3", baseaddress, 0x34>,
-               registers::adc_jsqr_v0_tt<"jsqr", baseaddress, 0x38>,
-               registers::adc_jdr1_v0_tt<"jdr1", baseaddress, 0x3c>,
-               registers::adc_jdr1_v0_tt<"jdr2", baseaddress, 0x40>,
-               registers::adc_jdr1_v0_tt<"jdr3", baseaddress, 0x44>,
-               registers::adc_jdr1_v0_tt<"jdr4", baseaddress, 0x48>,
                registers::adc_dr_v1_tt<"dr", baseaddress, 0x4c>>;
 
 } // namespace erworks::stm32::peripherals

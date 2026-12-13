@@ -14,7 +14,7 @@
 // shortcut: sized to the largest STM32 IRQ number on this core (svd2groov
 // checks it), not the architecture maximum; grow NVIC_IRQS for a new part.
 // NOLINTBEGIN(*-magic-numbers)
-namespace erworks::stm32::core::nvic {
+namespace erworks::stm32::core::cm55::nvic {
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using iser0_tt = groov::reg<
@@ -2313,4 +2313,4 @@ inline constexpr std::uint32_t NVIC_BASE = 0xE000'E100U;
 inline constexpr std::uint32_t NVIC_IRQS = 224;
 
 // NOLINTEND(*-magic-numbers)
-} // namespace erworks::stm32::core::nvic
+} // namespace erworks::stm32::core::cm55::nvic

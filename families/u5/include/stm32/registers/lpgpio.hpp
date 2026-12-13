@@ -181,7 +181,22 @@ using lpgpio_idr_v1_tt =
              static_cast<std::uintptr_t>(baseaddress + offset),
              common::access::ro,
                groov::field<"reserved0", std::uint16_t, 31, 16>,
-               groov::field<"idy", std::uint16_t, 15, 0>>;
+               groov::field<"idy15", common::bit_flag, 15, 15>,
+               groov::field<"idy14", common::bit_flag, 14, 14>,
+               groov::field<"idy13", common::bit_flag, 13, 13>,
+               groov::field<"idy12", common::bit_flag, 12, 12>,
+               groov::field<"idy11", common::bit_flag, 11, 11>,
+               groov::field<"idy10", common::bit_flag, 10, 10>,
+               groov::field<"idy9", common::bit_flag, 9, 9>,
+               groov::field<"idy8", common::bit_flag, 8, 8>,
+               groov::field<"idy7", common::bit_flag, 7, 7>,
+               groov::field<"idy6", common::bit_flag, 6, 6>,
+               groov::field<"idy5", common::bit_flag, 5, 5>,
+               groov::field<"idy4", common::bit_flag, 4, 4>,
+               groov::field<"idy3", common::bit_flag, 3, 3>,
+               groov::field<"idy2", common::bit_flag, 2, 2>,
+               groov::field<"idy1", common::bit_flag, 1, 1>,
+               groov::field<"idy0", common::bit_flag, 0, 0>>;
 
 // MODER: stm32u535::LPGPIO1, stm32u535::SEC_LPGPIO1, stm32u545::LPGPIO1 and 17 more
 template <stdx::ct_string name,

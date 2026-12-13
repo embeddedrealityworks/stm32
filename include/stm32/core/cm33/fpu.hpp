@@ -7,7 +7,7 @@
 
 // NOLINTBEGIN(*-magic-numbers)
 
-namespace erworks::stm32::core::fpu {
+namespace erworks::stm32::core::cm33::fpu {
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using fpccr_tt = groov::reg<Name,
@@ -100,6 +100,6 @@ using fpu_t = groov::group<"fpu",
 
 inline constexpr std::uint32_t FPU_BASE = 0xE000'EF30U;
 
-} // namespace erworks::stm32::core::fpu
+} // namespace erworks::stm32::core::cm33::fpu
 
 // NOLINTEND(*-magic-numbers)

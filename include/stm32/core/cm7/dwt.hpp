@@ -6,7 +6,7 @@
 #include "../../common/bittypes.hpp"
 
 // NOLINTBEGIN(*-magic-numbers)
-namespace erworks::stm32::core::dwt {
+namespace erworks::stm32::core::cm7::dwt {
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using ctrl_tt = groov::reg<Name,
@@ -218,6 +218,6 @@ using dwt_t = groov::group<"dwt",
 
 inline constexpr std::uint32_t DWT_BASE = 0xE000'1000U;
 
-} // namespace erworks::stm32::core::dwt
+} // namespace erworks::stm32::core::cm7::dwt
 
 // NOLINTEND(*-magic-numbers)

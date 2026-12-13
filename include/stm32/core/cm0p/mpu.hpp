@@ -5,7 +5,7 @@
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
 
-namespace erworks::stm32::core::mpu {
+namespace erworks::stm32::core::cm0p::mpu {
 
 // NOLINTBEGIN(*-magic-numbers)
 
@@ -81,4 +81,4 @@ using mpu_t = groov::group<"mpu",
 inline constexpr std::uint32_t MPU_BASE = 0xE000'ED90U;
 
 // NOLINTEND(*-magic-numbers)
-} // namespace erworks::stm32::core::mpu
+} // namespace erworks::stm32::core::cm0p::mpu

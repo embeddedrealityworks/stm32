@@ -11,17 +11,17 @@
 #include "cm33/scb.hpp"
 #include "cm33/systick.hpp"
 
-namespace erworks::stm32 {
+namespace erworks::stm32::cores::cm33 {
 inline constexpr auto coredebug =
-  core::coredebug::coredebug_t<core::coredebug::COREDEBUG_BASE>{};
-inline constexpr auto dcb = core::dcb::dcb_t<core::dcb::DCB_BASE>{};
-inline constexpr auto dwt = core::dwt::dwt_t<core::dwt::DWT_BASE>{};
-inline constexpr auto fpu = core::fpu::fpu_t<core::fpu::FPU_BASE>{};
-inline constexpr auto itm = core::itm::itm_t<core::itm::ITM_BASE>{};
-inline constexpr auto mpu = core::mpu::mpu_t<core::mpu::MPU_BASE>{};
-inline constexpr auto sau = core::sau::sau_t<core::sau::SAU_BASE>{};
-inline constexpr auto scb = core::scb::scb_t<core::scb::SCB_BASE>{};
-inline constexpr auto nvic = core::nvic::nvic_t<core::nvic::NVIC_BASE>{};
+  core::cm33::coredebug::coredebug_t<core::cm33::coredebug::COREDEBUG_BASE>{};
+inline constexpr auto dcb = core::cm33::dcb::dcb_t<core::cm33::dcb::DCB_BASE>{};
+inline constexpr auto dwt = core::cm33::dwt::dwt_t<core::cm33::dwt::DWT_BASE>{};
+inline constexpr auto fpu = core::cm33::fpu::fpu_t<core::cm33::fpu::FPU_BASE>{};
+inline constexpr auto itm = core::cm33::itm::itm_t<core::cm33::itm::ITM_BASE>{};
+inline constexpr auto mpu = core::cm33::mpu::mpu_t<core::cm33::mpu::MPU_BASE>{};
+inline constexpr auto sau = core::cm33::sau::sau_t<core::cm33::sau::SAU_BASE>{};
+inline constexpr auto scb = core::cm33::scb::scb_t<core::cm33::scb::SCB_BASE>{};
+inline constexpr auto nvic = core::cm33::nvic::nvic_t<core::cm33::nvic::NVIC_BASE>{};
 inline constexpr auto systick =
-  core::systick::systick_t<core::systick::SYSTICK_BASE>{};
-} // namespace erworks::stm32
+  core::cm33::systick::systick_t<core::cm33::systick::SYSTICK_BASE>{};
+} // namespace erworks::stm32::cores::cm33

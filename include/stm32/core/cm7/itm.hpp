@@ -7,7 +7,7 @@
 
 // NOLINTBEGIN(*-magic-numbers)
 
-namespace erworks::stm32::core::itm {
+namespace erworks::stm32::core::cm7::itm {
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using u32_tt = groov::reg<Name,
@@ -183,6 +183,6 @@ using itm_t = groov::group<"itm",
 
 inline constexpr std::uint32_t ITM_BASE = 0xE000'0000U;
 
-} // namespace erworks::stm32::core::itm
+} // namespace erworks::stm32::core::cm7::itm
 
 // NOLINTEND(*-magic-numbers)

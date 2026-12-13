@@ -174,4 +174,87 @@ assert svd2groov.compute_signature(R('CR', 0, 'read-write', [F('EN', 0, 0, 'read
 assert svd2groov.compute_signature(R('CR', 0, 'read-write', [F('EN', 0, 0, 'read-only')])) != \
     svd2groov.compute_signature(R('CR', 0, 'read-write', [F('EN', 0, 0)]))
 
+# SVD fixups: copy a sibling's fields into a blob, drop fields, split a field.
+fix_toml = Path(tempfile.mkdtemp()) / 'fixups.toml'
+fix_toml.write_text("""
+[[fixup]]
+op = "copy"
+why = "t"
+kinds = ["adc"]
+registers = 'smpr1'
+[[fixup]]
+op = "drop"
+why = "t"
+kinds = ["adc"]
+peripherals = 'adc2'
+registers = 'cr1'
+fields = 'dualmod'
+[[fixup]]
+op = "split"
+why = "t"
+kinds = ["gpio"]
+mcus = ["stm32l412"]
+registers = 'brr'
+fields = 'value'
+name = "br{}"
+count = 4
+""")
+P = svd2groov.Peripheral
+adc1 = P('ADC1', 0, registers=[R('SMPR1', 0xc, 'read-write', [F('SMP10', 2, 0), F('SMP11', 5, 3)]),
+                                R('CR1', 4, 'read-write', [F('DUALMOD', 19, 16), F('SCAN', 8, 8)])])
+adc2 = P('ADC2', 0, registers=[R('SMPR1', 0xc, 'read-write', [F('SMPx_x', 31, 0)]),
+                                R('CR1', 4, 'read-write', [F('DUALMOD', 19, 16), F('SCAN', 8, 8)])])
+gpio = P('GPIOA', 0, registers=[R('BRR', 0x28, 'write-only', [F('VALUE', 31, 0)])])
+svd2groov.apply_fixups(svd2groov.load_fixups(fix_toml), 'stm32l412',
+                       [(adc1, 'adc'), (adc2, 'adc'), (gpio, 'gpio')])
+assert [f.name for f in adc2.registers[0].fields] == ['SMP10', 'SMP11']
+assert adc2.registers[0].fields[0] is not adc1.registers[0].fields[0]  # a copy
+assert [f.name for f in adc2.registers[1].fields] == ['SCAN']
+assert [f.name for f in adc1.registers[1].fields] == ['DUALMOD', 'SCAN']  # only adc2
+assert [(f.name, f.msb) for f in gpio.registers[0].fields] == [
+    ('br0', 0), ('br1', 1), ('br2', 2), ('br3', 3)]
+fix_toml.write_text('[[fixup]]\nop = "copy"\nkinds = ["adc"]\nregisters = "x"\n')
+try:
+    svd2groov.load_fixups(fix_toml)
+except ValueError:
+    pass
+else:
+    raise AssertionError('fixup without why was accepted')
+assert len(svd2groov.load_fixups()) > 0  # the real fixups parse
+
+# Family header: two lines, one table. USART1 moves and gains a field on the
+# second line, CAN1 only exists there.
+def line_svd(name: str, usart_base: int, extra_field: bool, can: bool) -> str:
+    reg = ('<register><name>CR</name><addressOffset>0</addressOffset><size>32</size>'
+           '<access>read-write</access><fields>'
+           '<field><name>EN</name><bitOffset>0</bitOffset><bitWidth>1</bitWidth></field>'
+           + ('<field><name>TE</name><bitOffset>3</bitOffset><bitWidth>1</bitWidth></field>'
+              if extra_field else '') + '</fields></register>')
+    periph = '<peripheral><name>{}</name><baseAddress>{:#x}</baseAddress><registers>{}</registers></peripheral>'
+    return (f'<device><name>{name}</name><cpu><name>CM3</name></cpu><peripherals>'
+            + periph.format('GPIOA', 0x4001_0800, reg)
+            + periph.format('USART1', usart_base, reg)
+            + (periph.format('CAN1', 0x4000_6400, reg) if can else '')
+            + '</peripherals></device>')
+
+
+with tempfile.TemporaryDirectory() as d:
+    reg_r, grp_r, datas = svd2groov.RegisterRegistry(), svd2groov.GroupRegistry(), []
+    for name, base, extra, can in [('STM32F103', 0x4001_3800, True, True),
+                                   ('STM32F101', 0x4001_3c00, False, False)]:
+        path = Path(d) / f'{name}.svd'
+        path.write_text(line_svd(name, base, extra, can))
+        datas.append(svd2groov.collect_mcu(str(path), reg_r, grp_r, [], core_dir))
+    header = svd2groov.generate_family('f1', datas, grp_r, core_dir)
+rows = {l.split('"')[1]: l for l in header.splitlines() if l.startswith('  {"')}
+assert '// lines: stm32f101 stm32f103' in header, header
+assert rows['can1'].endswith('{  -1,    0}},'), rows['can1']
+# Versions number in collection order: F103's USART1 came first, as usart_v0.
+assert rows['usart1'].endswith('{   1,    0}},'), rows['usart1']
+assert "at<family::line>({0x4001'3c00u, 0x4001'3800u})" in header
+assert 'auto gpioa = member_t<family::members, family::line, 1, "gpioa", 0x4001\'0800' in header
+assert 'inline constexpr auto scb = cores::cm3::scb;' in header
+assert 'inline constexpr auto exticr = first_enabled<"exticr">();' in header
+assert 'inline constexpr detail::absent<"bkp"> bkp{};' in header
+
 print('svd2groov: ok')

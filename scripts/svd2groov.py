@@ -7,7 +7,9 @@ bittype classification. Registers and peripherals are shared by the MCUs of
 one family: families/<family>/include/stm32/{registers,peripherals}/<type>.hpp
 are rebuilt from exactly the SVDs given for that family, so pass all of a
 family's SVDs (svd/*.svd regenerates every family; families not given are left
-alone).
+alone). Each family gets one header, families/<family>/include/stm32/
+stm32<family>.hpp, holding every line; the line is picked at compile time from
+config::stm32_mcu (include/stm32/common/instances.hpp).
 """
 
 import argparse
@@ -539,6 +541,92 @@ def apply_overlay(rules: list[OverlayRule], kind: str, family: str,
 
 
 # ---------------------------------------------------------------------------
+# SVD fixups (scripts/svd-fixups.toml)
+# ---------------------------------------------------------------------------
+
+FIXUPS_PATH = Path(__file__).with_name('svd-fixups.toml')
+FIXUP_OPS = {'copy', 'drop', 'split'}
+FIXUP_KEYS = {'op', 'why', 'kinds', 'families', 'mcus', 'peripherals', 'registers',
+              'fields', 'name', 'count'}
+
+
+@dataclass
+class FixupRule:
+    op: str
+    kinds: set[str]
+    peripherals: re.Pattern
+    registers: re.Pattern
+    fields: re.Pattern
+    families: set[str] | None = None
+    mcus: set[str] | None = None
+    name: str = ''   # split: new field names, '{}' is the bit index
+    count: int = 0   # split: how many 1-bit fields, from the field's lsb
+
+
+def load_fixups(path: Path = FIXUPS_PATH) -> list[FixupRule]:
+    rules = []
+    for r in tomllib.loads(path.read_text())['fixup']:
+        if r.get('op') not in FIXUP_OPS or set(r) - FIXUP_KEYS or 'why' not in r:
+            raise ValueError(f'{path}: fixup needs op ({", ".join(sorted(FIXUP_OPS))}) '
+                             f'and why, and takes only {sorted(FIXUP_KEYS)}: {r}')
+        if r['op'] == 'split' and ('{}' not in r.get('name', '') or r.get('count', 0) < 1):
+            raise ValueError(f'{path}: split needs name with {{}} and count: {r}')
+        rules.append(FixupRule(
+            op=r['op'], kinds=set(r['kinds']),
+            peripherals=re.compile(r.get('peripherals', '.*'), re.I),
+            registers=re.compile(r['registers'], re.I),
+            fields=re.compile(r.get('fields', '.*'), re.I),
+            families=set(r['families']) if 'families' in r else None,
+            mcus=set(r['mcus']) if 'mcus' in r else None,
+            name=r.get('name', ''), count=r.get('count', 0)))
+    return rules
+
+
+def apply_fixups(rules: list[FixupRule], mcu: str,
+                 typed: list[tuple['Peripheral', str]]) -> None:
+    """Correct SVD mistakes before anything is shared. Names are the stripped ones.
+
+    copy:  a register with one field or none takes the fields of a sibling (same
+           kind, same SVD) whose register of that name has more;
+    drop:  remove fields (they become reserved);
+    split: turn the field into count 1-bit fields named name.format(i).
+    """
+    family = family_from_mcu(mcu)
+    for rule in rules:
+        if (rule.families is not None and family not in rule.families) or (
+                rule.mcus is not None and mcu not in rule.mcus):
+            continue
+        for p, ptype in typed:
+            if ptype not in rule.kinds or not rule.peripherals.fullmatch(p.name):
+                continue
+            for reg in p.registers:
+                if not rule.registers.fullmatch(reg.name):
+                    continue
+                if rule.op == 'copy':
+                    if len(reg.fields) > 1:
+                        continue
+                    donors = [r for q, t in typed if t == ptype and q is not p
+                              for r in q.registers
+                              if r.name.lower() == reg.name.lower() and len(r.fields) > len(reg.fields)]
+                    if not donors:
+                        raise SystemExit(f'{mcu}: fixup copy found no donor for {p.name}.{reg.name}')
+                    reg.fields = [Field(f.name, f.msb, f.lsb, f.access) for f in donors[0].fields]
+                elif rule.op == 'drop':
+                    reg.fields = [f for f in reg.fields if not rule.fields.fullmatch(f.name)]
+                else:  # split
+                    old = [f for f in reg.fields if rule.fields.fullmatch(f.name)]
+                    if not old:
+                        continue
+                    if len(old) != 1 or old[0].msb - old[0].lsb + 1 < rule.count:
+                        raise SystemExit(f'{mcu}: fixup split needs one field of at least '
+                                         f'{rule.count} bits in {p.name}.{reg.name}')
+                    f = old[0]
+                    reg.fields = [x for x in reg.fields if x is not f] + [
+                        Field(rule.name.format(i), f.lsb + i, f.lsb + i, f.access)
+                        for i in range(rule.count)]
+
+
+# ---------------------------------------------------------------------------
 # Reserved fields
 # ---------------------------------------------------------------------------
 
@@ -700,7 +788,7 @@ def core_info(core_dir: Path, cpu: str) -> tuple[set[str], int]:
 
 def collect_mcu(svd_path: str, registry: RegisterRegistry, groups: GroupRegistry,
                 overlay: list[OverlayRule], core_dir: Path,
-                verbose: bool = False) -> MCUData:
+                verbose: bool = False, fixups: list[FixupRule] | None = None) -> MCUData:
     mcu = mcu_name_from_svd(svd_path)
     if verbose:
         print(f"Processing {mcu} from {svd_path}")
@@ -719,12 +807,13 @@ def collect_mcu(svd_path: str, registry: RegisterRegistry, groups: GroupRegistry
 
     periph_groups: dict[str, GroupKey] = {}
     total_regs = 0
-    for p in peripherals:
-        # The core header defines it (scb, nvic, ...): no SVD copy.
-        if p.name.lower() in core_names | CORE_ALIASES:
-            continue
-        ptype = normalize_periph_type(p)
+    # The core header defines some (scb, nvic, ...): no SVD copy.
+    typed = [(p, normalize_periph_type(p)) for p in peripherals
+             if p.name.lower() not in core_names | CORE_ALIASES]
+    for p, ptype in typed:
         strip_register_prefixes(p, ptype)
+    apply_fixups(fixups or [], mcu, typed)
+    for p, ptype in typed:
         members = []
         for reg in p.registers:
             apply_overlay(overlay, ptype, family_from_mcu(mcu), reg)
@@ -825,73 +914,115 @@ def emit_shared_files(registry: RegisterRegistry, groups: GroupRegistry,
 # ---------------------------------------------------------------------------
 
 
-def generate_addresses_header(mcu: str, peripherals: list[Peripheral]) -> str:
-    lines = [
-        '/* File autogenerated with svd2groov */',
-        '#pragma once',
-        '',
-        '#include <cstdint>',
-        '',
-        f'namespace erworks::stm32::{mcu} {{',
-    ]
-
-    for p in sorted(peripherals, key=lambda p: p.name.lower()):
-        p_lower, p_upper = p.name.lower(), p.name.upper()
-        lines.append(
-            f'namespace {p_lower} {{ inline constexpr std::uint32_t {p_upper}_BASE = '
-            f'{format_address(p.base_address)}; }} // namespace {p_lower}')
-
-    lines.append('')
-    lines.append(f'}} // namespace erworks::stm32::{mcu}')
-    lines.append('')
-    return '\n'.join(lines)
+# Names the HAL's mcu.hpp gives one meaning across parts: each takes the first
+# candidate that is a real group on the configured line.
+ALIASES = {
+    'debug': ['dbg', 'dbgmcu'],
+    'adc_common': ['adc_common', 'c_adc', 'adc1_2', 'adc12_common', 'adc123_common',
+                   'adcc', 'adc12'],
+    'exticr': ['afio', 'syscfg', 'sbs'],  # + syscfg_<x> (F3 syscfg_comp_opamp...)
+    'dma_mux': ['dmamux', 'dmamux1'],
+    'dma_mux2': ['dmamux2'],
+    'clock_flash': ['flash', 'flash_ctrl'],
+    'clock_pwr': ['pwr', 'pwrc'],
+}
+# Instances the HAL names on every part: a family without them gets an absent one.
+DEFAULT_NAMES = ['bkp', 'hrtim_master', 'hrtim_common', 'tim3', 'dma1', 'exti',
+                 'system_ctrl', 'pwrc']
 
 
-# ---------------------------------------------------------------------------
-# Code generation: MCU aggregate
-# ---------------------------------------------------------------------------
+def generate_family(family: str, mcus: list[MCUData], groups: GroupRegistry,
+                    core_dir: Path) -> str:
+    """One header for the family: every line's instances in one table, the line
+    picked by config::stm32_mcu at compile time (common/instances.hpp)."""
+    mcus = sorted(mcus, key=lambda d: d.mcu)
+    lines = [d.mcu for d in mcus]
+    # name -> per line: (base, group name) or None
+    rows: dict[str, list[tuple[int, str] | None]] = defaultdict(lambda: [None] * len(mcus))
+    for i, d in enumerate(mcus):
+        for p in d.peripherals:
+            if p.name in d.groups:
+                rows[p.name.lower()][i] = (p.base_address, groups.name(d.groups[p.name]))
+    cores = sorted({d.cpu_variant for d in mcus if d.cpu_variant})
+    core_names = {c: core_info(core_dir, c)[0] for c in cores}
+    all_core_names = sorted(set().union(*core_names.values()))
+    clash = set(rows) & set(all_core_names)
+    if clash:
+        raise SystemExit(f'{family}: instances {sorted(clash)} clash with a core header')
 
+    aliases = {a: [c for c in cands if c in rows] for a, cands in ALIASES.items()}
+    aliases['exticr'] += sorted(n for n in rows if n.startswith('syscfg_')
+                                and n not in ('syscfg_s', 'syscfg_ns'))
+    # An alias named like one of the family's instances takes the instance's
+    # name; the instance moves to <name>_.
+    renamed = {a: f'{a}_' for a, cands in aliases.items() if a in rows}
+    for a, cands in aliases.items():
+        aliases[a] = [renamed.get(c, c) for c in cands]
 
-def generate_aggregate(
-    mcu: str, cpu_variant: str, peripherals: list[Peripheral],
-    periph_groups: dict[str, GroupKey], groups: GroupRegistry,
-) -> str:
-    lines = [f'/* File autogenerated with svd2groov for {mcu} */', '#pragma once', '']
+    out = [f'/* File autogenerated with svd2groov for the {family} family */',
+           f'// lines: {" ".join(lines)}',  # meson reads this line
+           '#pragma once', '']
+    for ptype in sorted({key[0] for d in mcus for key in d.groups.values()}):
+        out.append(f'#include <stm32/peripherals/{ptype}.hpp>')
+    out.append('')
+    out.append('#include <stm32/common/instances.hpp>')
+    for c in cores:
+        out.append(f'#include <stm32/core/{c}.hpp>')
+    out += ['', '#include <array>', '#include <string_view>', '',
+            'namespace erworks::stm32 {', 'namespace family {',
+            f'inline constexpr std::array<std::string_view, {len(lines)}> lines{{',
+            *[f'  "{m}",' for m in lines], '};',
+            'inline constexpr std::size_t line = line_index(lines, config::stm32_mcu);',
+            'static_assert(line < lines.size(), '
+            '"config::stm32_mcu is not a line of this family");',
+            *([f'// The line\'s core: {", ".join(cores)}.',
+               'inline constexpr std::size_t core = at<line>({'
+               + ', '.join(str(cores.index(d.cpu_variant)) for d in mcus) + '});']
+              if len(cores) > 1 else []), '',
+            '// Each instance\'s group version on each line (an index into its member_t',
+            '// groups), -1 where the line lacks it.',
+            f'//{" " * 24}{" ".join(f"{m[5:]:>5}" for m in lines)}',
+            f'inline constexpr std::array<member<{len(lines)}>, {len(rows)}> members{{{{']
+    names = sorted(rows)
+    versions: dict[str, list[str]] = {}
+    for n in names:
+        versions[n] = sorted({e[1] for e in rows[n] if e})
+        cols = ', '.join(f'{versions[n].index(e[1]) if e else -1:>4}' for e in rows[n])
+        out.append(f'  {{{f"{chr(34)}{n}{chr(34)},":<22} {{{cols}}}}},')
+    out += ['}};', '', 'static_assert(all_words_match(members, line),',
+            '              "a stm32_peripherals word names no instance of this part");',
+            '} // namespace family', '']
 
-    for ptype in sorted({key[0] for key in periph_groups.values()}):
-        lines.append(f'#include <stm32/peripherals/{ptype}.hpp>')
-    lines.append('')
-    lines.append('#include <stm32/common/instances.hpp>')
-    if cpu_variant:
-        lines.append(f'#include <stm32/core/{cpu_variant}.hpp>')
-    lines.append('')
-    lines.append(f'namespace erworks::stm32::{mcu} {{')
-    for p in sorted(peripherals, key=lambda p: p.name.lower()):
-        p_lower, p_upper = p.name.lower(), p.name.upper()
-        lines.append(
-            f'namespace {p_lower} {{ inline constexpr std::uint32_t {p_upper}_BASE = '
-            f'{format_address(p.base_address)}; }} // namespace {p_lower}')
-    lines.append(f'}} // namespace erworks::stm32::{mcu}')
-    lines.append('')
-    lines.append('namespace erworks::stm32 {')
+    for row, n in enumerate(names):
+        bases = [e[0] for e in rows[n] if e]
+        base = format_address(bases[0])
+        if len(set(bases)) > 1:
+            base = 'at<family::line>({' + ', '.join(
+                f'{format_address(e[0]) if e else "0"}u' for e in rows[n]) + '})'
+        gs = ', '.join(f'peripherals::{g}_t' for g in versions[n])
+        out.append(f'inline constexpr auto {renamed.get(n, n)} = member_t<family::members, '
+                   f'family::line, {row}, "{n}", {base}, {gs}>{{}};')
 
-    for p in sorted(peripherals, key=lambda p: p.name.lower()):
-        p_lower, p_upper = p.name.lower(), p.name.upper()
+    out += ['', '// The core\'s instances (systick, scb, nvic...).']
+    if len(cores) == 1:
+        out += [f'inline constexpr auto {n} = cores::{cores[0]}::{n};'
+                for n in all_core_names]
+    elif cores:
+        for n in all_core_names:
+            args = ', '.join(f'cores::{c}::{n}' if n in core_names[c]
+                             else f'detail::absent<"{n}">{{}}' for c in cores)
+            out.append(f'inline constexpr auto {n} = pick<family::core>({args});')
 
-        # Defined by the core header (collect_mcu skipped it).
-        if p.name not in periph_groups:
-            continue
-
-        # Guarded: a disabled instance never instantiates its group (common/instances.hpp).
-        lines.append('')
-        lines.append(f'inline constexpr auto {p_lower} = instance_t<config::enabled("{p_lower}"), '
-                     f'"{p_lower}", {mcu}::{p_lower}::{p_upper}_BASE, '
-                     f'peripherals::{groups.name(periph_groups[p.name])}_t>{{}};')
-
-    lines.append('')
-    lines.append('} // namespace erworks::stm32')
-    lines.append('')
-    return '\n'.join(lines)
+    out += ['', '// One name across parts: the first candidate that is a real group.']
+    for a, cands in aliases.items():
+        out.append(f'inline constexpr auto {a} = first_enabled<"{a}">'
+                   f'({", ".join(cands)});')
+    missing = [n for n in DEFAULT_NAMES if n not in rows]
+    if missing:
+        out += ['', '// Instances the HAL names that no line of the family has.']
+        out += [f'inline constexpr detail::absent<"{n}"> {n}{{}};' for n in missing]
+    out += ['} // namespace erworks::stm32', '']
+    return '\n'.join(out)
 
 
 # ---------------------------------------------------------------------------
@@ -954,12 +1085,8 @@ def generate_irq_vector_file(mcu: str, irqs: list[Interrupt]) -> str:
     return '\n'.join(lines)
 
 
-def emit_mcu_files(mcu_data: MCUData, groups: GroupRegistry, output_base: Path,
-                   src_base: Path) -> None:
+def emit_irq_vector(mcu_data: MCUData, src_base: Path) -> None:
     mcu = mcu_data.mcu
-    family_dir = output_base / family_from_mcu(mcu)
-    family_dir.mkdir(parents=True, exist_ok=True)
-
     irq_path = src_base / family_from_mcu(mcu) / mcu / 'irq_vector.cpp'
     irq_vector = generate_irq_vector_file(mcu, collect_interrupts(mcu_data.peripherals))
     if irq_vector:
@@ -967,9 +1094,6 @@ def emit_mcu_files(mcu_data: MCUData, groups: GroupRegistry, output_base: Path,
         irq_path.write_text(irq_vector)
     else:
         irq_path.unlink(missing_ok=True)
-
-    (family_dir / f'{mcu}.hpp').write_text(generate_aggregate(
-        mcu, mcu_data.cpu_variant, mcu_data.peripherals, mcu_data.groups, groups))
 
 
 # ---------------------------------------------------------------------------
@@ -1024,16 +1148,19 @@ def main() -> int:
     by_family: dict[str, list[str]] = defaultdict(list)
     for svd_path in sorted(args.svd_files):
         by_family[family_from_mcu(mcu_name_from_svd(svd_path))].append(svd_path)
-    overlay = load_overlay()
+    overlay, fixups = load_overlay(), load_fixups()
     stats = [0, 0, 0, 0, 0, 0]  # MCUs, registers, templates, groups in, groups out, types
     for family, svds in sorted(by_family.items()):
         registry, groups = RegisterRegistry(), GroupRegistry()
         all_mcu_data = [collect_mcu(svd_path, registry, groups, overlay, core_dir,
-                                    verbose=args.verbose) for svd_path in svds]
+                                    verbose=args.verbose, fixups=fixups)
+                        for svd_path in svds]
         output_base = root / 'families' / family / 'include' / 'stm32'
         emit_shared_files(registry, groups, output_base)
         for mcu_data in all_mcu_data:
-            emit_mcu_files(mcu_data, groups, output_base, src_base)
+            emit_irq_vector(mcu_data, src_base)
+        (output_base / f'stm32{family}.hpp').write_text(
+            generate_family(family, all_mcu_data, groups, core_dir))
         for i, n in enumerate((len(all_mcu_data), sum(d.total_regs for d in all_mcu_data),
                                len(registry.sig_to_template),
                                sum(len(d.groups) for d in all_mcu_data), len(groups.ids),

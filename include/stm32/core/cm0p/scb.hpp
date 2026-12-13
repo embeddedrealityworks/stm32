@@ -5,7 +5,7 @@
 #include "../../common/access.hpp"
 #include "../../common/bittypes.hpp"
 
-namespace erworks::stm32::core::scb {
+namespace erworks::stm32::core::cm0p::scb {
 
 // NOLINTBEGIN(*-magic-numbers)
 
@@ -130,4 +130,4 @@ groov::group<"scb",
 inline constexpr std::uint32_t SCB_BASE = 0xE000ED00U;
 
 // NOLINTEND(*-magic-numbers)
-} // namespace erworks::stm32::core::scb
+} // namespace erworks::stm32::core::cm0p::scb
