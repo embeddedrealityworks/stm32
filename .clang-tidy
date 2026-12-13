@@ -10,17 +10,21 @@ Checks: >
   performance-*,
   readability-*,
 
-WarningsAsErrors: ''
+WarningsAsErrors: '*'
 
 HeaderFileExtensions:
   - ''
   - h
   - hpp
+  - hxx
+  - hh
 
 ImplementationFileExtensions:
   - cpp
+  - cxx
+  - cc
 
-HeaderFilterRegex: 'include/.*'
+HeaderFilterRegex: '.*'
 
 ExcludeHeaderFilterRegex: 'subprojects/.*'
 
