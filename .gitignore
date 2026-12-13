@@ -63,6 +63,9 @@ vcpkg_installed/
 # debug information files
 *.dwo
 
+# svd data files
+*.svd
+
 # test output & cache
 Testing/
 .cache/

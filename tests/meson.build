@@ -3,12 +3,13 @@ ut_dep = ut_sub.get_variable('boostut_dep')
 
 # Compile-time tests: building them checks the write masks of the access
 # types and of the overlay on real F103/F411 registers, and the word bus.
+# access_f103/f411 need their family's headers, so each builds for its family
+# only (CI builds both boards).
 static_library(
     'access_test',
     'access.cpp',
-    'access_f103.cpp',
-    'access_f411.cpp',
     'bus.cpp',
+    {'f1': ['access_f103.cpp'], 'f4': ['access_f411.cpp']}.get(part['mcu_family'], []),
     dependencies: stm32_dep,
 )
 

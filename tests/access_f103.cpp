@@ -59,10 +59,10 @@ void access_f103_test() {
     on<{1u << 14, 0xffff'b0f0u, 0x8080}, mcu::usb>("ep0r.dtog_rx"_f = true));
   // CAN TSR: clear one mailbox's RQCP; ABRQ (rs) and the others written 0.
   [[maybe_unused]] auto tsr =
-    groov::write(on<{1u, ~1u, 0}, mcu::can1>("can_tsr.rqcp0"_f = true));
+    groov::write(on<{1u, ~1u, 0}, mcu::can1>("tsr.rqcp0"_f = true));
   // CAN TSR: rs ABRQ0 through groov::set, the rc_w1 flags written 0.
   [[maybe_unused]] auto abrq = groov::write(
-    on<{1u << 7, ~(1u << 7), 0}, mcu::can1>("can_tsr.abrq0"_f = groov::set));
+    on<{1u << 7, ~(1u << 7), 0}, mcu::can1>("tsr.abrq0"_f = groov::set));
   // FLASH SR: rc_w1 EOP, no read back.
   [[maybe_unused]] auto flash =
     groov::write(on<{1u << 5, ~(1u << 5), 0}, mcu::flash>("sr.eop"_f = true));

@@ -49,7 +49,11 @@ Then in your C++ code, include the header file:
 #include <stm32/mcu.hpp>
 ----
 
-Write fields by path. A write touches only the fields named: flags that clear
+Only the configured family's headers are on the include path
+(`families/<family>/include`), so headers of another family do not compile in.
+
+Registers go by their bare name (`moder`, `cr`), whatever prefix the SVD gives
+them. Write fields by path. A write touches only the fields named: flags that clear
 on writing 1 or 0 are written with their no-effect value, and other fields are
 read back first. Every access is a full 32-bit word.
 

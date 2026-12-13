@@ -263,20 +263,10 @@ consteval auto wait_states(std::uint32_t hz,
 
 // --- Register access by SVD name -----------------------------------------
 //
-// SVDs name the same register "cr", "rcc_cr" or, after the instance,
-// "gpioa_moder"; some split a field into bits ("hpre0".."hpre3", "sw0",
-// "sw1"). A field is named once, as <"rcc", "cfgr", "hpre">, and resolved
-// against the group at compile time.
-
-// An instance's name without its security alias: sec_gpioa, gpioa_s -> gpioa.
-template <stdx::ct_string N>
-constexpr auto plain_name = [] {
-  constexpr std::string_view s{N};
-  constexpr std::size_t      a = s.starts_with("sec_") ? 4 : 0;
-  constexpr std::size_t      b = s.ends_with("_ns") ? 3 : s.ends_with("_s") ? 2 : 0;
-  constexpr auto             v = s.substr(a, s.size() - a - b);
-  return stdx::ct_string<v.size() + 1>{v.data(), v.size()};
-}();
+// Registers go by their bare name ("cr", "moder": svd2groov drops the
+// instance or type prefix some SVDs use); some SVDs split a field into bits
+// ("hpre0".."hpre3", "sw0", "sw1"). A field is named once, as <"rcc", "cfgr",
+// "hpre">, and resolved against the group at compile time.
 
 // --- Name index -------------------------------------------------------------
 //
@@ -374,29 +364,6 @@ constexpr bool is_reg = [] {
   }
 }();
 
-// The prefix the group's registers carry ("tim2" when TIM5's are tim2_cr1):
-// up to the first '_' of its first register, or empty.
-template <class G>
-struct layout_prefix_of {
-  static constexpr auto value = stdx::ct_string{""};
-};
-template <stdx::ct_string N, typename B, typename R, typename... Rs>
-struct layout_prefix_of<groov::group<N, B, R, Rs...>> {
-  static constexpr auto value = [] {
-    constexpr std::string_view s{R::name};
-    constexpr auto             v = s.substr(0, s.find('_') == s.npos ? 0 : s.find('_'));
-    return stdx::ct_string<v.size() + 1>{v.data(), v.size()};
-  }();
-};
-
-// A name without its trailing digits: lpuart1 -> lpuart.
-template <stdx::ct_string N>
-constexpr auto stem_name = [] {
-  constexpr std::string_view s{N};
-  constexpr auto             v = s.substr(0, s.find_last_not_of("0123456789") + 1);
-  return stdx::ct_string<v.size() + 1>{v.data(), v.size()};
-}();
-
 // Name, or where the SVD splits a register by mode its plain view:
 // cr1_disabled / cr1_fifo_disabled (USART with FIFO off; same address).
 template <class G, stdx::ct_string Name>
@@ -413,35 +380,10 @@ constexpr auto view_name = [] {
     return Name;
   }
 }();
-template <class G, stdx::ct_string Name>
-constexpr bool has_view = is_reg<G, view_name<G, Name>>;
 
-// The register's name in this SVD: Reg, or prefixed by the peripheral
-// (rcc_cr), the instance (gpioa_moder), the instance without its number
-// (lpuart_isr on lpuart1) or another instance sharing the layout (usart1_isr
-// on uart12, tim2_cr1 on G4's tim5);
-// each possibly split by mode.
+// The register's name in this SVD: Reg, or its view where split by mode.
 template <class G, stdx::ct_string Periph, stdx::ct_string Reg>
-constexpr auto reg_name = [] {
-  constexpr auto u           = stdx::ct_string{"_"};
-  constexpr auto by_periph   = Periph + u + Reg;
-  constexpr auto by_instance = plain_name<G::name> + u + Reg;
-  constexpr auto by_stem     = stem_name<plain_name<G::name>> + u + Reg;
-  constexpr auto by_first    = layout_prefix_of<G>::value + u + Reg;
-  if constexpr (has_view<G, Reg>) {
-    return view_name<G, Reg>;
-  } else if constexpr (has_view<G, by_periph>) {
-    return view_name<G, by_periph>;
-  } else if constexpr (has_view<G, by_instance>) {
-    return view_name<G, by_instance>;
-  } else if constexpr (has_view<G, by_stem>) {
-    return view_name<G, by_stem>;
-  } else if constexpr (has_view<G, by_first>) {
-    return view_name<G, by_first>;
-  } else {
-    return by_periph; // not there: has_reg is false, access fails to compile
-  }
-}();
+constexpr auto reg_name = view_name<G, Reg>;
 
 template <unsigned I>
 constexpr auto digit = [] {

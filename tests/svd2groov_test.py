@@ -147,4 +147,31 @@ assert {'nvic', 'scb', 'systick', 'mpu'} <= names and irqs == 96, (names, irqs)
 assert svd2groov.core_info(core_dir, 'cm0')[1] == 32
 assert svd2groov.core_info(core_dir, '') == (set(), 0)
 
+# Register prefixes: instance, source, type or another instance of the type
+# go; a name that would then repeat (HASH HR0 and HASH_HR0) keeps it.
+R = svd2groov.Register
+
+
+def stripped(name: str, regs: list[str], ptype: str, derived: str | None = None) -> list[str]:
+    p = svd2groov.Peripheral(name, 0, registers=[R(r, 0, 'read-write') for r in regs],
+                             derived_from=derived)
+    svd2groov.strip_register_prefixes(p, ptype)
+    return [r.name for r in p.registers]
+
+
+assert stripped('GPIOB', ['GPIOB_MODER', 'GPIOB_IDR'], 'gpio') == ['MODER', 'IDR']
+assert stripped('GPIOB', ['GPIOA_MODER'], 'gpio', derived='GPIOA') == ['MODER']
+assert stripped('SEC_RCC', ['RCC_CR', 'CFGR'], 'rcc') == ['CR', 'CFGR']
+assert stripped('TIM15', ['TIM5_CR1'], 'tim') == ['CR1']
+assert stripped('LPUART1', ['LPUART_ISR'], 'usart') == ['ISR']
+assert stripped('HASH', ['HR0', 'HASH_HR0', 'HASH_CR'], 'hash') == ['HR0', 'HASH_HR0', 'CR']
+assert stripped('RCC', ['C1_AHB1ENR'], 'rcc') == ['C1_AHB1ENR']
+
+# One template per printed body: a field access equal to the register's is
+# not printed, so it is not part of the key either.
+assert svd2groov.compute_signature(R('CR', 0, 'read-write', [F('EN', 0, 0, 'read-write')])) == \
+    svd2groov.compute_signature(R('CR', 0, 'read-write', [F('EN', 0, 0)]))
+assert svd2groov.compute_signature(R('CR', 0, 'read-write', [F('EN', 0, 0, 'read-only')])) != \
+    svd2groov.compute_signature(R('CR', 0, 'read-write', [F('EN', 0, 0)]))
+
 print('svd2groov: ok')

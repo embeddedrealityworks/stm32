@@ -28,19 +28,25 @@ on the headers committed to `include/stm32`.
   trailing digits removed, then folds them into one kind per file: no `_s` or
   digits, GPIO ports to `gpio`, and SVD spellings such as `adavancetim`,
   `timx` or `usb_otg_fs` mapped to `tim` and `otg` (`normalize_periph_type`).
-. Shares registers across all MCUs, per type, as
-  `registers::<type>_<reg>_v<N>_tt` in `registers/<type>.hpp`, filling bit gaps
+. Drops the instance or type name some SVDs put in front of register names
+  (`GPIOA_MODER` -> `moder`, `TIM5_CR1` on TIM15 -> `cr1`), unless two
+  registers would then share a name (HASH `HR0` and `HASH_HR0`)
+  (`strip_register_prefixes`).
+. Shares registers across the MCUs of one family, per type, as
+  `registers::<type>_<reg>_v<N>_tt` in `registers/<type>.hpp`, keyed on the
+  printed body, filling bit gaps
   with `reservedN` read-only fields. Peripherals with the same registers, names
   and offsets share `peripherals::<type>_v<N>_t<name, base>` in
-  `peripherals/<type>.hpp`. N is hex in order of first use over the sorted
-  SVDs, with as many digits as the variant count needs (`adc_v00` to
+  `peripherals/<type>.hpp`, both under `families/<family>/include/stm32/`.
+  N is hex in order of first use over the family's sorted SVDs, with as many digits as the variant count needs (`adc_v00` to
   `adc_v47`, `tim_v000` to `tim_v100`), so a new SVD can renumber the variants
-  that come after it.
+  that come after it in that family.
 . Assigns each 1-bit field a type from its name (`classify_bittype`); wider
   fields become the smallest `std::uintN_t`.
 . Maps SVD access to `common::access::{rw,ro,wo}`.
 . Emits the shared files and the aggregate
-  `<family>/<mcu>.hpp` under `-o` (`include/stm32/`), and
+  `families/<family>/include/stm32/<family>/<mcu>.hpp` under `-o` (the
+  repository root), and
   `<family>/<mcu>/irq_vector.cpp` under `--src-output` (`src/`). The aggregate holds the base addresses
   (`<mcu>::<periph>::<PERIPH>_BASE`), one `inline constexpr` instance per peripheral, and includes `core/<cpu>.hpp`, skipping names the core
   header already defines.
@@ -243,7 +249,8 @@ fail when mixed with `import` (redefined concepts, `make_spec` not found).
   self-checks, smoke image, and `tests/blinky.cpp` toggling the PA5 user LED)
   for the Nucleo-64 F103RB and F411RE with both
   toolchains: LLVM (ATfE 23.1.0) and Arm GNU 13.3.rel1. Headers are regenerated
-  by hand (`svd2groov.py svd/*.svd -o include/stm32 --src-output src`), and
+  by hand (`svd2groov.py svd/*.svd -o . --src-output src`; a subset of SVDs regenerates
+  only their families, so give all of a family's SVDs), and
   `scripts/check-headers.py` (every aggregate with every instance) is run by
   hand, not in CI.
 * Get `check-headers.py` under 7 GB per TU for the heavy families (H5, H7, L4,
@@ -427,7 +434,9 @@ on each core.
 [[roadmap-decisions]]
 ==== Decisions to confirm
 
-Decided: generated headers are committed under `include/stm32`, and the build does
+Decided: generated headers are committed under `families/<family>/include`, one
+tree per family (only the configured family's is on the include path; common,
+core and the shared clock helpers stay in `include/stm32`), and the build does
 not run `svd2groov.py`. All instances live in the aggregate, guarded per instance
 by what the `.ioc` configures (`<stm32/config.hpp>`). That is 177 MB and 7,479 headers in git, so generator
 changes show up as large diffs.

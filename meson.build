@@ -49,7 +49,14 @@ foreach f, l : {'wba': 3, 'wb': 2, 'wl': 2, 'gb': 2}
 endforeach
 line = name.substring(5, 7 + flen)
 
-# Header include/stm32/<family>/<stem>.hpp. A stem names a line, an 'x' covering
+# Only this family's headers are reachable: families/<family>/include joins the
+# include path (registers, peripherals, device headers and its clock tree).
+family_dir = 'families' / family / 'include'
+if not fs.is_dir(family_dir)
+    error('No families/' + family + '/ for ' + mcu + ' (stm32_mcu)')
+endif
+
+# Header <family_dir>/stm32/<family>/<stem>.hpp. A stem names a line, an 'x' covering
 # lines that share registers (f030 -> f0x0, h735 -> h73x); dual-core parts take
 # the main core.
 candidates = [
@@ -62,13 +69,13 @@ candidates = [
 stem = ''
 foreach c : candidates
     foreach core : ['', '_cm7', '_cm4', '_cm0p']
-        if stem == '' and fs.is_file('include/stm32' / family / 'stm32' + c + core + '.hpp')
+        if stem == '' and fs.is_file(family_dir / 'stm32' / family / 'stm32' + c + core + '.hpp')
             stem = 'stm32' + c + core
         endif
     endforeach
 endforeach
 if stem == ''
-    error('No header under include/stm32/' + family + '/ for ' + mcu + ' (stm32_mcu)')
+    error('No header under ' + family_dir / 'stm32' / family + '/ for ' + mcu + ' (stm32_mcu)')
 endif
 
 # Instances the aggregate instantiates (config::instances): GPIO ports, the
@@ -78,7 +85,7 @@ endif
 # A name the part lacks takes what it stands for: can -> can1, can2 (numberless),
 # otg_fs -> otg_fs_device, otg_fs_global... (split).
 names = []
-foreach l : fs.read('include/stm32' / family / stem + '.hpp').split('\n')
+foreach l : fs.read(family_dir / 'stm32' / family / stem + '.hpp').split('\n')
     if l.startswith('inline constexpr auto ')
         names += l.split(' ')[3]
     endif
@@ -136,7 +143,7 @@ add_project_arguments(gcc_args, language: 'cpp')
 
 subdir('include/stm32')
 
-inc = include_directories('include')
+inc = include_directories('include', family_dir)
 
 stm32_dep = declare_dependency(
     include_directories: inc,
