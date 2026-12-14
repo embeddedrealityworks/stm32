@@ -32,6 +32,12 @@ on the headers committed to `include/stm32`.
   (`GPIOA_MODER` -> `moder`, `TIM5_CR1` on TIM15 -> `cr1`), unless two
   registers would then share a name (HASH `HR0` and `HASH_HR0`)
   (`strip_register_prefixes`).
+. Corrects SVD mistakes from `scripts/svd-fixups.toml` (`apply_fixups`): a
+  register given as one blob field takes a sibling's fields (`copy`, F1 ADC
+  `SMPR1`/`SMPR2`), wrong fields go (`drop`, `DUALMOD` on F1 ADC2/ADC3 and on
+  single-ADC parts), and a field missing its bits is split (`split`, L412/L422
+  GPIO `BRR`, U5 LPGPIO `IDR`). Each rule says why. Representation choices,
+  such as a channel bitmap one SVD splits into bits, are left alone.
 . Shares registers across the MCUs of one family, per type, as
   `registers::<type>_<reg>_v<N>_tt` in `registers/<type>.hpp`, keyed on the
   printed body, filling bit gaps
@@ -44,12 +50,18 @@ on the headers committed to `include/stm32`.
 . Assigns each 1-bit field a type from its name (`classify_bittype`); wider
   fields become the smallest `std::uintN_t`.
 . Maps SVD access to `common::access::{rw,ro,wo}`.
-. Emits the shared files and the aggregate
-  `families/<family>/include/stm32/<family>/<mcu>.hpp` under `-o` (the
-  repository root), and
-  `<family>/<mcu>/irq_vector.cpp` under `--src-output` (`src/`). The aggregate holds the base addresses
-  (`<mcu>::<periph>::<PERIPH>_BASE`), one `inline constexpr` instance per peripheral, and includes `core/<cpu>.hpp`, skipping names the core
-  header already defines.
+. Emits the shared files and one family header
+  `families/<family>/include/stm32/stm32<family>.hpp` under `-o` (the
+  repository root), and per line
+  `<family>/<mcu>/irq_vector.cpp` under `--src-output` (`src/`). The family
+  header (the aggregate) lists the lines (`// lines:`, read by meson), a table
+  with each instance's group version per line (-1 where the line lacks it), and
+  one `inline constexpr` instance per peripheral of any line (`member_t`, base
+  address per line where it differs). It includes the core headers of its lines
+  and maps their instances (`scb`, `nvic`...; picked by line on H7, WB and WL,
+  which mix cores), and defines the names the HAL uses across parts
+  (`debug`, `adc_common`, `exticr`, `dma_mux`, `dma_mux2`, `clock_flash`,
+  `clock_pwr`: the first candidate that is a real group).
 
 .Baseline
 [cols="3,2"]
@@ -154,8 +166,7 @@ now get a `value` field (see milestone 3).
 |SVD audit
 
 |Scaling
-|Including `mcu.hpp` with `STM32_ALL_PERIPHERALS` (or without a generated
-`config.hpp`) instantiates every group on the part, so a single source file can
+|Including `mcu.hpp` with `STM32_ALL_PERIPHERALS` instantiates every group on the part, so a single source file can
 need 775 s and 6.8 GB on LLVM (`stm32n657`). GFXMMU's 2,048-register
 LUT, instantiated twice on parts with a secure alias, causes most of this, but not
 all of it: `stm32h5f5` has none and still needs 136 s and 3.4 GB.
@@ -233,10 +244,13 @@ takes 745 s and 6.7 GB, but all 94 type headers without instances take 2.3 s.
 The cost is the instances: naming a `groov::group` checks its constraints, which
 instantiates every register and its bus senders, and register types include the
 base address, so every instance pays in full. GFXMMU's LUT is about half of it.
-Instances stay in the aggregate, each guarded by `config::enabled("<name>")`
-from the meson-generated `<stm32/config.hpp>`: only the instances the `.ioc`
-configures, plus RCC, FLASH, PWR and GPIO, form their group type
-(`common/instances.hpp`). `stm32n657` with six enabled compiles in 4.6 s and
+Instances stay in the family header, each a `member_t` that reads the
+meson-generated `<stm32/config.hpp>`: only the instances the `.ioc` configures
+on the configured line, plus RCC, FLASH, PWR and GPIO, form their group type
+(`common/instances.hpp`); the others never apply their group alias. One header
+for all lines of a family costs 0.2 to 0.8 s and 35 to 105 MB more per TU than
+the per-line headers did (F411, H743, H745 cm4, H563), for parsing every
+peripheral type of the family. `stm32n657` with six enabled compiles in 4.6 s and
 0.76 GB; the F103 test part in 1.7 s instead of 4.9 s. `STM32_ALL_PERIPHERALS`
 enables all, as `check-headers.py` does. (Instances in per-type headers, built in
 `56836177`, were reverted to keep them in one place.)
@@ -437,8 +451,10 @@ on each core.
 Decided: generated headers are committed under `families/<family>/include`, one
 tree per family (only the configured family's is on the include path; common,
 core and the shared clock helpers stay in `include/stm32`), and the build does
-not run `svd2groov.py`. All instances live in the aggregate, guarded per instance
-by what the `.ioc` configures (`<stm32/config.hpp>`). That is 177 MB and 7,479 headers in git, so generator
+not run `svd2groov.py`. One header per family covers all its lines: the line
+is chosen at compile time from `config::stm32_mcu`, not by `#if` or by picking a
+file. All instances live in it, guarded per instance by what the `.ioc`
+configures (`<stm32/config.hpp>`). That is 177 MB and 7,479 headers in git, so generator
 changes show up as large diffs.
 
 . *Source of the overlay data.* Options are transcribing from ST reference manuals,

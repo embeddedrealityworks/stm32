@@ -98,13 +98,19 @@ write_now(mcu::scb("stir.intid"_f = std::uint16_t{28})); // pend from software (
 ----
 
 Meson also generates `<stm32/config.hpp>` from the properties: the part and memory
-as `inline constexpr` values in `erworks::stm32::config`. Its
-`config::instances` lists the instances named in `peripherals`, plus RCC, FLASH,
-PWR and the GPIO ports; a name the part does not have stops configuration. Only
-those are instantiated as `mcu::<name>`, which keeps compile time low; any other
-instance is a placeholder that fails to compile when used, with
-`peripheral not in stm32_peripherals`. Define `STM32_ALL_PERIPHERALS` to
-instantiate every peripheral on the part, at a much higher compile cost.
+as `inline constexpr` values in `erworks::stm32::config`. `<stm32/mcu.hpp>`
+includes the family header `<stm32/stm32<family>.hpp>`, which holds every line
+of the family in one table; `config::stm32_mcu` picks the line at compile time,
+and with it each instance's group version and base address. Only the instances
+named in `peripherals` (`can` stands for `can1`, `can2`...), plus RCC, FLASH,
+PWR, the debug unit, the ADC common block and the GPIO ports, are instantiated
+as `mcu::<name>`, which keeps compile time low. Any other instance is a
+placeholder that fails to compile when used, with `peripheral not in
+stm32_peripherals`, or `peripheral not on this part` when the line lacks it. A
+`peripherals` name the line does not have stops the build with `a
+stm32_peripherals word names no instance of this part`. Define
+`STM32_ALL_PERIPHERALS` to instantiate every peripheral on the line, at a much
+higher compile cost.
 
 This project has no linker script; stm32hal's takes `stm32_flash_origin`,
 `stm32_flash_kb`, `stm32_ram_origin`, `stm32_ram_kb` and `stm32_stack_size`
