@@ -259,10 +259,17 @@ as much as the aggregate, and the header-only Groov, stdx and async libraries
 fail when mixed with `import` (redefined concepts, `make_spec` not found).
 
 * Get `.github/workflows/ci.yml` green on GitHub. It is written but has not run
-  yet. It configures, builds and runs `meson test` (generator and ioc-parse
-  self-checks, smoke image, and `tests/blinky.cpp` toggling the PA5 user LED)
-  for the Nucleo-64 F103RB and F411RE with both
-  toolchains: LLVM (ATfE 23.1.0) and Arm GNU 13.3.rel1. Headers are regenerated
+  yet. Jobs:
+  `embedded` builds and runs `meson test` for the Nucleo-64 F103RB and F411RE
+  with ATfE 21.1.1, 22.1.0 and 23.1.0 (the shared `.github/actions/atfe` installs
+  and caches each);
+  `host` runs `tests/host` with native LLVM 21, 22 and 23 (apt.llvm.org), and
+  on 23 a source-based coverage report (llvm-cov: job summary, lcov and HTML
+  artifact);
+  `analysis` gates on clang-format (changed lines) and the clang static
+  analyzer (`scripts/clang-tidy.sh`, `clang-analyzer-*`), and reports the full
+  `.clang-tidy` set for hand-written code without gating (about 900 style
+  findings today). Headers are regenerated
   by hand (`svd2groov.py svd/*.svd -o . --src-output src`; a subset of SVDs regenerates
   only their families, so give all of a family's SVDs), and
   `scripts/check-headers.py` (every aggregate with every instance) is run by

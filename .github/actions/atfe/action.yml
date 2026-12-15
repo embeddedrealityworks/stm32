@@ -1,0 +1,49 @@
+name: Arm Toolchain for Embedded
+description: >
+  Installs ATfE under /opt/toolchain/atfe-<version> (cached) and writes a meson
+  cross file for it, tests/data/toolchain.txt with the toolchain path replaced.
+
+inputs:
+  version:
+    description: ATfE release, e.g. 23.1.0
+    required: true
+
+outputs:
+  cross-file:
+    description: The cross file to pass before the board file
+    value: ${{ steps.cross.outputs.file }}
+  dir:
+    description: The toolchain directory
+    value: /opt/toolchain/atfe-${{ inputs.version }}
+
+runs:
+  using: composite
+  steps:
+    - name: Prepare /opt/toolchain
+      shell: bash
+      run: sudo mkdir -p /opt/toolchain && sudo chown "$USER" /opt/toolchain
+
+    - name: Cache ATfE ${{ inputs.version }}
+      id: cache
+      uses: actions/cache@v6
+      with:
+        path: /opt/toolchain/atfe-${{ inputs.version }}
+        key: atfe-${{ inputs.version }}-linux-x86_64
+
+    - name: Download ATfE ${{ inputs.version }}
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        v=${{ inputs.version }}
+        mkdir -p /opt/toolchain/atfe-$v
+        curl -fsSL "https://github.com/arm/arm-toolchain/releases/download/release-$v-ATfE/ATfE-$v-Linux-x86_64.tar.xz" |
+          tar -xJ --strip-components=1 -C /opt/toolchain/atfe-$v
+
+    - name: Cross file
+      id: cross
+      shell: bash
+      run: |
+        f="$RUNNER_TEMP/atfe-${{ inputs.version }}.txt"
+        sed "s@^toolchain = .*@toolchain = '/opt/toolchain/atfe-${{ inputs.version }}'@" tests/data/toolchain.txt > "$f"
+        grep -q "atfe-${{ inputs.version }}" "$f"
+        echo "file=$f" >> "$GITHUB_OUTPUT"

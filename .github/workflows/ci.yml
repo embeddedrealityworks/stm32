@@ -4,50 +4,150 @@ on:
   push:
   pull_request:
 
+env:
+  MESON: meson==1.12.1
+
 jobs:
-  build:
-    name: ${{ matrix.toolchain }} ${{ matrix.board }}
+  # Target builds: every ATfE release we support, both test boards. Building
+  # is the test (compile-time checks); meson test runs the generator self-test.
+  embedded:
+    name: ATfE ${{ matrix.atfe }} ${{ matrix.board }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        toolchain: [llvm]
-        board: [F103RB, F411RE]
-        include:
-          - board: F103RB
-            board_file: nucleo-f103rb.ini
-          - board: F411RE
-            board_file: nucleo-f411re.ini
-          - toolchain: llvm
-            dir: llvm-23
-            cross: toolchain.txt
-            version: ATfE 23.1.0
-            url: https://github.com/arm/arm-toolchain/releases/download/release-23.1.0-ATfE/ATfE-23.1.0-Linux-x86_64.tar.xz
+        atfe: [21.1.1, 22.1.0, 23.1.0]
+        board: [nucleo-f103rb, nucleo-f411re]
     steps:
       - uses: actions/checkout@v7
-
-      - name: Install meson and ninja
-        run: pipx install meson==1.12.1 && pipx install ninja
-
-      # The cross files expect the toolchain under /opt/toolchain.
-      - name: Prepare toolchain directory
-        run: sudo mkdir -p /opt/toolchain && sudo chown "$USER" /opt/toolchain
-
-      - name: Cache ${{ matrix.version }}
-        id: toolchain
-        uses: actions/cache@v6
+      - run: pipx install "$MESON" && pipx install ninja
+      - id: atfe
+        uses: ./.github/actions/atfe
         with:
-          path: /opt/toolchain/${{ matrix.dir }}
-          key: ${{ matrix.version }}-linux-x86_64
-
-      - name: Download ${{ matrix.version }}
-        if: steps.toolchain.outputs.cache-hit != 'true'
-        run: |
-          mkdir -p /opt/toolchain/${{ matrix.dir }}
-          curl -fsSL "${{ matrix.url }}" | tar -xJ --strip-components=1 -C /opt/toolchain/${{ matrix.dir }}
-
+          version: ${{ matrix.atfe }}
       - name: Configure, build and test
         run: |
-          meson setup build --cross-file tests/data/${{ matrix.cross }} --cross-file tests/data/${{ matrix.board_file }}
+          meson setup build -Dhost-tests=disabled \
+            --cross-file ${{ steps.atfe.outputs.cross-file }} \
+            --cross-file tests/data/${{ matrix.board }}.ini
           meson compile -C build
           meson test -C build --print-errorlogs
+
+  # Host unit tests (tests/host, mock peripherals) with the native LLVM; the
+  # project still needs a cross toolchain to configure. Coverage from LLVM 23.
+  host:
+    name: Host LLVM ${{ matrix.llvm }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        llvm: [21, 22, 23]
+        include:
+          - llvm: 23
+            coverage: true
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx install "$MESON" && pipx install ninja
+      - id: atfe
+        uses: ./.github/actions/atfe
+        with:
+          version: 23.1.0
+      - name: Install LLVM ${{ matrix.llvm }}
+        run: |
+          curl -fsSL https://apt.llvm.org/llvm.sh -o llvm.sh
+          sudo bash llvm.sh ${{ matrix.llvm }}
+          sudo apt-get install -y llvm-${{ matrix.llvm }} libclang-rt-${{ matrix.llvm }}-dev
+      - name: Native file
+        run: |
+          {
+            echo "[binaries]"
+            echo "c = 'clang-${{ matrix.llvm }}'"
+            echo "cpp = 'clang++-${{ matrix.llvm }}'"
+            if [ "${{ matrix.coverage }}" = true ]; then
+              echo "[built-in options]"
+              echo "cpp_args = ['-fprofile-instr-generate', '-fcoverage-mapping']"
+              echo "cpp_link_args = ['-fprofile-instr-generate']"
+            fi
+          } > native.txt
+          cat native.txt
+      - name: Configure, build and test
+        run: |
+          meson setup build -Dhost-tests=enabled --native-file native.txt \
+            --cross-file ${{ steps.atfe.outputs.cross-file }} \
+            --cross-file tests/data/nucleo-f411re.ini
+          meson compile -C build tests/host_test
+          LLVM_PROFILE_FILE="$PWD/build/cov/%p.profraw" \
+            meson test -C build --no-rebuild --print-errorlogs host
+      - name: Coverage report
+        if: matrix.coverage
+        run: |
+          v=${{ matrix.llvm }}
+          llvm-profdata-$v merge -sparse build/cov/*.profraw -o build/cov/host.profdata
+          args=(build/tests/host_test -instr-profile=build/cov/host.profdata
+                -ignore-filename-regex='(subprojects|tests)/')
+          llvm-cov-$v export -format=lcov "${args[@]}" > coverage.lcov
+          llvm-cov-$v show -format=html -output-dir=coverage-html "${args[@]}"
+          { echo '### Host test coverage'; echo '```'; llvm-cov-$v report "${args[@]}"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload coverage
+        if: matrix.coverage
+        uses: actions/upload-artifact@v5
+        with:
+          name: coverage
+          path: |
+            coverage.lcov
+            coverage-html/
+
+  # Gates: clang-format on the changed lines, the clang static analyzer
+  # (clang-tidy's clang-analyzer-* checks) on the F411 target TUs and the host
+  # test. The full .clang-tidy set runs as a report only: the hand-written
+  # code still has ~900 style findings (magic numbers, naming), the generated
+  # headers far more, and they are left out.
+  analysis:
+    name: Static analysis
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: pipx install "$MESON" && pipx install ninja
+      - id: atfe
+        uses: ./.github/actions/atfe
+        with:
+          version: 23.1.0
+      - name: Install LLVM 23 tools
+        run: |
+          curl -fsSL https://apt.llvm.org/llvm.sh -o llvm.sh
+          sudo bash llvm.sh 23
+          sudo apt-get install -y clang-format-23 clang-tidy-23
+      - name: clang-format (changed lines)
+        run: |
+          base=${{ github.event.pull_request.base.sha || github.event.before }}
+          if [ -z "$base" ] || ! git cat-file -e "$base" 2>/dev/null; then base=HEAD~1; fi
+          git clang-format-23 --binary clang-format-23 --diff "$base" -- \
+            '*.cpp' '*.hpp' ':!families/' ':!subprojects/' > format.diff || true
+          if grep -q '^diff' format.diff; then cat format.diff; exit 1; fi
+      - name: Configure
+        run: |
+          printf "[binaries]\nc = 'clang-23'\ncpp = 'clang++-23'\n" > native.txt
+          meson setup build -Dhost-tests=enabled --native-file native.txt \
+            --cross-file ${{ steps.atfe.outputs.cross-file }} \
+            --cross-file tests/data/nucleo-f411re.ini
+          # Generated headers (config.hpp, mcu.hpp...) must exist for clang-tidy.
+          meson compile -C build
+      - name: clang static analyzer
+        run: |
+          CLANG_TIDY=clang-tidy-23 scripts/clang-tidy.sh build ${{ steps.atfe.outputs.dir }} \
+            --checks='-*,clang-analyzer-*' --warnings-as-errors='*'
+      - name: clang-tidy report (not gating)
+        run: |
+          CLANG_TIDY=clang-tidy-23 scripts/clang-tidy.sh build ${{ steps.atfe.outputs.dir }} \
+            --warnings-as-errors='' \
+            --exclude-header-filter='(subprojects|families|include/stm32/core)/.*' \
+            > clang-tidy.txt 2>&1 || true
+          { echo '### clang-tidy findings (hand-written code)'; echo '```'
+            grep -oE '\[[a-z0-9.,-]+\]$' clang-tidy.txt | sort | uniq -c | sort -rn | head -25
+            echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: clang-tidy
+          path: clang-tidy.txt
