@@ -1,0 +1,25 @@
+# API reference of the hand-written headers (meson compile reference).
+# The generated register headers (families/, include/stm32/core/) are left
+# out: they are tens of thousands of symbols with no comments.
+source-root: ../include
+# input: scripts/mrdocs.py passes include/stm32 of the source and the build dir.
+recursive: true
+file-patterns:
+  - '*.hpp'
+exclude:
+  - ../include/stm32/core
+implementation-defined:
+  - 'erworks::stm32::detail'
+  - 'erworks::stm32::**::detail'
+generator: adoc
+multipage: false
+# MrDocs' bundled libc++ and C stubs, not the ATfE ones: its clang can't read
+# ATfE's multilib.yaml.
+use-system-stdlib: false
+use-system-libc: false
+# shortcut: MrDocs' stub stddef.h defines C23 unreachable() in C++ too, which
+# breaks stdx::unreachable(); a self-named macro stops it. Drop when fixed.
+defines:
+  - 'unreachable=unreachable'
+# One TU: more threads only add a JavaScript context each (~GiB of reserve).
+concurrency: 1
