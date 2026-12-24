@@ -1,0 +1,44 @@
+# Only what differs from Doxygen's defaults.
+PROJECT_NAME           = @PROJECT_NAME@
+PROJECT_NUMBER         = @PROJECT_VERSION@
+OUTPUT_DIRECTORY       = @OUTPUT_DIR@
+HTML_OUTPUT            = reference
+# The generated register headers (families/, include/stm32/core/) are left out:
+# tens of thousands of symbols with no comments. config.hpp, mcu.hpp and
+# clock.hpp are generated into the build directory.
+INPUT                  = @SOURCE_ROOT@/include @BUILD_ROOT@/include @DOXYGEN_DIR@/mainpage.md
+EXCLUDE                = @SOURCE_ROOT@/include/stm32/core
+STRIP_FROM_PATH        = @SOURCE_ROOT@/include @BUILD_ROOT@/include
+RECURSIVE              = YES
+EXCLUDE_SYMBOLS        = *::detail
+# The headers are for the target; the host only tests them.
+PREDEFINED             = __arm__ __ARM_ARCH_6M__
+JAVADOC_AUTOBRIEF      = YES
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = NO
+# `self` is never documented.
+WARN_IF_INCOMPLETE_DOC = NO
+GENERATE_LATEX         = NO
+
+# One page per header (@defgroup) with everything on it.
+INLINE_GROUPED_CLASSES = YES
+INLINE_SIMPLE_STRUCTS  = YES
+HIDE_SCOPE_NAMES       = YES
+SORT_MEMBER_DOCS       = NO
+SHOW_FILES             = NO
+SHOW_NAMESPACES        = NO
+SHOW_INCLUDE_FILES     = NO
+VERBATIM_HEADERS       = NO
+HAVE_DOT               = NO
+CLASS_GRAPH            = NO
+
+# Contents on the left and Asciidoctor's look, like the manual.
+LAYOUT_FILE            = @DOXYGEN_DIR@/layout.xml
+# The layout lists only what we change.
+WARN_LAYOUT_FILE       = NO
+GENERATE_TREEVIEW      = YES
+TREEVIEW_WIDTH         = 335
+HTML_COLORSTYLE        = LIGHT
+HTML_EXTRA_STYLESHEET  = @DOXYGEN_DIR@/doxygen-awesome.css \
+                         @DOXYGEN_DIR@/doxygen-awesome-sidebar-only.css \
+                         @DOXYGEN_DIR@/asciidoctor.css

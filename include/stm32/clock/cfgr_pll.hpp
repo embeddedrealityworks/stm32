@@ -1,21 +1,25 @@
 #pragma once
-// F0, F1, F3: PLL in RCC_CFGR. PLL input HSI/2, HSE/PREDIV or (F0) HSI48/PREDIV;
-// m is PREDIV (F1 without CFGR2: 1 or 2, PLLXTPRE), n is PLLMUL.
+
+/// @defgroup clock_cfgr_pll Clock: F0, F1, F3
+/// F0, F1, F3: PLL in RCC_CFGR. PLL input HSI/2, HSE/PREDIV or (F0) HSI48/PREDIV;
+/// m is PREDIV (F1 without CFGR2: 1 or 2, PLLXTPRE), n is PLLMUL.
 #include <stm32/clock/tree.hpp>
 
 namespace erworks::stm32::clock {
+/// @addtogroup clock_cfgr_pll
+/// @{
 
 struct cfgr_pll_limits {
   std::uint32_t hsi_hz = 8'000'000;
   std::uint32_t sysclk_max;
   std::uint32_t apb1_max;
-  std::uint32_t apb2_max; // 0: one APB (F0)
+  std::uint32_t apb2_max; ///< 0: one APB (F0)
   std::uint32_t pll_in_min;
   std::uint32_t pll_in_max;
   std::uint32_t pll_out_min;
   unsigned      mul_min = 2;
   unsigned      mul_max = 16;
-  std::uint32_t per_ws; // SYSCLK per flash wait state; 0: no LATENCY (F100)
+  std::uint32_t per_ws; ///< SYSCLK per flash wait state; 0: no LATENCY (F100)
   bool          hsi48 = false;
 };
 
@@ -136,4 +140,5 @@ template <cfgr_pll_limits L> struct cfgr_pll {
   }
 };
 
+/// @}
 } // namespace erworks::stm32::clock

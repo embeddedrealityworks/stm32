@@ -1,5 +1,7 @@
 #pragma once
 
+/// @defgroup concurrency Critical sections
+/// Critical sections by masking interrupts, and the policy conc uses them through.
 #include <conc/concurrency.hpp>
 
 #include <concepts>
@@ -10,8 +12,10 @@
 // <mutex> policy.
 #if defined(__arm__)
 namespace erworks::stm32 {
+/// @addtogroup concurrency
+/// @{
 
-// Saves PRIMASK and restores it on exit, so nested critical sections are safe.
+/// Saves PRIMASK and restores it on exit, so nested critical sections are safe.
 struct [[nodiscard]] critical_section {
   critical_section() {
     asm volatile("mrs %0, primask\n cpsid i" : "=r"(primask) : : "memory");
@@ -27,7 +31,7 @@ private:
 };
 
 struct concurrency_policy {
-  // Single core, global interrupt switch: the tag (first template arg) is ignored.
+  /// Single core, global interrupt switch: the tag (first template arg) is ignored.
   template <typename = void, std::invocable F, std::predicate... Pred>
     requires(sizeof...(Pred) < 2)
   static auto call_in_critical_section(F &&f, Pred &&...pred)
@@ -41,8 +45,11 @@ struct concurrency_policy {
   }
 };
 
+/// @}
 } // namespace erworks::stm32
 
+/// @cond INTERNAL
 template <>
 inline auto conc::injected_policy<> = erworks::stm32::concurrency_policy{};
+/// @endcond
 #endif

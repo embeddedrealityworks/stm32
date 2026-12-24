@@ -1,11 +1,15 @@
 #pragma once
-// L0, L1: PLL in RCC_CFGR. PLL = in * n / r with n PLLMUL (3, 4, 6, 8, 12, 16,
-// 24, 32, 48) and r PLLDIV (2, 3, 4); in is HSI16 or HSE.
+
+/// @defgroup clock_cfgr_mul Clock: L0, L1
+/// L0, L1: PLL in RCC_CFGR. PLL = in * n / r with n PLLMUL (3, 4, 6, 8, 12, 16,
+/// 24, 32, 48) and r PLLDIV (2, 3, 4); in is HSI16 or HSE.
 #include <stm32/clock/tree.hpp>
 
 namespace erworks::stm32::clock {
+/// @addtogroup clock_cfgr_mul
+/// @{
 
-// MSIRANGE 0 to 6.
+/// MSIRANGE 0 to 6.
 inline constexpr std::array<std::uint32_t, 7> msi_ranges_l0{
   65'536, 131'072, 262'144, 524'288, 1'048'000, 2'097'000, 4'194'000};
 
@@ -66,8 +70,8 @@ template <bool L0> struct cfgr_mul {
     }
   }
 
-  // Range 1 (1.8 V) above 16 MHz or a VCO above 48 MHz; the reset range 2
-  // otherwise.
+  /// Range 1 (1.8 V) above 16 MHz or a VCO above 48 MHz; the reset range 2
+  /// otherwise.
   template <class T> static constexpr bool range1 =
     T::sysclk_hz > 16'000'000 or vco_hz<typename T::sysclk>() > 48'000'000;
 
@@ -134,4 +138,5 @@ template <bool L0> struct cfgr_mul {
   }
 };
 
+/// @}
 } // namespace erworks::stm32::clock

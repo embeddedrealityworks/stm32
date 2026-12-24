@@ -1,8 +1,12 @@
 #pragma once
-// G4 (RM0440): SYSCLK up to 170 MHz, range 1 boost above 150 MHz.
+
+/// @defgroup clock_g4 Clock: G4
+/// G4 (RM0440): SYSCLK up to 170 MHz, range 1 boost above 150 MHz.
 #include <stm32/clock/pllr.hpp>
 
 namespace erworks::stm32::clock {
+/// @addtogroup clock_g4
+/// @{
 inline constexpr pllr_limits g4_limits{
   .reset_hz    = 16'000'000,
   .sysclk_max  = 170'000'000,
@@ -17,4 +21,5 @@ inline constexpr pllr_limits g4_limits{
   .boost_above = 150'000'000};
 
 template <stdx::ct_string Line> struct g4 : pllr<g4_limits> {};
+/// @}
 } // namespace erworks::stm32::clock

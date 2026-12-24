@@ -1,25 +1,29 @@
 #pragma once
-// G0, G4, GB, L4, L5, U0, WB, WL: PLL in RCC_PLLCFGR with named fields, SYSCLK
-// from PLLR. VCO = in / m * n, R = VCO / r. Field encodings follow the SVD
-// widths: PLLR/PLLQ of 2 bits take r/2 - 1 (G4, L4, L5), of 3 bits r - 1; P is
-// PLLPDIV where present, else PLLP = p - 1.
+
+/// @defgroup clock_pllr Clock: G0, G4, GB, L4, L5, U0, WB, WL
+/// G0, G4, GB, L4, L5, U0, WB, WL: PLL in RCC_PLLCFGR with named fields, SYSCLK
+/// from PLLR. VCO = in / m * n, R = VCO / r. Field encodings follow the SVD
+/// widths: PLLR/PLLQ of 2 bits take r/2 - 1 (G4, L4, L5), of 3 bits r - 1; P is
+/// PLLPDIV where present, else PLLP = p - 1.
 #include <stm32/clock/tree.hpp>
 
 namespace erworks::stm32::clock {
+/// @addtogroup clock_pllr
+/// @{
 
 enum class pllr_power {
-  none,  // the reset voltage range covers every SYSCLK
-  boost, // G4, L4+: range 1 boost (PWR_CR5.R1MODE = 0) above boost_above
-  l5,    // L5: VOS range 2 up to 26 MHz, 1 up to 80, 0 up to 110
+  none,  ///< the reset voltage range covers every SYSCLK
+  boost, ///< G4, L4+: range 1 boost (PWR_CR5.R1MODE = 0) above boost_above
+  l5,    ///< L5: VOS range 2 up to 26 MHz, 1 up to 80, 0 up to 110
 };
 
 struct pllr_limits {
-  std::uint32_t reset_hz; // MSI 4 MHz or HSI16
+  std::uint32_t reset_hz; ///< MSI 4 MHz or HSI16
   std::uint32_t sysclk_max;
   std::uint32_t apb_max;
   bool          two_apb = true;
   bool          msi     = true;
-  bool          hsi_div = false; // G0 HSISYS = HSI16 / HSIDIV
+  bool          hsi_div = false; ///< G0 HSISYS = HSI16 / HSIDIV
   std::uint8_t  sw_msi  = 0;
   std::uint8_t  sw_hsi  = 1;
   std::uint8_t  sw_hse  = 2;
@@ -31,8 +35,8 @@ struct pllr_limits {
   std::uint32_t vco_in_min = 2'660'000;
   std::uint32_t vco_out_min;
   std::uint32_t vco_out_max = 344'000'000;
-  // Flash: HCLK upper limit per wait state (0 ends the table), in the voltage
-  // range used; high: boost or L5 range 0; low: L5 range 2.
+  /// Flash: HCLK upper limit per wait state (0 ends the table), in the voltage
+  /// range used; high: boost or L5 range 0; low: L5 range 2.
   std::array<std::uint32_t, 8> flash;
   std::array<std::uint32_t, 8> flash_high{};
   std::array<std::uint32_t, 8> flash_low{};
@@ -119,7 +123,7 @@ template <pllr_limits L> struct pllr {
     return true;
   }
 
-  // L5 voltage range for HCLK: 2 up to 26 MHz, 1 up to 80, else 0.
+  /// L5 voltage range for HCLK: 2 up to 26 MHz, 1 up to 80, else 0.
   static consteval auto l5_range(std::uint32_t hclk) -> std::uint8_t {
     return hclk <= 26'000'000 ? 2 : hclk <= 80'000'000 ? 1 : 0;
   }
@@ -249,4 +253,5 @@ template <pllr_limits L> struct pllr {
   }
 };
 
+/// @}
 } // namespace erworks::stm32::clock

@@ -8,3 +8,10 @@ include::intro.adoc[]
 include::usage.adoc[]
 include::roadmap.adoc[]
 include::links.adoc[]
+
+ifdef::api[]
+== API reference
+
+The link:{api}/index.html[API reference] covers the hand-written headers. The
+generated register headers are not in it.
+endif::[]

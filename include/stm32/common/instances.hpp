@@ -1,12 +1,12 @@
 #pragma once
 
-// Helpers for the generated family headers (<stm32/stm32<family>.hpp>). A
-// family header lists every instance of every line of the family in one table;
-// the configured line (config::stm32_mcu) picks each instance's group version,
-// and the stm32_peripherals words (config::peripherals) which instances become
-// real Groov groups. Absent and disabled instances are placeholders: they cost
-// nothing to compile and fail if used.
-
+/// @defgroup instances Instances
+/// Helpers for the generated family headers (`<stm32/stm32<family>.hpp>`). A
+/// family header lists every instance of every line of the family in one table;
+/// the configured line (config::stm32_mcu) picks each instance's group version,
+/// and the stm32_peripherals words (config::peripherals) which instances become
+/// real Groov groups. Absent and disabled instances are placeholders: they cost
+/// nothing to compile and fail if used.
 #include <stdx/ct_string.hpp>
 #include <stdx/type_traits.hpp>
 
@@ -22,6 +22,8 @@
 #endif
 
 namespace erworks::stm32 {
+/// @addtogroup instances
+/// @{
 namespace detail {
   struct placeholder {};
 
@@ -47,7 +49,7 @@ namespace detail {
   template <typename T>
   inline constexpr bool is_placeholder = std::is_base_of_v<placeholder, T>;
 
-  // Each word of a comma-separated list, in order.
+  /// Each word of a comma-separated list, in order.
   template <typename F>
   consteval auto any_word(std::string_view list, F f) -> bool {
     while (not list.empty()) {
@@ -67,8 +69,8 @@ namespace detail {
     return c >= '0' and c <= '9';
   }
 
-  // GPIO ports, the clock groups, the debug unit (SWO) and the ADC common block
-  // are always real groups.
+  /// GPIO ports, the clock groups, the debug unit (SWO) and the ADC common block
+  /// are always real groups.
   consteval auto always_on(std::string_view n) -> bool {
     if (n.size() == 5 and n.starts_with("gpio")) {
       return true;
@@ -84,9 +86,9 @@ namespace detail {
     return false;
   }
 
-  // A stm32_peripherals word the part has no instance of stands for its
-  // numbered or split instances: can -> can1, can2; otg_fs -> otg_fs_device...
-  // Not a secure alias (_s, _ns), and tim1 does not take tim15.
+  /// A stm32_peripherals word the part has no instance of stands for its
+  /// numbered or split instances: can -> can1, can2; otg_fs -> otg_fs_device...
+  /// Not a secure alias (_s, _ns), and tim1 does not take tim15.
   consteval auto expands(std::string_view w, std::string_view n) -> bool {
     if (w.empty() or n == w or not n.starts_with(w)) {
       return false;
@@ -105,15 +107,15 @@ namespace detail {
   }
 } // namespace detail
 
-// One row of a family table: the instance's group version on each line of the
-// family (an index into its member_t's groups), -1 where the line lacks it.
+/// One row of a family table: the instance's group version on each line of the
+/// family (an index into its member_t's groups), -1 where the line lacks it.
 template <std::size_t L>
 struct member {
   std::string_view           name;
   std::array<std::int8_t, L> version;
 };
 
-// The configured line's index in a family's lines.
+/// The configured line's index in a family's lines.
 template <std::size_t N>
 consteval auto line_index(std::array<std::string_view, N> const &lines,
                           std::string_view mcu) -> std::size_t {
@@ -137,9 +139,9 @@ consteval auto has(std::array<member<L>, N> const &members,
   return false;
 }
 
-// Whether instance n of the line is a real group. A test can name its own
-// instances (#define STM32_ENABLED_INSTANCES "rcc,gpioa") or take all of them
-// (STM32_ALL_PERIPHERALS).
+/// Whether instance n of the line is a real group. A test can name its own
+/// instances (`#define STM32_ENABLED_INSTANCES "rcc,gpioa"`) or take all of them
+/// (STM32_ALL_PERIPHERALS).
 template <std::size_t L, std::size_t N>
 consteval auto
   requested([[maybe_unused]] std::array<member<L>, N> const &members,
@@ -166,7 +168,7 @@ consteval auto
 #endif
 }
 
-// Whether every stm32_peripherals word names an instance of the line.
+/// Whether every stm32_peripherals word names an instance of the line.
 template <std::size_t L, std::size_t N>
 consteval auto
   all_words_match([[maybe_unused]] std::array<member<L>, N> const &members,
@@ -188,7 +190,7 @@ consteval auto
 #endif
 }
 
-// The I-th value: a line's base address, or a line's core.
+/// The I-th value: a line's base address, or a line's core.
 template <std::size_t I, typename T, std::size_t N>
 consteval auto at(T const (&values)[N]) -> T {
   return values[I];
@@ -199,7 +201,7 @@ consteval auto pick(Ts... ts) {
   return std::get<I>(std::tuple{ts...});
 }
 
-// The first argument that is a real group, or a disabled Alias.
+/// The first argument that is a real group, or a disabled Alias.
 template <stdx::ct_string Alias>
 consteval auto first_enabled() {
   return detail::disabled<Alias>{};
@@ -230,8 +232,8 @@ namespace detail {
     using apply = G<Name, Base>;
   };
 
-  // Only the chosen version's alias is applied, so a placeholder (and the other
-  // versions) never form or constraint-check a groov::group type.
+  /// Only the chosen version's alias is applied, so a placeholder (and the other
+  /// versions) never form or constraint-check a groov::group type.
   template <int             V,
             bool            On,
             stdx::ct_string Name,
@@ -259,7 +261,7 @@ namespace detail {
   };
 } // namespace detail
 
-// Row Row of a family table, on the configured line.
+/// Row Row of a family table, on the configured line.
 template <auto const     &Members,
           std::size_t     Line,
           std::size_t     Row,
@@ -272,4 +274,5 @@ using member_t = typename detail::member_type<
   Name,
   Base,
   Gs...>::type;
+/// @}
 } // namespace erworks::stm32

@@ -1,14 +1,18 @@
 #pragma once
-// H5, U5, WBA: PLL1 in RCC_PLL1CFGR/PLL1DIVR, SW in CFGR1, dividers in CFGR2,
-// voltage scaling in PWR_VOSCR (H5) or PWR_VOSR (U5, WBA). VCO = in / m * n;
-// SYSCLK from P (H5) or R (U5, WBA).
+
+/// @defgroup clock_pll1 Clock: H5, U5, WBA
+/// H5, U5, WBA: PLL1 in RCC_PLL1CFGR/PLL1DIVR, SW in CFGR1, dividers in CFGR2,
+/// voltage scaling in PWR_VOSCR (H5) or PWR_VOSR (U5, WBA). VCO = in / m * n;
+/// SYSCLK from P (H5) or R (U5, WBA).
 #include <stm32/clock/tree.hpp>
 
 namespace erworks::stm32::clock {
+/// @addtogroup clock_pll1
+/// @{
 
 enum class pll1_kind { h5, u5, wba };
 
-// U5 MSIS ranges, MSISRANGE 0 to 15.
+/// U5 MSIS ranges, MSISRANGE 0 to 15.
 inline constexpr std::array<std::uint32_t, 16> msi_ranges_u5{
   48'000'000, 24'000'000, 16'000'000, 12'000'000, 4'000'000, 2'000'000,
   1'330'000,  1'000'000,  3'072'000,  1'536'000,  1'024'000, 768'000,
@@ -24,12 +28,12 @@ struct pll1_limits {
   unsigned      m_max;
   std::uint32_t vco_out_min;
   std::uint32_t vco_out_max;
-  // Voltage scales, lowest first: the HCLK each allows, the PWR VOS value that
-  // selects it, and the flash wait-state table (HCLK limit per state) in it.
+  /// Voltage scales, lowest first: the HCLK each allows, the PWR VOS value that
+  /// selects it, and the flash wait-state table (HCLK limit per state) in it.
   std::array<std::uint32_t, 4>                vos_max;
   std::array<std::uint8_t, 4>                 vos_bits;
   std::array<std::array<std::uint32_t, 8>, 4> flash;
-  std::uint8_t                                reset_vos; // index into vos_max
+  std::uint8_t                                reset_vos; ///< index into vos_max
   std::uint8_t sw_msi = 0, sw_hsi, sw_hse, sw_pll;
   std::uint8_t src_msi = 1, src_hsi, src_hse = 3;
 };
@@ -236,4 +240,5 @@ template <pll1_limits L> struct pll1 {
   }
 };
 
+/// @}
 } // namespace erworks::stm32::clock

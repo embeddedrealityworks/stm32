@@ -1,11 +1,15 @@
 #pragma once
-// WB0x (RM0505, RM0530: WB05/06/07/09) and WL3x (RM0511): radio SoCs with
-// their own RCC. SYSCLK = HSI64 / CLKSYSDIV (/4, 16 MHz at reset), HSE 32 MHz,
-// or 64 MHz from the PLL locked to HSE (HSIPLL); flash one wait state above
-// 32 MHz (FLASH_CTRL).
+
+/// @defgroup clock_wb0 Clock: WB0x, WL3x
+/// WB0x (RM0505, RM0530: WB05/06/07/09) and WL3x (RM0511): radio SoCs with
+/// their own RCC. SYSCLK = HSI64 / CLKSYSDIV (/4, 16 MHz at reset), HSE 32 MHz,
+/// or 64 MHz from the PLL locked to HSE (HSIPLL); flash one wait state above
+/// 32 MHz (FLASH_CTRL).
 #include <stm32/clock/tree.hpp>
 
 namespace erworks::stm32::clock {
+/// @addtogroup clock_wb0
+/// @{
 struct wb0 {
   template <class S> static consteval auto hz() -> std::uint32_t {
     if constexpr (std::is_same_v<S, reset>) {
@@ -57,4 +61,5 @@ struct wb0 {
     wait_for<"rcc", "cfgr", "clksysdiv_status">(rcc, sysdiv);
   }
 };
+/// @}
 } // namespace erworks::stm32::clock

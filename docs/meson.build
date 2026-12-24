@@ -1,6 +1,39 @@
 asciidoc = find_program('asciidoctor', required: false)
 
 alldocs = []
+# The manual links to the reference when there is one.
+api_args = []
+
+# API reference from the headers' comments: ninja docs/reference.
+# 1.18: the page layout and C++20 concept fixes need a recent one.
+doxygen = find_program('doxygen', version: '>=1.18', required: false)
+if doxygen.found()
+    doxyfile = configure_file(
+        input: 'doxygen/Doxyfile.in',
+        output: 'Doxyfile',
+        configuration: {
+            'PROJECT_NAME': meson.project_name(),
+            'PROJECT_VERSION': meson.project_version(),
+            'SOURCE_ROOT': meson.project_source_root(),
+            'DOXYGEN_DIR': meson.current_source_dir() / 'doxygen',
+            'BUILD_ROOT': meson.project_build_root(),
+            'OUTPUT_DIR': meson.current_build_dir(),
+        },
+    )
+
+    api_target = custom_target(
+        'reference',
+        command: [doxygen, '@INPUT@'],
+        input: doxyfile,
+        output: 'reference',
+        # It finds the headers itself, so ninja cannot tell when they change.
+        build_always_stale: true,
+    )
+    alldocs += api_target
+    api_args = ['-a', 'api=../reference']
+else
+    message('doxygen 1.18 or newer not found, skipping api documentation build')
+endif
 
 if asciidoc.found()
     adoc_files = files('index.adoc')
@@ -19,6 +52,7 @@ if asciidoc.found()
             'asciidoctor-diagram',
             '-a',
             'release-version=@0@'.format(meson.project_version()),
+            api_args,
             '@INPUT@',
             '-D',
             '@OUTPUT@',
@@ -32,18 +66,3 @@ else
 endif
 
 run_target('docs', command: ['echo', 'Built docs'], depends: alldocs)
-
-# API reference of the hand-written headers: meson compile reference.
-mrdocs = find_program('mrdocs', required: false)
-if mrdocs.found()
-    # Never built: it is here so that its command lands in compile_commands.json.
-    static_library('reference-tu', 'reference.cpp', dependencies: stm32_dep, build_by_default: false)
-    run_target(
-        'reference',
-        command: [
-            find_program('../scripts/mrdocs.py'),
-            meson.project_build_root(),
-            meson.current_build_dir() / 'reference',
-        ],
-    )
-endif

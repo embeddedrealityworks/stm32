@@ -1,13 +1,17 @@
 #pragma once
-// F2, F4, F7: PLL in RCC_PLLCFGR, SYSCLK from P. VCO = in / m * n, P = VCO / p.
+
+/// @defgroup clock_pllcfgr Clock: F2, F4, F7
+/// F2, F4, F7: PLL in RCC_PLLCFGR, SYSCLK from P. VCO = in / m * n, P = VCO / p.
 #include <stm32/clock/tree.hpp>
 
 namespace erworks::stm32::clock {
+/// @addtogroup clock_pllcfgr
+/// @{
 
 enum class f4_power {
-  none,       // the reset voltage scale covers every SYSCLK
-  scale1_84,  // F410/F411/F412/F413/F423: VOS scale 1 above 84 MHz
-  overdrive,  // F42x/F43x/F446/F469/F479 above 168 MHz, F7 above 180 MHz
+  none,       ///< the reset voltage scale covers every SYSCLK
+  scale1_84,  ///< F410/F411/F412/F413/F423: VOS scale 1 above 84 MHz
+  overdrive,  ///< F42x/F43x/F446/F469/F479 above 168 MHz, F7 above 180 MHz
 };
 
 struct pllcfgr_limits {
@@ -19,7 +23,7 @@ struct pllcfgr_limits {
   bool          has_r       = false;
   f4_power      power       = f4_power::none;
   std::uint32_t overdrive_above = 168'000'000;
-  bool          caches      = true; // F2/F4 ACR: prefetch, I and D cache on
+  bool          caches      = true; ///< F2/F4 ACR: prefetch, I and D cache on
 };
 
 template <pllcfgr_limits L> struct pllcfgr {
@@ -149,4 +153,5 @@ template <pllcfgr_limits L> struct pllcfgr {
   }
 };
 
+/// @}
 } // namespace erworks::stm32::clock
