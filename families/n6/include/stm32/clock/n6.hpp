@@ -39,12 +39,12 @@ template <stdx::ct_string Line> struct n6 {
     }
     if constexpr (is_msi<S>) {
       set<"rcc", "msicfgr">(rcc, value<"msifreqsel">{S::hz == 16'000'000});
-      set<"rcc", "csr">(rcc, value<"msions">{1});
+      set_reg<"rcc", "csr">(rcc, 1u << 2); // MSIONS: write-only, zeros do nothing
       wait_for<"rcc", "sr", "msirdy">(rcc, 1);
     }
     if constexpr (is_hse<S>) {
       set<"rcc", "hsecfgr">(rcc, value<"hsebyp">{S::bypass});
-      set<"rcc", "csr">(rcc, value<"hseons">{1});
+      set_reg<"rcc", "csr">(rcc, 1u << 4); // HSEONS
       wait_for<"rcc", "sr", "hserdy">(rcc, 1);
     }
     // HPRE and PPREx: /2^n.
