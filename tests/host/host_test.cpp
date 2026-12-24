@@ -18,18 +18,21 @@ using boost::ut::expect;
 using boost::ut::operator""_test;
 using groov::literals::operator""_f;
 using groov::literals::operator""_r;
-namespace mcu   = erworks::stm32;
+namespace mcu = erworks::stm32;
 namespace clk = erworks::stm32::clock;
 
 namespace {
-void write_now(auto... specs) { async::just(specs...) | groov::sync_write(); }
+void write_now(auto... specs) {
+  async::just(specs...) | groov::sync_write();
+}
 
 // The name index (clock::index) answers as groov's own resolve does: hits,
 // misses, fields reached without their register, two-part paths and
 // ambiguous names (a field name in several registers), and is_reg for a
 // register but not a field.
 template <class G, stdx::ct_string... Ps>
-constexpr bool index_agrees = clk::resolvable<G, groov::path<Ps...>> == groov::can_resolve<G, groov::path<Ps...>>;
+constexpr bool index_agrees = clk::resolvable<G, groov::path<Ps...>> ==
+                              groov::can_resolve<G, groov::path<Ps...>>;
 template <class G, stdx::ct_string N>
 constexpr bool reg_agrees = clk::is_reg<G, N> == [] {
   if constexpr (groov::can_resolve<G, groov::path<N>>) {
@@ -58,27 +61,48 @@ static_assert(reg_agrees<rcc_t, "cr"> and reg_agrees<rcc_t, "hsion"> and
 
 // A register is found also where another register's field has its name, as
 // FDCAN's TEST and CCCR.TEST.
-using shadowed_t =
-  groov::group<"can", groov::mmio_bus<>,
-               groov::reg<"cccr", std::uint32_t, std::uintptr_t{0x18}, groov::w::replace, groov::field<"test", bool, 7, 7>>,
-               groov::reg<"test", std::uint32_t, std::uintptr_t{0x10}, groov::w::replace, groov::field<"lbck", bool, 4, 4>>>;
+using shadowed_t = groov::group<"can",
+                                groov::mmio_bus<>,
+                                groov::reg<"cccr",
+                                           std::uint32_t,
+                                           std::uintptr_t{0x18},
+                                           groov::w::replace,
+                                           groov::field<"test", bool, 7, 7>>,
+                                groov::reg<"test",
+                                           std::uint32_t,
+                                           std::uintptr_t{0x10},
+                                           groov::w::replace,
+                                           groov::field<"lbck", bool, 4, 4>>>;
 static_assert(not groov::can_resolve<shadowed_t, groov::path<"test">>);
 static_assert(clk::reg_address<shadowed_t, "can", "test"> == 0x10);
-static_assert(clk::reg_address<shadowed_t, "can", "cccr"> == 0x18 and not clk::has_reg<shadowed_t, "can", "lbck">);
+static_assert(clk::reg_address<shadowed_t, "can", "cccr"> == 0x18 and
+              not clk::has_reg<shadowed_t, "can", "lbck">);
 
-// Every kind of field a write has to spare: read-write, flags cleared by 1 and by
-// 0, read-only, and one split into bits. On the mock bus by its name.
+// Every kind of field a write has to spare: read-write, flags cleared by 1 and
+// by 0, read-only, and one split into bits. On the mock bus by its name.
 using mixed_t = groov::group<
-  "rcc", groov::mmio_bus<>,
-  groov::reg<"r", std::uint32_t, std::uintptr_t{0x20}, groov::w::replace,
-             groov::field<"mode", std::uint8_t, 2, 0>, groov::field<"on", bool, 3, 3>,
-             groov::field<"done", bool, 4, 4, groov::w::one_to_clear>,
-             groov::field<"err", bool, 5, 5, groov::w::zero_to_clear>,
-             groov::field<"busy", bool, 6, 6, groov::read_only<groov::w::ignore>>,
-             groov::field<"div0", bool, 8, 8>, groov::field<"div1", bool, 12, 12>>,
-  groov::reg<"f", std::uint32_t, std::uintptr_t{0x24}, groov::w::replace,
-             groov::field<"done", bool, 0, 0, groov::w::one_to_clear>,
-             groov::field<"rest", std::uint32_t, 31, 1, groov::read_only<groov::w::ignore>>>>;
+  "rcc",
+  groov::mmio_bus<>,
+  groov::reg<
+    "r",
+    std::uint32_t,
+    std::uintptr_t{0x20},
+    groov::w::replace,
+    groov::field<"mode", std::uint8_t, 2, 0>,
+    groov::field<"on", bool, 3, 3>,
+    groov::field<"done", bool, 4, 4, groov::w::one_to_clear>,
+    groov::field<"err", bool, 5, 5, groov::w::zero_to_clear>,
+    groov::field<"busy", bool, 6, 6, groov::read_only<groov::w::ignore>>,
+    groov::field<"div0", bool, 8, 8>,
+    groov::field<"div1", bool, 12, 12>>,
+  groov::reg<
+    "f",
+    std::uint32_t,
+    std::uintptr_t{0x24},
+    groov::w::replace,
+    groov::field<"done", bool, 0, 0, groov::w::one_to_clear>,
+    groov::
+      field<"rest", std::uint32_t, 31, 1, groov::read_only<groov::w::ignore>>>>;
 
 // The bus accesses of f() on a register that reads 0xFFFF.
 auto accesses(auto f) -> std::vector<mock::access> {
@@ -102,6 +126,7 @@ struct field {
   static auto address() -> std::uintptr_t {
     return clk::reg_address<G, P, R>;
   }
+
   static auto get(std::uint32_t raw) -> std::uint32_t {
     auto const &[masks, width] = clk::bit_masks<G, P, R, F>;
     std::uint32_t v            = 0;
@@ -110,13 +135,17 @@ struct field {
     }
     return v;
   }
+
   static void put(std::uint32_t &raw, std::uint32_t v) {
     auto const &[masks, width] = clk::bit_masks<G, P, R, F>;
     for (unsigned i = 0; i < width; ++i) {
       raw = (v >> i & 1u) != 0 ? raw | masks[i] : raw & ~masks[i];
     }
   }
-  static auto now() -> std::uint32_t { return get(mock::regs[address()]); }
+
+  static auto now() -> std::uint32_t {
+    return get(mock::regs[address()]);
+  }
 };
 
 // The hardware's side: after a store to From, To follows it: 1 while From is
@@ -126,11 +155,13 @@ struct rule {
   std::uintptr_t        from;
   std::function<void()> play;
 };
+
 std::vector<rule> rules;
 
 enum class mode { ready, copy, applied };
 
-template <class From, class To, mode M = mode::ready> void follow() {
+template <class From, class To, mode M = mode::ready>
+void follow() {
   if constexpr (From::exists and To::exists) {
     rules.push_back({From::address(), [] {
                        auto const v = From::now();
@@ -142,7 +173,8 @@ template <class From, class To, mode M = mode::ready> void follow() {
   }
 }
 
-template <class G> void play_rcc() {
+template <class G>
+void play_rcc() {
   follow<field<G, "rcc", "cr", "hsion">, field<G, "rcc", "cr", "hsirdy">>();
   follow<field<G, "rcc", "cr", "hseon">, field<G, "rcc", "cr", "hserdy">>();
   follow<field<G, "rcc", "cr", "pllon">, field<G, "rcc", "cr", "pllrdy">>();
@@ -175,13 +207,14 @@ template <class G> void play_rcc() {
          field<G, "rcc", "cfgr", "hsesel_status">, mode::copy>();
   follow<field<G, "rcc", "cfgr", "clksysdiv">,
          field<G, "rcc", "cfgr", "clksysdiv_status">, mode::copy>();
-  follow<field<G, "rcc", "cfgr", "sw">, field<G, "rcc", "cfgr", "sws">, mode::copy>();
+  follow<field<G, "rcc", "cfgr", "sw">, field<G, "rcc", "cfgr", "sws">,
+         mode::copy>();
   follow<field<G, "rcc", "cfgr1", "sw">, field<G, "rcc", "cfgr1", "sws">,
          mode::copy>();
-  follow<field<G, "rcc", "cfgr1", "syssw">,
-         field<G, "rcc", "cfgr1", "syssws">, mode::copy>();
-  follow<field<G, "rcc", "cfgr1", "cpusw">,
-         field<G, "rcc", "cfgr1", "cpusws">, mode::copy>();
+  follow<field<G, "rcc", "cfgr1", "syssw">, field<G, "rcc", "cfgr1", "syssws">,
+         mode::copy>();
+  follow<field<G, "rcc", "cfgr1", "cpusw">, field<G, "rcc", "cfgr1", "cpusws">,
+         mode::copy>();
   follow<field<G, "rcc", "cfgr", "hpre">, field<G, "rcc", "cfgr", "hpref">,
          mode::applied>();
   follow<field<G, "rcc", "cfgr", "hpre">, field<G, "rcc", "cfgr", "ppre1f">,
@@ -190,24 +223,28 @@ template <class G> void play_rcc() {
          mode::applied>();
 }
 
-template <class G> void play_pwr() {
+template <class G>
+void play_pwr() {
   // H7: the active voltage is ready once the supply is written
   follow<field<G, "pwr", "cr3", "ldoen">, field<G, "pwr", "csr1", "actvosrdy">,
          mode::applied>();
-  follow<field<G, "pwr", "cr", "vos">, field<G, "pwr", "csr", "vosrdy">, mode::applied>();
+  follow<field<G, "pwr", "cr", "vos">, field<G, "pwr", "csr", "vosrdy">,
+         mode::applied>();
   follow<field<G, "pwr", "cr", "oden">, field<G, "pwr", "csr", "odrdy">>();
   follow<field<G, "pwr", "cr", "odswen">, field<G, "pwr", "csr", "odswrdy">>();
   follow<field<G, "pwr", "cr1", "oden">, field<G, "pwr", "csr1", "odrdy">>();
   follow<field<G, "pwr", "cr1", "odswen">,
          field<G, "pwr", "csr1", "odswrdy">>();
-  follow<field<G, "pwr", "d3cr", "vos">, field<G, "pwr", "d3cr", "vosrdy">, mode::applied>();
-  follow<field<G, "pwr", "srdcr", "vos">,
-         field<G, "pwr", "srdcr", "vosrdy">, mode::applied>();
-  follow<field<G, "pwr", "voscr", "vos">,
-         field<G, "pwr", "vossr", "vosrdy">, mode::applied>();
-  follow<field<G, "pwr", "voscr", "vos">,
-         field<G, "pwr", "voscr", "vosrdy">, mode::applied>();
-  follow<field<G, "pwr", "vosr", "vos">, field<G, "pwr", "vosr", "vosrdy">, mode::applied>();
+  follow<field<G, "pwr", "d3cr", "vos">, field<G, "pwr", "d3cr", "vosrdy">,
+         mode::applied>();
+  follow<field<G, "pwr", "srdcr", "vos">, field<G, "pwr", "srdcr", "vosrdy">,
+         mode::applied>();
+  follow<field<G, "pwr", "voscr", "vos">, field<G, "pwr", "vossr", "vosrdy">,
+         mode::applied>();
+  follow<field<G, "pwr", "voscr", "vos">, field<G, "pwr", "voscr", "vosrdy">,
+         mode::applied>();
+  follow<field<G, "pwr", "vosr", "vos">, field<G, "pwr", "vosr", "vosrdy">,
+         mode::applied>();
   follow<field<G, "pwr", "vosr", "boosten">,
          field<G, "pwr", "vosr", "boostrdy">>();
   follow<field<G, "pwr", "vosr", "r1en">, field<G, "pwr", "vosr", "r1rdy">>();
@@ -226,14 +263,16 @@ void install_rules() {
   }
 }
 
-template <class F> void seed() {
+template <class F>
+void seed() {
   if constexpr (F::exists) {
     F::put(mock::regs[F::address()], 1);
   }
 }
 
 // Index of the first store after which F reads v, or the log size.
-template <class F> auto first_store(std::uint32_t v) -> std::size_t {
+template <class F>
+auto first_store(std::uint32_t v) -> std::size_t {
   for (std::size_t i = 0; i < mock::log.size(); ++i) {
     auto const &a = mock::log[i];
     if (a.store and a.address == F::address() and F::get(a.value) == v) {
@@ -244,7 +283,8 @@ template <class F> auto first_store(std::uint32_t v) -> std::size_t {
 }
 
 // F, set when clockconfig() returns, was set before the switch at to_sw.
-template <class F> void before_switch(std::size_t to_sw, char const *what) {
+template <class F>
+void before_switch(std::size_t to_sw, char const *what) {
   if constexpr (F::exists) {
     // Only fields clockconfig wrote (the seeded reset oscillators may not be).
     if (auto const v = F::now(); v != 0) {
@@ -259,14 +299,28 @@ template <class F> void before_switch(std::size_t to_sw, char const *what) {
 auto main() -> int {
   "clock::set writes what groov writes"_test = [] {
     static constexpr mixed_t g{};
-    expect(accesses([] { clk::set<"rcc", "r">(g, clk::value<"mode">{5}); }) ==
-           accesses([] { write_now(g("r.mode"_f = std::uint8_t{5})); }));
-    expect(accesses([] { clk::set<"rcc", "r">(g, clk::value<"on">{0}, clk::value<"done">{1}); }) ==
-           accesses([] { write_now(g("r.on"_f = false, "r.done"_f = true)); }));
-    expect(accesses([] { clk::set<"rcc", "r">(g, clk::value<"div">{2}); }) ==
-           accesses([] { write_now(g("r.div0"_f = false, "r.div1"_f = true)); }));
-    auto const flag = accesses([] { clk::set<"rcc", "f">(g, clk::value<"done">{1}); });
-    expect(flag == accesses([] { write_now(g("f.done"_f = true)); }));
+    expect(accesses([] {
+             clk::set<"rcc", "r">(g, clk::value<"mode">{5});
+           }) == accesses([] {
+             write_now(g("r.mode"_f = std::uint8_t{5}));
+           }));
+    expect(accesses([] {
+             clk::set<"rcc", "r">(g, clk::value<"on">{0},
+                                  clk::value<"done">{1});
+           }) == accesses([] {
+             write_now(g("r.on"_f = false, "r.done"_f = true));
+           }));
+    expect(accesses([] {
+             clk::set<"rcc", "r">(g, clk::value<"div">{2});
+           }) == accesses([] {
+             write_now(g("r.div0"_f = false, "r.div1"_f = true));
+           }));
+    auto const flag = accesses([] {
+      clk::set<"rcc", "f">(g, clk::value<"done">{1});
+    });
+    expect(flag == accesses([] {
+             write_now(g("f.done"_f = true));
+           }));
     expect(flag.size() == 1U); // no read back: the other bits can be spared
   };
 
@@ -276,14 +330,18 @@ auto main() -> int {
   "nvic enable is one store of one bit"_test = [&] {
     mock::reset();
     write_now(mcu::nvic("iser0.setena28"_f = groov::set));
-    expect(mock::log == std::vector<mock::access>{{iser0, 1u << 28, true}});
+    expect(mock::log == std::vector<mock::access>{
+                          {iser0, 1u << 28, true}
+    });
   };
 
   "nvic disable writes ICER, not ISER"_test = [&] {
     mock::reset();
     write_now(mcu::nvic("icer0.clrena28"_f = groov::clear));
     auto const icer0 = mock::address(mcu::nvic, "icer0"_r);
-    expect(mock::log == std::vector<mock::access>{{icer0, 1u << 28, true}});
+    expect(mock::log == std::vector<mock::access>{
+                          {icer0, 1u << 28, true}
+    });
   };
 
   "nvic priority keeps the other three IRQs' priorities"_test = [&] {
@@ -291,7 +349,9 @@ auto main() -> int {
     mock::regs[ipr7] = 0x1122'3344;
     write_now(mcu::nvic("ipr7.pri28"_f = std::uint8_t{0x80}));
     expect(mock::log == std::vector<mock::access>{
-                          {ipr7, 0, false}, {ipr7, 0x1122'3380, true}});
+                          {ipr7,           0, false},
+                          {ipr7, 0x1122'3380,  true}
+    });
   };
 
   "clockconfig follows the clock options in a safe order"_test = [] {
@@ -317,17 +377,18 @@ auto main() -> int {
     play_pwr<P>();
     install_rules();
 
-    mcu::config::clocks::apply(STM32_CLOCK_GROUPS); // what stm32hal's clockconfig() runs
+    mcu::config::clocks::apply(
+      STM32_CLOCK_GROUPS); // what stm32hal's clockconfig() runs
 
     if constexpr (not clocks::configured) {
       expect(mock::log.empty()) << "reset clock: no access";
     } else {
       // The switch is the last step: wait states, voltage, oscillators and
       // the PLL are all set before SYSCLK moves to them.
-      using sw   = field<R, "rcc", "cfgr", "sw">;
-      using sws  = field<R, "rcc", "cfgr", "sws">;
-      using sw1  = field<R, "rcc", "cfgr1", "sw">;
-      using sws1 = field<R, "rcc", "cfgr1", "sws">;
+      using sw          = field<R, "rcc", "cfgr", "sw">;
+      using sws         = field<R, "rcc", "cfgr", "sws">;
+      using sw1         = field<R, "rcc", "cfgr1", "sw">;
+      using sws1        = field<R, "rcc", "cfgr1", "sws">;
       std::size_t to_sw = mock::log.size();
       if constexpr (sw::exists) {
         expect(sw::now() == sws::now()) << "SWS follows SW";

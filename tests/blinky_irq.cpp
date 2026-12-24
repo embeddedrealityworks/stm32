@@ -61,8 +61,8 @@ auto main() -> int {
   setup(mcu::rcc, mcu::gpioa);
   write_now(mcu::systick("load.reload"_f = half_second - 1));
   write_now(mcu::systick("val.current"_f = 0u));
-  write_now(mcu::systick("ctrl.clksource"_f = false,
-                         "ctrl.enable"_f    = bit_enable::ON));
+  write_now(
+    mcu::systick("ctrl.clksource"_f = false, "ctrl.enable"_f = bit_enable::ON));
 
   write_now(mcu::nvic("ipr7.pri28"_f = std::uint8_t{0x80}));
   write_now(mcu::nvic("iser0.setena28"_f = groov::set));

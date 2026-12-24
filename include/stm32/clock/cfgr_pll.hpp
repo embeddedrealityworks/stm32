@@ -1,8 +1,8 @@
 #pragma once
 
 /// @defgroup clock_cfgr_pll Clock: F0, F1, F3
-/// F0, F1, F3: PLL in RCC_CFGR. PLL input HSI/2, HSE/PREDIV or (F0) HSI48/PREDIV;
-/// m is PREDIV (F1 without CFGR2: 1 or 2, PLLXTPRE), n is PLLMUL.
+/// F0, F1, F3: PLL in RCC_CFGR. PLL input HSI/2, HSE/PREDIV or (F0)
+/// HSI48/PREDIV; m is PREDIV (F1 without CFGR2: 1 or 2, PLLXTPRE), n is PLLMUL.
 #include <stm32/clock/tree.hpp>
 
 namespace erworks::stm32::clock {
@@ -23,10 +23,12 @@ struct cfgr_pll_limits {
   bool          hsi48 = false;
 };
 
-template <cfgr_pll_limits L> struct cfgr_pll {
+template <cfgr_pll_limits L>
+struct cfgr_pll {
   static constexpr auto limits = L;
 
-  template <class S> static consteval auto hz() -> std::uint32_t {
+  template <class S>
+  static consteval auto hz() -> std::uint32_t {
     if constexpr (std::is_same_v<S, reset>) {
       return L.hsi_hz;
     } else if constexpr (is_hsi<S>) {
@@ -64,7 +66,8 @@ template <cfgr_pll_limits L> struct cfgr_pll {
     }
   }
 
-  template <class T> static consteval auto check() -> bool {
+  template <class T>
+  static consteval auto check() -> bool {
     static_assert(T::sysclk_hz <= L.sysclk_max, "clock: SYSCLK too fast");
     static_assert(T::pclk1_hz <= L.apb1_max, "clock: APB1 too fast");
     static_assert(L.apb2_max != 0 or T::apb2_div == 1,
@@ -75,14 +78,15 @@ template <cfgr_pll_limits L> struct cfgr_pll {
     return true;
   }
 
-  template <class T> static void apply(auto rcc, auto flash, auto) {
-    using S                = typename T::sysclk;
-    using R                = root_t<S>;
-    using G                = decltype(rcc);
-    constexpr std::uint8_t sw = is_hsi<S>     ? 0
-                                : is_hse<S>   ? 1
-                                : is_pll<S>   ? 2
-                                              : 3; // HSI48
+  template <class T>
+  static void apply(auto rcc, auto flash, auto) {
+    using S                   = typename T::sysclk;
+    using R                   = root_t<S>;
+    using G                   = decltype(rcc);
+    constexpr std::uint8_t sw = is_hsi<S>   ? 0
+                                : is_hse<S> ? 1
+                                : is_pll<S> ? 2
+                                            : 3; // HSI48
 
     // From reset: 0 wait states and the slowest clock, so raising first is
     // always safe. Flash timing follows SYSCLK on these parts.
@@ -101,12 +105,13 @@ template <cfgr_pll_limits L> struct cfgr_pll {
       wait_for<"rcc", "cr2", "hsi48rdy">(rcc, 1);
     }
     if constexpr (is_pll<S>) {
-      using P                     = pll_traits<S>;
-      constexpr unsigned prediv   = P::template get<m, 1>;
-      constexpr bool     two_bits = bit_masks<G, "rcc", "cfgr", "pllsrc">.second == 2;
-      constexpr unsigned src      = is_hsi<R>   ? 0
-                                    : is_hse<R> ? (two_bits ? 0b10 : 1)
-                                                : 0b11; // HSI48
+      using P                   = pll_traits<S>;
+      constexpr unsigned prediv = P::template get<m, 1>;
+      constexpr bool     two_bits =
+        bit_masks<G, "rcc", "cfgr", "pllsrc">.second == 2;
+      constexpr unsigned src = is_hsi<R>   ? 0
+                               : is_hse<R> ? (two_bits ? 0b10 : 1)
+                                           : 0b11; // HSI48
       if constexpr (has_field<G, "rcc", "cfgr2", "prediv">) {
         set<"rcc", "cfgr2">(rcc, value<"prediv">{prediv - 1});
       } else if constexpr (has_field<G, "rcc", "cfgr2", "prediv1">) {

@@ -88,40 +88,40 @@ using shcsr_tt = groov::reg<
   groov::field<"svcallpended", common::bit_value, 15, 15>,
   groov::field<"reserved1", std::uint16_t, 14, 0, common::access::ro>>;
 
-template<stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
+template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using shprii_tt = groov::reg<
-Name,
+  Name,
   std::uint32_t,
   static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"pri11", std::uint8_t, 31, 24>,
   groov::field<"reserved0", std::uint32_t, 23, 0, common::access::ro>>;
 
-template<stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
-  using shpriii_tt = groov::reg<
-  Name, std::uint32_t,
+template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
+using shpriii_tt = groov::reg<
+  Name,
+  std::uint32_t,
   static_cast<std::uintptr_t>(Baseaddress + Offset),
   common::access::rw,
   groov::field<"pri15", std::uint8_t, 31, 24>,
   groov::field<"pri14", std::uint8_t, 23, 16>,
-  groov::field<"reserved0", std::uint16_t, 15,0, common::access::ro>>;
+  groov::field<"reserved0", std::uint16_t, 15, 0, common::access::ro>>;
 
 // scb peripheral
 
-template<std::uint32_t Baseaddress>
-using scb_t =
-groov::group<"scb",
-  groov::mmio_bus<>,
-  cpuid_tt<"cpuid", Baseaddress, 0x0>,
-  icsr_tt<"icsr", Baseaddress, 0x4>,
-  aircr_tt<"aircr", Baseaddress, 0xc>,
-  scr_tt<"scr", Baseaddress, 0x10>,
-  ccr_tt<"ccr", Baseaddress, 0x14>,
-  shprii_tt<"shpr2", Baseaddress, 0x1C>,
-  shpriii_tt<"shpr3", Baseaddress, 0x20>,
-  shcsr_tt<"shcsr", Baseaddress, 0x24>>;
+template <std::uint32_t Baseaddress>
+using scb_t = groov::group<"scb",
+                           groov::mmio_bus<>,
+                           cpuid_tt<"cpuid", Baseaddress, 0x0>,
+                           icsr_tt<"icsr", Baseaddress, 0x4>,
+                           aircr_tt<"aircr", Baseaddress, 0xc>,
+                           scr_tt<"scr", Baseaddress, 0x10>,
+                           ccr_tt<"ccr", Baseaddress, 0x14>,
+                           shprii_tt<"shpr2", Baseaddress, 0x1C>,
+                           shpriii_tt<"shpr3", Baseaddress, 0x20>,
+                           shcsr_tt<"shcsr", Baseaddress, 0x24>>;
 
-inline constexpr std::uint32_t SCB_BASE     = 0xE000'ED00U;
+inline constexpr std::uint32_t SCB_BASE = 0xE000'ED00U;
 
 // NOLINTEND(*-magic-numbers)
 } // namespace erworks::stm32::core::cm0::scb

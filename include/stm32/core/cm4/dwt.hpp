@@ -10,30 +10,31 @@
 namespace erworks::stm32::core::cm4::dwt {
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
-using ctrl_tt = groov::reg<Name,
-                           std::uint32_t,
-                           static_cast<std::uintptr_t>(Baseaddress + Offset),
-                           common::access::rw,
-                           groov::field<"numcomp", std::uint8_t, 31, 28>,
-                           groov::field<"notrcpkt", common::bit_value, 27, 27>,
-                           groov::field<"noexttrig", common::bit_value, 26, 26>,
-                           groov::field<"nocyccnt", common::bit_value, 25, 25>,
-                           groov::field<"noprfcnt", common::bit_value, 24, 24>,
-                           groov::field<"reserved1", bool, 23, 23, common::access::ro>,
-                           groov::field<"cycevtena", common::bit_enable, 22, 22>,
-                           groov::field<"foldevtena", common::bit_enable, 21, 21>,
-                           groov::field<"lsuevtena", common::bit_enable, 20, 20>,
-                           groov::field<"sleepevtena", common::bit_enable, 19, 19>,
-                           groov::field<"excevtena", common::bit_enable, 18, 18>,
-                           groov::field<"cpievtena", common::bit_enable, 17, 17>,
-                           groov::field<"exctrcena", common::bit_enable, 16, 16>,
-                           groov::field<"reserved0", std::uint8_t, 15, 13, common::access::ro>,
-                           groov::field<"pcsamplena", common::bit_enable, 12, 12>,
-                           groov::field<"synctap", std::uint8_t, 11, 10>,
-                           groov::field<"cyctap", common::bit_value, 9, 9>,
-                           groov::field<"postinit", std::uint8_t, 8, 5>,
-                           groov::field<"postpreset", std::uint8_t, 4, 1>,
-                           groov::field<"cyccntena", common::bit_enable, 0, 0>>;
+using ctrl_tt = groov::reg<
+  Name,
+  std::uint32_t,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
+  common::access::rw,
+  groov::field<"numcomp", std::uint8_t, 31, 28>,
+  groov::field<"notrcpkt", common::bit_value, 27, 27>,
+  groov::field<"noexttrig", common::bit_value, 26, 26>,
+  groov::field<"nocyccnt", common::bit_value, 25, 25>,
+  groov::field<"noprfcnt", common::bit_value, 24, 24>,
+  groov::field<"reserved1", bool, 23, 23, common::access::ro>,
+  groov::field<"cycevtena", common::bit_enable, 22, 22>,
+  groov::field<"foldevtena", common::bit_enable, 21, 21>,
+  groov::field<"lsuevtena", common::bit_enable, 20, 20>,
+  groov::field<"sleepevtena", common::bit_enable, 19, 19>,
+  groov::field<"excevtena", common::bit_enable, 18, 18>,
+  groov::field<"cpievtena", common::bit_enable, 17, 17>,
+  groov::field<"exctrcena", common::bit_enable, 16, 16>,
+  groov::field<"reserved0", std::uint8_t, 15, 13, common::access::ro>,
+  groov::field<"pcsamplena", common::bit_enable, 12, 12>,
+  groov::field<"synctap", std::uint8_t, 11, 10>,
+  groov::field<"cyctap", common::bit_value, 9, 9>,
+  groov::field<"postinit", std::uint8_t, 8, 5>,
+  groov::field<"postpreset", std::uint8_t, 4, 1>,
+  groov::field<"cyccntena", common::bit_enable, 0, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using cyccnt_tt = groov::reg<Name,
@@ -43,44 +44,49 @@ using cyccnt_tt = groov::reg<Name,
                              groov::field<"cyccnt", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
-using cpicnt_tt = groov::reg<Name,
-                             std::uint32_t,
-                             static_cast<std::uintptr_t>(Baseaddress + Offset),
-                             common::access::rw,
-                             groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-                             groov::field<"cpicnt", std::uint8_t, 7, 0>>;
+using cpicnt_tt = groov::reg<
+  Name,
+  std::uint32_t,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
+  common::access::rw,
+  groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
+  groov::field<"cpicnt", std::uint8_t, 7, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
-using exccnt_tt = groov::reg<Name,
-                             std::uint32_t,
-                             static_cast<std::uintptr_t>(Baseaddress + Offset),
-                             common::access::rw,
-                             groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-                             groov::field<"exccnt", std::uint8_t, 7, 0>>;
+using exccnt_tt = groov::reg<
+  Name,
+  std::uint32_t,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
+  common::access::rw,
+  groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
+  groov::field<"exccnt", std::uint8_t, 7, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
-using sleepcnt_tt = groov::reg<Name,
-                               std::uint32_t,
-                               static_cast<std::uintptr_t>(Baseaddress + Offset),
-                               common::access::rw,
-                               groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-                               groov::field<"sleepcnt", std::uint8_t, 7, 0>>;
+using sleepcnt_tt = groov::reg<
+  Name,
+  std::uint32_t,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
+  common::access::rw,
+  groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
+  groov::field<"sleepcnt", std::uint8_t, 7, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
-using lsucnt_tt = groov::reg<Name,
-                             std::uint32_t,
-                             static_cast<std::uintptr_t>(Baseaddress + Offset),
-                             common::access::rw,
-                             groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-                             groov::field<"lsucnt", std::uint8_t, 7, 0>>;
+using lsucnt_tt = groov::reg<
+  Name,
+  std::uint32_t,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
+  common::access::rw,
+  groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
+  groov::field<"lsucnt", std::uint8_t, 7, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
-using foldcnt_tt = groov::reg<Name,
-                              std::uint32_t,
-                              static_cast<std::uintptr_t>(Baseaddress + Offset),
-                              common::access::rw,
-                              groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-                              groov::field<"foldcnt", std::uint8_t, 7, 0>>;
+using foldcnt_tt = groov::reg<
+  Name,
+  std::uint32_t,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
+  common::access::rw,
+  groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
+  groov::field<"foldcnt", std::uint8_t, 7, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using pcsr_tt = groov::reg<Name,

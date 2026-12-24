@@ -11,7 +11,7 @@ namespace erworks::stm32::clock {
 
 /// MSIRANGE 0 to 6.
 inline constexpr std::array<std::uint32_t, 7> msi_ranges_l0{
-  65'536, 131'072, 262'144, 524'288, 1'048'000, 2'097'000, 4'194'000};
+  65536, 131'072, 262'144, 524'288, 1'048'000, 2'097'000, 4'194'000};
 
 consteval auto pllmul_bits(unsigned mul) -> std::uint8_t {
   constexpr std::array<unsigned, 9> muls{3, 4, 6, 8, 12, 16, 24, 32, 48};
@@ -24,10 +24,12 @@ consteval auto pllmul_bits(unsigned mul) -> std::uint8_t {
   return 0;
 }
 
-template <bool L0> struct cfgr_mul {
+template <bool L0>
+struct cfgr_mul {
   static constexpr std::uint32_t hsi_hz = 16'000'000;
 
-  template <class S> static consteval auto hz() -> std::uint32_t {
+  template <class S>
+  static consteval auto hz() -> std::uint32_t {
     if constexpr (std::is_same_v<S, reset>) {
       return msi_ranges_l0[5];
     } else if constexpr (is_hsi<S>) {
@@ -43,7 +45,8 @@ template <bool L0> struct cfgr_mul {
     } else if constexpr (is_pll<S>) {
       using P   = pll_traits<S>;
       using src = typename S::source;
-      static_assert(is_hsi<src> or is_hse<src>, "clock: PLL input is HSI16 or HSE");
+      static_assert(is_hsi<src> or is_hse<src>,
+                    "clock: PLL input is HSI16 or HSE");
       static_assert(hsi_div_of<src> == 0,
                     "clock: the PLL takes HSI16 undivided");
       static_assert(P::template only<n, r>,
@@ -51,7 +54,7 @@ template <bool L0> struct cfgr_mul {
       constexpr auto in  = hz<src>();
       constexpr auto vco = in * P::template get<n, 3>;
       constexpr auto rv  = P::template get<r, 2>;
-      (void)pllmul_bits(P::template get<n, 3>);
+      (void) pllmul_bits(P::template get<n, 3>);
       static_assert(in >= 2'000'000 and in <= 24'000'000,
                     "clock: PLL input out of range");
       static_assert(rv >= 2 and rv <= 4, "clock: PLLDIV is 2, 3 or 4");
@@ -62,7 +65,8 @@ template <bool L0> struct cfgr_mul {
     }
   }
 
-  template <class S> static consteval auto vco_hz() -> std::uint32_t {
+  template <class S>
+  static consteval auto vco_hz() -> std::uint32_t {
     if constexpr (is_pll<S>) {
       return hz<typename S::source>() * pll_traits<S>::template get<n, 3>;
     } else {
@@ -72,18 +76,21 @@ template <bool L0> struct cfgr_mul {
 
   /// Range 1 (1.8 V) above 16 MHz or a VCO above 48 MHz; the reset range 2
   /// otherwise.
-  template <class T> static constexpr bool range1 =
-    T::sysclk_hz > 16'000'000 or vco_hz<typename T::sysclk>() > 48'000'000;
+  template <class T>
+  static constexpr bool range1 = T::sysclk_hz > 16'000'000 or
+                                 vco_hz<typename T::sysclk>() > 48'000'000;
 
-  template <class T> static consteval auto check() -> bool {
+  template <class T>
+  static consteval auto check() -> bool {
     static_assert(T::sysclk_hz <= 32'000'000, "clock: SYSCLK too fast");
     static_assert(T::apb3_div == 1, "clock: this family has no APB3");
     return true;
   }
 
-  template <class T> static void apply(auto rcc, auto flash, auto pwr) {
-    using S = typename T::sysclk;
-    using R = root_t<S>;
+  template <class T>
+  static void apply(auto rcc, auto flash, auto pwr) {
+    using S                   = typename T::sysclk;
+    using R                   = root_t<S>;
     constexpr std::uint8_t sw = is_msi<S>   ? 0
                                 : is_hsi<S> ? 1
                                 : is_hse<S> ? 2
@@ -108,7 +115,8 @@ template <bool L0> struct cfgr_mul {
       wait_for<"flash", "acr", "latency">(flash, ws);
     }
     if constexpr (is_msi<R> and msi_hz_of<R> != msi_ranges_l0[5]) {
-      set<"rcc", "icscr">(rcc, value<"msirange">{msi_range(R::hz, msi_ranges_l0)});
+      set<"rcc", "icscr">(rcc,
+                          value<"msirange">{msi_range(R::hz, msi_ranges_l0)});
     }
     if constexpr (is_hsi<R>) {
       if constexpr (L0) {

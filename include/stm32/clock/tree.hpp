@@ -4,10 +4,11 @@
 /// Clock tree as a type, for `<stm32/clock/<family>.hpp>`:
 ///
 /// @code
-/// using clocks = clock::tree<clock::f4<"f411">,
-///                            clock::pll<clock::hsi<>, clock::n<336>, clock::p<4>>,
-///                            clock::apb1<2>>;
-/// clocks::hclk_hz;                           // 84'000'000, at compile time
+/// using clocks =
+///   clock::tree<clock::f4<"f411">,
+///               clock::pll<clock::hsi<>, clock::n<336>, clock::p<4>>,
+///               clock::apb1<2>>;
+/// clocks::hclk_hz; // 84'000'000, at compile time
 /// clocks::apply(mcu::rcc, mcu::flash, mcu::pwr);
 /// @endcode
 ///
@@ -69,13 +70,15 @@ struct hsi {
 };
 
 /// The external oscillator: a crystal, or a clock signal with Bypass.
-template <std::uint32_t Hz, bool Bypass = false> struct hse {
+template <std::uint32_t Hz, bool Bypass = false>
+struct hse {
   static constexpr std::uint32_t hz     = Hz;
   static constexpr bool          bypass = Bypass;
 };
 
 /// The multi-speed internal oscillator.
-template <std::uint32_t Hz> struct msi {
+template <std::uint32_t Hz>
+struct msi {
   static constexpr std::uint32_t hz = Hz;
 };
 
@@ -83,48 +86,68 @@ template <std::uint32_t Hz> struct msi {
 struct hsi48 {};
 
 /// PLL: m divides the input, n multiplies, p/q/r divide the outputs. Families
-/// with a plain multiplier (F0/F1/F3/L0/L1) take n as PLLMUL; F0/F1/F3 take m as
-/// PREDIV, L0/L1 take r as PLLDIV. A parameter left out takes the family default.
-template <unsigned V> struct m {
+/// with a plain multiplier (F0/F1/F3/L0/L1) take n as PLLMUL; F0/F1/F3 take m
+/// as PREDIV, L0/L1 take r as PLLDIV. A parameter left out takes the family
+/// default.
+template <unsigned V>
+struct m {
   static constexpr unsigned value = V;
 };
-template <unsigned V> struct n {
+
+template <unsigned V>
+struct n {
   static constexpr unsigned value = V;
 };
-template <unsigned V> struct p {
+
+template <unsigned V>
+struct p {
   static constexpr unsigned value = V;
 };
-template <unsigned V> struct q {
+
+template <unsigned V>
+struct q {
   static constexpr unsigned value = V;
 };
-template <unsigned V> struct r {
+
+template <unsigned V>
+struct r {
   static constexpr unsigned value = V;
 };
 
 /// The PLL from Src, with m, n, p, q and r as Params.
-template <class Src, class... Params> struct pll {
+template <class Src, class... Params>
+struct pll {
   using source = Src;
 };
 
 /// Bus dividers; 0 or left out is /1.
-template <unsigned D> struct ahb {
+template <unsigned D>
+struct ahb {
   static constexpr unsigned value = D;
 };
-template <unsigned D> struct apb1 {
+
+template <unsigned D>
+struct apb1 {
   static constexpr unsigned value = D;
 };
-template <unsigned D> struct apb2 {
+
+template <unsigned D>
+struct apb2 {
   static constexpr unsigned value = D;
 };
-template <unsigned D> struct apb3 {
+
+template <unsigned D>
+struct apb3 {
   static constexpr unsigned value = D;
 };
 
 /// Power supply where the board decides it (H7 with SMPS): 0 the part's
 /// default, 1 LDO, 2 direct SMPS.
-template <unsigned S> struct supply {
+template <unsigned S>
+struct supply {
   static constexpr unsigned value = S;
 };
+
 namespace supplies {
   /// @addtogroup clock_tree
   /// @{
@@ -140,6 +163,7 @@ namespace detail {
   struct param : std::false_type {
     static constexpr unsigned value = 0;
   };
+
   template <template <unsigned> class P, unsigned V>
   struct param<P, P<V>> : std::true_type {
     static constexpr unsigned value = V;
@@ -162,25 +186,41 @@ constexpr bool has = ((detail::param<P, Ts>::value != 0) or ...);
 template <class T, template <unsigned> class... Ps>
 constexpr bool one_of = (detail::param<Ps, T>::value or ...);
 
-template <class T> constexpr bool is_pll = false;
-template <class S, class... Ps> constexpr bool is_pll<pll<S, Ps...>> = true;
-template <class T> constexpr bool is_hse = false;
-template <std::uint32_t H, bool B> constexpr bool is_hse<hse<H, B>> = true;
-template <class T> constexpr bool is_msi = false;
-template <std::uint32_t H> constexpr bool is_msi<msi<H>> = true;
-template <class T> constexpr bool is_hsi = false;
-template <unsigned D> constexpr bool is_hsi<hsi<D>> = true;
-template <class T> constexpr bool is_hsi48 = std::is_same_v<T, hsi48>;
+template <class T>
+constexpr bool is_pll = false;
+template <class S, class... Ps>
+constexpr bool is_pll<pll<S, Ps...>> = true;
+template <class T>
+constexpr bool is_hse = false;
+template <std::uint32_t H, bool B>
+constexpr bool is_hse<hse<H, B>> = true;
+template <class T>
+constexpr bool is_msi = false;
+template <std::uint32_t H>
+constexpr bool is_msi<msi<H>> = true;
+template <class T>
+constexpr bool is_hsi = false;
+template <unsigned D>
+constexpr bool is_hsi<hsi<D>> = true;
+template <class T>
+constexpr bool is_hsi48 = std::is_same_v<T, hsi48>;
 
 /// HSI divider and MSI frequency of a source, 0 for any other source.
-template <class T> constexpr unsigned hsi_div_of = 0;
-template <unsigned D> constexpr unsigned hsi_div_of<hsi<D>> = D;
-template <class T> constexpr std::uint32_t msi_hz_of = 0;
-template <std::uint32_t H> constexpr std::uint32_t msi_hz_of<msi<H>> = H;
+template <class T>
+constexpr unsigned hsi_div_of = 0;
+template <unsigned D>
+constexpr unsigned hsi_div_of<hsi<D>> = D;
+template <class T>
+constexpr std::uint32_t msi_hz_of = 0;
+template <std::uint32_t H>
+constexpr std::uint32_t msi_hz_of<msi<H>> = H;
 
 /// Parameters of a PLL, and its value for P with a default.
-template <class Pll> struct pll_traits;
-template <class S, class... Ps> struct pll_traits<pll<S, Ps...>> {
+template <class Pll>
+struct pll_traits;
+
+template <class S, class... Ps>
+struct pll_traits<pll<S, Ps...>> {
   template <template <unsigned> class P, unsigned Default>
   static constexpr unsigned get = clock::get<P, Default, Ps...>;
   /// Every parameter given is one the family's PLL takes.
@@ -189,24 +229,29 @@ template <class S, class... Ps> struct pll_traits<pll<S, Ps...>> {
 };
 
 /// The oscillator behind SYSCLK: the PLL's input for a PLL.
-template <class T> struct root {
+template <class T>
+struct root {
   using type = T;
 };
-template <class S, class... Ps> struct root<pll<S, Ps...>> {
+
+template <class S, class... Ps>
+struct root<pll<S, Ps...>> {
   using type = S;
 };
-template <class T> using root_t = typename root<T>::type;
+template <class T>
+using root_t = typename root<T>::type;
 
 // --- The tree -------------------------------------------------------------
 
 /// The clock tree: SYSCLK from Sys, then the bus dividers and the supply.
-template <class Family, class Sys, class... Divs> struct tree {
+template <class Family, class Sys, class... Divs>
+struct tree {
   static_assert((one_of<Divs, ahb, apb1, apb2, apb3, supply> and ...),
                 "clock::tree takes a family, a SYSCLK source, ahb<>, apb1<>, "
                 "apb2<>, apb3<> dividers and a supply<>");
 
-  using family = Family;
-  using sysclk = Sys;
+  using family                     = Family;
+  using sysclk                     = Sys;
   static constexpr bool configured = not std::is_same_v<Sys, reset>;
 
   static constexpr unsigned ahb_div  = get<ahb, 1, Divs...>;
@@ -237,28 +282,46 @@ void invalid_clock_setting(); ///< not constexpr: reaching it in a consteval
 /// AHB divider, 4-bit HPRE: /1 /2 /4 /8 /16 /64 /128 /256 /512.
 consteval auto hpre_bits(unsigned div) -> std::uint8_t {
   switch (div) {
-  case 1: return 0b0000;
-  case 2: return 0b1000;
-  case 4: return 0b1001;
-  case 8: return 0b1010;
-  case 16: return 0b1011;
-  case 64: return 0b1100;
-  case 128: return 0b1101;
-  case 256: return 0b1110;
-  case 512: return 0b1111;
-  default: invalid_clock_setting(); return 0;
+  case 1:
+    return 0b0000;
+  case 2:
+    return 0b1000;
+  case 4:
+    return 0b1001;
+  case 8:
+    return 0b1010;
+  case 16:
+    return 0b1011;
+  case 64:
+    return 0b1100;
+  case 128:
+    return 0b1101;
+  case 256:
+    return 0b1110;
+  case 512:
+    return 0b1111;
+  default:
+    invalid_clock_setting();
+    return 0;
   }
 }
 
 /// APB divider, 3-bit PPRE: /1 /2 /4 /8 /16.
 consteval auto ppre_bits(unsigned div) -> std::uint8_t {
   switch (div) {
-  case 1: return 0b000;
-  case 2: return 0b100;
-  case 4: return 0b101;
-  case 8: return 0b110;
-  case 16: return 0b111;
-  default: invalid_clock_setting(); return 0;
+  case 1:
+    return 0b000;
+  case 2:
+    return 0b100;
+  case 4:
+    return 0b101;
+  case 8:
+    return 0b110;
+  case 16:
+    return 0b111;
+  default:
+    invalid_clock_setting();
+    return 0;
   }
 }
 
@@ -281,7 +344,7 @@ consteval auto wait_states(std::uint32_t hz, std::uint32_t per_ws)
 
 /// Fewest wait states from a table of upper limits (limits[ws] = max hz).
 template <std::size_t N>
-consteval auto wait_states(std::uint32_t hz,
+consteval auto wait_states(std::uint32_t                       hz,
                            std::array<std::uint32_t, N> const &limits)
   -> std::uint8_t {
   for (std::size_t ws = 0; ws < N; ++ws) {
@@ -314,72 +377,86 @@ consteval auto wait_states(std::uint32_t hz,
 namespace index {
   /// @addtogroup clock_tree
   /// @{
-struct node {
-  std::string_view name;
-  std::size_t      size; ///< this node and its descendants (children follow it)
-  bool             reg;  ///< has an address: a register
-};
+  struct node {
+    std::string_view name;
+    std::size_t size; ///< this node and its descendants (children follow it)
+    bool        reg;  ///< has an address: a register
+  };
 
-template <class L> struct kids;
-template <class T> struct subtree {
-  using k                            = kids<typename T::children_t>;
-  static constexpr std::size_t size = 1 + k::size;
-  static constexpr void fill(node *out, std::size_t &i) {
-    out[i++] = {std::string_view{T::name}, size, requires { T::address; }};
-    k::fill(out, i);
-  }
-};
-template <class... Ts> struct kids<boost::mp11::mp_list<Ts...>> {
-  static constexpr std::size_t size = (std::size_t{0} + ... + subtree<Ts>::size);
-  static constexpr void fill([[maybe_unused]] node *out, [[maybe_unused]] std::size_t &i) {
-    (subtree<Ts>::fill(out, i), ...);
-  }
-};
+  template <class L>
+  struct kids;
 
-/// The group's tree, depth first: node 0 is the group.
-template <class G>
-constexpr auto tree = [] {
-  using root = subtree<group_of_t<G>>;
-  std::array<node, root::size> t{};
-  std::size_t                  i = 0;
-  root::fill(t.data(), i);
-  return t;
-}();
+  template <class T>
+  struct subtree {
+    using k                           = kids<typename T::children_t>;
+    static constexpr std::size_t size = 1 + k::size;
 
-inline constexpr std::size_t none = ~std::size_t{0};
-
-/// The node the path p resolves to under node i, or none (no match, or ambiguous).
-constexpr auto resolve(std::span<node const> t, std::size_t i, std::span<std::string_view const> p)
-  -> std::size_t {
-  if (p.front() == t[i].name) {
-    p = p.subspan(1);
-    if (p.empty()) {
-      return i;
+    static constexpr void fill(node *out, std::size_t &i) {
+      out[i++] = {std::string_view{T::name}, size, requires { T::address; }};
+      k::fill(out, i);
     }
-  }
-  std::size_t found = none;
-  for (std::size_t c = i + 1; c < i + t[i].size; c += t[c].size) {
-    if (auto const r = resolve(t, c, p); r != none) {
-      if (found != none) {
-        return none; // ambiguous
+  };
+
+  template <class... Ts>
+  struct kids<boost::mp11::mp_list<Ts...>> {
+    static constexpr std::size_t size =
+      (std::size_t{0} + ... + subtree<Ts>::size);
+
+    static constexpr void fill([[maybe_unused]] node        *out,
+                               [[maybe_unused]] std::size_t &i) {
+      (subtree<Ts>::fill(out, i), ...);
+    }
+  };
+
+  /// The group's tree, depth first: node 0 is the group.
+  template <class G>
+  constexpr auto tree = [] {
+    using root = subtree<group_of_t<G>>;
+    std::array<node, root::size> t{};
+    std::size_t                  i = 0;
+    root::fill(t.data(), i);
+    return t;
+  }();
+
+  inline constexpr std::size_t none = ~std::size_t{0};
+
+  /// The node the path p resolves to under node i, or none (no match, or
+  /// ambiguous).
+  constexpr auto resolve(std::span<node const>             t,
+                         std::size_t                       i,
+                         std::span<std::string_view const> p) -> std::size_t {
+    if (p.front() == t[i].name) {
+      p = p.subspan(1);
+      if (p.empty()) {
+        return i;
       }
-      found = r;
     }
+    std::size_t found = none;
+    for (std::size_t c = i + 1; c < i + t[i].size; c += t[c].size) {
+      if (auto const r = resolve(t, c, p); r != none) {
+        if (found != none) {
+          return none; // ambiguous
+        }
+        found = r;
+      }
+    }
+    return found;
   }
-  return found;
-}
 
-template <class G, stdx::ct_string... Ps>
-constexpr std::size_t find(groov::path<Ps...>) {
-  std::array<std::string_view, sizeof...(Ps)> const p{std::string_view{Ps}...};
-  return resolve(tree<G>, 0, p);
-}
+  template <class G, stdx::ct_string... Ps>
+  constexpr std::size_t find(groov::path<Ps...>) {
+    std::array<std::string_view, sizeof...(Ps)> const p{
+      std::string_view{Ps}...};
+    return resolve(tree<G>, 0, p);
+  }
+
   /// @}
 } // namespace index
 
 /// A group or a handle to one, not a placeholder.
 template <class G>
-constexpr bool has_registers = groov::containerlike<G> or std::derived_from<G, stm32::detail::handle>;
+constexpr bool has_registers =
+  groov::containerlike<G> or std::derived_from<G, stm32::detail::handle>;
 
 /// groov::can_resolve<G, Path>, through the index for a group (a disabled
 /// instance or clock::none resolves nothing).
@@ -451,8 +528,8 @@ using reg_type = boost::mp11::mp_at_c<typename group_of_t<G>::children_t,
 struct field_info {
   std::string_view name;
   std::uint32_t    mask;
-  std::uint32_t    id_mask;    ///< Bits that some value leaves unchanged,
-  std::uint32_t    id_value;   ///< and that value (write-1-to-clear flags: 0).
+  std::uint32_t    id_mask;  ///< Bits that some value leaves unchanged,
+  std::uint32_t    id_value; ///< and that value (write-1-to-clear flags: 0).
   bool             read_only;
   bool             write_only; ///< Without such a value: no write can spare it.
 };
@@ -460,11 +537,14 @@ template <class R>
 constexpr auto field_table = []<class... Fs>(boost::mp11::mp_list<Fs...>) {
   using T = typename R::type_t;
   return std::array<field_info, sizeof...(Fs)>{
-    field_info{std::string_view{Fs::name}, Fs::template mask<T>,
+    field_info{
+               std::string_view{Fs::name}, Fs::template mask<T>,
                Fs::template identity_mask<T>, Fs::template identity_value<T>,
                groov::read_only_write_function<typename Fs::write_fn_t>,
                groov::write_only_write_function<typename Fs::write_fn_t> and
-                 not groov::identity_write_function<typename Fs::write_fn_t>}...};
+        not groov::identity_write_function<typename Fs::write_fn_t>}
+    ...
+  };
 }(typename R::children_t{});
 
 template <class R, stdx::ct_string Field>
@@ -478,14 +558,20 @@ constexpr std::size_t field_index = [] {
 
 /// Register R's field by that name.
 template <class R, stdx::ct_string Field>
-using field_type = boost::mp11::mp_at_c<typename R::children_t, field_index<R, Field>>;
+using field_type =
+  boost::mp11::mp_at_c<typename R::children_t, field_index<R, Field>>;
 
-template <class G, stdx::ct_string Periph, stdx::ct_string Reg,
+template <class G,
+          stdx::ct_string Periph,
+          stdx::ct_string Reg,
           stdx::ct_string Field>
 using field_path = groov::path<reg_name<G, Periph, Reg>, Field>;
 
-template <class G, stdx::ct_string Periph, stdx::ct_string Reg,
-          stdx::ct_string Field, unsigned I>
+template <class G,
+          stdx::ct_string Periph,
+          stdx::ct_string Reg,
+          stdx::ct_string Field,
+          unsigned        I>
 using bit_path = groov::path<reg_name<G, Periph, Reg>, Field + digit<I>>;
 
 template <class G, stdx::ct_string Periph, stdx::ct_string Reg>
@@ -493,26 +579,31 @@ constexpr bool has_reg = is_reg<G, reg_name<G, Periph, Reg>>;
 
 /// Width when split into bits, else 0. Stops at the first missing bit, so a
 /// field that is not split costs one lookup.
-template <class G, stdx::ct_string Periph, stdx::ct_string Reg,
-          stdx::ct_string Field, unsigned I = 0>
+template <class G,
+          stdx::ct_string Periph,
+          stdx::ct_string Reg,
+          stdx::ct_string Field,
+          unsigned        I = 0>
 constexpr unsigned split_width = [] {
-  if constexpr (I < 10 and
-                resolvable<G, bit_path<G, Periph, Reg, Field, I>>) {
+  if constexpr (I < 10 and resolvable<G, bit_path<G, Periph, Reg, Field, I>>) {
     return 1 + split_width<G, Periph, Reg, Field, I + 1>;
   } else {
     return 0u;
   }
 }();
 
-template <class G, stdx::ct_string Periph, stdx::ct_string Reg,
+template <class G,
+          stdx::ct_string Periph,
+          stdx::ct_string Reg,
           stdx::ct_string Field>
-constexpr bool has_field =
-  resolvable<G, field_path<G, Periph, Reg, Field>> or
-  split_width<G, Periph, Reg, Field> != 0;
+constexpr bool has_field = resolvable<G, field_path<G, Periph, Reg, Field>> or
+                           split_width<G, Periph, Reg, Field> != 0;
 
 /// Single-bit masks of a field, low bit first (test helper: the mock bus uses
 /// it to play ready flags).
-template <class G, stdx::ct_string Periph, stdx::ct_string Reg,
+template <class G,
+          stdx::ct_string Periph,
+          stdx::ct_string Reg,
           stdx::ct_string Field>
 constexpr auto bit_masks = [] {
   std::array<std::uint32_t, 32> out{};
@@ -527,8 +618,8 @@ constexpr auto bit_masks = [] {
     }
   } else {
     [&]<unsigned... I>(std::integer_sequence<unsigned, I...>) {
-      ((out[w++] = field_type<reg_type<G, Periph, Reg>, Field + digit<I>>::
-         template mask<std::uint32_t>),
+      ((out[w++] = field_type<reg_type<G, Periph, Reg>,
+                              Field + digit<I>>::template mask<std::uint32_t>),
        ...);
     }(std::make_integer_sequence<unsigned,
                                  split_width<G, Periph, Reg, Field>>{});
@@ -537,23 +628,29 @@ constexpr auto bit_masks = [] {
 }();
 
 template <class G, stdx::ct_string Periph, stdx::ct_string Reg>
-constexpr std::uintptr_t reg_address = static_cast<std::uintptr_t>(
-  reg_type<G, Periph, Reg>::address);
+constexpr std::uintptr_t reg_address =
+  static_cast<std::uintptr_t>(reg_type<G, Periph, Reg>::address);
 
-template <stdx::ct_string Field> struct value {
+template <stdx::ct_string Field>
+struct value {
   std::uint32_t v;
 };
 
 /// Field in v and its bits in mask: the field itself, or each of its bits.
-template <class G, stdx::ct_string Periph, stdx::ct_string Reg,
+template <class G,
+          stdx::ct_string Periph,
+          stdx::ct_string Reg,
           stdx::ct_string Field>
 struct place {
   using reg = reg_type<G, Periph, Reg>;
   using T   = typename reg::type_t;
 
-  static constexpr bool     whole = resolvable<G, field_path<G, Periph, Reg, Field>>;
-  static constexpr unsigned width = whole ? 0 : split_width<G, Periph, Reg, Field>;
-  static_assert(whole or width != 0, "clock: no such register field on this part");
+  static constexpr bool whole =
+    resolvable<G, field_path<G, Periph, Reg, Field>>;
+  static constexpr unsigned width =
+    whole ? 0 : split_width<G, Periph, Reg, Field>;
+  static_assert(whole or width != 0,
+                "clock: no such register field on this part");
 
   static constexpr void insert(T &v, std::uint32_t x) {
     if constexpr (whole) {
@@ -562,17 +659,20 @@ struct place {
     } else {
       [&]<unsigned... I>(std::integer_sequence<unsigned, I...>) {
         (field_type<reg, Field + digit<I>>::insert(
-           v, static_cast<typename field_type<reg, Field + digit<I>>::type_t>((x >> I) & 1U)),
+           v, static_cast<typename field_type<reg, Field + digit<I>>::type_t>(
+                (x >> I) & 1U)),
          ...);
       }(std::make_integer_sequence<unsigned, width>{});
     }
   }
+
   static constexpr T mask = [] {
     if constexpr (whole) {
       return field_type<reg, Field>::template mask<T>;
     } else {
       return []<unsigned... I>(std::integer_sequence<unsigned, I...>) {
-        return static_cast<T>((field_type<reg, Field + digit<I>>::template mask<T> | ...));
+        return static_cast<T>(
+          (field_type<reg, Field + digit<I>>::template mask<T> | ...));
       }(std::make_integer_sequence<unsigned, width>{});
     }
   }();
@@ -583,7 +683,9 @@ struct place {
 ///   set<"rcc", "cfgr">(rcc, value<"hpre">{8}, value<"ppre1">{4});
 /// It is groov::write, with the masks from field_table instead of type lists: a
 /// fraction of the compile time.
-template <stdx::ct_string Periph, stdx::ct_string Reg, class G,
+template <stdx::ct_string Periph,
+          stdx::ct_string Reg,
+          class G,
           stdx::ct_string... Fs>
 void set(G /*group*/, value<Fs>... vs) {
   using reg = reg_type<G, Periph, Reg>;
@@ -609,7 +711,8 @@ void set(G /*group*/, value<Fs>... vs) {
     return r;
   }();
   static_assert(others.writable, "clock: write to a read-only field");
-  static_assert(others.spared, "clock: write would read back a write-only field");
+  static_assert(others.spared,
+                "clock: write would read back a write-only field");
 
   T v{};
   (place<G, Periph, Reg, Fs>::insert(v, vs.v), ...);
@@ -636,20 +739,23 @@ template <class G, stdx::ct_string Periph, stdx::ct_string Reg>
 auto read_reg(G /*group*/) -> std::uint32_t {
   using reg = reg_type<G, Periph, Reg>;
   using T   = typename reg::type_t;
-  auto r    = group_of_t<G>::bus_t::template read<reg::name, static_cast<T>(~T{})>(
-                groov::get_address<reg>()) |
-              async::sync_wait();
+  auto r = group_of_t<G>::bus_t::template read<reg::name, static_cast<T>(~T{})>(
+             groov::get_address<reg>()) |
+           async::sync_wait();
   return static_cast<std::uint32_t>(stdx::get<0>(*r));
 }
 
 /// The bits of Field in a value of its register R.
 template <class R, stdx::ct_string Field>
 constexpr auto field_of(std::uint32_t v) -> std::uint32_t {
-  constexpr std::uint32_t mask = field_type<R, Field>::template mask<std::uint32_t>;
+  constexpr std::uint32_t mask =
+    field_type<R, Field>::template mask<std::uint32_t>;
   return (v & mask) >> std::countr_zero(mask);
 }
 
-template <stdx::ct_string Periph, stdx::ct_string Reg, stdx::ct_string Field,
+template <stdx::ct_string Periph,
+          stdx::ct_string Reg,
+          stdx::ct_string Field,
           class G>
 auto read(G group) -> std::uint32_t {
   using reg             = reg_type<G, Periph, Reg>;
@@ -665,7 +771,9 @@ auto read(G group) -> std::uint32_t {
   }
 }
 
-template <stdx::ct_string Periph, stdx::ct_string Reg, stdx::ct_string Field,
+template <stdx::ct_string Periph,
+          stdx::ct_string Reg,
+          stdx::ct_string Field,
           class G>
 void wait_for(G group, std::uint32_t v) {
   while (read<Periph, Reg, Field>(group) != v) {}
@@ -674,7 +782,8 @@ void wait_for(G group, std::uint32_t v) {
 // --- Common steps -----------------------------------------------------------
 
 /// HSE on, crystal or external clock (HSEBYP; WL: HSEBYPPWR, the TCXO supply).
-template <class Hse> void start_hse(auto rcc) {
+template <class Hse>
+void start_hse(auto rcc) {
   using G = decltype(rcc);
   if constexpr (Hse::bypass) {
     // Writable only while HSE is off, so before HSEON.
@@ -690,7 +799,8 @@ template <class Hse> void start_hse(auto rcc) {
   wait_for<"rcc", "cr", "hserdy">(rcc, 1);
 }
 
-template <class G> void start_hsi(G rcc) {
+template <class G>
+void start_hsi(G rcc) {
   set<"rcc", "cr">(rcc, value<"hsion">{1});
   wait_for<"rcc", "cr", "hsirdy">(rcc, 1);
 }
@@ -704,7 +814,7 @@ inline void short_delay() {
 
 /// MSI range index for hz in a table of ranges.
 template <std::size_t N>
-consteval auto msi_range(std::uint32_t hz,
+consteval auto msi_range(std::uint32_t                       hz,
                          std::array<std::uint32_t, N> const &ranges)
   -> std::uint8_t {
   for (std::size_t i = 0; i < N; ++i) {
@@ -718,7 +828,7 @@ consteval auto msi_range(std::uint32_t hz,
 
 /// L4, L5, U0, WB, WL MSIRANGE: 100 kHz to 48 MHz.
 inline constexpr std::array<std::uint32_t, 12> msi_ranges_l4{
-  100'000,   200'000,    400'000,    800'000,    1'000'000,  2'000'000,
+  100'000,   200'000,   400'000,    800'000,    1'000'000,  2'000'000,
   4'000'000, 8'000'000, 16'000'000, 24'000'000, 32'000'000, 48'000'000};
 
 /// @}

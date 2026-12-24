@@ -11,7 +11,8 @@ namespace erworks::stm32::clock {
 /// @addtogroup clock_wb0
 /// @{
 struct wb0 {
-  template <class S> static consteval auto hz() -> std::uint32_t {
+  template <class S>
+  static consteval auto hz() -> std::uint32_t {
     if constexpr (std::is_same_v<S, reset>) {
       return 16'000'000;
     } else if constexpr (is_hsi<S>) {
@@ -24,23 +25,26 @@ struct wb0 {
                     "clock: HSE is the 32 MHz radio crystal");
       return 32'000'000;
     } else if constexpr (is_pll<S>) {
-      static_assert(std::is_same_v<S, pll<hse<32'000'000>>>,
-                    "clock: the PLL takes HSE 32 MHz and no parameters (64 MHz)");
+      static_assert(
+        std::is_same_v<S, pll<hse<32'000'000>>>,
+        "clock: the PLL takes HSE 32 MHz and no parameters (64 MHz)");
       return 64'000'000;
     } else {
       static_assert(false, "clock: SYSCLK is HSI, HSE or PLL");
     }
   }
 
-  template <class T> static consteval auto check() -> bool {
+  template <class T>
+  static consteval auto check() -> bool {
     static_assert(T::ahb_div == 1 and T::apb1_div == 1 and T::apb2_div == 1 and
                     T::apb3_div == 1,
                   "clock: no bus dividers here; divide with hsi<div>");
     return true;
   }
 
-  template <class T> static void apply(auto rcc, auto flash, auto) {
-    using S = typename T::sysclk;
+  template <class T>
+  static void apply(auto rcc, auto flash, auto) {
+    using S                       = typename T::sysclk;
     // CLKSYSDIV: 64 MHz / 2^n.
     constexpr std::uint8_t sysdiv = log2_bits(64'000'000 / T::sysclk_hz, 6);
     if constexpr (T::sysclk_hz > 32'000'000) {
@@ -61,5 +65,6 @@ struct wb0 {
     wait_for<"rcc", "cfgr", "clksysdiv_status">(rcc, sysdiv);
   }
 };
+
 /// @}
 } // namespace erworks::stm32::clock

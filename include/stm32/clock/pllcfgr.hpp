@@ -1,7 +1,8 @@
 #pragma once
 
 /// @defgroup clock_pllcfgr Clock: F2, F4, F7
-/// F2, F4, F7: PLL in RCC_PLLCFGR, SYSCLK from P. VCO = in / m * n, P = VCO / p.
+/// F2, F4, F7: PLL in RCC_PLLCFGR, SYSCLK from P. VCO = in / m * n, P = VCO /
+/// p.
 #include <stm32/clock/tree.hpp>
 
 namespace erworks::stm32::clock {
@@ -9,28 +10,30 @@ namespace erworks::stm32::clock {
 /// @{
 
 enum class f4_power {
-  none,       ///< the reset voltage scale covers every SYSCLK
-  scale1_84,  ///< F410/F411/F412/F413/F423: VOS scale 1 above 84 MHz
-  overdrive,  ///< F42x/F43x/F446/F469/F479 above 168 MHz, F7 above 180 MHz
+  none,      ///< the reset voltage scale covers every SYSCLK
+  scale1_84, ///< F410/F411/F412/F413/F423: VOS scale 1 above 84 MHz
+  overdrive, ///< F42x/F43x/F446/F469/F479 above 168 MHz, F7 above 180 MHz
 };
 
 struct pllcfgr_limits {
   std::uint32_t sysclk_max;
   std::uint32_t apb1_max;
   std::uint32_t apb2_max;
-  std::uint32_t vco_out_min = 100'000'000;
-  unsigned      n_min       = 50;
-  bool          has_r       = false;
-  f4_power      power       = f4_power::none;
+  std::uint32_t vco_out_min     = 100'000'000;
+  unsigned      n_min           = 50;
+  bool          has_r           = false;
+  f4_power      power           = f4_power::none;
   std::uint32_t overdrive_above = 168'000'000;
-  bool          caches      = true; ///< F2/F4 ACR: prefetch, I and D cache on
+  bool          caches = true; ///< F2/F4 ACR: prefetch, I and D cache on
 };
 
-template <pllcfgr_limits L> struct pllcfgr {
-  static constexpr auto limits = L;
+template <pllcfgr_limits L>
+struct pllcfgr {
+  static constexpr auto          limits = L;
   static constexpr std::uint32_t hsi_hz = 16'000'000;
 
-  template <class S> static consteval auto hz() -> std::uint32_t {
+  template <class S>
+  static consteval auto hz() -> std::uint32_t {
     if constexpr (std::is_same_v<S, reset>) {
       return hsi_hz;
     } else if constexpr (is_hsi<S>) {
@@ -43,13 +46,16 @@ template <pllcfgr_limits L> struct pllcfgr {
     } else if constexpr (is_pll<S>) {
       using P   = pll_traits<S>;
       using src = typename S::source;
-      static_assert(is_hsi<src> or is_hse<src>, "clock: PLL input is HSI or HSE");
-      static_assert(P::template only<m, n, p, q, r>, "clock: PLL takes m, n, p, q, r");
+      static_assert(is_hsi<src> or is_hse<src>,
+                    "clock: PLL input is HSI or HSE");
+      static_assert(P::template only<m, n, p, q, r>,
+                    "clock: PLL takes m, n, p, q, r");
       static_assert(L.has_r or not has_r<P>(), "clock: this part has no PLLR");
       constexpr auto vco_in  = hz<src>() / P::template get<m, 16>;
       constexpr auto vco_out = vco_in * P::template get<n, 192>;
       constexpr auto pdiv    = P::template get<p, 2>;
-      static_assert(P::template get<m, 16> >= 2 and P::template get<m, 16> <= 63,
+      static_assert(P::template get<m, 16> >= 2 and
+                      P::template get<m, 16> <= 63,
                     "clock: PLLM is 2 to 63");
       static_assert(P::template get<n, 192> >= L.n_min and
                       P::template get<n, 192> <= 432,
@@ -70,11 +76,13 @@ template <pllcfgr_limits L> struct pllcfgr {
     }
   }
 
-  template <class P> static consteval auto has_r() -> bool {
+  template <class P>
+  static consteval auto has_r() -> bool {
     return P::template get<r, 0> != 0;
   }
 
-  template <class T> static consteval auto check() -> bool {
+  template <class T>
+  static consteval auto check() -> bool {
     static_assert(T::sysclk_hz <= L.sysclk_max, "clock: SYSCLK too fast");
     static_assert(T::pclk1_hz <= L.apb1_max, "clock: APB1 too fast");
     static_assert(T::pclk2_hz <= L.apb2_max, "clock: APB2 too fast");
@@ -82,11 +90,12 @@ template <pllcfgr_limits L> struct pllcfgr {
     return true;
   }
 
-  template <class T> static void apply(auto rcc, auto flash, auto pwr) {
-    using S = typename T::sysclk;
-    using R = root_t<S>;
+  template <class T>
+  static void apply(auto rcc, auto flash, auto pwr) {
+    using S                   = typename T::sysclk;
+    using R                   = root_t<S>;
     constexpr std::uint8_t sw = is_hsi<S> ? 0 : is_hse<S> ? 1 : 2;
-    constexpr bool scale1 =
+    constexpr bool         scale1 =
       L.power == f4_power::scale1_84 and T::hclk_hz > 84'000'000;
     constexpr bool overdrive =
       L.power == f4_power::overdrive and T::hclk_hz > L.overdrive_above;
@@ -113,7 +122,7 @@ template <pllcfgr_limits L> struct pllcfgr {
       wait_for<"rcc", "cr", "hserdy">(rcc, 1);
     }
     if constexpr (is_pll<S>) {
-      using P = pll_traits<S>;
+      using P                    = pll_traits<S>;
       // PLLCFGR fields are single bits in most SVDs, so the register is
       // written whole; reserved bits keep their reset value (PLLR 2 = bit 29).
       constexpr std::uint32_t mv = P::template get<m, 16>,

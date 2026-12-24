@@ -56,11 +56,13 @@ struct byte_iface : iface {
     return async::then([](T) {});
   }
 };
+
 using byte_bus = groov::mmio_bus<byte_iface>;
-static_assert(std::is_same_v<
-              decltype(byte_bus::write<"u8", std::uint8_t{0xff},
-                                       std::uint8_t{}, std::uint8_t{}>(
-                std::uintptr_t{}, std::uint8_t{})),
-              decltype(async::just(std::uint8_t{}) |
-                       byte_iface::store<std::uint8_t>(0))>);
+static_assert(
+  std::is_same_v<
+    decltype(byte_bus::
+               write<"u8", std::uint8_t{0xff}, std::uint8_t{}, std::uint8_t{}>(
+                 std::uintptr_t{}, std::uint8_t{})),
+    decltype(async::just(std::uint8_t{}) |
+             byte_iface::store<std::uint8_t>(0))>);
 } // namespace

@@ -40,22 +40,23 @@ using tpr_tt = groov::reg<Name,
                           groov::field<"privmask", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
-using tcr_tt = groov::reg<Name,
-                          std::uint32_t,
-                          static_cast<std::uintptr_t>(Baseaddress + Offset),
-                          common::access::rw,
-                          groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
-                          groov::field<"busy", common::bit_nready, 23, 23>,
-                          groov::field<"tracebusid", std::uint8_t, 22, 16>,
-                          groov::field<"reserved1", std::uint8_t, 15, 12, common::access::ro>,
-                          groov::field<"gtsfreq", std::uint8_t, 11, 10>,
-                          groov::field<"tsprescale", std::uint8_t, 9, 8>,
-                          groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-                          groov::field<"swoena", common::bit_enable, 4, 4>,
-                          groov::field<"dwtena", common::bit_enable, 3, 3>,
-                          groov::field<"syncena", common::bit_enable, 2, 2>,
-                          groov::field<"tsena", common::bit_enable, 1, 1>,
-                          groov::field<"itmena", common::bit_enable, 0, 0>>;
+using tcr_tt = groov::reg<
+  Name,
+  std::uint32_t,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
+  common::access::rw,
+  groov::field<"reserved2", std::uint8_t, 31, 24, common::access::ro>,
+  groov::field<"busy", common::bit_nready, 23, 23>,
+  groov::field<"tracebusid", std::uint8_t, 22, 16>,
+  groov::field<"reserved1", std::uint8_t, 15, 12, common::access::ro>,
+  groov::field<"gtsfreq", std::uint8_t, 11, 10>,
+  groov::field<"tsprescale", std::uint8_t, 9, 8>,
+  groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
+  groov::field<"swoena", common::bit_enable, 4, 4>,
+  groov::field<"dwtena", common::bit_enable, 3, 3>,
+  groov::field<"syncena", common::bit_enable, 2, 2>,
+  groov::field<"tsena", common::bit_enable, 1, 1>,
+  groov::field<"itmena", common::bit_enable, 0, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using lar_tt = groov::reg<Name,
@@ -65,14 +66,15 @@ using lar_tt = groov::reg<Name,
                           groov::field<"lar", std::uint32_t, 31, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
-using lsr_tt = groov::reg<Name,
-                          std::uint32_t,
-                          static_cast<std::uintptr_t>(Baseaddress + Offset),
-                          common::access::ro,
-                          groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-                          groov::field<"byteacc", common::bit_flag, 2, 2>,
-                          groov::field<"access", common::bit_flag, 1, 1>,
-                          groov::field<"present", common::bit_flag, 0, 0>>;
+using lsr_tt = groov::reg<
+  Name,
+  std::uint32_t,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
+  common::access::ro,
+  groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
+  groov::field<"byteacc", common::bit_flag, 2, 2>,
+  groov::field<"access", common::bit_flag, 1, 1>,
+  groov::field<"present", common::bit_flag, 0, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using pid4_tt = groov::reg<Name,

@@ -1,7 +1,7 @@
 // Compile-time test of the family header machinery (common/instances.hpp): a
 // line picks each instance's group version, absent instances are placeholders,
-// and a handle forms no group before it is used. Building this file is the test;
-// it builds for any configured part.
+// and a handle forms no group before it is used. Building this file is the
+// test; it builds for any configured part.
 #include <stm32/mcu.hpp>
 
 #include <array>
@@ -29,8 +29,10 @@ constexpr std::array<stm32::member<2>, 2> table{
 template <std::size_t Line, std::size_t Row, stdx::ct_string Name>
 using pick_t = stm32::member_t<table, Line, Row, Name, 0x1000, v0, v1>;
 
-static_assert(std::is_same_v<stm32::group_of_t<pick_t<0, 1, "gpioa">>, v0<"gpioa", 0x1000>>);
-static_assert(std::is_same_v<stm32::group_of_t<pick_t<1, 1, "gpioa">>, v1<"gpioa", 0x1000>>);
+static_assert(std::is_same_v<stm32::group_of_t<pick_t<0, 1, "gpioa">>,
+                             v0<"gpioa", 0x1000>>);
+static_assert(std::is_same_v<stm32::group_of_t<pick_t<1, 1, "gpioa">>,
+                             v1<"gpioa", 0x1000>>);
 static_assert(std::is_same_v<pick_t<0, 0, "adc">, detail::absent<"adc">>);
 
 static_assert(stm32::has(table, 1, "adc") and not stm32::has(table, 0, "adc"));
@@ -42,6 +44,7 @@ template <stdx::ct_string Name, std::uint32_t Base>
 struct broken {
   static_assert(Base == 0, "the group was formed");
 };
+
 [[maybe_unused]] constexpr stm32::instance<"unused", 0x1000, broken> unused{};
 static_assert(std::is_empty_v<decltype(unused)>);
 

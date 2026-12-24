@@ -18,30 +18,30 @@ enum class pllr_power {
 };
 
 struct pllr_limits {
-  std::uint32_t reset_hz; ///< MSI 4 MHz or HSI16
-  std::uint32_t sysclk_max;
-  std::uint32_t apb_max;
-  bool          two_apb = true;
-  bool          msi     = true;
-  bool          hsi_div = false; ///< G0 HSISYS = HSI16 / HSIDIV
-  std::uint8_t  sw_msi  = 0;
-  std::uint8_t  sw_hsi  = 1;
-  std::uint8_t  sw_hse  = 2;
-  std::uint8_t  sw_pll  = 3;
-  std::uint32_t hse_min = 4'000'000;
-  std::uint32_t hse_max = 48'000'000;
-  unsigned      n_min;
-  unsigned      n_max;
-  std::uint32_t vco_in_min = 2'660'000;
-  std::uint32_t vco_out_min;
-  std::uint32_t vco_out_max = 344'000'000;
+  std::uint32_t                reset_hz; ///< MSI 4 MHz or HSI16
+  std::uint32_t                sysclk_max;
+  std::uint32_t                apb_max;
+  bool                         two_apb = true;
+  bool                         msi     = true;
+  bool                         hsi_div = false; ///< G0 HSISYS = HSI16 / HSIDIV
+  std::uint8_t                 sw_msi  = 0;
+  std::uint8_t                 sw_hsi  = 1;
+  std::uint8_t                 sw_hse  = 2;
+  std::uint8_t                 sw_pll  = 3;
+  std::uint32_t                hse_min = 4'000'000;
+  std::uint32_t                hse_max = 48'000'000;
+  unsigned                     n_min;
+  unsigned                     n_max;
+  std::uint32_t                vco_in_min = 2'660'000;
+  std::uint32_t                vco_out_min;
+  std::uint32_t                vco_out_max = 344'000'000;
   /// Flash: HCLK upper limit per wait state (0 ends the table), in the voltage
   /// range used; high: boost or L5 range 0; low: L5 range 2.
   std::array<std::uint32_t, 8> flash;
   std::array<std::uint32_t, 8> flash_high{};
   std::array<std::uint32_t, 8> flash_low{};
-  pllr_power    power       = pllr_power::none;
-  std::uint32_t boost_above = 0;
+  pllr_power                   power       = pllr_power::none;
+  std::uint32_t                boost_above = 0;
 };
 
 namespace detail {
@@ -54,8 +54,9 @@ namespace detail {
     }
     return m;
   }
+
   template <std::size_t N>
-  consteval auto flash_ws(std::uint32_t hz,
+  consteval auto flash_ws(std::uint32_t                       hz,
                           std::array<std::uint32_t, N> const &t)
     -> std::uint8_t {
     for (std::size_t ws = 0; ws < N and t[ws] != 0; ++ws) {
@@ -68,11 +69,13 @@ namespace detail {
   }
 } // namespace detail
 
-template <pllr_limits L> struct pllr {
+template <pllr_limits L>
+struct pllr {
   static constexpr auto          limits = L;
   static constexpr std::uint32_t hsi_hz = 16'000'000;
 
-  template <class S> static consteval auto hz() -> std::uint32_t {
+  template <class S>
+  static consteval auto hz() -> std::uint32_t {
     if constexpr (std::is_same_v<S, reset>) {
       return L.reset_hz;
     } else if constexpr (is_hsi<S>) {
@@ -96,11 +99,12 @@ template <pllr_limits L> struct pllr {
       static_assert(P::template only<m, n, p, q, r>,
                     "clock: PLL takes m, n, p, q, r");
       constexpr unsigned mv = P::template get<m, 1>, nv = P::template get<n, 8>,
-                         rv = P::template get<r, 2>;
+                         rv      = P::template get<r, 2>;
       constexpr auto     vco_in  = hz<src>() / mv;
       constexpr auto     vco_out = vco_in * nv;
       static_assert(mv >= 1 and mv <= 16, "clock: PLLM out of range");
-      static_assert(nv >= L.n_min and nv <= L.n_max, "clock: PLLN out of range");
+      static_assert(nv >= L.n_min and nv <= L.n_max,
+                    "clock: PLLN out of range");
       static_assert(rv >= 2 and rv <= 8, "clock: PLLR is 2 to 8");
       static_assert(vco_in >= L.vco_in_min and vco_in <= 16'000'000,
                     "clock: VCO input (in / m) out of range");
@@ -112,7 +116,8 @@ template <pllr_limits L> struct pllr {
     }
   }
 
-  template <class T> static consteval auto check() -> bool {
+  template <class T>
+  static consteval auto check() -> bool {
     static_assert(T::sysclk_hz <= L.sysclk_max, "clock: SYSCLK too fast");
     static_assert(T::hclk_hz <= L.sysclk_max, "clock: HCLK too fast");
     static_assert(T::pclk1_hz <= L.apb_max, "clock: APB1 too fast");
@@ -128,7 +133,8 @@ template <pllr_limits L> struct pllr {
     return hclk <= 26'000'000 ? 2 : hclk <= 80'000'000 ? 1 : 0;
   }
 
-  template <class T> static consteval auto wait_states() -> std::uint8_t {
+  template <class T>
+  static consteval auto wait_states() -> std::uint8_t {
     if constexpr (L.power == pllr_power::l5) {
       constexpr auto range = l5_range(T::hclk_hz);
       return detail::flash_ws(T::hclk_hz, range == 0   ? L.flash_high
@@ -142,15 +148,16 @@ template <pllr_limits L> struct pllr {
     }
   }
 
-  template <class T> static void apply(auto rcc, auto flash, auto pwr) {
-    using S = typename T::sysclk;
-    using R = root_t<S>;
-    using G = decltype(rcc);
+  template <class T>
+  static void apply(auto rcc, auto flash, auto pwr) {
+    using S                   = typename T::sysclk;
+    using R                   = root_t<S>;
+    using G                   = decltype(rcc);
     constexpr std::uint8_t sw = is_msi<S>   ? L.sw_msi
                                 : is_hsi<S> ? L.sw_hsi
                                 : is_hse<S> ? L.sw_hse
                                             : L.sw_pll;
-    constexpr bool boost =
+    constexpr bool         boost =
       L.power == pllr_power::boost and T::hclk_hz > L.boost_above;
     constexpr bool l5 = L.power == pllr_power::l5;
     // Above 80 MHz the switch goes through AHB /2 for 1 us (G4, L4+, L5).
@@ -185,17 +192,18 @@ template <pllr_limits L> struct pllr {
     if constexpr (is_hsi<R>) {
       start_hsi(rcc);
       if constexpr (L.hsi_div) {
-        set<"rcc", "cr">(rcc, value<"hsidiv">{log2_bits(R::div == 0 ? 1 : R::div, 7)});
+        set<"rcc", "cr">(
+          rcc, value<"hsidiv">{log2_bits(R::div == 0 ? 1 : R::div, 7)});
       }
     }
     if constexpr (is_hse<R>) {
       start_hse<R>(rcc);
     }
     if constexpr (is_pll<S>) {
-      using P = pll_traits<S>;
+      using P                = pll_traits<S>;
       constexpr unsigned src = is_msi<R> ? 1 : is_hsi<R> ? 2 : 3;
       constexpr unsigned mv = P::template get<m, 1>, nv = P::template get<n, 8>;
-      constexpr auto enc = [](unsigned v, unsigned width) {
+      constexpr auto     enc = [](unsigned v, unsigned width) {
         return width == 2 ? v / 2 - 1 : v - 1; // 2 bits: /2 /4 /6 /8
       };
       constexpr unsigned rw = bit_masks<G, "rcc", "pllcfgr", "pllr">.second;
@@ -235,7 +243,8 @@ template <pllr_limits L> struct pllr {
     }
   }
 
-  template <class T, unsigned Ahb, class G> static void set_dividers(G rcc) {
+  template <class T, unsigned Ahb, class G>
+  static void set_dividers(G rcc) {
     if constexpr (L.two_apb) {
       set<"rcc", "cfgr">(rcc, value<"hpre">{hpre_bits(Ahb)},
                          value<"ppre1">{ppre_bits(T::apb1_div)},

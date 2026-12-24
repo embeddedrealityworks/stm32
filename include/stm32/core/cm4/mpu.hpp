@@ -10,33 +10,36 @@
 namespace erworks::stm32::core::cm4::mpu {
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
-using type_tt = groov::reg<Name,
-                           std::uint32_t,
-                           static_cast<std::uintptr_t>(Baseaddress + Offset),
-                           common::access::ro,
-                           groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
-                           groov::field<"iregion", std::uint8_t, 23, 16>,
-                           groov::field<"dregion", std::uint8_t, 15, 8>,
-                           groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
-                           groov::field<"separate", common::bit_flag, 0, 0>>;
+using type_tt = groov::reg<
+  Name,
+  std::uint32_t,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
+  common::access::ro,
+  groov::field<"reserved1", std::uint8_t, 31, 24, common::access::ro>,
+  groov::field<"iregion", std::uint8_t, 23, 16>,
+  groov::field<"dregion", std::uint8_t, 15, 8>,
+  groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
+  groov::field<"separate", common::bit_flag, 0, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
-using ctrl_tt = groov::reg<Name,
-                           std::uint32_t,
-                           static_cast<std::uintptr_t>(Baseaddress + Offset),
-                           common::access::rw,
-                           groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
-                           groov::field<"privdefena", common::bit_enable, 2, 2>,
-                           groov::field<"hfnmiena", common::bit_enable, 1, 1>,
-                           groov::field<"enable", common::bit_enable, 0, 0>>;
+using ctrl_tt = groov::reg<
+  Name,
+  std::uint32_t,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
+  common::access::rw,
+  groov::field<"reserved0", std::uint32_t, 31, 3, common::access::ro>,
+  groov::field<"privdefena", common::bit_enable, 2, 2>,
+  groov::field<"hfnmiena", common::bit_enable, 1, 1>,
+  groov::field<"enable", common::bit_enable, 0, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
-using rnr_tt = groov::reg<Name,
-                          std::uint32_t,
-                          static_cast<std::uintptr_t>(Baseaddress + Offset),
-                          common::access::rw,
-                          groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
-                          groov::field<"region", std::uint8_t, 7, 0>>;
+using rnr_tt = groov::reg<
+  Name,
+  std::uint32_t,
+  static_cast<std::uintptr_t>(Baseaddress + Offset),
+  common::access::rw,
+  groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
+  groov::field<"region", std::uint8_t, 7, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using rbar_tt = groov::reg<Name,
@@ -48,21 +51,22 @@ using rbar_tt = groov::reg<Name,
                            groov::field<"region", std::uint8_t, 3, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
-using rasr_tt = groov::reg<Name,
-                           std::uint32_t,
-                           static_cast<std::uintptr_t>(Baseaddress + Offset),
-                           common::access::rw,
-                           groov::field<"attrs", std::uint16_t, 31, 16>,
-                           groov::field<"xn", common::bit_value, 28, 28>,
-                           groov::field<"ap", std::uint8_t, 26, 24>,
-                           groov::field<"tex", std::uint8_t, 21, 19>,
-                           groov::field<"s", common::bit_value, 18, 18>,
-                           groov::field<"c", common::bit_value, 17, 17>,
-                           groov::field<"b", common::bit_value, 16, 16>,
-                           groov::field<"srd", std::uint8_t, 15, 8>,
-                           groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
-                           groov::field<"size", std::uint8_t, 5, 1>,
-                           groov::field<"enable", common::bit_enable, 0, 0>>;
+using rasr_tt =
+  groov::reg<Name,
+             std::uint32_t,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
+             common::access::rw,
+             groov::field<"attrs", std::uint16_t, 31, 16>,
+             groov::field<"xn", common::bit_value, 28, 28>,
+             groov::field<"ap", std::uint8_t, 26, 24>,
+             groov::field<"tex", std::uint8_t, 21, 19>,
+             groov::field<"s", common::bit_value, 18, 18>,
+             groov::field<"c", common::bit_value, 17, 17>,
+             groov::field<"b", common::bit_value, 16, 16>,
+             groov::field<"srd", std::uint8_t, 15, 8>,
+             groov::field<"reserved0", std::uint8_t, 7, 6, common::access::ro>,
+             groov::field<"size", std::uint8_t, 5, 1>,
+             groov::field<"enable", common::bit_enable, 0, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using rbar_a1_tt = groov::reg<Name,

@@ -26,16 +26,15 @@ struct access {
 
 inline std::map<std::uintptr_t, std::uint32_t> regs; // unset reads as 0
 inline std::vector<access>                     log;
-inline std::map<std::uintptr_t, std::function<void(std::uint32_t &)>>
-  on_store;
+inline std::map<std::uintptr_t, std::function<void(std::uint32_t &)>> on_store;
 // After a load returns: read-to-clear flags (a data register clearing RXNE).
-inline std::map<std::uintptr_t, std::function<void(std::uint32_t &)>>
-  on_load;
+inline std::map<std::uintptr_t, std::function<void(std::uint32_t &)>> on_load;
 
 // A wait loop the mock never satisfies would grow the log without end.
 inline void logged(access a) {
   if (log.size() > 1'000'000) {
-    std::fputs("mock: over a million accesses, a wait loop never ends\n", stderr);
+    std::fputs("mock: over a million accesses, a wait loop never ends\n",
+               stderr);
     std::abort();
   }
   log.push_back(a);
@@ -95,13 +94,14 @@ constexpr auto address(Group, Path p) -> std::uintptr_t {
 // Every group the host tests and the code under test touch; any other group
 // keeps groov::mmio_bus and would write real addresses.
 namespace groov::test {
-using test_bus_list = make_test_bus_list<test_bus<"rcc", mock::bus<"rcc">>,
-                                         test_bus<"flash", mock::bus<"flash">>,
-                                         test_bus<"pwr", mock::bus<"pwr">>,
-                                         test_bus<"flash_ctrl", mock::bus<"flash_ctrl">>,
-                                         test_bus<"pwrc", mock::bus<"pwrc">>,
-                                         test_bus<"gpioa", mock::bus<"gpioa">>,
-                                         test_bus<"nvic", mock::bus<"nvic">>,
-                                         test_bus<"scb", mock::bus<"scb">>,
-                                         test_bus<"systick", mock::bus<"systick">>>;
+using test_bus_list =
+  make_test_bus_list<test_bus<"rcc", mock::bus<"rcc">>,
+                     test_bus<"flash", mock::bus<"flash">>,
+                     test_bus<"pwr", mock::bus<"pwr">>,
+                     test_bus<"flash_ctrl", mock::bus<"flash_ctrl">>,
+                     test_bus<"pwrc", mock::bus<"pwrc">>,
+                     test_bus<"gpioa", mock::bus<"gpioa">>,
+                     test_bus<"nvic", mock::bus<"nvic">>,
+                     test_bus<"scb", mock::bus<"scb">>,
+                     test_bus<"systick", mock::bus<"systick">>>;
 } // namespace groov::test

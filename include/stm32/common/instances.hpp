@@ -5,8 +5,9 @@
 /// family header lists every instance of every line of the family in one table;
 /// the configured line (config::stm32_mcu) picks each instance's group version.
 /// `mcu::usart2` is an empty handle: its Groov group, with every register and
-/// field, is built when the code first uses it, so unused instances cost nothing
-/// to compile. An instance the line lacks is a placeholder that fails if used.
+/// field, is built when the code first uses it, so unused instances cost
+/// nothing to compile. An instance the line lacks is a placeholder that fails
+/// if used.
 #include <stdx/ct_string.hpp>
 #include <stdx/type_traits.hpp>
 
@@ -73,8 +74,11 @@ template <stdx::ct_string Name,
           template <stdx::ct_string, std::uint32_t> class G>
 struct instance : detail::lazy_group<instance<Name, Base, G>> {
   static constexpr auto name = Name; ///< The group's name.
+
   /// The Groov group.
-  static constexpr auto group() { return G<Name, Base>{}; }
+  static constexpr auto group() {
+    return G<Name, Base>{};
+  }
 };
 
 /// One of the core's own blocks (systick, nvic...), as instance.
@@ -83,8 +87,11 @@ template <stdx::ct_string Name,
           template <std::uint32_t> class G>
 struct core_instance : detail::lazy_group<core_instance<Name, Base, G>> {
   static constexpr auto name = Name; ///< The group's name.
+
   /// The Groov group.
-  static constexpr auto group() { return G<Base>{}; }
+  static constexpr auto group() {
+    return G<Base>{};
+  }
 };
 
 namespace detail {
@@ -92,6 +99,7 @@ namespace detail {
   struct group_of {
     using type = T;
   };
+
   template <std::derived_from<handle> T>
   struct group_of<T> {
     using type = decltype(T::group());
@@ -201,10 +209,7 @@ template <auto const     &Members,
           stdx::ct_string Name,
           std::uint32_t   Base,
           template <stdx::ct_string, std::uint32_t> class... Gs>
-using member_t = typename detail::member_type<
-  Members[Row].version[Line],
-  Name,
-  Base,
-  Gs...>::type;
+using member_t = typename detail::
+  member_type<Members[Row].version[Line], Name, Base, Gs...>::type;
 /// @}
 } // namespace erworks::stm32

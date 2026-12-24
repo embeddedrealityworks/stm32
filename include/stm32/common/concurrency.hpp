@@ -1,7 +1,8 @@
 #pragma once
 
 /// @defgroup concurrency Critical sections
-/// Critical sections by masking interrupts, and the policy conc uses them through.
+/// Critical sections by masking interrupts, and the policy conc uses them
+/// through.
 #include <conc/concurrency.hpp>
 
 #include <concepts>
@@ -20,10 +21,12 @@ struct [[nodiscard]] critical_section {
   critical_section() {
     asm volatile("mrs %0, primask\n cpsid i" : "=r"(primask) : : "memory");
   }
+
   ~critical_section() {
     asm volatile("msr primask, %0" : : "r"(primask) : "memory");
   }
-  critical_section(critical_section const &) = delete;
+
+  critical_section(critical_section const &)                     = delete;
   auto operator=(critical_section const &) -> critical_section & = delete;
 
 private:
@@ -31,9 +34,10 @@ private:
 };
 
 struct concurrency_policy {
-  /// Single core, global interrupt switch: the tag (first template arg) is ignored.
+  /// Single core, global interrupt switch: the tag (first template arg) is
+  /// ignored.
   template <typename = void, std::invocable F, std::predicate... Pred>
-    requires(sizeof...(Pred) < 2)
+  requires(sizeof...(Pred) < 2)
   static auto call_in_critical_section(F &&f, Pred &&...pred)
     -> decltype(std::forward<F>(f)()) {
     while (true) {

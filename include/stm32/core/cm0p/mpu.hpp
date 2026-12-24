@@ -41,14 +41,15 @@ using rnr_tt = groov::reg<
   groov::field<"region", std::uint8_t, 7, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
-using rbar_tt = groov::reg<Name,
-                           std::uint32_t,
-                           static_cast<std::uintptr_t>(Baseaddress + Offset),
-                           common::access::rw,
-                           groov::field<"addr", std::uint32_t, 31, 8>,
-                           groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
-                           groov::field<"valid", common::bit_value, 4, 4>,
-                           groov::field<"region", std::uint8_t, 3, 0>>;
+using rbar_tt =
+  groov::reg<Name,
+             std::uint32_t,
+             static_cast<std::uintptr_t>(Baseaddress + Offset),
+             common::access::rw,
+             groov::field<"addr", std::uint32_t, 31, 8>,
+             groov::field<"reserved0", std::uint8_t, 7, 5, common::access::ro>,
+             groov::field<"valid", common::bit_value, 4, 4>,
+             groov::field<"region", std::uint8_t, 3, 0>>;
 
 template <stdx::ct_string Name, std::uint32_t Baseaddress, std::uint32_t Offset>
 using rasr_tt = groov::reg<

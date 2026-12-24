@@ -52,6 +52,7 @@ struct rebind<E, groov::group<Name, Bus, Rs...>> {
 
 // Instance (e.g. mcu::gpioa) on a bus expecting E.
 template <write E, auto const &Instance>
-constexpr auto on =
-  typename rebind<E, erworks::stm32::group_of_t<std::remove_cvref_t<decltype(Instance)>>>::type{};
+constexpr auto on = typename rebind<
+  E,
+  erworks::stm32::group_of_t<std::remove_cvref_t<decltype(Instance)>>>::type{};
 } // namespace expect
