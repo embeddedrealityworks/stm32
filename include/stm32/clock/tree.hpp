@@ -22,6 +22,7 @@
 
 #include <stdx/ct_string.hpp>
 
+#include <boost/mp11/algorithm.hpp>
 #include <boost/mp11/list.hpp>
 
 #include <array>
@@ -387,17 +388,25 @@ constexpr bool resolvable = [] {
   }
 }();
 
-/// A register by that name: a path can also end at a field ("keyr" is
-/// flash_keyr's only field on G4).
+/// The position of the register by that name among G's children, or none.
+/// Fields don't count, as they would in a groov path ("keyr" is flash_keyr's
+/// only field on G4, "test" both a register and a field of FDCAN's CCCR).
 template <class G, stdx::ct_string Name>
-constexpr bool is_reg = [] {
+constexpr std::size_t reg_index = [] {
   if constexpr (groov::containerlike<G>) {
-    constexpr auto i = index::find<G>(groov::path<Name>{});
-    return i != index::none and index::tree<G>[i].reg;
-  } else {
-    return false;
+    constexpr auto &t = index::tree<G>;
+    for (std::size_t c = 1, n = 0; c < t.size(); c += t[c].size, ++n) {
+      if (t[c].reg and t[c].name == std::string_view{Name}) {
+        return n;
+      }
+    }
   }
+  return index::none;
 }();
+
+/// G has a register by that name.
+template <class G, stdx::ct_string Name>
+constexpr bool is_reg = reg_index<G, Name> != index::none;
 
 /// Name, or where the SVD splits a register by mode its plain view:
 /// cr1_disabled / cr1_fifo_disabled (USART with FIFO off; same address).
@@ -428,6 +437,11 @@ constexpr auto digit = [] {
 
 template <class G, stdx::ct_string Periph, stdx::ct_string Reg>
 using reg_path = groov::path<reg_name<G, Periph, Reg>>;
+
+/// The register itself, also where a field elsewhere shares its name.
+template <class G, stdx::ct_string Periph, stdx::ct_string Reg>
+using reg_type = boost::mp11::mp_at_c<typename G::children_t,
+                                      reg_index<G, reg_name<G, Periph, Reg>>>;
 
 template <class G, stdx::ct_string Periph, stdx::ct_string Reg,
           stdx::ct_string Field>
@@ -487,7 +501,7 @@ constexpr auto bit_masks = [] {
 
 template <class G, stdx::ct_string Periph, stdx::ct_string Reg>
 constexpr std::uintptr_t reg_address = static_cast<std::uintptr_t>(
-  decltype(G::resolve(reg_path<G, Periph, Reg>{}))::address);
+  reg_type<G, Periph, Reg>::address);
 
 template <stdx::ct_string Field> struct value {
   std::uint32_t v;
@@ -537,7 +551,7 @@ void set_reg(G group, std::uint32_t v) {
 /// RCC) is more than a constant expression may take.
 template <class G, stdx::ct_string Periph, stdx::ct_string Reg>
 auto read_reg(G /*group*/) -> std::uint32_t {
-  using reg = decltype(G::resolve(reg_path<G, Periph, Reg>{}));
+  using reg = reg_type<G, Periph, Reg>;
   using T   = typename reg::type_t;
   auto r    = G::bus_t::template read<reg::name, static_cast<T>(~T{})>(
                 groov::get_address<reg>()) |

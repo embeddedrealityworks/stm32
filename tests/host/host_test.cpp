@@ -56,6 +56,16 @@ static_assert(index_agrees<gpioa_t, "moder"> and
 static_assert(reg_agrees<rcc_t, "cr"> and reg_agrees<rcc_t, "hsion"> and
               reg_agrees<gpioa_t, "moder"> and reg_agrees<gpioa_t, "nosuch">);
 
+// A register is found also where another register's field has its name, as
+// FDCAN's TEST and CCCR.TEST.
+using shadowed_t =
+  groov::group<"can", groov::mmio_bus<>,
+               groov::reg<"cccr", std::uint32_t, std::uintptr_t{0x18}, groov::w::replace, groov::field<"test", bool, 7, 7>>,
+               groov::reg<"test", std::uint32_t, std::uintptr_t{0x10}, groov::w::replace, groov::field<"lbck", bool, 4, 4>>>;
+static_assert(not groov::can_resolve<shadowed_t, groov::path<"test">>);
+static_assert(clk::reg_address<shadowed_t, "can", "test"> == 0x10);
+static_assert(clk::reg_address<shadowed_t, "can", "cccr"> == 0x18 and not clk::has_reg<shadowed_t, "can", "lbck">);
+
 // A field by SVD name (see clock::set), for reading the mock registers.
 template <class G, stdx::ct_string P, stdx::ct_string R, stdx::ct_string F>
 struct field {
