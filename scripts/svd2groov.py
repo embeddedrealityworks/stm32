@@ -989,9 +989,7 @@ def generate_family(family: str, mcus: list[MCUData], groups: GroupRegistry,
         versions[n] = sorted({e[1] for e in rows[n] if e})
         cols = ', '.join(f'{versions[n].index(e[1]) if e else -1:>4}' for e in rows[n])
         out.append(f'  {{{f"{chr(34)}{n}{chr(34)},":<22} {{{cols}}}}},')
-    out += ['}};', '', 'static_assert(all_words_match(members, line),',
-            '              "a stm32_peripherals word names no instance of this part");',
-            '} // namespace family', '']
+    out += ['}};', '', '} // namespace family', '']
 
     for row, n in enumerate(names):
         bases = [e[0] for e in rows[n] if e]
@@ -1013,9 +1011,9 @@ def generate_family(family: str, mcus: list[MCUData], groups: GroupRegistry,
                              else f'detail::absent<"{n}">{{}}' for c in cores)
             out.append(f'inline constexpr auto {n} = pick<family::core>({args});')
 
-    out += ['', '// One name across parts: the first candidate that is a real group.']
+    out += ['', '// One name across parts: the first candidate this part has.']
     for a, cands in aliases.items():
-        out.append(f'inline constexpr auto {a} = first_enabled<"{a}">'
+        out.append(f'inline constexpr auto {a} = first_present<"{a}">'
                    f'({", ".join(cands)});')
     missing = [n for n in DEFAULT_NAMES if n not in rows]
     if missing:

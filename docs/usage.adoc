@@ -18,7 +18,6 @@ project that uses this one as a subproject:
 ----
 [properties]
 stm32_mcu = 'STM32F411RETx'
-stm32_peripherals = ['usart2', 'tim2']
 stm32_sysclk_source = 'pll'
 stm32_pll_source = 'hsi'
 stm32_pll_n = 336
@@ -101,16 +100,11 @@ Meson also generates `<stm32/config.hpp>` from the properties: the part and memo
 as `inline constexpr` values in `erworks::stm32::config`. `<stm32/mcu.hpp>`
 includes the family header `<stm32/stm32<family>.hpp>`, which holds every line
 of the family in one table; `config::stm32_mcu` picks the line at compile time,
-and with it each instance's group version and base address. Only the instances
-named in `peripherals` (`can` stands for `can1`, `can2`...), plus RCC, FLASH,
-PWR, the debug unit, the ADC common block and the GPIO ports, are instantiated
-as `mcu::<name>`, which keeps compile time low. Any other instance is a
-placeholder that fails to compile when used, with `peripheral not in
-stm32_peripherals`, or `peripheral not on this part` when the line lacks it. A
-`peripherals` name the line does not have stops the build with `a
-stm32_peripherals word names no instance of this part`. Define
-`STM32_ALL_PERIPHERALS` to instantiate every peripheral on the line, at a much
-higher compile cost.
+and with it each instance's group version and base address. Every instance of
+the line is there as `mcu::<name>`. It is an empty handle: its registers and
+fields are compiled when the code first uses it, so an unused instance costs
+nothing. A placeholder stands for an instance that the line lacks; using it fails
+to compile with `peripheral not on this part`.
 
 This project has no linker script; stm32hal's takes `stm32_flash_origin`,
 `stm32_flash_kb`, `stm32_ram_origin`, `stm32_ram_kb` and `stm32_stack_size`

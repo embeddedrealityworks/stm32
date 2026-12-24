@@ -3,14 +3,15 @@
 /// @defgroup instances Instances
 /// Helpers for the generated family headers (`<stm32/stm32<family>.hpp>`). A
 /// family header lists every instance of every line of the family in one table;
-/// the configured line (config::stm32_mcu) picks each instance's group version,
-/// and the stm32_peripherals words (config::peripherals) which instances become
-/// real Groov groups. Absent and disabled instances are placeholders: they cost
-/// nothing to compile and fail if used.
+/// the configured line (config::stm32_mcu) picks each instance's group version.
+/// `mcu::usart2` is an empty handle: its Groov group, with every register and
+/// field, is built when the code first uses it, so unused instances cost nothing
+/// to compile. An instance the line lacks is a placeholder that fails if used.
 #include <stdx/ct_string.hpp>
 #include <stdx/type_traits.hpp>
 
 #include <array>
+#include <concepts>
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
@@ -28,16 +29,6 @@ namespace detail {
   struct placeholder {};
 
   template <stdx::ct_string Name>
-  struct disabled : placeholder {
-    template <typename... Ts>
-    constexpr auto operator()(Ts const &...) const {
-      static_assert(
-        stdx::always_false_v<Ts...>,
-        "peripheral not in stm32_peripherals (see <stm32/config.hpp>)");
-    }
-  };
-
-  template <stdx::ct_string Name>
   struct absent : placeholder {
     template <typename... Ts>
     constexpr auto operator()(Ts const &...) const {
@@ -49,63 +40,67 @@ namespace detail {
   template <typename T>
   inline constexpr bool is_placeholder = std::is_base_of_v<placeholder, T>;
 
-  /// Each word of a comma-separated list, in order.
-  template <typename F>
-  consteval auto any_word(std::string_view list, F f) -> bool {
-    while (not list.empty()) {
-      auto const comma = list.find(',');
-      if (f(list.substr(0, comma))) {
-        return true;
-      }
-      if (comma == std::string_view::npos) {
-        break;
-      }
-      list.remove_prefix(comma + 1);
-    }
-    return false;
-  }
+  struct handle {};
 
-  consteval auto is_digit(char c) -> bool {
-    return c >= '0' and c <= '9';
-  }
+  /// What a handle shares with its group. Self::group() has a deduced return
+  /// type, so nothing here forms the group before the first call.
+  template <typename Self>
+  struct lazy_group : handle {
+    template <typename P>
+    static constexpr auto resolve(P p) {
+      return decltype(Self::group())::resolve(p);
+    }
 
-  /// GPIO ports, the clock groups, the debug unit (SWO) and the ADC common block
-  /// are always real groups.
-  consteval auto always_on(std::string_view n) -> bool {
-    if (n.size() == 5 and n.starts_with("gpio")) {
-      return true;
+    template <typename... Ps>
+    constexpr auto operator()(Ps const &...ps) const {
+      return Self::group()(ps...);
     }
-    for (std::string_view a :
-         {"rcc", "flash", "pwr", "flash_ctrl", "pwrc", "dbg", "dbgmcu",
-          "adc_common", "c_adc", "adc1_2", "adc12_common", "adc123_common",
-          "adcc", "adc12"}) {
-      if (n == a) {
-        return true;
-      }
-    }
-    return false;
-  }
 
-  /// A stm32_peripherals word the part has no instance of stands for its
-  /// numbered or split instances: can -> can1, can2; otg_fs -> otg_fs_device...
-  /// Not a secure alias (_s, _ns), and tim1 does not take tim15.
-  consteval auto expands(std::string_view w, std::string_view n) -> bool {
-    if (w.empty() or n == w or not n.starts_with(w)) {
-      return false;
+  private:
+    template <typename P>
+    friend constexpr auto operator/(Self, P const &p) {
+      return Self::group() / p;
     }
-    auto rest = n.substr(w.size());
-    if (not is_digit(w.back())) {
-      while (not rest.empty() and is_digit(rest.front())) {
-        rest.remove_prefix(1);
-      }
-      while (not rest.empty() and is_digit(rest.back())) {
-        rest.remove_suffix(1);
-      }
-    }
-    return rest.empty() or
-           (rest.starts_with('_') and rest != "_s" and rest != "_ns");
-  }
+  };
 } // namespace detail
+
+/// An instance of a part: `mcu::usart2("cr1.ue"_f = 1)` as on its Groov group.
+/// @tparam Name the group's name.
+/// @tparam Base the base address.
+/// @tparam G the group version, from the generated peripherals.
+template <stdx::ct_string Name,
+          std::uint32_t   Base,
+          template <stdx::ct_string, std::uint32_t> class G>
+struct instance : detail::lazy_group<instance<Name, Base, G>> {
+  static constexpr auto name = Name; ///< The group's name.
+  /// The Groov group.
+  static constexpr auto group() { return G<Name, Base>{}; }
+};
+
+/// One of the core's own blocks (systick, nvic...), as instance.
+template <stdx::ct_string Name,
+          std::uint32_t   Base,
+          template <std::uint32_t> class G>
+struct core_instance : detail::lazy_group<core_instance<Name, Base, G>> {
+  static constexpr auto name = Name; ///< The group's name.
+  /// The Groov group.
+  static constexpr auto group() { return G<Base>{}; }
+};
+
+namespace detail {
+  template <typename T>
+  struct group_of {
+    using type = T;
+  };
+  template <std::derived_from<handle> T>
+  struct group_of<T> {
+    using type = decltype(T::group());
+  };
+} // namespace detail
+
+/// The Groov group behind a handle; any other type is itself.
+template <typename T>
+using group_of_t = typename detail::group_of<T>::type;
 
 /// One row of a family table: the instance's group version on each line of the
 /// family (an index into its member_t's groups), -1 where the line lacks it.
@@ -139,57 +134,6 @@ consteval auto has(std::array<member<L>, N> const &members,
   return false;
 }
 
-/// Whether instance n of the line is a real group. A test can name its own
-/// instances (`#define STM32_ENABLED_INSTANCES "rcc,gpioa"`) or take all of them
-/// (STM32_ALL_PERIPHERALS).
-template <std::size_t L, std::size_t N>
-consteval auto
-  requested([[maybe_unused]] std::array<member<L>, N> const &members,
-            [[maybe_unused]] std::size_t                     line,
-            [[maybe_unused]] std::string_view                n) -> bool {
-#if defined(STM32_ENABLED_INSTANCES)
-  return detail::any_word(STM32_ENABLED_INSTANCES, [&](std::string_view w) {
-    return w == n;
-  });
-#elif defined(STM32_ALL_PERIPHERALS)
-  return true;
-#else
-  if (detail::always_on(n)) {
-    return true;
-  }
-  // A secure alias follows its instance: usart1_s with usart1.
-  if (n.ends_with("_s") and has(members, line, n.substr(0, n.size() - 2)) and
-      requested(members, line, n.substr(0, n.size() - 2))) {
-    return true;
-  }
-  return detail::any_word(config::peripherals, [&](std::string_view w) {
-    return w == n or (detail::expands(w, n) and not has(members, line, w));
-  });
-#endif
-}
-
-/// Whether every stm32_peripherals word names an instance of the line.
-template <std::size_t L, std::size_t N>
-consteval auto
-  all_words_match([[maybe_unused]] std::array<member<L>, N> const &members,
-                  [[maybe_unused]] std::size_t line) -> bool {
-#if defined(STM32_ENABLED_INSTANCES) || defined(STM32_ALL_PERIPHERALS)
-  return true;
-#else
-  return not detail::any_word(config::peripherals, [&](std::string_view w) {
-    if (has(members, line, w)) {
-      return false;
-    }
-    for (auto const &m : members) {
-      if (m.version[line] >= 0 and detail::expands(w, m.name)) {
-        return false;
-      }
-    }
-    return true;
-  });
-#endif
-}
-
 /// The I-th value: a line's base address, or a line's core.
 template <std::size_t I, typename T, std::size_t N>
 consteval auto at(T const (&values)[N]) -> T {
@@ -201,16 +145,16 @@ consteval auto pick(Ts... ts) {
   return std::get<I>(std::tuple{ts...});
 }
 
-/// The first argument that is a real group, or a disabled Alias.
+/// The first argument that is on this part, or an absent Alias.
 template <stdx::ct_string Alias>
-consteval auto first_enabled() {
-  return detail::disabled<Alias>{};
+consteval auto first_present() {
+  return detail::absent<Alias>{};
 }
 
 template <stdx::ct_string Alias, typename T, typename... Ts>
-consteval auto first_enabled(T t, Ts... ts) {
+consteval auto first_present(T t, Ts... ts) {
   if constexpr (detail::is_placeholder<T>) {
-    return first_enabled<Alias>(ts...);
+    return first_present<Alias>(ts...);
   } else {
     return t;
   }
@@ -232,15 +176,12 @@ namespace detail {
     using apply = G<Name, Base>;
   };
 
-  /// Only the chosen version's alias is applied, so a placeholder (and the other
-  /// versions) never form or constraint-check a groov::group type.
   template <int             V,
-            bool            On,
             stdx::ct_string Name,
             std::uint32_t   Base,
             template <stdx::ct_string, std::uint32_t> class... Gs>
   struct member_type {
-    using type = typename nth<V, Gs...>::template apply<Name, Base>;
+    using type = instance<Name, Base, nth<V, Gs...>::template apply>;
   };
 
   template <int             V,
@@ -248,16 +189,8 @@ namespace detail {
             std::uint32_t   Base,
             template <stdx::ct_string, std::uint32_t> class... Gs>
   requires(V < 0)
-  struct member_type<V, true, Name, Base, Gs...> {
+  struct member_type<V, Name, Base, Gs...> {
     using type = absent<Name>;
-  };
-
-  template <int             V,
-            stdx::ct_string Name,
-            std::uint32_t   Base,
-            template <stdx::ct_string, std::uint32_t> class... Gs>
-  struct member_type<V, false, Name, Base, Gs...> {
-    using type = std::conditional_t<(V < 0), absent<Name>, disabled<Name>>;
   };
 } // namespace detail
 
@@ -270,7 +203,6 @@ template <auto const     &Members,
           template <stdx::ct_string, std::uint32_t> class... Gs>
 using member_t = typename detail::member_type<
   Members[Row].version[Line],
-  requested(Members, Line, static_cast<std::string_view>(Name)),
   Name,
   Base,
   Gs...>::type;

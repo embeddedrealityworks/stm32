@@ -34,6 +34,10 @@ if mcu == ''
     error('Set stm32_mcu in a cross file [properties], e.g. stm32_mcu = \'STM32F411RETx\'')
 endif
 
+if meson.get_external_property('stm32_peripherals', []) != []
+    error('Remove stm32_peripherals from the cross file: every instance of the part is available now')
+endif
+
 python3 = import('python').find_installation('python3') # tests only
 fs = import('fs')
 
@@ -91,9 +95,6 @@ part = {
     'mcu_family': family,
     'mcu_line': line,
     'stm32_mcu': stem,
-    # Instances that become real groups besides the always-on ones; expanded
-    # (can -> can1, can2) and checked by the family header.
-    'peripherals': ','.join(meson.get_external_property('stm32_peripherals', [])),
 }
 
 # conc/atomic.hpp includes this header at its end, so the Armv6-M atomic policy

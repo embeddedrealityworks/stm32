@@ -3,6 +3,8 @@
 // Compile-time write check: a Groov bus that static_asserts the masks of its
 // writes against E. Building the test is the test.
 
+#include <stm32/common/instances.hpp>
+
 #include <async/just.hpp>
 #include <groov/groov.hpp>
 
@@ -51,5 +53,5 @@ struct rebind<E, groov::group<Name, Bus, Rs...>> {
 // Instance (e.g. mcu::gpioa) on a bus expecting E.
 template <write E, auto const &Instance>
 constexpr auto on =
-  typename rebind<E, std::remove_cvref_t<decltype(Instance)>>::type{};
+  typename rebind<E, erworks::stm32::group_of_t<std::remove_cvref_t<decltype(Instance)>>>::type{};
 } // namespace expect

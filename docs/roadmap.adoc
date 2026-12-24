@@ -166,7 +166,7 @@ now get a `value` field (see milestone 3).
 |SVD audit
 
 |Scaling
-|Including `mcu.hpp` with `STM32_ALL_PERIPHERALS` instantiates every group on the part, so a single source file can
+|Instantiating every group of a part (before the lazy handles of `common/instances.hpp`: including `mcu.hpp`) could
 need 775 s and 6.8 GB on LLVM (`stm32n657`). GFXMMU's 2,048-register
 LUT, instantiated twice on parts with a secure alias, causes most of this, but not
 all of it: `stm32h5f5` has none and still needs 136 s and 3.4 GB.
@@ -245,14 +245,13 @@ The cost is the instances: naming a `groov::group` checks its constraints, which
 instantiates every register and its bus senders, and register types include the
 base address, so every instance pays in full. GFXMMU's LUT is about half of it.
 Instances stay in the family header, each a `member_t` that reads the
-meson-generated `<stm32/config.hpp>`: only the instances the `.ioc` configures
-on the configured line, plus RCC, FLASH, PWR and GPIO, form their group type
-(`common/instances.hpp`); the others never apply their group alias. One header
+meson-generated `<stm32/config.hpp>` for the line. It is an empty handle that
+forms its group type on first use (`common/instances.hpp`), so an unused instance
+never applies its group alias. Core blocks (`systick`, `nvic`...) work the same. One header
 for all lines of a family costs 0.2 to 0.8 s and 35 to 105 MB more per TU than
 the per-line headers did (F411, H743, H745 cm4, H563), for parsing every
-peripheral type of the family. `stm32n657` with six enabled compiles in 4.6 s and
-0.76 GB; the F103 test part in 1.7 s instead of 4.9 s. `STM32_ALL_PERIPHERALS`
-enables all, as `check-headers.py` does. (Instances in per-type headers, built in
+peripheral type of the family. Including `mcu.hpp`
+takes 1.4 s on F407 and 2.2 s on H563. (Instances in per-type headers, built in
 `56836177`, were reverted to keep them in one place.)
 C++20 modules were tried on F103 and rejected for now: building the module costs
 as much as the aggregate, and the header-only Groov, stdx and async libraries

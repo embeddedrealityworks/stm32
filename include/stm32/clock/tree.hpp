@@ -15,7 +15,6 @@
 /// limits; apply() raises the voltage scale and flash wait states, starts the
 /// oscillators and the PLL, sets the bus dividers and switches SYSCLK. It runs
 /// once from reset, so nothing is ever lowered or switched back.
-#include <async/just.hpp>
 #include <async/sync_wait.hpp>
 #include <groov/groov.hpp>
 #include <stm32/common/instances.hpp>
@@ -27,11 +26,11 @@
 
 #include <array>
 #include <bit>
+#include <concepts>
 #include <cstddef>
 #include <cstdint>
 #include <span>
 #include <string_view>
-#include <tuple>
 #include <type_traits>
 #include <utility>
 
@@ -340,9 +339,10 @@ template <class... Ts> struct kids<boost::mp11::mp_list<Ts...>> {
 /// The group's tree, depth first: node 0 is the group.
 template <class G>
 constexpr auto tree = [] {
-  std::array<node, subtree<G>::size> t{};
-  std::size_t                        i = 0;
-  subtree<G>::fill(t.data(), i);
+  using root = subtree<group_of_t<G>>;
+  std::array<node, root::size> t{};
+  std::size_t                  i = 0;
+  root::fill(t.data(), i);
   return t;
 }();
 
@@ -377,11 +377,15 @@ constexpr std::size_t find(groov::path<Ps...>) {
   /// @}
 } // namespace index
 
+/// A group or a handle to one, not a placeholder.
+template <class G>
+constexpr bool has_registers = groov::containerlike<G> or std::derived_from<G, stm32::detail::handle>;
+
 /// groov::can_resolve<G, Path>, through the index for a group (a disabled
 /// instance or clock::none resolves nothing).
 template <class G, class Path>
 constexpr bool resolvable = [] {
-  if constexpr (groov::containerlike<G>) {
+  if constexpr (has_registers<G>) {
     return index::find<G>(Path{}) != index::none;
   } else {
     return groov::can_resolve<G, Path>;
@@ -393,7 +397,7 @@ constexpr bool resolvable = [] {
 /// only field on G4, "test" both a register and a field of FDCAN's CCCR).
 template <class G, stdx::ct_string Name>
 constexpr std::size_t reg_index = [] {
-  if constexpr (groov::containerlike<G>) {
+  if constexpr (has_registers<G>) {
     constexpr auto &t = index::tree<G>;
     for (std::size_t c = 1, n = 0; c < t.size(); c += t[c].size, ++n) {
       if (t[c].reg and t[c].name == std::string_view{Name}) {
@@ -440,8 +444,41 @@ using reg_path = groov::path<reg_name<G, Periph, Reg>>;
 
 /// The register itself, also where a field elsewhere shares its name.
 template <class G, stdx::ct_string Periph, stdx::ct_string Reg>
-using reg_type = boost::mp11::mp_at_c<typename G::children_t,
+using reg_type = boost::mp11::mp_at_c<typename group_of_t<G>::children_t,
                                       reg_index<G, reg_name<G, Periph, Reg>>>;
+
+/// What a write needs to know of each field of register R.
+struct field_info {
+  std::string_view name;
+  std::uint32_t    mask;
+  std::uint32_t    id_mask;    ///< Bits that some value leaves unchanged,
+  std::uint32_t    id_value;   ///< and that value (write-1-to-clear flags: 0).
+  bool             read_only;
+  bool             write_only; ///< Without such a value: no write can spare it.
+};
+template <class R>
+constexpr auto field_table = []<class... Fs>(boost::mp11::mp_list<Fs...>) {
+  using T = typename R::type_t;
+  return std::array<field_info, sizeof...(Fs)>{
+    field_info{std::string_view{Fs::name}, Fs::template mask<T>,
+               Fs::template identity_mask<T>, Fs::template identity_value<T>,
+               groov::read_only_write_function<typename Fs::write_fn_t>,
+               groov::write_only_write_function<typename Fs::write_fn_t> and
+                 not groov::identity_write_function<typename Fs::write_fn_t>}...};
+}(typename R::children_t{});
+
+template <class R, stdx::ct_string Field>
+constexpr std::size_t field_index = [] {
+  std::size_t i = 0;
+  while (field_table<R>[i].name != std::string_view{Field}) {
+    ++i;
+  }
+  return i;
+}();
+
+/// Register R's field by that name.
+template <class R, stdx::ct_string Field>
+using field_type = boost::mp11::mp_at_c<typename R::children_t, field_index<R, Field>>;
 
 template <class G, stdx::ct_string Periph, stdx::ct_string Reg,
           stdx::ct_string Field>
@@ -481,8 +518,8 @@ constexpr auto bit_masks = [] {
   std::array<std::uint32_t, 32> out{};
   unsigned                      w = 0;
   if constexpr (resolvable<G, field_path<G, Periph, Reg, Field>>) {
-    constexpr auto mask = decltype(G::resolve(
-      field_path<G, Periph, Reg, Field>{}))::template mask<std::uint32_t>;
+    constexpr auto mask =
+      field_type<reg_type<G, Periph, Reg>, Field>::template mask<std::uint32_t>;
     for (unsigned b = 0; b < 32; ++b) {
       if ((mask >> b & 1u) != 0) {
         out[w++] = 1u << b;
@@ -490,7 +527,7 @@ constexpr auto bit_masks = [] {
     }
   } else {
     [&]<unsigned... I>(std::integer_sequence<unsigned, I...>) {
-      ((out[w++] = decltype(G::resolve(bit_path<G, Periph, Reg, Field, I>{}))::
+      ((out[w++] = field_type<reg_type<G, Periph, Reg>, Field + digit<I>>::
          template mask<std::uint32_t>),
        ...);
     }(std::make_integer_sequence<unsigned,
@@ -507,43 +544,89 @@ template <stdx::ct_string Field> struct value {
   std::uint32_t v;
 };
 
-/// One field's write specs: the field itself, or each of its bits.
+/// Field in v and its bits in mask: the field itself, or each of its bits.
 template <class G, stdx::ct_string Periph, stdx::ct_string Reg,
           stdx::ct_string Field>
-constexpr auto specs(std::uint32_t v) {
-  using path = field_path<G, Periph, Reg, Field>;
-  if constexpr (resolvable<G, path>) {
-    using type = typename decltype(G::resolve(path{}))::type_t;
-    return std::tuple{path{} = static_cast<type>(v)};
-  } else {
-    constexpr unsigned w = split_width<G, Periph, Reg, Field>;
-    static_assert(w != 0, "clock: no such register field on this part");
-    return [&]<unsigned... I>(std::integer_sequence<unsigned, I...>) {
-      return std::tuple{(bit_path<G, Periph, Reg, Field, I>{} =
-                           static_cast<typename decltype(G::resolve(
-                             bit_path<G, Periph, Reg, Field, I>{}))::type_t>(
-                             (v >> I) & 1u))...};
-    }(std::make_integer_sequence<unsigned, w>{});
+struct place {
+  using reg = reg_type<G, Periph, Reg>;
+  using T   = typename reg::type_t;
+
+  static constexpr bool     whole = resolvable<G, field_path<G, Periph, Reg, Field>>;
+  static constexpr unsigned width = whole ? 0 : split_width<G, Periph, Reg, Field>;
+  static_assert(whole or width != 0, "clock: no such register field on this part");
+
+  static constexpr void insert(T &v, std::uint32_t x) {
+    if constexpr (whole) {
+      using field = field_type<reg, Field>;
+      field::insert(v, static_cast<typename field::type_t>(x));
+    } else {
+      [&]<unsigned... I>(std::integer_sequence<unsigned, I...>) {
+        (field_type<reg, Field + digit<I>>::insert(
+           v, static_cast<typename field_type<reg, Field + digit<I>>::type_t>((x >> I) & 1U)),
+         ...);
+      }(std::make_integer_sequence<unsigned, width>{});
+    }
   }
-}
+  static constexpr T mask = [] {
+    if constexpr (whole) {
+      return field_type<reg, Field>::template mask<T>;
+    } else {
+      return []<unsigned... I>(std::integer_sequence<unsigned, I...>) {
+        return static_cast<T>((field_type<reg, Field + digit<I>>::template mask<T> | ...));
+      }(std::make_integer_sequence<unsigned, width>{});
+    }
+  }();
+};
 
-inline void write_now(auto group, auto... specs) {
-  async::just(group(specs...)) | groov::sync_write();
-}
-
-/// Writes fields of one register in one read-modify-write:
+/// Writes fields of one register in one read-modify-write (none where the other
+/// fields can be spared without a read):
 ///   set<"rcc", "cfgr">(rcc, value<"hpre">{8}, value<"ppre1">{4});
+/// It is groov::write, with the masks from field_table instead of type lists: a
+/// fraction of the compile time.
 template <stdx::ct_string Periph, stdx::ct_string Reg, class G,
           stdx::ct_string... Fs>
-void set(G group, value<Fs>... vs) {
-  std::apply([&](auto... s) { write_now(group, s...); },
-             std::tuple_cat(specs<G, Periph, Reg, Fs>(vs.v)...));
+void set(G /*group*/, value<Fs>... vs) {
+  using reg = reg_type<G, Periph, Reg>;
+  using bus = typename group_of_t<G>::bus_t;
+  using T   = typename reg::type_t;
+
+  constexpr T    mask    = (place<G, Periph, Reg, Fs>::mask | ...);
+  constexpr T    touched = groov::transform_mask<bus>(mask);
+  constexpr auto others  = [] {
+    struct {
+      T    id_mask = reg::unused_mask, id_value = reg::unused_identity_value;
+      bool writable = true, spared = true;
+    } r;
+    for (auto const &f : field_table<reg>) {
+      if ((f.mask & mask) != 0) {
+        r.writable = r.writable and not f.read_only;
+      } else {
+        r.id_mask  = static_cast<T>(r.id_mask | f.id_mask);
+        r.id_value = static_cast<T>(r.id_value | f.id_value);
+        r.spared   = r.spared and not(f.write_only and (f.mask & touched) != 0);
+      }
+    }
+    return r;
+  }();
+  static_assert(others.writable, "clock: write to a read-only field");
+  static_assert(others.spared, "clock: write would read back a write-only field");
+
+  T v{};
+  (place<G, Periph, Reg, Fs>::insert(v, vs.v), ...);
+  static_cast<void>(
+    groov::detail::write<reg, bus, mask, others.id_mask, others.id_value>(v) |
+    async::sync_wait());
 }
 
 /// Writes a whole register.
 template <stdx::ct_string Periph, stdx::ct_string Reg, class G>
-void set_reg(G group, std::uint32_t v) {
-  write_now(group, reg_path<G, Periph, Reg>{} = v);
+void set_reg(G /*group*/, std::uint32_t v) {
+  using reg = reg_type<G, Periph, Reg>;
+  using T   = typename reg::type_t;
+  static_cast<void>(
+    groov::detail::write<reg, typename group_of_t<G>::bus_t,
+                         static_cast<T>(~T{}), T{}, T{}>(static_cast<T>(v)) |
+    async::sync_wait());
 }
 
 /// One whole-register read straight from the group's bus: groov::sync_read's
@@ -553,31 +636,31 @@ template <class G, stdx::ct_string Periph, stdx::ct_string Reg>
 auto read_reg(G /*group*/) -> std::uint32_t {
   using reg = reg_type<G, Periph, Reg>;
   using T   = typename reg::type_t;
-  auto r    = G::bus_t::template read<reg::name, static_cast<T>(~T{})>(
+  auto r    = group_of_t<G>::bus_t::template read<reg::name, static_cast<T>(~T{})>(
                 groov::get_address<reg>()) |
               async::sync_wait();
   return static_cast<std::uint32_t>(stdx::get<0>(*r));
 }
 
-/// The bits of field Path in a value of its register.
-template <class G, class Path>
+/// The bits of Field in a value of its register R.
+template <class R, stdx::ct_string Field>
 constexpr auto field_of(std::uint32_t v) -> std::uint32_t {
-  constexpr std::uint32_t mask = decltype(G::resolve(Path{}))::template mask<std::uint32_t>;
+  constexpr std::uint32_t mask = field_type<R, Field>::template mask<std::uint32_t>;
   return (v & mask) >> std::countr_zero(mask);
 }
 
 template <stdx::ct_string Periph, stdx::ct_string Reg, stdx::ct_string Field,
           class G>
 auto read(G group) -> std::uint32_t {
-  using path           = field_path<G, Periph, Reg, Field>;
+  using reg             = reg_type<G, Periph, Reg>;
   std::uint32_t const v = read_reg<G, Periph, Reg>(group);
-  if constexpr (resolvable<G, path>) {
-    return field_of<G, path>(v);
+  if constexpr (resolvable<G, field_path<G, Periph, Reg, Field>>) {
+    return field_of<reg, Field>(v);
   } else {
     constexpr unsigned w = split_width<G, Periph, Reg, Field>;
     static_assert(w != 0, "clock: no such register field on this part");
     return [&]<unsigned... I>(std::integer_sequence<unsigned, I...>) {
-      return ((field_of<G, bit_path<G, Periph, Reg, Field, I>>(v) << I) | ...);
+      return ((field_of<reg, Field + digit<I>>(v) << I) | ...);
     }(std::make_integer_sequence<unsigned, w>{});
   }
 }

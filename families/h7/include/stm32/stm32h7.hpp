@@ -311,8 +311,6 @@ inline constexpr std::array<member<23>, 188> members{{
   {"xspim1",              {  -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,    0,    0}},
 }};
 
-static_assert(all_words_match(members, line),
-              "a stm32_peripherals word names no instance of this part");
 } // namespace family
 
 inline constexpr auto adc1 = member_t<family::members, family::line, 0, "adc1", 0x4002'2000, peripherals::adc_v0_t, peripherals::adc_v4_t, peripherals::adc_v5_t, peripherals::adc_v6_t, peripherals::adc_v8_t, peripherals::adc_v9_t>{};
@@ -515,14 +513,14 @@ inline constexpr auto scb = pick<at<family::line>({1, 1, 1, 1, 1, 1, 1, 1, 0, 1,
 inline constexpr auto systick = pick<at<family::line>({1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1})>(cores::cm4::systick, cores::cm7::systick);
 inline constexpr auto tpiu = pick<at<family::line>({1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1})>(cores::cm4::tpiu, cores::cm7::tpiu);
 
-// One name across parts: the first candidate that is a real group.
-inline constexpr auto debug = first_enabled<"debug">(dbgmcu);
-inline constexpr auto adc_common = first_enabled<"adc_common">(adc12_common);
-inline constexpr auto exticr = first_enabled<"exticr">(syscfg, sbs);
-inline constexpr auto dma_mux = first_enabled<"dma_mux">(dmamux1);
-inline constexpr auto dma_mux2 = first_enabled<"dma_mux2">(dmamux2);
-inline constexpr auto clock_flash = first_enabled<"clock_flash">(flash);
-inline constexpr auto clock_pwr = first_enabled<"clock_pwr">(pwr);
+// One name across parts: the first candidate this part has.
+inline constexpr auto debug = first_present<"debug">(dbgmcu);
+inline constexpr auto adc_common = first_present<"adc_common">(adc12_common);
+inline constexpr auto exticr = first_present<"exticr">(syscfg, sbs);
+inline constexpr auto dma_mux = first_present<"dma_mux">(dmamux1);
+inline constexpr auto dma_mux2 = first_present<"dma_mux2">(dmamux2);
+inline constexpr auto clock_flash = first_present<"clock_flash">(flash);
+inline constexpr auto clock_pwr = first_present<"clock_pwr">(pwr);
 
 // Instances the HAL names that no line of the family has.
 inline constexpr detail::absent<"bkp"> bkp{};

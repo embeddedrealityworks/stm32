@@ -254,7 +254,7 @@ assert rows['usart1'].endswith('{   1,    0}},'), rows['usart1']
 assert "at<family::line>({0x4001'3c00u, 0x4001'3800u})" in header
 assert 'auto gpioa = member_t<family::members, family::line, 1, "gpioa", 0x4001\'0800' in header
 assert 'inline constexpr auto scb = cores::cm3::scb;' in header
-assert 'inline constexpr auto exticr = first_enabled<"exticr">();' in header
+assert 'inline constexpr auto exticr = first_present<"exticr">();' in header
 assert 'inline constexpr detail::absent<"bkp"> bkp{};' in header
 
 print('svd2groov: ok')

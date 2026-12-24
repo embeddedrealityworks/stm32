@@ -4,8 +4,8 @@
 
 /// @defgroup config Configuration
 /// The stm32_* cross file properties.
-/// config::stm32_mcu picks the line in the family header; config::peripherals
-/// names the instances it makes real groups (common/instances.hpp).
+/// config::stm32_mcu picks the line in the family header
+/// (common/instances.hpp).
 #include <string_view>
 
 namespace erworks::stm32::config {

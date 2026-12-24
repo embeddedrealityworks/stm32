@@ -66,6 +66,28 @@ static_assert(not groov::can_resolve<shadowed_t, groov::path<"test">>);
 static_assert(clk::reg_address<shadowed_t, "can", "test"> == 0x10);
 static_assert(clk::reg_address<shadowed_t, "can", "cccr"> == 0x18 and not clk::has_reg<shadowed_t, "can", "lbck">);
 
+// Every kind of field a write has to spare: read-write, flags cleared by 1 and by
+// 0, read-only, and one split into bits. On the mock bus by its name.
+using mixed_t = groov::group<
+  "rcc", groov::mmio_bus<>,
+  groov::reg<"r", std::uint32_t, std::uintptr_t{0x20}, groov::w::replace,
+             groov::field<"mode", std::uint8_t, 2, 0>, groov::field<"on", bool, 3, 3>,
+             groov::field<"done", bool, 4, 4, groov::w::one_to_clear>,
+             groov::field<"err", bool, 5, 5, groov::w::zero_to_clear>,
+             groov::field<"busy", bool, 6, 6, groov::read_only<groov::w::ignore>>,
+             groov::field<"div0", bool, 8, 8>, groov::field<"div1", bool, 12, 12>>,
+  groov::reg<"f", std::uint32_t, std::uintptr_t{0x24}, groov::w::replace,
+             groov::field<"done", bool, 0, 0, groov::w::one_to_clear>,
+             groov::field<"rest", std::uint32_t, 31, 1, groov::read_only<groov::w::ignore>>>>;
+
+// The bus accesses of f() on a register that reads 0xFFFF.
+auto accesses(auto f) -> std::vector<mock::access> {
+  mock::reset();
+  mock::regs[0x20] = mock::regs[0x24] = 0xFFFF;
+  f();
+  return mock::log;
+}
+
 // A field by SVD name (see clock::set), for reading the mock registers.
 template <class G, stdx::ct_string P, stdx::ct_string R, stdx::ct_string F>
 struct field {
@@ -235,6 +257,19 @@ template <class F> void before_switch(std::size_t to_sw, char const *what) {
 } // namespace
 
 auto main() -> int {
+  "clock::set writes what groov writes"_test = [] {
+    static constexpr mixed_t g{};
+    expect(accesses([] { clk::set<"rcc", "r">(g, clk::value<"mode">{5}); }) ==
+           accesses([] { write_now(g("r.mode"_f = std::uint8_t{5})); }));
+    expect(accesses([] { clk::set<"rcc", "r">(g, clk::value<"on">{0}, clk::value<"done">{1}); }) ==
+           accesses([] { write_now(g("r.on"_f = false, "r.done"_f = true)); }));
+    expect(accesses([] { clk::set<"rcc", "r">(g, clk::value<"div">{2}); }) ==
+           accesses([] { write_now(g("r.div0"_f = false, "r.div1"_f = true)); }));
+    auto const flag = accesses([] { clk::set<"rcc", "f">(g, clk::value<"done">{1}); });
+    expect(flag == accesses([] { write_now(g("f.done"_f = true)); }));
+    expect(flag.size() == 1U); // no read back: the other bits can be spared
+  };
+
   auto const iser0 = mock::address(mcu::nvic, "iser0"_r);
   auto const ipr7  = mock::address(mcu::nvic, "ipr7"_r);
 

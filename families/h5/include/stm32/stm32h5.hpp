@@ -474,8 +474,6 @@ inline constexpr std::array<member<10>, 380> members{{
   {"wwdg_s",              {  -1,    0,    0,   -1,   -1,   -1,    0,    0,    0,    0}},
 }};
 
-static_assert(all_words_match(members, line),
-              "a stm32_peripherals word names no instance of this part");
 } // namespace family
 
 inline constexpr auto adc = member_t<family::members, family::line, 0, "adc", 0x4202'8000, peripherals::adc_v0_t, peripherals::adc_v1_t, peripherals::adc_v3_t>{};
@@ -871,14 +869,14 @@ inline constexpr auto sau = cores::cm33::sau;
 inline constexpr auto scb = cores::cm33::scb;
 inline constexpr auto systick = cores::cm33::systick;
 
-// One name across parts: the first candidate that is a real group.
-inline constexpr auto debug = first_enabled<"debug">(dbgmcu);
-inline constexpr auto adc_common = first_enabled<"adc_common">(adcc);
-inline constexpr auto exticr = first_enabled<"exticr">(sbs);
-inline constexpr auto dma_mux = first_enabled<"dma_mux">();
-inline constexpr auto dma_mux2 = first_enabled<"dma_mux2">();
-inline constexpr auto clock_flash = first_enabled<"clock_flash">(flash);
-inline constexpr auto clock_pwr = first_enabled<"clock_pwr">(pwr);
+// One name across parts: the first candidate this part has.
+inline constexpr auto debug = first_present<"debug">(dbgmcu);
+inline constexpr auto adc_common = first_present<"adc_common">(adcc);
+inline constexpr auto exticr = first_present<"exticr">(sbs);
+inline constexpr auto dma_mux = first_present<"dma_mux">();
+inline constexpr auto dma_mux2 = first_present<"dma_mux2">();
+inline constexpr auto clock_flash = first_present<"clock_flash">(flash);
+inline constexpr auto clock_pwr = first_present<"clock_pwr">(pwr);
 
 // Instances the HAL names that no line of the family has.
 inline constexpr detail::absent<"bkp"> bkp{};
