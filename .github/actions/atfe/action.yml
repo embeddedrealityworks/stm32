@@ -1,12 +1,16 @@
 name: Arm Toolchain for Embedded
 description: >
-  Installs ATfE under /opt/toolchain/atfe-<version> (cached) and writes a meson
-  cross file for it, tests/data/toolchain.txt with the toolchain path replaced.
+  Installs ATfE, with wide characters in libc++, under
+  /opt/toolchain/atfe-<version> (cached) and writes a meson cross file for it,
+  tests/data/toolchain.txt with the toolchain path replaced.
 
 inputs:
   version:
     description: ATfE release, e.g. 23.1.0
     required: true
+  wide:
+    description: The atfe-wide release to take libc++ with wide characters from
+    default: "202612253"
 
 outputs:
   cross-file:
@@ -28,16 +32,26 @@ runs:
       uses: actions/cache@v6
       with:
         path: /opt/toolchain/atfe-${{ inputs.version }}
-        key: atfe-${{ inputs.version }}-linux-x86_64
+        key: atfe-${{ inputs.version }}-wide-${{ inputs.wide }}-linux-x86_64
 
     - name: Download ATfE ${{ inputs.version }}
       if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
+      env:
+        ATFE: ${{ inputs.version }}
+        ATFE_WIDE: ${{ inputs.wide }}
       run: |
-        v=${{ inputs.version }}
-        mkdir -p /opt/toolchain/atfe-$v
-        curl -fsSL "https://github.com/arm/arm-toolchain/releases/download/release-$v-ATfE/ATfE-$v-Linux-x86_64.tar.xz" |
-          tar -xJ --strip-components=1 -C /opt/toolchain/atfe-$v
+        mkdir -p "/opt/toolchain/atfe-$ATFE"
+        curl -fsSL "https://github.com/arm/arm-toolchain/releases/download/release-$ATFE-ATfE/ATfE-$ATFE-Linux-x86_64.tar.xz" |
+          tar -xJ --strip-components=1 -C "/opt/toolchain/atfe-$ATFE"
+        # libc++ with wide characters, from our atfe-wide.
+        overlay=ATfE-$ATFE-libcxx-wide-overlay.tar.xz
+        for f in "$overlay" "$overlay.sha256"; do
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/$f" \
+            "https://github.com/embeddedrealityworks/atfe-wide/releases/download/$ATFE_WIDE/$f"
+        done
+        (cd "$RUNNER_TEMP" && sha256sum -c "$overlay.sha256")
+        tar -xf "$RUNNER_TEMP/$overlay" -C "/opt/toolchain/atfe-$ATFE"
 
     - name: Cross file
       id: cross
