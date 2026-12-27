@@ -373,7 +373,7 @@ using rtc_wpr_v0_tt =
                groov::field<"reserved0", std::uint32_t, 31, 8, common::access::ro>,
                groov::field<"key", std::uint8_t, 7, 0>>;
 
-// WUTR: stm32f0x8::RTC
+// WUTR: stm32f0x1::RTC, stm32f0x2::RTC, stm32f0x8::RTC
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

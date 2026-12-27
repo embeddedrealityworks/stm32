@@ -4,7 +4,8 @@
 #
 # Each [[fixup]] has:
 #   op           add:   a missing field `name`, `count` bits from `lsb`, with
-#                       `access` when it is not the register's
+#                       `access` when it is not the register's; `offset` when
+#                       the SVD lacks the register too (`registers`: its name)
 #                copy:  a register with one field or none takes the fields of a
 #                       sibling of the same kind in the same SVD that has more
 #                drop:  remove the fields matching `fields` (they become reserved)
@@ -94,6 +95,32 @@ lsb = 29
 count = 1
 access = "read-only"
 
+# --- L0 PWR (RM0367 section 6.4.2)
+
+[[fixup]]
+op = "add"
+why = "The L0x3 SVDs leave PVDO out of CSR; L0x2 and ST's stm32l053xx.h have it"
+kinds = ["pwr"]
+mcus = ["stm32l053", "stm32l063", "stm32l0x3"]
+registers = 'csr'
+name = "pvdo"
+lsb = 2
+count = 1
+access = "read-only"
+
+# --- F0 RTC (RM0091 section 25.7.6: F07x and F09x)
+
+[[fixup]]
+op = "add"
+why = "The F0x1 and F0x2 SVDs have no WUTR; ST's stm32f072xb.h and stm32f091xc.h have it"
+kinds = ["rtc"]
+mcus = ["stm32f0x1", "stm32f0x2"]
+registers = 'WUTR'
+offset = 0x14
+name = "WUT"
+lsb = 0
+count = 16
+
 # --- F0 interrupts (RM0091 table 36)
 
 [[irq]]
@@ -107,3 +134,23 @@ why = "As above; F04x has channels 4 and 5 only"
 mcus = ["stm32f0x2"]
 name = "DMA1_CH4_5_6_7"
 number = 11
+
+# --- H5 interrupts (RM0481 and RM0492, the vector tables)
+
+[[irq]]
+why = "These SVDs have no interrupt 1; ST's stm32h503xx.h and stm32h563xx.h have it"
+mcus = ["stm32h503", "stm32h523", "stm32h533", "stm32h562", "stm32h563", "stm32h573"]
+name = "PVD_AVD"
+number = 1
+
+[[irq]]
+why = "These SVDs have no interrupts 2 and 3; ST's stm32h563xx.h has them"
+mcus = ["stm32h562", "stm32h563", "stm32h573"]
+name = "RTC"
+number = 2
+
+[[irq]]
+why = "As above"
+mcus = ["stm32h562", "stm32h563", "stm32h573"]
+name = "RTC_S"
+number = 3

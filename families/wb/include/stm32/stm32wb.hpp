@@ -240,4 +240,5 @@ inline constexpr detail::absent<"bkp"> bkp{};
 inline constexpr detail::absent<"hrtim_master"> hrtim_master{};
 inline constexpr detail::absent<"hrtim_common"> hrtim_common{};
 inline constexpr detail::absent<"tim3"> tim3{};
+inline constexpr detail::absent<"tamp"> tamp{};
 } // namespace erworks::stm32

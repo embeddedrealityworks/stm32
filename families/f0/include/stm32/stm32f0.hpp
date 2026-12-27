@@ -69,7 +69,7 @@ inline constexpr std::array<member<4>, 47> members{{
   {"iwdg",                {   0,    0,    0,    0}},
   {"pwr",                 {   0,    1,    1,    1}},
   {"rcc",                 {   0,    1,    2,    3}},
-  {"rtc",                 {   0,    0,    0,    1}},
+  {"rtc",                 {   0,    1,    1,    2}},
   {"spi1",                {   0,    0,    0,    0}},
   {"spi2",                {   0,    0,    0,    0}},
   {"syscfg",              {   0,   -1,   -1,   -1}},
@@ -120,7 +120,7 @@ inline constexpr auto i2c2 = member_t<family::members, family::line, 18, "i2c2",
 inline constexpr auto iwdg = member_t<family::members, family::line, 19, "iwdg", 0x4000'3000, peripherals::iwdg_v0_t>{};
 inline constexpr auto pwr = member_t<family::members, family::line, 20, "pwr", 0x4000'7000, peripherals::pwr_v0_t, peripherals::pwr_v1_t>{};
 inline constexpr auto rcc = member_t<family::members, family::line, 21, "rcc", 0x4002'1000, peripherals::rcc_v0_t, peripherals::rcc_v1_t, peripherals::rcc_v2_t, peripherals::rcc_v3_t>{};
-inline constexpr auto rtc = member_t<family::members, family::line, 22, "rtc", 0x4000'2800, peripherals::rtc_v0_t, peripherals::rtc_v1_t>{};
+inline constexpr auto rtc = member_t<family::members, family::line, 22, "rtc", 0x4000'2800, peripherals::rtc_v0_t, peripherals::rtc_v1_t, peripherals::rtc_v2_t>{};
 inline constexpr auto spi1 = member_t<family::members, family::line, 23, "spi1", 0x4001'3000, peripherals::spi_v0_t>{};
 inline constexpr auto spi2 = member_t<family::members, family::line, 24, "spi2", 0x4000'3800, peripherals::spi_v0_t>{};
 inline constexpr auto syscfg = member_t<family::members, family::line, 25, "syscfg", 0x4001'0000, peripherals::syscfg_v0_t>{};
@@ -166,4 +166,5 @@ inline constexpr detail::absent<"hrtim_master"> hrtim_master{};
 inline constexpr detail::absent<"hrtim_common"> hrtim_common{};
 inline constexpr detail::absent<"system_ctrl"> system_ctrl{};
 inline constexpr detail::absent<"pwrc"> pwrc{};
+inline constexpr detail::absent<"tamp"> tamp{};
 } // namespace erworks::stm32

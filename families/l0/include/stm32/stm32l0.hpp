@@ -79,7 +79,7 @@ inline constexpr std::array<member<8>, 47> members{{
   {"lptim",               {   0,    0,    0,    0,    0,    0,    0,    0}},
   {"lpuart1",             {  -1,   -1,   -1,   -1,    0,    0,   -1,   -1}},
   {"lpusart1",            {   0,    0,    0,    0,   -1,   -1,    0,    0}},
-  {"pwr",                 {   0,    1,    0,    1,    2,    3,    0,    1}},
+  {"pwr",                 {   0,    0,    0,    0,    1,    2,    0,    0}},
   {"rcc",                 {   0,    1,    0,    1,    2,    2,    0,    1}},
   {"rng",                 {   0,    0,    0,    0,   -1,   -1,    0,    0}},
   {"rtc",                 {   0,    0,    0,    0,    0,    0,    0,    0}},
@@ -130,7 +130,7 @@ inline constexpr auto lcd = member_t<family::members, family::line, 21, "lcd", 0
 inline constexpr auto lptim = member_t<family::members, family::line, 22, "lptim", 0x4000'7c00, peripherals::lptim_v0_t>{};
 inline constexpr auto lpuart1 = member_t<family::members, family::line, 23, "lpuart1", 0x4000'4800, peripherals::usart_v1_t>{};
 inline constexpr auto lpusart1 = member_t<family::members, family::line, 24, "lpusart1", 0x4000'4800, peripherals::usart_v1_t>{};
-inline constexpr auto pwr = member_t<family::members, family::line, 25, "pwr", 0x4000'7000, peripherals::pwr_v0_t, peripherals::pwr_v1_t, peripherals::pwr_v2_t, peripherals::pwr_v3_t>{};
+inline constexpr auto pwr = member_t<family::members, family::line, 25, "pwr", 0x4000'7000, peripherals::pwr_v0_t, peripherals::pwr_v1_t, peripherals::pwr_v2_t>{};
 inline constexpr auto rcc = member_t<family::members, family::line, 26, "rcc", 0x4002'1000, peripherals::rcc_v0_t, peripherals::rcc_v1_t, peripherals::rcc_v2_t>{};
 inline constexpr auto rng = member_t<family::members, family::line, 27, "rng", 0x4002'5000, peripherals::rng_v0_t>{};
 inline constexpr auto rtc = member_t<family::members, family::line, 28, "rtc", 0x4000'2800, peripherals::rtc_v0_t>{};
@@ -174,4 +174,5 @@ inline constexpr detail::absent<"hrtim_master"> hrtim_master{};
 inline constexpr detail::absent<"hrtim_common"> hrtim_common{};
 inline constexpr detail::absent<"system_ctrl"> system_ctrl{};
 inline constexpr detail::absent<"pwrc"> pwrc{};
+inline constexpr detail::absent<"tamp"> tamp{};
 } // namespace erworks::stm32

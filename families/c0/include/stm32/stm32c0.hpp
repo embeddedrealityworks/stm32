@@ -148,4 +148,5 @@ inline constexpr detail::absent<"hrtim_common"> hrtim_common{};
 inline constexpr detail::absent<"dma1"> dma1{};
 inline constexpr detail::absent<"system_ctrl"> system_ctrl{};
 inline constexpr detail::absent<"pwrc"> pwrc{};
+inline constexpr detail::absent<"tamp"> tamp{};
 } // namespace erworks::stm32

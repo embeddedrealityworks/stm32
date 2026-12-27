@@ -78,7 +78,7 @@ using pwr_cr_v2_tt =
                groov::field<"pdds", common::bit_value, 1, 1>,
                groov::field<"lpsdsr", common::bit_value, 0, 0>>;
 
-// CSR: stm32l052::PWR, stm32l062::PWR, stm32l0x1::PWR and 1 more
+// CSR: stm32l052::PWR, stm32l053::PWR, stm32l062::PWR and 4 more
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>
@@ -99,7 +99,7 @@ using pwr_csr_v0_tt =
                groov::field<"sbf", common::bit_flag, 1, 1, common::access::ro>,
                groov::field<"wuf", common::bit_flag, 0, 0, common::access::ro>>;
 
-// CSR: stm32l053::PWR, stm32l063::PWR, stm32l0x0::PWR and 1 more
+// CSR: stm32l0x0::PWR
 template <stdx::ct_string name,
           std::uint32_t   baseaddress,
           std::uint32_t   offset>

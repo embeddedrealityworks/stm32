@@ -236,4 +236,5 @@ inline constexpr auto clock_pwr = first_present<"clock_pwr">(pwr);
 inline constexpr detail::absent<"bkp"> bkp{};
 inline constexpr detail::absent<"system_ctrl"> system_ctrl{};
 inline constexpr detail::absent<"pwrc"> pwrc{};
+inline constexpr detail::absent<"tamp"> tamp{};
 } // namespace erworks::stm32

@@ -222,6 +222,14 @@ assert [f.name for f in adc2.registers[1].fields] == ['SCAN']
 assert [f.name for f in adc1.registers[1].fields] == ['DUALMOD', 'SCAN']  # only adc2
 assert [(f.name, f.msb) for f in gpio.registers[0].fields] == [
     ('br0', 0), ('br1', 1), ('br2', 2), ('br3', 3), ('extra', 31)]
+# add with an offset: a register the SVD lacks, once.
+fix_toml.write_text('[[fixup]]\nop = "add"\nwhy = "x"\nkinds = ["rtc"]\n'
+                    'registers = "WUTR"\noffset = 0x14\nname = "WUT"\nlsb = 0\ncount = 16\n')
+lacks = svd2groov.Peripheral('RTC', 0x4000_2800)
+svd2groov.apply_fixups(svd2groov.load_fixups(fix_toml), 'stm32f0x2', [(lacks, 'rtc')])
+assert [(r.name, r.offset, [(f.name, f.msb, f.lsb) for f in r.fields])
+        for r in lacks.registers] == [('WUTR', 0x14, [('WUT', 15, 0)])]
+
 fix_toml.write_text('[[fixup]]\nop = "copy"\nkinds = ["adc"]\nregisters = "x"\n')
 try:
     svd2groov.load_fixups(fix_toml)

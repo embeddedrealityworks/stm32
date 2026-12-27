@@ -547,7 +547,7 @@ def apply_overlay(rules: list[OverlayRule], kind: str, family: str,
 FIXUPS_PATH = Path(__file__).with_name('svd-fixups.toml')
 FIXUP_OPS = {'add', 'copy', 'drop', 'split'}
 FIXUP_KEYS = {'op', 'why', 'kinds', 'families', 'mcus', 'peripherals', 'registers',
-              'fields', 'name', 'count', 'lsb', 'access'}
+              'fields', 'name', 'count', 'lsb', 'access', 'offset'}
 
 
 @dataclass
@@ -563,6 +563,7 @@ class FixupRule:
     count: int = 0   # split: how many 1-bit fields, from the field's lsb; add: the width
     lsb: int = 0     # add
     access: str | None = None  # add
+    offset: int | None = None  # add: where the register is, if the SVD has none
 
 
 def load_fixups(path: Path = FIXUPS_PATH) -> list[FixupRule]:
@@ -583,7 +584,7 @@ def load_fixups(path: Path = FIXUPS_PATH) -> list[FixupRule]:
             families=set(r['families']) if 'families' in r else None,
             mcus=set(r['mcus']) if 'mcus' in r else None,
             name=r.get('name', ''), count=r.get('count', 0),
-            lsb=r.get('lsb', 0), access=r.get('access')))
+            lsb=r.get('lsb', 0), access=r.get('access'), offset=r.get('offset')))
     return rules
 
 
@@ -601,7 +602,7 @@ def apply_fixups(rules: list[FixupRule], mcu: str,
            kind, same SVD) whose register of that name has more;
     drop:  remove fields (they become reserved);
     split: turn the field into count 1-bit fields named name.format(i);
-    add:   a missing field, count bits from lsb.
+    add:   a missing field, count bits from lsb; with an offset, its register too.
     """
     family = family_from_mcu(mcu)
     for rule in rules:
@@ -611,6 +612,9 @@ def apply_fixups(rules: list[FixupRule], mcu: str,
         for p, ptype in typed:
             if ptype not in rule.kinds or not rule.peripherals.fullmatch(p.name):
                 continue
+            if rule.offset is not None and not any(
+                    rule.registers.fullmatch(r.name) for r in p.registers):
+                p.registers.append(Register(rule.registers.pattern, rule.offset, 'read-write'))
             for reg in p.registers:
                 if not rule.registers.fullmatch(reg.name):
                     continue
@@ -946,7 +950,7 @@ ALIASES = {
 }
 # Instances the HAL names on every part: a family without them gets an absent one.
 DEFAULT_NAMES = ['bkp', 'hrtim_master', 'hrtim_common', 'tim3', 'dma1', 'exti',
-                 'system_ctrl', 'pwrc']
+                 'system_ctrl', 'pwrc', 'tamp']
 
 
 def generate_family(family: str, mcus: list[MCUData], groups: GroupRegistry,
