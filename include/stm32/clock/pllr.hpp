@@ -17,6 +17,14 @@ enum class pllr_power {
   l5,    ///< L5: VOS range 2 up to 26 MHz, 1 up to 80, 0 up to 110
 };
 
+/// PLLP on L4 and L5, whose three PLLs have one layout. The L4 SVDs are wrong:
+/// L47x and L48x list a PLLPDIV that is not there, L433 and L443 lack theirs.
+enum class pllr_p {
+  by_svd,  ///< other families: PLLPDIV or PLLP as the SVD has it
+  div7_17, ///< L471, L475, L476, L485, L486: /7 or /17
+  pdiv,    ///< PLLPDIV, /2 to /31
+};
+
 struct pllr_limits {
   std::uint32_t                reset_hz; ///< MSI 4 MHz or HSI16
   std::uint32_t                sysclk_max;
@@ -42,6 +50,7 @@ struct pllr_limits {
   std::array<std::uint32_t, 8> flash_low{};
   pllr_power                   power       = pllr_power::none;
   std::uint32_t                boost_above = 0;
+  pllr_p                       p           = pllr_p::by_svd;
 };
 
 namespace detail {
@@ -102,22 +111,34 @@ struct pllr {
                     "clock: the PLL takes HSI16 undivided");
       static_assert(P::template only<m, n, p, q, r>,
                     "clock: PLL takes m, n, p, q, r");
-      constexpr unsigned mv = P::template get<m, 1>, nv = P::template get<n, 8>,
-                         rv      = P::template get<r, 2>;
-      constexpr auto     vco_in  = hz<src>() / mv;
-      constexpr auto     vco_out = vco_in * nv;
-      static_assert(mv >= 1 and mv <= 16, "clock: PLLM out of range");
-      static_assert(nv >= L.n_min and nv <= L.n_max,
-                    "clock: PLLN out of range");
+      constexpr unsigned rv = P::template get<r, 2>;
       static_assert(rv >= 2 and rv <= 8, "clock: PLLR is 2 to 8");
-      static_assert(vco_in >= L.vco_in_min and vco_in <= 16'000'000,
-                    "clock: VCO input (in / m) out of range");
-      static_assert(vco_out >= L.vco_out_min and vco_out <= L.vco_out_max,
-                    "clock: VCO output (in / m * n) out of range");
-      return vco_out / rv;
+      return vco<S>() / rv;
     } else {
       static_assert(false, "clock: unsupported SYSCLK source on this family");
     }
+  }
+
+  /// The VCO of a PLL, its settings checked.
+  template <class S>
+  static consteval auto vco() -> std::uint32_t {
+    using P               = pll_traits<S>;
+    constexpr unsigned mv = P::template get<m, 1>, nv = P::template get<n, 8>;
+    constexpr auto     vco_in  = hz<typename S::source>() / mv;
+    constexpr auto     vco_out = vco_in * nv;
+    static_assert(mv >= 1 and mv <= 16, "clock: PLLM out of range");
+    static_assert(nv >= L.n_min and nv <= L.n_max, "clock: PLLN out of range");
+    static_assert(vco_in >= L.vco_in_min and vco_in <= 16'000'000,
+                  "clock: VCO input (in / m) out of range");
+    static_assert(vco_out >= L.vco_out_min and vco_out <= L.vco_out_max,
+                  "clock: VCO output (in / m * n) out of range");
+    return vco_out;
+  }
+
+  /// The VCO of PLLSAI1 (PLL2) or PLLSAI2 (PLL3).
+  template <class Pll>
+  static consteval auto extra_vco() -> std::uint32_t {
+    return vco<Pll>();
   }
 
   template <class T>
@@ -132,15 +153,23 @@ struct pllr {
     return true;
   }
 
-  /// L5 voltage range for HCLK: 2 up to 26 MHz, 1 up to 80, else 0.
-  static consteval auto l5_range(std::uint32_t hclk) -> std::uint8_t {
-    return hclk <= 26'000'000 ? 2 : hclk <= 80'000'000 ? 1 : 0;
+  template <class T>
+  static constexpr bool has_extra = not std::is_void_v<typename T::pll2> or
+                                    not std::is_void_v<typename T::pll3>;
+
+  /// L5 voltage range for HCLK: 2 up to 26 MHz, 1 up to 80, else 0. Range 2
+  /// holds the PLL outputs to 26 MHz, so not with PLLSAI1 or PLLSAI2.
+  template <class T>
+  static consteval auto l5_range() -> std::uint8_t {
+    return T::hclk_hz <= 26'000'000 and not has_extra<T> ? 2
+           : T::hclk_hz <= 80'000'000                    ? 1
+                                                         : 0;
   }
 
   template <class T>
   static consteval auto wait_states() -> std::uint8_t {
     if constexpr (L.power == pllr_power::l5) {
-      constexpr auto range = l5_range(T::hclk_hz);
+      constexpr auto range = l5_range<T>();
       return detail::flash_ws(T::hclk_hz, range == 0   ? L.flash_high
                                           : range == 1 ? L.flash
                                                        : L.flash_low);
@@ -178,7 +207,7 @@ struct pllr {
       set<"pwr", "cr5">(pwr, value<"r1mode">{0});
     }
     if constexpr (l5) {
-      set<"pwr", "cr1">(pwr, value<"vos">{l5_range(T::hclk_hz)});
+      set<"pwr", "cr1">(pwr, value<"vos">{l5_range<T>()});
       wait_for<"pwr", "sr2", "vosf">(pwr, 0);
     }
     set<"flash", "acr">(flash, value<"latency">{wait_states<T>()});
@@ -218,21 +247,27 @@ struct pllr {
       static_assert(mv <= 1u << mw, "clock: PLLM out of range on this part");
       static_assert(rw != 2 or rv % 2 == 0, "clock: PLLR is 2, 4, 6 or 8");
       static_assert(qw != 2 or qv % 2 == 0, "clock: PLLQ is 2, 4, 6 or 8");
-      set<"rcc", "pllcfgr">(rcc, value<"pllsrc">{src}, value<"pllm">{mv - 1},
-                            value<"plln">{nv}, value<"pllr">{enc(rv, rw)},
-                            value<"pllren">{1});
-      if constexpr (P::template get<q, 0> != 0) {
-        set<"rcc", "pllcfgr">(rcc, value<"pllq">{enc(qv, qw)},
-                              value<"pllqen">{1});
-      }
-      if constexpr (P::template get<p, 0> != 0) {
-        constexpr unsigned pv = P::template get<p, 0>;
-        if constexpr (has_field<G, "rcc", "pllcfgr", "pllpdiv">) {
-          static_assert(pv >= 2 and pv <= 31, "clock: PLLP is 2 to 31");
-          set<"rcc", "pllcfgr">(rcc, value<"pllpdiv">{pv}, value<"pllpen">{1});
-        } else {
-          static_assert(pv >= 2 and pv <= 32, "clock: PLLP is 2 to 32");
-          set<"rcc", "pllcfgr">(rcc, value<"pllp">{pv - 1}, value<"pllpen">{1});
+      if constexpr (L.p != pllr_p::by_svd) {
+        set_reg<"rcc", "pllcfgr">(rcc, src | (mv - 1) << 4 | word<S, true>());
+      } else {
+        set<"rcc", "pllcfgr">(rcc, value<"pllsrc">{src}, value<"pllm">{mv - 1},
+                              value<"plln">{nv}, value<"pllr">{enc(rv, rw)},
+                              value<"pllren">{1});
+        if constexpr (P::template get<q, 0> != 0) {
+          set<"rcc", "pllcfgr">(rcc, value<"pllq">{enc(qv, qw)},
+                                value<"pllqen">{1});
+        }
+        if constexpr (P::template get<p, 0> != 0) {
+          constexpr unsigned pv = P::template get<p, 0>;
+          if constexpr (has_field<G, "rcc", "pllcfgr", "pllpdiv">) {
+            static_assert(pv >= 2 and pv <= 31, "clock: PLLP is 2 to 31");
+            set<"rcc", "pllcfgr">(rcc, value<"pllpdiv">{pv},
+                                  value<"pllpen">{1});
+          } else {
+            static_assert(pv >= 2 and pv <= 32, "clock: PLLP is 2 to 32");
+            set<"rcc", "pllcfgr">(rcc, value<"pllp">{pv - 1},
+                                  value<"pllpen">{1});
+          }
         }
       }
       set<"rcc", "cr">(rcc, value<"pllon">{1});
@@ -245,6 +280,94 @@ struct pllr {
       short_delay();
       set_dividers<T, 1>(rcc);
     }
+  }
+
+  /// L4, L5: N and the outputs of one of the three PLLs, as its register has
+  /// them. R: PLLR runs even when not given (SYSCLK's).
+  template <class Pll, bool R>
+  static consteval auto word() -> std::uint32_t {
+    using P               = pll_traits<Pll>;
+    constexpr unsigned pv = P::template get<p, 0>, qv = P::template get<q, 0>,
+                       rv = P::template get < r, R ? 2 : 0 > ;
+    static_assert(L.p != pllr_p::div7_17 or pv == 0 or pv == 7 or pv == 17,
+                  "clock: PLLP is 7 or 17 on this part");
+    static_assert(pv == 0 or (pv >= 2 and pv <= 31), "clock: PLLP is 2 to 31");
+    static_assert(qv % 2 == 0 and qv <= 8, "clock: PLLQ is 2, 4, 6 or 8");
+    static_assert(rv % 2 == 0 and rv <= 8, "clock: PLLR is 2, 4, 6 or 8");
+    std::uint32_t w = P::template get<n, 8> << 8;
+    if (pv != 0) {
+      w |=
+        1U << 16 | (L.p == pllr_p::pdiv ? pv << 27 : (pv == 17 ? 1U << 17 : 0));
+    }
+    if (qv != 0) {
+      w |= 1U << 20 | (qv / 2 - 1) << 21;
+    }
+    if (rv != 0) {
+      w |= 1U << 24 | (rv / 2 - 1) << 25;
+    }
+    return w;
+  }
+
+  /// PLLSAI1 (PLL2) and PLLSAI2 (PLL3) of L4 and L5, for kernel clocks.
+  template <class T, class G>
+  static void start_extra(G rcc)
+  requires(L.p != pllr_p::by_svd)
+  {
+    static_assert(L.power != pllr_power::l5 or T::configured,
+                  "clock: PLL2 and PLL3 need a stm32_sysclk_source on L5: "
+                  "reset leaves the core voltage too low for them");
+    start_extra_source<T>(rcc);
+    start_one<T, typename T::pll2, "pllsai1">(rcc);
+    start_one<T, typename T::pll3, "pllsai2">(rcc);
+  }
+
+  /// One of them. The source (but on L5) and M (but on L4+, L5) are the main
+  /// PLL's.
+  template <class T, class Pll, stdx::ct_string Id, class G>
+  static void start_one(G rcc) {
+    if constexpr (not std::is_void_v<Pll>) {
+      static constexpr auto cfgr = Id + stdx::ct_string{"cfgr"};
+      static_assert(has_reg<G, "rcc", cfgr>,
+                    "clock: this part has no PLLSAI2 (stm32_pll3_*)");
+      static_assert(vco<Pll>() != 0); // the limits, used or not
+      using X = pll_traits<Pll>;
+      using S = root_t<Pll>;
+      constexpr bool own_m =
+        has_field<G, "rcc", cfgr, Id + stdx::ct_string{"m"}>;
+      constexpr bool own_src =
+        has_field<G, "rcc", cfgr, Id + stdx::ct_string{"src"}>;
+      static_assert((X::template get<q, 0> == 0 or
+                     has_field<G, "rcc", cfgr, Id + stdx::ct_string{"q"}>) and
+                      (X::template get<r, 0> == 0 or
+                       has_field<G, "rcc", cfgr, Id + stdx::ct_string{"r"}>),
+                    "clock: PLLSAI2 of this part lacks an output that "
+                    "stm32_pll3_* gives");
+      constexpr unsigned src = is_msi<S> ? 1 : is_hsi<S> ? 2 : 3;
+      constexpr unsigned mv  = X::template get<m, 1>;
+      static_assert(own_m or mv == shared_m<T>(),
+                    "clock: PLLSAI1 and PLLSAI2 share pll_m on this part");
+      static_assert(own_m or mv <= 8, "clock: PLLM out of range on this part");
+      if constexpr (not own_src and not is_pll<typename T::sysclk>) {
+        set<"rcc", "pllcfgr">(rcc, value<"pllsrc">{src});
+        if constexpr (not own_m) {
+          set<"rcc", "pllcfgr">(rcc, value<"pllm">{mv - 1});
+        }
+      }
+      set_reg<"rcc", cfgr>(rcc, (own_src ? src : 0U) |
+                                  (own_m ? mv - 1 : 0U) << 4 |
+                                  word<Pll, false>());
+      set<"rcc", "cr">(rcc, value<Id + stdx::ct_string{"on"}>{1});
+      wait_for<"rcc", "cr", Id + stdx::ct_string{"rdy"}>(rcc, 1);
+    }
+  }
+
+  /// PLLCFGR's M: SYSCLK's, else the first of the two others'.
+  template <class T>
+  static consteval auto shared_m() -> unsigned {
+    using S = typename T::sysclk;
+    using E = std::conditional_t<std::is_void_v<typename T::pll2>,
+                                 typename T::pll3, typename T::pll2>;
+    return pll_traits<std::conditional_t<is_pll<S>, S, E>>::template get<m, 1>;
   }
 
   template <class T, unsigned Ahb, class G>

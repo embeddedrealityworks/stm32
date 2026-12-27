@@ -3,7 +3,9 @@
 # choices such as a channel bitmap that another SVD splits into bits.
 #
 # Each [[fixup]] has:
-#   op           copy:  a register with one field or none takes the fields of a
+#   op           add:   a missing field `name`, `count` bits from `lsb`, with
+#                       `access` when it is not the register's
+#                copy:  a register with one field or none takes the fields of a
 #                       sibling of the same kind in the same SVD that has more
 #                drop:  remove the fields matching `fields` (they become reserved)
 #                split: turn the field matching `fields` into `count` 1-bit
@@ -66,3 +68,26 @@ registers = 'idr'
 fields = 'idy'
 name = "idy{}"
 count = 16
+
+# --- F7 RCC (RM0385 section 5.3.1, RM0410 section 5.3.1)
+
+[[fixup]]
+op = "add"
+why = "The F74x to F77x SVDs leave PLLSAI's bits out of CR; F72x and ST's headers have them"
+kinds = ["rcc"]
+mcus = ["stm32f745", "stm32f746", "stm32f750", "stm32f756", "stm32f765", "stm32f767", "stm32f768", "stm32f769", "stm32f777", "stm32f778", "stm32f779"]
+registers = 'cr'
+name = "pllsaion"
+lsb = 28
+count = 1
+
+[[fixup]]
+op = "add"
+why = "The F74x to F77x SVDs leave PLLSAI's bits out of CR; F72x and ST's headers have them"
+kinds = ["rcc"]
+mcus = ["stm32f745", "stm32f746", "stm32f750", "stm32f756", "stm32f765", "stm32f767", "stm32f768", "stm32f769", "stm32f777", "stm32f778", "stm32f779"]
+registers = 'cr'
+name = "pllsairdy"
+lsb = 29
+count = 1
+access = "read-only"

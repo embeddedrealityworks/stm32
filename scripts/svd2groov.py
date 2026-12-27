@@ -545,9 +545,9 @@ def apply_overlay(rules: list[OverlayRule], kind: str, family: str,
 # ---------------------------------------------------------------------------
 
 FIXUPS_PATH = Path(__file__).with_name('svd-fixups.toml')
-FIXUP_OPS = {'copy', 'drop', 'split'}
+FIXUP_OPS = {'add', 'copy', 'drop', 'split'}
 FIXUP_KEYS = {'op', 'why', 'kinds', 'families', 'mcus', 'peripherals', 'registers',
-              'fields', 'name', 'count'}
+              'fields', 'name', 'count', 'lsb', 'access'}
 
 
 @dataclass
@@ -560,7 +560,9 @@ class FixupRule:
     families: set[str] | None = None
     mcus: set[str] | None = None
     name: str = ''   # split: new field names, '{}' is the bit index
-    count: int = 0   # split: how many 1-bit fields, from the field's lsb
+    count: int = 0   # split: how many 1-bit fields, from the field's lsb; add: the width
+    lsb: int = 0     # add
+    access: str | None = None  # add
 
 
 def load_fixups(path: Path = FIXUPS_PATH) -> list[FixupRule]:
@@ -571,6 +573,8 @@ def load_fixups(path: Path = FIXUPS_PATH) -> list[FixupRule]:
                              f'and why, and takes only {sorted(FIXUP_KEYS)}: {r}')
         if r['op'] == 'split' and ('{}' not in r.get('name', '') or r.get('count', 0) < 1):
             raise ValueError(f'{path}: split needs name with {{}} and count: {r}')
+        if r['op'] == 'add' and ('name' not in r or 'lsb' not in r or r.get('count', 0) < 1):
+            raise ValueError(f'{path}: add needs name, lsb and count: {r}')
         rules.append(FixupRule(
             op=r['op'], kinds=set(r['kinds']),
             peripherals=re.compile(r.get('peripherals', '.*'), re.I),
@@ -578,7 +582,8 @@ def load_fixups(path: Path = FIXUPS_PATH) -> list[FixupRule]:
             fields=re.compile(r.get('fields', '.*'), re.I),
             families=set(r['families']) if 'families' in r else None,
             mcus=set(r['mcus']) if 'mcus' in r else None,
-            name=r.get('name', ''), count=r.get('count', 0)))
+            name=r.get('name', ''), count=r.get('count', 0),
+            lsb=r.get('lsb', 0), access=r.get('access')))
     return rules
 
 
@@ -589,7 +594,8 @@ def apply_fixups(rules: list[FixupRule], mcu: str,
     copy:  a register with one field or none takes the fields of a sibling (same
            kind, same SVD) whose register of that name has more;
     drop:  remove fields (they become reserved);
-    split: turn the field into count 1-bit fields named name.format(i).
+    split: turn the field into count 1-bit fields named name.format(i);
+    add:   a missing field, count bits from lsb.
     """
     family = family_from_mcu(mcu)
     for rule in rules:
@@ -611,6 +617,12 @@ def apply_fixups(rules: list[FixupRule], mcu: str,
                     if not donors:
                         raise SystemExit(f'{mcu}: fixup copy found no donor for {p.name}.{reg.name}')
                     reg.fields = [Field(f.name, f.msb, f.lsb, f.access) for f in donors[0].fields]
+                elif rule.op == 'add':
+                    msb = rule.lsb + rule.count - 1
+                    if any(f.lsb <= msb and f.msb >= rule.lsb for f in reg.fields):
+                        raise SystemExit(f'{mcu}: fixup add: {p.name}.{reg.name} has a field '
+                                         f'where {rule.name} goes')
+                    reg.fields.append(Field(rule.name, msb, rule.lsb, rule.access))
                 elif rule.op == 'drop':
                     reg.fields = [f for f in reg.fields if not rule.fields.fullmatch(f.name)]
                 else:  # split

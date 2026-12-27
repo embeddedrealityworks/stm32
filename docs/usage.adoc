@@ -160,7 +160,7 @@ PLL1Q is off; USB takes a 48 MHz clock, HSI48 where the part has it. To choose:
 [source,ini]
 ----
 [properties]
-stm32_pll2_m = 4                # H5, H7: from pll_source, HSE 8 MHz here
+stm32_pll2_m = 4                # from pll_source, HSE 8 MHz here
 stm32_pll2_n = 100              # 200 MHz VCO
 stm32_pll2_p = 2                # an output runs when its divider is set
 stm32_kernel_clocks = ['spi1=pll2_p', 'usart2=hsi']
@@ -172,7 +172,21 @@ that the peripheral cannot take, or that does not run, fails to compile.
 Peripherals that share a selector (H7 USART2 to UART8) share the setting. `lse`
 and `lsi` are only selected, not started: the RTC does that. SAI changes only by a setting.
 
-`pll2_*` and `pll3_*` take `m`, `n`, `p`, `q` and `r`, on H5 and H7 (not H7R/H7S).
+`pll2_*` and `pll3_*` take `m`, `n`, `p`, `q` and `r`, named alike on every family:
+
+[cols="1,1,1,3"]
+|===
+|Family |`pll2` |`pll3` |Notes
+
+|H5, H7 |PLL2 |PLL3 |Not on H7R/H7S.
+|F2, F4, F7 |PLLI2S |PLLSAI |`m` is the main PLL's (`pll_m`) on most parts.
+SAI gets Q as it is (PLLI2SDIVQ, PLLSAIDIVQ at /1), LTDC PLLSAI's R / 2.
+I2S takes PLLI2S's R; its driver sets PLLI2S itself when `pll2` is not used.
+|L4, L5 |PLLSAI1 |PLLSAI2 |`m` is the main PLL's but on L4+ and L5. P is 7 or 17 on
+L471, L475, L476, L485 and L486. L4+ LTDC: PLLSAI2's R / 2.
+|===
+
+An output that a part's PLL lacks fails to compile.
 
 Coverage is the core tree: oscillators, main PLL, PLL2/PLL3 (H5, H7), SYSCLK,
 AHB/APB dividers, kernel clocks, wait states and voltage scaling. Not set: the

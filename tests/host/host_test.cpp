@@ -182,6 +182,14 @@ void play_rcc() {
   follow<field<G, "rcc", "cr", "pll1on">, field<G, "rcc", "cr", "pll1rdy">>();
   follow<field<G, "rcc", "cr", "pll2on">, field<G, "rcc", "cr", "pll2rdy">>();
   follow<field<G, "rcc", "cr", "pll3on">, field<G, "rcc", "cr", "pll3rdy">>();
+  follow<field<G, "rcc", "cr", "plli2son">,
+         field<G, "rcc", "cr", "plli2srdy">>();
+  follow<field<G, "rcc", "cr", "pllsaion">,
+         field<G, "rcc", "cr", "pllsairdy">>();
+  follow<field<G, "rcc", "cr", "pllsai1on">,
+         field<G, "rcc", "cr", "pllsai1rdy">>();
+  follow<field<G, "rcc", "cr", "pllsai2on">,
+         field<G, "rcc", "cr", "pllsai2rdy">>();
   follow<field<G, "rcc", "cr", "msion">, field<G, "rcc", "cr", "msirdy">>();
   follow<field<G, "rcc", "cr", "msison">, field<G, "rcc", "cr", "msisrdy">>();
   follow<field<G, "rcc", "cr", "hsi48on">, field<G, "rcc", "cr", "hsi48rdy">>();
@@ -365,9 +373,23 @@ void check_selectors() {
   }
 }
 
+// A register's value; through F, so that a part without it can discard the use.
+template <class F, stdx::ct_string Reg>
+[[maybe_unused]] auto reg_now() -> std::uint32_t {
+  return mock::regs[clk::reg_address<rcc_t, "rcc", Reg>];
+}
+
+// PLL2 and PLL3 and what they give kernel clocks, on the families with them.
 // H5, H7: PLL2 at 8 MHz * 50 / 4, 8 and 5, for SPI and FDCAN.
 template <class F>
 void pll2_case() {
+  [[maybe_unused]] auto const fresh = [] {
+    mock::reset();
+    rules.clear();
+    play_rcc<rcc_t>();
+    play_pwr<decltype(mcu::pwr)>();
+    install_rules();
+  };
   constexpr std::string_view fam  = mcu::config::mcu_family;
   constexpr std::string_view line = mcu::config::mcu_line;
   if constexpr (fam == "h5" or (fam == "h7" and not line.starts_with("h7r") and
@@ -388,10 +410,7 @@ void pll2_case() {
                   clk::source::hse);
     static_assert(clk::kernel_of<none, rcc_t, "usb">.from ==
                   clk::source::hsi48);
-    mock::reset();
-    rules.clear();
-    play_rcc<rcc_t>();
-    install_rules();
+    fresh();
     F::template start_extra<T>(mcu::rcc);
     if constexpr (fam == "h5") {
       using d = field<rcc_t, "rcc", "pll2divr", "pll2n">;
@@ -414,6 +433,106 @@ void pll2_case() {
              field<rcc_t, "rcc", "pllcfgr", "pll2rge">::now() == 3U);
     }
     expect(field<rcc_t, "rcc", "cr", "pll2on">::now() == 1U);
+  }
+  // PLLI2S and PLLSAI, from HSE with SYSCLK on HSE: 8 / 8 * 192 = 192 MHz.
+  if constexpr (fam == "f2" or fam == "f4" or fam == "f7") {
+    using osc  = clk::hse<8'000'000>;
+    using i2s  = clk::pll2<osc, clk::m<8>, clk::n<192>, clk::r<5>>;
+    using cr   = field<rcc_t, "rcc", "cr", "plli2son">;
+    using cr3  = field<rcc_t, "rcc", "cr", "pllsaion">;
+    auto start = [&]<class T>(T) {
+      fresh();
+      F::template start_extra<T>(mcu::rcc);
+    };
+    if constexpr (cr::exists) {
+      using T = clk::tree<F, osc, i2s>;
+      static_assert(clk::source_hz<T, rcc_t>(clk::source::pll2_r) ==
+                    38'400'000);
+      start(T{});
+      auto const c = reg_now<F, "plli2scfgr">();
+      expect((c & 0x7000'7FC0U) == (5U << 28 | 192U << 6)) << c;
+      // M: its own on F411, F412, F413, F423 and F446.
+      constexpr bool own = line == "f411" or line == "f412" or line == "f413" or
+                           line == "f423" or line == "f446";
+      expect((c & 0x3FU) == (own ? 8U : 0U)) << c;
+      expect(reg_now<F, "pllcfgr">() == (0x2400'3000U | 1U << 22 | 8U));
+      expect(cr::now() == 1U);
+    }
+    static_assert(cr3::exists or fam == "f2" or
+                  not clk::has_reg<rcc_t, "rcc", "pllsaicfgr">);
+    if constexpr (cr3::exists) {
+      constexpr bool has_p =
+        fam == "f7" or line == "f446" or line == "f469" or line == "f479";
+      using plain = clk::pll3<osc, clk::m<8>, clk::n<192>, clk::q<6>>;
+      using sai   = std::conditional_t<
+        has_p, clk::pll3<osc, clk::m<8>, clk::n<192>, clk::q<6>, clk::p<4>>,
+        plain>;
+      using T =
+        clk::tree<F, osc, i2s, sai, clk::kernel<"sai1", clk::source::pll3_q>>;
+      static_assert(clk::kernel_of<T, rcc_t, "sai1">.hz == 32'000'000);
+      static_assert(not clk::kernel_of<T, rcc_t, "sai1">.has_mux or
+                    clk::kernel_of<T, rcc_t, "sai1">.value == 0);
+      start(T{});
+      auto const c = reg_now<F, "pllsaicfgr">();
+      expect((c & 0x0F03'7FC0U) ==
+             (6U << 24 | (has_p ? 1U << 16 : 0U) | 192U << 6))
+        << c;
+      expect(cr::now() == 1U and cr3::now() == 1U);
+      if constexpr (has_p) {
+        // 48 MHz from PLLSAI P, as PLL Q does not run.
+        static_assert(clk::kernel_of<T, rcc_t, "otg_fs_global">.from ==
+                      clk::source::pll3_p);
+        clk::enable_kernel<T, "otg_fs_global">(mcu::rcc);
+        constexpr bool dck2 = line != "f469" and line != "f479";
+        using at            = std::conditional_t<
+          fam == "f7" and field<rcc_t, "rcc", "dkcfgr2", "ck48msel">::exists,
+          field<rcc_t, "rcc", "dkcfgr2", "ck48msel">,
+          std::conditional_t<dck2, field<rcc_t, "rcc", "dckcfgr2", "ck48msel">,
+                             field<rcc_t, "rcc", "dckcfgr", "msel">>>;
+        expect(at::now() == 1U);
+      }
+    }
+  }
+  // PLLSAI1 at 4 (MSI at reset) / 1 * 48 = 192 MHz: P 7 or 17, Q 48, R 24 MHz.
+  if constexpr (fam == "l4" or fam == "l5") {
+    using osc = clk::msi<4'000'000>;
+    using sys = clk::hse<8'000'000>;
+    using T =
+      clk::tree<F, sys,
+                clk::pll2<osc, clk::n<48>, clk::p<17>, clk::q<4>, clk::r<8>>,
+                clk::kernel<"rng", clk::source::pll2_q>>;
+    static_assert(clk::kernel_of<T, rcc_t, "rng">.hz == 48'000'000);
+    static_assert(clk::source_hz<T, rcc_t>(clk::source::pll2_p) ==
+                  192'000'000 / 17);
+    constexpr bool div7 = line.starts_with("l47") or line.starts_with("l48");
+    constexpr std::uint32_t outputs = (div7 ? 1U << 17 : 17U << 27) | 1U << 16 |
+                                      1U << 20 | 1U << 21 | 1U << 24 | 3U << 25;
+    fresh();
+    F::template start_extra<T>(mcu::rcc);
+    expect(reg_now<F, "pllsai1cfgr">() ==
+           (outputs | 48U << 8 | (fam == "l5" ? 1U : 0U)));
+    if constexpr (fam == "l4") {
+      expect(field<rcc_t, "rcc", "pllcfgr", "pllsrc">::now() == 1U);
+    }
+    expect(field<rcc_t, "rcc", "cr", "pllsai1on">::now() == 1U);
+    // The main PLL has the same outputs: SYSCLK 192 / 8.
+    using Main =
+      clk::tree<F, clk::pll<osc, clk::n<48>, clk::p<17>, clk::q<4>, clk::r<8>>>;
+    fresh();
+    F::template apply<Main>(mcu::rcc, mcu::flash, mcu::pwr);
+    expect(reg_now<F, "pllcfgr">() == (outputs | 48U << 8 | 1U));
+    if constexpr (field<rcc_t, "rcc", "cr", "pllsai2on">::exists) {
+      using T2 = clk::tree<F, clk::pll<sys, clk::m<1>, clk::n<16>, clk::r<4>>,
+                           clk::pll3<sys, clk::m<1>, clk::n<43>, clk::p<7>>,
+                           clk::kernel<"sai1", clk::source::pll3_p>>;
+      static_assert(clk::kernel_of<T2, rcc_t, "sai1">.value == 1 and
+                    clk::kernel_of<T2, rcc_t, "sai1">.hz == 344'000'000 / 7);
+      fresh();
+      F::template start_extra<T2>(mcu::rcc);
+      expect(reg_now<F, "pllsai2cfgr">() ==
+             ((div7 ? 0U : 7U << 27) | 1U << 16 | 43U << 8 |
+              (fam == "l5" ? 3U : 0U)));
+    }
   }
   if constexpr (fam == "g4") {
     using osc = clk::hse<8'000'000>;

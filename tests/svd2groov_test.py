@@ -198,6 +198,15 @@ registers = 'brr'
 fields = 'value'
 name = "br{}"
 count = 4
+[[fixup]]
+op = "add"
+why = "t"
+kinds = ["gpio"]
+registers = 'brr'
+name = "extra"
+lsb = 30
+count = 2
+access = "read-only"
 """)
 P = svd2groov.Peripheral
 adc1 = P('ADC1', 0, registers=[R('SMPR1', 0xc, 'read-write', [F('SMP10', 2, 0), F('SMP11', 5, 3)]),
@@ -212,7 +221,7 @@ assert adc2.registers[0].fields[0] is not adc1.registers[0].fields[0]  # a copy
 assert [f.name for f in adc2.registers[1].fields] == ['SCAN']
 assert [f.name for f in adc1.registers[1].fields] == ['DUALMOD', 'SCAN']  # only adc2
 assert [(f.name, f.msb) for f in gpio.registers[0].fields] == [
-    ('br0', 0), ('br1', 1), ('br2', 2), ('br3', 3)]
+    ('br0', 0), ('br1', 1), ('br2', 2), ('br3', 3), ('extra', 31)]
 fix_toml.write_text('[[fixup]]\nop = "copy"\nkinds = ["adc"]\nregisters = "x"\n')
 try:
     svd2groov.load_fixups(fix_toml)

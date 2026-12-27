@@ -51,7 +51,7 @@ foreach k, default : {
     'pll_p': 0,
     'pll_q': 0,
     'pll_r': 0,
-    'pll2_m': 0,    # PLL2, PLL3 (H5, H7): on when their n is set, from pll_source
+    'pll2_m': 0,    # PLL2, PLL3 (see docs/usage.adoc): on when their n is set, from pll_source
     'pll2_n': 0,
     'pll2_p': 0,
     'pll2_q': 0,

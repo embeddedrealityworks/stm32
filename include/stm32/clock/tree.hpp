@@ -148,8 +148,9 @@ struct supply {
   static constexpr unsigned value = S;
 };
 
-/// PLL2 and PLL3 (H5, H7), for kernel clocks: as pll, an output running when
-/// its divider is given.
+/// PLL2 and PLL3 (H5, H7; PLLI2S and PLLSAI on F4, F7; PLLSAI1 and PLLSAI2 on
+/// L4, L5), for kernel clocks: as pll, an output running when its divider is
+/// given.
 template <class Src, class... Params>
 struct pll2 {
   using type = pll<Src, Params...>;
@@ -387,7 +388,8 @@ struct tree {
     if constexpr (not std::is_void_v<pll2> or not std::is_void_v<pll3>) {
       static_assert(
         requires { Family::template start_extra<tree>(rcc); },
-        "clock: stm32_pll2_* and stm32_pll3_* are for H5 and H7");
+        "clock: stm32_pll2_* and stm32_pll3_* are for F2, F4, F7, H5, H7, L4, "
+        "L5");
       Family::template start_extra<tree>(rcc);
     }
     static_assert([]<class... Ks>(settings<Ks...>) {
@@ -932,21 +934,33 @@ void start_hsi(G rcc) {
   }
 }
 
-/// The input of PLL2 and PLL3 (H5, H7): HSE started if SYSCLK does not use it.
+/// The input of PLL2 and PLL3: HSE, or HSI where MSI is the reset clock,
+/// started if SYSCLK does not use it.
 template <class T, class G>
 void start_extra_source(G rcc) {
   using Pll = std::conditional_t<std::is_void_v<typename T::pll2>,
                                  typename T::pll3, typename T::pll2>;
   using S   = root_t<Pll>;
   using R   = root_t<typename T::sysclk>;
-  static_assert(is_hse<S> or is_hsi<S>,
-                "clock: PLL2, PLL3 input is HSI or HSE");
+  static_assert(is_hse<S> or is_hsi<S> or
+                  (is_msi<S> and T::family::starts_on_msi),
+                "clock: PLL2, PLL3 input is HSI or HSE, or MSI on L4, L5");
+  if constexpr (is_msi<S>) {
+    static_assert(std::is_same_v<S, R> or
+                    (not is_msi<R> and T::family::template hz<S>() ==
+                                         T::family::template hz<reset>()),
+                  "clock: PLL2 and PLL3 take MSI as SYSCLK has it, or as reset "
+                  "leaves it");
+  }
   static_assert(not is_pll<typename T::sysclk> or std::is_same_v<S, R>,
                 "clock: PLL2 and PLL3 take pll_source, as PLL1 does");
   static_assert(not is_hsi<S> or hsi_div_of<S> == 0 or std::is_same_v<S, R>,
                 "clock: hsi_div needs SYSCLK from HSI");
   if constexpr (is_hse<S> and not is_hse<R>) {
     start_hse<S>(rcc);
+  }
+  if constexpr (is_hsi<S> and T::family::starts_on_msi and not is_hsi<R>) {
+    start_hsi(rcc);
   }
 }
 

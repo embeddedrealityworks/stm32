@@ -16,7 +16,8 @@ struct l5 : pllr<pllr_limits{
               .flash_high  = {20'000'000, 40'000'000, 60'000'000, 80'000'000,
                               100'000'000, 110'000'000},
               .flash_low   = {8'000'000, 16'000'000, 26'000'000},
-              .power       = pllr_power::l5}> {
+              .power       = pllr_power::l5,
+              .p           = pllr_p::pdiv}> {
   /// The kernel clock selectors, see <stm32/clock/kernel.hpp>.
   static consteval auto kernels() {
     return std::array{

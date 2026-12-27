@@ -21,7 +21,8 @@ consteval auto l4_limits(std::string_view line) -> pllr_limits {
             .flash_high  = {20'000'000, 40'000'000, 60'000'000, 80'000'000,
                             100'000'000, 120'000'000},
             .power       = pllr_power::boost,
-            .boost_above = 80'000'000};
+            .boost_above = 80'000'000,
+            .p           = pllr_p::pdiv};
   }
   return {.reset_hz    = 4'000'000,
           .sysclk_max  = 80'000'000,
@@ -30,7 +31,10 @@ consteval auto l4_limits(std::string_view line) -> pllr_limits {
           .n_max       = 86,
           .vco_in_min  = 4'000'000,
           .vco_out_min = 64'000'000,
-          .flash = {16'000'000, 32'000'000, 48'000'000, 64'000'000, 80'000'000}};
+          .flash = {16'000'000, 32'000'000, 48'000'000, 64'000'000, 80'000'000},
+          .p     = line.starts_with("l47") or line.starts_with("l48")
+                     ? pllr_p::div7_17
+                     : pllr_p::pdiv};
 }
 
 template <stdx::ct_string Line>

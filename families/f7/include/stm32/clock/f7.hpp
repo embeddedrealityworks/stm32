@@ -13,7 +13,8 @@ consteval auto f7_limits(std::string_view line) -> pllcfgr_limits {
           .has_r           = line.starts_with("f76") or line.starts_with("f77"),
           .power           = f4_power::overdrive,
           .overdrive_above = 180'000'000,
-          .caches          = false};
+          .caches          = false,
+          .plli2s_p        = not line.starts_with("f72") and not line.starts_with("f73")};
 }
 
 template <stdx::ct_string Line>
@@ -46,6 +47,12 @@ struct f7 : pllcfgr<f7_limits(static_cast<std::string_view>(Line))> {
       kernel_mux{"i2c2", "dckcfgr2", "i2c2sel", {source::pclk1, source::sysclk, source::hsi}},
       kernel_mux{"i2c3", "dckcfgr2", "i2c3sel", {source::pclk1, source::sysclk, source::hsi}},
       kernel_mux{"lptim1", "dckcfgr2", "lptim1sel", {source::pclk1, source::lsi, source::hsi, source::lse}},
+      kernel_mux{"usb rng sdmmc sdmmc1 sdmmc2", "dkcfgr2", "ck48msel", {source::pll1_q, source::pll3_p}, needs::mhz48},
+      kernel_mux{"sai1", "dkcfgr1", "sai1sel", {source::pll3_q, source::pll2_q, source::pin}, needs::setting},
+      kernel_mux{"sai2", "dkcfgr1", "sai2sel", {source::pll3_q, source::pll2_q, source::pin}, needs::setting},
+      kernel_mux{"usb rng sdmmc sdmmc1 sdmmc2", "dckcfgr2", "ck48msel", {source::pll1_q, source::pll3_p}, needs::mhz48},
+      kernel_mux{"sai1", "dckcfgr1", "sai1sel", {source::pll3_q, source::pll2_q, source::pin}, needs::setting},
+      kernel_mux{"sai2", "dckcfgr1", "sai2sel", {source::pll3_q, source::pll2_q, source::pin}, needs::setting},
     };
   }
 };
