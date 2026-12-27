@@ -587,6 +587,12 @@ def load_fixups(path: Path = FIXUPS_PATH) -> list[FixupRule]:
     return rules
 
 
+def missing_irqs(mcu: str, path: Path = FIXUPS_PATH) -> list['Interrupt']:
+    """The [[irq]] entries for mcu: interrupts its SVD leaves out."""
+    return [Interrupt(r['name'], r['number'])
+            for r in tomllib.loads(path.read_text()).get('irq', []) if mcu in r['mcus']]
+
+
 def apply_fixups(rules: list[FixupRule], mcu: str,
                  typed: list[tuple['Peripheral', str]]) -> None:
     """Correct SVD mistakes before anything is shared. Names are the stripped ones.
@@ -1098,7 +1104,10 @@ def generate_irq_vector_file(mcu: str, irqs: list[Interrupt]) -> str:
 def emit_irq_vector(mcu_data: MCUData, src_base: Path) -> None:
     mcu = mcu_data.mcu
     irq_path = src_base / family_from_mcu(mcu) / mcu / 'irq_vector.cpp'
-    irq_vector = generate_irq_vector_file(mcu, collect_interrupts(mcu_data.peripherals))
+    irqs = collect_interrupts(mcu_data.peripherals)
+    known = {i.value for i in irqs}
+    irqs += [i for i in missing_irqs(mcu) if i.value not in known]
+    irq_vector = generate_irq_vector_file(mcu, irqs)
     if irq_vector:
         irq_path.parent.mkdir(parents=True, exist_ok=True)
         irq_path.write_text(irq_vector)

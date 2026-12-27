@@ -230,6 +230,15 @@ except ValueError:
 else:
     raise AssertionError('fixup without why was accepted')
 assert len(svd2groov.load_fixups()) > 0  # the real fixups parse
+assert [i.value for i in svd2groov.missing_irqs('stm32f0x2')] == [10, 11]
+assert svd2groov.missing_irqs('stm32f0x1') == []
+with tempfile.TemporaryDirectory() as d:
+    svd2groov.emit_irq_vector(svd2groov.MCUData('stm32f0x2', '', [
+        P('DMA1', 0, interrupts=[svd2groov.Interrupt('DMA1_CH1', 9),
+                                 svd2groov.Interrupt('MINE', 11)])], {}, 0), Path(d))
+    table = (Path(d) / 'f0/stm32f0x2/irq_vector.cpp').read_text()
+    assert '&DMA1_CH2_3_IRQHandler), // 10: DMA1_CH2_3' in table
+    assert '// 11: MINE' in table and 'CH4_5_6_7' not in table  # the SVD's stays
 
 # Family header: two lines, one table. USART1 moves and gains a field on the
 # second line, CAN1 only exists there.

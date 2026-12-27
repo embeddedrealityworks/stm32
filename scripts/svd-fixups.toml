@@ -18,6 +18,8 @@
 #   families     only these families (default: all)
 #   mcus         only these MCUs, as svd2groov names them (default: all)
 # Matching ignores case.
+#
+# Each [[irq]] is an interrupt an SVD leaves out: why, mcus, name, number.
 
 # --- F1 ADC (RM0008 section 11.12)
 
@@ -91,3 +93,17 @@ name = "pllsairdy"
 lsb = 29
 count = 1
 access = "read-only"
+
+# --- F0 interrupts (RM0091 table 36)
+
+[[irq]]
+why = "The F0x2 SVD has no interrupts 10 and 11; ST's stm32f042x6.h and stm32f072xb.h have them"
+mcus = ["stm32f0x2"]
+name = "DMA1_CH2_3"
+number = 10
+
+[[irq]]
+why = "As above; F04x has channels 4 and 5 only"
+mcus = ["stm32f0x2"]
+name = "DMA1_CH4_5_6_7"
+number = 11
