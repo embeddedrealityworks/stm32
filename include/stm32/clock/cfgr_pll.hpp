@@ -25,7 +25,19 @@ struct cfgr_pll_limits {
 
 template <cfgr_pll_limits L>
 struct cfgr_pll {
-  static constexpr auto limits = L;
+  static constexpr auto limits              = L;
+  /// For the kernel clocks (<stm32/clock/kernel.hpp>): P is the PLL, Q the PLL
+  /// / 1.5 (F3's USB).
+  static constexpr bool sysclk_from_p       = true;
+  static constexpr bool hsi_div_for_kernels = false;
+  static constexpr bool starts_on_msi       = false;
+
+  template <class T>
+  static consteval auto pll1_output(source s) -> std::uint32_t {
+    return s == source::pll1_p   ? T::sysclk_hz
+           : s == source::pll1_q ? T::sysclk_hz / 3 * 2
+                                 : 0;
+  }
 
   template <class S>
   static consteval auto hz() -> std::uint32_t {

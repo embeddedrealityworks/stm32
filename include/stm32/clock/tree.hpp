@@ -148,6 +148,63 @@ struct supply {
   static constexpr unsigned value = S;
 };
 
+/// PLL2 and PLL3 (H5, H7), for kernel clocks: as pll, an output running when
+/// its divider is given.
+template <class Src, class... Params>
+struct pll2 {
+  using type = pll<Src, Params...>;
+};
+
+template <class Src, class... Params>
+struct pll3 {
+  using type = pll<Src, Params...>;
+};
+
+/// What a kernel clock selector can take.
+enum class source : std::uint8_t {
+  none, ///< Nothing, or nothing the tree knows.
+  pclk1,
+  pclk2,
+  pclk3, ///< APB3; H7's APB3 and APB4.
+  hclk,
+  sysclk,
+  hsi,
+  hsi48,
+  hse,
+  lse,
+  lsi,
+  csi,
+  msi,
+  per, ///< H5's and H7's per_ck: HSI.
+  pin, ///< A clock from outside.
+  pll1_p,
+  pll1_q,
+  pll1_r,
+  pll2_p,
+  pll2_q,
+  pll2_r,
+  pll3_p,
+  pll3_q,
+  pll3_r,
+};
+
+/// A setting: the peripheral Name works from From (<stm32/clock/kernel.hpp>).
+template <stdx::ct_string Name, source From>
+struct kernel {
+  static constexpr auto   name = Name;
+  static constexpr source from = From;
+};
+
+/// The settings of a tree.
+template <class... Ks>
+struct settings {};
+
+/// @cond INTERNAL
+// In kernel.hpp.
+template <class T, class G, class K>
+consteval auto check_kernel() -> bool;
+/// @endcond
+
 namespace supplies {
   /// @addtogroup clock_tree
   /// @{
@@ -241,18 +298,74 @@ struct root<pll<S, Ps...>> {
 template <class T>
 using root_t = typename root<T>::type;
 
+namespace detail {
+  template <class T>
+  struct extra {
+    static constexpr unsigned pll = 0;
+    static constexpr bool     set = false;
+    using type                    = void;
+  };
+
+  template <class S, class... Ps>
+  struct extra<pll2<S, Ps...>> : pll2<S, Ps...> {
+    static constexpr unsigned pll = 2;
+    static constexpr bool     set = false;
+  };
+
+  template <class S, class... Ps>
+  struct extra<pll3<S, Ps...>> : pll3<S, Ps...> {
+    static constexpr unsigned pll = 3;
+    static constexpr bool     set = false;
+  };
+
+  template <stdx::ct_string N, source F>
+  struct extra<kernel<N, F>> {
+    static constexpr unsigned pll = 0;
+    static constexpr bool     set = true;
+    using type                    = void;
+  };
+
+  /// The parameters of PLL N among the tree's options, or void.
+  template <unsigned N, class... Ts>
+  struct extra_pll {
+    using type = void;
+  };
+
+  template <unsigned N, class T, class... Ts>
+  struct extra_pll<N, T, Ts...> :
+    std::conditional_t<extra<T>::pll == N, extra<T>, extra_pll<N, Ts...>> {};
+
+  template <class Out, class... Ts>
+  struct settings_of {
+    using type = Out;
+  };
+
+  template <class... Ks, class T, class... Ts>
+  struct settings_of<settings<Ks...>, T, Ts...> :
+    settings_of<
+      std::conditional_t<extra<T>::set, settings<Ks..., T>, settings<Ks...>>,
+      Ts...> {};
+} // namespace detail
+
 // --- The tree -------------------------------------------------------------
 
 /// The clock tree: SYSCLK from Sys, then the bus dividers and the supply.
 template <class Family, class Sys, class... Divs>
 struct tree {
-  static_assert((one_of<Divs, ahb, apb1, apb2, apb3, supply> and ...),
+  static_assert(((one_of<Divs, ahb, apb1, apb2, apb3, supply> or
+                  detail::extra<Divs>::pll != 0 or detail::extra<Divs>::set) and
+                 ...),
                 "clock::tree takes a family, a SYSCLK source, ahb<>, apb1<>, "
-                "apb2<>, apb3<> dividers and a supply<>");
+                "apb2<>, apb3<> dividers, a supply<>, pll2<>, pll3<> and "
+                "kernel<> settings");
 
   using family                     = Family;
   using sysclk                     = Sys;
   static constexpr bool configured = not std::is_same_v<Sys, reset>;
+
+  using pll2    = typename detail::extra_pll<2, Divs...>::type;
+  using pll3    = typename detail::extra_pll<3, Divs...>::type;
+  using kernels = typename detail::settings_of<settings<>, Divs...>::type;
 
   static constexpr unsigned ahb_div  = get<ahb, 1, Divs...>;
   static constexpr unsigned apb1_div = get<apb1, 1, Divs...>;
@@ -271,6 +384,15 @@ struct tree {
       static_assert(Family::template check<tree>());
       Family::template apply<tree>(rcc, flash, pwr);
     }
+    if constexpr (not std::is_void_v<pll2> or not std::is_void_v<pll3>) {
+      static_assert(
+        requires { Family::template start_extra<tree>(rcc); },
+        "clock: stm32_pll2_* and stm32_pll3_* are for H5 and H7");
+      Family::template start_extra<tree>(rcc);
+    }
+    static_assert([]<class... Ks>(settings<Ks...>) {
+      return (check_kernel<tree, decltype(rcc), Ks>() and ...);
+    }(kernels{}));
   }
 };
 
@@ -801,8 +923,60 @@ void start_hse(auto rcc) {
 
 template <class G>
 void start_hsi(G rcc) {
-  set<"rcc", "cr">(rcc, value<"hsion">{1});
-  wait_for<"rcc", "cr", "hsirdy">(rcc, 1);
+  if constexpr (has_field<G, "rcc", "cr", "hsi16on">) { // L0
+    set<"rcc", "cr">(rcc, value<"hsi16on">{1});
+    wait_for<"rcc", "cr", "hsi16rdyf">(rcc, 1);
+  } else {
+    set<"rcc", "cr">(rcc, value<"hsion">{1});
+    wait_for<"rcc", "cr", "hsirdy">(rcc, 1);
+  }
+}
+
+/// The input of PLL2 and PLL3 (H5, H7): HSE started if SYSCLK does not use it.
+template <class T, class G>
+void start_extra_source(G rcc) {
+  using Pll = std::conditional_t<std::is_void_v<typename T::pll2>,
+                                 typename T::pll3, typename T::pll2>;
+  using S   = root_t<Pll>;
+  using R   = root_t<typename T::sysclk>;
+  static_assert(is_hse<S> or is_hsi<S>,
+                "clock: PLL2, PLL3 input is HSI or HSE");
+  static_assert(not is_pll<typename T::sysclk> or std::is_same_v<S, R>,
+                "clock: PLL2 and PLL3 take pll_source, as PLL1 does");
+  static_assert(not is_hsi<S> or hsi_div_of<S> == 0 or std::is_same_v<S, R>,
+                "clock: hsi_div needs SYSCLK from HSI");
+  if constexpr (is_hse<S> and not is_hse<R>) {
+    start_hse<S>(rcc);
+  }
+}
+
+/// "pll2", "pll3".
+template <unsigned I>
+constexpr auto pll_name = stdx::ct_string{"pll"} + digit<I>;
+
+/// RGE of a wide VCO's input: 2 to 4, 4 to 8, 8 to 16 MHz.
+consteval auto wide_range(std::uint32_t ref) -> std::uint8_t {
+  return ref < 4'000'000 ? 1 : ref < 8'000'000 ? 2 : 3;
+}
+
+/// The VCO of an H5 or H7 PLL2 or PLL3 from in, checked.
+template <class Pll, std::uint32_t Min, std::uint32_t Max>
+consteval auto wide_vco(std::uint32_t in) -> std::uint32_t {
+  using P = pll_traits<Pll>;
+  static_assert(P::template get<m, 0> >= 1 and P::template get<m, 0> <= 63,
+                "clock: stm32_pll2_m, stm32_pll3_m is 1 to 63");
+  static_assert(P::template get<n, 0> >= 4 and P::template get<n, 0> <= 512,
+                "clock: stm32_pll2_n, stm32_pll3_n is 4 to 512");
+  static_assert(P::template get<p, 0> <= 128 and
+                  P::template get<q, 0> <= 128 and P::template get<r, 0> <= 128,
+                "clock: a PLL2 or PLL3 divider is 1 to 128");
+  auto const ref = in / P::template get<m, 1>;
+  auto const vco = ref * P::template get<n, 4>;
+  if (ref < 2'000'000 or ref > 16'000'000 or vco < Min or vco > Max) {
+    invalid_clock_setting(); // PLL2, PLL3: in / m is 2 to 16 MHz, times n the
+                             // VCO
+  }
+  return vco;
 }
 
 /// Roughly 1 us at up to 100 MHz, for steps the reference manual asks to space.

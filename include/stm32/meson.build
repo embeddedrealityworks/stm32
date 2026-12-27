@@ -51,6 +51,16 @@ foreach k, default : {
     'pll_p': 0,
     'pll_q': 0,
     'pll_r': 0,
+    'pll2_m': 0,    # PLL2, PLL3 (H5, H7): on when their n is set, from pll_source
+    'pll2_n': 0,
+    'pll2_p': 0,
+    'pll2_q': 0,
+    'pll2_r': 0,
+    'pll3_m': 0,
+    'pll3_n': 0,
+    'pll3_p': 0,
+    'pll3_q': 0,
+    'pll3_r': 0,
     'ahb_div': 0,
     'apb1_div': 0,
     'apb2_div': 0,
@@ -91,6 +101,27 @@ foreach k : ['ahb', 'apb1', 'apb2', 'apb3']
     if clk[k + '_div'] != 0
         tree_args += 'clock::@0@<@1@>'.format(k, clk[k + '_div'])
     endif
+endforeach
+
+foreach x : ['pll2', 'pll3']
+    if clk[x + '_n'] != 0
+        x_args = [oscillators[clk['pll_source']]]
+        foreach k : ['m', 'n', 'p', 'q', 'r']
+            if clk[x + '_' + k] != 0
+                x_args += 'clock::@0@<@1@>'.format(k, clk[x + '_' + k])
+            endif
+        endforeach
+        tree_args += 'clock::@0@<@1@>'.format(x, ', '.join(x_args))
+    endif
+endforeach
+
+# Kernel clocks, 'peripheral=source': see <stm32/clock/kernel.hpp>.
+foreach k : meson.get_external_property('stm32_kernel_clocks', [])
+    pair = k.split('=')
+    if pair.length() != 2
+        error('stm32_kernel_clocks takes \'peripheral=source\', not \'' + k + '\'')
+    endif
+    tree_args += 'clock::kernel<"@0@", clock::source::@1@>'.format(pair[0].strip(), pair[1].strip())
 endforeach
 
 supply_values = {'default': 0, 'ldo': 1, 'direct-smps': 2}

@@ -7,6 +7,7 @@
 /// config::clocks::sysclk_hz, hclk_hz, pclk1_hz... are the computed frequencies;
 /// startup calls config::clocks::apply() through clockconfig().
 #include <stm32/clock/@FAMILY@.hpp>
+#include <stm32/clock/kernel.hpp>
 
 /// @ingroup clock
 /// The groups clockconfig() writes, as this part names them (needs

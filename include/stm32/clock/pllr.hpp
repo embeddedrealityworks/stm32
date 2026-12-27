@@ -71,8 +71,12 @@ namespace detail {
 
 template <pllr_limits L>
 struct pllr {
-  static constexpr auto          limits = L;
-  static constexpr std::uint32_t hsi_hz = 16'000'000;
+  static constexpr auto          limits              = L;
+  /// For the kernel clocks (<stm32/clock/kernel.hpp>).
+  static constexpr bool          sysclk_from_p       = false;
+  static constexpr bool          hsi_div_for_kernels = false;
+  static constexpr bool          starts_on_msi       = L.msi;
+  static constexpr std::uint32_t hsi_hz              = 16'000'000;
 
   template <class S>
   static consteval auto hz() -> std::uint32_t {

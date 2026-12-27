@@ -5,6 +5,7 @@
 // apb1/apb2 are the D2 (CD) APBs, apb3 sets both the D1 (CD) and D3 (SRD) APBs.
 // H7R/H7S have another RCC: see <stm32/clock/h7rs.hpp>.
 #include <stm32/clock/h7rs.hpp>
+#include <stm32/clock/kernel.hpp>
 #include <stm32/clock/tree.hpp>
 
 #include <string_view>
@@ -81,6 +82,9 @@ template <h7_limits L> struct h7_model {
   static constexpr auto          limits = L;
   static constexpr std::uint32_t hsi_hz = 64'000'000;
   static constexpr bool          ab     = L.line == h7_line::h7ab;
+  /// For the kernel clocks (<stm32/clock/kernel.hpp>).
+  static constexpr bool sysclk_from_p = true, hsi_div_for_kernels = true,
+                        starts_on_msi = false;
 
   template <class S> static consteval auto hz() -> std::uint32_t {
     if constexpr (std::is_same_v<S, reset>) {
@@ -228,6 +232,94 @@ template <h7_limits L> struct h7_model {
     }
     set<"rcc", "cfgr">(rcc, value<"sw">{sw});
     wait_for<"rcc", "cfgr", "sws">(rcc, sw);
+  }
+
+  /// The VCO of PLL2 or PLL3.
+  template <class Pll>
+  static consteval auto extra_vco() -> std::uint32_t {
+    return wide_vco<Pll, L.vco_min, L.vco_max>(hz<root_t<Pll>>());
+  }
+
+  /// PLL2 and PLL3, for kernel clocks. The three PLLs share one input.
+  template <class T> static void start_extra(auto rcc) {
+    start_extra_source<T>(rcc);
+    start_one<T, 2>(rcc);
+    start_one<T, 3>(rcc);
+  }
+
+  /// One of them: its input, multiplier, dividers, then on.
+  template <class T, unsigned I> static void start_one(auto rcc) {
+    using Pll = std::conditional_t<I == 2, typename T::pll2, typename T::pll3>;
+    if constexpr (not std::is_void_v<Pll>) {
+      using P = pll_traits<Pll>;
+      static_assert(extra_vco<Pll>() != 0); // the limits, used or not
+      static constexpr auto id = pll_name<I>;
+      static constexpr auto num = digit<I>;
+      constexpr unsigned mv = P::template get<m, 32>;
+      using str = stdx::ct_string<5>;
+      set<"rcc", "pllckselr">(rcc, value<"pllsrc">{is_hse<root_t<Pll>> ? 2u : 0u},
+                              value<str{"divm"} + num>{mv});
+      set<"rcc", "pllcfgr">(
+        rcc, value<id + stdx::ct_string{"rge"}>{wide_range(hz<root_t<Pll>>() / mv)},
+        value<id + stdx::ct_string{"vcosel"}>{0},
+        value<id + stdx::ct_string{"fracen"}>{0},
+        value<str{"divp"} + num + stdx::ct_string{"en"}>{P::template get<p, 0> != 0},
+        value<str{"divq"} + num + stdx::ct_string{"en"}>{P::template get<q, 0> != 0},
+        value<str{"divr"} + num + stdx::ct_string{"en"}>{P::template get<r, 0> != 0});
+      set<"rcc", id + stdx::ct_string{"divr"}>(
+        rcc, value<str{"divn"} + num>{P::template get<n, 4> - 1},
+        value<str{"divp"} + num>{P::template get<p, 2> - 1},
+        value<str{"divq"} + num>{P::template get<q, 2> - 1},
+        value<str{"divr"} + num>{P::template get<r, 2> - 1});
+      set<"rcc", "cr">(rcc, value<id + stdx::ct_string{"on"}>{1});
+      wait_for<"rcc", "cr", id + stdx::ct_string{"rdy"}>(rcc, 1);
+    }
+  }
+
+  /// The kernel clock selectors, see <stm32/clock/kernel.hpp>.
+  static consteval auto kernels() {
+    return std::array{
+      kernel_mux{"usart1 usart6 usart9 uart9 usart10", "d2ccip2r", "usart16910sel", {source::pclk2, source::pll2_q, source::pll3_q, source::hsi, source::csi, source::lse}},
+      kernel_mux{"usart1 usart6 usart9 uart9 usart10", "d2ccip2r", "usart16sel", {source::pclk2, source::pll2_q, source::pll3_q, source::hsi, source::csi, source::lse}},
+      kernel_mux{"usart2 usart3 uart4 uart5 uart7 uart8", "d2ccip2r", "usart234578sel", {source::pclk1, source::pll2_q, source::pll3_q, source::hsi, source::csi, source::lse}},
+      kernel_mux{"lpuart1", "d3ccipr", "lpuart1sel", {source::pclk3, source::pll2_q, source::pll3_q, source::hsi, source::csi, source::lse}},
+      kernel_mux{"i2c1 i2c2 i2c3 i2c5", "d2ccip2r", "i2c123sel", {source::pclk1, source::pll3_r, source::hsi, source::csi}},
+      kernel_mux{"i2c4", "d3ccipr", "i2c4sel", {source::pclk3, source::pll3_r, source::hsi, source::csi}},
+      kernel_mux{"spi1 spi2 spi3", "d2ccip1r", "spi123sel", {source::pll1_q, source::pll2_p, source::pll3_p, source::pin, source::per}},
+      kernel_mux{"spi4 spi5", "d2ccip1r", "spi45sel", {source::pclk2, source::pll2_q, source::pll3_q, source::hsi, source::csi, source::hse}},
+      kernel_mux{"spi6", "d3ccipr", "spi6sel", {source::pclk3, source::pll2_q, source::pll3_q, source::hsi, source::csi, source::hse}},
+      kernel_mux{"lptim1", "d2ccip2r", "lptim1sel", {source::pclk1, source::pll2_p, source::pll3_r, source::lse, source::lsi, source::per}},
+      kernel_mux{"lptim2", "d3ccipr", "lptim2sel", {source::pclk3, source::pll2_p, source::pll3_r, source::lse, source::lsi, source::per}},
+      kernel_mux{"lptim3 lptim4 lptim5", "d3ccipr", "lptim345sel", {source::pclk3, source::pll2_p, source::pll3_r, source::lse, source::lsi, source::per}},
+      kernel_mux{"fdcan", "d2ccip1r", "fdcansel", {source::hse, source::pll1_q, source::pll2_q}},
+      kernel_mux{"usb", "d2ccip2r", "usbsel", {source::none, source::pll1_q, source::pll3_q, source::hsi48}, needs::mhz48, source::hsi48},
+      kernel_mux{"rng", "d2ccip2r", "rngsel", {source::hsi48, source::pll1_q, source::lse, source::lsi}, needs::up_to_48},
+      kernel_mux{"sdmmc1 sdmmc2", "d1ccipr", "sdmmcsel", {source::pll1_q, source::pll2_r}},
+      kernel_mux{"sai1", "d2ccip1r", "sai1sel", {source::pll1_q, source::pll2_p, source::pll3_p, source::pin, source::per}, needs::setting},
+      kernel_mux{"sai2 sai3", "d2ccip1r", "sai23sel", {source::pll1_q, source::pll2_p, source::pll3_p, source::pin, source::per}, needs::setting},
+      kernel_mux{"swpmi", "d2ccip1r", "swpmisel", {source::pclk1, source::hsi}},
+      kernel_mux{"swpmi", "d2ccip1r", "swpsel", {source::pclk1, source::hsi}},
+      kernel_mux{"octospi1 octospi2", "d1ccipr", "octospisel", {source::hclk, source::pll1_q, source::pll2_r, source::per}},
+      kernel_mux{"quadspi", "d1ccipr", "qspisel", {source::hclk, source::pll1_q, source::pll2_r, source::per}},
+      kernel_mux{"usart1 usart6 usart9 uart9 usart10", "cdccip2r", "usart16910sel", {source::pclk2, source::pll2_q, source::pll3_q, source::hsi, source::csi, source::lse}},
+      kernel_mux{"usart2 usart3 uart4 uart5 uart7 uart8", "cdccip2r", "usart234578sel", {source::pclk1, source::pll2_q, source::pll3_q, source::hsi, source::csi, source::lse}},
+      kernel_mux{"lpuart1", "srdccipr", "lpuart1sel", {source::pclk3, source::pll2_q, source::pll3_q, source::hsi, source::csi, source::lse}},
+      kernel_mux{"i2c1 i2c2 i2c3 i2c5", "cdccip2r", "i2c123sel", {source::pclk1, source::pll3_r, source::hsi, source::csi}},
+      kernel_mux{"i2c4", "srdccipr", "i2c4sel", {source::pclk3, source::pll3_r, source::hsi, source::csi}},
+      kernel_mux{"spi1 spi2 spi3", "cdccip1r", "spi123sel", {source::pll1_q, source::pll2_p, source::pll3_p, source::pin, source::per}},
+      kernel_mux{"spi4 spi5", "cdccip1r", "spi45sel", {source::pclk2, source::pll2_q, source::pll3_q, source::hsi, source::csi, source::hse}},
+      kernel_mux{"spi6", "srdccipr", "spi6sel", {source::pclk3, source::pll2_q, source::pll3_q, source::hsi, source::csi, source::hse}},
+      kernel_mux{"lptim1", "cdccip2r", "lptim1sel", {source::pclk1, source::pll2_p, source::pll3_r, source::lse, source::lsi, source::per}},
+      kernel_mux{"lptim2", "srdccipr", "lptim2sel", {source::pclk3, source::pll2_p, source::pll3_r, source::lse, source::lsi, source::per}},
+      kernel_mux{"lptim3", "srdccipr", "lptim3sel", {source::pclk3, source::pll2_p, source::pll3_r, source::lse, source::lsi, source::per}},
+      kernel_mux{"fdcan", "cdccip1r", "fdcansel", {source::hse, source::pll1_q, source::pll2_q}},
+      kernel_mux{"usb", "cdccip2r", "usbsel", {source::none, source::pll1_q, source::pll3_q, source::hsi48}, needs::mhz48, source::hsi48},
+      kernel_mux{"rng", "cdccip2r", "rngsel", {source::hsi48, source::pll1_q, source::lse, source::lsi}, needs::up_to_48},
+      kernel_mux{"sdmmc1 sdmmc2", "cdccipr", "sdmmcsel", {source::pll1_q, source::pll2_r}},
+      kernel_mux{"sai1", "cdccip1r", "sai1sel", {source::pll1_q, source::pll2_p, source::pll3_p, source::pin, source::per}, needs::setting},
+      kernel_mux{"swpmi", "cdccip1r", "swpmisel", {source::pclk1, source::hsi}},
+      kernel_mux{"octospi1 octospi2", "cdccipr", "octospisel", {source::hclk, source::pll1_q, source::pll2_r, source::per}},
+    };
   }
 };
 

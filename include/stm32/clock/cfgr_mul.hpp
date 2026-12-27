@@ -26,6 +26,19 @@ consteval auto pllmul_bits(unsigned mul) -> std::uint8_t {
 
 template <bool L0>
 struct cfgr_mul {
+  /// For the kernel clocks (<stm32/clock/kernel.hpp>): Q is the 48 MHz of USB,
+  /// VCO / 2.
+  static constexpr bool sysclk_from_p       = false;
+  static constexpr bool hsi_div_for_kernels = true;
+  static constexpr bool starts_on_msi       = true;
+
+  template <class T>
+  static consteval auto pll1_output(source s) -> std::uint32_t {
+    return s == source::pll1_q   ? vco_hz<typename T::sysclk>() / 2
+           : s == source::pll1_r ? T::sysclk_hz
+                                 : 0;
+  }
+
   static constexpr std::uint32_t hsi_hz = 16'000'000;
 
   template <class S>

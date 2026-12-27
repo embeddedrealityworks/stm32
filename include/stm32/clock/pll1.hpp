@@ -40,10 +40,14 @@ struct pll1_limits {
 
 template <pll1_limits L>
 struct pll1 {
-  static constexpr auto limits = L;
-  static constexpr bool h5     = L.kind == pll1_kind::h5;
-  static constexpr bool u5     = L.kind == pll1_kind::u5;
-  static constexpr bool wba    = L.kind == pll1_kind::wba;
+  static constexpr auto limits              = L;
+  static constexpr bool h5                  = L.kind == pll1_kind::h5;
+  static constexpr bool u5                  = L.kind == pll1_kind::u5;
+  static constexpr bool wba                 = L.kind == pll1_kind::wba;
+  /// For the kernel clocks (<stm32/clock/kernel.hpp>).
+  static constexpr bool sysclk_from_p       = h5;
+  static constexpr bool hsi_div_for_kernels = true;
+  static constexpr bool starts_on_msi       = u5;
 
   template <class S>
   static consteval auto hz() -> std::uint32_t {
@@ -249,6 +253,62 @@ struct pll1 {
     }
     set<"rcc", "cfgr1">(rcc, value<"sw">{sw});
     wait_for<"rcc", "cfgr1", "sws">(rcc, sw);
+  }
+
+  /// The VCO of PLL2 or PLL3.
+  template <class Pll>
+  static consteval auto extra_vco() -> std::uint32_t {
+    return wide_vco<Pll, L.vco_out_min, L.vco_out_max>(hz<root_t<Pll>>());
+  }
+
+  /// PLL2 and PLL3 (H5), for kernel clocks.
+  template <class T>
+  static void start_extra(auto rcc)
+  requires h5
+  {
+    start_extra_source<T>(rcc);
+    [&]<unsigned... I>(std::integer_sequence<unsigned, I...>) {
+      (start_one<T, I + 2>(rcc), ...);
+    }(std::make_integer_sequence<unsigned, 2>{});
+  }
+
+  /// One of them: its input, multiplier, dividers, then on.
+  template <class T, unsigned I>
+  static void start_one(auto rcc) {
+    using Pll = std::conditional_t<I == 2, typename T::pll2, typename T::pll3>;
+    if constexpr (not std::is_void_v<Pll>) {
+      using P = pll_traits<Pll>;
+      static_assert(extra_vco<Pll>() != 0); // the limits, used or not
+      using G                    = decltype(rcc);
+      static constexpr auto id   = pll_name<I>;
+      static constexpr auto cfgr = id + stdx::ct_string{"cfgr"},
+                            divr = id + stdx::ct_string{"divr"};
+      static_assert(has_reg<G, "rcc", cfgr>, "clock: this part has no PLL3");
+      constexpr unsigned    mv   = P::template get<m, 1>;
+      static constexpr auto divm = [] {
+        if constexpr (has_field<G, "rcc", cfgr, id + stdx::ct_string{"m"}>) {
+          return id + stdx::ct_string{"m"};
+        } else {
+          return stdx::ct_string{"divm"} + digit<I>;
+        }
+      }();
+      set<"rcc", cfgr>(
+        rcc,
+        value<id + stdx::ct_string{"src"}>{is_hsi<root_t<Pll>> ? L.src_hsi
+                                                               : L.src_hse},
+        value<divm>{mv},
+        value<id + stdx::ct_string{"rge"}>{wide_range(hz<root_t<Pll>>() / mv)},
+        value<id + stdx::ct_string{"pen"}>{P::template get<p, 0> != 0},
+        value<id + stdx::ct_string{"qen"}>{P::template get<q, 0> != 0},
+        value<id + stdx::ct_string{"ren"}>{P::template get<r, 0> != 0});
+      set<"rcc", divr>(
+        rcc, value<id + stdx::ct_string{"n"}>{P::template get<n, 4> - 1},
+        value<id + stdx::ct_string{"p"}>{P::template get<p, 2> - 1},
+        value<id + stdx::ct_string{"q"}>{P::template get<q, 2> - 1},
+        value<id + stdx::ct_string{"r"}>{P::template get<r, 2> - 1});
+      set<"rcc", "cr">(rcc, value<id + stdx::ct_string{"on"}>{1});
+      wait_for<"rcc", "cr", id + stdx::ct_string{"rdy"}>(rcc, 1);
+    }
   }
 };
 

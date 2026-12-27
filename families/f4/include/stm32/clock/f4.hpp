@@ -1,5 +1,6 @@
 #pragma once
 // F4 (RM0090, RM0368, RM0383, RM0390, RM0401, RM0402, RM0430, RM0386).
+#include <stm32/clock/kernel.hpp>
 #include <stm32/clock/pllcfgr.hpp>
 
 #include <string_view>
@@ -35,5 +36,14 @@ consteval auto f4_limits(std::string_view line) -> pllcfgr_limits {
 }
 
 template <stdx::ct_string Line>
-struct f4 : pllcfgr<f4_limits(static_cast<std::string_view>(Line))> {};
+struct f4 : pllcfgr<f4_limits(static_cast<std::string_view>(Line))> {
+  /// The kernel clock selectors, see <stm32/clock/kernel.hpp>.
+  static consteval auto kernels() {
+    return std::array{
+      kernel_mux{"fmpi2c", "dckcfgr2", "fmpi2c1sel", {source::pclk1, source::sysclk, source::hsi}},
+      kernel_mux{"fmpi2c", "dckcfgr2", "i2cfmp1sel", {source::pclk1, source::sysclk, source::hsi}},
+      kernel_mux{"lptim lptim1", "dckcfgr2", "lptim1sel", {source::pclk1, source::hsi, source::lsi, source::lse}},
+    };
+  }
+};
 } // namespace erworks::stm32::clock

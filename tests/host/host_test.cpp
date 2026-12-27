@@ -11,6 +11,7 @@
 #include <cstdint>
 #include <functional>
 #include <iostream>
+#include <string_view>
 #include <tuple>
 #include <vector>
 
@@ -179,6 +180,8 @@ void play_rcc() {
   follow<field<G, "rcc", "cr", "hseon">, field<G, "rcc", "cr", "hserdy">>();
   follow<field<G, "rcc", "cr", "pllon">, field<G, "rcc", "cr", "pllrdy">>();
   follow<field<G, "rcc", "cr", "pll1on">, field<G, "rcc", "cr", "pll1rdy">>();
+  follow<field<G, "rcc", "cr", "pll2on">, field<G, "rcc", "cr", "pll2rdy">>();
+  follow<field<G, "rcc", "cr", "pll3on">, field<G, "rcc", "cr", "pll3rdy">>();
   follow<field<G, "rcc", "cr", "msion">, field<G, "rcc", "cr", "msirdy">>();
   follow<field<G, "rcc", "cr", "msison">, field<G, "rcc", "cr", "msisrdy">>();
   follow<field<G, "rcc", "cr", "hsi48on">, field<G, "rcc", "cr", "hsi48rdy">>();
@@ -292,6 +295,153 @@ void before_switch(std::size_t to_sw, char const *what) {
         expect(at < to_sw) << what << "before the switch";
       }
     }
+  }
+}
+// The first name of a selector's peripherals.
+template <class F, std::size_t I>
+[[maybe_unused]] constexpr auto first_name = [] {
+  constexpr auto all = F::kernels()[I].names;
+  constexpr auto n   = all.substr(0, all.find(' '));
+  return stdx::ct_string<n.size() + 1>{n.data(), n.size()};
+}();
+
+// Selector I of this part: its field holds every source of the table; each
+// source that runs can be set, and reaches the field.
+template <class T, class F, std::size_t I>
+[[maybe_unused]] void check_selector() {
+  constexpr auto m = F::kernels()[I];
+  if constexpr (not m.names.empty() and
+                clk::kernel_detail::present<F, rcc_t, I>()) {
+    using sel = field<rcc_t, "rcc", clk::kernel_detail::text<F, I, false>,
+                      clk::kernel_detail::text<F, I, true>>;
+    constexpr auto width =
+      clk::bit_masks<rcc_t, "rcc", clk::kernel_detail::text<F, I, false>,
+                     clk::kernel_detail::text<F, I, true>>.second;
+    [&]<std::size_t... V>(std::index_sequence<V...>) {
+      (
+        [&] {
+          constexpr auto from = m.from[V];
+          static_assert(from == clk::source::none or V < (1U << width),
+                        "a source beyond the selector's field");
+          if constexpr (from != clk::source::none and
+                        clk::source_hz<T, rcc_t>(from) != 0) {
+            using set = clk::tree<F, typename T::sysclk,
+                                  clk::kernel<first_name<F, I>, from>>;
+            mock::reset();
+            rules.clear();
+            play_rcc<rcc_t>();
+            install_rules();
+            // Another row of the same name may come first (F3's USART1).
+            if constexpr (clk::kernel_detail::find<F, rcc_t,
+                                                   first_name<F, I>>() ==
+                          static_cast<int>(I)) {
+              constexpr auto c = clk::kernel_of<set, rcc_t, first_name<F, I>>;
+              static_assert(c.given and c.from == from and c.hz != 0);
+              clk::enable_kernel<set, first_name<F, I>>(mcu::rcc);
+              expect(sel::now() == c.value and m.from[c.value] == from)
+                << m.names << "source" << V;
+              if constexpr (from == clk::source::hsi and F::starts_on_msi) {
+                using l0 = field<rcc_t, "rcc", "cr", "hsi16on">;
+                using on =
+                  std::conditional_t<l0::exists, l0,
+                                     field<rcc_t, "rcc", "cr", "hsion">>;
+                expect(on::now() == 1U) << "HSI is off out of reset";
+              }
+            }
+          }
+        }(),
+        ...);
+    }(std::make_index_sequence<8>{});
+  }
+}
+
+template <class T>
+void check_selectors() {
+  using F = typename T::family;
+  if constexpr (clk::kernel_detail::has_table<F>) {
+    [&]<std::size_t... I>(std::index_sequence<I...>) {
+      (check_selector<clk::tree<F, typename T::sysclk>, F, I>(), ...);
+    }(std::make_index_sequence<F::kernels().size()>{});
+  }
+}
+
+// H5, H7: PLL2 at 8 MHz * 50 / 4, 8 and 5, for SPI and FDCAN.
+template <class F>
+void pll2_case() {
+  constexpr std::string_view fam  = mcu::config::mcu_family;
+  constexpr std::string_view line = mcu::config::mcu_line;
+  if constexpr (fam == "h5" or (fam == "h7" and not line.starts_with("h7r") and
+                                not line.starts_with("h7s"))) {
+    using osc = clk::hse<8'000'000>;
+    using T =
+      clk::tree<F, osc,
+                clk::pll2<osc, clk::m<1>, clk::n<50>, clk::p<4>, clk::q<8>>,
+                clk::kernel<"spi1", clk::source::pll2_p>,
+                clk::kernel<"fdcan1", clk::source::pll2_q>>;
+    using none = clk::tree<F, osc>;
+    static_assert(clk::kernel_of<T, rcc_t, "spi1">.hz == 100'000'000);
+    static_assert(clk::kernel_of<T, rcc_t, "fdcan1">.hz == 50'000'000);
+    static_assert(clk::source_hz<T, rcc_t>(clk::source::pll2_r) == 0);
+    // Without settings: SPI1's reset source, PLL1Q, is off; FDCAN has HSE.
+    static_assert(clk::kernel_of<none, rcc_t, "spi1">.from == clk::source::per);
+    static_assert(clk::kernel_of<none, rcc_t, "fdcan1">.from ==
+                  clk::source::hse);
+    static_assert(clk::kernel_of<none, rcc_t, "usb">.from ==
+                  clk::source::hsi48);
+    mock::reset();
+    rules.clear();
+    play_rcc<rcc_t>();
+    install_rules();
+    F::template start_extra<T>(mcu::rcc);
+    if constexpr (fam == "h5") {
+      using d = field<rcc_t, "rcc", "pll2divr", "pll2n">;
+      expect(d::now() == 49U and
+             field<rcc_t, "rcc", "pll2divr", "pll2p">::now() == 3U and
+             field<rcc_t, "rcc", "pll2divr", "pll2q">::now() == 7U);
+      expect(field<rcc_t, "rcc", "pll2cfgr", "pll2pen">::now() == 1U and
+             field<rcc_t, "rcc", "pll2cfgr", "pll2qen">::now() == 1U and
+             field<rcc_t, "rcc", "pll2cfgr", "pll2ren">::now() == 0U and
+             field<rcc_t, "rcc", "pll2cfgr", "pll2src">::now() == 3U and
+             field<rcc_t, "rcc", "pll2cfgr", "pll2rge">::now() == 3U);
+    } else {
+      expect(field<rcc_t, "rcc", "pllckselr", "divm2">::now() == 1U and
+             field<rcc_t, "rcc", "pllckselr", "pllsrc">::now() == 2U);
+      expect(field<rcc_t, "rcc", "pll2divr", "divn2">::now() == 49U and
+             field<rcc_t, "rcc", "pll2divr", "divp2">::now() == 3U and
+             field<rcc_t, "rcc", "pll2divr", "divq2">::now() == 7U);
+      expect(field<rcc_t, "rcc", "pllcfgr", "divp2en">::now() == 1U and
+             field<rcc_t, "rcc", "pllcfgr", "divr2en">::now() == 0U and
+             field<rcc_t, "rcc", "pllcfgr", "pll2rge">::now() == 3U);
+    }
+    expect(field<rcc_t, "rcc", "cr", "pll2on">::now() == 1U);
+  }
+  if constexpr (fam == "g4") {
+    using osc = clk::hse<8'000'000>;
+    // 8 / 2 * 72 = 288 MHz: R 144, Q 48.
+    using T =
+      clk::tree<F, clk::pll<osc, clk::m<2>, clk::n<72>, clk::q<6>, clk::r<2>>>;
+    static_assert(clk::source_hz<T, rcc_t>(clk::source::pll1_q) == 48'000'000);
+    static_assert(clk::kernel_of<T, rcc_t, "usb_fs_device">.from ==
+                  clk::source::hsi48);
+    static_assert(clk::kernel_of<T, rcc_t, "fdcan1">.from ==
+                  clk::source::pclk1);
+    static_assert(clk::kernel_of<T, rcc_t, "quadspi">.hz == 144'000'000);
+  }
+  if constexpr (fam == "g0") {
+    // VCO 344 MHz: SYSCLK 344 / 7 rounds down, Q must not.
+    using T = clk::tree<F, clk::pll<clk::hse<8'000'000>, clk::m<1>, clk::n<43>,
+                                    clk::q<4>, clk::r<7>>>;
+    static_assert(clk::source_hz<T, rcc_t>(clk::source::pll1_q) == 86'000'000);
+  }
+  if constexpr (fam == "f3") {
+    using osc = clk::hse<8'000'000>;
+    using T72 = clk::tree<F, clk::pll<osc, clk::n<9>>, clk::apb1<2>>;
+    using T48 = clk::tree<F, clk::pll<osc, clk::n<6>>, clk::apb1<2>>;
+    static_assert(clk::kernel_of<T72, rcc_t, "usb">.value == 0 and
+                  clk::kernel_of<T48, rcc_t, "usb">.value == 1);
+    static_assert(clk::kernel_of<T72, rcc_t, "i2c1">.hz == 8'000'000);
+    static_assert(clk::kernel_of<T72, rcc_t, "usart1">.hz == 72'000'000);
+    static_assert(clk::kernel_of<T72, rcc_t, "usart2">.hz == 36'000'000);
   }
 }
 } // namespace
@@ -410,5 +560,13 @@ auto main() -> int {
       before_switch<field<P, "pwr", "voscr", "vos">>(to_sw, "VOS ");
       before_switch<field<P, "pwr", "d3cr", "vos">>(to_sw, "VOS ");
     }
+  };
+
+  "every kernel clock selector is written as its table says"_test = [] {
+    check_selectors<mcu::config::clocks>();
+  };
+
+  "PLL2 and a kernel clock setting reach the registers"_test = [] {
+    pll2_case<mcu::config::clocks::family>();
   };
 }

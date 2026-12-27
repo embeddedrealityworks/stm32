@@ -110,7 +110,7 @@ This project has no linker script; stm32hal's takes `stm32_flash_origin`,
 `stm32_flash_kb`, `stm32_ram_origin`, `stm32_ram_kb` and `stm32_stack_size`
 (default 1024) from the board file.
 
-===== Clock tree
+==== Clock tree
 
 The clock properties become a type in the generated `<stm32/clock.hpp>`:
 
@@ -146,9 +146,38 @@ instead of running at the wrong speed.
 with an SMPS need `supply` (`ldo` or `direct-smps`, as the board is wired) before
 they leave VOS3: the supply locks once written.
 
-Coverage is the core tree: oscillators, main PLL, SYSCLK, AHB/APB dividers,
-wait states and voltage scaling. Not set: PLL2/PLL3 and SAI/I2S PLLs, CSI,
-peripheral kernel clocks, LSE/LSI, RTC and MCO. These run reduced for now:
+==== Kernel clocks
+
+On F0, F3, F4, F7, G0, G4, H5, H7, L0, L4 and L5 the peripherals with a clock
+selector in RCC (USART, I2C, SPI, FDCAN, USB, RNG, LPTIM, OCTOSPI...) get their
+clock from `<stm32/clock/kernel.hpp>`, at compile time. stm32hal's drivers select
+it when they start and compute their baud rates and timings from it.
+
+Nothing needs to be set: a peripheral keeps its reset clock, or takes the first
+other one that runs. H7's SPI1 comes out of reset on PLL1Q and gets HSI when
+PLL1Q is off; USB takes a 48 MHz clock, HSI48 where the part has it. To choose:
+
+[source,ini]
+----
+[properties]
+stm32_pll2_m = 4                # H5, H7: from pll_source, HSE 8 MHz here
+stm32_pll2_n = 100              # 200 MHz VCO
+stm32_pll2_p = 2                # an output runs when its divider is set
+stm32_kernel_clocks = ['spi1=pll2_p', 'usart2=hsi']
+----
+
+The sources are `pclk1` to `pclk3`, `hclk`, `sysclk`, `hsi`, `hsi48`, `hse`, `msi`,
+`lse`, `lsi`, `per` (H5 and H7 `per_ck`: HSI) and `pll1_p` to `pll3_r`. A source
+that the peripheral cannot take, or that does not run, fails to compile.
+Peripherals that share a selector (H7 USART2 to UART8) share the setting. `lse`
+and `lsi` are only selected, not started: the RTC does that. SAI changes only by a setting.
+
+`pll2_*` and `pll3_*` take `m`, `n`, `p`, `q` and `r`, on H5 and H7 (not H7R/H7S).
+
+Coverage is the core tree: oscillators, main PLL, PLL2/PLL3 (H5, H7), SYSCLK,
+AHB/APB dividers, kernel clocks, wait states and voltage scaling. Not set: the
+SAI and I2S PLLs of F4, F7, L4 and L5, fractional PLLs, CSI, LSE/LSI, RTC, MCO
+and the selectors of the U, WB, WL, C0 and N6 families. These run reduced for now:
 U3 (HSI16, or HSE up to 24 MHz), H7R/H7S (HSI or HSE, no PLL1), N6 (HSI, MSI or
 HSE, no PLLs or IC dividers), WB0x/WL3x (HSI64 divided, HSE 32 MHz, PLL 64 MHz),
 the H7 classic line up to VOS1 (400 MHz). The limits come from the reference
