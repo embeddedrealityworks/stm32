@@ -31,6 +31,9 @@ struct g0 : pllr<pllr_limits{.reset_hz    = 16'000'000,
       kernel_mux{"lpuart2", "ccipr", "lpuart2sel", {source::pclk1, source::sysclk, source::hsi, source::lse}},
       kernel_mux{"i2c1", "ccipr", "i2c1sel", {source::pclk1, source::sysclk, source::hsi}},
       kernel_mux{big ? "i2c2" : "", "ccipr", "i2s2sel", {source::pclk1, source::sysclk, source::hsi}},
+      // I2S1SEL, which the SVD calls I2S2SEL where CCIPR has it.
+      kernel_mux{"i2s1", big ? "ccipr2" : "ccipr", big ? "i2s1sel" : "i2s2sel", {source::sysclk, source::pll1_p, source::hsi, source::pin}},
+      kernel_mux{big ? "i2s2" : "", "ccipr2", "i2s2sel", {source::sysclk, source::pll1_p, source::hsi, source::pin}},
       kernel_mux{"lptim1", "ccipr", "lptim1sel", {source::pclk1, source::lsi, source::hsi, source::lse}},
       kernel_mux{"lptim2", "ccipr", "lptim2sel", {source::pclk1, source::lsi, source::hsi, source::lse}},
       // 1 is HSI / 8.
