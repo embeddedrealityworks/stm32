@@ -60,7 +60,7 @@ on the headers committed to `include/stm32`.
   address per line where it differs). It includes the core headers of its lines
   and maps their instances (`scb`, `nvic`...; picked by line on H7, WB and WL,
   which mix cores), and defines the names the HAL uses across parts
-  (`debug`, `adc_common`, `exticr`, `dma_mux`, `dma_mux2`, `clock_flash`,
+  (`debug`, `adc_common`, `adc_common2`, `exticr`, `dma_mux`, `dma_mux2`, `clock_flash`,
   `clock_pwr`: the first candidate that is a real group).
 
 .Baseline

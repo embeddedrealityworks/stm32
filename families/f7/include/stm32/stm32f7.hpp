@@ -295,6 +295,7 @@ inline constexpr auto tpiu = cores::cm7::tpiu;
 // One name across parts: the first candidate this part has.
 inline constexpr auto debug = first_present<"debug">(dbg, dbgmcu);
 inline constexpr auto adc_common = first_present<"adc_common">(adc_common_, c_adc);
+inline constexpr auto adc_common2 = first_present<"adc_common2">();
 inline constexpr auto exticr = first_present<"exticr">(syscfg);
 inline constexpr auto dma_mux = first_present<"dma_mux">();
 inline constexpr auto dma_mux2 = first_present<"dma_mux2">();

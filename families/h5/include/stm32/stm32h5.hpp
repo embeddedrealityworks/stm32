@@ -872,6 +872,7 @@ inline constexpr auto systick = cores::cm33::systick;
 // One name across parts: the first candidate this part has.
 inline constexpr auto debug = first_present<"debug">(dbgmcu);
 inline constexpr auto adc_common = first_present<"adc_common">(adcc);
+inline constexpr auto adc_common2 = first_present<"adc_common2">();
 inline constexpr auto exticr = first_present<"exticr">(sbs);
 inline constexpr auto dma_mux = first_present<"dma_mux">();
 inline constexpr auto dma_mux2 = first_present<"dma_mux2">();

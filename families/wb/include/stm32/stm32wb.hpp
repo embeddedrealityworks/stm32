@@ -229,6 +229,7 @@ inline constexpr auto tpiu = pick<at<family::line>({0, 0, 0, 0, 1, 1, 1, 1, 1, 0
 // One name across parts: the first candidate this part has.
 inline constexpr auto debug = first_present<"debug">(dbgmcu);
 inline constexpr auto adc_common = first_present<"adc_common">();
+inline constexpr auto adc_common2 = first_present<"adc_common2">();
 inline constexpr auto exticr = first_present<"exticr">(syscfg, syscfg_vrefbuf);
 inline constexpr auto dma_mux = first_present<"dma_mux">(dmamux, dmamux1);
 inline constexpr auto dma_mux2 = first_present<"dma_mux2">();

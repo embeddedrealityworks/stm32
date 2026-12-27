@@ -942,6 +942,7 @@ ALIASES = {
     'debug': ['dbg', 'dbgmcu'],
     'adc_common': ['adc_common', 'c_adc', 'adc1_2', 'adc12_common', 'adc123_common',
                    'adcc', 'adc12'],
+    'adc_common2': ['adc3_4', 'adc345_common', 'adc3_common'],
     'exticr': ['afio', 'syscfg', 'sbs'],  # + syscfg_<x> (F3 syscfg_comp_opamp...)
     'dma_mux': ['dmamux', 'dmamux1'],
     'dma_mux2': ['dmamux2'],
