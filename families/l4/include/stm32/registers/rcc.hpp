@@ -672,7 +672,8 @@ using rcc_ahb3enr_v2_tt =
              common::access::rw,
                groov::field<"reserved1", std::uint32_t, 31, 10, common::access::ro>,
                groov::field<"ospi2en", common::bit_enable, 9, 9>,
-               groov::field<"reserved0", std::uint8_t, 8, 1, common::access::ro>,
+               groov::field<"ospi1en", common::bit_enable, 8, 8>,
+               groov::field<"reserved0", std::uint8_t, 7, 1, common::access::ro>,
                groov::field<"fmcen", common::bit_enable, 0, 0>>;
 
 // AHB3RSTR: stm32l412::RCC, stm32l422::RCC, stm32l431::RCC and 7 more

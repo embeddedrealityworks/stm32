@@ -108,6 +108,18 @@ lsb = 2
 count = 1
 access = "read-only"
 
+# --- L4+ RCC (RM0432 section 6.4.18)
+
+[[fixup]]
+op = "add"
+why = "The L4+ SVDs leave OSPI1EN out of AHB3ENR; ST's stm32l4p5xx.h and stm32l4r5xx.h have it"
+kinds = ["rcc"]
+mcus = ["stm32l4p5", "stm32l4q5", "stm32l4r5", "stm32l4r7", "stm32l4r9", "stm32l4s5", "stm32l4s7", "stm32l4s9"]
+registers = 'ahb3enr'
+name = "ospi1en"
+lsb = 8
+count = 1
+
 # --- F0 RTC (RM0091 section 25.7.6: F07x and F09x)
 
 [[fixup]]
@@ -134,6 +146,14 @@ why = "As above; F04x has channels 4 and 5 only"
 mcus = ["stm32f0x2"]
 name = "DMA1_CH4_5_6_7"
 number = 11
+
+# --- F4 interrupts
+
+[[irq]]
+why = "These SVDs have no interrupt 92; ST's stm32f413xx.h and stm32f423xx.h have it"
+mcus = ["stm32f413", "stm32f423"]
+name = "QUADSPI"
+number = 92
 
 # --- H5 interrupts (RM0481 and RM0492, the vector tables)
 
