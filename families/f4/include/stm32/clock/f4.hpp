@@ -46,6 +46,7 @@ struct f4 : pllcfgr<f4_limits(static_cast<std::string_view>(Line))> {
     return std::array{
       kernel_mux{"fmpi2c", "dckcfgr2", "fmpi2c1sel", {source::pclk1, source::sysclk, source::hsi}},
       kernel_mux{"fmpi2c", "dckcfgr2", "i2cfmp1sel", {source::pclk1, source::sysclk, source::hsi}},
+      kernel_mux{"i2s1 i2s2 i2s5", "dckcfgr", "i2ssrc", {source::pll1_r, source::pin}}, // F410; and the PLL's own source
       kernel_mux{"lptim lptim1", "dckcfgr2", "lptim1sel", {source::pclk1, source::hsi, source::lsi, source::lse}},
       kernel_mux{"usb rng sdio", "dckcfgr2", "ck48msel", {source::pll1_q, ck48}, needs::mhz48},
       kernel_mux{"usb rng sdio", "dckcfgr", "msel", {source::pll1_q, ck48}, needs::mhz48}, // F469's CK48MSEL
